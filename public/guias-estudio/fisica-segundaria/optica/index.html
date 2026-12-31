@@ -1,0 +1,2075 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Óptica - Guía Pedagógica Completa | Física para Secundaria</title>
+    <style>
+        /* Variables y configuración global */
+        :root {
+            /* Paleta de colores principal */
+            --color-primario: #2563eb;
+            --color-primario-claro: #60a5fa;
+            --color-primario-oscuro: #1d4ed8;
+            --color-secundario: #7c3aed;
+            --color-acento: #059669;
+            --color-alerta: #dc2626;
+            --color-advertencia: #d97706;
+            --color-exito: #10b981;
+            
+            /* Colores de fondo y texto */
+            --color-fondo: #f8fafc;
+            --color-fondo-secundario: #f1f5f9;
+            --color-fondo-terciario: #e2e8f0;
+            --color-texto: #1e293b;
+            --color-texto-secundario: #64748b;
+            --color-blanco: #ffffff;
+            --color-negro: #000000;
+            
+            /* Variables para modo oscuro */
+            --sombra-suave: 0 4px 6px rgba(0,0,0,0.05);
+            --sombra-media: 0 10px 15px rgba(0,0,0,0.1);
+            --sombra-fuerte: 0 20px 25px rgba(0,0,0,0.15);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --border-radius: 12px;
+            --border-radius-pequeno: 8px;
+        }
+
+        .modo-oscuro {
+            --color-primario: #60a5fa;
+            --color-primario-claro: #93c5fd;
+            --color-primario-oscuro: #3b82f6;
+            --color-fondo: #0f172a;
+            --color-fondo-secundario: #1e293b;
+            --color-fondo-terciario: #334155;
+            --color-texto: #f1f5f9;
+            --color-texto-secundario: #cbd5e1;
+            --color-blanco: #1e293b;
+            --sombra-suave: 0 4px 6px rgba(0,0,0,0.3);
+            --sombra-media: 0 10px 15px rgba(0,0,0,0.4);
+            --sombra-fuerte: 0 20px 25px rgba(0,0,0,0.5);
+        }
+
+        /* Reset y estilos base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 100px;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--color-fondo);
+            color: var(--color-texto);
+            line-height: 1.7;
+            font-size: 16px;
+            transition: var(--transition);
+            overflow-x: hidden;
+        }
+
+        .contenedor {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Encabezado */
+        .encabezado {
+            background-color: var(--color-blanco);
+            box-shadow: var(--sombra-suave);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 1rem 0;
+        }
+
+        .encabezado .contenedor {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .logo-icono {
+            font-size: 2rem;
+            color: var(--color-primario);
+        }
+
+        .logo-texto {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--color-texto);
+            background: linear-gradient(90deg, var(--color-primario), var(--color-secundario));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .navegacion {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .boton-volver {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background: linear-gradient(135deg, var(--color-primario), var(--color-secundario));
+            color: var(--color-blanco);
+            text-decoration: none;
+            border-radius: var(--border-radius-pequeno);
+            font-weight: 600;
+            transition: var(--transition);
+            white-space: nowrap;
+        }
+
+        .boton-volver:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--sombra-media);
+        }
+
+        .boton-modo-oscuro {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+            padding: 10px;
+            border-radius: 50%;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 48px;
+            height: 48px;
+        }
+
+        .boton-modo-oscuro:hover {
+            background-color: var(--color-fondo-terciario);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--color-primario) 0%, var(--color-secundario) 100%);
+            color: var(--color-blanco);
+            padding: 80px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 40px;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23ffffff' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E");
+            opacity: 0.3;
+        }
+
+        .hero-contenido {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            font-weight: 800;
+            line-height: 1.2;
+        }
+
+        .hero-subtitulo {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+            font-weight: 300;
+        }
+
+        .hero-destacado {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 12px 24px;
+            border-radius: var(--border-radius-pequeno);
+            backdrop-filter: blur(10px);
+            margin-top: 2rem;
+        }
+
+        /* Tabla de contenidos */
+        .indice-contenidos {
+            background-color: var(--color-blanco);
+            padding: 60px 0;
+            border-radius: var(--border-radius);
+            margin-bottom: 60px;
+            box-shadow: var(--sombra-suave);
+        }
+
+        .indice-contenidos h2 {
+            text-align: center;
+            color: var(--color-primario);
+            margin-bottom: 40px;
+            font-size: 2.5rem;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .indice-contenidos h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 25%;
+            width: 50%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--color-primario), var(--color-secundario));
+            border-radius: 2px;
+        }
+
+        .indice-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .item-indice {
+            background: linear-gradient(145deg, var(--color-fondo-secundario), var(--color-blanco));
+            padding: 30px;
+            border-radius: var(--border-radius);
+            border-left: 5px solid var(--color-primario);
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .item-indice:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--sombra-media);
+            border-left-color: var(--color-secundario);
+        }
+
+        .item-indice::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.1), rgba(124, 58, 237, 0.1));
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .item-indice:hover::before {
+            opacity: 1;
+        }
+
+        .numero-indice {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--color-primario);
+            opacity: 0.3;
+            margin-bottom: 10px;
+            line-height: 1;
+        }
+
+        .titulo-indice {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--color-texto);
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .descripcion-indice {
+            color: var(--color-texto-secundario);
+            font-size: 1rem;
+            line-height: 1.6;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Contenido principal */
+        .contenido-principal {
+            padding: 40px 0;
+        }
+
+        .seccion-contenido {
+            background-color: var(--color-blanco);
+            margin-bottom: 60px;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--sombra-suave);
+            transition: var(--transition);
+        }
+
+        .seccion-contenido:hover {
+            box-shadow: var(--sombra-media);
+        }
+
+        .encabezado-seccion {
+            background: linear-gradient(135deg, var(--color-primario), var(--color-secundario));
+            color: var(--color-blanco);
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .encabezado-seccion::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: movimiento-fondo 60s linear infinite;
+        }
+
+        @keyframes movimiento-fondo {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .icono-seccion {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+            display: inline-block;
+            animation: flotar 3s ease-in-out infinite;
+        }
+
+        @keyframes flotar {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .encabezado-seccion h2 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .descripcion-seccion {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+        }
+
+        .cuerpo-seccion {
+            padding: 50px;
+        }
+
+        .cuerpo-seccion h3 {
+            color: var(--color-primario);
+            font-size: 2rem;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid var(--color-primario);
+            display: inline-block;
+        }
+
+        .cuerpo-seccion h4 {
+            color: var(--color-primario);
+            font-size: 1.5rem;
+            margin-top: 35px;
+            margin-bottom: 20px;
+            position: relative;
+            padding-left: 20px;
+        }
+
+        .cuerpo-seccion h4::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 8px;
+            height: 8px;
+            background-color: var(--color-primario);
+            border-radius: 50%;
+        }
+
+        .cuerpo-seccion p {
+            margin-bottom: 25px;
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+
+        .cuerpo-seccion ul, .cuerpo-seccion ol {
+            margin-left: 30px;
+            margin-bottom: 30px;
+        }
+
+        .cuerpo-seccion li {
+            margin-bottom: 15px;
+            line-height: 1.8;
+            position: relative;
+            padding-left: 10px;
+        }
+
+        .cuerpo-seccion li::before {
+            content: '•';
+            color: var(--color-primario);
+            font-weight: bold;
+            position: absolute;
+            left: -15px;
+        }
+
+        /* Componentes especiales */
+        .contenedor-destacado {
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.05), rgba(124, 58, 237, 0.05));
+            border-left: 5px solid var(--color-primario);
+            padding: 30px;
+            margin: 40px 0;
+            border-radius: var(--border-radius-pequeno);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contenedor-destacado::before {
+            content: '💡';
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 3rem;
+            opacity: 0.1;
+        }
+
+        .contenedor-destacado.advertencia {
+            background: linear-gradient(135deg, rgba(217, 119, 6, 0.05), rgba(220, 38, 38, 0.05));
+            border-left-color: var(--color-advertencia);
+        }
+
+        .contenedor-destacado.advertencia::before {
+            content: '⚠️';
+        }
+
+        .contenedor-destacado.exito {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.05), rgba(5, 150, 105, 0.05));
+            border-left-color: var(--color-exito);
+        }
+
+        .contenedor-destacado.exito::before {
+            content: '✅';
+        }
+
+        .contenedor-destacado h4 {
+            color: var(--color-primario);
+            margin-top: 0;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        .contenedor-destacado.advertencia h4 {
+            color: var(--color-advertencia);
+        }
+
+        .contenedor-destacado.exito h4 {
+            color: var(--color-exito);
+        }
+
+        /* Contenedor de fórmula */
+        .contenedor-formula {
+            background-color: var(--color-fondo-secundario);
+            padding: 40px;
+            border-radius: var(--border-radius);
+            margin: 40px 0;
+            text-align: center;
+            box-shadow: var(--sombra-suave);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contenedor-formula::before {
+            content: 'f(x)';
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            font-size: 2rem;
+            opacity: 0.05;
+            font-family: 'Times New Roman', serif;
+            font-weight: bold;
+        }
+
+        .formula {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--color-primario);
+            margin: 25px 0;
+            font-family: 'Cambria Math', 'Times New Roman', serif;
+            padding: 20px;
+            background-color: var(--color-blanco);
+            border-radius: var(--border-radius-pequeno);
+            display: inline-block;
+            box-shadow: var(--sombra-suave);
+        }
+
+        .descripcion-formula {
+            font-size: 1.1rem;
+            color: var(--color-texto-secundario);
+            margin-top: 20px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Ejemplos */
+        .contenedor-ejemplo {
+            background-color: var(--color-blanco);
+            border: 3px solid var(--color-primario);
+            border-radius: var(--border-radius);
+            padding: 40px;
+            margin: 40px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .titulo-ejemplo {
+            background: linear-gradient(135deg, var(--color-primario), var(--color-secundario));
+            color: var(--color-blanco);
+            padding: 12px 25px;
+            border-radius: var(--border-radius-pequeno);
+            display: inline-block;
+            font-weight: 700;
+            margin-bottom: 30px;
+            font-size: 1.2rem;
+        }
+
+        .contenido-ejemplo {
+            padding: 20px 0;
+        }
+
+        .contenido-ejemplo .problema {
+            font-weight: 600;
+            color: var(--color-texto);
+            margin-bottom: 25px;
+            font-size: 1.2rem;
+            padding-left: 20px;
+            border-left: 4px solid var(--color-primario);
+            background-color: var(--color-fondo-secundario);
+            padding: 20px;
+            border-radius: var(--border-radius-pequeno);
+        }
+
+        .contenido-ejemplo .solucion {
+            margin-left: 20px;
+        }
+
+        .contenido-ejemplo .paso {
+            margin: 20px 0;
+            padding-left: 25px;
+            border-left: 4px solid var(--color-secundario);
+            position: relative;
+        }
+
+        .contenido-ejemplo .paso::before {
+            content: '→';
+            position: absolute;
+            left: -12px;
+            color: var(--color-secundario);
+            font-weight: bold;
+            background-color: var(--color-blanco);
+            padding: 0 5px;
+        }
+
+        /* Diagramas */
+        .contenedor-diagrama {
+            background-color: var(--color-fondo-terciario);
+            padding: 50px;
+            border-radius: var(--border-radius);
+            margin: 40px 0;
+            text-align: center;
+            position: relative;
+        }
+
+        .diagrama-placeholder {
+            background-color: var(--color-blanco);
+            border: 3px dashed var(--color-primario);
+            border-radius: var(--border-radius);
+            padding: 80px 40px;
+            margin: 30px 0;
+            font-size: 4rem;
+            color: var(--color-primario);
+            position: relative;
+            min-height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .descripcion-diagrama {
+            font-style: italic;
+            color: var(--color-texto-secundario);
+            margin-top: 20px;
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Puntos clave */
+        .puntos-clave {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin: 50px 0;
+        }
+
+        .punto-clave {
+            background: linear-gradient(135deg, var(--color-primario), var(--color-secundario));
+            color: var(--color-blanco);
+            padding: 35px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--sombra-media);
+            position: relative;
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .punto-clave:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--sombra-fuerte);
+        }
+
+        .punto-clave::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--color-acento), var(--color-exito));
+        }
+
+        .icono-punto-clave {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .punto-clave h4 {
+            color: var(--color-blanco);
+            margin: 0 0 15px 0;
+            font-size: 1.4rem;
+        }
+
+        .punto-clave p {
+            margin: 0;
+            opacity: 0.95;
+            line-height: 1.7;
+            font-size: 1.05rem;
+        }
+
+        /* Sección de práctica */
+        .seccion-practica {
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.03), rgba(124, 58, 237, 0.03));
+            padding: 60px 40px;
+            border-radius: var(--border-radius);
+            margin: 60px 0;
+            border: 2px solid var(--color-primario);
+        }
+
+        .seccion-practica h3 {
+            color: var(--color-primario);
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 40px;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .seccion-practica h3::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 25%;
+            width: 50%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--color-primario), var(--color-secundario));
+            border-radius: 2px;
+        }
+
+        .ejercicio {
+            background-color: var(--color-blanco);
+            padding: 30px;
+            border-radius: var(--border-radius);
+            margin-bottom: 25px;
+            border-left: 5px solid var(--color-primario);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ejercicio:hover {
+            transform: translateX(5px);
+            box-shadow: var(--sombra-media);
+        }
+
+        .numero-ejercicio {
+            color: var(--color-primario);
+            font-weight: bold;
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .numero-ejercicio::before {
+            content: '📝';
+        }
+
+        /* Experimento interactivo */
+        .experimento {
+            background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
+            border-radius: var(--border-radius);
+            padding: 40px;
+            margin: 50px 0;
+            border: 2px solid var(--color-primario-claro);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .modo-oscuro .experimento {
+            background: linear-gradient(135deg, #0c4a6e, #1e3a8a);
+        }
+
+        .titulo-experimento {
+            background-color: var(--color-primario);
+            color: var(--color-blanco);
+            padding: 15px 30px;
+            border-radius: var(--border-radius-pequeno);
+            display: inline-block;
+            font-weight: 700;
+            margin-bottom: 25px;
+            font-size: 1.4rem;
+        }
+
+        .contenido-experimento {
+            padding: 20px 0;
+        }
+
+        .paso-experimento {
+            background-color: var(--color-blanco);
+            padding: 25px;
+            border-radius: var(--border-radius-pequeno);
+            margin-bottom: 20px;
+            box-shadow: var(--sombra-suave);
+            border-left: 4px solid var(--color-acento);
+            position: relative;
+            counter-increment: paso;
+        }
+
+        .paso-experimento::before {
+            content: counter(paso);
+            position: absolute;
+            left: -15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: var(--color-acento);
+            color: var(--color-blanco);
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .materiales {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .material {
+            background-color: var(--color-fondo-secundario);
+            padding: 12px 20px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Pie de página */
+        .pie-pagina {
+            background-color: var(--color-fondo-terciario);
+            color: var(--color-texto);
+            padding: 60px 0 30px;
+            margin-top: 80px;
+            text-align: center;
+        }
+
+        .contenido-pie {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .pie-pagina h3 {
+            color: var(--color-primario);
+            margin-bottom: 30px;
+            font-size: 2rem;
+        }
+
+        .derechos-autor {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid var(--color-texto-secundario);
+            color: var(--color-texto-secundario);
+            font-size: 0.9rem;
+        }
+
+        /* Botón scroll to top */
+        .boton-scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, var(--color-primario), var(--color-secundario));
+            color: var(--color-blanco);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            box-shadow: var(--sombra-media);
+            font-size: 1.8rem;
+            z-index: 999;
+            border: none;
+        }
+
+        .boton-scroll-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .boton-scroll-top:hover {
+            transform: translateY(-5px) scale(1.1);
+        }
+
+        /* Tarjetas de curiosidad */
+        .curiosidades {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin: 50px 0;
+        }
+
+        .curiosidad {
+            background-color: var(--color-blanco);
+            padding: 30px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--sombra-suave);
+            border: 2px solid transparent;
+            background-clip: padding-box;
+            position: relative;
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .curiosidad:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--sombra-media);
+        }
+
+        .curiosidad::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border-radius: var(--border-radius);
+            padding: 2px;
+            background: linear-gradient(135deg, var(--color-primario), var(--color-secundario), var(--color-acento));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .curiosidad:hover::before {
+            opacity: 1;
+        }
+
+        .icono-curiosidad {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            display: inline-block;
+            animation: girar 20s linear infinite;
+        }
+
+        @keyframes girar {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .curiosidad h4 {
+            color: var(--color-primario);
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        /* Barras de progreso interactivas */
+        .contenedor-progreso {
+            margin: 30px 0;
+        }
+
+        .etiqueta-progreso {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .barra-progreso {
+            height: 10px;
+            background-color: var(--color-fondo-terciario);
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .progreso {
+            height: 100%;
+            background: linear-gradient(90deg, var(--color-primario), var(--color-secundario));
+            border-radius: 5px;
+            transition: width 1.5s ease-in-out;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero-subtitulo {
+                font-size: 1.2rem;
+            }
+            
+            .encabezado-seccion {
+                padding: 30px 20px;
+            }
+            
+            .encabezado-seccion h2 {
+                font-size: 2rem;
+            }
+            
+            .cuerpo-seccion {
+                padding: 30px 20px;
+            }
+            
+            .cuerpo-seccion h3 {
+                font-size: 1.8rem;
+            }
+            
+            .encabezado .contenedor {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .navegacion {
+                width: 100%;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+            
+            .indice-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .puntos-clave, .curiosidades {
+                grid-template-columns: 1fr;
+            }
+            
+            .formula {
+                font-size: 1.8rem;
+                padding: 15px;
+            }
+            
+            .contenedor-diagrama {
+                padding: 30px 20px;
+            }
+            
+            .diagrama-placeholder {
+                padding: 40px 20px;
+                font-size: 3rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .contenedor {
+                padding: 0 15px;
+            }
+            
+            .boton-volver, .boton-modo-oscuro {
+                padding: 8px 15px;
+                font-size: 0.9rem;
+            }
+            
+            .experimento {
+                padding: 25px 15px;
+            }
+        }
+
+        /* Animaciones de entrada */
+        @keyframes entradaDesdeAbajo {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animacion-entrada {
+            animation: entradaDesdeAbajo 0.6s ease-out forwards;
+        }
+
+        .retraso-1 { animation-delay: 0.1s; }
+        .retraso-2 { animation-delay: 0.2s; }
+        .retraso-3 { animation-delay: 0.3s; }
+        .retraso-4 { animation-delay: 0.4s; }
+        .retraso-5 { animation-delay: 0.5s; }
+    </style>
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/assets/site-shell.css">
+  <meta name="site-route" content="/guias-estudio/fisica-segundaria/optica">
+  <meta name="site-category" content="Física">
+  <meta name="site-label" content="Optica">
+</head>
+<body>
+    <!-- Encabezado -->
+    <header class="encabezado">
+        <div class="contenedor">
+            <a href="/" class="logo">
+                <span class="logo-icono">👨🏽‍🏫</span>
+                <span class="logo-texto">Carlos Martínez</span>
+            </a>
+            <nav class="navegacion">
+                <a href="fisica-secundaria.html" class="boton-volver">
+                    ← Volver a Física
+                </a>
+                <button class="boton-modo-oscuro" id="botonModoOscuro" aria-label="Cambiar modo oscuro/claro">
+                    🌙
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Sección Hero -->
+    <section class="hero">
+        <div class="hero-contenido">
+            <h1 class="animacion-entrada">💡 Óptica</h1>
+            <p class="hero-subtitulo animacion-entrada retraso-1">La ciencia que ilumina nuestro entendimiento del universo</p>
+            <div class="hero-destacado animacion-entrada retraso-2">
+                <span>🎯 Nivel: Secundaria</span>
+                <span>⏱️ Tiempo estimado: 4-6 horas</span>
+                <span>📊 Complejidad: Media</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tabla de Contenidos -->
+    <section class="indice-contenidos">
+        <div class="contenedor">
+            <h2>📚 Contenido de la Guía</h2>
+            <p style="text-align: center; margin-bottom: 30px; color: var(--color-texto-secundario); max-width: 800px; margin-left: auto; margin-right: auto;">
+                Explora cada sección haciendo clic en las tarjetas. Esta guía sigue un enfoque pedagógico progresivo.
+            </p>
+            
+            <div class="indice-grid">
+                <div class="item-indice animacion-entrada retraso-1" onclick="scrollToSection('introduccion')">
+                    <div class="numero-indice">01</div>
+                    <div class="titulo-indice">Introducción a la Óptica</div>
+                    <div class="descripcion-indice">Conceptos básicos, naturaleza de la luz y principios fundamentales</div>
+                </div>
+                
+                <div class="item-indice animacion-entrada retraso-2" onclick="scrollToSection('reflexion')">
+                    <div class="numero-indice">02</div>
+                    <div class="titulo-indice">Reflexión de la Luz</div>
+                    <div class="descripcion-indice">Leyes de la reflexión, tipos de reflexión y aplicaciones prácticas</div>
+                </div>
+                
+                <div class="item-indice animacion-entrada retraso-3" onclick="scrollToSection('refraccion')">
+                    <div class="numero-indice">03</div>
+                    <div class="titulo-indice">Refracción de la Luz</div>
+                    <div class="descripcion-indice">Ley de Snell, índice de refracción y fenómenos relacionados</div>
+                </div>
+                
+                <div class="item-indice animacion-entrada retraso-4" onclick="scrollToSection('espejos')">
+                    <div class="numero-indice">04</div>
+                    <div class="titulo-indice">Espejos</div>
+                    <div class="descripcion-indice">Espejos planos y esféricos, formación de imágenes y ecuaciones</div>
+                </div>
+                
+                <div class="item-indice animacion-entrada retraso-5" onclick="scrollToSection('lentes')">
+                    <div class="numero-indice">05</div>
+                    <div class="titulo-indice">Lentes</div>
+                    <div class="descripcion-indice">Lentes convergentes y divergentes, poder dióptrico y aplicaciones</div>
+                </div>
+                
+                <div class="item-indice animacion-entrada retraso-1" onclick="scrollToSection('experimentos')">
+                    <div class="numero-indice">06</div>
+                    <div class="titulo-indice">Experimentos y Práctica</div>
+                    <div class="descripcion-indice">Actividades prácticas, curiosidades y ejercicios interactivos</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contenido Principal -->
+    <main class="contenido-principal">
+        <div class="contenedor">
+            
+            <!-- Introducción -->
+            <section class="seccion-contenido" id="introduccion">
+                <div class="encabezado-seccion">
+                    <div class="icono-seccion">🌟</div>
+                    <h2>Introducción a la Óptica</h2>
+                    <p class="descripcion-seccion">La óptica es la rama de la física que estudia la luz, sus propiedades, comportamiento e interacciones con la materia.</p>
+                </div>
+                
+                <div class="cuerpo-seccion">
+                    <h3>¿Qué es la luz?</h3>
+                    <p>La luz es una forma de energía electromagnética que se propaga mediante ondas y que puede ser percibida por el ojo humano. Tiene un comportamiento dual: se manifiesta tanto como onda como partícula (fotón).</p>
+                    
+                    <div class="contenedor-destacado">
+                        <h4>💡 Dato Interesante</h4>
+                        <p>El ojo humano solo puede percibir una pequeña fracción del espectro electromagnético, llamada "luz visible", que va desde aproximadamente 380 nm (violeta) hasta 750 nm (rojo).</p>
+                    </div>
+                    
+                    <h4>Propiedades Fundamentales de la Luz</h4>
+                    <ul>
+                        <li><strong>Propagación rectilínea:</strong> En medios homogéneos, la luz se propaga en línea recta.</li>
+                        <li><strong>Reflexión:</strong> Cambio de dirección cuando la luz encuentra una superficie.</li>
+                        <li><strong>Refracción:</strong> Cambio de dirección al pasar de un medio a otro.</li>
+                        <li><strong>Dispersión:</strong> Separación de la luz en sus colores componentes.</li>
+                        <li><strong>Difracción:</strong> Capacidad de rodear obstáculos.</li>
+                    </ul>
+                    
+                    <div class="contenedor-progreso">
+                        <div class="etiqueta-progreso">
+                            <span>Velocidad de la luz en diferentes medios</span>
+                            <span id="velocidadValor">100%</span>
+                        </div>
+                        <div class="barra-progreso">
+                            <div class="progreso" id="barraVelocidad" style="width: 100%"></div>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin-top: 5px; font-size: 0.9rem; color: var(--color-texto-secundario);">
+                            <span>Vacío: 300,000 km/s</span>
+                            <span>Agua: 225,000 km/s</span>
+                            <span>Vidrio: 200,000 km/s</span>
+                            <span>Diamante: 124,000 km/s</span>
+                        </div>
+                    </div>
+                    
+                    <div class="puntos-clave">
+                        <div class="punto-clave">
+                            <div class="icono-punto-clave">⚡</div>
+                            <h4>Velocidad de la Luz</h4>
+                            <p>En el vacío: c = 299,792,458 m/s (aproximadamente 300,000 km/s). Es la velocidad máxima posible en el universo.</p>
+                        </div>
+                        
+                        <div class="punto-clave">
+                            <div class="icono-punto-clave">🌍</div>
+                            <h4>Aplicaciones Cotidianas</h4>
+                            <p>Desde gafas y microscopios hasta fibra óptica y láseres, la óptica está presente en nuestra vida diaria.</p>
+                        </div>
+                        
+                        <div class="punto-clave">
+                            <div class="icono-punto-clave">🔬</div>
+                            <h4>Importancia Científica</h4>
+                            <p>Permite estudiar objetos celestes distantes, observar microorganismos y desarrollar tecnologías médicas.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Reflexión -->
+            <section class="seccion-contenido" id="reflexion">
+                <div class="encabezado-seccion">
+                    <div class="icono-seccion">🪞</div>
+                    <h2>Reflexión de la Luz</h2>
+                    <p class="descripcion-seccion">Fenómeno por el cual un rayo de luz cambia de dirección al incidir sobre una superficie.</p>
+                </div>
+                
+                <div class="cuerpo-seccion">
+                    <h3>Leyes de la Reflexión</h3>
+                    <p>La reflexión de la luz sigue dos leyes fundamentales establecidas desde la antigüedad:</p>
+                    
+                    <div class="contenedor-destacado">
+                        <h4>📐 Leyes de la Reflexión</h4>
+                        <ol>
+                            <li><strong>Primera Ley:</strong> El rayo incidente, la normal (línea perpendicular a la superficie) y el rayo reflejado se encuentran en un mismo plano.</li>
+                            <li><strong>Segunda Ley:</strong> El ángulo de incidencia (θᵢ) es igual al ángulo de reflexión (θᵣ).</li>
+                        </ol>
+                    </div>
+                    
+                    <div class="contenedor-formula">
+                        <div class="formula">θᵢ = θᵣ</div>
+                        <div class="descripcion-formula">
+                            Donde:<br>
+                            <strong>θᵢ</strong> = Ángulo entre el rayo incidente y la normal<br>
+                            <strong>θᵣ</strong> = Ángulo entre el rayo reflejado y la normal
+                        </div>
+                    </div>
+                    
+                    <h4>Tipos de Reflexión</h4>
+                    
+                    <div class="contenedor-diagrama">
+                        <div class="diagrama-placeholder">
+                            <div>🪞 Reflexión Especular</div>
+                            <div style="font-size: 2rem;">→→→ →→→</div>
+                            <div style="font-size: 1.5rem; margin-top: 20px;">Superficie lisa y pulida</div>
+                        </div>
+                        <div class="descripcion-diagrama">
+                            En la reflexión especular (regular), los rayos paralelos incidentes se reflejan también de forma paralela, formando imágenes nítidas. Ejemplo: espejos.
+                        </div>
+                    </div>
+                    
+                    <div class="contenedor-diagrama">
+                        <div class="diagrama-placeholder">
+                            <div>🌫️ Reflexión Difusa</div>
+                            <div style="font-size: 2rem;">→→→ ⇶⇶⇶</div>
+                            <div style="font-size: 1.5rem; margin-top: 20px;">Superficie rugosa</div>
+                        </div>
+                        <div class="descripcion-diagrama">
+                            En la reflexión difusa (irregular), los rayos paralelos incidentes se reflejan en múltiples direcciones debido a las irregularidades de la superficie. Esto nos permite ver los objetos desde cualquier ángulo.
+                        </div>
+                    </div>
+                    
+                    <div class="contenedor-ejemplo">
+                        <div class="titulo-ejemplo">📝 Ejemplo Práctico 1</div>
+                        <div class="contenido-ejemplo">
+                            <div class="problema">
+                                Un rayo de luz incide sobre un espejo plano formando un ángulo de 40° con la superficie. Calcula el ángulo de reflexión.
+                            </div>
+                            <div class="solucion">
+                                <div class="paso">
+                                    <strong>Paso 1:</strong> Identificar los datos<br>
+                                    Ángulo con la superficie: 40°<br>
+                                    Recordar: El ángulo se mide respecto a la normal
+                                </div>
+                                <div class="paso">
+                                    <strong>Paso 2:</strong> Calcular el ángulo de incidencia<br>
+                                    Si el rayo forma 40° con la superficie, entonces forma (90° - 40°) = 50° con la normal.<br>
+                                    Por lo tanto: θᵢ = 50°
+                                </div>
+                                <div class="paso">
+                                    <strong>Paso 3:</strong> Aplicar la ley de reflexión<br>
+                                    θᵢ = θᵣ<br>
+                                    θᵣ = 50°
+                                </div>
+                                <div class="paso">
+                                    <strong>Respuesta:</strong> El ángulo de reflexión es de 50° respecto a la normal.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="curiosidades">
+                        <div class="curiosidad">
+                            <div class="icono-curiosidad">🚗</div>
+                            <h4>Espejos Retrovisores</h4>
+                            <p>Los espejos retrovisores nocturnos tienen una palanquita que cambia el ángulo del espejo para reducir el deslumbramiento de los faros de otros vehículos.</p>
+                        </div>
+                        
+                        <div class="curiosidad">
+                            <div class="icono-curiosidad">🎭</div>
+                            <h4>Espejos de Teatro</h4>
+                            <p>En los camerinos de teatro se usan espejos rodeados de bombillas que proporcionan una iluminación uniforme, evitando sombras y mostrando cómo se verá bajo las luces del escenario.</p>
+                        </div>
+                        
+                        <div class="curiosidad">
+                            <div class="icono-curiosidad">🏙️</div>
+                            <h4>Rascacielos Espejados</h4>
+                            <p>Algunos edificios modernos con fachadas completamente espejadas pueden causar problemas al reflejar intensamente la luz solar hacia calles y edificios vecinos.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Refracción -->
+            <section class="seccion-contenido" id="refraccion">
+                <div class="encabezado-seccion">
+                    <div class="icono-seccion">🌊</div>
+                    <h2>Refracción de la Luz</h2>
+                    <p class="descripcion-seccion">Cambio de dirección de la luz al pasar de un medio a otro con diferente densidad óptica.</p>
+                </div>
+                
+                <div class="cuerpo-seccion">
+                    <h3>Índice de Refracción</h3>
+                    <p>El <strong>índice de refracción (n)</strong> es una medida de cuánto se reduce la velocidad de la luz en un medio respecto al vacío.</p>
+                    
+                    <div class="contenedor-formula">
+                        <div class="formula">n = c / v</div>
+                        <div class="descripcion-formula">
+                            Donde:<br>
+                            <strong>n</strong> = Índice de refracción (adimensional)<br>
+                            <strong>c</strong> = Velocidad de la luz en el vacío (3 × 10⁸ m/s)<br>
+                            <strong>v</strong> = Velocidad de la luz en el medio
+                        </div>
+                    </div>
+                    
+                    <div class="contenedor-destacado">
+                        <h4>📊 Índices de Refracción Comunes</h4>
+                        <ul>
+                            <li><strong>Vacío:</strong> n = 1.0000</li>
+                            <li><strong>Aire:</strong> n ≈ 1.0003 (normalmente aproximamos a 1)</li>
+                            <li><strong>Agua:</strong> n ≈ 1.33</li>
+                            <li><strong>Vidrio común:</strong> n ≈ 1.50 - 1.60</li>
+                            <li><strong>Diamante:</strong> n ≈ 2.42</li>
+                            <li><strong>Glicerina:</strong> n ≈ 1.47</li>
+                        </ul>
+                    </div>
+                    
+                    <h4>Ley de Snell</h4>
+                    <p>Formulada por Willebrord Snell en 1621, describe la relación entre los ángulos de incidencia y refracción:</p>
+                    
+                    <div class="contenedor-formula">
+                        <div class="formula">n₁ · sen(θ₁) = n₂ · sen(θ₂)</div>
+                        <div class="descripcion-formula">
+                            Donde:<br>
+                            <strong>n₁, n₂</strong> = Índices de refracción de los medios 1 y 2<br>
+                            <strong>θ₁</strong> = Ángulo de incidencia (respecto a la normal)<br>
+                            <strong>θ₂</strong> = Ángulo de refracción (respecto a la normal)
+                        </div>
+                    </div>
+                    
+                    <div class="contenedor-destacado advertencia">
+                        <h4>⚠️ Regla Mnemotécnica</h4>
+                        <p><strong>De menos a más (n₁ < n₂):</strong> El rayo se acerca a la normal (θ₂ < θ₁).<br>
+                        <strong>De más a menos (n₁ > n₂):</strong> El rayo se aleja de la normal (θ₂ > θ₁).</p>
+                    </div>
+                    
+                    <div class="contenedor-ejemplo">
+                        <div class="titulo-ejemplo">📝 Ejemplo Práctico 2</div>
+                        <div class="contenido-ejemplo">
+                            <div class="problema">
+                                Un rayo de luz pasa del aire (n=1.00) al agua (n=1.33) con un ángulo de incidencia de 30°. Calcula el ángulo de refracción.
+                            </div>
+                            <div class="solucion">
+                                <div class="paso">
+                                    <strong>Paso 1:</strong> Identificar datos<br>
+                                    n₁ = 1.00 (aire)<br>
+                                    n₂ = 1.33 (agua)<br>
+                                    θ₁ = 30°<br>
+                                    sen(30°) = 0.5
+                                </div>
+                                <div class="paso">
+                                    <strong>Paso 2:</strong> Aplicar la Ley de Snell<br>
+                                    n₁ · sen(θ₁) = n₂ · sen(θ₂)<br>
+                                    1.00 · 0.5 = 1.33 · sen(θ₂)<br>
+                                    0.5 = 1.33 · sen(θ₂)
+                                </div>
+                                <div class="paso">
+                                    <strong>Paso 3:</strong> Despejar sen(θ₂)<br>
+                                    sen(θ₂) = 0.5 / 1.33 ≈ 0.376
+                                </div>
+                                <div class="paso">
+                                    <strong>Paso 4:</strong> Calcular θ₂<br>
+                                    θ₂ = arcsen(0.376) ≈ 22.1°
+                                </div>
+                                <div class="paso">
+                                    <strong>Respuesta:</strong> El ángulo de refracción es aproximadamente 22.1°. Nota cómo el rayo se acerca a la normal al pasar a un medio más denso.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h4>Reflexión Total Interna</h4>
+                    <p>Cuando la luz pasa de un medio más denso a uno menos denso (n₁ > n₂) y el ángulo de incidencia supera un valor crítico (θc), toda la luz se refleja en lugar de refractarse.</p>
+                    
+                    <div class="contenedor-formula">
+                        <div class="formula">sen(θc) = n₂ / n₁</div>
+                        <div class="descripcion-formula">
+                            Donde:<br>
+                            <strong>θc</strong> = Ángulo crítico para reflexión total interna<br>
+                            <strong>n₁</strong> = Índice del medio más denso (incidente)<br>
+                            <strong>n₂</strong> = Índice del medio menos denso
+                        </div>
+                    </div>
+                    
+                    <div class="experimento">
+                        <div class="titulo-experimento">🧪 Experimento: El Lápiz Roto</div>
+                        <div class="contenido-experimento">
+                            <div style="counter-reset: paso;">
+                                <div class="paso-experimento">
+                                    <strong>Materiales necesarios:</strong>
+                                    <div class="materiales">
+                                        <div class="material">🥛 Vaso transparente</div>
+                                        <div class="material">✏️ Lápiz o pajita</div>
+                                        <div class="material">💧 Agua</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="paso-experimento">
+                                    <strong>Procedimiento:</strong><br>
+                                    1. Llena 3/4 del vaso con agua.<br>
+                                    2. Coloca el lápiz o pajita dentro del vaso, inclinándolo.<br>
+                                    3. Observa desde diferentes ángulos.
+                                </div>
+                                
+                                <div class="paso-experimento">
+                                    <strong>¿Qué observarás?</strong><br>
+                                    El lápiz parecerá quebrado en la superficie del agua. La parte sumergida aparecerá desplazada.
+                                </div>
+                                
+                                <div class="paso-experimento">
+                                    <strong>Explicación científica:</strong><br>
+                                    La luz que proviene del lápiz sumergido se refracta al pasar del agua al aire. Tu cerebro interpreta que la luz viaja en línea recta, por lo que percibe el lápiz en una posición diferente a la real.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="contenedor-destacado exito">
+                        <h4>✅ Aplicaciones de la Reflexión Total Interna</h4>
+                        <ul>
+                            <li><strong>Fibra óptica:</strong> Transmisión de datos a larga distancia con muy poca pérdida.</li>
+                            <li><strong>Prismáticos y telescopios:</strong> Uso de prismas para enderezar la imagen.</li>
+                            <li><strong>Diamantes:</strong> Su alto índice de refracción (n=2.42) causa múltiples reflexiones internas, creando su característico brillo.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Espejos -->
+            <section class="seccion-contenido" id="espejos">
+                <div class="encabezado-seccion">
+                    <div class="icono-seccion">🔍</div>
+                    <h2>Espejos</h2>
+                    <p class="descripcion-seccion">Superficies pulidas que reflejan la luz formando imágenes virtuales o reales.</p>
+                </div>
+                
+                <div class="cuerpo-seccion">
+                    <h3>Tipos de Espejos</h3>
+                    
+                    <div class="puntos-clave">
+                        <div class="punto-clave">
+                            <div class="icono-punto-clave">🪞</div>
+                            <h4>Espejos Planos</h4>
+                            <p>Superficie plana que produce imágenes virtuales, derechas y del mismo tamaño que el objeto. La distancia objeto-espejo es igual a la distancia imagen-espejo.</p>
+                        </div>
+                        
+                        <div class="punto-clave">
+                            <div class="icono-punto-clave">👁️</div>
+                            <h4>Espejos Cóncavos</h4>
+                            <p>Superficie curva hacia dentro. Pueden formar imágenes reales o virtuales, invertidas o derechas, dependiendo de la posición del objeto.</p>
+                        </div>
+                        
+                        <div class="punto-clave">
+                            <div class="icono-punto-clave">🚗</div>
+                            <h4>Espejos Convexos</h4>
+                            <p>Superficie curva hacia fuera. Siempre forman imágenes virtuales, derechas y más pequeñas que el objeto. Usados en espejos retrovisores.</p>
+                        </div>
+                    </div>
+                    
+                    <h4>Elementos de un Espejo Esférico</h4>
+                    <ul>
+                        <li><strong>Centro de curvatura (C):</strong> Centro de la esfera de la que proviene el espejo.</li>
+                        <li><strong>Radio de curvatura (R):</strong> Distancia desde el vértice al centro de curvatura.</li>
+                        <li><strong>Vértice (V):</strong> Punto medio del espejo.</li>
+                        <li><strong>Eje principal:</strong> Línea que une el vértice con el centro de curvatura.</li>
+                        <li><strong>Foco (F):</strong> Punto donde convergen los rayos paralelos al eje principal (espejo cóncavo) o parecen divergir (espejo convexo).</li>
+                    </ul>
+                    
+                    <div class="contenedor-formula">
+                        <div class="formula">1/f = 1/p + 1/q</div>
+                        <div class="descripcion-formula">
+                            <strong>Ecuación de los espejos:</strong><br>
+                            <strong>f</strong> = Distancia focal (f = R/2)<br>
+                            <strong>p</strong> = Distancia objeto-espejo<br>
+                            <strong>q</strong> = Distancia imagen-espejo<br>
+                            <strong>Convención de signos:</strong> p positiva (objeto real), q positiva (imagen real), f positiva (espejo cóncavo), f negativa (espejo convexo)
+                        </div>
+                    </div>
+                    
+                    <div class="contenedor-destacado">
+                        <h4>🎯 Reglas para Trazar Rayos en Espejos Esféricos</h4>
+                        <ol>
+                            <li>Rayo paralelo al eje principal → Se refleja pasando por el foco (cóncavo) o como si viniera del foco (convexo).</li>
+                            <li>Rayo que pasa por el foco → Se refleja paralelo al eje principal.</li>
+                            <li>Rayo que pasa por el centro de curvatura → Se refleja sobre sí mismo.</li>
+                            <li>Rayo que incide en el vértice → Se refleja con el mismo ángulo respecto al eje principal.</li>
+                        </ol>
+                    </div>
+                    
+                    <div class="contenedor-ejemplo">
+                        <div class="titulo-ejemplo">📝 Ejemplo Práctico 3</div>
+                        <div class="contenido-ejemplo">
+                            <div class="problema">
+                                Un objeto se coloca a 30 cm de un espejo cóncavo cuya distancia focal es de 10 cm. Determina la posición y naturaleza de la imagen.
+                            </div>
+                            <div class="solucion">
+                                <div class="paso">
+                                    <strong>Paso 1:</strong> Identificar datos<br>
+                                    p = 30 cm (positivo porque es objeto real)<br>
+                                    f = 10 cm (positivo porque es espejo cóncavo)<br>
+                                    Ecuación: 1/f = 1/p + 1/q
+                                </div>
+                                <div class="paso">
+                                    <strong>Paso 2:</strong> Sustituir valores<br>
+                                    1/10 = 1/30 + 1/q<br>
+                                    1/q = 1/10 - 1/30 = 3/30 - 1/30 = 2/30 = 1/15
+                                </div>
+                                <div class="paso">
+                                    <strong>Paso 3:</strong> Calcular q<br>
+                                    1/q = 1/15 → q = 15 cm
+                                </div>
+                                <div class="paso">
+                                    <strong>Paso 4:</strong> Analizar resultados<br>
+                                    q = +15 cm → Imagen real (se forma del mismo lado que el objeto reflejado)<br>
+                                    Aumento: M = -q/p = -15/30 = -0.5 → Imagen invertida y reducida a la mitad
+                                </div>
+                                <div class="paso">
+                                    <strong>Respuesta:</strong> La imagen se forma a 15 cm del espejo, es real, invertida y de la mitad del tamaño del objeto.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="curiosidades">
+                        <div class="curiosidad">
+                            <div class="icono-curiosidad">🎪</div>
+                            <h4>Espejos de Feria</h4>
+                            <p>Los espejos deformantes de las ferias suelen ser cilíndricos o cónicos, no esféricos. Esto crea distorsiones diferentes según la orientación del espejo.</p>
+                        </div>
+                        
+                        <div class="curiosidad">
+                            <div class="icono-curiosidad">🚽</div>
+                            <h4>Espejos Retrovisores Nocturnos</h4>
+                            <p>Muchos espejos retrovisores tienen dos posiciones: diurna (reflexión normal) y nocturna (el espejo se inclina ligeramente para reflejar menos luz).</p>
+                        </div>
+                        
+                        <div class="curiosidad">
+                            <div class="icono-curiosidad">🏨</div>
+                            <h4>Espejos de Seguridad</h4>
+                            <p>En tiendas y estacionamientos se usan espejos convexos para ampliar el campo de visión y reducir puntos ciegos.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Lentes -->
+            <section class="seccion-contenido" id="lentes">
+                <div class="encabezado-seccion">
+                    <div class="icono-seccion">👓</div>
+                    <h2>Lentes</h2>
+                    <p class="descripcion-seccion">Dispositivos ópticos que refractan la luz para formar imágenes, corregir la visión o amplificar objetos.</p>
+                </div>
+                
+                <div class="cuerpo-seccion">
+                    <h3>Clasificación de Lentes</h3>
+                    
+                    <div class="contenedor-diagrama">
+                        <div class="diagrama-placeholder">
+                            <div>🔍 Lentes Convergentes</div>
+                            <div style="font-size: 2rem;">⏳ (Biconvexa)</div>
+                            <div style="font-size: 1.5rem; margin-top: 20px;">Más gruesas en el centro</div>
+                        </div>
+                        <div class="descripcion-diagrama">
+                            Las lentes convergentes (positivas) desvían los rayos de luz hacia el eje óptico. Pueden formar imágenes reales o virtuales dependiendo de la posición del objeto.
+                        </div>
+                    </div>
+                    
+                    <div class="contenedor-diagrama">
+                        <div class="diagrama-placeholder">
+                            <div>👁️ Lentes Divergentes</div>
+                            <div style="font-size: 2rem;">⌛ (Bicóncava)</div>
+                            <div style="font-size: 1.5rem; margin-top: 20px;">Más delgadas en el centro</div>
+                        </div>
+                        <div class="descripcion-diagrama">
+                            Las lentes divergentes (negativas) desvían los rayos de luz alejándolos del eje óptico. Siempre forman imágenes virtuales, derechas y más pequeñas.
+                        </div>
+                    </div>
+                    
+                    <div class="contenedor-formula">
+                        <div class="formula">1/f = (n - 1)(1/R₁ - 1/R₂)</div>
+                        <div class="descripcion-formula">
+                            <strong>Ecuación del fabricante de lentes:</strong><br>
+                            <strong>f</strong> = Distancia focal<br>
+                            <strong>n</strong> = Índice de refracción del material<br>
+                            <strong>R₁, R₂</strong> = Radios de curvatura de las superficies (positivos si convexos, negativos si cóncavos)
+                        </div>
+                    </div>
+                    
+                    <h4>Poder Dióptrico</h4>
+                    <p>El poder de una lente se mide en dioptrías (D), que es el inverso de la distancia focal en metros:</p>
+                    
+                    <div class="contenedor-formula">
+                        <div class="formula">P = 1/f</div>
+                        <div class="descripcion-formula">
+                            Donde:<br>
+                            <strong>P</strong> = Poder dióptrico (en dioptrías, D)<br>
+                            <strong>f</strong> = Distancia focal (en metros)<br>
+                            <strong>Convención:</strong> P positivo para lentes convergentes, P negativo para lentes divergentes
+                        </div>
+                    </div>
+                    
+                    <div class="contenedor-destacado">
+                        <h4>👁️ Corrección de Defectos Visuales</h4>
+                        <ul>
+                            <li><strong>Miopía:</strong> El ojo es "demasiado largo" o la córnea "demasiado curva". Se corrige con lentes divergentes (cóncavas).</li>
+                            <li><strong>Hipermetropía:</strong> El ojo es "demasiado corto" o la córnea "demasiado plana". Se corrige con lentes convergentes (convexas).</li>
+                            <li><strong>Astigmatismo:</strong> Curvatura irregular de la córnea. Se corrige con lentes cilíndricas.</li>
+                            <li><strong>Presbicia:</strong> Pérdida de elasticidad del cristalino con la edad. Se corrige con lentes convergentes para visión cercana.</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="experimento">
+                        <div class="titulo-experimento">🧪 Experimento: Lente de Agua Casera</div>
+                        <div class="contenido-experimento">
+                            <div style="counter-reset: paso;">
+                                <div class="paso-experimento">
+                                    <strong>Materiales necesarios:</strong>
+                                    <div class="materiales">
+                                        <div class="material">🥛 Botella plástica transparente</div>
+                                        <div class="material">💧 Agua</div>
+                                        <div class="material">📰 Periódico o libro</div>
+                                        <div class="material">📏 Regla (opcional)</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="paso-experimento">
+                                    <strong>Procedimiento:</strong><br>
+                                    1. Llena completamente una botella de plástico transparente con agua y ciérrala bien.<br>
+                                    2. Coloca la botella sobre un texto pequeño.<br>
+                                    3. Observa las letras a través de la botella, moviéndola hacia arriba y hacia abajo.
+                                </div>
+                                
+                                <div class="paso-experimento">
+                                    <strong>¿Qué observarás?</strong><br>
+                                    Las letras aparecerán agrandadas cuando la botella esté a cierta distancia del texto.
+                                </div>
+                                
+                                <div class="paso-experimento">
+                                    <strong>Explicación científica:</strong><br>
+                                    El agua dentro de la botella curva actúa como una lente convergente. La curvatura de la botella hace que la luz se refracte, creando una imagen virtual ampliada del objeto.
+                                </div>
+                                
+                                <div class="paso-experimento">
+                                    <strong>Variante científica:</strong><br>
+                                    Prueba con diferentes líquidos (agua con azúcar, aceite, alcohol). ¿Cambia el aumento? El índice de refracción diferente afectará la distancia focal de tu "lente".
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="seccion-practica">
+                        <h3>🧩 Desafíos de Aprendizaje</h3>
+                        
+                        <div class="ejercicio">
+                            <div class="numero-ejercicio">Desafío 1: El Misterio de la Piscina</div>
+                            <p><strong>Problema:</strong> Una piscina tiene 2 metros de profundidad real. Desde arriba, ¿qué profundidad aparente verá una persona? (n_agua = 1.33)</p>
+                            <p><strong>Pista:</strong> Usa la fórmula: profundidad aparente = profundidad real / n</p>
+                        </div>
+                        
+                        <div class="ejercicio">
+                            <div class="numero-ejercicio">Desafío 2: Corrección Visual</div>
+                            <p><strong>Problema:</strong> Una persona miope necesita lentes de -2.5 dioptrías. ¿Cuál es su distancia focal? ¿Qué tipo de lente necesita?</p>
+                            <p><strong>Pista:</strong> Recuerda que P = 1/f (con f en metros)</p>
+                        </div>
+                        
+                        <div class="ejercicio">
+                            <div class="numero-ejercicio">Desafío 3: Ángulo Crítico</div>
+                            <p><strong>Problema:</strong> Calcula el ángulo crítico para la reflexión total interna entre el vidrio (n=1.5) y el aire (n=1.0).</p>
+                            <p><strong>Pista:</strong> Usa la fórmula: sen(θc) = n₂/n₁</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Experimentos y Práctica -->
+            <section class="seccion-contenido" id="experimentos">
+                <div class="encabezado-seccion">
+                    <div class="icono-seccion">🧪</div>
+                    <h2>Experimentos y Práctica</h2>
+                    <p class="descripcion-seccion">Aprende haciendo: experimentos seguros para comprender los principios ópticos.</p>
+                </div>
+                
+                <div class="cuerpo-seccion">
+                    <h3>Experimentos Caseros</h3>
+                    
+                    <div class="experimento">
+                        <div class="titulo-experimento">🌈 Experimento: Prisma Casero con CD</div>
+                        <div class="contenido-experimento">
+                            <div style="counter-reset: paso;">
+                                <div class="paso-experimento">
+                                    <strong>Materiales necesarios:</strong>
+                                    <div class="materiales">
+                                        <div class="material">💿 CD o DVD viejo</div>
+                                        <div class="material">🔦 Linterna o luz solar</div>
+                                        <div class="material">🏠 Pared blanca o cartulina</div>
+                                        <div class="material">📐 Transportador (opcional)</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="paso-experimento">
+                                    <strong>Procedimiento:</strong><br>
+                                    1. En una habitación oscura, coloca el CD sobre una mesa con la cara reflectante hacia arriba.<br>
+                                    2. Dirige la luz de la linterna hacia el CD con un ángulo de aproximadamente 45°.<br>
+                                    3. Observa el reflejo en la pared blanca.
+                                </div>
+                                
+                                <div class="paso-experimento">
+                                    <strong>¿Qué observarás?</strong><br>
+                                    Verás un espectro de colores (arcoíris) proyectado en la pared.
+                                </div>
+                                
+                                <div class="paso-experimento">
+                                    <strong>Explicación científica:</strong><br>
+                                    Las pistas microscópicas del CD actúan como una red de difracción. La luz blanca se descompone en sus colores componentes porque cada longitud de onda se difracta en un ángulo ligeramente diferente.
+                                </div>
+                                
+                                <div class="paso-experimento">
+                                    <strong>Variante científica:</strong><br>
+                                    Prueba con diferentes ángulos de incidencia. ¿Cambia el patrón de colores? Mide los ángulos para diferentes colores usando un transportador.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="experimento">
+                        <div class="titulo-experimento">🔍 Experimento: Cámara Oscura Casera</div>
+                        <div class="contenido-experimento">
+                            <div style="counter-reset: paso;">
+                                <div class="paso-experimento">
+                                    <strong>Materiales necesarios:</strong>
+                                    <div class="materiales">
+                                        <div class="material">📦 Caja de zapatos con tapa</div>
+                                        <div class="material">📄 Papel vegetal o cebolla</div>
+                                        <div class="material">📌 Alfiler o aguja</div>
+                                        <div class="material">🔪 Cutter o tijeras</div>
+                                        <div class="material">🔲 Cinta adhesiva</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="paso-experimento">
+                                    <strong>Procedimiento:</strong><br>
+                                    1. Haz un pequeño agujero (2-3 mm) en el centro de un extremo de la caja con el alfiler.<br>
+                                    2. En el extremo opuesto, recorta un rectángulo y pega el papel vegetal para crear una pantalla.<br>
+                                    3. Cierra la caja y asegúrate de que no entre luz excepto por el agujero.<br>
+                                    4. Apunta el agujero hacia una ventana u objeto iluminado.
+                                </div>
+                                
+                                <div class="paso-experimento">
+                                    <strong>¿Qué observarás?</strong><br>
+                                    Verás una imagen invertida del exterior proyectada en la pantalla de papel.
+                                </div>
+                                
+                                <div class="paso-experimento">
+                                    <strong>Explicación científica:</strong><br>
+                                    Estás construyendo el principio básico de todas las cámaras fotográficas. La luz viaja en línea recta, por lo que los rayos de la parte superior del objeto llegan a la parte inferior de la pantalla, y viceversa, creando una imagen invertida.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h3>Curiosidades Ópticas</h3>
+                    
+                    <div class="curiosidades">
+                        <div class="curiosidad">
+                            <div class="icono-curiosidad">🌌</div>
+                            <h4>El Cielo Nocturno y las Estrellas</h4>
+                            <p>Las estrellas "titilan" porque la luz viaja a través de capas atmosféricas turbulentas con diferentes índices de refracción. Los planetas, al ser más cercanos, titilan menos.</p>
+                        </div>
+                        
+                        <div class="curiosidad">
+                            <div class="icono-curiosidad">🦋</div>
+                            <h4>Colores Estructurales</h4>
+                            <p>Los colores de las alas de mariposa y las plumas de pavo real no provienen de pigmentos, sino de estructuras microscópicas que interfieren con la luz. Estos colores cambian según el ángulo de visión.</p>
+                        </div>
+                        
+                        <div class="curiosidad">
+                            <div class="icono-curiosidad">🏜️</div>
+                            <h4>Espejismos en el Desierto</h4>
+                            <p>Los "espejismos" de agua en el desierto son causados por la refracción. El aire cerca de la arena caliente es menos denso, curvando la luz de manera que vemos una imagen del cielo como si fuera agua en el suelo.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contenedor-destacado exito">
+                        <h4>✅ Consejos para el Estudio de la Óptica</h4>
+                        <ol>
+                            <li><strong>Dibuja siempre los diagramas:</strong> Representar los rayos de luz te ayuda a visualizar los problemas.</li>
+                            <li><strong>Usa la convención de signos:</strong> Es crucial para resolver correctamente las ecuaciones.</li>
+                            <li><strong>Relaciona con experiencias cotidianas:</strong> Piensa en ejemplos reales (gafas, espejos, arcoíris).</li>
+                            <li><strong>Practica con problemas variados:</strong> Comienza con situaciones simples y aumenta la complejidad gradualmente.</li>
+                            <li><strong>Haz experimentos:</strong> La óptica es especialmente adecuada para experimentación casera segura.</li>
+                        </ol>
+                    </div>
+                    
+                    <h3>Resumen de Fórmulas Clave</h3>
+                    
+                    <div class="contenedor-formula">
+                        <div class="formula">n = c / v</div>
+                        <div class="descripcion-formula">Índice de refracción</div>
+                    </div>
+                    
+                    <div class="contenedor-formula">
+                        <div class="formula">n₁ · sen(θ₁) = n₂ · sen(θ₂)</div>
+                        <div class="descripcion-formula">Ley de Snell</div>
+                    </div>
+                    
+                    <div class="contenedor-formula">
+                        <div class="formula">sen(θc) = n₂ / n₁ (con n₁ > n₂)</div>
+                        <div class="descripcion-formula">Ángulo crítico para reflexión total interna</div>
+                    </div>
+                    
+                    <div class="contenedor-formula">
+                        <div class="formula">1/f = 1/p + 1/q</div>
+                        <div class="descripcion-formula">Ecuación de espejos y lentes delgadas</div>
+                    </div>
+                    
+                    <div class="contenedor-formula">
+                        <div class="formula">M = h'/h = -q/p</div>
+                        <div class="descripcion-formula">Aumento lineal</div>
+                    </div>
+                    
+                    <div class="contenedor-formula">
+                        <div class="formula">P = 1/f</div>
+                        <div class="descripcion-formula">Poder dióptrico (f en metros)</div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+    
+    <!-- Pie de página -->
+    <footer class="pie-pagina">
+        <div class="contenedor">
+            <div class="contenido-pie">
+                <h3>💡 ¡Sigue Explorando la Física!</h3>
+                <p style="margin-bottom: 30px; max-width: 600px; margin-left: auto; margin-right: auto;">
+                    La óptica es solo una de las fascinantes áreas de la física. Continúa tu aprendizaje explorando la mecánica, el electromagnetismo, la termodinámica y la física moderna.
+                </p>
+                
+                <div style="display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin-bottom: 40px;">
+                    <a href="fisica-secundaria.html" class="boton-volver" style="background: linear-gradient(135deg, var(--color-acento), var(--color-exito));">
+                        📚 Más Guías de Física
+                    </a>
+                    <button onclick="scrollToTop()" class="boton-volver" style="background: linear-gradient(135deg, var(--color-secundario), var(--color-primario));">
+                        ⬆️ Volver al Inicio
+                    </button>
+                </div>
+                
+                <div class="derechos-autor">
+                    <p>© 2023 Carlos Martínez - Recursos Educativos de Física para Secundaria</p>
+                    <p style="font-size: 0.8rem; margin-top: 10px;">Este material educativo puede ser usado libremente con fines didácticos. Se recomienda la supervisión de un adulto para los experimentos.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Botón para volver arriba -->
+    <button class="boton-scroll-top" id="botonScrollTop" onclick="scrollToTop()" aria-label="Volver arriba">
+        ↑
+    </button>
+    
+    <script>
+        // Cambio de modo oscuro/claro
+        const botonModoOscuro = document.getElementById('botonModoOscuro');
+        const body = document.body;
+        
+        // Verificar preferencia guardada
+        const modoOscuroGuardado = localStorage.getItem('modoOscuro') === 'true';
+        if (modoOscuroGuardado) {
+            body.classList.add('modo-oscuro');
+            botonModoOscuro.textContent = '☀️';
+        }
+        
+        botonModoOscuro.addEventListener('click', () => {
+            body.classList.toggle('modo-oscuro');
+            const esModoOscuro = body.classList.contains('modo-oscuro');
+            botonModoOscuro.textContent = esModoOscuro ? '☀️' : '🌙';
+            localStorage.setItem('modoOscuro', esModoOscuro);
+        });
+        
+        // Desplazamiento suave a secciones
+        function scrollToSection(sectionId) {
+            const section = document.getElementById(sectionId);
+            if (section) {
+                // Agregar efecto visual al elemento del índice
+                const itemsIndice = document.querySelectorAll('.item-indice');
+                itemsIndice.forEach(item => {
+                    item.style.transform = '';
+                    item.style.boxShadow = '';
+                });
+                
+                // Destacar el elemento clickeado
+                const itemClickeado = document.querySelector(`[onclick*="${sectionId}"]`);
+                if (itemClickeado) {
+                    itemClickeado.style.transform = 'translateY(-10px)';
+                    itemClickeado.style.boxShadow = 'var(--sombra-fuerte)';
+                    
+                    // Remover el efecto después de 1.5 segundos
+                    setTimeout(() => {
+                        itemClickeado.style.transform = '';
+                        itemClickeado.style.boxShadow = '';
+                    }, 1500);
+                }
+                
+                // Desplazar a la sección
+                section.scrollIntoView({ 
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+                
+                // Resaltar la sección
+                section.style.boxShadow = '0 0 0 3px var(--color-primario)';
+                setTimeout(() => {
+                    section.style.boxShadow = '';
+                }, 2000);
+            }
+        }
+        
+        // Botón para volver arriba
+        const botonScrollTop = document.getElementById('botonScrollTop');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 500) {
+                botonScrollTop.classList.add('visible');
+            } else {
+                botonScrollTop.classList.remove('visible');
+            }
+        });
+        
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+        
+        // Animaciones de entrada
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animacion-entrada');
+                }
+            });
+        }, observerOptions);
+        
+        // Observar elementos para animaciones
+        document.querySelectorAll('.seccion-contenido, .punto-clave, .curiosidad, .experimento').forEach(el => {
+            observer.observe(el);
+        });
+        
+        // Demostración interactiva: velocidad de la luz
+        const barraVelocidad = document.getElementById('barraVelocidad');
+        const velocidadValor = document.getElementById('velocidadValor');
+        const medios = [
+            { nombre: 'Vacío', velocidad: 300000, valor: 100 },
+            { nombre: 'Agua', velocidad: 225000, valor: 75 },
+            { nombre: 'Vidrio', velocidad: 200000, valor: 66.7 },
+            { nombre: 'Diamante', velocidad: 124000, valor: 41.3 }
+        ];
+        
+        let indiceMedio = 0;
+        
+        // Cambiar medio automáticamente cada 3 segundos
+        setInterval(() => {
+            indiceMedio = (indiceMedio + 1) % medios.length;
+            const medio = medios[indiceMedio];
+            
+            barraVelocidad.style.width = `${medio.valor}%`;
+            velocidadValor.textContent = `${medio.valor.toFixed(1)}%`;
+            
+            // Actualizar información del medio
+            velocidadValor.parentElement.querySelector('span:first-child').textContent = 
+                `Velocidad en ${medio.nombre.toLowerCase()}: ${(medio.velocidad/1000).toFixed(0)} km/s`;
+        }, 3000);
+        
+        // Inicializar ejemplos interactivos
+        function inicializarEjemplosInteractivos() {
+            // Aquí se pueden agregar más interacciones
+            console.log('Ejemplos interactivos inicializados');
+        }
+        
+        // Inicializar cuando el DOM esté listo
+        document.addEventListener('DOMContentLoaded', inicializarEjemplosInteractivos);
+        
+        // Efecto de partículas en el hero (simulado con CSS)
+        function crearEfectoParticulas() {
+            const hero = document.querySelector('.hero');
+            for (let i = 0; i < 20; i++) {
+                const particula = document.createElement('div');
+                particula.style.position = 'absolute';
+                particula.style.width = Math.random() * 5 + 2 + 'px';
+                particula.style.height = particula.style.width;
+                particula.style.backgroundColor = 'rgba(255, 255, 255, 0.5)';
+                particula.style.borderRadius = '50%';
+                particula.style.top = Math.random() * 100 + '%';
+                particula.style.left = Math.random() * 100 + '%';
+                particula.style.animation = `flotar ${Math.random() * 3 + 2}s ease-in-out infinite`;
+                particula.style.animationDelay = Math.random() * 5 + 's';
+                hero.appendChild(particula);
+            }
+        }
+        
+        // Crear efecto de partículas después de cargar la página
+        window.addEventListener('load', crearEfectoParticulas);
+        
+        // Mensaje de bienvenida
+        console.log('🌟 Guía de Óptica cargada correctamente');
+        console.log('👨🏽‍🏫 Profesor: Carlos Martínez');
+        console.log('🎯 Nivel: Secundaria');
+        console.log('💡 Recuerda: La práctica hace al maestro. ¡Experimenta!');
+    </script>
+
+  <script defer src="/assets/site-shell.js"></script>
+</body>
+</html>

@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NM Teens | Level Up Your English</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        'brand-neon': '#adff2f',
+                        'brand-purple': '#8b5cf6',
+                    },
+                    animation: {
+                        'float': 'subtle-float 6s ease-in-out infinite',
+                        'blob': 'blob 7s infinite',
+                        'spin-slow': 'spin 8s linear infinite',
+                    },
+                    keyframes: {
+                        'subtle-float': {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-15px)' },
+                        },
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .reveal-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+        .is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .text-glow {
+            text-shadow: 0 0 15px rgba(139, 92, 246, 0.5);
+        }
+        .gradient-text {
+            background: linear-gradient(to right, #8b5cf6, #ec4899, #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0f172a; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #475569; }
+    </style>
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/assets/site-shell.css">
+  <meta name="site-route" content="/cursos-disponibles/english-for-kids">
+  <meta name="site-category" content="Cursos">
+  <meta name="site-label" content="NM Teens — English for Kids &amp; Teens">
+</head>
+<body class="bg-[#0f172a] text-slate-200 overflow-x-hidden font-sans">
+
+    <!-- NAVIGATION -->
+    <nav class="fixed w-full z-50 transition-all duration-300 glass-card border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="font-extrabold text-2xl tracking-tighter text-white">
+                NM<span class="text-brand-purple">.TEENS</span>
+            </div>
+            <div class="hidden md:flex gap-8 text-xs font-bold uppercase tracking-widest text-slate-400">
+                <a href="#metodo" class="hover:text-white transition">Cómo mola</a>
+                <a href="#roadmap" class="hover:text-white transition">Roadmap</a>
+                <a href="/cursos-disponibles/course-english-for-business/student-dashboard" class="hover:text-white transition">Dashboard</a>
+            </div>
+            <a href="/cursos-disponibles/course-english-for-business/register" class="bg-brand-purple text-white px-6 py-2.5 rounded-full text-xs font-black tracking-widest hover:scale-105 transition shadow-lg shadow-purple-500/20">
+                JOIN THE SQUAD
+            </a>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden">
+        <!-- Blobs de fondo vibrantes -->
+        <div class="absolute top-0 right-0 -mr-20 -mt-20 w-[500px] h-[500px] bg-purple-600/20 rounded-full mix-blend-screen filter blur-3xl animate-blob"></div>
+        <div class="absolute bottom-0 left-0 -ml-20 -mb-20 w-[500px] h-[500px] bg-blue-600/20 rounded-full mix-blend-screen filter blur-3xl animate-blob animation-delay-2000"></div>
+
+        <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-12 items-center relative z-10">
+            <div class="space-y-8 reveal-on-scroll">
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-brand-neon text-[10px] font-black uppercase tracking-[0.2em] animate-float">
+                    <i class="fa-solid fa-gamepad"></i>
+                    Level Up Your Skills
+                </div>
+                <h1 class="text-6xl lg:text-8xl font-black leading-none text-white tracking-tighter">
+                    Aprende el <br>
+                    <span class="gradient-text">Inglés Real.</span>
+                </h1>
+                <p class="text-xl text-slate-400 max-w-lg leading-relaxed font-medium">
+                    Olvídate de los libros aburridos. Domina el inglés que usan tus streamers favoritos, entiende tus canciones y juega sin fronteras.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-5 pt-4">
+                    <a href="/cursos-disponibles/course-english-for-business/register" class="inline-flex justify-center items-center px-10 py-5 bg-white text-slate-900 rounded-2xl font-black text-lg hover:bg-brand-neon transition-all hover:scale-105 shadow-xl shadow-white/5 group">
+                        EMPEZAR LA AVENTURA
+                        <i class="fa-solid fa-bolt ml-2 group-hover:rotate-12"></i>
+                    </a>
+                    <a href="#roadmap" class="inline-flex justify-center items-center px-10 py-5 glass-card text-white rounded-2xl font-bold hover:bg-white/10 transition">
+                        Ver Roadmap
+                    </a>
+                </div>
+                
+                <!-- Icons/Tags -->
+                <div class="pt-8 flex flex-wrap gap-4 text-xs font-bold text-slate-500">
+                    <span class="flex items-center gap-2"><i class="fa-brands fa-minecraft text-emerald-400"></i> Gaming Sessions</span>
+                    <span class="flex items-center gap-2"><i class="fa-brands fa-tiktok text-pink-400"></i> Social Media Focus</span>
+                    <span class="flex items-center gap-2"><i class="fa-brands fa-discord text-indigo-400"></i> Squad Community</span>
+                </div>
+            </div>
+
+            <!-- Visual Gamer/Tech -->
+            <div class="relative lg:h-[600px] flex items-center justify-center reveal-on-scroll delay-200">
+                <div class="relative w-full max-w-lg">
+                    <!-- Decoración flotante -->
+                    <div class="absolute -top-10 -right-10 w-32 h-32 bg-purple-500/20 border border-purple-500/30 rounded-3xl animate-spin-slow backdrop-blur-xl"></div>
+                    <div class="absolute -bottom-10 -left-10 w-24 h-24 bg-blue-500/20 border border-blue-500/30 rounded-full animate-float backdrop-blur-xl"></div>
+                    
+                    <div class="glass-card p-8 rounded-[2.5rem] border border-white/10 shadow-2xl relative z-10 overflow-hidden">
+                        <div class="flex justify-between items-center mb-8">
+                            <div class="flex gap-2">
+                                <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                                <div class="w-3 h-3 rounded-full bg-amber-500"></div>
+                                <div class="w-3 h-3 rounded-full bg-emerald-500"></div>
+                            </div>
+                            <span class="text-[10px] font-black text-slate-500 tracking-widest uppercase">Player 1 Status</span>
+                        </div>
+                        
+                        <div class="space-y-6">
+                            <div class="flex items-center gap-4">
+                                <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-purple-500 to-blue-600 flex items-center justify-center text-3xl shadow-lg">
+                                    <i class="fa-solid fa-headset text-white"></i>
+                                </div>
+                                <div>
+                                    <p class="text-[10px] font-black text-brand-purple uppercase">Nivel de Fluidez</p>
+                                    <h4 class="text-2xl font-black text-white">LEGENDARY</h4>
+                                </div>
+                            </div>
+                            
+                            <!-- Stat Bars -->
+                            <div class="space-y-4">
+                                <div>
+                                    <div class="flex justify-between text-[10px] font-black mb-2">
+                                        <span>CONFIDENCE</span>
+                                        <span class="text-brand-neon">95%</span>
+                                    </div>
+                                    <div class="h-1.5 w-full bg-white/10 rounded-full overflow-hidden">
+                                        <div class="h-full bg-brand-neon w-[95%]"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-[10px] font-black mb-2">
+                                        <span>VOCABULARY</span>
+                                        <span class="text-sky-400">88%</span>
+                                    </div>
+                                    <div class="h-1.5 w-full bg-white/10 rounded-full overflow-hidden">
+                                        <div class="h-full bg-sky-400 w-[88%]"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="p-4 bg-white/5 rounded-2xl border border-white/5 italic text-sm text-slate-400">
+                                "Aprender inglés aquí no se siente como estudiar, se siente como subir de nivel en un juego."
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- POR QUÉ ES DIFERENTE (NOT SCHOOL) -->
+    <section id="metodo" class="py-24 bg-[#0a0f1d] relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-20 items-center">
+                <div class="reveal-on-scroll">
+                    <h2 class="text-4xl md:text-5xl font-black text-white leading-tight mb-6">
+                        Esto no es <br>
+                        <span class="text-red-500 line-through opacity-50 italic font-medium">una escuela aburrida.</span>
+                    </h2>
+                    <p class="text-slate-400 text-lg mb-10 leading-relaxed">
+                        Cambiamos los pupitres por retos, los exámenes por misiones y los libros por experiencias digitales. Basado en ciencia real para adolescentes.
+                    </p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-5 group">
+                            <div class="w-12 h-12 rounded-2xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400 group-hover:bg-purple-500 group-hover:text-white transition-all">
+                                <i class="fa-solid fa-vr-cardboard text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold text-white mb-2">Inmersión Total</h4>
+                                <p class="text-slate-500 text-sm">Entra en mundos virtuales donde el inglés es tu única herramienta para ganar.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-5 group">
+                            <div class="w-12 h-12 rounded-2xl bg-sky-500/10 border border-sky-500/20 flex items-center justify-center text-sky-400 group-hover:bg-sky-500 group-hover:text-white transition-all">
+                                <i class="fa-solid fa-users-viewfinder text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold text-white mb-2">Social English</h4>
+                                <p class="text-slate-500 text-sm">Aprende a comunicarte en Discord, comentar en YouTube y crear contenido global.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cards Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 reveal-on-scroll delay-200">
+                    <div class="p-8 glass-card rounded-3xl border border-white/5 space-y-4">
+                        <i class="fa-solid fa-brain text-4xl text-brand-neon mb-4"></i>
+                        <h4 class="text-lg font-bold text-white">Cero Presión</h4>
+                        <p class="text-xs text-slate-500">Reducimos la ansiedad (Filtro Afectivo) para que hables con total libertad.</p>
+                    </div>
+                    <div class="p-8 glass-card rounded-3xl border border-white/5 space-y-4 mt-8 sm:mt-12">
+                        <i class="fa-solid fa-puzzle-piece text-4xl text-pink-500 mb-4"></i>
+                        <h4 class="text-lg font-bold text-white">Retos Reales</h4>
+                        <p class="text-xs text-slate-500">Cada clase es una tarea (TBL) que querrás completar sí o sí.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ROADMAP TEENS -->
+    <section id="roadmap" class="py-24 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="text-center mb-20 reveal-on-scroll">
+                <span class="text-brand-purple font-black uppercase tracking-[0.3em] text-[10px]">Your Adventure</span>
+                <h2 class="text-4xl md:text-5xl font-black text-white mt-4">The Quest Map</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Nivel 1 -->
+                <div class="p-10 glass-card rounded-[2.5rem] border border-white/5 hover:border-purple-500/30 transition-all hover:-translate-y-2 reveal-on-scroll">
+                    <div class="w-14 h-14 bg-purple-500 rounded-2xl flex items-center justify-center text-white text-2xl mb-8 shadow-lg shadow-purple-500/40">
+                        <span class="font-black">01</span>
+                    </div>
+                    <h3 class="text-2xl font-black text-white mb-4 uppercase italic">The Spawn Point</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed">
+                        Desbloquea lo básico: Cómo presentarte en internet, entender tus juegos favoritos y perder el miedo a hablar.
+                    </p>
+                    <div class="mt-8 pt-6 border-t border-white/5 flex items-center gap-3">
+                        <i class="fa-solid fa-unlock text-brand-neon"></i>
+                        <span class="text-[10px] font-black uppercase text-slate-400">Unlock: Basic Survival</span>
+                    </div>
+                </div>
+
+                <!-- Nivel 2 -->
+                <div class="p-10 glass-card rounded-[2.5rem] border border-white/5 hover:border-blue-500/30 transition-all hover:-translate-y-2 reveal-on-scroll delay-100">
+                    <div class="w-14 h-14 bg-blue-500 rounded-2xl flex items-center justify-center text-white text-2xl mb-8 shadow-lg shadow-blue-500/40">
+                        <span class="font-black">02</span>
+                    </div>
+                    <h3 class="text-2xl font-black text-white mb-4 uppercase italic">Power Up</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed">
+                        Inmersión técnica: Mejora tu pronunciación, entiende canciones completas y narra tus propias partidas en vivo.
+                    </p>
+                    <div class="mt-8 pt-6 border-t border-white/5 flex items-center gap-3">
+                        <i class="fa-solid fa-fire text-orange-500"></i>
+                        <span class="text-[10px] font-black uppercase text-slate-400">Unlock: Advanced Flow</span>
+                    </div>
+                </div>
+
+                <!-- Nivel 3 -->
+                <div class="p-10 bg-gradient-to-br from-brand-purple to-pink-600 rounded-[2.5rem] shadow-2xl hover:-translate-y-2 transition-all reveal-on-scroll delay-200">
+                    <div class="w-14 h-14 bg-white text-brand-purple rounded-2xl flex items-center justify-center text-2xl mb-8 shadow-xl">
+                        <i class="fa-solid fa-crown font-black"></i>
+                    </div>
+                    <h3 class="text-2xl font-black text-white mb-4 uppercase italic tracking-tighter">Final Boss</h3>
+                    <p class="text-white/80 text-sm leading-relaxed">
+                        Competencia total: Crea tu propio canal en inglés, debate sobre temas globales y certifícate como un experto.
+                    </p>
+                    <div class="mt-8 pt-6 border-t border-white/10 flex items-center gap-3">
+                        <i class="fa-solid fa-certificate text-white"></i>
+                        <span class="text-[10px] font-black uppercase text-white/60">Unlock: Global Citizen</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CALL TO ACTION -->
+    <section class="py-24">
+        <div class="max-w-5xl mx-auto px-6">
+            <div class="bg-gradient-to-r from-slate-900 to-slate-800 rounded-[3rem] p-12 lg:p-20 text-center border border-white/5 shadow-2xl reveal-on-scroll relative overflow-hidden">
+                <div class="absolute top-0 right-0 p-10 opacity-5 rotate-12">
+                    <i class="fa-solid fa-earth-americas text-[15rem]"></i>
+                </div>
+                
+                <h2 class="text-4xl md:text-6xl font-black text-white mb-8 tracking-tighter">
+                    ¿Listo para el <br><span class="gradient-text">Next Level?</span>
+                </h2>
+                <p class="text-slate-400 text-lg mb-12 max-w-2xl mx-auto">
+                    No dejes que el inglés sea una barrera. Conviértelo en tu superpoder. Inscripciones abiertas para 2026.
+                </p>
+                <div class="flex flex-col md:flex-row justify-center gap-6">
+                    <a href="/cursos-disponibles/course-english-for-business/register" class="bg-brand-neon text-slate-900 px-12 py-5 rounded-2xl font-black text-xl hover:scale-110 transition shadow-xl shadow-brand-neon/20">
+                        APÚNTATE YA
+                    </a>
+                    <a href="https://wa.me/573103106954" class="bg-white/5 border border-white/10 text-white px-12 py-5 rounded-2xl font-black text-xl hover:bg-white/10 transition">
+                        CHAT WITH US
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER TEENS -->
+    <footer class="bg-[#050810] py-16 text-slate-500 text-[10px] font-black uppercase tracking-[0.4em] border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-10">
+            <div class="text-white text-xl tracking-tighter">NM<span class="text-brand-purple">.TEENS</span></div>
+            <p>© 2026 Nicole Marulanda | Unlock Your World</p>
+            <div class="flex gap-6 text-lg text-white">
+                <a href="#" class="hover:text-brand-purple transition"><i class="fa-brands fa-discord"></i></a>
+                <a href="#" class="hover:text-brand-purple transition"><i class="fa-brands fa-twitch"></i></a>
+                <a href="#" class="hover:text-brand-purple transition"><i class="fa-brands fa-tiktok"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SCRIPT REVEAL -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.reveal-on-scroll').forEach(el => observer.observe(el));
+        });
+    </script>
+
+  <script defer src="/assets/site-shell.js"></script>
+</body>
+</html>

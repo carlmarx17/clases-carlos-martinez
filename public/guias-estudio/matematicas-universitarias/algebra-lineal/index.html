@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Álgebra Lineal | Vectores, Matrices y Transformaciones</title>
+    <style>
+        /* --- VARIABLES ÁLGEBRA LINEAL --- */
+        :root {
+            --color-matematico: #4361ee;
+            --color-matematico-claro: #4895ef;
+            --color-matematico-intenso: #3a0ca3;
+            --color-vector: #f9c74f;
+            --color-vector-intenso: #ffd500;
+            --color-matriz: #7209b7;
+            --color-transformacion: #4cc9f0;
+            --color-sistema: #f72585;
+            --color-fondo: #f8f9fa;
+            --color-texto: #212529;
+            --color-blanco: #ffffff;
+            --color-gris: #6c757d;
+            --color-gris-claro: #e9ecef;
+            
+            /* Gradientes */
+            --gradiente-matematico: linear-gradient(135deg, var(--color-matematico), var(--color-matriz));
+            --gradiente-vector: linear-gradient(135deg, var(--color-vector), var(--color-vector-intenso));
+            --gradiente-matriz: linear-gradient(135deg, var(--color-matriz), var(--color-matematico-claro));
+            --gradiente-sistema: linear-gradient(135deg, var(--color-sistema), var(--color-matriz));
+            
+            /* Sombras */
+            --sombra-suave: 0 5px 15px rgba(67, 97, 238, 0.1);
+            --sombra-media: 0 8px 25px rgba(67, 97, 238, 0.15);
+            --sombra-fuerte: 0 12px 30px rgba(67, 97, 238, 0.2);
+            
+            /* Bordes */
+            --borde-redondeado-lg: 18px;
+            --borde-redondeado-md: 12px;
+            --borde-redondeado-sm: 8px;
+            
+            /* Transiciones */
+            --transicion: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .modo-oscuro {
+            --color-matematico: #5a7dff;
+            --color-matematico-claro: #6a8eff;
+            --color-matematico-intenso: #7d9eff;
+            --color-vector: #ffd95a;
+            --color-matriz: #9d4edd;
+            --color-transformacion: #56cfe1;
+            --color-sistema: #ff5d8f;
+            --color-fondo: #121212;
+            --color-texto: #e0e0e0;
+            --color-blanco: #1e1e1e;
+            --color-gris: #a0a0a0;
+            --color-gris-claro: #2d2d2d;
+            
+            --sombra-suave: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        /* --- ESTILOS BASE --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', 'Inter', system-ui, sans-serif;
+            background-color: var(--color-fondo);
+            color: var(--color-texto);
+            line-height: 1.6;
+            transition: background-color 0.5s ease, color 0.5s ease;
+        }
+
+        .contenedor {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* --- NAVBAR --- */
+        .navbar {
+            background-color: var(--color-blanco);
+            padding: 15px 30px;
+            border-radius: 50px;
+            margin: 20px auto;
+            box-shadow: var(--sombra-media);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1100px;
+            position: sticky;
+            top: 20px;
+            z-index: 1000;
+        }
+
+        .logo { font-size: 1.5rem; font-weight: 800; color: var(--color-matematico); text-decoration: none; }
+        
+        .boton-modo {
+            background: var(--color-gris-claro);
+            border: none;
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            color: var(--color-texto);
+            font-weight: bold;
+        }
+
+        /* --- HERO --- */
+        .hero {
+            background: var(--gradiente-matematico);
+            color: white;
+            padding: 80px 20px;
+            border-radius: var(--borde-redondeado-lg);
+            text-align: center;
+            margin-bottom: 50px;
+            box-shadow: var(--sombra-fuerte);
+        }
+
+        .hero h1 { font-size: 3rem; margin-bottom: 15px; }
+
+        /* --- ECUACIONES MEJORADAS (LATEX IMG) --- */
+        .formula-img {
+            vertical-align: middle;
+            max-width: 100%;
+            height: auto;
+            filter: none;
+            transition: filter 0.3s ease;
+        }
+
+        /* TRUCO PARA MODO OSCURO: INVERTIR COLORES DE LA IMAGEN */
+        .modo-oscuro .formula-img {
+            filter: invert(1);
+        }
+
+        .contenedor-formula {
+            background: var(--color-blanco);
+            padding: 25px;
+            border-radius: var(--borde-redondeado-md);
+            margin: 20px 0;
+            box-shadow: var(--sombra-suave);
+            text-align: center;
+            border-left: 5px solid var(--color-matematico);
+            overflow-x: auto;
+        }
+
+        .contenedor-formula.vector { border-left-color: var(--color-vector); }
+        .contenedor-formula.matriz { border-left-color: var(--color-matriz); }
+        .contenedor-formula.sistema { border-left-color: var(--color-sistema); }
+
+        /* --- TARJETAS --- */
+        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 30px; margin-bottom: 50px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; margin-bottom: 50px; }
+        
+        .tarjeta {
+            background: var(--color-blanco);
+            padding: 30px;
+            border-radius: var(--borde-redondeado-lg);
+            box-shadow: var(--sombra-suave);
+            transition: var(--transicion);
+            border-top: 5px solid var(--color-matematico);
+        }
+        
+        .tarjeta:hover { transform: translateY(-5px); box-shadow: var(--sombra-media); }
+        .tarjeta.vector { border-top-color: var(--color-vector); }
+        .tarjeta.matriz { border-top-color: var(--color-matriz); }
+        .tarjeta.sistema { border-top-color: var(--color-sistema); }
+
+        .etiqueta {
+            background: var(--color-matematico);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+        .etiqueta.vector { background: var(--color-vector); color: #333; }
+        .etiqueta.matriz { background: var(--color-matriz); color: white; }
+        .etiqueta.sistema { background: var(--color-sistema); color: white; }
+
+        /* --- TABLA --- */
+        .tabla-contenedor {
+            overflow-x: auto;
+            background: var(--color-blanco);
+            border-radius: var(--borde-redondeado-lg);
+            padding: 20px;
+            box-shadow: var(--sombra-suave);
+            margin: 30px 0;
+        }
+        
+        table { width: 100%; border-collapse: collapse; }
+        th { background: var(--gradiente-matematico); color: white; padding: 15px; text-align: left; }
+        td { padding: 15px; border-bottom: 1px solid var(--color-gris-claro); }
+
+        /* --- EJERCICIO INTERACTIVO --- */
+        .ejercicio {
+            background: var(--color-blanco);
+            border-radius: var(--borde-redondeado-lg);
+            padding: 30px;
+            margin: 40px 0;
+            box-shadow: var(--sombra-media);
+            border-left: 5px solid var(--color-matematico);
+        }
+
+        .paso-solucion {
+            margin: 15px 0;
+            padding-left: 20px;
+            border-left: 3px solid var(--color-matematico);
+        }
+
+        .boton-solucion {
+            background: var(--color-matematico);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .grid-2, .grid-3 { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 2rem; }
+        }
+    </style>
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/assets/site-shell.css">
+  <meta name="site-route" content="/guias-estudio/matematicas-universitarias/algebra-lineal">
+  <meta name="site-category" content="Matemáticas">
+  <meta name="site-label" content="Algebra Lineal">
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="#" class="logo">→ Álgebra Lineal</a>
+        <button class="boton-modo" id="botonModo">🌙 Modo Noche</button>
+    </nav>
+
+    <div class="contenedor">
+        
+        <header class="hero">
+            <h1>Álgebra Lineal</h1>
+            <p>El lenguaje matemático de las transformaciones lineales.</p>
+        </header>
+
+        <h2 style="color: var(--color-vector); margin-bottom: 20px; text-align: center;">1. Vectores y Espacios Vectoriales</h2>
+        
+        <div class="grid-2">
+            <div class="tarjeta vector">
+                <span class="etiqueta vector">Definición</span>
+                <h3>¿Qué es un Vector?</h3>
+                <p>Un vector es un objeto matemático con magnitud y dirección. En ℝⁿ se representa como:</p>
+                
+                <div class="contenedor-formula vector">
+                    <img src="https://latex.codecogs.com/svg.latex?\huge&space;\vec{v}&space;=&space;\begin{pmatrix}&space;v_1&space;\\&space;v_2&space;\\&space;\vdots&space;\\&space;v_n&space;\end{pmatrix}" 
+                         alt="Vector v" class="formula-img">
+                </div>
+                <p style="text-align: center; font-size: 0.9rem; color: var(--color-gris);">Vector en ℝⁿ con n componentes</p>
+            </div>
+
+            <div class="tarjeta">
+                <span class="etiqueta">Operaciones</span>
+                <h3>Suma y Producto Escalar</h3>
+                
+                <div style="margin-top: 20px;">
+                    <p><strong>Suma de vectores:</strong></p>
+                    <img src="https://latex.codecogs.com/svg.latex?\Large&space;\vec{u}&space;&plus;&space;\vec{v}&space;=&space;\begin{pmatrix}&space;u_1&plus;v_1&space;\\&space;u_2&plus;v_2&space;\\&space;\vdots&space;\\&space;u_n&plus;v_n&space;\end{pmatrix}" 
+                         class="formula-img" style="margin: 10px 0;">
+                    
+                    <hr style="border: 0; border-top: 1px solid var(--color-gris-claro); margin: 15px 0;">
+                    
+                    <p><strong>Producto punto:</strong></p>
+                    <img src="https://latex.codecogs.com/svg.latex?\Large&space;\vec{u}&space;\cdot&space;\vec{v}&space;=&space;\sum_{i=1}^n&space;u_i&space;v_i" 
+                         class="formula-img" style="margin: 10px 0;">
+                </div>
+            </div>
+        </div>
+
+        <h2 style="color: var(--color-matriz); margin-bottom: 20px; text-align: center;">2. Matrices y Operaciones</h2>
+
+        <div class="grid-2">
+            <div class="tarjeta matriz">
+                <span class="etiqueta matriz">Definición</span>
+                <h3>¿Qué es una Matriz?</h3>
+                <p>Una matriz es un arreglo rectangular de números organizados en filas y columnas:</p>
+                
+                <div class="contenedor-formula matriz">
+                    <img src="https://latex.codecogs.com/svg.latex?\huge&space;A&space;=&space;\begin{pmatrix}&space;a_{11}&space;&&space;a_{12}&space;&&space;\cdots&space;&&space;a_{1n}&space;\\&space;a_{21}&space;&&space;a_{22}&space;&&space;\cdots&space;&&space;a_{2n}&space;\\&space;\vdots&space;&&space;\vdots&space;&&space;\ddots&space;&&space;\vdots&space;\\&space;a_{m1}&space;&&space;a_{m2}&space;&&space;\cdots&space;&&space;a_{mn}&space;\end{pmatrix}" 
+                         alt="Matriz A" class="formula-img">
+                </div>
+                <p style="text-align: center; font-size: 0.9rem; color: var(--color-gris);">Matriz de m×n elementos</p>
+            </div>
+
+            <div class="tarjeta">
+                <span class="etiqueta">Multiplicación</span>
+                <h3>Producto de Matrices</h3>
+                
+                <div class="contenedor-formula">
+                    <img src="https://latex.codecogs.com/svg.latex?\huge&space;(AB)_{ij}&space;=&space;\sum_{k=1}^n&space;a_{ik}&space;b_{kj}" 
+                         alt="Producto de matrices" class="formula-img">
+                </div>
+                
+                <div style="margin-top: 20px;">
+                    <p><strong>Ejemplo 2×2:</strong></p>
+                    <img src="https://latex.codecogs.com/svg.latex?\Large&space;\begin{pmatrix}&space;a&space;&&space;b&space;\\&space;c&space;&&space;d&space;\end{pmatrix}&space;\begin{pmatrix}&space;e&space;&&space;f&space;\\&space;g&space;&&space;h&space;\end{pmatrix}&space;=&space;\begin{pmatrix}&space;ae&plus;bg&space;&&space;af&plus;bh&space;\\&space;ce&plus;dg&space;&&space;cf&plus;dh&space;\end{pmatrix}" 
+                         class="formula-img" style="margin: 10px 0;">
+                </div>
+            </div>
+        </div>
+
+        <h2 style="color: var(--color-matematico); margin-bottom: 20px; text-align: center;">3. Tabla de Operaciones con Matrices</h2>
+        
+        <div class="tabla-contenedor">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Operación</th>
+                        <th>Fórmula (LaTeX)</th>
+                        <th>Propiedad</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Suma</strong></td>
+                        <td><img src="https://latex.codecogs.com/svg.latex?\large&space;A&plus;B&space;=&space;(a_{ij}&plus;b_{ij})" class="formula-img"></td>
+                        <td>Conmutativa: A+B = B+A</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Producto por escalar</strong></td>
+                        <td><img src="https://latex.codecogs.com/svg.latex?\large&space;\alpha&space;A&space;=&space;(\alpha&space;a_{ij})" class="formula-img"></td>
+                        <td>Distributiva: α(A+B) = αA + αB</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Producto</strong></td>
+                        <td><img src="https://latex.codecogs.com/svg.latex?\large&space;(AB)_{ij}&space;=&space;\sum_k&space;a_{ik}b_{kj}" class="formula-img"></td>
+                        <td>Asociativa: (AB)C = A(BC)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Transpuesta</strong></td>
+                        <td><img src="https://latex.codecogs.com/svg.latex?\large&space;(A^T)_{ij}&space;=&space;a_{ji}" class="formula-img"></td>
+                        <td><img src="https://latex.codecogs.com/svg.latex?\small&space;(AB)^T&space;=&space;B^T&space;A^T" class="formula-img"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2 style="color: var(--color-sistema); margin-bottom: 20px; text-align: center;">4. Sistemas de Ecuaciones Lineales</h2>
+        
+        <div class="grid-3">
+            <div class="tarjeta sistema">
+                <span class="etiqueta sistema">Forma Matricial</span>
+                <h3>Ax = b</h3>
+                
+                <div class="contenedor-formula sistema">
+                    <img src="https://latex.codecogs.com/svg.latex?\huge&space;A\vec{x}&space;=&space;\vec{b}" 
+                         alt="Sistema Ax = b" class="formula-img">
+                </div>
+                
+                <p>Donde:</p>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li>A es la matriz de coeficientes</li>
+                    <li>x es el vector de incógnitas</li>
+                    <li>b es el vector de términos independientes</li>
+                </ul>
+            </div>
+
+            <div class="tarjeta">
+                <span class="etiqueta">Determinante</span>
+                <h3>Para matrices 2×2</h3>
+                
+                <div class="contenedor-formula">
+                    <img src="https://latex.codecogs.com/svg.latex?\Large&space;\det\begin{pmatrix}&space;a&space;&&space;b&space;\\&space;c&space;&&space;d&space;\end{pmatrix}&space;=&space;ad&space;-&space;bc" 
+                         alt="Determinante 2x2" class="formula-img">
+                </div>
+                
+                <p style="text-align: center; margin-top: 15px; font-size: 0.9rem; color: var(--color-gris);">
+                    Si det(A) ≠ 0, el sistema tiene solución única
+                </p>
+            </div>
+
+            <div class="tarjeta">
+                <span class="etiqueta">Solución</span>
+                <h3>Métodos</h3>
+                
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li>Eliminación de Gauss</li>
+                    <li>Gauss-Jordan</li>
+                    <li>Regla de Cramer</li>
+                    <li>Método de la inversa: x = A⁻¹b</li>
+                </ul>
+                
+                <div style="text-align: center; margin-top: 20px;">
+                    <img src="https://latex.codecogs.com/svg.latex?\large&space;\vec{x}&space;=&space;A^{-1}\vec{b}" 
+                         class="formula-img">
+                </div>
+            </div>
+        </div>
+
+        <h2 style="color: var(--color-matematico); margin-bottom: 20px; text-align: center;">5. Valores y Vectores Propios</h2>
+        
+        <div class="grid-2">
+            <div class="tarjeta">
+                <span class="etiqueta">Definición</span>
+                <h3>Ecuación Característica</h3>
+                
+                <div class="contenedor-formula">
+                    <img src="https://latex.codecogs.com/svg.latex?\huge&space;A\vec{v}&space;=&space;\lambda\vec{v}" 
+                         alt="Av = λv" class="formula-img">
+                </div>
+                
+                <p>Donde:</p>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li>A es una matriz cuadrada</li>
+                    <li>λ es el valor propio (escalar)</li>
+                    <li>v es el vector propio (vector no nulo)</li>
+                </ul>
+            </div>
+
+            <div class="tarjeta matriz">
+                <span class="etiqueta matriz">Cálculo</span>
+                <h3>Ecuación Característica</h3>
+                
+                <div class="contenedor-formula matriz">
+                    <img src="https://latex.codecogs.com/svg.latex?\huge&space;\det(A&space;-&space;\lambda&space;I)&space;=&space;0" 
+                         alt="det(A - λI) = 0" class="formula-img">
+                </div>
+                
+                <p style="margin-top: 15px;"><strong>Para matriz 2×2:</strong></p>
+                <img src="https://latex.codecogs.com/svg.latex?\Large&space;\det\begin{pmatrix}&space;a-\lambda&space;&&space;b&space;\\&space;c&space;&&space;d-\lambda&space;\end{pmatrix}&space;=&space;\lambda^2&space;-&space;(a&plus;d)\lambda&space;&plus;&space;(ad&space;-&space;bc)&space;=&space;0" 
+                     class="formula-img" style="margin: 10px 0;">
+            </div>
+        </div>
+
+        <div class="ejercicio">
+            <h3 style="color: var(--color-matematico);">✏️ Problema Resuelto: Valores y Vectores Propios</h3>
+            <p><strong>Problema:</strong> Encontrar los valores y vectores propios de <img src="https://latex.codecogs.com/svg.latex?\large&space;A&space;=&space;\begin{pmatrix}&space;3&space;&&space;1&space;\\&space;1&space;&&space;3&space;\end{pmatrix}" class="formula-img" style="vertical-align: middle;">.</p>
+            
+            <div style="background: var(--color-gris-claro); padding: 20px; border-radius: 10px; margin-top: 15px;">
+                <div class="paso-solucion">
+                    <p><strong>Paso 1:</strong> Ecuación característica:</p>
+                    <img src="https://latex.codecogs.com/svg.latex?\large&space;\det(A&space;-&space;\lambda&space;I)&space;=&space;\det\begin{pmatrix}&space;3-\lambda&space;&&space;1&space;\\&space;1&space;&&space;3-\lambda&space;\end{pmatrix}&space;=&space;0" class="formula-img" style="margin: 10px 0;">
+                </div>
+                
+                <div class="paso-solucion">
+                    <p><strong>Paso 2:</strong> Calcular determinante:</p>
+                    <img src="https://latex.codecogs.com/svg.latex?\large&space;(3-\lambda)^2&space;-&space;1&space;=&space;0" class="formula-img" style="margin: 10px 0;">
+                </div>
+                
+                <div class="paso-solucion">
+                    <p><strong>Paso 3:</strong> Resolver para λ:</p>
+                    <img src="https://latex.codecogs.com/svg.latex?\large&space;(3-\lambda)^2&space;=&space;1&space;\quad\Rightarrow\quad&space;3-\lambda&space;=&space;\pm&space;1" class="formula-img" style="margin: 10px 0;">
+                    <img src="https://latex.codecogs.com/svg.latex?\large&space;\lambda_1&space;=&space;2,\quad&space;\lambda_2&space;=&space;4" class="formula-img" style="margin: 10px 0;">
+                </div>
+                
+                <div class="paso-solucion">
+                    <p><strong>Paso 4:</strong> Para λ₁ = 2, encontrar v₁:</p>
+                    <img src="https://latex.codecogs.com/svg.latex?\large&space;(A&space;-&space;2I)\vec{v}&space;=&space;0&space;\quad\Rightarrow\quad&space;\begin{pmatrix}&space;1&space;&&space;1&space;\\&space;1&space;&&space;1&space;\end{pmatrix}\begin{pmatrix}&space;x&space;\\&space;y&space;\end{pmatrix}&space;=&space;\begin{pmatrix}&space;0&space;\\&space;0&space;\end{pmatrix}" class="formula-img" style="margin: 10px 0;">
+                    <p>Resultado: <img src="https://latex.codecogs.com/svg.latex?\large&space;\vec{v}_1&space;=&space;\begin{pmatrix}&space;1&space;\\&space;-1&space;\end{pmatrix}" class="formula-img"> (o cualquier múltiplo)</p>
+                </div>
+                
+                <div class="paso-solucion">
+                    <p><strong>Paso 5:</strong> Para λ₂ = 4, encontrar v₂:</p>
+                    <img src="https://latex.codecogs.com/svg.latex?\large&space;(A&space;-&space;4I)\vec{v}&space;=&space;0&space;\quad\Rightarrow\quad&space;\begin{pmatrix}&space;-1&space;&&space;1&space;\\&space;1&space;&&space;-1&space;\end{pmatrix}\begin{pmatrix}&space;x&space;\\&space;y&space;\end{pmatrix}&space;=&space;\begin{pmatrix}&space;0&space;\\&space;0&space;\end{pmatrix}" class="formula-img" style="margin: 10px 0;">
+                    <p>Resultado: <img src="https://latex.codecogs.com/svg.latex?\large&space;\vec{v}_2&space;=&space;\begin{pmatrix}&space;1&space;\\&space;1&space;\end{pmatrix}" class="formula-img"> (o cualquier múltiplo)</p>
+                </div>
+                
+                <div style="text-align: center; background: var(--color-matematico); color: white; padding: 15px; border-radius: var(--borde-redondeado-sm); margin-top: 20px;">
+                    <p><strong>Solución:</strong> Valores propios: λ₁ = 2, λ₂ = 4. Vectores propios: v₁ = (1,-1)ᵀ, v₂ = (1,1)ᵀ.</p>
+                </div>
+            </div>
+        </div>
+
+        <h2 style="color: var(--color-vector); margin-bottom: 20px; text-align: center;">6. Aplicaciones del Álgebra Lineal</h2>
+        
+        <div class="grid-3">
+            <div class="tarjeta">
+                <h3>🤖 Inteligencia Artificial</h3>
+                <p>Las redes neuronales usan matrices para las transformaciones lineales entre capas.</p>
+                <div style="text-align: center; margin-top: 15px;">
+                    <img src="https://latex.codecogs.com/svg.latex?\large&space;\vec{y}&space;=&space;W\vec{x}&space;&plus;&space;\vec{b}" class="formula-img">
+                </div>
+            </div>
+            
+            <div class="tarjeta">
+                <h3>🎮 Gráficos 3D</h3>
+                <p>Transformaciones geométricas (rotación, escala, traslación) se representan con matrices.</p>
+                <div style="text-align: center; margin-top: 15px;">
+                    <img src="https://latex.codecogs.com/svg.latex?\large&space;\begin{pmatrix}&space;x'&space;\\&space;y'&space;\\&space;z'&space;\end{pmatrix}&space;=&space;R\begin{pmatrix}&space;x&space;\\&space;y&space;\\&space;z&space;\end{pmatrix}" class="formula-img">
+                </div>
+            </div>
+            
+            <div class="tarjeta">
+                <h3>🔍 Compresión de Imágenes</h3>
+                <p>La descomposición SVD (valores singulares) permite comprimir imágenes eliminando información menos importante.</p>
+                <div style="text-align: center; margin-top: 15px;">
+                    <img src="https://latex.codecogs.com/svg.latex?\large&space;A&space;=&space;U\Sigma&space;V^T" class="formula-img">
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        const botonModo = document.getElementById('botonModo');
+        const body = document.body;
+
+        // Verificar preferencia guardada
+        if(localStorage.getItem('tema') === 'oscuro') {
+            body.classList.add('modo-oscuro');
+            botonModo.textContent = '☀️ Modo Día';
+        }
+
+        botonModo.addEventListener('click', () => {
+            body.classList.toggle('modo-oscuro');
+            
+            if(body.classList.contains('modo-oscuro')){
+                botonModo.textContent = '☀️ Modo Día';
+                localStorage.setItem('tema', 'oscuro');
+            } else {
+                botonModo.textContent = '🌙 Modo Noche';
+                localStorage.setItem('tema', 'claro');
+            }
+        });
+
+        // Mejorar las imágenes LaTeX para modo oscuro
+        document.addEventListener('DOMContentLoaded', function() {
+            const formulas = document.querySelectorAll('.formula-img');
+            
+            formulas.forEach(formula => {
+                // Añadir título con el código LaTeX para referencia
+                const alt = formula.getAttribute('alt') || 'Fórmula matemática';
+                formula.setAttribute('title', alt);
+                
+                // Añadir estilo para mejor visualización
+                formula.style.margin = '5px 0';
+            });
+        });
+    </script>
+
+  <script defer src="/assets/site-shell.js"></script>
+</body>
+</html>

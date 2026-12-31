@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ley de Coulomb - El Poder de las Cargas</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Courier New', monospace;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #00ff41;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .matrix-bg {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            opacity: 0.03;
+            z-index: -1;
+            background-image: repeating-linear-gradient(
+                0deg,
+                transparent,
+                transparent 2px,
+                #00ff41 2px,
+                #00ff41 4px
+            );
+            animation: matrix-scroll 20s linear infinite;
+        }
+
+        @keyframes matrix-scroll {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(10px); }
+        }
+
+        header {
+            text-align: center;
+            padding: 60px 20px;
+            border-bottom: 2px solid #00ff41;
+            background: rgba(26, 26, 46, 0.8);
+            position: relative;
+        }
+
+        h1 {
+            font-size: 3em;
+            text-shadow: 0 0 20px #00ff41;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+
+        .subtitle {
+            font-size: 1.2em;
+            color: #00ccff;
+            text-shadow: 0 0 10px #00ccff;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        section {
+            margin: 40px 0;
+            padding: 30px;
+            background: rgba(22, 33, 62, 0.7);
+            border: 1px solid #00ff41;
+            border-radius: 5px;
+            backdrop-filter: blur(10px);
+        }
+
+        section h2 {
+            color: #00ccff;
+            font-size: 2em;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px #00ccff;
+            border-bottom: 2px solid #00ff41;
+            padding-bottom: 10px;
+        }
+
+        .formula {
+            background: rgba(0, 255, 65, 0.1);
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 4px solid #00ff41;
+            font-size: 1.3em;
+            text-align: center;
+            overflow-x: auto;
+        }
+
+        .curiosity {
+            background: rgba(0, 204, 255, 0.1);
+            padding: 15px;
+            margin: 15px 0;
+            border-left: 4px solid #00ccff;
+            border-radius: 3px;
+        }
+
+        .curiosity strong {
+            color: #00ccff;
+        }
+
+        .experiment {
+            background: rgba(255, 105, 180, 0.1);
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 4px solid #ff69b4;
+            border-radius: 3px;
+        }
+
+        .experiment h3 {
+            color: #ff69b4;
+            margin-bottom: 10px;
+        }
+
+        .experiment ol {
+            margin-left: 20px;
+        }
+
+        .experiment li {
+            margin: 8px 0;
+        }
+
+        svg {
+            max-width: 100%;
+            height: auto;
+            margin: 20px 0;
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .discrete-section {
+            border-top: 3px solid #ff69b4;
+            border-bottom: 3px solid #ff69b4;
+            background: rgba(255, 105, 180, 0.05);
+        }
+
+        .continuous-section {
+            border-top: 3px solid #ffd700;
+            border-bottom: 3px solid #ffd700;
+            background: rgba(255, 215, 0, 0.05);
+        }
+
+        .comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .comparison-box {
+            padding: 15px;
+            border-radius: 5px;
+        }
+
+        .discrete-box {
+            background: rgba(255, 105, 180, 0.2);
+            border: 2px solid #ff69b4;
+        }
+
+        .continuous-box {
+            background: rgba(255, 215, 0, 0.2);
+            border: 2px solid #ffd700;
+        }
+
+        .comparison-box h3 {
+            margin-bottom: 10px;
+        }
+
+        footer {
+            background: rgba(26, 26, 46, 0.9);
+            padding: 40px;
+            border-top: 2px solid #00ff41;
+            margin-top: 60px;
+            text-align: center;
+        }
+
+        .contact {
+            background: rgba(0, 204, 255, 0.1);
+            padding: 20px;
+            border: 2px solid #00ccff;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+
+        .contact a {
+            color: #00ccff;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .contact a:hover {
+            text-shadow: 0 0 10px #00ccff;
+        }
+
+        .reference {
+            color: #ffaa00;
+            font-style: italic;
+            margin-top: 10px;
+        }
+
+        .exercise {
+            background: rgba(0, 255, 65, 0.05);
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 4px solid #00ff41;
+            border-radius: 3px;
+        }
+
+        .exercise h3 {
+            color: #00ccff;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+
+        .exercise p {
+            margin: 10px 0;
+            line-height: 1.8;
+        }
+
+        .exercise ul, .exercise ol {
+            margin: 10px 0;
+        }
+
+        .toggle-btn {
+            background: linear-gradient(135deg, #00ff41, #00ccff);
+            border: none;
+            color: #1a1a2e;
+            padding: 10px 20px;
+            margin: 15px 0;
+            cursor: pointer;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: all 0.3s;
+            font-family: 'Courier New', monospace;
+        }
+
+        .toggle-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 15px #00ff41;
+        }
+
+        .solution {
+            background: rgba(0, 255, 65, 0.1);
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 5px;
+            border: 2px solid #00ff41;
+        }
+
+        .solution h4 {
+            color: #00ccff;
+            margin-bottom: 15px;
+            text-decoration: underline;
+        }
+
+        .solution p {
+            margin: 10px 0;
+            color: #e0e0e0;
+        }
+
+        .solution ul {
+            margin-left: 20px;
+        }
+
+        .solution li {
+            margin: 8px 0;
+        }
+
+        .formula-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        .formula-table th, .formula-table td {
+            border: 1px solid #00ff41;
+            padding: 15px;
+            text-align: left;
+        }
+
+        .formula-table th {
+            background: rgba(0, 255, 65, 0.2);
+            color: #00ccff;
+            font-weight: bold;
+        }
+
+        .formula-table tr:nth-child(even) {
+            background: rgba(0, 255, 65, 0.05);
+        }
+
+        .formula-table tr:hover {
+            background: rgba(0, 204, 255, 0.1);
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2em;
+            }
+            
+            .comparison {
+                grid-template-columns: 1fr;
+            }
+
+            header {
+                padding: 30px 20px;
+            }
+
+            .formula-table {
+                font-size: 0.9em;
+            }
+
+            .formula-table th, .formula-table td {
+                padding: 10px;
+            }
+        }
+    </style>
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/assets/site-shell.css">
+  <meta name="site-route" content="/guias-estudio/fisica-universitaria/electromagnetismo/ley-de-columb">
+  <meta name="site-category" content="Física">
+  <meta name="site-label" content="Ley de Columb">
+</head>
+<body>
+    <div class="matrix-bg"></div>
+
+    <script>
+        function toggleSolution(id) {
+            const element = document.getElementById(id);
+            if (element.style.display === 'none') {
+                element.style.display = 'block';
+            } else {
+                element.style.display = 'none';
+            }
+        }
+    </script>
+
+    <header>
+        <h1>⚡ LEY DE COULOMB ⚡</h1>
+        <p class="subtitle">El Poder de las Fuerzas Eléctricas</p>
+        <p style="margin-top: 15px; color: #ff69b4;">Inspirado en el código fuente del universo</p>
+    </header>
+
+    <div class="container">
+        <!-- INTRODUCCIÓN -->
+        <section>
+            <h2>🔬 ¿Quién fue Coulomb?</h2>
+            <p>Charles-Augustin de Coulomb (1736-1806) fue un físico francés que descubrió experimentalmente la ley que rige la fuerza entre cargas eléctricas. Mediante su famosa <strong>balanza de torsión</strong>, demostró que esta fuerza actúa a distancia, revolucionando nuestra comprensión del electromagnetismo.</p>
+            
+            <div class="curiosity">
+                <strong>🎮 Dato Geek:</strong> Si el universo fuera un videojuego, la Ley de Coulomb sería uno de los scripts más fundamentales del engine. Las interacciones entre partículas cargadas son tan importantes que sin ellas, no existiría la química, los átomos o incluso la materia tal como la conocemos.
+            </div>
+        </section>
+
+        <!-- SECCIÓN DISCRETA -->
+        <section class="discrete-section">
+            <h2>🎲 CARGAS DISCRETAS: Partículas Puntuales</h2>
+            <p>En el mundo microscópico, las cargas eléctricas vienen en paquetes cuantificados. Los electrones y protones son ejemplos de cargas discretas, indivisibles en su naturaleza fundamental.</p>
+
+            <div class="formula">
+                F = k · (q₁ · q₂) / r²
+            </div>
+
+            <p><strong>Donde:</strong></p>
+            <ul style="margin-left: 20px;">
+                <li><strong>F</strong> = Fuerza eléctrica (Newtons)</li>
+                <li><strong>k</strong> = Constante de Coulomb = 8.99 × 10⁹ N·m²/C²</li>
+                <li><strong>q₁, q₂</strong> = Magnitud de las cargas (Coulombs)</li>
+                <li><strong>r</strong> = Distancia entre cargas (metros)</li>
+            </ul>
+
+            <svg viewBox="0 0 400 200" width="400" height="200">
+                <!-- Carga 1 -->
+                <circle cx="80" cy="100" r="30" fill="#ff69b4" opacity="0.7"/>
+                <text x="80" y="105" text-anchor="middle" fill="white" font-weight="bold">q₁</text>
+                
+                <!-- Carga 2 -->
+                <circle cx="320" cy="100" r="30" fill="#00ccff" opacity="0.7"/>
+                <text x="320" y="105" text-anchor="middle" fill="white" font-weight="bold">q₂</text>
+                
+                <!-- Línea de distancia -->
+                <line x1="110" y1="150" x2="290" y2="150" stroke="#00ff41" stroke-width="2"/>
+                <text x="200" y="170" text-anchor="middle" fill="#00ff41">r</text>
+                
+                <!-- Fuerzas -->
+                <defs>
+                    <marker id="arrowhead" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+                        <polygon points="0 0, 10 3, 0 6" fill="#ff69b4"/>
+                    </marker>
+                </defs>
+                <arrow x1="50" y1="100" x2="20" y2="100" stroke="#ff69b4" stroke-width="2" marker-end="url(#arrowhead)"/>
+                <text x="30" y="85" fill="#ff69b4">F₁</text>
+                
+                <arrow x1="350" y1="100" x2="380" y2="100" stroke="#00ccff" stroke-width="2" marker-end="url(#arrowhead)"/>
+                <text x="360" y="85" fill="#00ccff">F₂</text>
+            </svg>
+
+            <div class="experiment">
+                <h3>🧪 EXPERIMENTO 1: El Péndulo Eléctrico</h3>
+                <p><strong>Objetivo:</strong> Demostrar la repulsión entre cargas del mismo signo.</p>
+                <ol>
+                    <li>Toma dos pequeñas esferas de poliestireno y cuélgalas con hilos de nylon de una varilla</li>
+                    <li>Carga ambas esferas frotando un globo sobre ellas</li>
+                    <li>Observa cómo se repelen mutuamente y los hilos se separan</li>
+                    <li>Varía la distancia y toma notas de cómo cambia el ángulo de separación</li>
+                </ol>
+                <p><strong>¿Qué pasa?</strong> La fuerza entre las cargas sigue exactamente la ley del inverso del cuadrado. Si duplicas la distancia, la fuerza se reduce a 1/4.</p>
+            </div>
+
+            <div class="curiosity">
+                <strong>💡 Curiosidad:</strong> La constante de Coulomb (k) es aproximadamente 9 mil millones. Esto significa que dos cargas de 1 Coulomb separadas 1 metro ejercen una fuerza de 9 mil millones de Newtons. ¡Para visualizar: es como la fuerza de un millón de toneladas! Por eso las cargas individuales son generalmente muy pequeñas.
+            </div>
+
+            <div class="experiment">
+                <h3>🎯 EXPERIMENTO 2: La Botella de Leyden Mejorada</h3>
+                <p><strong>Objetivo:</strong> Almacenar y visualizar carga eléctrica discreta.</p>
+                <ol>
+                    <li>Toma un frasco de vidrio y forra el interior y exterior con papel de aluminio (dejando 2 cm de margen superior)</li>
+                    <li>Inserta una varilla de cobre o latón a través de una tapa</li>
+                    <li>Carga la varilla con un generador Van de Graaff (o frotando un globo)</li>
+                    <li>Observa cómo las chispas saltan entre la varilla y el papel de aluminio</li>
+                </ol>
+                <p><strong>Lo fascinante:</strong> Has capturado cargas discretas en un "contenedor". Este fue uno de los primeros capacitores de la historia.</p>
+            </div>
+
+            <div class="curiosity">
+                <strong>🎮 Referencia Matrix:</strong> En "The Matrix", el concepto de datos como "bloques" discretos es similar a cómo la naturaleza maneja la carga eléctrica: en paquetes cuantificados, no en un continuo. La realidad es más pixelada de lo que imaginamos.
+            </div>
+        </section>
+
+        <!-- COMPARACIÓN -->
+        <section>
+            <h2>🔄 De lo Discreto a lo Continuo</h2>
+            <div class="comparison">
+                <div class="comparison-box discrete-box">
+                    <h3>⚛️ RÉGIMEN DISCRETO</h3>
+                    <p><strong>Escala:</strong> Microscópica</p>
+                    <p><strong>Ejemplo:</strong> Dos electrones</p>
+                    <p><strong>Ecuación:</strong> F = kq₁q₂/r²</p>
+                    <p><strong>Características:</strong> Efectos cuánticos, interacciones puntuales</p>
+                </div>
+                <div class="comparison-box continuous-box">
+                    <h3>🌊 RÉGIMEN CONTINUO</h3>
+                    <p><strong>Escala:</strong> Macroscópica</p>
+                    <p><strong>Ejemplo:</strong> Dos objetos cargados</p>
+                    <p><strong>Ecuación:</strong> Densidades de carga ρ y campos E</p>
+                    <p><strong>Características:</strong> Aproximación clásica, distribuciones suaves</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN CONTINUA -->
+        <section class="continuous-section">
+            <h2>∿ DISTRIBUCIONES CONTINUAS: El Campo Eléctrico</h2>
+            <p>A gran escala, donde hay innumerables cargas cercanas, es más útil pensar en la carga como una <strong>distribución continua</strong>. En lugar de contar cargas individuales, describimos todo mediante densidades de carga.</p>
+
+            <div class="formula">
+                E = k · Q / r²  (para distribuciones simétricas)
+                <br><br>
+                ∇·E = ρ/ε₀  (Ecuación de Gauss, forma diferencial)
+            </div>
+
+            <p>Aquí el campo eléctrico <strong>E</strong> describe la fuerza por unidad de carga en cualquier punto del espacio, como un "mapa" invisible de fuerzas.</p>
+
+            <svg viewBox="0 0 500 300" width="500" height="300">
+                <!-- Carga central -->
+                <circle cx="250" cy="150" r="20" fill="#ffd700"/>
+                <text x="250" y="155" text-anchor="middle" fill="black" font-weight="bold">Q</text>
+                
+                <!-- Líneas de campo (radiando)-->
+                <line x1="250" y1="150" x2="250" y2="20" stroke="#ffd700" stroke-width="1.5" opacity="0.6"/>
+                <line x1="250" y1="150" x2="380" y2="80" stroke="#ffd700" stroke-width="1.5" opacity="0.6"/>
+                <line x1="250" y1="150" x2="380" y2="220" stroke="#ffd700" stroke-width="1.5" opacity="0.6"/>
+                <line x1="250" y1="150" x2="250" y2="280" stroke="#ffd700" stroke-width="1.5" opacity="0.6"/>
+                <line x1="250" y1="150" x2="120" y2="220" stroke="#ffd700" stroke-width="1.5" opacity="0.6"/>
+                <line x1="250" y1="150" x2="120" y2="80" stroke="#ffd700" stroke-width="1.5" opacity="0.6"/>
+                
+                <!-- Flechas de campo -->
+                <polygon points="250,25 246,35 254,35" fill="#ffd700"/>
+                <polygon points="385,75 378,82 388,88" fill="#ffd700"/>
+                <polygon points="385,225 388,212 378,218" fill="#ffd700"/>
+                <polygon points="250,275 254,265 246,265" fill="#ffd700"/>
+                <polygon points="115,225 122,218 112,212" fill="#ffd700"/>
+                <polygon points="115,75 110,88 120,82" fill="#ffd700"/>
+                
+                <!-- Etiqueta -->
+                <text x="250" y="310" text-anchor="middle" fill="#ffd700" font-size="14">Campo eléctrico continuo</text>
+            </svg>
+
+            <div class="experiment">
+                <h3>🧪 EXPERIMENTO 3: Visualización del Campo Eléctrico</h3>
+                <p><strong>Objetivo:</strong> Ver cómo el campo eléctrico toma forma en una distribución continua.</p>
+                <ol>
+                    <li>Llena una bandeja poco profunda con aceite mineral</li>
+                    <li>Espolvorea semillas de pasto o pequeñas fibras en el aceite</li>
+                    <li>Coloca dos electrodos en los extremos (conecta a una fuente de alto voltaje baja amperaje)</li>
+                    <li>Las fibras se alinearán siguiendo las líneas de campo eléctrico</li>
+                    <li>Varía la forma de los electrodos y observa cómo cambia el patrón</li>
+                </ol>
+                <p><strong>Lo mágico:</strong> Estás visualizando directamente la topología del campo continuo.</p>
+            </div>
+
+            <div class="curiosity">
+                <strong>🌌 Dato Cosmológico:</strong> Los campos eléctricos continuos no solo existen en laboratorios. El universo está lleno de campos: el campo electromagnético, el campo de gravedad, campos cuánticos. El Modelo Estándar de la física es fundamentalmente una teoría de campos. ¡Podrías decir que vivimos dentro de una orquesta de campos infinitos!
+            </div>
+
+            <div class="experiment">
+                <h3>⚡ EXPERIMENTO 4: Conductor vs Aislante</h3>
+                <p><strong>Objetivo:</strong> Entender cómo se distribuye la carga continuamente en conductores.</p>
+                <ol>
+                    <li>Toma una esfera metálica conductora y una esfera de plástico aislante</li>
+                    <li>Carga ambas con un globo frotado</li>
+                    <li>En el conductor, la carga se distribuye uniformemente en la superficie (el campo es cero en el interior)</li>
+                    <li>En el aislante, la carga se queda donde fue colocada</li>
+                    <li>Usa un detector de voltaje para confirmar</li>
+                </ol>
+                <p><strong>Insight:</strong> En un conductor, los electrones libres se reorganizan para minimizar la energía. La naturaleza es eficiente.</p>
+            </div>
+
+            <div class="curiosity">
+                <strong>📖 Literatura Clásica:</strong> Los campos continuos en la física moderna tienen su raíz conceptual en las ideas de Michael Faraday en el siglo XIX. Aunque no tenía ecuaciones matemáticas complejas, su intuición sobre "líneas de fuerza" en el espacio fue revolucionaria. En cierto sentido, Faraday veía el universo de forma más "geek" que sus contemporáneos: como un sistema de información fluyendo a través del espacio.
+            </div>
+        </section>
+
+        <!-- EJERCICIOS PROPUESTOS Y RESUELTOS -->
+        <section>
+            <h2>📚 Ejercicios Propuestos y Resueltos</h2>
+            <p>Aquí encontrarás problemas de la Ley de Coulomb, desde los básicos hasta los más complejos. Intenta resolverlos antes de ver la solución.</p>
+        </section>
+
+        <!-- NIVEL 1: CARGAS PUNTUALES DISCRETAS -->
+        <section class="discrete-section">
+            <h2>⭐ NIVEL 1: Cargas Puntuales Básicas</h2>
+
+            <div class="exercise">
+                <h3>Ejercicio 1.1 - La Fuerza Entre Dos Electrones</h3>
+                <p><strong>Problema:</strong></p>
+                <p>Dos electrones están separados por una distancia de 1 nanómetro (10⁻⁹ m). Calcula la fuerza repulsiva entre ellos.</p>
+                <p style="color: #ffaa00; margin-top: 10px;"><strong>Datos:</strong></p>
+                <ul style="margin-left: 20px;">
+                    <li>Carga del electrón: e = 1.6 × 10⁻¹⁹ C</li>
+                    <li>k = 8.99 × 10⁹ N·m²/C²</li>
+                    <li>r = 10⁻⁹ m</li>
+                </ul>
+                
+                <button class="toggle-btn" onclick="toggleSolution('sol1_1')">Ver Solución ▼</button>
+                
+                <div id="sol1_1" class="solution" style="display:none;">
+                    <h4>Solución:</h4>
+                    <p><strong>Paso 1:</strong> Aplicar la Ley de Coulomb</p>
+                    <div class="formula">
+                        F = k · (q₁ · q₂) / r²
+                    </div>
+                    
+                    <p><strong>Paso 2:</strong> Sustituir valores</p>
+                    <div class="formula">
+                        F = (8.99 × 10⁹) · (1.6 × 10⁻¹⁹)² / (10⁻⁹)²
+                    </div>
+                    
+                    <p><strong>Paso 3:</strong> Calcular numerador</p>
+                    <p>(1.6 × 10⁻¹⁹)² = 2.56 × 10⁻³⁸ C²</p>
+                    <p>8.99 × 10⁹ × 2.56 × 10⁻³⁸ = 2.30 × 10⁻²⁸ N·m²</p>
+                    
+                    <p><strong>Paso 4:</strong> Dividir por r²</p>
+                    <p>(10⁻⁹)² = 10⁻¹⁸ m²</p>
+                    
+                    <div class="formula" style="background: rgba(0, 255, 65, 0.2);">
+                        F = 2.30 × 10⁻²⁸ / 10⁻¹⁸ = <strong>2.30 × 10⁻¹⁰ N</strong>
+                    </div>
+                    
+                    <p style="color: #00ccff; margin-top: 15px;"><strong>Interpretación:</strong> La fuerza es muy pequeña (0.23 nanoNewtons), pero en la escala atómica es gigantesca y es lo que mantiene los átomos en equilibrio dinámico.</p>
+                </div>
+            </div>
+
+            <div class="exercise">
+                <h3>Ejercicio 1.2 - Distancia Crítica</h3>
+                <p><strong>Problema:</strong></p>
+                <p>¿A qué distancia debe colocarse un electrón respecto a un protón para que la fuerza atractiva sea de 10⁻⁸ N?</p>
+                <p style="color: #ffaa00; margin-top: 10px;"><strong>Datos:</strong></p>
+                <ul style="margin-left: 20px;">
+                    <li>Carga del electrón: e = 1.6 × 10⁻¹⁹ C (en magnitud)</li>
+                    <li>F = 10⁻⁸ N</li>
+                </ul>
+                
+                <button class="toggle-btn" onclick="toggleSolution('sol1_2')">Ver Solución ▼</button>
+                
+                <div id="sol1_2" class="solution" style="display:none;">
+                    <h4>Solución:</h4>
+                    <p><strong>Paso 1:</strong> Despejar r de la ecuación de Coulomb</p>
+                    <div class="formula">
+                        F = k · (q₁ · q₂) / r²  →  r = √(k · q₁ · q₂ / F)
+                    </div>
+                    
+                    <p><strong>Paso 2:</strong> Sustituir valores</p>
+                    <div class="formula">
+                        r = √((8.99 × 10⁹) · (1.6 × 10⁻¹⁹)² / 10⁻⁸)
+                    </div>
+                    
+                    <p><strong>Paso 3:</strong> Calcular dentro de la raíz</p>
+                    <p>Numerador: 8.99 × 10⁹ × 2.56 × 10⁻³⁸ = 2.30 × 10⁻²⁸</p>
+                    <p>División: 2.30 × 10⁻²⁸ / 10⁻⁸ = 2.30 × 10⁻²⁰</p>
+                    
+                    <div class="formula" style="background: rgba(0, 255, 65, 0.2);">
+                        r = √(2.30 × 10⁻²⁰) = <strong>4.8 × 10⁻¹¹ m = 0.048 nm</strong>
+                    </div>
+                    
+                    <p style="color: #00ccff; margin-top: 15px;"><strong>Interpretación:</strong> Esta es aproximadamente la mitad del radio de Bohr del átomo de hidrógeno. A esta escala, los efectos cuánticos son dominantes.</p>
+                </div>
+            </div>
+
+            <div class="exercise">
+                <h3>Ejercicio 1.3 - Tres Cargas Alineadas</h3>
+                <p><strong>Problema:</strong></p>
+                <p>Tres cargas puntuales están alineadas horizontalmente: q₁ = +2 μC en x=0, q₂ = +3 μC en x=2 m, y q₃ = -1 μC en x=5 m. Encuentra la fuerza neta sobre q₂ debida a q₁ y q₃.</p>
+                
+                <button class="toggle-btn" onclick="toggleSolution('sol1_3')">Ver Solución ▼</button>
+                
+                <div id="sol1_3" class="solution" style="display:none;">
+                    <h4>Solución:</h4>
+                    <p><strong>Paso 1:</strong> Calcular distancias</p>
+                    <p>r₁₂ = 2 - 0 = 2 m</p>
+                    <p>r₂₃ = 5 - 2 = 3 m</p>
+                    
+                    <p><strong>Paso 2:</strong> Fuerza de q₁ sobre q₂ (repulsiva, hacia +x)</p>
+                    <div class="formula">
+                        F₁₂ = k · |q₁ · q₂| / r₁₂² = (8.99 × 10⁹) · (2 × 10⁻⁶) · (3 × 10⁻⁶) / 4
+                        <br>= 1.35 × 10⁻² N (hacia derecha: +)
+                    </div>
+                    
+                    <p><strong>Paso 3:</strong> Fuerza de q₃ sobre q₂ (atractiva, hacia +x)</p>
+                    <div class="formula">
+                        F₃₂ = k · |q₂ · q₃| / r₂₃² = (8.99 × 10⁹) · (3 × 10⁻⁶) · (1 × 10⁻⁶) / 9
+                        <br>= 3 × 10⁻³ N (hacia derecha: +)
+                    </div>
+                    
+                    <p><strong>Paso 4:</strong> Fuerza neta (ambas hacia la derecha)</p>
+                    <div class="formula" style="background: rgba(0, 255, 65, 0.2);">
+                        F_neta = 1.35 × 10⁻² + 3 × 10⁻³ = <strong>1.65 × 10⁻² N</strong> (hacia la derecha)
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- NIVEL 2: DISTRIBUCIONES Y CAMPOS -->
+        <section class="continuous-section">
+            <h2>⭐⭐ NIVEL 2: Campos Eléctricos Continuos</h2>
+
+            <div class="exercise">
+                <h3>Ejercicio 2.1 - Campo de una Esfera Uniformemente Cargada</h3>
+                <p><strong>Problema:</strong></p>
+                <p>Una esfera metálica de radio R = 0.1 m tiene una carga total Q = 5 × 10⁻⁶ C (uniformemente distribuida en su superficie). Calcula el campo eléctrico a una distancia r = 0.2 m del centro de la esfera.</p>
+                
+                <button class="toggle-btn" onclick="toggleSolution('sol2_1')">Ver Solución ▼</button>
+                
+                <div id="sol2_1" class="solution" style="display:none;">
+                    <h4>Solución:</h4>
+                    <p><strong>Principio:</strong> Para una distribución esférica simétrica, el campo fuera de la esfera es igual al de una carga puntual en el centro.</p>
+                    
+                    <p><strong>Paso 1:</strong> Aplicar la ecuación del campo</p>
+                    <div class="formula">
+                        E = k · Q / r²
+                    </div>
+                    
+                    <p><strong>Paso 2:</strong> Verificar que r > R (sí, 0.2 m > 0.1 m)</p>
+                    
+                    <p><strong>Paso 3:</strong> Sustituir</p>
+                    <div class="formula">
+                        E = (8.99 × 10⁹) · (5 × 10⁻⁶) / (0.2)²
+                    </div>
+                    
+                    <p><strong>Paso 4:</strong> Calcular</p>
+                    <div class="formula" style="background: rgba(255, 215, 0, 0.2);">
+                        E = (8.99 × 10⁹) · (5 × 10⁻⁶) / 0.04 = <strong>1.12 × 10⁶ N/C</strong>
+                    </div>
+                    
+                    <p style="color: #ffd700; margin-top: 15px;"><strong>Interpretación:</strong> El campo es muy intenso (más de un millón de Newtons por Coulomb). Una carga de prueba de +1 μC colocada aquí experimentaría una fuerza de 1.12 N.</p>
+                </div>
+            </div>
+
+            <div class="exercise">
+                <h3>Ejercicio 2.2 - Campo Dentro de una Esfera Conductora</h3>
+                <p><strong>Problema:</strong></p>
+                <p>¿Cuál es el campo eléctrico en un punto dentro de un conductor esférico cargado? (Asume la esfera del ejercicio anterior)</p>
+                
+                <button class="toggle-btn" onclick="toggleSolution('sol2_2')">Ver Solución ▼</button>
+                
+                <div id="sol2_2" class="solution" style="display:none;">
+                    <h4>Solución:</h4>
+                    <p><strong>Principio fundamental:</strong> En el interior de un conductor en equilibrio electrostático, el campo eléctrico es siempre cero.</p>
+                    
+                    <p><strong>Razón física:</strong></p>
+                    <p>Los electrones libres en el conductor se redistribuyen hasta que el campo neto sea cero en el interior. Si no fuera así, habría movimiento de cargas, violando el equilibrio.</p>
+                    
+                    <div class="formula" style="background: rgba(255, 215, 0, 0.2);">
+                        E_interior = <strong>0 N/C</strong>
+                    </div>
+                    
+                    <p style="color: #ffd700; margin-top: 15px;"><strong>Aplicación práctica:</strong> Este es el principio de la jaula de Faraday. Un conductor hueco proporciona protección electromagnética para cualquier cosa en su interior.</p>
+                </div>
+            </div>
+
+            <div class="exercise">
+                <h3>Ejercicio 2.3 - Capacitor de Placas Paralelas</h3>
+                <p><strong>Problema:</strong></p>
+                <p>Un capacitor de placas paralelas tiene área A = 0.01 m², separación d = 0.001 m, y está cargado con Q = 1 × 10⁻⁶ C. Calcula:</p>
+                <ol style="margin-left: 20px;">
+                    <li>La densidad superficial de carga σ</li>
+                    <li>El campo eléctrico entre las placas</li>
+                    <li>La diferencia de potencial V</li>
+                </ol>
+                
+                <button class="toggle-btn" onclick="toggleSolution('sol2_3')">Ver Solución ▼</button>
+                
+                <div id="sol2_3" class="solution" style="display:none;">
+                    <h4>Solución:</h4>
+                    <p><strong>Parte A: Densidad Superficial</strong></p>
+                    <div class="formula">
+                        σ = Q / A = (1 × 10⁻⁶) / 0.01 = <strong>1 × 10⁻⁴ C/m²</strong>
+                    </div>
+                    
+                    <p><strong>Parte B: Campo Eléctrico</strong></p>
+                    <p>Para placas paralelas infinitas: E = σ / ε₀</p>
+                    <p>Donde ε₀ = 8.85 × 10⁻¹² F/m</p>
+                    <div class="formula">
+                        E = (1 × 10⁻⁴) / (8.85 × 10⁻¹²) = <strong>1.13 × 10⁷ N/C</strong>
+                    </div>
+                    
+                    <p><strong>Parte C: Diferencia de Potencial</strong></p>
+                    <p>V = E · d</p>
+                    <div class="formula" style="background: rgba(255, 215, 0, 0.2);">
+                        V = (1.13 × 10⁷) · (0.001) = <strong>1.13 × 10⁴ V = 11.3 kV</strong>
+                    </div>
+                    
+                    <p style="color: #ffd700; margin-top: 15px;"><strong>Interpretación:</strong> Un campo muy intenso con un voltaje alto, típico de capacitores de precisión usados en electrónica.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- NIVEL 3: PROBLEMAS AVANZADOS -->
+        <section class="discrete-section">
+            <h2>⭐⭐⭐ NIVEL 3: Problemas Avanzados</h2>
+
+            <div class="exercise">
+                <h3>Ejercicio 3.1 - Energía Potencial Electrostática</h3>
+                <p><strong>Problema:</strong></p>
+                <p>Dos cargas puntuales: q₁ = +2 × 10⁻⁶ C y q₂ = +3 × 10⁻⁶ C están separadas r = 0.5 m. Calcula:</p>
+                <ol style="margin-left: 20px;">
+                    <li>La energía potencial del sistema</li>
+                    <li>El trabajo requerido para separarlas a infinito</li>
+                </ol>
+                
+                <button class="toggle-btn" onclick="toggleSolution('sol3_1')">Ver Solución ▼</button>
+                
+                <div id="sol3_1" class="solution" style="display:none;">
+                    <h4>Solución:</h4>
+                    <p><strong>Parte A: Energía Potencial</strong></p>
+                    <p>La energía potencial electrostática es:</p>
+                    <div class="formula">
+                        U = k · (q₁ · q₂) / r
+                    </div>
+                    
+                    <p><strong>Sustituir valores:</strong></p>
+                    <div class="formula">
+                        U = (8.99 × 10⁹) · (2 × 10⁻⁶) · (3 × 10⁻⁶) / 0.5
+                        <br>= (8.99 × 10⁹) · (6 × 10⁻¹²) / 0.5
+                        <br>= 5.39 × 10⁻² J = <strong>53.9 mJ</strong>
+                    </div>
+                    
+                    <p><strong>Parte B: Trabajo para Separar</strong></p>
+                    <p>El trabajo externo requerido es igual a la energía potencial inicial (menos la final, que es cero a infinito):</p>
+                    <div class="formula" style="background: rgba(255, 105, 180, 0.2);">
+                        W = ΔU = U_∞ - U_inicial = 0 - 53.9 mJ = <strong>-53.9 mJ</strong>
+                    </div>
+                    <p style="color: #ff69b4;">El signo negativo indica que debemos hacer 53.9 mJ de trabajo <strong>contra</strong> la repulsión electrostática.</p>
+                </div>
+            </div>
+
+            <div class="exercise">
+                <h3>Ejercicio 3.2 - Campo en un Punto Arbitrario (Superposición)</h3>
+                <p><strong>Problema:</strong></p>
+                <p>Cuatro cargas idénticas de q = 1 × 10⁻⁶ C se encuentran en los vértices de un cuadrado de lado L = 1 m. Calcula el campo eléctrico en el centro del cuadrado.</p>
+                
+                <button class="toggle-btn" onclick="toggleSolution('sol3_2')">Ver Solución ▼</button>
+                
+                <div id="sol3_2" class="solution" style="display:none;">
+                    <h4>Solución:</h4>
+                    <p><strong>Paso 1:</strong> Determinar la geometría</p>
+                    <p>La distancia desde cada vértice al centro es:</p>
+                    <div class="formula">
+                        r = L√2 / 2 = 1 · √2 / 2 ≈ 0.707 m
+                    </div>
+                    
+                    <p><strong>Paso 2:</strong> Calcular el campo debido a una carga</p>
+                    <div class="formula">
+                        E_una = k · q / r² = (8.99 × 10⁹) · (1 × 10⁻⁶) / (0.707)²
+                        <br>= 1.80 × 10⁴ N/C
+                    </div>
+                    
+                    <p><strong>Paso 3:</strong> Aplicar simetría</p>
+                    <p>Cada carga crea un campo dirigido hacia afuera desde el centro (si son positivas). Por simetría, los campos de cargas opuestas se cancelan:</p>
+                    <ul style="margin-left: 20px;">
+                        <li>Campo de esquina superior derecha: apunta NE</li>
+                        <li>Campo de esquina inferior izquierda: apunta SW</li>
+                        <li>Estos dos se cancelan</li>
+                    </ul>
+                    
+                    <div class="formula" style="background: rgba(255, 105, 180, 0.2);">
+                        E_total = <strong>0 N/C</strong>
+                    </div>
+                    
+                    <p style="color: #ff69b4; margin-top: 15px;"><strong>Conclusión:</strong> La simetría es tu aliada. En el centro de una distribución simétrica de cargas iguales, el campo se anula.</p>
+                </div>
+            </div>
+
+            <div class="exercise">
+                <h3>Ejercicio 3.3 - Fuerza Neta en un Dipolo</h3>
+                <p><strong>Problema:</strong></p>
+                <p>Un dipolo eléctrico consiste en +q = +2 × 10⁻⁶ C y -q = -2 × 10⁻⁶ C separadas una distancia d = 0.01 m. Se coloca en un campo eléctrico uniforme E = 1 × 10⁵ N/C. Calcula el momento dipolar y el torque (momento de torsión) sobre el dipolo si forma un ángulo θ = 30° con el campo.</p>
+                
+                <button class="toggle-btn" onclick="toggleSolution('sol3_3')">Ver Solución ▼</button>
+                
+                <div id="sol3_3" class="solution" style="display:none;">
+                    <h4>Solución:</h4>
+                    <p><strong>Parte A: Momento Dipolar</strong></p>
+                    <p>El momento dipolar se define como:</p>
+                    <div class="formula">
+                        p = q · d = (2 × 10⁻⁶) · (0.01) = <strong>2 × 10⁻⁸ C·m</strong>
+                    </div>
+                    
+                    <p><strong>Parte B: Torque sobre el Dipolo</strong></p>
+                    <p>El torque en un dipolo en un campo uniforme es:</p>
+                    <div class="formula">
+                        τ = p · E · sin(θ)
+                    </div>
+                    
+                    <p><strong>Sustituir:</strong></p>
+                    <div class="formula">
+                        τ = (2 × 10⁻⁸) · (1 × 10⁵) · sin(30°)
+                        <br>= (2 × 10⁻⁸) · (1 × 10⁵) · 0.5
+                    </div>
+                    
+                    <div class="formula" style="background: rgba(255, 105, 180, 0.2);">
+                        τ = <strong>1 × 10⁻³ N·m = 1 mN·m</strong>
+                    </div>
+                    
+                    <p style="color: #ff69b4; margin-top: 15px;"><strong>Interpretación:</strong> El dipolo experimenta un torque que tiende a alinearlo con el campo. Si θ = 0° (alineado), τ = 0. Si θ = 90° (perpendicular), τ es máximo.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- NIVEL 4: DESAFÍO MÁXIMO -->
+        <section class="continuous-section">
+            <h2>⭐⭐⭐⭐ NIVEL 4: El Desafío Final (Matemáticas Avanzadas)</h2>
+
+            <div class="exercise">
+                <h3>Ejercicio 4.1 - Integración: Barra Uniformemente Cargada</h3>
+                <p><strong>Problema:</strong></p>
+                <p>Una barra de longitud L = 0.1 m tiene una densidad lineal de carga uniforme λ = 5 × 10⁻⁶ C/m. Calcula el campo eléctrico en un punto P ubicado a una distancia perpendicular a = 0.05 m del extremo de la barra.</p>
+                
+                <button class="toggle-btn" onclick="toggleSolution('sol4_1')">Ver Solución ▼</button>
+                
+                <div id="sol4_1" class="solution" style="display:none;">
+                    <h4>Solución (Requiere Cálculo Integral):</h4>
+                    <p><strong>Paso 1:</strong> Configurar el sistema de coordenadas</p>
+                    <p>Coloca la barra a lo largo del eje x desde x=0 a x=L, y el punto P en (0, a).</p>
+                    
+                    <p><strong>Paso 2:</strong> Campo debido a un elemento diferencial dq = λ dx</p>
+                    <p>La distancia de un elemento en posición x es: r = √(x² + a²)</p>
+                    <div class="formula">
+                        dE = k · dq / r² = k · λ · dx / (x² + a²)
+                    </div>
+                    
+                    <p><strong>Paso 3:</strong> Componentes (por simetría, solo componente y es relevante)</strong></p>
+                    <div class="formula">
+                        dE_y = dE · cos(α) = k · λ · a · dx / (x² + a²)^(3/2)
+                    </div>
+                    
+                    <p><strong>Paso 4:</strong> Integrar</p>
+                    <div class="formula">
+                        E_y = ∫₀ᴸ k · λ · a · dx / (x² + a²)^(3/2)
+                        <br>= k · λ · a · [x / (a² √(x² + a²))]₀ᴸ
+                    </div>
+                    
+                    <p><strong>Paso 5:</strong> Evaluar en los límites</p>
+                    <div class="formula">
+                        E_y = k · λ / a · [L / √(L² + a²)]
+                    </div>
+                    
+                    <p><strong>Sustituir números:</strong></p>
+                    <div class="formula">
+                        E_y = (8.99 × 10⁹) · (5 × 10⁻⁶) / 0.05 · [0.1 / √(0.01 + 0.0025)]
+                        <br>= 8.99 × 10⁵ · [0.1 / √0.0125]
+                        <br>= 8.99 × 10⁵ · [0.1 / 0.112]
+                    </div>
+                    
+                    <div class="formula" style="background: rgba(255, 215, 0, 0.2);">
+                        E_y = <strong>8.03 × 10⁵ N/C</strong>
+                    </div>
+                </div>
+            </div>
+
+            <div class="exercise">
+                <h3>Ejercicio 4.2 - Ley de Gauss: Simetría Cilíndrica</h3>
+                <p><strong>Problema:</strong></p>
+                <p>Un cilindro infinito tiene una densidad de carga volumétrica uniforme ρ = 1 × 10⁻⁶ C/m³ y radio R = 0.1 m. Usa la Ley de Gauss para encontrar el campo eléctrico a una distancia r = 0.2 m del eje (fuera del cilindro).</p>
+                
+                <button class="toggle-btn" onclick="toggleSolution('sol4_2')">Ver Solución ▼</button>
+                
+                <div id="sol4_2" class="solution" style="display:none;">
+                    <h4>Solución (Ley de Gauss):</h4>
+                    <p><strong>Paso 1:</strong> Aplicar la Ley de Gauss</p>
+                    <div class="formula">
+                        ∮ E · dA = Q_encerrada / ε₀
+                    </div>
+                    
+                    <p><strong>Paso 2:</strong> Elegir superficie gaussiana (cilindro coaxial de radio r y altura h)</p>
+                    <p>Por simetría, E es radial y constante a distancia r:</p>
+                    <div class="formula">
+                        E · 2πrh = Q_encerrada / ε₀
+                    </div>
+                    
+                    <p><strong>Paso 3:</strong> Calcular carga encerrada</p>
+                    <p>Volumen del cilindro interior: V = πR²h</p>
+                    <div class="formula">
+                        Q_encerrada = ρ · πR²h = (1 × 10⁻⁶) · π · (0.1)² · h
+                    </div>
+                    
+                    <p><strong>Paso 4:</strong> Despejar E</p>
+                    <div class="formula">
+                        E · 2πrh = (ρ · πR²h) / ε₀
+                        <br>E = (ρ ·
+            <h2>🔗 La Gran Unificación: Discreto → Continuo</h2>
+            <p>Lo fascinante es que ambos enfoques son correctos, solo que operan en escalas diferentes:</p>
+            
+            <div style="background: rgba(0,255,65,0.1); padding: 20px; margin: 20px 0; border-radius: 5px;">
+                <p><strong>A nivel microscópico (cuántico):</strong> Las cargas son discretas (cuantos), y la Ley de Coulomb describe fuerzas puntuales.</p>
+                <p style="margin-top: 10px;"><strong>A nivel macroscópico (clásico):</strong> Hay tantas cargas que podemos aproximar la distribución como continua, y usamos campos eléctricos y ecuaciones de Maxwell.</p>
+                <p style="margin-top: 10px;"><strong>El puente:</strong> La Electrodinámica Cuántica (QED) unifica ambos mundos mediante campos cuánticos. ¡Cada punto del espacio es un "puerto de red" del universo!</p>
+            </div>
+
+            <div class="curiosity">
+                <strong>🎮 Analogía Última:</strong> Piénsalo como un videojuego. A nivel de código fuente (Planck), todo es discreto: bits y píxeles de información cuántica. Pero cuando haces zoom hacia afuera (campo cósmico), los píxeles se funden en gradientes suaves. La Ley de Coulomb es el shader que renderiza la interacción electromagnética en ambas escalas.
+            </div>
+        </section>
+
+        <!-- CONTACTO -->
+        <footer>
+            <div class="contact">
+                <h2>📧 ¿Quieres explorar más?</h2>
+                <p>Contacta con el autor para preguntas, sugerencias o para discutir la intersección entre física clásica y cultura geek.</p>
+                <p style="margin-top: 15px;">
+                    <strong>Email:</strong> <a href="mailto:carlossibaja644@gmail.com">carlossibaja644@gmail.com</a><br>
+                    <strong>Teléfono:</strong> <a href="tel:3103106954">+57 310 310 6954</a>
+                </p>
+                <div class="reference">
+                    "La física es la poesía de la naturaleza; la carga eléctrica es su métrica fundamental."
+                </div>
+            </div>
+
+            <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #00ff41;">
+                <p><strong>Inspirado en:</strong></p>
+                <p>• "A Brief History of Time" - Stephen Hawking</p>
+                <p>• "The Matrix" - Las Wachowski (metáforas de sistemas y realidad)</p>
+                <p>• "Surely You're Joking, Mr. Feynman" - Richard Feynman (el espíritu geek de la ciencia)</p>
+                <p style="margin-top: 20px; font-size: 0.9em; opacity: 0.8;">© 2025 | Ley de Coulomb: Donde la discreción encuentra el continuo</p>
+            </div>
+        </footer>
+    </div>
+
+  <script defer src="/assets/site-shell.js"></script>
+</body>
+</html>

@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Odisea Optimus | Prof. Carlos Alberto Martínez</title>
+    <!-- Librerías Externas -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    
+    <style>
+        :root {
+            --mar-egeo: #003459;
+            --mar-claro: #007ea7;
+            --oro-olimpo: #c19a28;
+            --arena: #fdfaf1;
+            --bronce: #7a4419;
+            --noche: #00171f;
+            --acento: #ae2012;
+            --pergamino: #f4ecd8;
+        }
+
+        body { 
+            font-family: 'Gentium Book Plus', serif; 
+            background-color: var(--arena); 
+            color: var(--noche);
+            scroll-behavior: smooth;
+        }
+
+        .font-cinzel { font-family: 'Cinzel', serif; }
+
+        /* Estilo Griego/Medieval */
+        .greek-border {
+            border: 6px double var(--oro-olimpo);
+            position: relative;
+        }
+        
+        .parchment {
+            background-color: var(--pergamino);
+            background-image: url("https://www.transparenttextures.com/patterns/paper-fibers.png");
+            border: 1px solid #d2c19d;
+            box-shadow: 5px 5px 15px rgba(0,0,0,0.1);
+        }
+
+        header {
+            background: var(--noche);
+            border-bottom: 4px solid var(--oro-olimpo);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+
+        .math-card {
+            background: white;
+            border-radius: 1rem;
+            box-shadow: 0 10px 30px -5px rgba(0,0,0,0.1);
+            border-left: 8px solid var(--mar-egeo);
+        }
+
+        .btn-gold {
+            background: var(--oro-olimpo);
+            color: var(--noche);
+            transition: all 0.3s;
+        }
+        .btn-gold:hover {
+            background: #d4af37;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(193, 154, 40, 0.4);
+        }
+
+        canvas { border-radius: 0.5rem; background: #001b2e; }
+
+        .divider-medieval {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--oro-olimpo), transparent);
+            margin: 2rem 0;
+        }
+    </style>
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/assets/site-shell.css">
+  <meta name="site-route" content="/guias-estudio/matematicas-universitarias/calculo-diferencial/optimizacion">
+  <meta name="site-category" content="Matemáticas">
+  <meta name="site-label" content="Optimizacion">
+</head>
+<body class="pt-20">
+
+    <header class="fixed top-0 w-full z-50 py-4">
+        <div class="max-w-6xl mx-auto px-4 flex justify-between items-center">
+            <a href="#" class="font-cinzel text-xl text-white tracking-widest uppercase">ODISEA<span class="text-oro-olimpo">OPTIMUS</span></a>
+            <nav class="hidden md:flex gap-8 font-cinzel text-xs uppercase tracking-tighter">
+                <a href="#teoria" class="text-white hover:text-oro-olimpo transition">Fundamentos</a>
+                <a href="#simulador" class="text-white hover:text-oro-olimpo transition">Simulador</a>
+                <a href="#ejercicios" class="text-white hover:text-oro-olimpo transition">Códice</a>
+                <a href="#contacto" class="text-white hover:text-oro-olimpo transition">Contacto</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="relative h-[50vh] flex items-center justify-center overflow-hidden bg-slate-900">
+        <div class="absolute inset-0 opacity-40">
+            <img src="https://images.unsplash.com/photo-1516306580123-e6e52b1b7b5f?auto=format&fit=crop&w=1920&q=80" alt="Mar" class="w-full h-full object-cover">
+        </div>
+        <div class="relative z-10 text-center px-4 max-w-3xl">
+            <h1 class="font-cinzel text-5xl md:text-7xl text-oro-olimpo mb-6 drop-shadow-lg">El Arte de la Optimización</h1>
+            <p class="text-xl md:text-2xl text-white italic font-light">"Hallar lo máximo entre lo finito, la gesta del cálculo diferencial."</p>
+        </div>
+    </section>
+
+    <main class="max-w-6xl mx-auto px-4 py-12">
+        
+        <!-- Fundamentos Teóricos -->
+        <section id="teoria" class="mb-20">
+            <div class="text-center mb-12">
+                <h2 class="font-cinzel text-4xl text-bronce mb-2">Fundamentos del Cálculo</h2>
+                <div class="divider-medieval"></div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="parchment p-8 rounded-lg">
+                    <h3 class="font-cinzel font-bold text-mar-egeo mb-4 italic">1. La Razón de Cambio</h3>
+                    <p class="text-sm">La derivada nos indica cómo cambia una función en cada instante. Visualmente, es la pendiente de la recta tangente.</p>
+                </div>
+                <div class="parchment p-8 rounded-lg border-t-4 border-oro-olimpo">
+                    <h3 class="font-cinzel font-bold text-mar-egeo mb-4 italic">2. El Punto Crítico</h3>
+                    <p class="text-sm">Ocurre donde \(f'(x) = 0\). En la cima de una montaña o el fondo de un valle, el mundo parece "plano" por un instante.</p>
+                </div>
+                <div class="parchment p-8 rounded-lg">
+                    <h3 class="font-cinzel font-bold text-mar-egeo mb-4 italic">3. La Optimización</h3>
+                    <p class="text-sm">Consiste en hallar los valores de \(x\) que nos dan el mayor beneficio o el menor costo/tiempo posible.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- El Desafío de Odiseo (Problema Principal) -->
+        <section id="problema" class="mb-20">
+            <div class="math-card p-10 bg-white">
+                <h2 class="font-cinzel text-2xl text-mar-egeo mb-6 flex items-center gap-4">
+                    <i class="fas fa-scroll text-oro-olimpo"></i> El Manuscrito de Circe
+                </h2>
+                <div class="grid md:grid-cols-2 gap-10 items-center">
+                    <div>
+                        <p class="mb-4 text-lg">Odiseo está a <strong>3 km</strong> de la costa en su balsa. El palacio aguarda a <strong>8 km</strong> por tierra. Si rema a <strong>4 km/h</strong> y camina a <strong>6 km/h</strong>:</p>
+                        <div class="bg-indigo-50 p-6 rounded-xl border-l-4 border-indigo-600 font-mono text-sm">
+                            T(x) = \(\frac{\sqrt{3^2 + x^2}}{4} + \frac{8 - x}{6}\)
+                        </div>
+                        <p class="mt-4 text-slate-600 italic">Derivando e igualando a cero, encontramos el punto donde el tiempo se detiene ante la eficiencia.</p>
+                    </div>
+                    <div class="bg-slate-900 p-6 rounded-2xl shadow-2xl">
+                        <h4 class="text-oro-olimpo font-cinzel text-xs mb-4 uppercase">Simulación en Tiempo Real</h4>
+                        <canvas id="mapCanvas" class="w-full h-48 mb-4 border border-slate-700"></canvas>
+                        <div class="flex justify-between items-center px-2">
+                            <span class="text-slate-400 text-xs">Punto Crítico: 2.68 km</span>
+                            <span id="tTotalBadge" class="bg-oro-olimpo text-noche px-3 py-1 rounded-full text-xs font-bold font-mono">0.00 h</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Controles del Simulador -->
+                <div class="mt-10 p-8 bg-noche rounded-2xl">
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div class="space-y-4">
+                            <label class="flex justify-between text-xs font-bold text-slate-400">Punto de Desembarco: <span id="xDisplay" class="text-oro-olimpo">2.68 km</span></label>
+                            <input type="range" id="xSlider" min="0" max="8" step="0.01" value="2.68" class="w-full accent-oro-olimpo">
+                        </div>
+                        <div class="space-y-4">
+                            <label class="flex justify-between text-xs font-bold text-slate-400">Velocidad Remo (\(v_1\)): <span id="v1Display" class="text-mar-claro">4 km/h</span></label>
+                            <input type="range" id="v1Slider" min="1" max="10" step="0.1" value="4" class="w-full accent-mar-claro">
+                        </div>
+                    </div>
+                    <div class="mt-6 flex gap-4">
+                        <button onclick="irAlOptimo()" class="flex-1 btn-gold py-3 rounded-lg font-cinzel font-bold text-sm tracking-widest shadow-lg">CALCULAR ÓPTIMO</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Códice de Ejercicios Resueltos -->
+        <section id="ejercicios" class="mb-20">
+            <h2 class="font-cinzel text-3xl text-center text-bronce mb-12 italic">Códice de Sabiduría: Ejercicios Resueltos</h2>
+            
+            <div class="space-y-12">
+                <!-- Ejercicio 1 -->
+                <div class="parchment p-10 rounded-xl relative overflow-hidden">
+                    <div class="absolute -top-4 -right-4 w-24 h-24 bg-oro-olimpo opacity-10 rotate-45"></div>
+                    <h3 class="font-cinzel text-xl text-mar-egeo mb-4 border-b border-slate-300 pb-2">I. El Cercado del Pastor</h3>
+                    <p class="mb-6">Un pastor desea cercar un terreno rectangular de <strong>200 m²</strong> junto a un río recto. Si no necesita valla del lado del río, ¿cuáles son las dimensiones que minimizan el costo de la cerca?</p>
+                    
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div class="bg-white/50 p-6 rounded-lg border border-dashed border-slate-400">
+                            <p class="font-bold text-xs uppercase mb-2">Planteamiento:</p>
+                            <ul class="text-sm space-y-2">
+                                <li>Área: \(x \cdot y = 200 \implies y = 200/x\)</li>
+                                <li>Perímetro (Valla): \(P = x + 2y\)</li>
+                                <li>Función a minimizar: \(P(x) = x + \frac{400}{x}\)</li>
+                            </ul>
+                        </div>
+                        <div class="bg-indigo-600 text-white p-6 rounded-lg shadow-xl">
+                            <p class="font-bold text-xs uppercase mb-2">Resolución:</p>
+                            <p class="text-xs mb-4">\(P'(x) = 1 - \frac{400}{x^2} = 0 \implies x^2 = 400 \)</p>
+                            <p class="font-cinzel text-lg">Solución: x = 20m, y = 10m</p>
+                            <p class="text-[10px] mt-2 opacity-80">El perímetro mínimo es de 40 metros.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ejercicio 2 -->
+                <div class="parchment p-10 rounded-xl">
+                    <h3 class="font-cinzel text-xl text-mar-egeo mb-4 border-b border-slate-300 pb-2">II. La Caja del Tesoro</h3>
+                    <p class="mb-6">De una hoja cuadrada de cartón de <strong>12 cm</strong> por lado, se cortan cuadrados iguales en las esquinas para formar una caja abierta. ¿Cuál debe ser la medida del corte para que el volumen sea máximo?</p>
+                    
+                    <div class="bg-white/60 p-6 rounded-lg mb-4 text-center">
+                        <p class="font-mono text-lg italic">V(x) = x(12 - 2x)²</p>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-3 gap-4 text-center">
+                        <div class="p-4 bg-slate-100 rounded">
+                            <p class="text-[10px] font-bold">DERIVADA</p>
+                            <p class="text-xs italic">V'(x) = 12x² - 96x + 144</p>
+                        </div>
+                        <div class="p-4 bg-slate-100 rounded">
+                            <p class="text-[10px] font-bold">PUNTO CRÍTICO</p>
+                            <p class="text-xs font-bold italic">x = 2 cm</p>
+                        </div>
+                        <div class="p-4 bg-oro-olimpo/20 rounded">
+                            <p class="text-[10px] font-bold">VOLUMEN MÁX</p>
+                            <p class="text-xs font-bold italic">128 cm³</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quiz Interactivo -->
+        <section id="quiz" class="max-w-2xl mx-auto mb-20 bg-white p-10 rounded-[2rem] shadow-2xl border-2 border-slate-50">
+            <h3 class="font-cinzel text-2xl text-center text-mar-egeo mb-8">El Juicio del Navegante</h3>
+            <div id="quiz-q" class="text-lg font-bold mb-6 text-slate-800">Si la velocidad por tierra (caminar) fuera igual a la de remo, ¿qué trayectoria elegirías?</div>
+            <div id="quiz-options" class="space-y-3">
+                <button onclick="checkQuiz(0)" class="w-full text-left p-4 rounded-xl border-2 border-slate-100 hover:border-mar-claro transition">Ir directamente al punto más cercano de la playa (x=0).</button>
+                <button onclick="checkQuiz(1)" class="w-full text-left p-4 rounded-xl border-2 border-slate-100 hover:border-mar-claro transition">Navegar en línea recta hacia el palacio de Circe.</button>
+                <button onclick="checkQuiz(2)" class="w-full text-left p-4 rounded-xl border-2 border-slate-100 hover:border-mar-claro transition">Mantener el desembarco en x = 2.68 km.</button>
+            </div>
+            <div id="quiz-feedback" class="mt-6 p-4 rounded-xl hidden"></div>
+        </section>
+
+        <!-- Sección Épica de Contacto -->
+        <section id="contacto" class="relative bg-noche text-white rounded-[3rem] p-12 md:p-24 overflow-hidden shadow-inner">
+            <div class="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/royal-lineage.png')]"></div>
+            
+            <div class="relative z-10 text-center max-w-4xl mx-auto">
+                <h2 class="font-cinzel text-5xl text-oro-olimpo mb-6 drop-shadow">Hágase la luz en el conocimiento</h2>
+                <p class="text-mar-claro text-xl italic mb-12">"Tutorías de Excelencia en las Artes del Cálculo y la Física"</p>
+                
+                <div class="grid md:grid-cols-2 gap-10 items-stretch">
+                    <div class="bg-white/5 backdrop-blur-md border border-white/10 p-8 rounded-[2rem] flex flex-col justify-center transform hover:scale-105 transition duration-500">
+                        <i class="fas fa-quill-pen text-4xl text-oro-olimpo mb-4"></i>
+                        <h3 class="font-cinzel text-xs tracking-widest text-slate-400 mb-2 uppercase font-bold">Pergamino Electrónico</h3>
+                        <a href="mailto:carlossibaja644@gmail.com" class="text-xl font-bold hover:text-oro-olimpo transition underline decoration-dashed decoration-oro-olimpo underline-offset-8">carlossibaja644@gmail.com</a>
+                    </div>
+                    
+                    <div class="bg-white/5 backdrop-blur-md border border-white/10 p-8 rounded-[2rem] flex flex-col justify-center transform hover:scale-105 transition duration-500">
+                        <i class="fas fa-scroll text-4xl text-green-500 mb-4"></i>
+                        <h3 class="font-cinzel text-xs tracking-widest text-slate-400 mb-2 uppercase font-bold">Mensajería de Cristal</h3>
+                        <p class="text-3xl font-bold tracking-tighter">310 310 6954</p>
+                        <p class="text-[10px] text-slate-500 mt-2 uppercase font-bold">Sede del Maestro: Carlos Alberto Martínez S.</p>
+                    </div>
+                </div>
+
+                <div class="mt-16">
+                    <a href="https://wa.me/573103106954" target="_blank" class="inline-flex items-center gap-4 bg-oro-olimpo text-noche px-10 py-5 rounded-full font-cinzel font-bold text-lg hover:bg-white transition shadow-2xl group">
+                        <i class="fab fa-whatsapp text-2xl group-hover:scale-125 transition"></i> 
+                        SOLICITAR AUDIENCIA
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="py-12 bg-noche text-slate-600 text-center text-sm">
+        <div class="divider-medieval max-w-xs mx-auto mb-6"></div>
+        <p class="font-cinzel tracking-widest text-oro-olimpo/40 mb-2 italic uppercase">Scientia Vincit Omnia</p>
+        <p>&copy; MMXXVI Códice Educativo | Maestro Carlos Alberto Martínez Sibaja</p>
+    </footer>
+
+    <script>
+        const mapCanvas = document.getElementById('mapCanvas');
+        const mapCtx = mapCanvas.getContext('2d');
+        const xSlider = document.getElementById('xSlider');
+        const v1Slider = document.getElementById('v1Slider');
+
+        const a = 3;  // km perpendicular
+        const b = 8;  // km total costa
+        const v2 = 6; // km/h caminar
+
+        function init() {
+            mapCanvas.width = mapCanvas.offsetWidth;
+            mapCanvas.height = mapCanvas.offsetHeight;
+            update();
+        }
+
+        function calculate(x, v1) {
+            const d1 = Math.sqrt(a**2 + x**2);
+            const d2 = b - x;
+            return (d1/v1) + (d2/v2);
+        }
+
+        function irAlOptimo() {
+            const v1 = parseFloat(v1Slider.value);
+            let xOpt;
+            if (v1 < v2) {
+                xOpt = (a * v1) / Math.sqrt(v2**2 - v1**2);
+                if (xOpt > b) xOpt = b;
+            } else {
+                xOpt = b;
+            }
+            xSlider.value = xOpt.toFixed(2);
+            update();
+        }
+
+        function update() {
+            const x = parseFloat(xSlider.value);
+            const v1 = parseFloat(v1Slider.value);
+            const total = calculate(x, v1);
+
+            document.getElementById('xDisplay').innerText = x.toFixed(2) + " km";
+            document.getElementById('v1Display').innerText = v1.toFixed(1) + " km/h";
+            document.getElementById('tTotalBadge').innerText = total.toFixed(3) + " h";
+
+            draw(x);
+        }
+
+        function draw(x) {
+            const ctx = mapCtx;
+            ctx.clearRect(0,0, mapCanvas.width, mapCanvas.height);
+            const margin = 30;
+            const w = mapCanvas.width - margin * 2;
+            const h = mapCanvas.height - margin * 2;
+            const sc = w / b;
+
+            // Costa
+            ctx.strokeStyle = '#c19a28';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.moveTo(margin, margin + a*sc);
+            ctx.lineTo(margin + b*sc, margin + a*sc);
+            ctx.stroke();
+
+            // Navegación
+            ctx.setLineDash([5, 5]);
+            ctx.strokeStyle = '#007ea7';
+            ctx.beginPath();
+            ctx.moveTo(margin, margin);
+            ctx.lineTo(margin + x*sc, margin + a*sc);
+            ctx.stroke();
+
+            // Tierra
+            ctx.setLineDash([]);
+            ctx.strokeStyle = '#fff';
+            ctx.beginPath();
+            ctx.moveTo(margin + x*sc, margin + a*sc);
+            ctx.lineTo(margin + b*sc, margin + a*sc);
+            ctx.stroke();
+
+            // Palacio
+            ctx.fillStyle = '#ae2012';
+            ctx.fillRect(margin + b*sc - 10, margin + a*sc - 20, 20, 20);
+        }
+
+        function checkQuiz(idx) {
+            const fb = document.getElementById('quiz-feedback');
+            fb.classList.remove('hidden');
+            if(idx === 1) {
+                fb.className = "mt-6 p-4 rounded-xl bg-green-100 text-green-800 font-bold border border-green-200";
+                fb.innerText = "¡Sabio juicio! Si las velocidades son iguales, el camino más corto es la línea recta entre el origen y el destino.";
+            } else {
+                fb.className = "mt-6 p-4 rounded-xl bg-red-100 text-red-800 font-bold border border-red-200";
+                fb.innerText = "No es el camino más óptimo. Si las velocidades se igualan, la hipotenusa (línea recta) siempre ganará.";
+            }
+        }
+
+        xSlider.addEventListener('input', update);
+        v1Slider.addEventListener('input', update);
+        window.onload = init;
+        window.onresize = init;
+    </script>
+
+  <script defer src="/assets/site-shell.js"></script>
+</body>
+</html>

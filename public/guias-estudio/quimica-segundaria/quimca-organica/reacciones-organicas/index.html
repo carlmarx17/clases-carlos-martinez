@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mundo Reacciones Orgánicas | Prof. Carlos Alberto Martinez</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        dark: {
+                            bg: '#0f172a',
+                            card: '#1e293b',
+                            border: '#334155'
+                        },
+                        react: {
+                            light: '#a78bfa',
+                            DEFAULT: '#7c3aed',
+                            dark: '#5b21b6'
+                        },
+                        energy: '#f59e0b',
+                        product: '#10b981'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Outfit', sans-serif;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        .card-shadow {
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        .dark .card-shadow {
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+        }
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        .reaction-canvas {
+            background: radial-gradient(circle, rgba(255,255,255,1) 0%, rgba(245,243,255,1) 100%);
+        }
+        .dark .reaction-canvas {
+            background: radial-gradient(circle, rgba(30,41,59,1) 0%, rgba(15,23,42,1) 100%);
+        }
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 1.5rem;
+        }
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        .reaction-card {
+            transition: all 0.3s ease;
+        }
+        .reaction-card:hover {
+            transform: translateY(-5px);
+            border-color: #7c3aed;
+        }
+        .collapsible {
+            cursor: pointer;
+            user-select: none;
+        }
+        .collapsible-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+        .collapsible-content.show {
+            max-height: 1000px;
+        }
+        .example-box {
+            border-left: 4px solid #7c3aed;
+            background: rgba(124, 58, 237, 0.05);
+        }
+        .dark .example-box {
+            background: rgba(124, 58, 237, 0.1);
+        }
+    </style>
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/assets/site-shell.css">
+  <meta name="site-route" content="/guias-estudio/quimica-segundaria/quimca-organica/reacciones-organicas">
+  <meta name="site-category" content="Química">
+  <meta name="site-label" content="Reacciones Organicas">
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-dark-bg dark:text-slate-200">
+
+    <!-- Navegación -->
+    <nav class="bg-white border-b border-slate-200 sticky top-0 z-50 dark:bg-dark-card dark:border-dark-border">
+        <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <a href="/guias-estudio/quimica-segundaria/quimca-organica/" class="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition text-slate-500 dark:text-slate-400" title="Volver al menú principal">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                    </svg>
+                </a>
+                <div class="bg-react p-2 rounded-lg text-white">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                    </svg>
+                </div>
+                <span class="font-bold text-xl tracking-tight dark:text-white">Mundo <span class="text-react">Reacciones</span></span>
+            </div>
+            
+            <div class="flex items-center gap-6">
+                <div class="hidden md:flex gap-6 text-sm font-semibold">
+                    <a href="#video" class="text-slate-500 hover:text-react dark:text-slate-400 dark:hover:text-react-light transition">Clase</a>
+                    <a href="#tipos" class="text-slate-500 hover:text-react dark:text-slate-400 dark:hover:text-react-light transition">Mecanismos</a>
+                    <a href="#conceptos" class="text-slate-500 hover:text-react dark:text-slate-400 dark:hover:text-react-light transition">Conceptos</a>
+                    <a href="#practica" class="text-slate-500 hover:text-react dark:text-slate-400 dark:hover:text-react-light transition">Práctica</a>
+                </div>
+                
+                <button id="theme-toggle" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-yellow-400 transition-all hover:scale-110">
+                    <svg id="theme-toggle-dark-icon" class="hidden w-6 h-6" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
+                    <svg id="theme-toggle-light-icon" class="hidden w-6 h-6" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.707.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.464 5.05l-.707-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path></svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-6xl mx-auto px-4 py-8">
+        
+        <!-- Hero Section -->
+        <section class="mb-16 text-center md:text-left flex flex-col md:flex-row items-center gap-8">
+            <div class="flex-1">
+                <span class="inline-block px-3 py-1 bg-violet-100 text-violet-700 dark:bg-violet-900/30 dark:text-violet-400 rounded-full text-sm font-semibold mb-4">Transformación Química</span>
+                <h1 class="text-4xl md:text-5xl font-bold mb-4 text-slate-900 dark:text-white leading-tight">
+                    El Arte de Romper y <span class="text-react">Crear Enlaces</span>
+                </h1>
+                <p class="text-lg text-slate-600 dark:text-slate-400 mb-6">
+                    Las moléculas orgánicas no son estáticas. Descubre los mecanismos de reacción, la energía de activación y cómo predecir productos. Incluye video clase, explicaciones detalladas y 10 preguntas ICFES.
+                </p>
+                <div class="flex flex-wrap justify-center md:justify-start gap-4">
+                    <a href="#video" class="px-6 py-3 bg-react text-white rounded-xl font-bold hover:bg-react-dark transition shadow-lg shadow-violet-200 dark:shadow-none">Ver Clase</a>
+                    <a href="#tipos" class="px-6 py-3 bg-white border-2 border-slate-200 text-slate-700 rounded-xl font-bold hover:bg-slate-50 dark:bg-dark-card dark:border-dark-border dark:text-slate-300 transition">Mecanismos</a>
+                </div>
+            </div>
+            <div class="flex-1 w-full max-w-md animate-float">
+                <div class="bg-white p-2 rounded-3xl card-shadow border border-violet-50 dark:bg-dark-card dark:border-dark-border">
+                    <canvas id="reactionCanvas" width="400" height="250" class="w-full h-auto rounded-2xl reaction-canvas"></canvas>
+                    <p class="text-center text-xs text-slate-400 mt-2 pb-2">Perfil de Energía: Reactivos → Productos</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIDEO SECTION & RECOMENDACIÓN -->
+        <section id="video" class="mb-16">
+            <div class="grid lg:grid-cols-3 gap-8">
+                <div class="lg:col-span-2 bg-white rounded-3xl p-6 md:p-8 card-shadow border border-slate-100 dark:bg-dark-card dark:border-dark-border">
+                    <div class="flex items-center gap-3 mb-6">
+                        <span class="w-10 h-10 bg-red-100 text-red-600 rounded-full flex items-center justify-center font-bold text-xl">▶</span>
+                        <h2 class="text-2xl font-bold dark:text-white">Clase Interactiva</h2>
+                    </div>
+                    
+                    <div class="video-container shadow-xl mb-4">
+                        <iframe src="https://www.youtube.com/embed/gdHecHHkj38" title="Reacciones Orgánicas - Amigos de la Química" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                    <p class="text-sm text-slate-500 dark:text-slate-400">Una introducción visual a los mecanismos básicos de la química orgánica.</p>
+                </div>
+
+                <div class="lg:col-span-1 flex flex-col gap-6">
+                    <div class="bg-gradient-to-br from-indigo-700 to-violet-800 rounded-3xl p-8 text-white shadow-xl h-full flex flex-col justify-center relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-32 h-32 bg-white opacity-10 rounded-full -mr-10 -mt-10 blur-2xl"></div>
+                        
+                        <div class="relative z-10">
+                            <span class="inline-block px-3 py-1 bg-white/20 rounded-full text-xs font-bold mb-4 backdrop-blur-sm">CANAL RECOMENDADO</span>
+                            <h3 class="text-2xl font-bold mb-2">Breaking Vlad</h3>
+                            <p class="text-violet-100 text-sm mb-6">El canal definitivo para profundizar. Explicaciones rigurosas, humor y química orgánica de alto nivel.</p>
+                            
+                            <a href="https://www.youtube.com/@BreakingVlad" target="_blank" class="inline-flex items-center gap-2 bg-white text-violet-900 px-5 py-3 rounded-xl font-bold hover:bg-violet-50 transition w-full justify-center">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/></svg>
+                                Ir al Canal
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONCEPTOS FUNDAMENTALES -->
+        <section id="conceptos" class="mb-16">
+            <div class="text-center mb-10">
+                <h2 class="text-3xl font-bold mb-2 dark:text-white">Conceptos Clave</h2>
+                <p class="text-slate-500 dark:text-slate-400">Entiende los pilares de la química orgánica</p>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-6">
+                <!-- Sustitución Radicálica -->
+                <div class="reaction-card bg-white p-6 rounded-3xl border border-slate-200 dark:bg-dark-card dark:border-dark-border shadow-sm group">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 bg-purple-100 dark:bg-purple-900/30 rounded-xl flex items-center justify-center text-xl text-purple-600 font-bold">•</div>
+                        <h3 class="font-bold text-lg dark:text-white group-hover:text-purple-600 transition">Sustitución Radicálica</h3>
+                    </div>
+                    <div class="space-y-3 text-sm text-slate-600 dark:text-slate-400">
+                        <p><strong>Definición:</strong> Radicales libres (átomos con electrón desapareado) atacan C-H. Requiere energía UV o calor.</p>
+
+                        <p><strong>Fases:</strong> Iniciación → Propagación → Terminación</p>
+
+                        <p class="border-l-2 border-purple-400 pl-2"><strong>Ejemplo:</strong> CH₄ + Cl₂ → CH₃Cl + HCl (bajo luz UV)</p>
+
+                        <p><strong>Nota:</strong> Produce múltiples productos (mono-, di-, trisustitución).</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SIMULACRO ICFES MEJORADO -->
+        <section id="practica" class="mb-16">
+            <div class="text-center mb-10">
+                <h2 class="text-3xl font-bold mb-2 dark:text-white">Entrenamiento ICFES</h2>
+                <p class="text-slate-500 dark:text-slate-400">10 preguntas para evaluar tu comprensión. Analiza cada una cuidadosamente.</p>
+                <div class="mt-4 flex justify-center gap-4">
+                    <button onclick="resetAllQuestions()" class="px-4 py-2 bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-lg font-bold hover:bg-slate-300 dark:hover:bg-slate-600 transition">
+                        Reiniciar Prueba
+                    </button>
+                </div>
+            </div>
+            
+            <div class="space-y-6 max-w-4xl mx-auto">
+                <!-- Pregunta 1 -->
+                <div class="icfes-question bg-white p-8 rounded-3xl border border-slate-200 dark:bg-dark-card dark:border-dark-border shadow-sm">
+                    <div class="flex gap-4 mb-4">
+                        <span class="bg-react text-white w-10 h-10 rounded-full flex items-center justify-center font-bold flex-shrink-0 text-lg">1</span>
+                        <div class="flex-1">
+                            <p class="text-slate-700 dark:text-slate-200 font-semibold mb-2">Al hacer reaccionar eteno ($C_2H_4$) con hidrógeno en presencia de un catalizador de níquel, se obtiene etano. Este proceso es:</p>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 ml-14">
+                        <button onclick="answerQuestion(this, false, 'No. En sustitución se reemplaza un átomo por otro, aquí se añaden átomos.')" class="icfes-btn p-4 text-left border-2 border-slate-200 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 dark:border-slate-700 dark:text-slate-300 transition text-sm font-medium">
+                            A) Sustitución radicálica
+                        </button>
+                        <button onclick="answerQuestion(this, true, '✓ Correcto. Cataliza la reacción facilitando el ataque electrofílico. Protonates el alqueno.')" class="icfes-btn p-4 text-left border-2 border-slate-200 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 dark:border-slate-700 dark:text-slate-300 transition text-sm font-medium">
+                            A) Catalizador (baja Ea)
+                        </button>
+                        <button onclick="answerQuestion(this, false, 'El H₂SO₄ actúa como catalizador, no se consume en la reacción neta.')" class="icfes-btn p-4 text-left border-2 border-slate-200 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 dark:border-slate-700 dark:text-slate-300 transition text-sm font-medium">
+                            B) Reactivo principal
+                        </button>
+                        <button onclick="answerQuestion(this, false, 'No. El ácido facilita, no inhibe la reacción.')" class="icfes-btn p-4 text-left border-2 border-slate-200 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 dark:border-slate-700 dark:text-slate-300 transition text-sm font-medium">
+                            C) Inhibidor
+                        </button>
+                        <button onclick="answerQuestion(this, false, 'Aunque es soluble, su función es catalítica, no simplemente disolver.')" class="icfes-btn p-4 text-left border-2 border-slate-200 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 dark:border-slate-700 dark:text-slate-300 transition text-sm font-medium">
+                            D) Disolvente
+                        </button>
+                    </div>
+                    <div class="feedback mt-4 ml-14 hidden text-sm font-bold"></div>
+                </div>
+            </div>
+
+            <!-- Resultado Final -->
+            <div id="resultSummary" class="hidden mt-10 bg-gradient-to-r from-violet-50 to-purple-50 dark:from-violet-900/20 dark:to-purple-900/20 border border-violet-200 dark:border-violet-700 rounded-3xl p-8 text-center">
+                <h3 class="text-2xl font-bold dark:text-white mb-4">Resumen de tu Desempeño</h3>
+                <div class="grid grid-cols-3 gap-4 mb-6">
+                    <div>
+                        <p class="text-4xl font-bold text-react mb-2" id="scoreDisplay">0/10</p>
+                        <p class="text-slate-600 dark:text-slate-400">Respuestas Correctas</p>
+                    </div>
+                    <div>
+                        <p class="text-4xl font-bold text-emerald-600 mb-2" id="percentageDisplay">0%</p>
+                        <p class="text-slate-600 dark:text-slate-400">Porcentaje</p>
+                    </div>
+                    <div>
+                        <p class="text-2xl font-bold mb-2" id="feedbackDisplay">---</p>
+                        <p class="text-slate-600 dark:text-slate-400">Evaluación</p>
+                    </div>
+                </div>
+                <p id="feedbackMessage" class="text-slate-700 dark:text-slate-300 mb-4 text-lg"></p>
+            </div>
+        </section>
+
+        <!-- Footer de Contacto -->
+        <section class="bg-gradient-to-r from-slate-900 via-violet-900 to-slate-900 text-white rounded-3xl p-8 md:p-12 overflow-hidden relative border border-slate-800">
+            <div class="absolute -bottom-10 -right-10 w-40 h-40 bg-react rounded-full opacity-20"></div>
+            <div class="absolute -top-20 -left-20 w-52 h-52 bg-violet-600 rounded-full opacity-10"></div>
+            
+            <div class="relative z-10">
+                <div class="mb-10">
+                    <h2 class="text-4xl font-bold mb-2 text-react-light">Prof. Carlos Alberto Martinez Sibaja</h2>
+                    <p class="text-violet-200 text-lg">Especialista en Química Orgánica | Tutorías Personalizadas</p>
+                </div>
+
+                <p class="text-slate-300 mb-8 text-base leading-relaxed max-w-2xl">
+                    ¿Necesitas ayuda con mecanismos de reacción, cinética o equilibrio químico? Ofrezco tutorías personalizadas adaptadas a tu nivel y ritmo de aprendizaje. Aprovecha mi experiencia para dominar la química orgánica y prepararte exitosamente para el ICFES.
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+                    <!-- WhatsApp -->
+                    <div class="flex items-center gap-4 bg-slate-800/60 backdrop-blur p-5 rounded-2xl border border-emerald-500/30 hover:border-emerald-500/60 transition group">
+                        <div class="w-12 h-12 bg-emerald-500/20 text-emerald-400 rounded-full flex items-center justify-center group-hover:bg-emerald-500/30 transition">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.67-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.076 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421-7.403h-.004a9.87 9.87 0 00-4.773 1.149c-.744.383-1.437.928-2.004 1.609-.567.68-.989 1.505-1.227 2.407-.238.902-.325 1.847-.27 2.797.055.95.237 1.891.537 2.783.3.893.71 1.724 1.214 2.458.503.734 1.092 1.372 1.75 1.889.658.517 1.38.928 2.151 1.215.771.287 1.582.446 2.404.464.822.018 1.638-.07 2.433-.257.795-.188 1.556-.502 2.258-.928l1.917 1.128c.366.215.83.295 1.28.205.45-.09.845-.354 1.125-.74.28-.385.418-.853.392-1.327l-.168-3.468c.036-.733.063-1.472.063-2.211 0-2.384-.644-4.668-1.863-6.628-1.219-1.96-2.957-3.532-4.99-4.517C13.098 1.32 10.88.757 8.49.757c-.85.026-1.696.13-2.523.31z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="text-sm text-slate-400 font-semibold">WhatsApp</p>
+                            <a href="https://wa.me/573103106954" target="_blank" class="text-lg font-bold text-emerald-400 hover:text-emerald-300 transition">+57 310 310 6954</a>
+                        </div>
+                    </div>
+
+                    <!-- Email -->
+                    <div class="flex items-center gap-4 bg-slate-800/60 backdrop-blur p-5 rounded-2xl border border-violet-500/30 hover:border-violet-500/60 transition group">
+                        <div class="w-12 h-12 bg-violet-500/20 text-violet-400 rounded-full flex items-center justify-center group-hover:bg-violet-500/30 transition">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="text-sm text-slate-400 font-semibold">Correo Electrónico</p>
+                            <a href="mailto:carlossibaja644@gmail.com" class="text-lg font-bold text-violet-400 hover:text-violet-300 transition break-all">carlossibaja644@gmail.com</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-slate-800/40 border border-slate-700 rounded-xl p-4 text-sm text-slate-300">
+                    <p class="font-semibold text-white mb-2">📍 Ubicación: Medellín, Antioquia - Colombia</p>
+                    <p>Disponible para tutorías presenciales en Medellín y sesiones virtuales en toda Colombia. Horarios flexibles según tu disponibilidad.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="py-12 text-center text-slate-400 text-sm">
+        <p>&copy; 2026 - Guía Interactiva de Reacciones Orgánicas - Prof. Carlos Alberto Martinez Sibaja</p>
+    </footer>
+
+    <script>
+        // ===== TEMA NOCTURNO =====
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const darkIcon = document.getElementById('theme-toggle-dark-icon');
+        const lightIcon = document.getElementById('theme-toggle-light-icon');
+
+        function updateThemeIcons() {
+            if (document.documentElement.classList.contains('dark')) {
+                darkIcon.classList.add('hidden');
+                lightIcon.classList.remove('hidden');
+            } else {
+                darkIcon.classList.remove('hidden');
+                lightIcon.classList.add('hidden');
+            }
+        }
+
+        function toggleTheme() {
+            if (document.documentElement.classList.contains('dark')) {
+                document.documentElement.classList.remove('dark');
+                localStorage.setItem('theme', 'light');
+            } else {
+                document.documentElement.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+            }
+            updateThemeIcons();
+            redrawCanvas();
+        }
+
+        // Cargar tema guardado
+        if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        }
+        updateThemeIcons();
+        themeToggleBtn.addEventListener('click', toggleTheme);
+
+        // ===== SISTEMA DE PREGUNTAS MEJORADO =====
+        let correctAnswers = 0;
+        const totalQuestions = 10;
+
+        function answerQuestion(btn, isCorrect, explanation) {
+            const container = btn.closest('.icfes-question');
+            const feedback = container.querySelector('.feedback');
+            const options = container.querySelectorAll('.icfes-btn');
+            const allQuestions = document.querySelectorAll('.icfes-question');
+
+            // Deshabilitar todas las opciones
+            options.forEach(opt => {
+                opt.disabled = true;
+                opt.classList.add('opacity-60', 'cursor-not-allowed');
+            });
+
+            // Estilizar respuesta seleccionada
+            btn.classList.remove('opacity-60', 'cursor-not-allowed');
+            btn.classList.add('font-bold', 'border-2');
+            
+            if (isCorrect) {
+                btn.classList.add('border-green-500', 'bg-green-50', 'dark:bg-green-900/20');
+                correctAnswers++;
+            } else {
+                btn.classList.add('border-red-500', 'bg-red-50', 'dark:bg-red-900/20');
+            }
+
+            // Mostrar feedback
+            feedback.textContent = explanation;
+            feedback.classList.remove('hidden');
+            feedback.classList.add(isCorrect ? 'text-green-700 dark:text-green-400' : 'text-red-700 dark:text-red-400');
+
+            // Verificar si todas las preguntas fueron respondidas
+            checkAllAnswered(allQuestions);
+        }
+
+        function checkAllAnswered(allQuestions) {
+            const allAnswered = Array.from(allQuestions).every(q => {
+                return q.querySelector('.feedback:not(.hidden)');
+            });
+
+            if (allAnswered) {
+                showResults();
+            }
+        }
+
+        function showResults() {
+            const resultSummary = document.getElementById('resultSummary');
+            const percentage = Math.round((correctAnswers / totalQuestions) * 100);
+            
+            document.getElementById('scoreDisplay').textContent = `${correctAnswers}/${totalQuestions}`;
+            document.getElementById('percentageDisplay').textContent = `${percentage}%`;
+
+            let feedback = '---';
+            let message = '';
+
+            if (percentage === 100) {
+                feedback = '🏆 Excelente';
+                message = 'Dominas perfectamente los mecanismos de reacción. ¡Estás listo para el ICFES!';
+            } else if (percentage >= 80) {
+                feedback = '✅ Muy Bien';
+                message = 'Tienes una sólida comprensión. Repasa algunos conceptos para perfeccionar.';
+            } else if (percentage >= 60) {
+                feedback = '⚠️ Aceptable';
+                message = 'Necesitas reforzar varios conceptos. Revisa las explicaciones y reinicia.';
+            } else {
+                feedback = '❌ Insuficiente';
+                message = 'Requiere más estudio. Vuelve a ver la clase y repasa los mecanismos.';
+            }
+
+            document.getElementById('feedbackDisplay').textContent = feedback;
+            document.getElementById('feedbackMessage').textContent = message;
+            resultSummary.classList.remove('hidden');
+            resultSummary.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function resetAllQuestions() {
+            correctAnswers = 0;
+            document.querySelectorAll('.icfes-question').forEach(q => {
+                q.querySelectorAll('.icfes-btn').forEach(btn => {
+                    btn.disabled = false;
+                    btn.classList.remove('opacity-60', 'cursor-not-allowed', 'font-bold', 'border-2', 'border-green-500', 'border-red-500', 'bg-green-50', 'bg-red-50', 'dark:bg-green-900/20', 'dark:bg-red-900/20');
+                });
+                q.querySelector('.feedback').classList.add('hidden');
+                q.querySelector('.feedback').textContent = '';
+            });
+            document.getElementById('resultSummary').classList.add('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ===== CANVAS: Perfil de Energía =====
+        const canvas = document.getElementById('reactionCanvas');
+        const ctx = canvas.getContext('2d');
+
+        function getCanvasColors() {
+            const isDark = document.documentElement.classList.contains('dark');
+            return {
+                axisColor: isDark ? '#475569' : '#cbd5e1',
+                textColor: isDark ? '#94a3b8' : '#64748b',
+                curveColor: '#7c3aed',
+                particleColor: '#f59e0b'
+            };
+        }
+
+        function drawGraph() {
+            const colors = getCanvasColors();
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            const w = canvas.width;
+            const h = canvas.height;
+
+            // Ejes
+            ctx.strokeStyle = colors.axisColor;
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(40, 20);
+            ctx.lineTo(40, h - 30);
+            ctx.lineTo(w - 20, h - 30);
+            ctx.stroke();
+
+            // Etiquetas
+            ctx.fillStyle = colors.textColor;
+            ctx.font = '11px Outfit';
+            ctx.fillText('Energía', 5, h/2);
+            ctx.fillText('Progreso', w/2 - 20, h - 5);
+
+            // Curva de reacción
+            ctx.strokeStyle = colors.curveColor;
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            
+            const startY = h - 80;
+            const peakY = 50;
+            const endY = h - 120;
+            
+            ctx.moveTo(40, startY);
+            ctx.bezierCurveTo(w/3, startY, w/2 - 20, peakY, w/2, peakY);
+            ctx.bezierCurveTo(w/2 + 20, peakY, 2*w/3, endY, w - 20, endY);
+            ctx.stroke();
+
+            // Animación de partícula
+            const t = (Date.now() % 4000) / 4000;
+            let px, py;
+            
+            if (t < 0.5) {
+                px = 40 + (w - 60) * (t * 2);
+                const ratio = (px - 40) / (w/2 - 40);
+                py = startY - (startY - peakY) * Math.sin(ratio * Math.PI / 2);
+            } else {
+                px = 40 + (w - 60) * (t * 2);
+                const ratio = (px - w/2) / (w/2 - 20);
+                py = peakY + (endY - peakY) * Math.sin(ratio * Math.PI / 2);
+            }
+
+            // Dibujar partícula
+            ctx.beginPath();
+            ctx.arc(px, py, 6, 0, Math.PI*2);
+            ctx.fillStyle = colors.particleColor;
+            ctx.fill();
+            ctx.strokeStyle = '#fff';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            requestAnimationFrame(drawGraph);
+        }
+
+        function redrawCanvas() {
+            drawGraph();
+        }
+
+        drawGraph();
+    </script>
+
+  <script defer src="/assets/site-shell.js"></script>
+</body>
+</html>doble enlace π se rompe y se añaden dos átomos de H.')" class="icfes-btn p-4 text-left border-2 border-slate-200 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 dark:border-slate-700 dark:text-slate-300 transition text-sm font-medium">
+                            B) Adición electrofílica
+                        </button>
+                        <button onclick="answerQuestion(this, false, 'No. Eliminación forma dobles enlaces, aquí se destruye uno.')" class="icfes-btn p-4 text-left border-2 border-slate-200 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 dark:border-slate-700 dark:text-slate-300 transition text-sm font-medium">
+                            C) Eliminación
+                        </button>
+                        <button onclick="answerQuestion(this, false, 'No. Combustión requiere O₂ y produce CO₂.')" class="icfes-btn p-4 text-left border-2 border-slate-200 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 dark:border-slate-700 dark:text-slate-300 transition text-sm font-medium">
+                            D) Combustión
+                        </button>
+                    </div>
+                    <div class="feedback mt-4 ml-14 hidden text-sm font-bold"></div>
+                </div>
+
+                <!-- Pregunta 2 -->
+                <div class="icfes-question bg-white p-8 rounded-3xl border border-slate-200 dark:bg-dark-card dark:border-dark-border shadow-sm">
+                    <div class="flex gap-4 mb-4">
+                        <span class="bg-react text-white w-10 h-10 rounded-full flex items-center justify-center font-bold flex-shrink-0 text-lg">2</span>
+                        <div class="flex-1">
+                            <p class="text-slate-700 dark:text-slate-200 font-semibold mb-2">La regla de Markovnikov en la adición de HBr a propeno ($CH_3-CH=CH_2$) predice que el producto mayoritario será:</p>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 ml-14">
+                        <button onclick="answerQuestion(this, true, '✓ Correcto. H en C con más H (terminal), Br en C secundario más estable.')" class="icfes-btn p-4 text-left border-2 border-slate-200 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 dark:border-slate-700 dark:text-slate-300 transition text-sm font-medium">
+                            A) 2-bromopropano
+                        </button>
+                        <button onclick="answerQuestion(this, false, 'No. Esto es anti-Markovnikov. El carbocatión primario es menos estable.')" class="icfes-btn p-4 text-left border-2 border-slate-200 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 dark:border-slate-700 dark:text-slate-300 transition text-sm font-medium">
+                            B) 1-bromopropano
+                        </button>
+                        <button onclick="answerQuestion(this, false, 'No se forma dihalogenuro con un sólo equivalente de HBr.')" class="icfes-btn p-4 text-left border-2 border-slate-200 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 dark:border-slate-700 dark:text-slate-300 transition text-sm font-medium">
+                            C) 1,2-dibromopropano
+                        </button>
+                        <button onclick="answerQuestion(this, false, 'No. HBr no produce alcohol; necesitarías H₂O en reacción de hidratación.')" class="icfes-btn p-4 text-left border-2 border-slate-200 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 dark:border-slate-700 dark:text-slate-300 transition text-sm font-medium">
+                            D) 2-propanol
+                        </button>
+                    </div>
+                    <div class="feedback mt-4 ml-14 hidden text-sm font-bold"></div>
+                </div>
+
+                <!-- Pregunta 3 -->
+                <div class="icfes-question bg-white p-8 rounded-3xl border border-slate-200 dark:bg-dark-card dark:border-dark-border shadow-sm">
+                    <div class="flex gap-4 mb-4">
+                        <span class="bg-react text-white w-10 h-10 rounded-full flex items-center justify-center font-bold flex-shrink-0 text-lg">3</span>
+                        <div class="flex-1">
+                            <p class="text-slate-700 dark:text-slate-200 font-semibold mb-2">En una reacción de eliminación de etanol con ácido sulfúrico concentrado a 170°C, el producto principal es:</p>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 ml-14">
+                        <button onclick="answerQuestion(this, false, 'No. Esto es la deshidratación a 140°C para producir éter.')" class="icfes-btn p-4 text-left border-2 border-slate-200 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 dark:border-slate-700 dark:text-slate-300 transition text-sm font-medium">
+                            A) Éter dietílico
+                        </button>
+                        <button onclick="answerQuestion(this, true, '✓ Correcto. A 170°C ocurre eliminación (E1) produciendo eteno y agua.')" class="icfes-btn p-4 text-left border-2 border-slate-200 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 dark:border-slate-700 dark:text-slate-300 transition text-sm font-medium">
+                            B) Eteno ($C_2H_4$)
+                        </button>
+                        <button onclick="answerQuestion(this, false, 'No. Acetaldehído es producto de oxidación, no de eliminación.')" class="icfes-btn p-4 text-left border-2 border-slate-200 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 dark:border-slate-700 dark:text-slate-300 transition text-sm font-medium">
+                            C) Acetaldehído
+                        </button>
+                        <button onclick="answerQuestion(this, false, 'No se forma en reacción E1. Requeriría sustitución nucleofílica.')" class="icfes-btn p-4 text-left border-2 border-slate-200 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 dark:border-slate-700 dark:text-slate-300 transition text-sm font-medium">
+                            D) Etil-sulfato
+                        </button>
+                    </div>
+                    <div class="feedback mt-4 ml-14 hidden text-sm font-bold"></div>
+                </div>
+
+                <!-- Pregunta 4 -->
+                <div class="icfes-question bg-white p-8 rounded-3xl border border-slate-200 dark:bg-dark-card dark:border-dark-border shadow-sm">
+                    <div class="flex gap-4 mb-4">
+                        <span class="bg-react text-white w-10 h-10 rounded-full flex items-center justify-center font-bold flex-shrink-0 text-lg">4</span>
+                        <div class="flex-1">
+                            <p class="text-slate-700 dark:text-slate-200 font-semibold mb-2">¿Cuál es el mejor nucleófilo entre los siguientes en disolventes apróticos (DMSO)?</p>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 ml-14">
+                        <button onclick="answerQuestion(this, true, '✓ Correcto. I⁻ es muy polarizable y excelente nucleófilo en DMSO. Mejor que F⁻.')" class="icfes-btn p-4 text-left border-2 border-slate-200 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 dark:border-slate-700 dark:text-slate-300 transition text-sm font-medium">
+                            A) I⁻ (yoduro)
+                        </button>
+                        <button onclick="answerQuestion(this, false, 'F⁻ es muy pequeño y solvatado fuertemente. Nucleófilo débil en aprótico.')" class="icfes-btn p-4 text-left border-2 border-slate-200 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 dark:border-slate-700 dark:text-slate-300 transition text-sm font-medium">
+                            B) F⁻ (fluoruro)
+                        </button>
+                        <button onclick="answerQuestion(this, false, 'Cl⁻ es mejor que F⁻ pero peor que I⁻. No es el mejor.')" class="icfes-btn p-4 text-left border-2 border-slate-200 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 dark:border-slate-700 dark:text-slate-300 transition text-sm font-medium">
+                            C) Cl⁻ (cloruro)
+                        </button>
+                        <button onclick="answerQuestion(this, false, 'H₂O no es anión. Nucleófilo muy débil en disolventes apróticos.')" class="icfes-btn p-4 text-left border-2 border-slate-200 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 dark:border-slate-700 dark:text-slate-300 transition text-sm font-medium">
+                            D) H₂O (agua)
+                        </button>
+                    </div>
+                    <div class="feedback mt-4 ml-14 hidden text-sm font-bold"></div>
+                </div>
+
+                <!-- Pregunta 5 -->
+                <div class="icfes-question bg-white p-8 rounded-3xl border border-slate-200 dark:bg-dark-card dark:border-dark-border shadow-sm">
+                    <div class="flex gap-4 mb-4">
+                        <span class="bg-react text-white w-10 h-10 rounded-full flex items-center justify-center font-bold flex-shrink-0 text-lg">5</span>
+                        <div class="flex-1">
+                            <p class="text-slate-700 dark:text-slate-200 font-semibold mb-2">Una reacción SN2 ocurre con inversión de configuración. Si un carbono quiral tiene configuración (R) y sufre SN2, el producto será:</p>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 ml-14">
+                        <button onclick="answerQuestion(this, false, 'No. (R) se retiene en mecanismos SN1, no en SN2.')" class="icfes-btn p-4 text-left border-2 border-slate-200 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 dark:border-slate-700 dark:text-slate-300 transition text-sm font-medium">
+                            A) (R) - Retención total
+                        </button>
+                        <button onclick="answerQuestion(this, true, '✓ Correcto. SN2 causa inversión de configuración. (R) → (S).')" class="icfes-btn p-4 text-left border-2 border-slate-200 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 dark:border-slate-700 dark:text-slate-300 transition text-sm font-medium">
+                            B) (S) - Inversión total
+                        </button>
+                        <button onclick="answerQuestion(this, false, 'No. SN2 es 100% inversión, no parcial.')" class="icfes-btn p-4 text-left border-2 border-slate-200 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 dark:border-slate-700 dark:text-slate-300 transition text-sm font-medium">
+                            C) Mezcla racémica
+                        </button>
+                        <button onclick="answerQuestion(this, false, 'Los disolventes no cambian la estereoquímica de SN2.')" class="icfes-btn p-4 text-left border-2 border-slate-200 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 dark:border-slate-700 dark:text-slate-300 transition text-sm font-medium">
+                            D) Depende del disolvente
+                        </button>
+                    </div>
+                    <div class="feedback mt-4 ml-14 hidden text-sm font-bold"></div>
+                </div>
+
+                <!-- Pregunta 6 -->
+                <div class="icfes-question bg-white p-8 rounded-3xl border border-slate-200 dark:bg-dark-card dark:border-dark-border shadow-sm">
+                    <div class="flex gap-4 mb-4">
+                        <span class="bg-react text-white w-10 h-10 rounded-full flex items-center justify-center font-bold flex-shrink-0 text-lg">6</span>
+                        <div class="flex-1">
+                            <p class="text-slate-700 dark:text-slate-200 font-semibold mb-2">¿Cuál de los siguientes compuestos es el mejor grupo saliente?</p>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 ml-14">
+                        <button onclick="answerQuestion(this, false, 'OH⁻ es base fuerte. Muy mal grupo saliente.')" class="icfes-btn p-4 text-left border-2 border-slate-200 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 dark:border-slate-700 dark:text-slate-300 transition text-sm font-medium">
+                            A) OH⁻ (Hidroxilo)
+                        </button>
+                        <button onclick="answerQuestion(this, true, '✓ Correcto. OTs⁻ es el anión conjugado de un ácido fuerte (Ac. p-Toluensulfónico).')" class="icfes-btn p-4 text-left border-2 border-slate-200 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 dark:border-slate-700 dark:text-slate-300 transition text-sm font-medium">
+                            B) OTs⁻ (Tosilo)
+                        </button>
+                        <button onclick="answerQuestion(this, false, 'Br⁻ es buen grupo saliente pero no tan bueno como tosilo.')" class="icfes-btn p-4 text-left border-2 border-slate-200 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 dark:border-slate-700 dark:text-slate-300 transition text-sm font-medium">
+                            C) Br⁻ (Bromuro)
+                        </button>
+                        <button onclick="answerQuestion(this, false, 'CH₃⁻ es carbanión, base fuerte. Imposible como grupo saliente.')" class="icfes-btn p-4 text-left border-2 border-slate-200 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 dark:border-slate-700 dark:text-slate-300 transition text-sm font-medium">
+                            D) CH₃⁻ (Metilo)
+                        </button>
+                    </div>
+                    <div class="feedback mt-4 ml-14 hidden text-sm font-bold"></div>
+                </div>
+
+                <!-- Pregunta 7 -->
+                <div class="icfes-question bg-white p-8 rounded-3xl border border-slate-200 dark:bg-dark-card dark:border-dark-border shadow-sm">
+                    <div class="flex gap-4 mb-4">
+                        <span class="bg-react text-white w-10 h-10 rounded-full flex items-center justify-center font-bold flex-shrink-0 text-lg">7</span>
+                        <div class="flex-1">
+                            <p class="text-slate-700 dark:text-slate-200 font-semibold mb-2">En la regla de Zaitsev para reacciones de eliminación, se predice que se forma:</p>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 ml-14">
+                        <button onclick="answerQuestion(this, true, '✓ Correcto. El alqueno más sustitituido es más estable (más donación σ de C-C).')" class="icfes-btn p-4 text-left border-2 border-slate-200 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 dark:border-slate-700 dark:text-slate-300 transition text-sm font-medium">
+                            A) El alqueno más sustitituido
+                        </button>
+                        <button onclick="answerQuestion(this, false, 'No. Hoffmann predice el producto menos sustitituido con bases impedidas.')" class="icfes-btn p-4 text-left border-2 border-slate-200 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 dark:border-slate-700 dark:text-slate-300 transition text-sm font-medium">
+                            B) El alqueno menos sustitituido
+                        </button>
+                        <button onclick="answerQuestion(this, false, 'El doble enlace puede estar en varios lugares. Zaitsev elige el más estable.')" class="icfes-btn p-4 text-left border-2 border-slate-200 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 dark:border-slate-700 dark:text-slate-300 transition text-sm font-medium">
+                            C) Una mezcla equimolar
+                        </button>
+                        <button onclick="answerQuestion(this, false, 'Zaitsev no se basa en el disolvente sino en la estabilidad del producto.')" class="icfes-btn p-4 text-left border-2 border-slate-200 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 dark:border-slate-700 dark:text-slate-300 transition text-sm font-medium">
+                            D) Depende del disolvente usado
+                        </button>
+                    </div>
+                    <div class="feedback mt-4 ml-14 hidden text-sm font-bold"></div>
+                </div>
+
+                <!-- Pregunta 8 -->
+                <div class="icfes-question bg-white p-8 rounded-3xl border border-slate-200 dark:bg-dark-card dark:border-dark-border shadow-sm">
+                    <div class="flex gap-4 mb-4">
+                        <span class="bg-react text-white w-10 h-10 rounded-full flex items-center justify-center font-bold flex-shrink-0 text-lg">8</span>
+                        <div class="flex-1">
+                            <p class="text-slate-700 dark:text-slate-200 font-semibold mb-2">Un alcohol secundario es oxidado con permanganato de potasio (KMnO₄). El producto será:</p>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 ml-14">
+                        <button onclick="answerQuestion(this, false, 'Alcoholes primarios se oxidan a aldehído, secundarios a cetona.')" class="icfes-btn p-4 text-left border-2 border-slate-200 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 dark:border-slate-700 dark:text-slate-300 transition text-sm font-medium">
+                            A) Aldehído
+                        </button>
+                        <button onclick="answerQuestion(this, true, '✓ Correcto. R₂CHOH + KMnO₄ → R₂C=O (cetona)')" class="icfes-btn p-4 text-left border-2 border-slate-200 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 dark:border-slate-700 dark:text-slate-300 transition text-sm font-medium">
+                            B) Cetona
+                        </button>
+                        <button onclick="answerQuestion(this, false, 'Las cetonas son resistentes a la oxidación con KMnO₄.')" class="icfes-btn p-4 text-left border-2 border-slate-200 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 dark:border-slate-700 dark:text-slate-300 transition text-sm font-medium">
+                            C) Ácido carboxílico
+                        </button>
+                        <button onclick="answerQuestion(this, false, 'No se oxida a éter. El enlace C-H es resistente.')" class="icfes-btn p-4 text-left border-2 border-slate-200 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 dark:border-slate-700 dark:text-slate-300 transition text-sm font-medium">
+                            D) Éter
+                        </button>
+                    </div>
+                    <div class="feedback mt-4 ml-14 hidden text-sm font-bold"></div>
+                </div>
+
+                <!-- Pregunta 9 -->
+                <div class="icfes-question bg-white p-8 rounded-3xl border border-slate-200 dark:bg-dark-card dark:border-dark-border shadow-sm">
+                    <div class="flex gap-4 mb-4">
+                        <span class="bg-react text-white w-10 h-10 rounded-full flex items-center justify-center font-bold flex-shrink-0 text-lg">9</span>
+                        <div class="flex-1">
+                            <p class="text-slate-700 dark:text-slate-200 font-semibold mb-2">¿Cuál es el efecto de aumentar la temperatura en una reacción con energía de activación (Ea) positiva?</p>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 ml-14">
+                        <button onclick="answerQuestion(this, false, 'La temperatura no afecta directamente el cambio de entalpía (ΔH).')" class="icfes-btn p-4 text-left border-2 border-slate-200 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 dark:border-slate-700 dark:text-slate-300 transition text-sm font-medium">
+                            A) Disminuye el ΔH
+                        </button>
+                        <button onclick="answerQuestion(this, true, '✓ Correcto. Más moléculas alcanzan Ea, aumenta la velocidad de reacción exponencialmente.')" class="icfes-btn p-4 text-left border-2 border-slate-200 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 dark:border-slate-700 dark:text-slate-300 transition text-sm font-medium">
+                            B) Aumenta la velocidad de reacción
+                        </button>
+                        <button onclick="answerQuestion(this, false, 'La Ea es característica de la reacción y no cambia con temperatura (sin catalizador).')" class="icfes-btn p-4 text-left border-2 border-slate-200 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 dark:border-slate-700 dark:text-slate-300 transition text-sm font-medium">
+                            C) Disminuye la Ea
+                        </button>
+                        <button onclick="answerQuestion(this, false, 'Sin catalizador, la Ea se mantiene igual aunque cambie la temperatura.')" class="icfes-btn p-4 text-left border-2 border-slate-200 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 dark:border-slate-700 dark:text-slate-300 transition text-sm font-medium">
+                            D) Se invierte el mecanismo de reacción
+                        </button>
+                    </div>
+                    <div class="feedback mt-4 ml-14 hidden text-sm font-bold"></div>
+                </div>
+
+                <!-- Pregunta 10 -->
+                <div class="icfes-question bg-white p-8 rounded-3xl border border-slate-200 dark:bg-dark-card dark:border-dark-border shadow-sm">
+                    <div class="flex gap-4 mb-4">
+                        <span class="bg-react text-white w-10 h-10 rounded-full flex items-center justify-center font-bold flex-shrink-0 text-lg">10</span>
+                        <div class="flex-1">
+                            <p class="text-slate-700 dark:text-slate-200 font-semibold mb-2">En una reacción de hidratación de alquenos, ¿cuál es el rol del ácido (H₂SO₄)?</p>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 ml-14">
+                        <button onclick="answerQuestion(this, true, '✓ Correcto. El  Energía de Activación -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 dark:bg-dark-card dark:border-dark-border">
+                    <h3 class="text-xl font-bold mb-4 dark:text-white flex items-center gap-2">
+                        <span class="text-2xl">⚡</span> Energía de Activación (Ea)
+                    </h3>
+                    <p class="text-slate-600 dark:text-slate-400 mb-4">
+                        Es la energía mínima necesaria para que una reacción comience. Los reactivos deben alcanzar el <strong>estado de transición</strong> para transformarse en productos.
+                    </p>
+                    <div class="example-box p-4 rounded-lg mb-4">
+                        <p class="font-semibold text-sm mb-2">💡 Ejemplo:</p>
+                        <p class="text-sm">La halogenación de alcanos requiere energía UV para romper el enlace Cl-Cl. Sin luz UV, la reacción no ocurre a temperatura ambiente.</p>
+                    </div>
+                    <p class="text-sm text-slate-500 dark:text-slate-400">
+                        <strong>Dato importante:</strong> Los catalizadores bajan la Ea sin consumirse en la reacción.
+                    </p>
+                </div>
+
+                <!-- Entalpía -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 dark:bg-dark-card dark:border-dark-border">
+                    <h3 class="text-xl font-bold mb-4 dark:text-white flex items-center gap-2">
+                        <span class="text-2xl">🔥</span> Cambio de Entalpía (ΔH)
+                    </h3>
+                    <p class="text-slate-600 dark:text-slate-400 mb-4">
+                        Diferencia de energía entre productos y reactivos. Indica si la reacción libera (exotérmica) o absorbe (endotérmica) calor.
+                    </p>
+                    <div class="example-box p-4 rounded-lg mb-4">
+                        <p class="font-semibold text-sm mb-2">💡 Ejemplo:</p>
+                        <p class="text-sm"><strong>Exotérmica (ΔH < 0):</strong> Combustión. Libera mucha energía. <br/>
+                        <strong>Endotérmica (ΔH > 0):</strong> Muchas síntesis requieren energía.</p>
+                    </div>
+                    <p class="text-sm text-slate-500 dark:text-slate-400">
+                        <strong>Nota:</strong> Una reacción puede ser exotérmica pero tener Ea alta (requiere calor inicial).
+                    </p>
+                </div>
+
+                <!-- Nucleófilo y Electrófilo -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 dark:bg-dark-card dark:border-dark-border">
+                    <h3 class="text-xl font-bold mb-4 dark:text-white flex items-center gap-2">
+                        <span class="text-2xl">🎯</span> Nucleófilo vs Electrófilo
+                    </h3>
+                    <p class="text-slate-600 dark:text-slate-400 mb-3">
+                        <strong>Nucleófilo (Nu⁻):</strong> Busca densidad de carga positiva. Dona pares de electrones.
+                    </p>
+                    <p class="text-slate-600 dark:text-slate-400 mb-4">
+                        <strong>Electrófilo (E⁺):</strong> Busca densidad de carga negativa. Acepta pares de electrones.
+                    </p>
+                    <div class="example-box p-4 rounded-lg">
+                        <p class="text-sm"><strong>Ejemplo:</strong> En SN2: OH⁻ (nucleófilo) ataca el carbono electrofílico unido a Br (grupo saliente).</p>
+                    </div>
+                </div>
+
+                <!-- Grupo Saliente -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 dark:bg-dark-card dark:border-dark-border">
+                    <h3 class="text-xl font-bold mb-4 dark:text-white flex items-center gap-2">
+                        <span class="text-2xl">👋</span> Grupo Saliente
+                    </h3>
+                    <p class="text-slate-600 dark:text-slate-400 mb-4">
+                        Átomo o grupo que se va durante una sustitución. Debe ser estable como especie neutra o anión.
+                    </p>
+                    <div class="example-box p-4 rounded-lg">
+                        <p class="text-sm"><strong>Buenos grupos salientes:</strong> Br⁻, I⁻, OH₂⁺ (agua protonada), OTs⁻ (tosilo)</p>
+                        <p class="text-sm"><strong>Malos grupos salientes:</strong> OH⁻, NH₂⁻, CH₃⁻</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TIPOS DE REACCIÓN DETALLADOS -->
+        <section id="tipos" class="mb-16">
+            <div class="text-center mb-10">
+                <h2 class="text-3xl font-bold mb-2 dark:text-white">Mecanismos Principales</h2>
+                <p class="text-slate-500 dark:text-slate-400">Desglose detallado de qué ocurre a nivel molecular</p>
+            </div>
+            
+            <div class="grid lg:grid-cols-3 gap-6">
+                <!-- Sustitución -->
+                <div class="reaction-card bg-white p-6 rounded-3xl border border-slate-200 dark:bg-dark-card dark:border-dark-border shadow-sm group">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 bg-blue-100 dark:bg-blue-900/30 rounded-xl flex items-center justify-center text-xl text-blue-600 font-bold">🔄</div>
+                        <h3 class="font-bold text-lg dark:text-white group-hover:text-blue-600 transition">Sustitución</h3>
+                    </div>
+                    <div class="space-y-3 text-sm text-slate-600 dark:text-slate-400">
+                        <p><strong>Definición:</strong> Un átomo o grupo es reemplazado por otro. El nucleófilo ataca, el grupo saliente se va.</p>
+                        
+                        <div class="bg-slate-50 dark:bg-slate-800 p-3 rounded font-mono text-xs text-center">
+                            $$Nu^- + R-X \rightarrow R-Nu + X^-$$
+                        </div>
+
+                        <p><strong>Tipos:</strong></p>
+                        <ul class="list-disc list-inside space-y-1">
+                            <li><strong>SN1:</strong> Unimolecular. Requiere carbocatión estable. Lenta. 2° y 3°.</li>
+                            <li><strong>SN2:</strong> Bimolecular. Inversión de configuración. Rápida. 1° y 2°.</li>
+                        </ul>
+
+                        <p class="border-l-2 border-blue-400 pl-2"><strong>Ejemplo:</strong> CH₃Br + NaOH → CH₃OH + NaBr</p>
+                    </div>
+                </div>
+
+                <!-- Adición -->
+                <div class="reaction-card bg-white p-6 rounded-3xl border border-slate-200 dark:bg-dark-card dark:border-dark-border shadow-sm group">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 bg-emerald-100 dark:bg-emerald-900/30 rounded-xl flex items-center justify-center text-xl text-emerald-600 font-bold">➕</div>
+                        <h3 class="font-bold text-lg dark:text-white group-hover:text-emerald-600 transition">Adición</h3>
+                    </div>
+                    <div class="space-y-3 text-sm text-slate-600 dark:text-slate-400">
+                        <p><strong>Definición:</strong> Se rompe el enlace π en insaturados. Se añaden dos grupos a los carbonos del doble enlace.</p>
+                        
+                        <div class="bg-slate-50 dark:bg-slate-800 p-3 rounded font-mono text-xs text-center">
+                            $$C=C + XY \rightarrow C(X)-C(Y)$$
+                        </div>
+
+                        <p><strong>Regla de Markovnikov:</strong> El H va al C con más H. El grupo se une al C con menos H (más sustitituido).</p>
+
+                        <p class="border-l-2 border-emerald-400 pl-2"><strong>Ejemplo:</strong> CH₃-CH=CH₂ + HBr → CH₃-CHBr-CH₃</p>
+
+                        <p><strong>Tipos:</strong> Electrofílica, Nucleofílica, Radicálica (con peróxidos).</p>
+                    </div>
+                </div>
+
+                <!-- Eliminación -->
+                <div class="reaction-card bg-white p-6 rounded-3xl border border-slate-200 dark:bg-dark-card dark:border-dark-border shadow-sm group">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 bg-rose-100 dark:bg-rose-900/30 rounded-xl flex items-center justify-center text-xl text-rose-600 font-bold">➖</div>
+                        <h3 class="font-bold text-lg dark:text-white group-hover:text-rose-600 transition">Eliminación</h3>
+                    </div>
+                    <div class="space-y-3 text-sm text-slate-600 dark:text-slate-400">
+                        <p><strong>Definición:</strong> Se forma un enlace π. Se pierden dos grupos de carbonos adyacentes. Inversa a la adición.</p>
+                        
+                        <div class="bg-slate-50 dark:bg-slate-800 p-3 rounded font-mono text-xs text-center">
+                            $$C(X)-C(Y) \rightarrow C=C + HX + Y$$
+                        </div>
+
+                        <p><strong>Regla de Zaitsev:</strong> Se forma el alqueno más sustitituido (más estable). Menos hidrógenos = más estable.</p>
+
+                        <p class="border-l-2 border-rose-400 pl-2"><strong>Ejemplo:</strong> CH₃-CHBr-CH₃ + NaOH → CH₃-CH=CH₂ + NaBr + H₂O</p>
+
+                        <p><strong>Tipos:</strong> E1 (unimolecular) y E2 (bimolecular).</p>
+                    </div>
+                </div>
+
+                <!-- Oxidación -->
+                <div class="reaction-card bg-white p-6 rounded-3xl border border-slate-200 dark:bg-dark-card dark:border-dark-border shadow-sm group">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 bg-orange-100 dark:bg-orange-900/30 rounded-xl flex items-center justify-center text-xl text-orange-600 font-bold">🔥</div>
+                        <h3 class="font-bold text-lg dark:text-white group-hover:text-orange-600 transition">Oxidación</h3>
+                    </div>
+                    <div class="space-y-3 text-sm text-slate-600 dark:text-slate-400">
+                        <p><strong>Definición:</strong> Pérdida de electrones o hidrógeno. Aumento del estado de oxidación del carbono.</p>
+
+                        <p><strong>Oxidantes comunes:</strong></p>
+                        <ul class="list-disc list-inside">
+                            <li>KMnO₄ (permanganato de potasio) - color púrpura</li>
+                            <li>K₂Cr₂O₇ (dicromato de potasio) - naranja</li>
+                            <li>O₂ (aire) - combustión</li>
+                        </ul>
+
+                        <p class="border-l-2 border-orange-400 pl-2"><strong>Ejemplo:</strong> CH₃CH₂OH + [O] → CH₃CHO + H₂O (alcohol a aldehído)</p>
+                    </div>
+                </div>
+
+                <!-- Reducción -->
+                <div class="reaction-card bg-white p-6 rounded-3xl border border-slate-200 dark:bg-dark-card dark:border-dark-border shadow-sm group">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 bg-cyan-100 dark:bg-cyan-900/30 rounded-xl flex items-center justify-center text-xl text-cyan-600 font-bold">❄️</div>
+                        <h3 class="font-bold text-lg dark:text-white group-hover:text-cyan-600 transition">Reducción</h3>
+                    </div>
+                    <div class="space-y-3 text-sm text-slate-600 dark:text-slate-400">
+                        <p><strong>Definición:</strong> Ganancia de electrones o hidrógeno. Disminución del estado de oxidación del carbono.</p>
+
+                        <p><strong>Reductores comunes:</strong></p>
+                        <ul class="list-disc list-inside">
+                            <li>H₂ con catalizador (Pd, Pt, Ni)</li>
+                            <li>LiAlH₄ (hidruro de litio-aluminio)</li>
+                            <li>NaBH₄ (borohidruro de sodio)</li>
+                        </ul>
+
+                        <p class="border-l-2 border-cyan-400 pl-2"><strong>Ejemplo:</strong> CH₃CHO + 2[H] → CH₃CH₂OH (aldehído a alcohol)</p>
+                    </div>
+                </div>
+
+                <!--

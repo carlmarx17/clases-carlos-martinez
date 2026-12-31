@@ -1,0 +1,2205 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ácidos y Bases en Macondo | Química del Realismo Mágico</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:wght@400;600;700&family=Lora:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        /* --- Variables de Color Literario --- */
+        :root {
+            --color-papyrus: #f5e9d6;
+            --color-tinta: #2c1810;
+            --color-macondo: #8a7850;
+            --color-lluvia-flores: #d4a5a5;
+            --color-mariposas: #e8c07d;
+            --color-rosa-remedios: #e6a4b4;
+            --color-cielo-macondo: #a3c1ad;
+            --color-hielo-jose: #b8d4e3;
+            --color-fuego-colores: #c44536;
+            --color-melquíades: #6d6875;
+            --color-ph: #9d4edd;
+            --color-acido: #e63946;
+            --color-base: #3a86ff;
+            --color-neutro: #8ac926;
+        }
+
+        /* --- Reset y Estilos Base Mejorados --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Lora', serif;
+            background-color: var(--color-papyrus);
+            color: var(--color-tinta);
+            line-height: 1.8;
+            overflow-x: hidden;
+            background-image: 
+                url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%238a7850' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E");
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-family: 'Crimson Text', serif;
+            font-weight: 700;
+            line-height: 1.3;
+            margin-bottom: 1rem;
+        }
+
+        h1 { 
+            font-size: 3.5rem;
+            color: var(--color-tinta);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            position: relative;
+            display: inline-block;
+        }
+
+        h1:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--color-acido), var(--color-base));
+        }
+        
+        h2 { 
+            font-size: 2.8rem;
+            color: var(--color-macondo);
+            border-left: 5px solid var(--color-lluvia-flores);
+            padding-left: 15px;
+        }
+        
+        h3 { 
+            font-size: 2.2rem;
+            color: var(--color-tinta);
+        }
+        
+        h4 { 
+            font-size: 1.5rem;
+            color: var(--color-melquíades);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 100px 0;
+            position: relative;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        /* --- Navbar Literaria --- */
+        .navbar {
+            background-color: rgba(245, 233, 214, 0.95);
+            backdrop-filter: blur(5px);
+            box-shadow: 0 2px 10px rgba(44, 24, 16, 0.1);
+            padding: 1.2rem 0;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            transition: all 0.4s ease;
+            border-bottom: 1px solid var(--color-macondo);
+        }
+
+        .navbar.scrolled {
+            padding: 0.8rem 0;
+            box-shadow: 0 5px 15px rgba(44, 24, 16, 0.15);
+        }
+
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar .logo {
+            font-family: 'Crimson Text', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--color-tinta);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .navbar .logo:hover {
+            transform: translateY(-2px);
+            color: var(--color-macondo);
+        }
+
+        .logo-icon {
+            background: linear-gradient(135deg, var(--color-acido), var(--color-base));
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        .navbar nav ul {
+            list-style: none;
+            display: flex;
+            gap: 35px;
+        }
+
+        .navbar nav a {
+            text-decoration: none;
+            color: var(--color-tinta);
+            font-weight: 600;
+            font-size: 1.05rem;
+            position: relative;
+            padding: 5px 0;
+            transition: all 0.3s ease;
+            font-family: 'Crimson Text', serif;
+        }
+
+        .navbar nav a:before {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background: var(--color-macondo);
+            transition: width 0.4s ease;
+        }
+
+        .navbar nav a:hover {
+            color: var(--color-macondo);
+        }
+
+        .navbar nav a:hover:before {
+            width: 100%;
+        }
+
+        .navbar nav a.active {
+            color: var(--color-macondo);
+        }
+
+        .navbar nav a.active:before {
+            width: 100%;
+        }
+
+        /* --- Menú Mobile --- */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 6px;
+            z-index: 1001;
+        }
+
+        .menu-toggle span {
+            width: 30px;
+            height: 3px;
+            background-color: var(--color-tinta);
+            border-radius: 3px;
+            transition: all 0.4s ease;
+        }
+
+        .menu-toggle.active span:nth-child(1) {
+            transform: rotate(45deg) translate(6px, 6px);
+        }
+
+        .menu-toggle.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .menu-toggle.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -7px);
+        }
+
+        /* --- Hero Section Macondiana --- */
+        .hero {
+            background: linear-gradient(rgba(245, 233, 214, 0.9), rgba(245, 233, 214, 0.9)), 
+                        url("data:image/svg+xml,%3Csvg width='100' height='100' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3Cpattern id='smallGrid' width='20' height='20' patternUnits='userSpaceOnUse'%3E%3Cpath d='M 20 0 L 0 0 0 20' fill='none' stroke='%238a7850' stroke-width='0.5' opacity='0.2'/%3E%3C/pattern%3E%3C/defs%3E%3Crect width='100%25' height='100%25' fill='url(%23smallGrid)'/%3E%3C/svg%3E");
+            color: var(--color-tinta);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 120px 20px 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero:before {
+            content: '✍';
+            position: absolute;
+            top: 20%;
+            right: 10%;
+            font-size: 10rem;
+            opacity: 0.05;
+            color: var(--color-macondo);
+            transform: rotate(15deg);
+        }
+
+        .hero:after {
+            content: '🧪';
+            position: absolute;
+            bottom: 20%;
+            left: 10%;
+            font-size: 8rem;
+            opacity: 0.05;
+            color: var(--color-macondo);
+            transform: rotate(-15deg);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 25px;
+            animation: aparecer 2s ease-out;
+        }
+
+        @keyframes aparecer {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-subtitle {
+            font-size: 1.8rem;
+            font-style: italic;
+            margin-bottom: 40px;
+            color: var(--color-macondo);
+            position: relative;
+            display: inline-block;
+        }
+
+        .hero-subtitle:before, .hero-subtitle:after {
+            content: '"';
+            font-size: 3rem;
+            color: var(--color-lluvia-flores);
+            position: absolute;
+            top: -10px;
+        }
+
+        .hero-subtitle:before {
+            left: -30px;
+        }
+
+        .hero-subtitle:after {
+            right: -30px;
+        }
+
+        .mariposas {
+            font-size: 4rem;
+            margin: 40px 0;
+            animation: volar 4s infinite alternate;
+        }
+
+        @keyframes volar {
+            0% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+            100% { transform: translateY(0) rotate(0deg); }
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            margin-bottom: 40px;
+            line-height: 1.8;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            animation: aparecer 2s ease-out 0.5s backwards;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            animation: aparecer 2s ease-out 1s backwards;
+        }
+
+        /* --- Botones Literarios --- */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: linear-gradient(135deg, var(--color-acido), var(--color-base));
+            color: white;
+            padding: 16px 36px;
+            text-decoration: none;
+            border-radius: 2px;
+            font-weight: 600;
+            font-size: 1.05rem;
+            transition: all 0.4s ease;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            border: none;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            font-family: 'Crimson Text', serif;
+        }
+
+        .btn:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.7s;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+        }
+
+        .btn:hover:before {
+            left: 100%;
+        }
+
+        .btn-acido {
+            background: linear-gradient(135deg, var(--color-acido), #ff6b6b);
+        }
+
+        .btn-base {
+            background: linear-gradient(135deg, var(--color-base), #4cc9f0);
+        }
+
+        .btn-macondo {
+            background: linear-gradient(135deg, var(--color-macondo), var(--color-lluvia-flores));
+            color: var(--color-tinta);
+        }
+
+        .btn-icon {
+            font-size: 1.2rem;
+        }
+
+        /* --- Sección Teoría Buendía --- */
+        .teoria {
+            background-color: rgba(255, 255, 255, 0.8);
+            border-top: 1px solid var(--color-macondo);
+            border-bottom: 1px solid var(--color-macondo);
+        }
+
+        .teoria-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .teoria-texto {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 40px;
+            text-align: justify;
+        }
+
+        .teoria-texto p {
+            margin-bottom: 20px;
+            text-indent: 2em;
+        }
+
+        .definicion-box {
+            background: linear-gradient(to right, rgba(234, 196, 213, 0.1), rgba(163, 193, 173, 0.1));
+            border-left: 5px solid var(--color-macondo);
+            padding: 25px;
+            margin: 30px 0;
+            border-radius: 0 10px 10px 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            font-style: italic;
+        }
+
+        .definicion-box h4 {
+            color: var(--color-macondo);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-style: normal;
+        }
+
+        .formula-box {
+            font-size: 1.4rem;
+            text-align: center;
+            padding: 25px;
+            background: rgba(255, 255, 255, 0.9);
+            color: var(--color-tinta);
+            border-radius: 2px;
+            margin: 30px auto;
+            max-width: 700px;
+            font-family: 'Courier New', monospace;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            border: 1px solid var(--color-macondo);
+            position: relative;
+        }
+
+        .formula-box:before {
+            content: '';
+            position: absolute;
+            top: 5px;
+            left: 5px;
+            right: 5px;
+            bottom: 5px;
+            border: 1px dashed var(--color-lluvia-flores);
+            pointer-events: none;
+        }
+
+        .formula-box .acido {
+            color: var(--color-acido);
+            font-weight: bold;
+        }
+
+        .formula-box .base {
+            color: var(--color-base);
+            font-weight: bold;
+        }
+
+        /* --- Personajes y Química --- */
+        .personajes {
+            background-color: var(--color-papyrus);
+        }
+
+        .personajes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 35px;
+            margin-top: 40px;
+        }
+
+        .personaje-card {
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 35px;
+            border-radius: 2px;
+            transition: all 0.4s ease;
+            border: 1px solid transparent;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .personaje-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+            border-color: var(--color-macondo);
+        }
+
+        .personaje-card.acido:hover {
+            border-color: var(--color-acido);
+        }
+
+        .personaje-card.base:hover {
+            border-color: var(--color-base);
+        }
+
+        .personaje-card h4 {
+            color: var(--color-tinta);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 2px solid var(--color-macondo);
+            padding-bottom: 10px;
+        }
+
+        .personaje-card .icono {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+            background: var(--color-macondo);
+        }
+
+        .icono-acido {
+            background: linear-gradient(135deg, var(--color-acido), #ff6b6b);
+        }
+
+        .icono-base {
+            background: linear-gradient(135deg, var(--color-base), #4cc9f0);
+        }
+
+        .ejemplo-literario {
+            background: rgba(230, 160, 180, 0.1);
+            padding: 20px;
+            border-radius: 2px;
+            margin: 20px 0;
+            border-left: 4px solid var(--color-rosa-remedios);
+            font-style: italic;
+        }
+
+        .ejemplo-literario.acido {
+            background: rgba(230, 57, 70, 0.1);
+            border-left-color: var(--color-acido);
+        }
+
+        .ejemplo-literario.base {
+            background: rgba(58, 134, 255, 0.1);
+            border-left-color: var(--color-base);
+        }
+
+        /* --- NUEVA SECCIÓN: Teorías Ácido-Base --- */
+        .teorias {
+            background-color: rgba(255, 255, 255, 0.8);
+            border-top: 1px solid var(--color-macondo);
+        }
+
+        .teorias-timeline {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .teorias-timeline:before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--color-macondo);
+            transform: translateX(-50%);
+        }
+
+        .teoria-item {
+            display: flex;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .teoria-item:nth-child(odd) {
+            flex-direction: row-reverse;
+        }
+
+        .teoria-content {
+            width: 45%;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 2px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            border: 1px solid var(--color-macondo);
+        }
+
+        .teoria-marker {
+            position: absolute;
+            left: 50%;
+            top: 20px;
+            width: 20px;
+            height: 20px;
+            background: var(--color-acido);
+            border-radius: 50%;
+            transform: translateX(-50%);
+            z-index: 1;
+        }
+
+        .teoria-item:nth-child(2) .teoria-marker {
+            background: var(--color-base);
+        }
+
+        .teoria-item:nth-child(3) .teoria-marker {
+            background: var(--color-neutro);
+        }
+
+        /* --- NUEVA SECCIÓN: Reacciones Macondianas --- */
+        .reacciones {
+            background-color: var(--color-papyrus);
+        }
+
+        .reaccion-card {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 2px;
+            padding: 30px;
+            margin: 30px 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            border: 1px solid var(--color-macondo);
+        }
+
+        .ecuacion-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .reactivo, .producto {
+            padding: 15px;
+            border-radius: 2px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .reactivo {
+            background: rgba(230, 57, 70, 0.1);
+            border: 1px solid var(--color-acido);
+        }
+
+        .producto {
+            background: rgba(58, 134, 255, 0.1);
+            border: 1px solid var(--color-base);
+        }
+
+        .flecha {
+            font-size: 2rem;
+            color: var(--color-macondo);
+        }
+
+        /* --- Simulador de pH Macondiano --- */
+        .simulador {
+            background: linear-gradient(rgba(138, 120, 80, 0.05), rgba(138, 120, 80, 0.05)),
+                        url("data:image/svg+xml,%3Csvg width='100' height='100' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3Cpattern id='grid' width='50' height='50' patternUnits='userSpaceOnUse'%3E%3Cpath d='M 50 0 L 0 0 0 50' fill='none' stroke='%238a7850' stroke-width='0.5' opacity='0.1'/%3E%3C/pattern%3E%3C/defs%3E%3Crect width='100%25' height='100%25' fill='url(%23grid)'/%3E%3C/svg%3E");
+            padding: 80px 0;
+            margin: 80px 0;
+            border-top: 1px solid var(--color-macondo);
+            border-bottom: 1px solid var(--color-macondo);
+        }
+
+        .simulador-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .simulador h3 {
+            color: var(--color-macondo);
+            margin-bottom: 30px;
+        }
+
+        .simulador-controls {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-radius: 2px;
+            margin: 30px 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            border: 1px solid var(--color-macondo);
+        }
+
+        .control-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .control-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: var(--color-macondo);
+            font-family: 'Crimson Text', serif;
+        }
+
+        .ph-slider-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .ph-slider-container input[type="range"] {
+            flex: 1;
+            height: 10px;
+            -webkit-appearance: none;
+            appearance: none;
+            background: linear-gradient(to right, var(--color-acido), var(--color-neutro), var(--color-base));
+            border-radius: 5px;
+            outline: none;
+            border: 1px solid var(--color-macondo);
+        }
+
+        .ph-slider-container input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            background: var(--color-tinta);
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+            border: 2px solid white;
+        }
+
+        .ph-display {
+            font-size: 1.5rem;
+            font-weight: bold;
+            min-width: 80px;
+            text-align: center;
+            padding: 5px 10px;
+            border-radius: 2px;
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid var(--color-macondo);
+        }
+
+        .ph-acido {
+            color: var(--color-acido);
+            background: rgba(230, 57, 70, 0.1);
+        }
+
+        .ph-base {
+            color: var(--color-base);
+            background: rgba(58, 134, 255, 0.1);
+        }
+
+        .ph-neutro {
+            color: var(--color-neutro);
+            background: rgba(138, 201, 38, 0.1);
+        }
+
+        .sustancia-selector {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin: 20px 0;
+        }
+
+        .sustancia-btn {
+            padding: 10px 20px;
+            border: 1px solid var(--color-macondo);
+            border-radius: 2px;
+            background: rgba(255, 255, 255, 0.9);
+            color: var(--color-tinta);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Lora', serif;
+        }
+
+        .sustancia-btn:hover {
+            background: rgba(138, 120, 80, 0.1);
+        }
+
+        .sustancia-btn.active {
+            background: linear-gradient(135deg, var(--color-acido), var(--color-base));
+            color: white;
+            border-color: transparent;
+        }
+
+        .sustancia-btn.acido.active {
+            background: var(--color-acido);
+        }
+
+        .sustancia-btn.base.active {
+            background: var(--color-base);
+        }
+
+        .simulador-resultado {
+            background: rgba(255, 255, 255, 0.9);
+            color: var(--color-tinta);
+            padding: 25px;
+            border-radius: 2px;
+            margin-top: 30px;
+            text-align: left;
+            border: 1px solid var(--color-macondo);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .visualizacion-ph {
+            width: 100%;
+            height: 100px;
+            background: white;
+            border-radius: 2px;
+            margin: 20px 0;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid var(--color-macondo);
+        }
+
+        .escala-ph {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to right, var(--color-acido) 0%, var(--color-neutro) 50%, var(--color-base) 100%);
+            opacity: 0.3;
+        }
+
+        .indicador-ph {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: var(--color-tinta);
+            transform: translateX(-50%);
+            transition: left 1s ease;
+        }
+
+        .indicador-ph:after {
+            content: '↓';
+            position: absolute;
+            top: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 1.5rem;
+            color: var(--color-tinta);
+        }
+
+        /* --- Experimentos Buendía --- */
+        .experimentos {
+            background-color: rgba(255, 255, 255, 0.8);
+        }
+
+        .experimentos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .experimento-card {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 2px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            border: 1px solid transparent;
+        }
+
+        .experimento-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+            border-color: var(--color-macondo);
+        }
+
+        .experimento-icono {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: var(--color-macondo);
+        }
+
+        .experimento-card h4 {
+            margin-bottom: 15px;
+        }
+
+        /* --- NUEVA SECCIÓN: Problemas Resueltos --- */
+        .problemas {
+            background-color: var(--color-papyrus);
+            border-top: 1px solid var(--color-macondo);
+        }
+
+        .problema-card {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 2px;
+            padding: 30px;
+            margin: 30px 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            border: 1px solid var(--color-macondo);
+        }
+
+        .problema-enunciado {
+            background: rgba(163, 193, 173, 0.1);
+            padding: 20px;
+            border-left: 4px solid var(--color-cielo-macondo);
+            margin: 20px 0;
+            font-style: italic;
+        }
+
+        .solucion-pasos {
+            background: rgba(230, 160, 180, 0.1);
+            padding: 20px;
+            border-left: 4px solid var(--color-rosa-remedios);
+            margin: 20px 0;
+        }
+
+        .paso {
+            margin: 15px 0;
+            padding: 10px;
+            border-bottom: 1px dashed var(--color-macondo);
+        }
+
+        /* --- Sección Contacto Macondiano --- */
+        .contacto {
+            background-color: var(--color-papyrus);
+            border-top: 1px solid var(--color-macondo);
+        }
+
+        .contacto-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: start;
+        }
+
+        .contacto-info {
+            background: linear-gradient(135deg, rgba(138, 120, 80, 0.9), rgba(163, 193, 173, 0.9));
+            padding: 40px;
+            border-radius: 2px;
+            color: var(--color-tinta);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border: 1px solid var(--color-macondo);
+        }
+
+        .contacto-info h3 {
+            color: var(--color-tinta);
+            margin-bottom: 30px;
+            border-bottom: 2px solid var(--color-tinta);
+            padding-bottom: 10px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .info-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(44, 24, 16, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+            color: var(--color-tinta);
+        }
+
+        .info-text h5 {
+            color: var(--color-tinta);
+            margin-bottom: 5px;
+            font-family: 'Crimson Text', serif;
+        }
+
+        .info-text p {
+            opacity: 0.9;
+        }
+
+        .social-contact {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .social-contact a {
+            width: 50px;
+            height: 50px;
+            background: rgba(44, 24, 16, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-tinta);
+            font-size: 1.3rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-contact a:hover {
+            background: rgba(44, 24, 16, 0.2);
+            transform: translateY(-3px);
+        }
+
+        .social-contact a.whatsapp {
+            animation: latir 2s infinite;
+        }
+
+        @keyframes latir {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .contacto-form {
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 40px;
+            border-radius: 2px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            border: 1px solid var(--color-macondo);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: var(--color-macondo);
+            font-size: 1rem;
+            font-family: 'Crimson Text', serif;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 16px 20px;
+            border: 1px solid var(--color-macondo);
+            border-radius: 2px;
+            font-size: 1rem;
+            font-family: 'Lora', serif;
+            transition: all 0.3s ease;
+            background-color: rgba(255, 255, 255, 0.9);
+            color: var(--color-tinta);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--color-acido);
+            box-shadow: 0 0 0 2px rgba(230, 57, 70, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        /* --- Footer Literario --- */
+        .footer {
+            background-color: var(--color-tinta);
+            color: var(--color-papyrus);
+            padding: 60px 0 30px;
+            position: relative;
+        }
+
+        .footer:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--color-acido), var(--color-base));
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h4 {
+            color: var(--color-papyrus);
+            margin-bottom: 25px;
+            font-size: 1.4rem;
+            border-bottom: 1px solid var(--color-macondo);
+            padding-bottom: 10px;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: rgba(245, 233, 214, 0.7);
+            text-decoration: none;
+            transition: color 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-links a:hover {
+            color: var(--color-mariposas);
+            transform: translateX(5px);
+        }
+
+        .footer-links i {
+            font-size: 0.9rem;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(245, 233, 214, 0.1);
+            color: rgba(245, 233, 214, 0.6);
+            font-style: italic;
+        }
+
+        /* --- Animaciones --- */
+        @keyframes aparecer {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* --- Responsive --- */
+        @media (max-width: 992px) {
+            h1 { font-size: 2.8rem; }
+            h2 { font-size: 2.3rem; }
+            
+            .contacto-content {
+                grid-template-columns: 1fr;
+                gap: 50px;
+            }
+            
+            .mariposas {
+                font-size: 3rem;
+            }
+            
+            .teorias-timeline:before {
+                left: 30px;
+            }
+            
+            .teoria-item {
+                flex-direction: row !important;
+                margin-left: 60px;
+            }
+            
+            .teoria-content {
+                width: 100%;
+            }
+            
+            .teoria-marker {
+                left: 30px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar nav {
+                display: none;
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 280px;
+                height: 100vh;
+                background-color: rgba(245, 233, 214, 0.98);
+                box-shadow: -5px 0 30px rgba(0, 0, 0, 0.2);
+                padding: 100px 30px 30px;
+                transition: right 0.4s ease;
+                z-index: 1000;
+                border-left: 1px solid var(--color-macondo);
+            }
+
+            .navbar nav.active {
+                display: block;
+                right: 0;
+            }
+
+            .navbar nav ul {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .menu-toggle {
+                display: flex;
+            }
+
+            .hero {
+                min-height: auto;
+                padding: 140px 20px 80px;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.4rem;
+            }
+
+            .hero p {
+                font-size: 1.2rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+
+            .personajes-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 { font-size: 2.2rem; }
+            h2 { font-size: 1.8rem; }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .mariposas {
+                font-size: 2.5rem;
+            }
+            
+            .contacto-info,
+            .contacto-form {
+                padding: 30px 20px;
+            }
+            
+            .formula-box {
+                font-size: 1.1rem;
+                padding: 15px;
+            }
+            
+            .ecuacion-container {
+                flex-direction: column;
+            }
+        }
+    </style>
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/assets/site-shell.css">
+  <meta name="site-route" content="/guias-estudio/quimica-segundaria/soluciones/acidos-y-bases">
+  <meta name="site-category" content="Química">
+  <meta name="site-label" content="Acidos y Bases">
+</head>
+<body>
+    <!-- Navbar Literaria -->
+    <header class="navbar">
+        <div class="container">
+            <a href="#" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-book-open"></i>
+                </div>
+                Macondo Químico
+            </a>
+            <div class="menu-toggle" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#inicio" class="active">Inicio</a></li>
+                    <li><a href="#teoria">Teoría Buendía</a></li>
+                    <li><a href="#personajes">Personajes y pH</a></li>
+                    <li><a href="#teorias">Teorías Ácido-Base</a></li>
+                    <li><a href="#reacciones">Reacciones</a></li>
+                    <li><a href="#simulador">Simulador</a></li>
+                    <li><a href="#problemas">Problemas</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section Macondiana -->
+    <section class="hero" id="inicio">
+        <div class="hero-content">
+            <h1>Ácidos y Bases en Macondo</h1>
+            <div class="hero-subtitle">La Química del Realismo Mágico</div>
+            <div class="mariposas">
+                <i class="fas fa-butterfly"></i>
+                <i class="fas fa-feather-alt"></i>
+                <i class="fas fa-flask"></i>
+            </div>
+            <p>Muchos años después, frente al tubo de ensayo, el estudiante había de recordar aquella tarde remota en que su maestro le mostró por primera vez las reacciones ácido-base que, como los Buendía, estaban destinadas a repetirse a través del tiempo en un eterno retorno químico.</p>
+            <div class="hero-buttons">
+                <a href="#teoria" class="btn btn-acido">
+                    <i class="fas fa-fire btn-icon"></i>
+                    Leer la Crónica
+                </a>
+                <a href="#simulador" class="btn btn-base">
+                    <i class="fas fa-vial btn-icon"></i>
+                    Experimentar
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Teoría Buendía -->
+    <section class="teoria" id="teoria">
+        <div class="container">
+            <h2 class="section-title">La Teoría Arrhenius según los Buendía</h2>
+            <div class="teoria-content">
+                <div class="teoria-texto">
+                    <p>En los anales de Macondo, donde la lluvia de flores amarillas precedía a los cataclismos y las mariposas anunciaban tragedias, la química de ácidos y bases se manifestaba con la misma inevitabilidad que el destino de la estirpe. Así como José Arcadio Buendía buscaba el conocimiento en los imanes y los astrolabios, los químicos descubrieron que las sustancias podían clasificarse por su comportamiento en agua.</p>
+                    
+                    <div class="definicion-box">
+                        <h4><i class="fas fa-quote-left"></i> Definiendo lo Indefinible</h4>
+                        <p>"Un ácido es como la pasión de Remedios la Bella: corrosiva, intensa, que deja marca en todo lo que toca. Una base es como la sabiduría de Úrsula: calmante, neutralizadora, que busca el equilibrio en la casa de los Buendía."</p>
+                    </div>
+
+                    <h3>Las Ecuaciones del Destino Químico</h3>
+                    
+                    <div class="formula-box">
+                        <h4>Ácidos según Arrhenius</h4>
+                        <p>\[ \text{HA} \rightarrow \text{H}^+ + \text{A}^- \]</p>
+                        <p>Donde <span class="acido">HA</span> representa el ácido que, como la soledad de los Buendía, se disocia liberando protones (H⁺) que buscan compañía.</p>
+                    </div>
+
+                    <div class="formula-box">
+                        <h4>Bases según Arrhenius</h4>
+                        <p>\[ \text{BOH} \rightarrow \text{B}^+ + \text{OH}^- \]</p>
+                        <p>La base, <span class="base">BOH</span>, se disuelve liberando iones hidroxilo (OH⁻), como Melquíades liberaba conocimiento en sus manuscritos.</p>
+                    </div>
+
+                    <h3>La Escala de pH: Del 0 al 14 como los Años de Soledad</h3>
+                    <p>La escala de pH, que va de 0 (más ácido) a 14 (más básico), con 7 como punto neutro, refleja la historia de Macondo: desde la fundación ácida de la aldea hasta la disolución básica final, pasando por momentos de equilibrio precario.</p>
+                    
+                    <div class="formula-box">
+                        <h4><i class="fas fa-lightbulb"></i> La Constante de Equilibrio (K<sub>w</sub>)</h4>
+                        <p>En Macondo, como en cualquier solución acuosa, el producto de las concentraciones de H⁺ y OH⁻ es siempre constante a 25°C:</p>
+                        <p>\[ K_w = [\text{H}^+][\text{OH}^-] = 1.0 \times 10^{-14} \]</p>
+                        <p>Una verdad tan inmutable como el destino de los Buendía.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Personajes y Química -->
+    <section class="personajes" id="personajes">
+        <div class="container">
+            <h2 class="section-title">Personajes como Indicadores Químicos</h2>
+            <div class="personajes-grid">
+                
+                <div class="personaje-card acido">
+                    <h4><span class="icono icono-acido"><i class="fas fa-fire"></i></span>José Arcadio Buendía - El Ácido Visionario</h4>
+                    <div class="ejemplo-literario acido">
+                        <p><strong>Analogía Química:</strong> Ácido clorhídrico (HCl) - Corrosivo, transformador, deja marca en todo.</p>
+                        <p><strong>Cita:</strong> "La tierra es redonda como una naranja" - afirmación que disolvía creencias establecidas.</p>
+                    </div>
+                    <p>José Arcadio, como el HCl, era corrosivo con las tradiciones, liberaba ideas protonadas (H⁺) que buscaban reaccionar con el conocimiento establecido. Su obsesión por la alquimia y los imanes mostraba su naturaleza reactiva.</p>
+                    <p><strong>pH estimado:</strong> 1-2 (muy ácido)</p>
+                </div>
+
+                <div class="personaje-card base">
+                    <h4><span class="icono icono-base"><i class="fas fa-shield-alt"></i></span>Úrsula Iguarán - La Base Estabilizadora</h4>
+                    <div class="ejemplo-literario base">
+                        <p><strong>Analogía Química:</strong> Hidróxido de sodio (NaOH) - Neutralizadora, estabilizadora, mantiene el equilibrio.</p>
+                        <p><strong>Cita:</strong> "Lo único que me duele de morir es que sea de vieja y no de amor."</p>
+                    </div>
+                    <p>Úrsula, como el NaOH, neutralizaba las excentricidades ácidas de su familia, manteniendo el pH de la casa en un valor habitable. Su pragmatismo era el OH⁻ que equilibraba los protones de locura de los Buendía.</p>
+                    <p><strong>pH estimado:</strong> 12-13 (muy básico)</p>
+                </div>
+
+                <div class="personaje-card">
+                    <h4><span class="icono"><i class="fas fa-child"></i></span>Remedios la Bella - El Agua Destilada</h4>
+                    <div class="ejemplo-literario">
+                        <p><strong>Analogía Química:</strong> Agua pura (H₂O) - Neutra, pura, pero con potencial para ambos extremos.</p>
+                        <p><strong>Cita:</strong> "Era tan bella que los hombres morían por ella sin que ella hiciera nada para provocarlo."</p>
+                    </div>
+                    <p>Remedios existía en un estado de pureza química perfecta, con igual concentración de H⁺ y OH⁻ (10⁻⁷ M cada uno). Su ascensión final representa la evaporación del agua ante el calor de la pasión.</p>
+                    <p><strong>pH:</strong> 7 (perfectamente neutro)</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- NUEVA SECCIÓN: Teorías Ácido-Base -->
+    <section class="teorias" id="teorias">
+        <div class="container">
+            <h2 class="section-title">Evolución de las Teorías Ácido-Base</h2>
+            <div class="teorias-timeline">
+                
+                <div class="teoria-item">
+                    <div class="teoria-marker"></div>
+                    <div class="teoria-content">
+                        <h4>1884 - Arrhenius (Como José Arcadio)</h4>
+                        <p>Arrhenius, como José Arcadio Buendía, fue un visionario que vio lo que otros no veían. Propuso que:</p>
+                        <p>\[ \text{Ácido} \rightarrow \text{H}^+ \]</p>
+                        <p>\[ \text{Base} \rightarrow \text{OH}^- \]</p>
+                        <p>Limitación: Solo en medio acuoso, como Macondo limitado por su geografía.</p>
+                    </div>
+                </div>
+
+                <div class="teoria-item">
+                    <div class="teoria-marker"></div>
+                    <div class="teoria-content">
+                        <h4>1923 - Brønsted-Lowry (Como Úrsula y Melquíades)</h4>
+                        <p>Brønsted y Lowry, como Úrsula y Melquíades, vieron las relaciones más profundas. Un ácido dona protones, una base los acepta:</p>
+                        <p>\[ \text{HA} + \text{B} \rightleftharpoons \text{A}^- + \text{BH}^+ \]</p>
+                        <p>Donde HA es el ácido y B la base. Esta teoría explica reacciones en cualquier medio, como la sabiduría de Úrsula aplicaba a toda situación.</p>
+                    </div>
+                </div>
+
+                <div class="teoria-item">
+                    <div class="teoria-marker"></div>
+                    <div class="teoria-content">
+                        <h4>1923 - Lewis (Como Aureliano Babilonia)</h4>
+                        <p>Lewis, como Aureliano descifrando los pergaminos, vio la verdad más abstracta: un ácido acepta pares de electrones, una base los dona.</p>
+                        <p>Esto explica reacciones como:</p>
+                        <p>\[ \text{BF}_3 + \text{NH}_3 \rightarrow \text{F}_3\text{B}-\text{NH}_3 \]</p>
+                        <p>Donde BF₃ es el ácido de Lewis y NH₃ la base de Lewis.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- NUEVA SECCIÓN: Reacciones Macondianas -->
+    <section class="reacciones" id="reacciones">
+        <div class="container">
+            <h2 class="section-title">Reacciones Químicas en Macondo</h2>
+            
+            <div class="reaccion-card">
+                <h4>1. Neutralización: Úrsula vs José Arcadio</h4>
+                <p>Cuando la sabiduría básica de Úrsula encontraba la pasión ácida de José Arcadio, se producía una reacción de neutralización perfecta:</p>
+                
+                <div class="ecuacion-container">
+                    <div class="reactivo">
+                        <p>HCl (ácido clorhídrico)<br>Pasíon de José Arcadio</p>
+                    </div>
+                    <div class="flecha">+</div>
+                    <div class="reactivo">
+                        <p>NaOH (hidróxido de sodio)<br>Sabiduría de Úrsula</p>
+                    </div>
+                    <div class="flecha">→</div>
+                    <div class="producto">
+                        <p>NaCl (cloruro de sodio)<br>Equilibrio familiar</p>
+                    </div>
+                    <div class="flecha">+</div>
+                    <div class="producto">
+                        <p>H₂O (agua)<br>Lágrimas de comprensión</p>
+                    </div>
+                </div>
+                
+                <p>Ecuación iónica neta: \[ \text{H}^+ + \text{OH}^- \rightarrow \text{H}_2\text{O} \]</p>
+                <p>ΔH = -57.1 kJ/mol (calor liberado, como el calor del hogar)</p>
+            </div>
+
+            <div class="reaccion-card">
+                <h4>2. Disolución del Hielo de la Indiferencia</h4>
+                <p>El amor de Remedios la Bella, aunque neutro, podía disolver la indiferencia básica del pueblo:</p>
+                
+                <div class="ecuacion-container">
+                    <div class="reactivo">
+                        <p>CO₂ (dióxido de carbono)<br>Suspiros de admiración</p>
+                    </div>
+                    <div class="flecha">+</div>
+                    <div class="reactivo">
+                        <p>H₂O (agua)<br>Belleza pura de Remedios</p>
+                    </div>
+                    <div class="flecha">⇌</div>
+                    <div class="producto">
+                        <p>H₂CO₃ (ácido carbónico)<br>Emoción contenida</p>
+                    </div>
+                </div>
+                
+                <p>Equilibrio dinámico: \[ \text{CO}_2 + \text{H}_2\text{O} \rightleftharpoons \text{H}_2\text{CO}_3 \rightleftharpoons \text{H}^+ + \text{HCO}_3^- \]</p>
+                <p>K = 4.3×10⁻⁷ (equilibrio delicado, como su pureza)</p>
+            </div>
+
+            <div class="reaccion-card">
+                <h4>3. La Lluvia Ácida de las Desgracias</h4>
+                <p>Cuando llegaban las tragedias a Macondo, la lluvia se volvía ácida:</p>
+                
+                <div class="ecuacion-container">
+                    <div class="reactivo">
+                        <p>SO₂ (dióxido de azufre)<br>Malos presagios</p>
+                    </div>
+                    <div class="flecha">+</div>
+                    <div class="reactivo">
+                        <p>H₂O (agua)<br>Lluvia macondiana</p>
+                    </div>
+                    <div class="flecha">→</div>
+                    <div class="producto">
+                        <p>H₂SO₃ (ácido sulfuroso)<br>Tristeza diluida</p>
+                    </div>
+                </div>
+                
+                <p>Que luego se oxida: \[ 2\text{H}_2\text{SO}_3 + \text{O}_2 \rightarrow 2\text{H}_2\text{SO}_4 \]</p>
+                <p>pH ≈ 4.3 (como la acidez del duelo)</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Simulador de pH Macondiano -->
+    <section class="simulador" id="simulador">
+        <div class="container">
+            <div class="simulador-content">
+                <h3>El Simulador de pH de Melquíades</h3>
+                <p>Ajusta las sustancias como los alquimistas de Macondo ajustaban sus pócimas</p>
+                
+                <div class="simulador-controls">
+                    <div class="control-group">
+                        <label for="ph-slider">Nivel de pH (0-14):</label>
+                        <div class="ph-slider-container">
+                            <input type="range" id="ph-slider" min="0" max="14" step="0.1" value="7">
+                            <div class="ph-display ph-neutro" id="ph-value">7.0</div>
+                        </div>
+                    </div>
+                    
+                    <div class="control-group">
+                        <label>Sustancias de Macondo:</label>
+                        <div class="sustancia-selector">
+                            <button class="sustancia-btn acido" data-ph="1" data-name="Lágrimas de Amaranta">
+                                Lágrimas de Amaranta
+                            </button>
+                            <button class="sustancia-btn" data-ph="7" data-name="Agua del Río">
+                                Agua del Río
+                            </button>
+                            <button class="sustancia-btn base" data-ph="13" data-name="Cal de las Paredes">
+                                Cal de las Paredes
+                            </button>
+                            <button class="sustancia-btn acido" data-ph="2" data-name="Vino de la Fiesta">
+                                Vino de la Fiesta
+                            </button>
+                            <button class="sustancia-btn base" data-ph="11" data-name="Jabón de Remedios">
+                                Jabón de Remedios
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <button class="btn btn-macondo" onclick="calcularPH()">
+                        <i class="fas fa-magic"></i> Revelar Propiedades Químicas
+                    </button>
+                </div>
+                
+                <div class="simulador-resultado">
+                    <h4>Análisis Químico:</h4>
+                    <div class="visualizacion-ph">
+                        <div class="escala-ph"></div>
+                        <div class="indicador-ph" id="indicador-ph" style="left: 50%;"></div>
+                    </div>
+                    <p id="resultado-texto">Selecciona una sustancia o ajusta el pH para descubrir sus secretos químicos.</p>
+                    <p id="concentracion-texto"></p>
+                    <p id="interpretacion-literaria"></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NUEVA SECCIÓN: Problemas Resueltos -->
+    <section class="problemas" id="problemas">
+        <div class="container">
+            <h2 class="section-title">Problemas Resueltos Macondianos</h2>
+            
+            <div class="problema-card">
+                <h4>Problema 1: La Neutralización de las Penas</h4>
+                <div class="problema-enunciado">
+                    <p>Si 25.0 mL de lágrimas de Amaranta (HCl 0.100 M, pH = 1.00) se mezclan con 35.0 mL de consuelo de Úrsula (NaOH 0.085 M), ¿cuál será el pH final de la mezcla? ¿Se logrará neutralizar completamente la tristeza?</p>
+                </div>
+                
+                <div class="solucion-pasos">
+                    <h5>Solución Paso a Paso:</h5>
+                    <div class="paso">
+                        <strong>Paso 1: Calcular moles de H⁺</strong>
+                        <p>\[ n_{\text{H}^+} = M \times V = 0.100 \text{ M} \times 0.0250 \text{ L} = 2.50 \times 10^{-3} \text{ mol} \]</p>
+                    </div>
+                    <div class="paso">
+                        <strong>Paso 2: Calcular moles de OH⁻</strong>
+                        <p>\[ n_{\text{OH}^-} = 0.085 \text{ M} \times 0.0350 \text{ L} = 2.98 \times 10^{-3} \text{ mol} \]</p>
+                    </div>
+                    <div class="paso">
+                        <strong>Paso 3: Determinar exceso</strong>
+                        <p>\[ \text{Exceso de OH}^- = 2.98 \times 10^{-3} - 2.50 \times 10^{-3} = 4.80 \times 10^{-4} \text{ mol} \]</p>
+                    </div>
+                    <div class="paso">
+                        <strong>Paso 4: Calcular concentración de OH⁻</strong>
+                        <p>Volumen total = 25.0 + 35.0 = 60.0 mL = 0.0600 L</p>
+                        <p>\[ [\text{OH}^-] = \frac{4.80 \times 10^{-4} \text{ mol}}{0.0600 \text{ L}} = 8.00 \times 10^{-3} \text{ M} \]</p>
+                    </div>
+                    <div class="paso">
+                        <strong>Paso 5: Calcular pOH y pH</strong>
+                        <p>\[ \text{pOH} = -\log(8.00 \times 10^{-3}) = 2.10 \]</p>
+                        <p>\[ \text{pH} = 14.00 - 2.10 = 11.90 \]</p>
+                    </div>
+                    <div class="paso">
+                        <strong>Interpretación Literaria:</strong>
+                        <p>El pH final es 11.90, lo que significa que el consuelo de Úrsula (base) supera ligeramente la tristeza de Amaranta (ácido). La mezcla es básica, indicando que el equilibrio familiar se inclina hacia la sabiduría sobre la pena.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="problema-card">
+                <h4>Problema 2: La Dilución del Recuerdo</h4>
+                <div class="problema-enunciado">
+                    <p>El vino de las fiestas de Macondo tiene un pH de 3.50. Si se diluye con agua pura hasta duplicar su volumen, ¿cuál será el nuevo pH? Considera que es un ácido monoprótico fuerte.</p>
+                </div>
+                
+                <div class="solucion-pasos">
+                    <h5>Solución:</h5>
+                    <div class="paso">
+                        <strong>Paso 1: Calcular [H⁺] inicial</strong>
+                        <p>\[ \text{pH} = 3.50 \Rightarrow [\text{H}^+] = 10^{-3.50} = 3.16 \times 10^{-4} \text{ M} \]</p>
+                    </div>
+                    <div class="paso">
+                        <strong>Paso 2: Aplicar dilución</strong>
+                        <p>Al duplicar el volumen, la concentración se reduce a la mitad:</p>
+                        <p>\[ [\text{H}^+]_{\text{final}} = \frac{3.16 \times 10^{-4}}{2} = 1.58 \times 10^{-4} \text{ M} \]</p>
+                    </div>
+                    <div class="paso">
+                        <strong>Paso 3: Calcular nuevo pH</strong>
+                        <p>\[ \text{pH}_{\text{final}} = -\log(1.58 \times 10^{-4}) = 3.80 \]</p>
+                    </div>
+                    <div class="paso">
+                        <strong>Interpretación Literaria:</strong>
+                        <p>El pH aumenta de 3.50 a 3.80. La dilución con agua (neutralidad) hace que la acidez del recuerdo disminuya, pero no desaparece completamente. Los recuerdos, como los ácidos, persisten incluso cuando se diluyen con el tiempo.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Experimentos Buendía -->
+    <section class="experimentos" id="experimentos">
+        <div class="container">
+            <h2 class="section-title">Experimentos en la Casa de los Buendía</h2>
+            <div class="experimentos-grid">
+                
+                <div class="experimento-card">
+                    <div class="experimento-icono">
+                        <i class="fas fa-vial"></i>
+                    </div>
+                    <h4>La Neutralización de Úrsula</h4>
+                    <p>Cuando la pasión ácida de José Arcadio encontraba la sabiduría básica de Úrsula, se producía una reacción de neutralización que mantenía la casa en equilibrio:</p>
+                    <p>\[ \text{HCl} + \text{NaOH} \rightarrow \text{NaCl} + \text{H}_2\text{O} \]</p>
+                </div>
+                
+                <div class="experimento-card">
+                    <div class="experimento-icono">
+                        <i class="fas fa-temperature-high"></i>
+                    </div>
+                    <h4>El Calor de Reacción</h4>
+                    <p>Las discusiones familiares liberaban tanto calor como la reacción entre ácido sulfúrico y agua:</p>
+                    <p>\[ \Delta H = -80 \text{ kJ/mol} \]</p>
+                    <p>Un calor que podía derretir el hielo de la indiferencia.</p>
+                </div>
+                
+                <div class="experimento-card">
+                    <div class="experimento-icono">
+                        <i class="fas fa-balance-scale"></i>
+                    </div>
+                    <h4>Equilibrio Ácido-Base</h4>
+                    <p>Como el equilibrio químico, la familia Buendía buscaba siempre un balance entre extremos:</p>
+                    <p>\[ \text{HA} + \text{H}_2\text{O} \rightleftharpoons \text{A}^- + \text{H}_3\text{O}^+ \]</p>
+                    <p>Un constante vaivén entre opuestos.</p>
+                </div>
+                
+                <div class="experimento-card">
+                    <div class="experimento-icono">
+                        <i class="fas fa-gem"></i>
+                    </div>
+                    <h4>Cristalización del Destino</h4>
+                    <p>La sal formada en las neutralizaciones cristalizaba como los recuerdos de Macondo:</p>
+                    <p>\[ \text{Na}^+ + \text{Cl}^- \rightarrow \text{NaCl}_{(s)} \]</p>
+                    <p>Cristales perfectos de experiencias compartidas.</p>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Contacto Macondiano -->
+    <section class="contacto" id="contacto">
+        <div class="container">
+            <h2 class="section-title">¿Quieres Aprender Química en Macondo?</h2>
+            <div class="contacto-content">
+                <div class="contacto-info">
+                    <h3>El Maestro Melquíades</h3>
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="fas fa-scroll"></i>
+                        </div>
+                        <div class="info-text">
+                            <h5>Manuscritos Disponibles</h5>
+                            <p>Clases de química con perspectiva literaria</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="info-text">
+                            <h5>Pergamino Electrónico</h5>
+                            <p>carlossibaja644@gmail.com</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="fas fa-quill"></i>
+                        </div>
+                        <div class="info-text">
+                            <h5>Mensajería del Gitano</h5>
+                            <p>+57 310 310 6954 (WhatsApp)</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="fas fa-landmark"></i>
+                        </div>
+                        <div class="info-text">
+                            <h5>Ubicación del Laboratorio</h5>
+                            <p>Clases online y presenciales en Bogotá, Colombia</p>
+                        </div>
+                    </div>
+                    
+                    <div class="social-contact">
+                        <a href="https://wa.me/573103106954" title="WhatsApp" class="whatsapp">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                        <a href="#" title="Manuscritos Digitales">
+                            <i class="fab fa-google-drive"></i>
+                        </a>
+                        <a href="#" title="Crónicas">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                        <a href="#" title="Círculo de Sabios">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <form class="contacto-form" id="contactForm">
+                    <div class="form-group">
+                        <label for="nombre">Tu Nombre (sin apellido Buendía) *</label>
+                        <input type="text" id="nombre" name="nombre" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Dirección del Palomar Mensajero *</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="nivel">Nivel de Conocimiento *</label>
+                        <select id="nivel" name="nivel" required>
+                            <option value="">Selecciona tu nivel</option>
+                            <option value="principiante">Principiante (como Aureliano en la guerra)</option>
+                            <option value="intermedio">Intermedio (como José Arcadio con los imanes)</option>
+                            <option value="avanzado">Avanzado (como Melquíades con los pergaminos)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="interes">Área de Interés *</label>
+                        <select id="interes" name="interes" required>
+                            <option value="">Selecciona un área</option>
+                            <option value="acidos-bases">Ácidos y Bases Literarios</option>
+                            <option value="quimica-general">Química General Macondiana</option>
+                            <option value="estequiometria">Estequiometría del Destino</option>
+                            <option value="equilibrio">Equilibrio Químico Familiar</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="mensaje">Tu Mensaje (máximo 100 años) *</label>
+                        <textarea id="mensaje" name="mensaje" placeholder="Describe tu camino en la química, qué misterios quieres desvelar y cómo imaginas tu aprendizaje..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-macondo" style="width: 100%;">
+                        <i class="fas fa-feather-alt btn-icon"></i>
+                        Enviar al Destino
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Literario -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h4>Macondo Químico</h4>
+                    <p>Una iniciativa pedagógica que une la magia de García Márquez con la ciencia de Arrhenius. Para que el aprendizaje de la química sea tan memorable como una estirpe condenada a cien años de soledad.</p>
+                </div>
+                <div class="footer-column">
+                    <h4>Capítulos Rápidos</h4>
+                    <ul class="footer-links">
+                        <li><a href="#inicio"><i class="fas fa-home"></i> Inicio</a></li>
+                        <li><a href="#teoria"><i class="fas fa-book"></i> Teoría Buendía</a></li>
+                        <li><a href="#personajes"><i class="fas fa-users"></i> Personajes y pH</a></li>
+                        <li><a href="#teorias"><i class="fas fa-atom"></i> Teorías</a></li>
+                        <li><a href="#reacciones"><i class="fas fa-vial"></i> Reacciones</a></li>
+                        <li><a href="#simulador"><i class="fas fa-sliders-h"></i> Simulador</a></li>
+                        <li><a href="#problemas"><i class="fas fa-calculator"></i> Problemas</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Contacto del Cronista</h4>
+                    <ul class="footer-links">
+                        <li><a href="mailto:carlossibaja644@gmail.com"><i class="fas fa-envelope"></i> carlossibaja644@gmail.com</a></li>
+                        <li><a href="tel:+573103106954"><i class="fas fa-phone"></i> +57 310 310 6954</a></li>
+                        <li><a href="https://wa.me/573103106954"><i class="fab fa-whatsapp"></i> WhatsApp Literario</a></li>
+                        <li><a href="#"><i class="fas fa-clock"></i> Horario: Lunes a Sábado</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Macondo Químico - Tutorías de Ciencias con Realismo Mágico.</p>
+                <p style="margin-top: 10px; font-size: 0.9rem;">"La química, como la soledad, estaba condenada a cien años de aprendizaje"</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Configuración de MathJax corregida
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true,
+                processEnvironments: true
+            },
+            options: {
+                skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']
+            },
+            startup: {
+                ready: () => {
+                    MathJax.startup.defaultReady();
+                    console.log('MathJax está listo para renderizar ecuaciones');
+                }
+            }
+        };
+
+        // Efecto scroll en navbar
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+            
+            // Actualizar enlace activo
+            updateActiveLink();
+        });
+
+        // Toggle menú móvil
+        function toggleMenu() {
+            const nav = document.querySelector('.navbar nav');
+            const menuToggle = document.querySelector('.menu-toggle');
+            nav.classList.toggle('active');
+            menuToggle.classList.toggle('active');
+        }
+
+        // Smooth scroll para enlaces
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const target = document.querySelector(targetId);
+                if (target) {
+                    // Cerrar menú móvil si está abierto
+                    document.querySelector('.navbar nav').classList.remove('active');
+                    document.querySelector('.menu-toggle').classList.remove('active');
+                    
+                    // Scroll suave
+                    window.scrollTo({
+                        top: target.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Actualizar enlace activo
+                    updateActiveLink();
+                }
+            });
+        });
+
+        // Actualizar enlace activo
+        function updateActiveLink() {
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('.navbar nav a');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= sectionTop && scrollY < sectionTop + sectionHeight) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        }
+
+        // Simulador de pH
+        document.getElementById('ph-slider').addEventListener('input', function() {
+            const ph = parseFloat(this.value);
+            const display = document.getElementById('ph-value');
+            display.textContent = ph.toFixed(1);
+            
+            // Actualizar clase de color
+            display.className = 'ph-display ';
+            if (ph < 7) {
+                display.classList.add('ph-acido');
+            } else if (ph > 7) {
+                display.classList.add('ph-base');
+            } else {
+                display.classList.add('ph-neutro');
+            }
+        });
+
+        // Selector de sustancias
+        document.querySelectorAll('.sustancia-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.sustancia-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                
+                const ph = parseFloat(this.dataset.ph);
+                document.getElementById('ph-slider').value = ph;
+                
+                // Disparar evento input para actualizar display
+                document.getElementById('ph-slider').dispatchEvent(new Event('input'));
+                
+                // Calcular automáticamente
+                setTimeout(calcularPH, 100);
+            });
+        });
+
+        // Función principal de cálculo de pH CORREGIDA
+        function calcularPH() {
+            const ph = parseFloat(document.getElementById('ph-slider').value);
+            
+            // Cálculos corregidos - usando Math.pow correctamente
+            const Hplus = Math.pow(10, -ph);
+            const OHminus = Math.pow(10, ph - 14);
+            
+            // Mover indicador
+            const indicador = document.getElementById('indicador-ph');
+            const porcentaje = (ph / 14) * 100;
+            indicador.style.left = `${porcentaje}%`;
+            
+            // Sustancia seleccionada
+            const sustanciaBtn = document.querySelector('.sustancia-btn.active');
+            const sustancia = sustanciaBtn ? sustanciaBtn.dataset.name : "una sustancia desconocida";
+            
+            // Actualizar resultados
+            const resultado = document.getElementById('resultado-texto');
+            const concentracion = document.getElementById('concentracion-texto');
+            const interpretacion = document.getElementById('interpretacion-literaria');
+            
+            // Determinar tipo
+            let tipo = "";
+            let caracteristicas = "";
+            let analogia = "";
+            
+            if (ph < 3) {
+                tipo = "ÁCIDO FUERTE";
+                caracteristicas = "Corrosivo, reactivo, donador de protones";
+                analogia = "Como la pasión desbordada de José Arcadio Buendía";
+            } else if (ph < 7) {
+                tipo = "ÁCIDO DÉBIL";
+                caracteristicas = "Ligeramente agrio, donador moderado de protones";
+                analogia = "Como la melancolía persistente de Amaranta";
+            } else if (ph == 7) {
+                tipo = "NEUTRO";
+                caracteristicas = "Balance perfecto entre H⁺ y OH⁻";
+                analogia = "Como la pureza etérea de Remedios la Bella";
+            } else if (ph < 11) {
+                tipo = "BASE DÉBIL";
+                caracteristicas = "Ligeramente amargo, aceptador moderado de protones";
+                analogia = "Como la sabiduría práctica de Úrsula";
+            } else {
+                tipo = "BASE FUERTE";
+                caracteristicas = "Cáustico, aceptador eficiente de protones";
+                analogia = "Como el conocimiento enciclopédico de Melquíades";
+            }
+            
+            resultado.innerHTML = `
+                <strong>${sustancia}</strong><br>
+                pH medido: <strong>${ph.toFixed(1)}</strong><br>
+                Clasificación: <strong>${tipo}</strong><br>
+                Características: ${caracteristicas}
+            `;
+            
+            concentracion.innerHTML = `
+                Concentración de H⁺: <strong>${Hplus.toExponential(2)} M</strong><br>
+                Concentración de OH⁻: <strong>${OHminus.toExponential(2)} M</strong><br>
+                Producto iónico: ${(Hplus * OHminus).toExponential(2)} (K<sub>w</sub> = 1.0×10⁻¹⁴)
+            `;
+            
+            interpretacion.textContent = analogia;
+            
+            // Reprocesar MathJax si es necesario
+            if (window.MathJax && MathJax.typesetPromise) {
+                MathJax.typesetPromise();
+            }
+        }
+
+        // Función para renderizar ecuaciones específicas
+        function renderEcuaciones() {
+            // Renderizar ecuaciones en las fórmulas
+            const ecuaciones = document.querySelectorAll('.formula-box p');
+            ecuaciones.forEach(ecuacion => {
+                if (ecuacion.textContent.includes('\\[') || ecuacion.textContent.includes('\\(')) {
+                    // Ya tiene formato MathJax
+                } else {
+                    // Asegurar que el contenido sea tratado como LaTeX
+                    ecuacion.innerHTML = ecuacion.textContent;
+                }
+            });
+            
+            // Forzar re-renderizado de MathJax
+            if (window.MathJax && MathJax.typesetPromise) {
+                MathJax.typesetPromise();
+            }
+        }
+
+        // Efecto de mariposas aleatorias
+        function crearMariposa() {
+            const mariposa = document.createElement('div');
+            mariposa.innerHTML = '🦋';
+            mariposa.style.position = 'fixed';
+            mariposa.style.fontSize = Math.random() * 20 + 15 + 'px';
+            mariposa.style.left = Math.random() * 100 + 'vw';
+            mariposa.style.top = '-50px';
+            mariposa.style.opacity = Math.random() * 0.5 + 0.3;
+            mariposa.style.zIndex = '-1';
+            mariposa.style.pointerEvents = 'none';
+            mariposa.style.userSelect = 'none';
+            document.body.appendChild(mariposa);
+            
+            // Animación
+            const animacion = mariposa.animate([
+                { transform: 'translateY(0) rotate(0deg)', opacity: mariposa.style.opacity },
+                { transform: `translateY(${window.innerHeight + 100}px) rotate(${Math.random() * 360}deg)`, opacity: 0 }
+            ], {
+                duration: Math.random() * 5000 + 3000,
+                easing: 'cubic-bezier(0.215, 0.610, 0.355, 1)'
+            });
+            
+            animacion.onfinish = () => mariposa.remove();
+        }
+
+        // Crear mariposas periódicamente
+        setInterval(crearMariposa, 2000);
+
+        // Inicializar con algunas mariposas
+        for (let i = 0; i < 5; i++) {
+            setTimeout(crearMariposa, i * 500);
+        }
+
+        // Manejo del formulario
+        document.getElementById('contactForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            
+            // Validación
+            const nombre = document.getElementById('nombre').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const nivel = document.getElementById('nivel').value;
+            const interes = document.getElementById('interes').value;
+            const mensaje = document.getElementById('mensaje').value.trim();
+            
+            if (!nombre || !email || !nivel || !interes || !mensaje) {
+                alert('¡Por favor, completa todos los campos del manuscrito!');
+                return;
+            }
+            
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                alert('¡La dirección del palomar mensajero no es válida!');
+                return;
+            }
+            
+            // Mostrar estado de carga
+            const submitBtn = this.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Escribiendo en los pergaminos...';
+            submitBtn.disabled = true;
+            
+            // Simular envío
+            setTimeout(function() {
+                alert('¡Manuscrito enviado! Melquíades te contactará en menos de 24 horas para comenzar tu aprendizaje químico-literario.');
+                
+                // Resetear formulario
+                document.getElementById('contactForm').reset();
+                
+                // Restaurar botón
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+                
+                // Registrar en consola
+                console.log(`Nueva solicitud de aprendizaje:
+Nombre: ${nombre}
+Email: ${email}
+Nivel: ${nivel}
+Interés: ${interes}
+Mensaje: ${mensaje.substring(0, 100)}...`);
+                
+            }, 2000);
+        });
+
+        // Animación de entrada para las cards
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observar elementos para animación
+        document.querySelectorAll('.personaje-card, .experimento-card, .reaccion-card, .problema-card, .teoria-content').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+
+        // Inicializar active link
+        updateActiveLink();
+
+        // Inicializar el simulador
+        calcularPH();
+
+        // Forzar renderizado inicial de ecuaciones
+        setTimeout(() => {
+            if (window.MathJax && MathJax.typesetPromise) {
+                MathJax.typesetPromise();
+            }
+        }, 1000);
+
+        // Mostrar mensaje de bienvenida en consola
+        console.log(`
+        ╔══════════════════════════════════════════════════╗
+        ║   Bienvenido a Macondo Químico                  ║
+        ║                                                  ║
+        ║  Donde los ácidos tienen la pasión de José      ║
+        ║  Arcadio y las bases la sabiduría de Úrsula.    ║
+        ║                                                  ║
+        ║  Contacto del cronista:                         ║
+        ║  - Email: carlossibaja644@gmail.com             ║
+        ║  - WhatsApp: +57 310 310 6954                   ║
+        ╚══════════════════════════════════════════════════╝
+        `);
+    </script>
+
+  <script defer src="/assets/site-shell.js"></script>
+</body>
+</html>

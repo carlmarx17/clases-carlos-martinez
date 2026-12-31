@@ -1,0 +1,1769 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soluciones Químicas - Laboratorio Virtual</title>
+    <style>
+        /* --- ESTILOS BASE (Mismos del diseño anterior) --- */
+        :root {
+            --color-primario: #004a99;
+            --color-fondo: #f8f9fa;
+            --color-texto: #333333;
+            --color-blanco: #ffffff;
+            --color-gris-oscuro: #212529;
+            --color-gris-medio: #6c757d;
+            
+            /* Colores Temáticos Química */
+            --color-quimica: #a78bfa; 
+            --color-quimica-dark: #7c3aed;
+            --color-correcto: #28a745;
+            --color-incorrecto: #dc3545;
+            --color-whatsapp: #25d366;
+            --color-info: #17a2b8;
+            
+            --sombra-suave: 0 4px 6px rgba(0,0,0,0.1);
+            --sombra-fuerte: 0 10px 20px rgba(0,0,0,0.15);
+            --transition: all 0.3s ease;
+        }
+
+        .dark-mode {
+            --color-fondo: #121212;
+            --color-texto: #e0e0e0;
+            --color-blanco: #1e1e1e;
+            --color-gris-oscuro: #f8f9fa;
+            --color-quimica: #b89cff;
+            --color-quimica-dark: #9f7aea;
+            --sombra-suave: 0 4px 6px rgba(0,0,0,0.3);
+            --sombra-fuerte: 0 10px 20px rgba(0,0,0,0.5);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--color-fondo);
+            color: var(--color-texto);
+            line-height: 1.6;
+            transition: var(--transition);
+            padding-bottom: 80px; /* Espacio para el botón de WhatsApp */
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+        /* Navbar Mejorada */
+        .navbar {
+            background-color: var(--color-blanco);
+            box-shadow: var(--sombra-fuerte);
+            padding: 1rem 0;
+            position: sticky; top: 0; z-index: 1000;
+        }
+        
+        .navbar .container { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+        }
+        
+        .navbar .logo { 
+            font-size: 1.4rem; 
+            font-weight: bold; 
+            color: var(--color-quimica-dark); 
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .navbar .logo span {
+            background: linear-gradient(135deg, var(--color-quimica) 0%, #7c3aed 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .navbar .nav-controls {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .navbar .back-btn {
+            padding: 8px 20px; 
+            background-color: var(--color-quimica); 
+            color: white;
+            text-decoration: none; 
+            border-radius: 25px; 
+            font-weight: 500; 
+            font-size: 0.9rem; 
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .navbar .back-btn:hover { 
+            opacity: 0.9; 
+            transform: translateX(-3px);
+            box-shadow: 0 5px 15px rgba(167, 139, 250, 0.4);
+        }
+        
+        .dark-mode-toggle { 
+            background: none; 
+            border: none; 
+            cursor: pointer; 
+            font-size: 1.5rem; 
+            padding: 8px;
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+        
+        .dark-mode-toggle:hover {
+            background-color: rgba(0,0,0,0.05);
+        }
+        
+        .dark-mode .dark-mode-toggle:hover {
+            background-color: rgba(255,255,255,0.1);
+        }
+
+        /* Header Mejorado */
+        .page-header {
+            background: linear-gradient(135deg, var(--color-quimica) 0%, #7c3aed 50%, #c4b5fd 100%);
+            color: #fff; 
+            padding: 70px 20px; 
+            text-align: center; 
+            margin-bottom: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .page-header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><circle cx="50" cy="50" r="2" fill="rgba(255,255,255,0.1)"/></svg>');
+            opacity: 0.3;
+        }
+        
+        .page-header h1 { 
+            font-size: 3rem; 
+            margin-bottom: 15px; 
+            position: relative;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        
+        .page-header p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            opacity: 0.9;
+        }
+
+        /* Índice de Navegación */
+        .nav-index {
+            background-color: var(--color-blanco);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: var(--sombra-suave);
+            position: sticky;
+            top: 80px;
+            z-index: 999;
+        }
+        
+        .nav-index h3 {
+            color: var(--color-quimica-dark);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .index-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .index-link {
+            padding: 8px 16px;
+            background-color: rgba(167, 139, 250, 0.1);
+            border-radius: 25px;
+            text-decoration: none;
+            color: var(--color-quimica-dark);
+            font-weight: 500;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .index-link:hover {
+            background-color: var(--color-quimica);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Secciones de Contenido Mejoradas */
+        .content-section {
+            background-color: var(--color-blanco);
+            border-radius: 15px; 
+            padding: 30px; 
+            margin-bottom: 30px;
+            box-shadow: var(--sombra-suave);
+            transition: var(--transition);
+            border: 1px solid transparent;
+        }
+        
+        .content-section:hover {
+            box-shadow: var(--sombra-fuerte);
+            border-color: rgba(167, 139, 250, 0.2);
+        }
+        
+        .section-title {
+            color: var(--color-quimica-dark); 
+            border-bottom: 2px solid var(--color-quimica);
+            padding-bottom: 10px; 
+            margin-bottom: 25px; 
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .section-subtitle {
+            color: var(--color-quimica);
+            margin: 20px 0 15px;
+            font-size: 1.3rem;
+        }
+        
+        /* Cajas de Fórmulas y Tablas Mejoradas */
+        .formula-box {
+            background-color: rgba(167, 139, 250, 0.1); 
+            border-left: 4px solid var(--color-quimica);
+            padding: 20px; 
+            margin: 25px 0; 
+            border-radius: 0 8px 8px 0;
+            font-family: "Courier New", monospace; 
+            font-weight: bold; 
+            text-align: center;
+            font-size: 1.2rem;
+            transition: var(--transition);
+        }
+        
+        .formula-box:hover {
+            background-color: rgba(167, 139, 250, 0.2);
+            transform: translateX(5px);
+        }
+        
+        .dark-mode .formula-box { 
+            background-color: rgba(184, 156, 255, 0.15); 
+        }
+        
+        .styled-table { 
+            width: 100%; 
+            border-collapse: collapse; 
+            margin: 25px 0; 
+            font-size: 0.95rem;
+            box-shadow: var(--sombra-suave);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .styled-table thead tr { 
+            background: linear-gradient(90deg, var(--color-quimica) 0%, var(--color-quimica-dark) 100%); 
+            color: #ffffff; 
+            text-align: left; 
+        }
+        
+        .styled-table th, .styled-table td { 
+            padding: 15px; 
+            border-bottom: 1px solid #ddd; 
+        }
+        
+        .styled-table tbody tr {
+            transition: var(--transition);
+        }
+        
+        .styled-table tbody tr:hover {
+            background-color: rgba(167, 139, 250, 0.1);
+        }
+        
+        .dark-mode .styled-table td { 
+            border-bottom: 1px solid #444; 
+        }
+        
+        .dark-mode .styled-table tbody tr:hover {
+            background-color: rgba(184, 156, 255, 0.1);
+        }
+
+        /* --- NUEVO: ESTILOS SIMULACIÓN MEJORADA (LABORATORIO) --- */
+        .sim-container {
+            display: flex; 
+            flex-wrap: wrap; 
+            gap: 40px; 
+            align-items: flex-start; 
+            justify-content: center;
+            background: rgba(0,0,0,0.03); 
+            padding: 25px; 
+            border-radius: 15px;
+            margin: 30px 0;
+        }
+        
+        .sim-visual {
+            flex: 1;
+            min-width: 300px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .lab-setup {
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            gap: 30px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .beaker-container {
+            position: relative; 
+            width: 150px; 
+            height: 250px;
+            border-bottom: 4px solid var(--color-gris-medio);
+            border-left: 4px solid var(--color-gris-medio);
+            border-right: 4px solid var(--color-gris-medio);
+            border-radius: 0 0 15px 15px;
+            background: rgba(255,255,255,0.1);
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.1);
+        }
+        
+        .beaker-label {
+            position: absolute;
+            top: -30px;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            font-weight: bold;
+            color: var(--color-quimica-dark);
+        }
+        
+        .liquid {
+            position: absolute; 
+            bottom: 0; 
+            left: 0; 
+            width: 100%;
+            background: linear-gradient(to top, var(--color-quimica) 0%, var(--color-quimica-dark) 100%);
+            transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+            opacity: 0.7; /* Opacidad inicial */
+            height: 50%; /* Altura inicial */
+            border-radius: 0 0 12px 12px;
+        }
+        
+        .particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+        
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background-color: rgba(255, 255, 255, 0.7);
+            border-radius: 50%;
+            animation: float 3s infinite ease-in-out;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+        
+        .soluto-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .soluto-icon {
+            width: 60px;
+            height: 60px;
+            background-color: #ffd166;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: var(--sombra-suave);
+        }
+        
+        .controls { 
+            flex: 1; 
+            min-width: 350px; 
+        }
+        
+        .control-group { 
+            margin-bottom: 25px; 
+            padding: 20px;
+            background-color: rgba(0,0,0,0.02);
+            border-radius: 10px;
+        }
+        
+        .dark-mode .control-group {
+            background-color: rgba(255,255,255,0.05);
+        }
+        
+        .control-group label { 
+            display: block; 
+            margin-bottom: 10px; 
+            font-weight: bold;
+            color: var(--color-quimica-dark);
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .control-group input { 
+            width: 100%; 
+            cursor: pointer; 
+            height: 8px;
+            border-radius: 4px;
+            background: #ddd;
+            outline: none;
+            -webkit-appearance: none;
+        }
+        
+        .control-group input::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: var(--color-quimica);
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        
+        .control-group input::-moz-range-thumb {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: var(--color-quimica);
+            cursor: pointer;
+            border: none;
+        }
+        
+        .sim-result {
+            font-size: 1.4rem; 
+            font-weight: bold; 
+            color: var(--color-quimica-dark);
+            text-align: center; 
+            background: var(--color-blanco); 
+            padding: 15px;
+            border-radius: 10px; 
+            box-shadow: var(--sombra-suave); 
+            margin-top: 20px;
+            border: 2px dashed var(--color-quimica);
+        }
+        
+        .sim-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .detail-card {
+            background-color: var(--color-blanco);
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: var(--sombra-suave);
+            text-align: center;
+        }
+        
+        .detail-card .value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--color-quimica-dark);
+            margin: 5px 0;
+        }
+
+        /* --- NUEVO: ESTILOS QUIZ INTERACTIVO MEJORADO --- */
+        .quiz-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+        
+        .quiz-question {
+            background-color: var(--color-blanco);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: var(--sombra-suave);
+            transition: var(--transition);
+        }
+        
+        .quiz-question:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--sombra-fuerte);
+        }
+        
+        .quiz-question h4 {
+            color: var(--color-quimica-dark);
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+        
+        .quiz-option {
+            display: block; 
+            width: 100%; 
+            padding: 12px; 
+            margin-bottom: 10px;
+            background: transparent; 
+            border: 2px solid var(--color-gris-medio);
+            border-radius: 8px; 
+            cursor: pointer; 
+            color: var(--color-texto);
+            text-align: left; 
+            transition: var(--transition);
+            font-size: 1rem;
+        }
+        
+        .quiz-option:hover { 
+            border-color: var(--color-quimica); 
+            background: rgba(167, 139, 250, 0.1); 
+        }
+        
+        .quiz-option.correct {
+            background-color: var(--color-correcto); 
+            border-color: var(--color-correcto); 
+            color: white;
+        }
+        
+        .quiz-option.incorrect {
+            background-color: var(--color-incorrecto); 
+            border-color: var(--color-incorrecto); 
+            color: white;
+        }
+        
+        .quiz-feedback {
+            margin-top: 15px; 
+            padding: 12px; 
+            border-radius: 8px; 
+            display: none;
+            font-weight: 500;
+            line-height: 1.5;
+        }
+        
+        .quiz-stats {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding: 15px;
+            background-color: var(--color-blanco);
+            border-radius: 10px;
+            box-shadow: var(--sombra-suave);
+        }
+        
+        .quiz-score {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--color-quimica-dark);
+        }
+        
+        .reset-quiz {
+            padding: 8px 20px;
+            background-color: var(--color-quimica);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+        
+        .reset-quiz:hover {
+            background-color: var(--color-quimica-dark);
+            transform: translateY(-2px);
+        }
+
+        /* --- NUEVO: EJEMPLOS INTERACTIVOS --- */
+        .example-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+        
+        .example-card {
+            background-color: var(--color-blanco);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: var(--sombra-suave);
+            transition: var(--transition);
+        }
+        
+        .example-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--sombra-fuerte);
+        }
+        
+        .example-card h4 {
+            color: var(--color-quimica-dark);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .example-steps {
+            list-style-type: none;
+            margin: 15px 0;
+        }
+        
+        .example-steps li {
+            padding: 8px 0;
+            border-bottom: 1px dashed #ddd;
+        }
+        
+        .example-steps li:last-child {
+            border-bottom: none;
+        }
+        
+        .example-solution {
+            margin-top: 15px;
+            padding: 15px;
+            background-color: rgba(167, 139, 250, 0.1);
+            border-radius: 8px;
+            font-weight: bold;
+            text-align: center;
+            color: var(--color-quimica-dark);
+        }
+
+        /* --- NUEVO: BOTÓN WHATSAPP FLOTANTE MEJORADO --- */
+        .whatsapp-float {
+            position: fixed; 
+            width: 70px; 
+            height: 70px; 
+            bottom: 25px; 
+            right: 25px;
+            background-color: var(--color-whatsapp); 
+            color: #FFF; 
+            border-radius: 50px;
+            text-align: center; 
+            font-size: 40px; 
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            z-index: 2000; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center;
+            text-decoration: none; 
+            transition: all 0.4s ease;
+        }
+
+        .whatsapp-float:hover { 
+            transform: scale(1.1) rotate(5deg); 
+            box-shadow: 0 6px 15px rgba(37, 211, 102, 0.4);
+        }
+        
+        .whatsapp-float::after {
+            content: "¿Necesitas ayuda?";
+            position: absolute;
+            right: 80px;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: var(--color-whatsapp);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            white-space: nowrap;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .whatsapp-float:hover::after {
+            opacity: 1;
+            visibility: visible;
+            right: 85px;
+        }
+
+        /* Footer Mejorado */
+        .footer {
+            background: linear-gradient(135deg, var(--color-gris-oscuro) 0%, #343a40 100%); 
+            color: var(--color-blanco);
+            padding: 50px 0; 
+            text-align: center; 
+            margin-top: 80px;
+        }
+        
+        .footer h3 {
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+        
+        .footer-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            max-width: 1000px;
+            margin: 30px auto;
+            text-align: left;
+        }
+        
+        .footer-contact {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .copyright {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+        
+        /* --- NUEVO: BOTONES DE ACCIÓN --- */
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+        
+        .action-btn {
+            padding: 12px 25px;
+            background-color: var(--color-quimica);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .action-btn:hover {
+            background-color: var(--color-quimica-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(167, 139, 250, 0.4);
+        }
+        
+        .action-btn.secondary {
+            background-color: transparent;
+            border: 2px solid var(--color-quimica);
+            color: var(--color-quimica);
+        }
+        
+        .action-btn.secondary:hover {
+            background-color: rgba(167, 139, 250, 0.1);
+        }
+        
+        /* --- NUEVO: RESPONSIVIDAD MEJORADA --- */
+        @media (max-width: 768px) {
+            .navbar .container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .page-header h1 {
+                font-size: 2.2rem;
+            }
+            
+            .sim-container {
+                flex-direction: column;
+            }
+            
+            .quiz-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .example-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-info {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .contact-item {
+                justify-content: center;
+            }
+            
+            .whatsapp-float::after {
+                display: none;
+            }
+        }
+        
+        /* --- NUEVO: ANIMACIONES --- */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .content-section {
+            animation: fadeIn 0.6s ease-out;
+        }
+        
+        .content-section:nth-child(odd) {
+            animation-delay: 0.1s;
+        }
+        
+        .content-section:nth-child(even) {
+            animation-delay: 0.2s;
+        }
+        
+        /* --- NUEVO: TOOLTIPS --- */
+        .tooltip {
+            position: relative;
+            display: inline-block;
+            border-bottom: 1px dotted var(--color-quimica);
+            cursor: help;
+        }
+        
+        .tooltip .tooltip-text {
+            visibility: hidden;
+            width: 250px;
+            background-color: var(--color-quimica-dark);
+            color: #fff;
+            text-align: center;
+            border-radius: 6px;
+            padding: 10px;
+            position: absolute;
+            z-index: 1;
+            bottom: 125%;
+            left: 50%;
+            margin-left: -125px;
+            opacity: 0;
+            transition: opacity 0.3s;
+            font-size: 0.9rem;
+            font-weight: normal;
+            box-shadow: var(--sombra-fuerte);
+        }
+        
+        .tooltip .tooltip-text::after {
+            content: "";
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            margin-left: -5px;
+            border-width: 5px;
+            border-style: solid;
+            border-color: var(--color-quimica-dark) transparent transparent transparent;
+        }
+        
+        .tooltip:hover .tooltip-text {
+            visibility: visible;
+            opacity: 1;
+        }
+        
+        /* --- NUEVO: PROGRESS BAR PARA QUIZ --- */
+        .quiz-progress {
+            height: 8px;
+            background-color: #e9ecef;
+            border-radius: 4px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+        
+        .quiz-progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--color-quimica) 0%, var(--color-quimica-dark) 100%);
+            border-radius: 4px;
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+    </style>
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/assets/site-shell.css">
+  <meta name="site-route" content="/guias-estudio/quimica-segundaria/soluciones">
+  <meta name="site-category" content="Química">
+  <meta name="site-label" content="Soluciones">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="container">
+            <a href="/" class="logo">
+                <span>🧪</span>
+                <span>Química - Prof. Martínez</span>
+            </a>
+            <div class="nav-controls">
+                <a href="/" class="back-btn">
+                    <span>←</span>
+                    <span>Temario</span>
+                </a>
+                <button class="dark-mode-toggle" id="darkModeToggle" aria-label="Cambiar modo oscuro/claro">🌙</button>
+            </div>
+        </div>
+    </header>
+
+    <section class="page-header">
+        <div class="container">
+            <h1>Soluciones Químicas - Laboratorio Virtual</h1>
+            <p>Explora, simula y domina los conceptos de concentración con herramientas interactivas y ejemplos prácticos.</p>
+        </div>
+    </section>
+
+    <div class="container">
+        <!-- NUEVO: Índice de Navegación -->
+        <section class="nav-index">
+            <h3>📚 Contenidos de esta lección</h3>
+            <div class="index-links">
+                <a href="#conceptos" class="index-link">🧪 Conceptos Fundamentales</a>
+                <a href="#simulacion" class="index-link">🔬 Simulación de Molaridad</a>
+                <a href="#formulas" class="index-link">📊 Fórmulas de Concentración</a>
+                <a href="#ejemplos" class="index-link">📝 Ejemplos Resueltos</a>
+                <a href="#quiz" class="index-link">🧠 Ponte a Prueba</a>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 1: Conceptos Fundamentales -->
+        <section class="content-section" id="conceptos">
+            <h2 class="section-title">
+                <span>🧪</span>
+                1. Conceptos Fundamentales
+            </h2>
+            <p>Una <strong class="tooltip">solución<span class="tooltip-text">Mezcla homogénea de dos o más sustancias. Las partículas del soluto son tan pequeñas que no se pueden ver a simple vista.</span></strong> es una mezcla homogénea de dos o más sustancias. Sus componentes principales son:</p>
+            
+            <div class="action-buttons">
+                <button class="action-btn" onclick="showComparison()">
+                    <span>🔄</span>
+                    <span>Comparar Soluto vs Solvente</span>
+                </button>
+                <button class="action-btn secondary" onclick="showExamples()">
+                    <span>💡</span>
+                    <span>Ver Ejemplos Comunes</span>
+                </button>
+            </div>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin: 25px 0;">
+                <div style="background: rgba(167, 139, 250, 0.1); padding: 20px; border-radius: 10px; border-left: 4px solid var(--color-quimica);">
+                    <h3 class="section-subtitle">Soluto</h3>
+                    <p>Es la sustancia que se disuelve y se encuentra en <strong>menor cantidad</strong>.</p>
+                    <div class="formula-box" style="margin: 15px 0; font-size: 1rem;">
+                        Ejemplos: Sal, azúcar, café soluble
+                    </div>
+                </div>
+                
+                <div style="background: rgba(124, 58, 237, 0.1); padding: 20px; border-radius: 10px; border-left: 4px solid var(--color-quimica-dark);">
+                    <h3 class="section-subtitle">Solvente</h3>
+                    <p>Es la sustancia que disuelve al soluto y se encuentra en <strong>mayor cantidad</strong>.</p>
+                    <div class="formula-box" style="margin: 15px 0; font-size: 1rem;">
+                        Ejemplos: Agua, alcohol, acetona
+                    </div>
+                </div>
+            </div>
+            
+            <p>La <strong>concentración</strong> de una solución indica la cantidad de soluto disuelta en una cantidad determinada de solvente o solución.</p>
+            
+            <div id="comparisonContent" style="display: none; margin-top: 20px; padding: 20px; background-color: rgba(167, 139, 250, 0.1); border-radius: 10px;">
+                <h4>🔄 Comparación Detallada</h4>
+                <table class="styled-table">
+                    <thead>
+                        <tr>
+                            <th>Característica</th>
+                            <th>Soluto</th>
+                            <th>Solvente</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Cantidad en la solución</td>
+                            <td>Menor</td>
+                            <td>Mayor</td>
+                        </tr>
+                        <tr>
+                            <td>Estado físico inicial</td>
+                            <td>Cualquiera (sólido, líquido, gas)</td>
+                            <td>Cualquiera (generalmente líquido)</td>
+                        </tr>
+                        <tr>
+                            <td>Función</td>
+                            <td>Ser disuelto</td>
+                            <td>Disolver</td>
+                        </tr>
+                        <tr>
+                            <td>Ejemplo en agua salada</td>
+                            <td>Cloruro de sodio (sal)</td>
+                            <td>Agua</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div id="examplesContent" style="display: none; margin-top: 20px; padding: 20px; background-color: rgba(167, 139, 250, 0.1); border-radius: 10px;">
+                <h4>💡 Ejemplos de Soluciones Comunes</h4>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-top: 15px;">
+                    <div style="padding: 15px; background: white; border-radius: 8px; box-shadow: var(--sombra-suave);">
+                        <strong>Aire</strong><br>
+                        <small>Soluto: Oxígeno<br>Solvente: Nitrógeno</small>
+                    </div>
+                    <div style="padding: 15px; background: white; border-radius: 8px; box-shadow: var(--sombra-suave);">
+                        <strong>Agua de mar</strong><br>
+                        <small>Soluto: Sales minerales<br>Solvente: Agua</small>
+                    </div>
+                    <div style="padding: 15px; background: white; border-radius: 8px; box-shadow: var(--sombra-suave);">
+                        <strong>Refresco</strong><br>
+                        <small>Soluto: Azúcar, CO₂<br>Solvente: Agua</small>
+                    </div>
+                    <div style="padding: 15px; background: white; border-radius: 8px; box-shadow: var(--sombra-suave);">
+                        <strong>Acero</strong><br>
+                        <small>Soluto: Carbono<br>Solvente: Hierro</small>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 2: Simulación de Molaridad -->
+        <section class="content-section" id="simulacion">
+            <h2 class="section-title">
+                <span>🔬</span>
+                2. Laboratorio Virtual: Simulación de Molaridad
+            </h2>
+            <p>Usa los controles para modificar la cantidad de soluto y el volumen de la solución. Observa cómo cambia la concentración (color e intensidad) y el resultado numérico en tiempo real.</p>
+            
+            <div class="action-buttons">
+                <button class="action-btn" onclick="resetSimulation()">
+                    <span>🔄</span>
+                    <span>Reiniciar Simulación</span>
+                </button>
+                <button class="action-btn secondary" onclick="showPresets()">
+                    <span>⚗️</span>
+                    <span>Usar Valores Predefinidos</span>
+                </button>
+            </div>
+            
+            <div class="sim-container">
+                <div class="sim-visual">
+                    <div class="lab-setup">
+                        <div class="soluto-container">
+                            <div class="soluto-icon">🧂</div>
+                            <div style="text-align: center; font-weight: bold; color: var(--color-quimica-dark);">
+                                Soluto<br>
+                                <span id="solutoNombre">NaCl</span>
+                            </div>
+                        </div>
+                        
+                        <div class="beaker-container">
+                            <div class="beaker-label">Solución</div>
+                            <div class="liquid" id="simLiquid"></div>
+                            <div class="particles" id="particlesContainer"></div>
+                            <div style="position: absolute; bottom: 5px; width: 100%; text-align: center; font-size: 0.8rem; color: var(--color-texto); font-weight: bold;">
+                                <span id="volumeIndicator">1.0 L</span>
+                            </div>
+                        </div>
+                        
+                        <div style="display: flex; flex-direction: column; align-items: center; gap: 10px;">
+                            <div style="width: 60px; height: 60px; background-color: #a78bfa; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; box-shadow: var(--sombra-suave);">
+                                💧
+                            </div>
+                            <div style="text-align: center; font-weight: bold; color: var(--color-quimica-dark);">
+                                Solvente<br>Agua
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="sim-details">
+                        <div class="detail-card">
+                            <div>Masa molar</div>
+                            <div class="value" id="molarMassVal">58.44 g/mol</div>
+                            <div>del soluto</div>
+                        </div>
+                        <div class="detail-card">
+                            <div>Masa de soluto</div>
+                            <div class="value" id="massVal">58.44 g</div>
+                            <div>en solución</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="controls">
+                    <div class="control-group">
+                        <label>
+                            <span>Moles de Soluto (n):</span>
+                            <span id="molesVal">1.0 mol</span>
+                        </label>
+                        <input type="range" id="molesRange" min="0.1" max="5.0" step="0.1" value="1.0" oninput="updateSimulation()">
+                        <div style="display: flex; justify-content: space-between; font-size: 0.8rem; margin-top: 5px; color: var(--color-gris-medio);">
+                            <span>0.1 mol</span>
+                            <span>5.0 mol</span>
+                        </div>
+                    </div>
+                    
+                    <div class="control-group">
+                        <label>
+                            <span>Volumen de Solución (V):</span>
+                            <span id="volVal">1.0 L</span>
+                        </label>
+                        <input type="range" id="volRange" min="0.2" max="2.0" step="0.1" value="1.0" oninput="updateSimulation()">
+                        <div style="display: flex; justify-content: space-between; font-size: 0.8rem; margin-top: 5px; color: var(--color-gris-medio);">
+                            <span>0.2 L</span>
+                            <span>2.0 L</span>
+                        </div>
+                    </div>
+                    
+                    <div class="control-group">
+                        <label>
+                            <span>Tipo de Soluto:</span>
+                            <span id="soluteType">Cloruro de sodio (NaCl)</span>
+                        </label>
+                        <select id="soluteSelect" onchange="changeSolute()" style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #ddd; background-color: var(--color-blanco); color: var(--color-texto);">
+                            <option value="NaCl">Cloruro de sodio (NaCl) - 58.44 g/mol</option>
+                            <option value="HCl">Ácido clorhídrico (HCl) - 36.46 g/mol</option>
+                            <option value="NaOH">Hidróxido de sodio (NaOH) - 40.00 g/mol</option>
+                            <option value="C6H12O6">Glucosa (C₆H₁₂O₆) - 180.16 g/mol</option>
+                        </select>
+                    </div>
+                    
+                    <div class="sim-result">
+                        🧪 Concentración = <span id="molarityResult">1.00</span> M (moles/L)
+                    </div>
+                    
+                    <div style="margin-top: 20px; font-size: 0.9rem; color: var(--color-gris-medio); padding: 15px; background-color: rgba(0,0,0,0.03); border-radius: 8px;">
+                        <p><strong>💡 Interpretación de resultados:</strong></p>
+                        <ul style="margin-left: 20px;">
+                            <li>Más de 3.0 M: <strong>Solución concentrada</strong> (color intenso)</li>
+                            <li>Entre 1.0 M y 3.0 M: <strong>Solución moderada</strong></li>
+                            <li>Menos de 1.0 M: <strong>Solución diluida</strong> (color claro)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="presetsContainer" style="display: none; margin-top: 20px;">
+                <h4>⚗️ Valores Predefinidos</h4>
+                <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px;">
+                    <button class="action-btn secondary" onclick="setPreset(0.5, 0.5)" style="padding: 8px 15px; font-size: 0.9rem;">
+                        Diluida (0.5 M)
+                    </button>
+                    <button class="action-btn secondary" onclick="setPreset(1, 1)" style="padding: 8px 15px; font-size: 0.9rem;">
+                        Estándar (1.0 M)
+                    </button>
+                    <button class="action-btn secondary" onclick="setPreset(3, 0.5)" style="padding: 8px 15px; font-size: 0.9rem;">
+                        Concentrada (6.0 M)
+                    </button>
+                    <button class="action-btn secondary" onclick="setPreset(0.1, 2)" style="padding: 8px 15px; font-size: 0.9rem;">
+                        Muy diluida (0.05 M)
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 3: Fórmulas de Concentración -->
+        <section class="content-section" id="formulas">
+            <h2 class="section-title">
+                <span>📊</span>
+                3. Fórmulas de Concentración
+            </h2>
+            <p>Existen varias formas de expresar la concentración de una solución. Las más comunes son:</p>
+            
+            <div class="example-container">
+                <div class="example-card">
+                    <h4>
+                        <span>🔢</span>
+                        Molaridad (M)
+                    </h4>
+                    <div class="formula-box">M = n / V(L)</div>
+                    <p><strong>Donde:</strong></p>
+                    <ul class="example-steps">
+                        <li><strong>n</strong> = moles de soluto</li>
+                        <li><strong>V(L)</strong> = volumen de solución en litros</li>
+                    </ul>
+                    <p>Expresa los <strong>moles de soluto por litro de solución</strong>. Es la unidad más utilizada en química.</p>
+                    <div class="example-solution">
+                        Unidad: mol/L = M (molar)
+                    </div>
+                </div>
+                
+                <div class="example-card">
+                    <h4>
+                        <span>⚖️</span>
+                        Porcentaje masa/masa (%m/m)
+                    </h4>
+                    <div class="formula-box">%m/m = (g soluto / g solución) × 100</div>
+                    <p><strong>Donde:</strong></p>
+                    <ul class="example-steps">
+                        <li><strong>g soluto</strong> = masa de soluto en gramos</li>
+                        <li><strong>g solución</strong> = masa total de solución en gramos</li>
+                    </ul>
+                    <p>Indica la <strong>masa de soluto en 100g de solución</strong>. Común en alimentos y productos comerciales.</p>
+                    <div class="example-solution">
+                        Ejemplo: Suero salino al 0.9%
+                    </div>
+                </div>
+                
+                <div class="example-card">
+                    <h4>
+                        <span>💧</span>
+                        Porcentaje volumen/volumen (%v/v)
+                    </h4>
+                    <div class="formula-box">%v/v = (mL soluto / mL solución) × 100</div>
+                    <p><strong>Donde:</strong></p>
+                    <ul class="example-steps">
+                        <li><strong>mL soluto</strong> = volumen de soluto en mL</li>
+                        <li><strong>mL solución</strong> = volumen total de solución en mL</li>
+                    </ul>
+                    <p>Indica el <strong>volumen de soluto en 100mL de solución</strong>. Usado para soluciones líquido-líquido.</p>
+                    <div class="example-solution">
+                        Ejemplo: Alcohol al 70%
+                    </div>
+                </div>
+            </div>
+            
+            <h3 class="section-subtitle">📈 Comparación entre Unidades de Concentración</h3>
+            <table class="styled-table">
+                <thead>
+                    <tr>
+                        <th>Unidad</th>
+                        <th>Símbolo</th>
+                        <th>Fórmula</th>
+                        <th>Aplicación Principal</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Molaridad</td>
+                        <td>M</td>
+                        <td>mol soluto / L solución</td>
+                        <td>Cálculos estequiométricos en química</td>
+                    </tr>
+                    <tr>
+                        <td>Molalidad</td>
+                        <td>m</td>
+                        <td>mol soluto / kg solvente</td>
+                        <td>Propiedades coligativas</td>
+                    </tr>
+                    <tr>
+                        <td>% m/m</td>
+                        <td>%</td>
+                        <td>(g soluto / g solución) × 100</td>
+                        <td>Industria alimentaria y farmacéutica</td>
+                    </tr>
+                    <tr>
+                        <td>Partes por millón</td>
+                        <td>ppm</td>
+                        <td>mg soluto / kg solución</td>
+                        <td>Contaminantes en agua y aire</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- SECCIÓN 4: Ejemplos Resueltos -->
+        <section class="content-section" id="ejemplos">
+            <h2 class="section-title">
+                <span>📝</span>
+                4. Ejemplos Resueltos Paso a Paso
+            </h2>
+            <p>A continuación, algunos ejemplos prácticos para aplicar las fórmulas de concentración:</p>
+            
+            <div class="example-container">
+                <div class="example-card">
+                    <h4>
+                        <span>1️⃣</span>
+                        Ejemplo de Molaridad
+                    </h4>
+                    <p><strong>Problema:</strong> Calcula la molaridad de una solución que contiene 20 g de NaOH en 500 mL de solución.</p>
+                    
+                    <button class="action-btn secondary" onclick="toggleSolution('sol1')" style="width: 100%; margin: 15px 0; justify-content: center;">
+                        <span>👁️</span>
+                        <span>Ver Solución Paso a Paso</span>
+                    </button>
+                    
+                    <div id="sol1" style="display: none;">
+                        <ol class="example-steps">
+                            <li><strong>Datos:</strong> m(NaOH) = 20 g, V = 500 mL = 0.5 L</li>
+                            <li><strong>Masa molar del NaOH:</strong> Na(23) + O(16) + H(1) = 40 g/mol</li>
+                            <li><strong>Moles de NaOH:</strong> n = m/MM = 20 g / 40 g/mol = 0.5 mol</li>
+                            <li><strong>Molaridad:</strong> M = n/V = 0.5 mol / 0.5 L = <strong>1.0 M</strong></li>
+                        </ol>
+                        <div class="example-solution">
+                            Respuesta: La solución es 1.0 M
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="example-card">
+                    <h4>
+                        <span>2️⃣</span>
+                        Ejemplo de % m/m
+                    </h4>
+                    <p><strong>Problema:</strong> ¿Cuál es el %m/m de una solución preparada con 15 g de sal en 285 g de agua?</p>
+                    
+                    <button class="action-btn secondary" onclick="toggleSolution('sol2')" style="width: 100%; margin: 15px 0; justify-content: center;">
+                        <span>👁️</span>
+                        <span>Ver Solución Paso a Paso</span>
+                    </button>
+                    
+                    <div id="sol2" style="display: none;">
+                        <ol class="example-steps">
+                            <li><strong>Datos:</strong> m(soluto) = 15 g, m(solvente) = 285 g</li>
+                            <li><strong>Masa total de solución:</strong> m(solución) = 15 g + 285 g = 300 g</li>
+                            <li><strong>% m/m:</strong> % = (15 g / 300 g) × 100 = <strong>5%</strong></li>
+                            <li><strong>Interpretación:</strong> Hay 5 g de sal en cada 100 g de solución</li>
+                        </ol>
+                        <div class="example-solution">
+                            Respuesta: La solución es al 5% m/m
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="example-card">
+                    <h4>
+                        <span>3️⃣</span>
+                        Ejemplo de Conversión
+                    </h4>
+                    <p><strong>Problema:</strong> Una solución de HCl tiene una densidad de 1.19 g/mL y 37% m/m. Calcula su molaridad.</p>
+                    
+                    <button class="action-btn secondary" onclick="toggleSolution('sol3')" style="width: 100%; margin: 15px 0; justify-content: center;">
+                        <span>👁️</span>
+                        <span>Ver Solución Paso a Paso</span>
+                    </button>
+                    
+                    <div id="sol3" style="display: none;">
+                        <ol class="example-steps">
+                            <li><strong>Base de cálculo:</strong> 100 g de solución</li>
+                            <li><strong>Masa de HCl:</strong> 37 g (por el 37%)</li>
+                            <li><strong>Volumen de solución:</strong> V = m/d = 100 g / 1.19 g/mL ≈ 84.03 mL = 0.08403 L</li>
+                            <li><strong>Moles de HCl:</strong> n = 37 g / 36.46 g/mol ≈ 1.015 mol</li>
+                            <li><strong>Molaridad:</strong> M = 1.015 mol / 0.08403 L ≈ <strong>12.08 M</strong></li>
+                        </ol>
+                        <div class="example-solution">
+                            Respuesta: La solución es aproximadamente 12.1 M
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 5: Quiz Interactivo -->
+        <section class="content-section" id="quiz">
+            <h2 class="section-title">
+                <span>🧠</span>
+                5. Ponte a Prueba - Quiz Interactivo
+            </h2>
+            
+            <div class="quiz-stats">
+                <div class="quiz-score">
+                    Puntuación: <span id="scoreValue">0</span>/5
+                </div>
+                <div class="quiz-progress">
+                    <div class="quiz-progress-bar" id="quizProgress"></div>
+                </div>
+                <button class="reset-quiz" onclick="resetQuiz()">
+                    <span>🔄</span>
+                    Reiniciar Quiz
+                </button>
+            </div>
+            
+            <div class="quiz-container">
+                <div class="quiz-question">
+                    <h4>1. Si disolvemos 0.5 moles de NaCl en agua suficiente para completar 2 Litros de solución, ¿cuál es la Molaridad?</h4>
+                    <button class="quiz-option" onclick="checkAnswer(this, false, 'quiz1')">A) 1.0 M</button>
+                    <button class="quiz-option" onclick="checkAnswer(this, true, 'quiz1')">B) 0.25 M</button>
+                    <button class="quiz-option" onclick="checkAnswer(this, false, 'quiz1')">C) 4.0 M</button>
+                    <button class="quiz-option" onclick="checkAnswer(this, false, 'quiz1')">D) 2.5 M</button>
+                    <div id="quiz1-feedback" class="quiz-feedback"></div>
+                </div>
+                
+                <div class="quiz-question">
+                    <h4>2. ¿Cuál es el solvente en una solución de agua con azúcar al 5%?</h4>
+                    <button class="quiz-option" onclick="checkAnswer(this, false, 'quiz2')">A) El azúcar</button>
+                    <button class="quiz-option" onclick="checkAnswer(this, true, 'quiz2')">B) El agua</button>
+                    <button class="quiz-option" onclick="checkAnswer(this, false, 'quiz2')">C) Ninguno</button>
+                    <button class="quiz-option" onclick="checkAnswer(this, false, 'quiz2')">D) Ambos</button>
+                    <div id="quiz2-feedback" class="quiz-feedback"></div>
+                </div>
+                
+                <div class="quiz-question">
+                    <h4>3. Calcula la molaridad de una solución con 80 g de NaOH en 2 L de solución (Masa molar NaOH = 40 g/mol).</h4>
+                    <button class="quiz-option" onclick="checkAnswer(this, false, 'quiz3')">A) 0.5 M</button>
+                    <button class="quiz-option" onclick="checkAnswer(this, false, 'quiz3')">B) 2.0 M</button>
+                    <button class="quiz-option" onclick="checkAnswer(this, true, 'quiz3')">C) 1.0 M</button>
+                    <button class="quiz-option" onclick="checkAnswer(this, false, 'quiz3')">D) 4.0 M</button>
+                    <div id="quiz3-feedback" class="quiz-feedback"></div>
+                </div>
+                
+                <div class="quiz-question">
+                    <h4>4. ¿Cuál de las siguientes NO es una unidad de concentración?</h4>
+                    <button class="quiz-option" onclick="checkAnswer(this, false, 'quiz4')">A) Molaridad (M)</button>
+                    <button class="quiz-option" onclick="checkAnswer(this, false, 'quiz4')">B) Porcentaje m/m (%)</button>
+                    <button class="quiz-option" onclick="checkAnswer(this, true, 'quiz4')">C) Temperatura (°C)</button>
+                    <button class="quiz-option" onclick="checkAnswer(this, false, 'quiz4')">D) Partes por millón (ppm)</button>
+                    <div id="quiz4-feedback" class="quiz-feedback"></div>
+                </div>
+                
+                <div class="quiz-question">
+                    <h4>5. Para preparar 500 mL de una solución 0.1 M de NaCl, ¿cuántos gramos necesitas? (Masa molar NaCl = 58.44 g/mol)</h4>
+                    <button class="quiz-option" onclick="checkAnswer(this, false, 'quiz5')">A) 58.44 g</button>
+                    <button class="quiz-option" onclick="checkAnswer(this, false, 'quiz5')">B) 2.92 g</button>
+                    <button class="quiz-option" onclick="checkAnswer(this, true, 'quiz5')">C) 2.92 g (aproximadamente)</button>
+                    <button class="quiz-option" onclick="checkAnswer(this, false, 'quiz5')">D) 5.84 g</button>
+                    <div id="quiz5-feedback" class="quiz-feedback"></div>
+                </div>
+            </div>
+            
+            <div id="quizResults" style="display: none; margin-top: 30px; padding: 25px; background: linear-gradient(135deg, var(--color-quimica) 0%, var(--color-quimica-dark) 100%); color: white; border-radius: 15px; text-align: center;">
+                <h3 style="margin-bottom: 15px;">🎉 ¡Quiz Completado!</h3>
+                <p id="finalScore" style="font-size: 1.2rem; margin-bottom: 20px;"></p>
+                <p id="performanceMessage"></p>
+            </div>
+        </section>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <h3>👨🏽‍🏫 Prof. Carlos Martínez</h3>
+            <p>Tutorías Personalizadas de Física, Química y Matemáticas</p>
+            
+            <div class="footer-info">
+                <div class="footer-contact">
+                    <div class="contact-item">
+                        <span>📞</span>
+                        <span><strong>Teléfono:</strong> +57 310 310 6954</span>
+                    </div>
+                    <div class="contact-item">
+                        <span>📧</span>
+                        <span><strong>Email:</strong> carlossibaja644@gmail.com</span>
+                    </div>
+                    <div class="contact-item">
+                        <span>📍</span>
+                        <span><strong>Ubicación:</strong> Tutorías presenciales y virtuales</span>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4>Horarios de Tutoría</h4>
+                    <p>Lunes a Viernes: 8:00 AM - 7:00 PM</p>
+                    <p>Sábados: 9:00 AM - 2:00 PM</p>
+                    <p style="margin-top: 15px; font-size: 0.9rem; opacity: 0.8;">Clases individuales y grupales disponibles</p>
+                </div>
+                
+                <div>
+                    <h4>Materias que Enseño</h4>
+                    <ul style="list-style-type: none;">
+                        <li>• Química General y Avanzada</li>
+                        <li>• Física (Mecánica, Electromagnetismo)</li>
+                        <li>• Matemáticas (Álgebra, Cálculo)</li>
+                        <li>• Preparación para exámenes</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                &copy; 2025 Laboratorio Virtual de Química. Todos los derechos reservados.
+            </div>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/573103106954?text=Hola%20Profe%20Carlos,%20estoy%20interesado%20en%20una%20tutoría%20de%20química" class="whatsapp-float" target="_blank" aria-label="Chat en WhatsApp">
+        <svg xmlns="http://www.w3.org/2000/svg" width="35" height="35" viewBox="0 0 24 24" fill="#FFF"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+    </a>
+
+    <script>
+        // --- VARIABLES GLOBALES ---
+        let quizScore = 0;
+        let questionsAnswered = 0;
+        const totalQuestions = 5;
+        
+        // --- LÓGICA DE LA SIMULACIÓN MEJORADA ---
+        function updateSimulation() {
+            // 1. Obtener valores
+            const moles = parseFloat(document.getElementById('molesRange').value);
+            const volumen = parseFloat(document.getElementById('volRange').value);
+            const soluteType = document.getElementById('soluteSelect').value;
+            
+            // 2. Actualizar etiquetas de texto
+            document.getElementById('molesVal').textContent = moles.toFixed(1);
+            document.getElementById('volVal').textContent = volumen.toFixed(1);
+            document.getElementById('volumeIndicator').textContent = `${volumen.toFixed(1)} L`;
+            
+            // 3. Calcular Molaridad
+            const molaridad = moles / volumen;
+            document.getElementById('molarityResult').textContent = molaridad.toFixed(2);
+            
+            // 4. Actualizar visuales del vaso
+            const liquid = document.getElementById('simLiquid');
+            
+            // Altura del líquido (proporcional al volumen, max 2.0L = 100%)
+            const alturaPorcentaje = (volumen / 2.0) * 100;
+            liquid.style.height = `${alturaPorcentaje}%`;
+            
+            // Opacidad del líquido (proporcional a la concentración)
+            let opacidad = molaridad / 5;
+            if (opacidad > 1) opacidad = 1;
+            if (opacidad < 0.2) opacidad = 0.2; // Mínimo visible
+            liquid.style.opacity = opacidad;
+            
+            // Color basado en la concentración
+            if (molaridad < 1) {
+                liquid.style.background = "linear-gradient(to top, #a78bfa 0%, #c4b5fd 100%)";
+            } else if (molaridad < 3) {
+                liquid.style.background = "linear-gradient(to top, #8b5cf6 0%, #a78bfa 100%)";
+            } else {
+                liquid.style.background = "linear-gradient(to top, #7c3aed 0%, #8b5cf6 100%)";
+            }
+            
+            // 5. Actualizar masa de soluto según el tipo
+            let molarMass = 58.44; // NaCl por defecto
+            let soluteName = "NaCl";
+            
+            switch(soluteType) {
+                case "HCl":
+                    molarMass = 36.46;
+                    soluteName = "HCl";
+                    break;
+                case "NaOH":
+                    molarMass = 40.00;
+                    soluteName = "NaOH";
+                    break;
+                case "C6H12O6":
+                    molarMass = 180.16;
+                    soluteName = "C₆H₁₂O₆";
+                    break;
+            }
+            
+            document.getElementById('molarMassVal').textContent = `${molarMass.toFixed(2)} g/mol`;
+            document.getElementById('solutoNombre').textContent = soluteName;
+            document.getElementById('massVal').textContent = `${(moles * molarMass).toFixed(2)} g`;
+            
+            // 6. Crear partículas si la concentración es alta
+            updateParticles(molaridad);
+        }
+        
+        function updateParticles(molaridad) {
+            const container = document.getElementById('particlesContainer');
+            container.innerHTML = "";
+            
+            // Más partículas para mayor concentración
+            const particleCount = Math.min(30, Math.floor(molaridad * 10));
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                
+                // Tamaño y posición aleatorios
+                const size = 2 + Math.random() * 4;
+                const left = 10 + Math.random() * 80;
+                const bottom = 10 + Math.random() * 80;
+                const delay = Math.random() * 3;
+                
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                particle.style.left = `${left}%`;
+                particle.style.bottom = `${bottom}%`;
+                particle.style.animationDelay = `${delay}s`;
+                
+                container.appendChild(particle);
+            }
+        }
+        
+        function changeSolute() {
+            const select = document.getElementById('soluteSelect');
+            const selectedText = select.options[select.selectedIndex].text;
+            document.getElementById('soluteType').textContent = selectedText.split(' - ')[0];
+            updateSimulation();
+        }
+        
+        function resetSimulation() {
+            document.getElementById('molesRange').value = 1.0;
+            document.getElementById('volRange').value = 1.0;
+            updateSimulation();
+        }
+        
+        function showPresets() {
+            const container = document.getElementById('presetsContainer');
+            container.style.display = container.style.display === 'block' ? 'none' : 'block';
+        }
+        
+        function setPreset(moles, volume) {
+            document.getElementById('molesRange').value = moles;
+            document.getElementById('volRange').value = volume;
+            updateSimulation();
+        }
+        
+        // --- LÓGICA DEL QUIZ MEJORADA ---
+        function checkAnswer(btn, isCorrect, feedbackId) {
+            if (btn.disabled) return; // Evitar múltiples clics
+            
+            const feedbackEl = document.getElementById(feedbackId + '-feedback');
+            
+            // Reiniciar estilos de los botones hermanos
+            const parent = btn.parentNode;
+            const buttons = parent.querySelectorAll('.quiz-option');
+            buttons.forEach(b => {
+                b.classList.remove('correct', 'incorrect');
+                b.disabled = true;
+            });
+
+            // Mostrar resultado
+            if (isCorrect) {
+                btn.classList.add('correct');
+                feedbackEl.textContent = "✅ ¡Correcto! Excelente respuesta.";
+                feedbackEl.style.backgroundColor = "rgba(40, 167, 69, 0.2)";
+                feedbackEl.style.color = "var(--color-correcto)";
+                quizScore++;
+            } else {
+                btn.classList.add('incorrect');
+                feedbackEl.textContent = "❌ Incorrecto. Revisa las fórmulas e inténtalo de nuevo.";
+                feedbackEl.style.backgroundColor = "rgba(220, 53, 69, 0.2)";
+                feedbackEl.style.color = "var(--color-incorrecto)";
+            }
+            feedbackEl.style.display = 'block';
+            
+            // Actualizar puntuación y progreso
+            questionsAnswered++;
+            updateQuizProgress();
+            
+            // Mostrar resultados finales si se han respondido todas
+            if (questionsAnswered === totalQuestions) {
+                showQuizResults();
+            }
+        }
+        
+        function updateQuizProgress() {
+            document.getElementById('scoreValue').textContent = quizScore;
+            const progress = (questionsAnswered / totalQuestions) * 100;
+            document.getElementById('quizProgress').style.width = `${progress}%`;
+        }
+        
+        function showQuizResults() {
+            const resultsEl = document.getElementById('quizResults');
+            const finalScoreEl = document.getElementById('finalScore');
+            const messageEl = document.getElementById('performanceMessage');
+            
+            finalScoreEl.textContent = `Obtuviste ${quizScore} de ${totalQuestions} correctas`;
+            
+            let message = "";
+            if (quizScore === totalQuestions) {
+                message = "🎯 ¡Perfecto! Dominas completamente el tema de soluciones químicas.";
+            } else if (quizScore >= totalQuestions * 0.7) {
+                message = "👍 ¡Muy bien! Tienes un buen entendimiento del tema.";
+            } else if (quizScore >= totalQuestions * 0.5) {
+                message = "📚 Bien, pero puedes mejorar. Revisa las fórmulas y conceptos.";
+            } else {
+                message = "💡 Necesitas repasar los conceptos. ¡Sigue practicando!";
+            }
+            
+            messageEl.textContent = message;
+            resultsEl.style.display = 'block';
+            
+            // Desplazar suavemente a los resultados
+            resultsEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+        
+        function resetQuiz() {
+            quizScore = 0;
+            questionsAnswered = 0;
+            
+            // Reiniciar todas las preguntas
+            document.querySelectorAll('.quiz-option').forEach(btn => {
+                btn.classList.remove('correct', 'incorrect');
+                btn.disabled = false;
+            });
+            
+            document.querySelectorAll('.quiz-feedback').forEach(feedback => {
+                feedback.style.display = 'none';
+            });
+            
+            document.getElementById('quizResults').style.display = 'none';
+            updateQuizProgress();
+        }
+        
+        // --- FUNCIONES AUXILIARES ---
+        function showComparison() {
+            const content = document.getElementById('comparisonContent');
+            content.style.display = content.style.display === 'block' ? 'none' : 'block';
+            
+            // Ocultar ejemplos si está abierto
+            document.getElementById('examplesContent').style.display = 'none';
+        }
+        
+        function showExamples() {
+            const content = document.getElementById('examplesContent');
+            content.style.display = content.style.display === 'block' ? 'none' : 'block';
+            
+            // Ocultar comparación si está abierto
+            document.getElementById('comparisonContent').style.display = 'none';
+        }
+        
+        function toggleSolution(id) {
+            const solution = document.getElementById(id);
+            solution.style.display = solution.style.display === 'block' ? 'none' : 'block';
+        }
+        
+        // --- MODO OSCURO ---
+        const darkModeToggle = document.getElementById('darkModeToggle');
+        
+        if (localStorage.getItem('darkMode') === 'enabled') {
+            document.body.classList.add('dark-mode');
+            darkModeToggle.textContent = '☀️';
+        }
+        
+        darkModeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            const isDark = document.body.classList.contains('dark-mode');
+            darkModeToggle.textContent = isDark ? '☀️' : '🌙';
+            localStorage.setItem('darkMode', isDark ? 'enabled' : 'disabled');
+        });
+
+        // --- INICIALIZACIÓN ---
+        // Iniciar simulación al cargar
+        updateSimulation();
+        
+        // Crear partículas iniciales
+        updateParticles(1.0);
+        
+        // Inicializar progreso del quiz
+        updateQuizProgress();
+        
+        // Efecto de desplazamiento suave para enlaces del índice
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Mostrar mensaje de bienvenida
+        setTimeout(() => {
+            console.log("🚀 Laboratorio Virtual de Química cargado exitosamente");
+            console.log("🧪 Desarrollado por: Prof. Carlos Martínez");
+            console.log("📧 Contacto: carlossibaja644@gmail.com");
+        }, 1000);
+    </script>
+
+  <script defer src="/assets/site-shell.js"></script>
+</body>
+</html>

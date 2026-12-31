@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Física Estelar | Tutorías Carlos Sibaja</title>
+    
+    <!-- Tipografías de Google -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Space+Grotesk:wght@300;500;700&display=swap" rel="stylesheet">
+    
+    <!-- MathJax para Ecuaciones Perfectas -->
+    
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    
+    <style>
+        :root {
+            --primary: #7d5fff;
+            --primary-glow: rgba(125, 95, 255, 0.5);
+            --secondary: #ff3f8b;
+            --accent: #00d2ff;
+            --baobab: #00b894;
+            --bg-dark: #05050a;
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --card-border: rgba(255, 255, 255, 0.08);
+            --text-main: #f0f0f5;
+            --text-dim: #a0a0b8;
+            --white: #ffffff;
+            --radius: 24px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- Fondo Animado de Estrellas --- */
+        #starfield {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            background: radial-gradient(circle at center, #0a0a1a 0%, #05050a 100%);
+        }
+
+        .contenedor { max-width: 1000px; margin: 0 auto; padding: 20px; }
+
+        /* --- Header / Hero --- */
+        .hero {
+            height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(3rem, 10vw, 5.5rem);
+            font-weight: 700;
+            background: linear-gradient(to bottom, #fff 30%, var(--primary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1;
+            margin-bottom: 20px;
+            letter-spacing: -2px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            font-weight: 500;
+        }
+
+        /* --- Tarjetas Estilo Glassmorphism --- */
+        .tarjeta {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--card-border);
+            padding: 50px;
+            border-radius: var(--radius);
+            margin-bottom: 60px;
+            position: relative;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        .tarjeta::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            border-radius: var(--radius);
+            background: radial-gradient(800px circle at var(--mouse-x) var(--mouse-y), rgba(255,255,255,0.06), transparent 40%);
+            pointer-events: none;
+        }
+
+        h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.2rem;
+            color: var(--white);
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        h2 span { color: var(--primary); }
+
+        /* --- Video Box --- */
+        .video-box {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%;
+            height: 0;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid var(--card-border);
+            margin: 40px 0;
+            box-shadow: 0 0 40px var(--primary-glow);
+        }
+
+        .video-box iframe {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+        }
+
+        /* --- Math Container --- */
+        .math-card {
+            background: rgba(255, 255, 255, 0.98);
+            color: #05050a;
+            padding: 40px;
+            border-radius: 20px;
+            margin: 40px 0;
+            text-align: center;
+            font-size: 1.6rem;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+            border-left: 8px solid var(--primary);
+        }
+
+        .desglose { margin: 30px 0; border-left: 2px solid var(--card-border); padding-left: 30px; }
+        .desglose strong { color: var(--accent); font-family: 'Space Grotesk', sans-serif; font-size: 1.1rem; }
+        .resaltado { color: var(--secondary); font-weight: 700; }
+
+        /* --- Quiz UI --- */
+        .quiz-box {
+            background: rgba(0, 210, 255, 0.05);
+            border: 1px solid var(--accent);
+            padding: 40px;
+            border-radius: 24px;
+            margin-top: 40px;
+        }
+
+        .opcion {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 20px;
+            border-radius: 16px;
+            margin: 12px 0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid var(--card-border);
+            font-weight: 500;
+        }
+
+        .opcion:hover {
+            background: rgba(125, 95, 255, 0.15);
+            border-color: var(--primary);
+            transform: translateX(10px);
+        }
+
+        .opcion.correcta { background: var(--baobab) !important; color: white; }
+        .opcion.incorrecta { background: var(--secondary) !important; color: white; }
+
+        /* --- Botón Siguiente --- */
+        .btn-astro {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 22px 50px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.3rem;
+            margin: 80px auto;
+            width: fit-content;
+            transition: 0.4s;
+            box-shadow: 0 10px 30px var(--primary-glow);
+        }
+
+        .btn-astro:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 20px 40px var(--primary-glow);
+        }
+
+        /* --- Footer --- */
+        .footer {
+            background: linear-gradient(to top, rgba(125,95,255,0.1), transparent);
+            padding: 80px 40px;
+            border-radius: 40px 40px 0 0;
+            text-align: center;
+            border-top: 1px solid var(--card-border);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .contact-card {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 20px;
+            border: 1px solid var(--card-border);
+            transition: 0.3s;
+        }
+
+        .contact-card:hover { border-color: var(--accent); background: rgba(0, 210, 255, 0.05); }
+        .contact-card a { color: var(--white); text-decoration: none; font-size: 1.2rem; font-weight: 600; }
+
+        /* --- Animaciones --- */
+        .reveal { opacity: 0; transform: translateY(30px); transition: 1s all ease; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        .pedagogico {
+            font-style: italic;
+            color: var(--text-dim);
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--card-border);
+            padding-bottom: 15px;
+        }
+    </style>
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/assets/site-shell.css">
+  <meta name="site-route" content="/mundos-literarios-excusive/principito">
+  <meta name="site-category" content="Mundos Literarios">
+  <meta name="site-label" content="Principito">
+</head>
+<body>
+
+<canvas id="starfield"></canvas>
+
+<div class="contenedor">
+    <!-- Hero Section -->
+    <header class="hero reveal">
+        <p>Aprende con Carlos Sibaja</p>
+        <h1>Física del B-612</h1>
+        <div style="width: 60px; height: 4px; background: var(--secondary); margin: 20px auto; border-radius: 2px;"></div>
+    </header>
+
+    <!-- Video Section -->
+    <section class="tarjeta reveal">
+        <h2><span>01.</span> Evidencia Estelar</h2>
+        <p class="pedagogico">¿Has visto cómo el Principito flota después de un salto? No es un truco de cámara, es la física en acción.</p>
+        <div class="video-box">
+            <iframe src="https://drive.google.com/file/d/1e1HKcKNJb1zYJSJFsMWaQ1GiWD7H7yaZ/preview" allow="autoplay" allowfullscreen></iframe>
+        </div>
+        <p>En este pequeño mundo, la gravedad no te empuja hacia abajo con fuerza, te sostiene con la delicadeza de una pluma.</p>
+    </section>
+
+    <!-- Explicación de Gravedad -->
+    <section class="tarjeta reveal">
+        <h2><span>02.</span> El Abrazo Invisible</h2>
+        <p class="pedagogico">Imagina que el asteroide es un pequeño imán y tú eres un pequeño clavo.</p>
+        <p>Para medir ese "imán", los científicos usamos la <strong>Ley de Gravitación Universal</strong>. Observa qué elegante es el lenguaje matemático:</p>
+        
+        <div class="math-card">
+            \[ F = G \frac{M \cdot m}{R^2} \]
+        </div>
+
+        <div class="desglose">
+            <div><strong>\(F\)</strong> Fuerza de atracción gravitatoria</div>
+            <div><strong>\(G\)</strong> Constante Universal \((6.67 \times 10^{-11})\)</div>
+            <div><strong>\(M, m\)</strong> Masas de los cuerpos</div>
+            <div><strong>\(R\)</strong> Distancia entre los centros</div>
+        </div>
+
+        <!-- Quiz Interactivo -->
+        <div class="quiz-box">
+            <h3>🛸 Mini-Desafío Mental</h3>
+            <p style="margin-bottom: 20px;">Si el Principito se muda a un planeta el DOBLE de grande pero con la misma masa, ¿qué le pasaría a su peso?</p>
+            <div class="opcion" onclick="quiz(this, false, '¡Cuidado! Si R aumenta, la fuerza F disminuye porque está abajo en la fracción.')">A) Pesaría mucho más.</div>
+            <div class="opcion" onclick="quiz(this, true, '¡Excelente! Al estar más lejos del centro, la fuerza disminuye por el cuadrado de la distancia.')">B) Pesaría 4 veces menos.</div>
+            <div class="opcion" onclick="quiz(this, false, 'Recuerda que la distancia R afecta la fuerza de forma inversa.')">C) Se sentiría igual.</div>
+            <div id="q1-feedback" style="margin-top:20px; font-weight:bold; color: var(--accent);"></div>
+        </div>
+    </section>
+
+    <!-- Cálculos Reales -->
+    <section class="tarjeta reveal">
+        <h2><span>03.</span> Laboratorio de Datos</h2>
+        <p>Vamos a calcular la gravedad real de un asteroide de <span class="resaltado">5 metros de radio</span>.</p>
+
+        <div class="desglose">
+            <strong>Paso 1: El Espacio que Ocupa (Volumen)</strong>
+            <p class="pedagogico">¿Cuántas cajas de juguetes caben dentro del B-612?</p>
+            \[ V = \frac{4}{3} \pi R^3 = 523.6 \text{ m}^3 \]
+
+            <strong>Paso 2: La Cantidad de Materia (Masa)</strong>
+            <p class="pedagogico">Si el asteroide es de piedra sólida (densidad \(5.5 \text{ g/cm}^3\)).</p>
+            \[ M = \text{Densidad} \times V \approx 2,879,800 \text{ kg} \]
+
+            <strong>Paso 3: El Resultado Final (g)</strong>
+            <div class="math-card" style="border-left-color: var(--secondary);">
+                \[ g = \frac{G \cdot M}{R^2} \approx 0.0000077 \text{ m/s}^2 \]
+            </div>
+            <p>¡Esto es <span class="resaltado">1.2 millones de veces menos</span> que en la Tierra!</p>
+        </div>
+    </section>
+
+    <!-- Reto de Densidad -->
+    <section class="tarjeta reveal" style="border-top: 4px solid var(--secondary);">
+        <h2><span>04.</span> El Planeta de Hierro</h2>
+        <p>¿Qué densidad debería tener el B-612 para que pudiéramos caminar como en la Tierra (\(g = 9.8\))?</p>
+        
+        <div class="desglose">
+            <p>Necesitaríamos una masa de:</p>
+            \[ M = \frac{g \cdot R^2}{G} \approx 3.6 \times 10^{12} \text{ kg} \]
+            
+            <p>Para lograr esto en solo 5 metros de radio, la densidad sería de:</p>
+            <div class="math-card">
+                \[ \rho = 7,000,000,000 \text{ kg/m}^3 \]
+            </div>
+            <p class="pedagogico">¡Eso es 7 millones de toneladas por cada metro cúbico! Tendríamos que comprimir una montaña entera en el tamaño de una maleta.</p>
+        </div>
+    </section>
+
+    <!-- Botón de Navegación -->
+    <a href="https://tupagina.com/baobabs" class="btn-astro">
+        Ver el Problema de los Baobabs <span>🚀</span>
+    </a>
+
+    <!-- Footer / Tutorías -->
+    <footer class="footer reveal">
+        <h2 style="justify-content: center;">Tutorías con Carlos Sibaja</h2>
+        <p>¿Quieres dominar la ciencia y los números? ¡Yo te guío!</p>
+        
+        <div class="contact-grid">
+            <div class="contact-card">
+                <p style="color:var(--accent); margin-bottom:10px;">Enlace Directo</p>
+                <a href="https://wa.me/573103106954">📱 WhatsApp Tutorías</a>
+            </div>
+            <div class="contact-card">
+                <p style="color:var(--secondary); margin-bottom:10px;">Correo Galáctico</p>
+                <a href="mailto:carlossibaja644@gmail.com">📧 Enviar un Email</a>
+            </div>
+        </div>
+        <p style="margin-top: 60px; opacity: 0.3; font-size: 0.8rem;">© 2024 Carlos Sibaja - Educación de otro planeta</p>
+    </footer>
+</div>
+
+<script>
+    // --- Canvas de Estrellas Animado ---
+    const canvas = document.getElementById('starfield');
+    const ctx = canvas.getContext('2d');
+    let stars = [];
+
+    function initStars() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        stars = [];
+        for (let i = 0; i < 200; i++) {
+            stars.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                size: Math.random() * 1.5,
+                speed: Math.random() * 0.05
+            });
+        }
+    }
+
+    function drawStars() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = '#ffffff';
+        stars.forEach(s => {
+            ctx.globalAlpha = Math.random() * 0.5 + 0.5;
+            ctx.beginPath();
+            ctx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
+            ctx.fill();
+            s.y -= s.speed;
+            if (s.y < 0) s.y = canvas.height;
+        });
+        requestAnimationFrame(drawStars);
+    }
+
+    window.addEventListener('resize', initStars);
+    initStars();
+    drawStars();
+
+    // --- Efecto Hover con Mouse ---
+    document.querySelectorAll('.tarjeta').forEach(card => {
+        card.onmousemove = e => {
+            const rect = card.getBoundingClientRect();
+            card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+            card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+        };
+    });
+
+    // --- Quiz Logic ---
+    function quiz(el, correct, msg) {
+        const parent = el.parentElement;
+        const options = parent.querySelectorAll('.opcion');
+        const feedback = parent.querySelector('div[id$="-feedback"]');
+        
+        options.forEach(opt => {
+            opt.style.pointerEvents = 'none';
+            opt.classList.remove('correcta', 'incorrecta');
+        });
+
+        if (correct) {
+            el.classList.add('correcta');
+            feedback.innerHTML = "✨ " + msg;
+            feedback.style.color = "var(--baobab)";
+        } else {
+            el.classList.add('incorrecta');
+            feedback.innerHTML = "❌ " + msg;
+            feedback.style.color = "var(--secondary)";
+        }
+    }
+
+    // --- Reveal Animation ---
+    function reveal() {
+        const reveals = document.querySelectorAll('.reveal');
+        reveals.forEach(r => {
+            const windowHeight = window.innerHeight;
+            const revealTop = r.getBoundingClientRect().top;
+            if (revealTop < windowHeight - 100) {
+                r.classList.add('active');
+            }
+        });
+    }
+
+    window.addEventListener('scroll', reveal);
+    window.onload = reveal;
+</script>
+
+
+  <script defer src="/assets/site-shell.js"></script>
+</body>
+</html>

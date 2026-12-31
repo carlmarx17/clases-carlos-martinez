@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chemical Nomenclature - Master Guide</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+        
+        :root {
+            --glass: rgba(255, 255, 255, 0.7);
+            --glass-border: rgba(255, 255, 255, 0.3);
+        }
+
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            background: radial-gradient(circle at top right, #f8fafc, #eff6ff);
+            scroll-behavior: smooth;
+        }
+
+        .glass-card {
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
+        }
+
+        .system-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .system-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        .formula-badge {
+            background: linear-gradient(135deg, #4f46e5, #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    </style>
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/assets/site-shell.css">
+  <meta name="site-route" content="/zona-de-alumnos/notas-gabriela">
+  <meta name="site-category" content="Zona de Alumnos">
+  <meta name="site-label" content="Chemical Nomenclature — Master Guide">
+</head>
+<body class="text-slate-900 overflow-x-hidden">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 h-full w-20 lg:w-64 bg-slate-900 text-white z-50 flex flex-col items-center py-8 border-r border-slate-800 transition-all duration-300">
+        <div class="mb-12">
+            <div class="w-12 h-12 bg-indigo-500 rounded-xl flex items-center justify-center shadow-lg shadow-indigo-500/50">
+                <span class="text-2xl font-black">C</span>
+            </div>
+        </div>
+        
+        <div class="flex-1 flex flex-col gap-8 items-center lg:items-start lg:w-full lg:px-6">
+            <a href="#intro" class="group flex items-center gap-4 text-slate-400 hover:text-white transition-colors">
+                <div class="p-2 group-hover:bg-slate-800 rounded-lg"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg></div>
+                <span class="hidden lg:block font-medium">Home</span>
+            </a>
+            <a href="#systems" class="group flex items-center gap-4 text-slate-400 hover:text-white transition-colors">
+                <div class="p-2 group-hover:bg-slate-800 rounded-lg"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16"></path></svg></div>
+                <span class="hidden lg:block font-medium">Systems</span>
+            </a>
+            <a href="#tables" class="group flex items-center gap-4 text-slate-400 hover:text-white transition-colors">
+                <div class="p-2 group-hover:bg-slate-800 rounded-lg"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path></svg></div>
+                <span class="hidden lg:block font-medium">Tables</span>
+            </a>
+            <a href="#practice" class="group flex items-center gap-4 text-slate-400 hover:text-white transition-colors">
+                <div class="p-2 group-hover:bg-slate-800 rounded-lg"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg></div>
+                <span class="hidden lg:block font-medium">Practice</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="ml-20 lg:ml-64 p-6 lg:p-12 transition-all duration-300">
+        
+        <!-- Welcome Hero -->
+        <header id="intro" class="relative mb-16 rounded-[2rem] overflow-hidden bg-slate-900 text-white p-10 lg:p-16 flex flex-col justify-end min-h-[400px]">
+            <div class="absolute inset-0 opacity-20 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')]"></div>
+            <div class="relative z-10 max-w-3xl">
+                <span class="inline-block bg-indigo-500/20 text-indigo-400 px-4 py-1 rounded-full text-sm font-bold border border-indigo-500/30 mb-6 uppercase tracking-widest">Chemistry Masterclass</span>
+                <h1 class="text-4xl lg:text-7xl font-extrabold mb-6 leading-tight text-white">Inorganic Nomenclature</h1>
+                <p class="text-slate-400 text-xl leading-relaxed">Master the art of naming chemical compounds through IUPAC rules, Stock system, and Traditional nomenclature.</p>
+            </div>
+            <!-- Decorative circle -->
+            <div class="absolute top-0 right-0 -mr-20 -mt-20 w-80 h-80 bg-indigo-500/10 rounded-full blur-3xl"></div>
+        </header>
+
+        <!-- Goals Section -->
+        <section class="mb-20 grid lg:grid-cols-3 gap-8 text-slate-800">
+            <div class="lg:col-span-2 glass-card p-10 rounded-[2rem]">
+                <h3 class="text-2xl font-bold mb-6 flex items-center">
+                    <span class="w-1.5 h-6 bg-indigo-600 rounded-full mr-3"></span>
+                    Learning Objective
+                </h3>
+                <p class="text-slate-600 text-lg italic leading-relaxed">
+                    "Identify and correctly name binary and ternary compounds applying systematic rules, understanding the nature of oxidation states and the use of suffixes such as <strong>-ide</strong>."
+                </p>
+                <div class="mt-8 flex gap-4">
+                    <div class="px-4 py-2 bg-indigo-50 text-indigo-700 rounded-xl text-sm font-semibold border border-indigo-100 italic">Sodium + Oxygen &rarr; Sodium Oxide</div>
+                </div>
+            </div>
+            <div class="bg-indigo-600 p-10 rounded-[2rem] text-white flex flex-col justify-center">
+                <h4 class="text-xl font-bold mb-4">The Golden Rule</h4>
+                <p class="text-indigo-100 text-sm leading-relaxed mb-6">In binary compounds, the metal keeps its name, and the non-metal takes the first part of its name followed by the suffix "-ide".</p>
+                <div class="bg-white/10 p-4 rounded-xl border border-white/20">
+                    <p class="text-sm font-mono font-bold">Metal + [Non-Metal]-ide</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Systems Section -->
+        <section id="systems" class="mb-20">
+            <h2 class="text-3xl font-extrabold text-slate-900 mb-10 flex items-center">
+                Nomenclature Systems
+                <span class="ml-4 h-[2px] flex-1 bg-slate-200"></span>
+            </h2>
+            <div class="grid lg:grid-cols-3 gap-8">
+                <!-- Systematic -->
+                <div class="system-card glass-card p-8 rounded-[2rem]">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-12 h-12 bg-blue-600 text-white rounded-2xl flex items-center justify-center font-bold text-xl shadow-lg shadow-blue-500/30">1</div>
+                        <h3 class="text-xl font-bold">Systematic</h3>
+                    </div>
+                    <p class="text-slate-600 text-sm mb-6">Based on the actual stoichiometry of the compound using Greek prefixes.</p>
+                    <div class="space-y-2 mb-6">
+                        <div class="flex justify-between text-xs py-2 border-b border-slate-100"><span class="font-bold">1 Atom</span> <span class="text-blue-600 font-mono">Mono-</span></div>
+                        <div class="flex justify-between text-xs py-2 border-b border-slate-100"><span class="font-bold">2 Atoms</span> <span class="text-blue-600 font-mono">Di-</span></div>
+                        <div class="flex justify-between text-xs py-2 border-b border-slate-100"><span class="font-bold">3 Atoms</span> <span class="text-blue-600 font-mono">Tri-</span></div>
+                    </div>
+                    <p class="text-sm bg-blue-50 p-3 rounded-xl border border-blue-100 font-semibold text-blue-700">Cl<sub>2</sub>O<sub>7</sub> &rarr; Dichlorine heptoxide</p>
+                </div>
+
+                <!-- Stock -->
+                <div class="system-card bg-indigo-900 text-white p-8 rounded-[2rem] shadow-xl shadow-indigo-900/20">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-12 h-12 bg-indigo-500 text-white rounded-2xl flex items-center justify-center font-bold text-xl">2</div>
+                        <h3 class="text-xl font-bold">Stock</h3>
+                    </div>
+                    <p class="text-indigo-200 text-sm mb-6 text-indigo-200">Indicates the oxidation state using Roman numerals in parentheses.</p>
+                    <div class="bg-white/5 p-4 rounded-xl border border-white/10 mb-6 italic text-xs leading-relaxed text-indigo-100">
+                        "If the metal has a fixed valence, the Roman numeral is omitted to avoid redundancy."
+                    </div>
+                    <p class="text-sm bg-indigo-500/30 p-3 rounded-xl border border-indigo-400/30 font-semibold text-indigo-300">FeCl<sub>3</sub> &rarr; Iron (III) chloride</p>
+                </div>
+
+                <!-- Traditional -->
+                <div class="system-card glass-card p-8 rounded-[2rem]">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-12 h-12 bg-amber-500 text-white rounded-2xl flex items-center justify-center font-bold text-xl shadow-lg shadow-amber-500/30">3</div>
+                        <h3 class="text-xl font-bold">Traditional</h3>
+                    </div>
+                    <p class="text-slate-600 text-sm mb-6">Uses prefixes and suffixes to differentiate between oxidation levels.</p>
+                    <div class="grid grid-cols-2 gap-2 text-[10px] mb-6 font-mono">
+                        <div class="p-2 bg-slate-50 rounded">Hypo- -ous</div>
+                        <div class="p-2 bg-slate-50 rounded">-ous</div>
+                        <div class="p-2 bg-slate-50 rounded">-ic</div>
+                        <div class="p-2 bg-slate-50 rounded">Per- -ic</div>
+                    </div>
+                    <p class="text-sm bg-amber-50 p-3 rounded-xl border border-amber-100 font-semibold text-amber-700">SO<sub>3</sub> &rarr; Sulfuric anhydride</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Reference Tables -->
+        <section id="tables" class="mb-20">
+            <h2 class="text-3xl font-extrabold text-slate-900 mb-10">Compound Library</h2>
+            <div class="glass-card rounded-[2.5rem] overflow-hidden border border-slate-200">
+                <table class="w-full text-left">
+                    <thead>
+                        <tr class="bg-slate-900 text-white">
+                            <th class="px-8 py-6 font-semibold uppercase text-xs tracking-widest text-white">Formula</th>
+                            <th class="px-8 py-6 font-semibold uppercase text-xs tracking-widest text-white">Systematic</th>
+                            <th class="px-8 py-6 font-semibold uppercase text-xs tracking-widest text-white">Stock</th>
+                            <th class="px-8 py-6 font-semibold uppercase text-xs tracking-widest text-white">Traditional</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100">
+                        <tr class="group hover:bg-indigo-50/50 transition-colors">
+                            <td class="px-8 py-5 font-black text-lg formula-badge">CO<sub>2</sub></td>
+                            <td class="px-8 py-5 text-slate-600 italic">Carbon dioxide</td>
+                            <td class="px-8 py-5 text-slate-700 font-medium">Carbon (IV) oxide</td>
+                            <td class="px-8 py-5 text-slate-500">Carbonic anhydride</td>
+                        </tr>
+                        <tr class="group hover:bg-indigo-50/50 transition-colors">
+                            <td class="px-8 py-5 font-black text-lg formula-badge">FeO</td>
+                            <td class="px-6 py-5 text-slate-600 italic">Iron monoxide</td>
+                            <td class="px-8 py-5 text-slate-700 font-medium">Iron (II) oxide</td>
+                            <td class="px-8 py-5 text-slate-500">Ferrous oxide</td>
+                        </tr>
+                        <tr class="group hover:bg-indigo-50/50 transition-colors">
+                            <td class="px-8 py-5 font-black text-lg formula-badge">LiH</td>
+                            <td class="px-8 py-5 text-slate-600 italic">Lithium hydride</td>
+                            <td class="px-8 py-5 text-slate-700 font-medium">Lithium hydride</td>
+                            <td class="px-8 py-5 text-slate-500">Lithic hydride</td>
+                        </tr>
+                        <tr class="group hover:bg-indigo-50/50 transition-colors">
+                            <td class="px-8 py-5 font-black text-lg formula-badge">SnO<sub>2</sub></td>
+                            <td class="px-8 py-5 text-slate-600 italic">Tin dioxide</td>
+                            <td class="px-8 py-5 text-slate-700 font-medium">Tin (IV) oxide</td>
+                            <td class="px-8 py-5 text-slate-500">Stannic oxide</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Practice Center -->
+        <section id="practice" class="mb-20 bg-indigo-600 rounded-[3rem] p-10 lg:p-16 text-white relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-96 h-96 bg-white/10 rounded-full -mr-48 -mt-48 blur-3xl"></div>
+            <div class="relative z-10 grid lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-4xl lg:text-5xl font-extrabold mb-6 text-white">Technical Challenge</h2>
+                    <p class="text-indigo-100 text-lg mb-8">Test your knowledge. Write the **STOCK** nomenclature name for the following chemical compounds.</p>
+                    
+                    <div class="space-y-6">
+                        <!-- Ex 1 -->
+                        <div class="bg-white/10 backdrop-blur-md p-6 rounded-2xl border border-white/20">
+                            <label class="block text-indigo-200 text-sm font-bold mb-3">Name: <span class="text-white text-xl">CaO</span></label>
+                            <div class="flex gap-2">
+                                <input type="text" id="ex1" class="flex-1 bg-indigo-950/50 border border-indigo-400/30 rounded-xl px-4 py-3 text-white outline-none focus:ring-2 ring-white/50 transition-all placeholder:text-indigo-300/50" placeholder="Type Stock name...">
+                                <button onclick="checkAnswer('ex1', 'calcium oxide')" class="bg-white text-indigo-700 px-6 py-3 rounded-xl font-bold hover:bg-indigo-50 transition-colors">Validate</button>
+                            </div>
+                            <p id="msg-ex1" class="hidden mt-3 text-sm font-medium"></p>
+                        </div>
+                        
+                        <!-- Ex 2 -->
+                        <div class="bg-white/10 backdrop-blur-md p-6 rounded-2xl border border-white/20">
+                            <label class="block text-indigo-200 text-sm font-bold mb-3">Name: <span class="text-white text-xl">Cu<sub>2</sub>O</span></label>
+                            <div class="flex gap-2">
+                                <input type="text" id="ex2" class="flex-1 bg-indigo-950/50 border border-indigo-400/30 rounded-xl px-4 py-3 text-white outline-none focus:ring-2 ring-white/50 transition-all placeholder:text-indigo-300/50" placeholder="Type Stock name...">
+                                <button onclick="checkAnswer('ex2', 'copper (i) oxide')" class="bg-white text-indigo-700 px-6 py-3 rounded-xl font-bold hover:bg-indigo-50 transition-colors">Validate</button>
+                            </div>
+                            <p id="msg-ex2" class="hidden mt-3 text-sm font-medium"></p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="hidden lg:flex justify-center">
+                    <div class="w-80 h-80 relative">
+                        <div class="absolute inset-0 border-4 border-white/20 rounded-full animate-pulse"></div>
+                        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-32 bg-indigo-400 rounded-full flex items-center justify-center text-5xl shadow-2xl">🧪</div>
+                        <div class="absolute top-10 left-10 w-16 h-16 bg-blue-400 rounded-full flex items-center justify-center text-2xl shadow-lg">O</div>
+                        <div class="absolute bottom-10 right-10 w-16 h-16 bg-emerald-400 rounded-full flex items-center justify-center text-2xl shadow-lg">Fe</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="py-12 border-t border-slate-200 text-center">
+            <p class="text-slate-400 text-sm tracking-widest font-bold uppercase mb-2">Digital Chemistry v2.1</p>
+            <p class="text-slate-400 text-xs italic">Educational tool based on Science Notebook entries.</p>
+        </footer>
+
+    </div>
+
+    <!-- Logic -->
+    <script>
+        function checkAnswer(id, correct) {
+            const el = document.getElementById(id);
+            const msg = document.getElementById('msg-' + id);
+            const val = el.value.trim().toLowerCase();
+            
+            msg.classList.remove('hidden');
+            
+            if (val === correct) {
+                el.classList.add('border-emerald-400', 'bg-emerald-900/40');
+                el.classList.remove('border-indigo-400/30', 'bg-red-900/40');
+                msg.innerText = "✓ Exact answer. Excellent!";
+                msg.className = "mt-3 text-sm font-bold text-emerald-300";
+            } else {
+                el.classList.add('border-red-400', 'bg-red-900/40');
+                el.classList.remove('border-indigo-400/30', 'bg-emerald-900/40');
+                msg.innerText = "✗ Not quite. Try again or check the valences.";
+                msg.className = "mt-3 text-sm font-bold text-red-300";
+            }
+        }
+    </script>
+
+  <script defer src="/assets/site-shell.js"></script>
+</body>
+</html>

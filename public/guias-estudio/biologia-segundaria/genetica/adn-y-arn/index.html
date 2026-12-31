@@ -1,0 +1,1380 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ADN y ARN: Gattaca - Tu Código Genético es Tu Destino</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --color-valido: #2ecc71;
+            --color-invalido: #e74c3c;
+            --color-dna-azul: #3498db;
+            --color-dna-cyan: #1abc9c;
+            --color-rna-naranja: #e67e22;
+            --color-fondo: #0d1117;
+            --color-fondo-card: #161b22;
+            --color-texto: #c9d1d9;
+            --color-texto-secundario: #8b949e;
+            --color-acento: #58a6ff;
+            --color-amarillo: #f1c40f;
+            --sombra-azul: 0 0 30px rgba(52, 152, 219, 0.4);
+            --sombra-verde: 0 0 30px rgba(46, 204, 113, 0.4);
+            --sombra-roja: 0 0 30px rgba(231, 76, 60, 0.4);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', 'Roboto', 'Arial', sans-serif;
+            background: var(--color-fondo);
+            color: var(--color-texto);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Fondo con patrón de ADN */
+        .dna-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            opacity: 0.03;
+            background-image: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 10px,
+                rgba(52, 152, 219, 0.05) 10px,
+                rgba(52, 152, 219, 0.05) 20px
+            );
+            pointer-events: none;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* NAVBAR MINIMALISTA */
+        .navbar {
+            background: rgba(13, 17, 23, 0.98);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(52, 152, 219, 0.3);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 300;
+            color: var(--color-acento);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            letter-spacing: 8px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .logo-icon {
+            font-size: 2rem;
+            animation: rotate-dna 4s linear infinite;
+        }
+
+        @keyframes rotate-dna {
+            0%, 100% { transform: rotateY(0deg); }
+            50% { transform: rotateY(180deg); }
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+
+        .nav-link {
+            color: var(--color-texto-secundario);
+            text-decoration: none;
+            padding: 8px 0;
+            transition: all 0.3s;
+            position: relative;
+            font-weight: 300;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--color-acento);
+            transition: width 0.3s;
+        }
+
+        .nav-link:hover {
+            color: var(--color-acento);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* HERO SECTION - GATTACA STYLE */
+        .hero {
+            padding: 120px 0 80px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(180deg, rgba(52, 152, 219, 0.05) 0%, transparent 100%);
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent, var(--color-acento), transparent);
+            opacity: 0.3;
+        }
+
+        .hero h1 {
+            font-size: 5rem;
+            font-weight: 100;
+            margin-bottom: 20px;
+            color: var(--color-acento);
+            letter-spacing: 20px;
+            text-transform: uppercase;
+        }
+
+        .hero-subtitle {
+            font-size: 1.8rem;
+            color: var(--color-texto-secundario);
+            margin-bottom: 40px;
+            font-weight: 300;
+            letter-spacing: 4px;
+        }
+
+        .quote-box {
+            background: rgba(22, 27, 34, 0.8);
+            border: 1px solid rgba(52, 152, 219, 0.3);
+            border-left: 4px solid var(--color-acento);
+            padding: 30px;
+            margin: 40px auto;
+            max-width: 900px;
+            font-style: italic;
+            font-size: 1.3rem;
+            font-weight: 300;
+            line-height: 1.8;
+        }
+
+        /* SISTEMA DE CLASIFICACIÓN */
+        .classification-system {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin: 60px 0;
+        }
+
+        .classification-card {
+            padding: 40px;
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s;
+            border: 2px solid transparent;
+        }
+
+        .classification-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+        }
+
+        .valid-card {
+            background: rgba(46, 204, 113, 0.05);
+            border-color: rgba(46, 204, 113, 0.3);
+        }
+
+        .valid-card::before {
+            background: var(--color-valido);
+        }
+
+        .valid-card:hover {
+            background: rgba(46, 204, 113, 0.1);
+            box-shadow: var(--sombra-verde);
+            transform: translateY(-5px);
+        }
+
+        .invalid-card {
+            background: rgba(231, 76, 60, 0.05);
+            border-color: rgba(231, 76, 60, 0.3);
+        }
+
+        .invalid-card::before {
+            background: var(--color-invalido);
+        }
+
+        .invalid-card:hover {
+            background: rgba(231, 76, 60, 0.1);
+            box-shadow: var(--sombra-roja);
+            transform: translateY(-5px);
+        }
+
+        .classification-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .classification-title {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            font-weight: 300;
+            letter-spacing: 3px;
+        }
+
+        .classification-subtitle {
+            font-size: 1.1rem;
+            color: var(--color-texto-secundario);
+            margin-bottom: 20px;
+        }
+
+        /* SECCIONES DE CONTENIDO */
+        .content-section {
+            background: var(--color-fondo-card);
+            border: 1px solid rgba(52, 152, 219, 0.2);
+            border-radius: 15px;
+            padding: 50px;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 300;
+            color: var(--color-acento);
+            margin-bottom: 40px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+
+        .section-title i {
+            font-size: 2rem;
+        }
+
+        /* ESTRUCTURA DEL ADN */
+        .dna-structure {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .dna-card {
+            background: rgba(22, 27, 34, 0.6);
+            border: 2px solid var(--color-dna-azul);
+            border-radius: 15px;
+            padding: 30px;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dna-card::after {
+            content: "";
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(52, 152, 219, 0.1), transparent);
+            animation: pulse-glow 3s ease-in-out infinite;
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% { opacity: 0.5; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.1); }
+        }
+
+        .dna-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--sombra-azul);
+            border-color: var(--color-acento);
+        }
+
+        .dna-card-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .dna-title {
+            font-size: 1.8rem;
+            color: var(--color-dna-azul);
+            margin-bottom: 15px;
+            font-weight: 400;
+        }
+
+        /* VISUALIZACIÓN DE BASES */
+        .bases-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+
+        .base {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: bold;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .base:hover {
+            transform: scale(1.2);
+            box-shadow: 0 0 30px currentColor;
+        }
+
+        .base-a { background: linear-gradient(135deg, #3498db, #2980b9); }
+        .base-t { background: linear-gradient(135deg, #e74c3c, #c0392b); }
+        .base-c { background: linear-gradient(135deg, #f39c12, #e67e22); }
+        .base-g { background: linear-gradient(135deg, #2ecc71, #27ae60); }
+        .base-u { background: linear-gradient(135deg, #9b59b6, #8e44ad); }
+
+        .base-info {
+            position: absolute;
+            bottom: -40px;
+            font-size: 0.8rem;
+            white-space: nowrap;
+            color: var(--color-texto-secundario);
+        }
+
+        /* COMPARACIÓN DNA vs RNA */
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin: 40px 0;
+        }
+
+        .comparison-card {
+            background: rgba(22, 27, 34, 0.8);
+            border-radius: 15px;
+            padding: 40px;
+            border: 2px solid;
+            transition: all 0.3s;
+        }
+
+        .dna-comparison {
+            border-color: var(--color-dna-azul);
+        }
+
+        .rna-comparison {
+            border-color: var(--color-rna-naranja);
+        }
+
+        .comparison-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .comparison-title {
+            font-size: 2rem;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-weight: 300;
+        }
+
+        .feature-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .feature-list li {
+            padding-left: 30px;
+            position: relative;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .feature-list li::before {
+            content: "▸";
+            position: absolute;
+            left: 0;
+            color: var(--color-acento);
+            font-size: 1.5rem;
+        }
+
+        /* SIMULADOR DE SECUENCIACIÓN */
+        .sequencer {
+            background: linear-gradient(135deg, rgba(52, 152, 219, 0.1), rgba(26, 188, 156, 0.1));
+            border: 2px solid var(--color-acento);
+            border-radius: 20px;
+            padding: 50px;
+            margin: 60px 0;
+        }
+
+        .sequencer-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .sequencer-title {
+            font-size: 2.2rem;
+            color: var(--color-acento);
+            font-weight: 300;
+            letter-spacing: 3px;
+            margin-bottom: 15px;
+        }
+
+        .sequencer-subtitle {
+            color: var(--color-texto-secundario);
+            font-size: 1.1rem;
+        }
+
+        .sequence-input {
+            background: var(--color-fondo);
+            border: 2px solid var(--color-acento);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+
+        .sequence-label {
+            color: var(--color-acento);
+            font-weight: bold;
+            margin-bottom: 10px;
+            display: block;
+            letter-spacing: 2px;
+        }
+
+        .sequence-textarea {
+            width: 100%;
+            background: rgba(22, 27, 34, 0.6);
+            border: 1px solid rgba(52, 152, 219, 0.3);
+            border-radius: 8px;
+            padding: 15px;
+            color: var(--color-texto);
+            font-family: 'Courier New', monospace;
+            font-size: 1.2rem;
+            letter-spacing: 3px;
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .sequence-textarea:focus {
+            outline: none;
+            border-color: var(--color-acento);
+            box-shadow: 0 0 20px rgba(52, 152, 219, 0.3);
+        }
+
+        .controls-row {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .control-btn {
+            flex: 1;
+            min-width: 200px;
+            padding: 15px 30px;
+            background: var(--color-acento);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .control-btn:hover {
+            background: var(--color-dna-cyan);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(52, 152, 219, 0.4);
+        }
+
+        .control-btn.secondary {
+            background: var(--color-rna-naranja);
+        }
+
+        .control-btn.secondary:hover {
+            background: #d35400;
+        }
+
+        .results-panel {
+            background: var(--color-fondo);
+            border: 2px solid var(--color-valido);
+            border-radius: 15px;
+            padding: 30px;
+            display: none;
+            animation: slideIn 0.5s ease;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .results-title {
+            color: var(--color-valido);
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .sequence-display {
+            background: rgba(22, 27, 34, 0.8);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            font-family: 'Courier New', monospace;
+            font-size: 1.1rem;
+            letter-spacing: 2px;
+            line-height: 2;
+            word-break: break-all;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .stat-box {
+            background: rgba(52, 152, 219, 0.1);
+            border: 1px solid var(--color-acento);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--color-acento);
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--color-texto-secundario);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* DOGMA CENTRAL */
+        .dogma-flow {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            margin: 60px 0;
+            flex-wrap: wrap;
+            padding: 40px;
+            background: rgba(22, 27, 34, 0.4);
+            border-radius: 20px;
+        }
+
+        .dogma-step {
+            text-align: center;
+            position: relative;
+        }
+
+        .dogma-icon {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            margin: 0 auto 20px;
+            border: 3px solid;
+            background: rgba(22, 27, 34, 0.8);
+            transition: all 0.3s;
+        }
+
+        .dogma-icon:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 40px currentColor;
+        }
+
+        .dogma-label {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .dogma-description {
+            font-size: 0.9rem;
+            color: var(--color-texto-secundario);
+            max-width: 200px;
+        }
+
+        .dogma-arrow {
+            font-size: 3rem;
+            color: var(--color-acento);
+            animation: pulse-arrow 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse-arrow {
+            0%, 100% { opacity: 0.5; transform: translateX(0); }
+            50% { opacity: 1; transform: translateX(10px); }
+        }
+
+        /* ANÁLISIS DE VIABILIDAD */
+        .viability-scanner {
+            background: rgba(22, 27, 34, 0.8);
+            border: 2px solid var(--color-acento);
+            border-radius: 15px;
+            padding: 40px;
+            margin: 40px 0;
+        }
+
+        .scanner-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .trait-input {
+            background: var(--color-fondo);
+            border: 1px solid rgba(52, 152, 219, 0.3);
+            border-radius: 10px;
+            padding: 20px;
+        }
+
+        .trait-label {
+            color: var(--color-acento);
+            font-weight: bold;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .trait-slider {
+            width: 100%;
+            height: 8px;
+            border-radius: 5px;
+            background: rgba(52, 152, 219, 0.2);
+            outline: none;
+            margin-top: 10px;
+        }
+
+        .trait-slider::-webkit-slider-thumb {
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--color-acento);
+            cursor: pointer;
+            box-shadow: 0 0 10px var(--color-acento);
+        }
+
+        .trait-value {
+            text-align: center;
+            margin-top: 10px;
+            font-size: 1.5rem;
+            color: var(--color-valido);
+            font-weight: bold;
+        }
+
+        .viability-result {
+            margin-top: 40px;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            display: none;
+        }
+
+        .viability-score {
+            font-size: 5rem;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+
+        /* FOOTER MINIMALISTA */
+        .footer {
+            background: var(--color-fondo-card);
+            border-top: 1px solid rgba(52, 152, 219, 0.2);
+            padding: 60px 0 30px;
+            margin-top: 100px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h3 {
+            color: var(--color-acento);
+            font-size: 1.3rem;
+            font-weight: 300;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+        }
+
+        .footer-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .footer-link {
+            color: var(--color-texto-secundario);
+            text-decoration: none;
+            transition: all 0.3s;
+            font-size: 0.95rem;
+        }
+
+        .footer-link:hover {
+            color: var(--color-acento);
+            padding-left: 10px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(52, 152, 219, 0.1);
+            color: var(--color-texto-secundario);
+            font-size: 0.9rem;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 3rem; letter-spacing: 10px; }
+            .classification-system { grid-template-columns: 1fr; }
+            .comparison-grid { grid-template-columns: 1fr; }
+            .nav-menu { flex-direction: column; gap: 15px; }
+            .dogma-flow { flex-direction: column; }
+            .controls-row { flex-direction: column; }
+        }
+    </style>
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/assets/site-shell.css">
+  <meta name="site-route" content="/guias-estudio/biologia-segundaria/genetica/adn-y-arn">
+  <meta name="site-category" content="Biología">
+  <meta name="site-label" content="ADN y ARN">
+</head>
+<body>
+    <div class="dna-background"></div>
+
+    <header class="navbar">
+        <div class="container">
+            <a href="#" class="logo">
+                <span class="logo-icon">🧬</span>
+                <span>GATTACA</span>
+            </a>
+            <ul class="nav-menu">
+                <li><a href="#estructura" class="nav-link">Estructura</a></li>
+                <li><a href="#dogma" class="nav-link">Dogma Central</a></li>
+                <li><a href="#secuenciador" class="nav-link">Secuenciador</a></li>
+                <li><a href="#viabilidad" class="nav-link">Viabilidad</a></li>
+                <li><a href="#reflexion" class="nav-link">Reflexión</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>ADN & ARN</h1>
+            <p class="hero-subtitle">TU CÓDIGO GENÉTICO ES TU DESTINO</p>
+            
+            <div class="quote-box">
+                "No existe el gen para el espíritu humano"
+                <br><br>
+                <strong>- Vincent Freeman, Gattaca (1997)</strong>
+            </div>
+
+            <div class="classification-system">
+                <div class="classification-card valid-card">
+                    <span class="classification-icon">✓</span>
+                    <h2 class="classification-title" style="color: var(--color-valido);">VÁLIDO</h2>
+                    <p class="classification-subtitle">Concebido mediante selección genética</p>
+                    <ul class="feature-list">
+                        <li>Perfil genético óptimo</li>
+                        <li>Acceso a empleos de élite</li>
+                        <li>Esperanza de vida: 90+ años</li>
+                        <li>Sin predisposiciones genéticas</li>
+                    </ul>
+                </div>
+
+                <div class="classification-card invalid-card">
+                    <span class="classification-icon">✗</span>
+                    <h2 class="classification-title" style="color: var(--color-invalido);">IN-VÁLIDO</h2>
+                    <p class="classification-subtitle">Concebido naturalmente - "Hijo de Dios"</p>
+                    <ul class="feature-list">
+                        <li>Perfil genético no optimizado</li>
+                        <li>Trabajos de bajo estatus</li>
+                        <li>Esperanza de vida: 30.2 años</li>
+                        <li>Predisposición a enfermedades</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="container">
+        <!-- INTRODUCCIÓN -->
+        <section class="content-section">
+            <h2 class="section-title">
+                <i class="fas fa-microscope"></i>
+                LA DOBLE HÉLICE: ESTRUCTURA DEL ADN
+            </h2>
+            
+            <p style="font-size: 1.1rem; margin-bottom: 40px;">
+                El ADN (Ácido Desoxirribonucleico) es la molécula que contiene las instrucciones genéticas. En Gattaca, esta molécula determina todo tu futuro desde antes de nacer.
+            </p>
+
+            <div class="bases-container">
+                <div class="base base-a" title="Adenina - Se empareja con Timina">
+                    A
+                    <span class="base-info">Adenina</span>
+                </div>
+                <div style="font-size: 2rem; color: var(--color-acento);">==</div>
+                <div class="base base-t" title="Timina - Se empareja con Adenina">
+                    T
+                    <span class="base-info">Timina</span>
+                </div>
+                <div style="width: 50px;"></div>
+                <div class="base base-c" title="Citosina - Se empareja con Guanina">
+                    C
+                    <span class="base-info">Citosina</span>
+                </div>
+                <div style="font-size: 2rem; color: var(--color-acento);">≡</div>
+                <div class="base base-g" title="Guanina - Se empareja con Citosina">
+                    G
+                    <span class="base-info">Guanina</span>
+                </div>
+            </div>
+
+            <div class="dna-structure">
+                <div class="dna-card">
+                    <div class="dna-card-content">
+                        <div class="dna-title">🧬 Componentes</div>
+                        <p><strong>Azúcar:</strong> Desoxirribosa (de ahí el "D" en ADN)</p>
+                        <p><strong>Fosfato:</strong> Forma el esqueleto de la cadena</p>
+                        <p><strong>Bases nitrogenadas:</strong> A, T, C, G - El código de la vida</p>
+                    </div>
+                </div>
+
+                <div class="dna-card">
+                    <div class="dna-card-content">
+                        <div class="dna-title">🔗 Estructura</div>
+                        <p><strong>Doble hélice:</strong> Dos cadenas antiparalelas enrolladas</p>
+                        <p><strong>Complementariedad:</strong> A siempre con T, C siempre con G</p>
+                        <p><strong>Enlaces:</strong> Hidrógeno entre bases (A=T: 2 enlaces, C≡G: 3 enlaces)</p>
+                    </div>
+                </div>
+
+                <div class="dna-card">
+                    <div class="dna-card-content">
+                        <div class="dna-title">📍 Ubicación</div>
+                        <p><strong>En células eucariotas:</strong> Núcleo celular (cromosomas)</p>
+                        <p><strong>Mitocondrias:</strong> ADN mitocondrial (herencia materna)</p>
+                        <p><strong>Cantidad:</strong> ~3 mil millones de pares de bases en humanos</p>
+                    </div>
+                </div>
+
+                <div class="dna-card">
+                    <div class="dna-card-content">
+                        <div class="dna-title">⚡ Funciones</div>
+                        <p><strong>Almacenamiento:</strong> Toda la información genética</p>
+                        <p><strong>Replicación:</strong> Se copia antes de la división celular</p>
+                        <p><strong>Expresión:</strong> Instrucciones para crear proteínas</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="quote-box">
+                <i class="fas fa-flask"></i>
+                <strong>En Gattaca:</strong> Una sola célula de tu cuerpo contiene tu ADN completo. Por eso Vincent debe eliminar constantemente células muertas de piel, cabello y fluidos corporales para evitar ser detectado como "in-válido". Cada muestra puede revelar su verdadera identidad genética.
+            </div>
+        </section>
+
+        <!-- COMPARACIÓN DNA vs RNA -->
+        <section class="content-section">
+            <h2 class="section-title">
+                <i class="fas fa-exchange-alt"></i>
+                ADN vs ARN: HERMANOS MOLECULARES
+            </h2>
+
+            <div class="comparison-grid">
+                <div class="comparison-card dna-comparison">
+                    <h3 class="comparison-title" style="color: var(--color-dna-azul);">
+                        <i class="fas fa-dna"></i> ADN (DNA)
+                    </h3>
+                    <ul class="feature-list">
+                        <li><strong>Ácido:</strong> Desoxirribonucleico</li>
+                        <li><strong>Azúcar:</strong> Desoxirribosa (sin oxígeno extra)</li>
+                        <li><strong>Bases:</strong> A, T, C, G</li>
+                        <li><strong>Estructura:</strong> Doble hélice (dos cadenas)</li>
+                        <li><strong>Estabilidad:</strong> Muy estable, dura toda la vida</li>
+                        <li><strong>Ubicación:</strong> Núcleo y mitocondrias</li>
+                        <li><strong>Función:</strong> Almacenar información genética permanente</li>
+                        <li><strong>Analogía:</strong> La biblioteca maestra - el archivo original</li>
+                    </ul>
+                </div>
+
+                <div class="comparison-card rna-comparison">
+                    <h3 class="comparison-title" style="color: var(--color-rna-naranja);">
+                        <i class="fas fa-project-diagram"></i> ARN (RNA)
+                    </h3>
+                    <ul class="feature-list">
+                        <li><strong>Ácido:</strong> Ribonucleico</li>
+                        <li><strong>Azúcar:</strong> Ribosa (con oxígeno extra)</li>
+                        <li><strong>Bases:</strong> A, <span style="color: var(--color-rna-naranja);">U</span>, C, G (Uracilo en vez de Timina)</li>
+                        <li><strong>Estructura:</strong> Cadena simple (generalmente)</li>
+                        <li><strong>Estabilidad:</strong> Temporal, se degrada rápidamente</li>
+                        <li><strong>Ubicación:</strong> Núcleo y citoplasma</li>
+                        <li><strong>Función:</strong> Mensajero, traducción de proteínas</li>
+                        <li><strong>Analogía:</strong> La fotocopia de trabajo - temporal y desechable</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div style="margin-top: 40px; padding: 30px; background: rgba(52, 152, 219, 0.05); border-radius: 15px; border-left: 4px solid var(--color-acento);">
+                <h4 style="color: var(--color-acento); margin-bottom: 15px; font-size: 1.3rem;">
+                    <i class="fas fa-lightbulb"></i> Tipos de ARN
+                </h4>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-top: 20px;">
+                    <div>
+                        <strong style="color: var(--color-rna-naranja);">ARN mensajero (ARNm):</strong>
+                        <p style="margin-top: 5px;">Copia las instrucciones del ADN y las lleva al ribosoma</p>
+                    </div>
+                    <div>
+                        <strong style="color: var(--color-rna-naranja);">ARN de transferencia (ARNt):</strong>
+                        <p style="margin-top: 5px;">Transporta aminoácidos para construir proteínas</p>
+                    </div>
+                    <div>
+                        <strong style="color: var(--color-rna-naranja);">ARN ribosomal (ARNr):</strong>
+                        <p style="margin-top: 5px;">Forma parte de los ribosomas que fabrican proteínas</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- DOGMA CENTRAL -->
+        <section id="dogma" class="content-section">
+            <h2 class="section-title">
+                <i class="fas fa-arrow-right"></i>
+                EL DOGMA CENTRAL DE LA BIOLOGÍA MOLECULAR
+            </h2>
+
+            <p style="font-size: 1.1rem; text-align: center; margin-bottom: 40px;">
+                El flujo de la información genética: de archivo permanente a instrucciones de trabajo a producto final
+            </p>
+
+            <div class="dogma-flow">
+                <div class="dogma-step">
+                    <div class="dogma-icon" style="border-color: var(--color-dna-azul); color: var(--color-dna-azul);">
+                        🧬
+                    </div>
+                    <div class="dogma-label" style="color: var(--color-dna-azul);">ADN</div>
+                    <div class="dogma-description">Información genética almacenada</div>
+                </div>
+
+                <div class="dogma-arrow">→</div>
+
+                <div class="dogma-step">
+                    <div class="dogma-icon" style="border-color: var(--color-rna-naranja); color: var(--color-rna-naranja);">
+                        📋
+                    </div>
+                    <div class="dogma-label" style="color: var(--color-rna-naranja);">ARNm</div>
+                    <div class="dogma-description">Transcripción: copia del mensaje</div>
+                </div>
+
+                <div class="dogma-arrow">→</div>
+
+                <div class="dogma-step">
+                    <div class="dogma-icon" style="border-color: var(--color-valido); color: var(--color-valido);">
+                        🔨
+                    </div>
+                    <div class="dogma-label" style="color: var(--color-valido);">PROTEÍNA</div>
+                    <div class="dogma-description">Traducción: el producto funcional</div>
+                </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 50px;">
+                <div style="background: rgba(52, 152, 219, 0.1); padding: 30px; border-radius: 15px;">
+                    <h4 style="color: var(--color-dna-azul); margin-bottom: 15px; font-size: 1.5rem;">
+                        <i class="fas fa-copy"></i> TRANSCRIPCIÓN
+                    </h4>
+                    <p><strong>Proceso:</strong> ADN → ARN mensajero</p>
+                    <p><strong>Ubicación:</strong> Núcleo celular</p>
+                    <p><strong>Enzima clave:</strong> ARN polimerasa</p>
+                    <p style="margin-top: 15px;"><strong>Cambio importante:</strong> La Timina (T) del ADN se transcribe como Uracilo (U) en el ARN</p>
+                    <p style="margin-top: 10px; font-style: italic;">Ejemplo: ADN: ATCG → ARN: UAGC</p>
+                </div>
+
+                <div style="background: rgba(230, 126, 34, 0.1); padding: 30px; border-radius: 15px;">
+                    <h4 style="color: var(--color-rna-naranja); margin-bottom: 15px; font-size: 1.5rem;">
+                        <i class="fas fa-language"></i> TRADUCCIÓN
+                    </h4>
+                    <p><strong>Proceso:</strong> ARN mensajero → Proteína</p>
+                    <p><strong>Ubicación:</strong> Ribosomas (citoplasma)</p>
+                    <p><strong>Código:</strong> Cada 3 bases (codón) = 1 aminoácido</p>
+                    <p style="margin-top: 15px;"><strong>Resultado:</strong> Cadena de aminoácidos que forma una proteína funcional</p>
+                    <p style="margin-top: 10px; font-style: italic;">64 codones posibles, 20 aminoácidos diferentes</p>
+                </div>
+            </div>
+
+            <div class="quote-box" style="margin-top: 40px;">
+                <i class="fas fa-film"></i>
+                <strong>En Gattaca:</strong> La secuenciación del ADN de Vincent revela predisposición a problemas cardíacos y una esperanza de vida de 30.2 años. Pero el "dogma" genético no contempla la voluntad humana: Vincent entrena hasta superar a los "válidos" genéticamente superiores.
+            </div>
+        </section>
+
+        <!-- SIMULADOR DE SECUENCIACIÓN -->
+        <section id="secuenciador" class="sequencer">
+            <div class="sequencer-header">
+                <h2 class="sequencer-title">
+                    <i class="fas fa-atom"></i> SECUENCIADOR GENÉTICO
+                </h2>
+                <p class="sequencer-subtitle">
+                    Analiza secuencias de ADN y genera su transcripción a ARN y traducción a proteínas
+                </p>
+            </div>
+
+            <div class="sequence-input">
+                <label class="sequence-label">SECUENCIA DE ADN (Solo bases: A, T, C, G)</label>
+                <textarea 
+                    id="dna-input" 
+                    class="sequence-textarea" 
+                    placeholder="Ejemplo: ATCGATCGATCG"
+                    maxlength="300"
+                >ATCGATCGATCG</textarea>
+                <div style="text-align: right; color: var(--color-texto-secundario); margin-top: 5px; font-size: 0.9rem;">
+                    <span id="char-count">12</span> / 300 bases
+                </div>
+            </div>
+
+            <div class="controls-row">
+                <button class="control-btn" onclick="transcribeSequence()">
+                    <i class="fas fa-dna"></i>
+                    TRANSCRIBIR ADN → ARN
+                </button>
+                <button class="control-btn secondary" onclick="translateSequence()">
+                    <i class="fas fa-language"></i>
+                    TRADUCIR ARN → PROTEÍNA
+                </button>
+                <button class="control-btn" onclick="generateRandom()" style="background: var(--color-amarillo);">
+                    <i class="fas fa-random"></i>
+                    GENERAR ALEATORIO
+                </button>
+            </div>
+
+            <div id="sequencer-results" class="results-panel">
+                <h3 class="results-title">
+                    <i class="fas fa-check-circle"></i>
+                    ANÁLISIS COMPLETADO
+                </h3>
+                
+                <div>
+                    <h4 style="color: var(--color-dna-azul); margin-bottom: 15px; font-size: 1.3rem;">
+                        <i class="fas fa-dna"></i> Secuencia ADN Original:
+                    </h4>
+                    <div id="dna-display" class="sequence-display"></div>
+                </div>
+
+                <div>
+                    <h4 style="color: var(--color-rna-naranja); margin-bottom: 15px; font-size: 1.3rem;">
+                        <i class="fas fa-arrow-right"></i> Transcripción ARN:
+                    </h4>
+                    <div id="rna-display" class="sequence-display"></div>
+                </div>
+
+                <div id="protein-section" style="display: none;">
+                    <h4 style="color: var(--color-valido); margin-bottom: 15px; font-size: 1.3rem;">
+                        <i class="fas fa-puzzle-piece"></i> Traducción a Proteína:
+                    </h4>
+                    <div id="protein-display" class="sequence-display"></div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <span class="stat-value" id="stat-length">0</span>
+                        <span class="stat-label">Longitud (bases)</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-value" id="stat-codons">0</span>
+                        <span class="stat-label">Codones</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-value" id="stat-gc">0%</span>
+                        <span class="stat-label">Contenido GC</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-value" id="stat-aminoacids">0</span>
+                        <span class="stat-label">Aminoácidos</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ANÁLISIS DE VIABILIDAD -->
+        <section id="viabilidad" class="content-section">
+            <h2 class="section-title">
+                <i class="fas fa-heartbeat"></i>
+                ANÁLISIS DE VIABILIDAD GENÉTICA
+            </h2>
+
+            <p style="font-size: 1.1rem; margin-bottom: 30px; text-align: center;">
+                En el mundo de Gattaca, tu perfil genético determina tu "viabilidad" social. Ajusta los parámetros genéticos y observa cómo cambiaría tu clasificación.
+            </p>
+
+            <div class="viability-scanner">
+                <div class="scanner-grid">
+                    <div class="trait-input">
+                        <div class="trait-label">
+                            <i class="fas fa-brain"></i> INTELIGENCIA
+                        </div>
+                        <input type="range" class="trait-slider" id="iq-slider" min="70" max="160" value="115" oninput="updateViability()">
+                        <div class="trait-value" id="iq-value">115</div>
+                    </div>
+
+                    <div class="trait-input">
+                        <div class="trait-label">
+                            <i class="fas fa-heartbeat"></i> SALUD CARDIOVASCULAR
+                        </div>
+                        <input type="range" class="trait-slider" id="heart-slider" min="0" max="100" value="75" oninput="updateViability()">
+                        <div class="trait-value" id="heart-value">75%</div>
+                    </div>
+
+                    <div class="trait-input">
+                        <div class="trait-label">
+                            <i class="fas fa-eye"></i> VISIÓN
+                        </div>
+                        <input type="range" class="trait-slider" id="vision-slider" min="0" max="100" value="80" oninput="updateViability()">
+                        <div class="trait-value" id="vision-value">80%</div>
+                    </div>
+
+                    <div class="trait-input">
+                        <div class="trait-label">
+                            <i class="fas fa-running"></i> RESISTENCIA FÍSICA
+                        </div>
+                        <input type="range" class="trait-slider" id="stamina-slider" min="0" max="100" value="70" oninput="updateViability()">
+                        <div class="trait-value" id="stamina-value">70%</div>
+                    </div>
+
+                    <div class="trait-input">
+                        <div class="trait-label">
+                            <i class="fas fa-calendar-alt"></i> LONGEVIDAD
+                        </div>
+                        <input type="range" class="trait-slider" id="longevity-slider" min="30" max="100" value="75" oninput="updateViability()">
+                        <div class="trait-value" id="longevity-value">75 años</div>
+                    </div>
+
+                    <div class="trait-input">
+                        <div class="trait-label">
+                            <i class="fas fa-shield-virus"></i> RESISTENCIA A ENFERMEDADES
+                        </div>
+                        <input type="range" class="trait-slider" id="immunity-slider" min="0" max="100" value="65" oninput="updateViability()">
+                        <div class="trait-value" id="immunity-value">65%</div>
+                    </div>
+                </div>
+
+                <button class="control-btn" onclick="calculateViability()" style="margin-top: 30px; width: 100%;">
+                    <i class="fas fa-calculator"></i>
+                    CALCULAR VIABILIDAD SOCIAL
+                </button>
+
+                <div id="viability-results" class="viability-result">
+                    <h3 style="font-size: 1.8rem; margin-bottom: 20px;">CLASIFICACIÓN GENÉTICA</h3>
+                    <div class="viability-score" id="viability-score">0%</div>
+                    <div id="viability-status" style="font-size: 1.5rem; font-weight: bold; margin-bottom: 20px;"></div>
+                    <div id="viability-description" style="font-size: 1.1rem; line-height: 1.8;"></div>
+                    <div id="career-options" style="margin-top: 30px; padding: 20px; background: rgba(52, 152, 219, 0.1); border-radius: 10px;"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- REFLEXIÓN ÉTICA -->
+        <section id="reflexion" class="content-section">
+            <h2 class="section-title">
+                <i class="fas fa-balance-scale"></i>
+                REFLEXIÓN: DETERMINISMO vs VOLUNTAD
+            </h2>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin: 40px 0;">
+                <div style="background: rgba(46, 204, 113, 0.1); padding: 35px; border-radius: 15px; border-left: 5px solid var(--color-valido);">
+                    <h3 style="color: var(--color-valido); margin-bottom: 25px; font-size: 1.6rem;">
+                        <i class="fas fa-microscope"></i> LA CIENCIA REAL
+                    </h3>
+                    <ul style="line-height: 2.2; list-style-position: inside;">
+                        <li>El ADN contiene información genética valiosa</li>
+                        <li>Podemos identificar predisposiciones a enfermedades</li>
+                        <li>La secuenciación genética salva vidas</li>
+                        <li>El diagnóstico prenatal previene sufrimiento</li>
+                        <li>La terapia génica cura enfermedades hereditarias</li>
+                        <li>La epigenética muestra que el ambiente también importa</li>
+                    </ul>
+                </div>
+
+                <div style="background: rgba(231, 76, 60, 0.1); padding: 35px; border-radius: 15px; border-left: 5px solid var(--color-invalido);">
+                    <h3 style="color: var(--color-invalido); margin-bottom: 25px; font-size: 1.6rem;">
+                        <i class="fas fa-exclamation-triangle"></i> LA ADVERTENCIA DE GATTACA
+                    </h3>
+                    <ul style="line-height: 2.2; list-style-position: inside;">
+                        <li>Los genes no determinan el esfuerzo ni la pasión</li>
+                        <li>La discriminación genética es eugenesia moderna</li>
+                        <li>El potencial humano trasciende el código genético</li>
+                        <li>La diversidad genética es esencial para la especie</li>
+                        <li>Las probabilidades no son certezas absolutas</li>
+                        <li>"No existe el gen para el espíritu humano"</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="quote-box" style="background: rgba(52, 152, 219, 0.1); border-color: var(--color-acento);">
+                <i class="fas fa-rocket"></i>
+                <strong>El mensaje de Vincent Freeman:</strong> Con un corazón "defectuoso" y una esperanza de vida de 30 años, Vincent se convierte en astronauta a través de pura determinación. Su hermano Anton, genéticamente "superior", nunca pudo derrotarlo porque Vincent "nunca guardó nada para el regreso" - siempre dio todo en cada momento.
+            </div>
+
+            <div style="margin-top: 50px; padding: 40px; background: rgba(22, 27, 34, 0.6); border-radius: 15px; border: 2px solid var(--color-acento);">
+                <h3 style="color: var(--color-acento); margin-bottom: 25px; font-size: 1.8rem; text-align: center;">
+                    <i class="fas fa-question-circle"></i> Preguntas para Reflexionar
+                </h3>
+                <ol style="line-height: 2.5; font-size: 1.15rem; margin-left: 30px;">
+                    <li>¿Debe un empleador conocer tu perfil genético antes de contratarte?</li>
+                    <li>¿Es ético seleccionar genéticamente a tus hijos?</li>
+                    <li>¿Dónde termina la prevención médica y empieza la eugenesia?</li>
+                    <li>Si pudieras eliminar genes "defectuosos", ¿lo harías? ¿Quién decide qué es defectuoso?</li>
+                    <li>¿La información genética debe ser privada o pública?</li>
+                    <li>¿Puede una sociedad basada en mérito genético ser verdaderamente justa?</li>
+                    <li>¿Qué valoras más: tus genes o tus acciones?</li>
+                </ol>
+            </div>
+
+            <div style="margin-top: 40px; text-align: center; padding: 30px; background: linear-gradient(135deg, rgba(52, 152, 219, 0.2), rgba(46, 204, 113, 0.2)); border-radius: 15px;">
+                <p style="font-size: 1.4rem; font-style: italic; line-height: 1.9;">
+                    "En Gattaca hay dos tipos de personas: los válidos y los otros. Yo era uno de los otros... 
+                    <br><br>
+                    Me dijeron que mi probabilidad de tener una enfermedad cardíaca era del 99%. 
+                    <br>
+                    Eso significa que había 1% de probabilidad de que no la tuviera. 
+                    <br><br>
+                    <strong style="color: var(--color-valido);">Nadie mide el espíritu humano.</strong>"
+                </p>
+                <p style="margin-top: 20px; color: var(--color-texto-secundario);">
+                    - Vincent Freeman
+                </p>
+            </div>
+        </section>
+
+        <!-- CONEXIONES CON OTRAS TEMÁTICAS -->
+        <section class="content-section">
+            <h2 class="section-title">
+                <i class="fas fa-book-open"></i>
+                CONTINÚA EXPLORANDO LA GENÉTICA LITERARIA
+            </h2>
+            
+            <p style="font-size: 1.1rem; margin-bottom: 40px;">
+                La genética tiene muchas facetas en la literatura. Explora otros aspectos a través de diferentes obras:
+            </p>
+
+            <div class="dna-structure">
+                <div class="dna-card" style="cursor: pointer; border-color: var(--color-valido);" onclick="alert('Completado: Genética - Un Mundo Feliz')">
+                    <div class="dna-card-content">
+                        <div class="dna-title" style="color: var(--color-valido);">🧬 GENÉTICA</div>
+                        <p><strong>Un Mundo Feliz</strong> - Aldous Huxley</p>
+                        <p style="margin-top: 10px; color: var(--color-texto-secundario);">
+                            Leyes de Mendel aplicadas a la producción humana masiva y el sistema de castas genético.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="dna-card" style="cursor: pointer; border-color: var(--color-acento);" onclick="alert('Página actual: ADN y ARN - Gattaca')">
+                    <div class="dna-card-content">
+                        <div class="dna-title" style="color: var(--color-acento);">🔬 ADN Y ARN</div>
+                        <p><strong>Gattaca</strong> - Andrew Niccol</p>
+                        <p style="margin-top: 10px; color: var(--color-texto-secundario);">
+                            Tu código genético determina tu destino en una sociedad basada en el perfeccionismo genético.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="dna-card" style="cursor: pointer; border-color: var(--color-rna-naranja);" onclick="alert('Próximamente: Herencia - Frankenstein')">
+                    <div class="dna-card-content">
+                        <div class="dna-title" style="color: var(--color-rna-naranja);">⚡ HERENCIA</div>
+                        <p><strong>Frankenstein</strong> - Mary Shelley</p>
+                        <p style="margin-top: 10px; color: var(--color-texto-secundario);"> class="fas fa-dna"></i>
+                BIENVENIDO A LA GENOCRACIA
+            </h2>
+            <p style="font-size: 1.2rem; line-height: 1.9; margin-bottom: 30px;">
+                En el mundo de <strong>Gattaca</strong> (1997), la película de Andrew Niccol, tu secuencia de ADN no es solo información biológica: es tu currículum, tu historial médico, tu sentencia social. Una simple muestra de saliva determina si puedes ser astronauta o conserje.
+            </p>
+
+            <p style="font-size: 1.1rem; line-height: 1.9; color: var(--color-texto-secundario);">
+                La película presenta una sociedad donde la discriminación genética es legal y normalizada. Cada gota de sangre, cada pelo, cada célula de piel puede revelar tu "valía" genética. Los "válidos" son concebidos mediante selección genética, mientras que los "in-válidos" nacidos naturalmente son relegados a trabajos menores, sin importar su determinación o talento.
+            </p>
+
+            <div class="quote-box" style="margin-top: 40px;">
+                <i class="fas fa-quote-left"></i>
+                "Tenemos discriminación hasta alcanzar la perfección. De ahí en adelante, ya no la necesitamos. Los genoticos se pueden cargar con sus propios fracasos. Pero nosotros ahora tenemos discriminación con base científica. Tenemos la prueba estadística."
+                <br><br>
+                <strong>- Director Josef, Gattaca</strong>
+            </div>
+        </section>
+
+        <!-- ESTRUCTURA DEL ADN -->
+        <section id="estructura" class="content-section">
+            <h2 class="section-title">
+                <i
+  <script defer src="/assets/site-shell.js"></script>

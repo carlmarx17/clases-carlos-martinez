@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ecuaciones Diferenciales - Portal de Aprendizaje</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* --- ESTILOS BASE --- */
+        :root {
+            --color-primario: #4361ee;
+            --color-secundario: #3a0ca3;
+            --color-terciario: #7209b7;
+            --color-fondo: #f8f9fa;
+            --color-texto: #212529;
+            --color-blanco: #ffffff;
+            --color-gris-oscuro: #343a40;
+            --color-gris-medio: #6c757d;
+            --color-gris-claro: #e9ecef;
+            --color-exito: #4cc9f0;
+            --color-peligro: #f72585;
+            --color-advertencia: #f8961e;
+            --color-info: #4895ef;
+            --color-whatsapp: #25d366;
+            
+            --sombra-suave: 0 4px 12px rgba(0,0,0,0.08);
+            --sombra-media: 0 6px 20px rgba(0,0,0,0.12);
+            --sombra-fuerte: 0 10px 30px rgba(0,0,0,0.15);
+            --transition: all 0.3s ease;
+            --transition-lenta: all 0.5s ease;
+        }
+
+        .dark-mode {
+            --color-fondo: #0a1929;
+            --color-texto: #e6f7ff;
+            --color-blanco: #132f4c;
+            --color-gris-oscuro: #f8f9fa;
+            --color-gris-medio: #8b949e;
+            --color-gris-claro: #1e3a5f;
+            --sombra-suave: 0 4px 12px rgba(0,0,0,0.25);
+            --sombra-media: 0 6px 20px rgba(0,0,0,0.3);
+            --sombra-fuerte: 0 10px 30px rgba(0,0,0,0.4);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Segoe UI", Helvetica, Arial, sans-serif;
+            background-color: var(--color-fondo);
+            color: var(--color-texto);
+            line-height: 1.7;
+            transition: var(--transition);
+            padding-bottom: 80px;
+            overflow-x: hidden;
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+        /* --- NAVBAR --- */
+        .navbar {
+            background-color: var(--color-blanco);
+            box-shadow: var(--sombra-media);
+            padding: 1rem 0;
+            position: sticky; top: 0; z-index: 1000;
+            backdrop-filter: blur(10px);
+            background-color: rgba(255,255,255,0.9);
+        }
+
+        .dark-mode .navbar {
+            background-color: rgba(19, 47, 76, 0.9);
+        }
+        
+        .navbar .container { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+        }
+        
+        .navbar .logo { 
+            font-size: 1.5rem; 
+            font-weight: bold; 
+            color: var(--color-texto);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: var(--transition);
+        }
+        
+        .navbar .logo:hover { 
+            color: var(--color-primario);
+            transform: translateY(-2px);
+        }
+        
+        .logo-icon {
+            background: linear-gradient(135deg, var(--color-primario) 0%, var(--color-terciario) 100%);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+        }
+        
+        .navbar .nav-controls {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .dark-mode-toggle { 
+            background: none; 
+            border: none; 
+            cursor: pointer; 
+            font-size: 1.5rem; 
+            padding: 8px;
+            border-radius: 50%;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 48px;
+            height: 48px;
+        }
+        
+        .dark-mode-toggle:hover {
+            background-color: var(--color-gris-claro);
+        }
+        
+        .dark-mode .dark-mode-toggle:hover {
+            background-color: rgba(255,255,255,0.1);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            background: linear-gradient(135deg, var(--color-primario) 0%, var(--color-secundario) 50%, var(--color-terciario) 100%);
+            color: white;
+            padding: 100px 0;
+            margin-bottom: 60px;
+            position: relative;
+            overflow: hidden;
+            border-radius: 0 0 30px 30px;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                radial-gradient(circle at 20% 80%, rgba(255,255,255,0.1) 0%, transparent 20%),
+                radial-gradient(circle at 80% 20%, rgba(255,255,255,0.1) 0%, transparent 20%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            font-weight: 800;
+            line-height: 1.2;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 40px;
+            opacity: 0.9;
+        }
+
+        .hero-badges {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .hero-badge {
+            background-color: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition);
+        }
+
+        .hero-badge:hover {
+            background-color: rgba(255,255,255,0.25);
+            transform: translateY(-3px);
+        }
+
+        /* --- TARJETAS DE CONTENIDO --- */
+        .content-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 50px 0;
+        }
+
+        .content-card {
+            background-color: var(--color-blanco);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--sombra-suave);
+            transition: var(--transition);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            border: 2px solid transparent;
+        }
+
+        .content-card:hover {
+            transform: translateY(-15px);
+            box-shadow: var(--sombra-fuerte);
+            border-color: var(--color-primario);
+        }
+
+        .card-icon {
+            height: 120px;
+            background: linear-gradient(135deg, var(--color-primario) 0%, var(--color-terciario) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.5rem;
+            color: white;
+        }
+
+        .card-content {
+            padding: 30px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--color-primario);
+            font-weight: 700;
+        }
+
+        .card-description {
+            color: var(--color-gris-medio);
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+
+        .card-topics {
+            margin-bottom: 25px;
+        }
+
+        .card-topic {
+            display: inline-block;
+            background-color: var(--color-gris-claro);
+            color: var(--color-texto);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin-right: 8px;
+            margin-bottom: 8px;
+            transition: var(--transition);
+        }
+
+        .card-topic:hover {
+            background-color: var(--color-primario);
+            color: white;
+        }
+
+        .card-button {
+            display: inline-block;
+            padding: 12px 25px;
+            background-color: var(--color-primario);
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: 600;
+            text-align: center;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .card-button:hover {
+            background-color: var(--color-secundario);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(67, 97, 238, 0.3);
+        }
+
+        /* --- SECCIÓN DE INTRODUCCIÓN --- */
+        .intro-section {
+            background-color: var(--color-blanco);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 50px;
+            box-shadow: var(--sombra-suave);
+        }
+
+        .section-title {
+            color: var(--color-primario);
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+            font-size: 2.2rem;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--color-primario) 0%, var(--color-terciario) 100%);
+            border-radius: 2px;
+        }
+
+        .intro-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        @media (max-width: 900px) {
+            .intro-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .intro-text p {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+
+        .intro-visual {
+            background-color: var(--color-gris-claro);
+            border-radius: 15px;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 300px;
+        }
+
+        .dark-mode .intro-visual {
+            background-color: rgba(255,255,255,0.05);
+        }
+
+        .equation-display {
+            font-size: 2rem;
+            font-family: "Cambria Math", "Times New Roman", serif;
+            text-align: center;
+            margin-bottom: 20px;
+            padding: 20px;
+            background-color: var(--color-blanco);
+            border-radius: 10px;
+            width: 100%;
+            box-shadow: var(--sombra-suave);
+            color: var(--color-peligro);
+        }
+
+        .dark-mode .equation-display {
+            background-color: rgba(255,255,255,0.05);
+        }
+
+        /* --- SECCIÓN DE APLICACIONES --- */
+        .applications-section {
+            margin-bottom: 60px;
+        }
+
+        .applications-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .application-card {
+            background-color: var(--color-blanco);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: var(--sombra-suave);
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .application-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--sombra-media);
+        }
+
+        .application-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--color-primario) 0%, var(--color-terciario) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: white;
+            margin: 0 auto 20px;
+        }
+
+        .application-title {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: var(--color-primario);
+        }
+
+        /* --- BOTÓN WHATSAPP FLOTANTE --- */
+        .whatsapp-float {
+            position: fixed;
+            width: 70px;
+            height: 70px;
+            bottom: 25px;
+            right: 25px;
+            background-color: var(--color-whatsapp);
+            color: #FFF;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 40px;
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.3);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4);
+        }
+
+        .whatsapp-float::after {
+            content: "¿Consultas?";
+            position: absolute;
+            right: 80px;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: var(--color-whatsapp);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            white-space: nowrap;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .whatsapp-float:hover::after {
+            opacity: 1;
+            visibility: visible;
+            right: 85px;
+        }
+
+        /* --- FOOTER --- */
+        .footer {
+            background-color: var(--color-gris-oscuro);
+            color: white;
+            padding: 60px 0 30px;
+            margin-top: 80px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 20px;
+            font-size: 1.4rem;
+            color: white;
+        }
+
+        .footer-section p {
+            margin-bottom: 20px;
+            opacity: 0.8;
+            line-height: 1.6;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            opacity: 0.8;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-links a:hover {
+            opacity: 1;
+            color: var(--color-primario);
+            transform: translateX(5px);
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            opacity: 0.8;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+
+        /* --- ANIMACIONES --- */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .content-card {
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .content-card:nth-child(1) { animation-delay: 0.1s; }
+        .content-card:nth-child(2) { animation-delay: 0.2s; }
+        .content-card:nth-child(3) { animation-delay: 0.3s; }
+        .content-card:nth-child(4) { animation-delay: 0.4s; }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .content-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .applications-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .whatsapp-float::after {
+                display: none;
+            }
+
+            .navbar .container {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+
+        /* --- SCROLLBAR PERSONALIZADA --- */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--color-gris-claro);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--color-primario);
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3a56d4;
+        }
+    </style>
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/assets/site-shell.css">
+  <meta name="site-route" content="/guias-estudio/matematicas-universitarias/ecuaciones-diferenciales">
+  <meta name="site-category" content="Matemáticas">
+  <meta name="site-label" content="Ecuaciones Diferenciales">
+</head>
+<body>
+    <!-- Navbar -->
+    <header class="navbar">
+        <div class="container">
+            <a href="/" class="logo">
+                <div class="logo-icon">∫</div>
+                <span>Ecuaciones Diferenciales</span>
+            </a>
+            <div class="nav-controls">
+                <button class="dark-mode-toggle" id="darkModeToggle">
+                    <span id="darkModeIcon">🌙</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Ecuaciones Diferenciales</h1>
+                <p>El lenguaje matemático de la naturaleza y la ingeniería. Aprende a modelar y resolver problemas del mundo real mediante ecuaciones diferenciales.</p>
+                
+                <div class="hero-badges">
+                    <div class="hero-badge">
+                        <i class="fas fa-calculator"></i>
+                        <span>Métodos de Solución</span>
+                    </div>
+                    <div class="hero-badge">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Modelado Matemático</span>
+                    </div>
+                    <div class="hero-badge">
+                        <i class="fas fa-flask"></i>
+                        <span>Aplicaciones Prácticas</span>
+                    </div>
+                    <div class="hero-badge">
+                        <i class="fas fa-graduation-cap"></i>
+                        <span>Tutorías Personalizadas</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="container">
+        <!-- Sección de Introducción -->
+        <section class="intro-section">
+            <h2 class="section-title">
+                <i class="fas fa-brain"></i>
+                ¿Qué son las Ecuaciones Diferenciales?
+            </h2>
+            <div class="intro-content">
+                <div class="intro-text">
+                    <p>Una <strong>ecuación diferencial</strong> es una ecuación que relaciona una función con sus derivadas. Estas ecuaciones son fundamentales para describir cómo cambian los fenómenos naturales y sistemas de ingeniería a lo largo del tiempo.</p>
+                    <p>Las ecuaciones diferenciales permiten modelar desde el crecimiento de poblaciones hasta el movimiento de planetas, pasando por circuitos eléctricos y reacciones químicas.</p>
+                    <p>En esta plataforma, explorarás los diferentes tipos de ecuaciones diferenciales, aprenderás métodos para resolverlas y descubrirás sus múltiples aplicaciones en ciencia e ingeniería.</p>
+                    <p><strong>Profesor:</strong> Carlos Martínez | <strong>Contacto:</strong> carlossibaja644@gmail.com | <strong>WhatsApp:</strong> +57 310 310 6954</p>
+                </div>
+                <div class="intro-visual">
+                    <div class="equation-display">
+                        dy/dx = f(x, y)
+                    </div>
+                    <p style="text-align: center; color: var(--color-gris-medio);">Ejemplo de una ecuación diferencial ordinaria de primer orden</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tarjetas de Contenido -->
+        <h2 style="color: var(--color-primario); margin-bottom: 30px; font-size: 2rem; text-align: center;">
+            <i class="fas fa-book-open"></i>
+            Temas Principales
+        </h2>
+        
+        <div class="content-cards">
+            <!-- Tarjeta 1: EDO de primer orden -->
+            <div class="content-card">
+                <div class="card-icon">
+                    <i class="fas fa-sort-amount-down"></i>
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">EDO de Primer Orden</h3>
+                    <p class="card-description">
+                        Ecuaciones diferenciales ordinarias que contienen solo la primera derivada de la función incógnita. Aprende los métodos fundamentales para resolverlas.
+                    </p>
+                    <div class="card-topics">
+                        <span class="card-topic">Variables separables</span>
+                        <span class="card-topic">Ecuaciones exactas</span>
+                        <span class="card-topic">Factor integrante</span>
+                        <span class="card-topic">Ecuaciones lineales</span>
+                        <span class="card-topic">Aplicaciones</span>
+                    </div>
+                    <a href="/guias-estudio/matematicas-universitarias/ecuaciones-diferenciales/edo-primer-orden/" class="card-button">
+                        <i class="fas fa-external-link-alt"></i>
+                        Explorar Tema
+                    </a>
+                </div>
+            </div>
+
+            <!-- Tarjeta 2: EDO lineales -->
+            <div class="content-card">
+                <div class="card-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">EDO Lineales</h3>
+                    <p class="card-description">
+                        Ecuaciones diferenciales lineales con coeficientes constantes y variables. Domina las técnicas para resolver problemas más complejos.
+                    </p>
+                    <div class="card-topics">
+                        <span class="card-topic">Coeficientes constantes</span>
+                        <span class="card-topic">Ecuación homogénea</span>
+                        <span class="card-topic">Método de coeficientes indeterminados</span>
+                        <span class="card-topic">Variación de parámetros</span>
+                        <span class="card-topic">Ecuación de Cauchy-Euler</span>
+                    </div>
+                    <a href="/guias-estudio/matematicas-universitarias/ecuaciones-diferenciales/edo-lineales/" class="card-button">
+                        <i class="fas fa-external-link-alt"></i>
+                        Explorar Tema
+                    </a>
+                </div>
+            </div>
+
+            <!-- Tarjeta 3: Transformada de Laplace -->
+            <div class="content-card">
+                <div class="card-icon">
+                    <i class="fas fa-bolt"></i>
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">Transformada de Laplace</h3>
+                    <p class="card-description">
+                        Potente herramienta para resolver ecuaciones diferenciales lineales convirtiéndolas en ecuaciones algebraicas.
+                    </p>
+                    <div class="card-topics">
+                        <span class="card-topic">Definición y propiedades</span>
+                        <span class="card-topic">Transformada inversa</span>
+                        <span class="card-topic">Solución de EDO</span>
+                        <span class="card-topic">Función escalón unitario</span>
+                        <span class="card-topic">Convolución</span>
+                    </div>
+                    <a href="/guias-estudio/matematicas-universitarias/ecuaciones-diferenciales/transformada-de-laplace/" class="card-button">
+                        <i class="fas fa-external-link-alt"></i>
+                        Explorar Tema
+                    </a>
+                </div>
+            </div>
+
+            <!-- Tarjeta 4: Sistemas de EDO -->
+            <div class="content-card">
+                <div class="card-icon">
+                    <i class="fas fa-project-diagram"></i>
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">Sistemas de EDO</h3>
+                    <p class="card-description">
+                        Conjuntos de ecuaciones diferenciales interconectadas que modelan sistemas complejos con múltiples variables.
+                    </p>
+                    <div class="card-topics">
+                        <span class="card-topic">Sistemas lineales</span>
+                        <span class="card-topic">Método de eliminación</span>
+                        <span class="card-topic">Valores y vectores propios</span>
+                        <span class="card-topic">Matriz exponencial</span>
+                        <span class="card-topic">Aplicaciones en física</span>
+                    </div>
+                    <a href="/guias-estudio/matematicas-universitarias/ecuaciones-diferenciales/sistemas-de-edo/" class="card-button">
+                        <i class="fas fa-external-link-alt"></i>
+                        Explorar Tema
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sección de Aplicaciones -->
+        <section class="applications-section">
+            <h2 class="section-title">
+                <i class="fas fa-rocket"></i>
+                Aplicaciones en la Vida Real
+            </h2>
+            <p style="margin-bottom: 30px; font-size: 1.1rem;">
+                Las ecuaciones diferenciales son herramientas poderosas para modelar y resolver problemas en diversas áreas:
+            </p>
+            
+            <div class="applications-grid">
+                <!-- Aplicación 1 -->
+                <div class="application-card">
+                    <div class="application-icon">
+                        <i class="fas fa-atom"></i>
+                    </div>
+                    <h4 class="application-title">Física</h4>
+                    <p>Movimiento de partículas, leyes de Newton, circuitos eléctricos, mecánica cuántica.</p>
+                </div>
+                
+                <!-- Aplicación 2 -->
+                <div class="application-card">
+                    <div class="application-icon">
+                        <i class="fas fa-vial"></i>
+                    </div>
+                    <h4 class="application-title">Química</h4>
+                    <p>Cinética química, difusión, reacciones en cadena, modelos de concentración.</p>
+                </div>
+                
+                <!-- Aplicación 3 -->
+                <div class="application-card">
+                    <div class="application-icon">
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
+                    <h4 class="application-title">Biología</h4>
+                    <p>Crecimiento de poblaciones, epidemias, modelos neuronales, dinámica de ecosistemas.</p>
+                </div>
+                
+                <!-- Aplicación 4 -->
+                <div class="application-card">
+                    <div class="application-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h4 class="application-title">Economía</h4>
+                    <p>Modelos de crecimiento económico, dinámica de mercados, optimización de recursos.</p>
+                </div>
+                
+                <!-- Aplicación 5 -->
+                <div class="application-card">
+                    <div class="application-icon">
+                        <i class="fas fa-cogs"></i>
+                    </div>
+                    <h4 class="application-title">Ingeniería</h4>
+                    <p>Control automático, vibraciones mecánicas, transferencia de calor, dinámica de fluidos.</p>
+                </div>
+                
+                <!-- Aplicación 6 -->
+                <div class="application-card">
+                    <div class="application-icon">
+                        <i class="fas fa-satellite"></i>
+                    </div>
+                    <h4 class="application-title">Astronomía</h4>
+                    <p>Órbitas planetarias, movimiento de satélites, dinámica estelar, cosmología.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección de Recursos Adicionales -->
+        <section style="background-color: var(--color-blanco); border-radius: 20px; padding: 40px; margin-bottom: 60px; box-shadow: var(--sombra-suave);">
+            <h2 class="section-title">
+                <i class="fas fa-tools"></i>
+                Recursos de Aprendizaje
+            </h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 30px; margin-top: 30px;">
+                <div style="padding: 25px; background-color: var(--color-gris-claro); border-radius: 15px;">
+                    <h4 style="color: var(--color-primario); margin-bottom: 15px; display: flex; align-items: center; gap: 10px;">
+                        <i class="fas fa-video"></i>
+                        Video Tutoriales
+                    </h4>
+                    <p>Accede a explicaciones detalladas en video de cada método de solución, con ejemplos paso a paso.</p>
+                </div>
+                
+                <div style="padding: 25px; background-color: var(--color-gris-claro); border-radius: 15px;">
+                    <h4 style="color: var(--color-primario); margin-bottom: 15px; display: flex; align-items: center; gap: 10px;">
+                        <i class="fas fa-laptop-code"></i>
+                        Simulaciones Interactivas
+                    </h4>
+                    <p>Experimenta con parámetros y visualiza soluciones en tiempo real con nuestras herramientas interactivas.</p>
+                </div>
+                
+                <div style="padding: 25px; background-color: var(--color-gris-claro); border-radius: 15px;">
+                    <h4 style="color: var(--color-primario); margin-bottom: 15px; display: flex; align-items: center; gap: 10px;">
+                        <i class="fas fa-file-alt"></i>
+                        Ejercicios Resueltos
+                    </h4>
+                    <p>Practica con problemas de diferentes niveles de dificultad y revisa las soluciones detalladas.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-integral"></i> Ecuaciones Diferenciales</h3>
+                    <p>Plataforma educativa especializada en la enseñanza de ecuaciones diferenciales mediante métodos interactivos y recursos multimedia.</p>
+                    <p>Desarrollado por el Prof. Carlos Martínez para facilitar el aprendizaje de matemáticas avanzadas.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3><i class="fas fa-link"></i> Enlaces Rápidos</h3>
+                    <ul class="footer-links">
+                        <li><a href="/guias-estudio/matematicas-universitarias/ecuaciones-diferenciales/edo-primer-orden/"><i class="fas fa-chevron-right"></i> EDO de Primer Orden</a></li>
+                        <li><a href="/guias-estudio/matematicas-universitarias/ecuaciones-diferenciales/edo-lineales/"><i class="fas fa-chevron-right"></i> EDO Lineales</a></li>
+                        <li><a href="/guias-estudio/matematicas-universitarias/ecuaciones-diferenciales/transformada-de-laplace/"><i class="fas fa-chevron-right"></i> Transformada de Laplace</a></li>
+                        <li><a href="/guias-estudio/matematicas-universitarias/ecuaciones-diferenciales/sistemas-de-edo/"><i class="fas fa-chevron-right"></i> Sistemas de EDO</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3><i class="fas fa-envelope"></i> Contacto</h3>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <i class="fas fa-user-graduate"></i>
+                            <span>Prof. Carlos Martínez</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <span>+57 310 310 6954</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>carlossibaja644@gmail.com</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fab fa-whatsapp"></i>
+                            <span>WhatsApp: +57 310 310 6954</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 Portal de Ecuaciones Diferenciales. Todos los derechos reservados. | Desarrollado con <i class="fas fa-heart" style="color: #f72585;"></i> para estudiantes de matemáticas e ingeniería</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Botón de WhatsApp flotante -->
+    <a href="https://wa.me/573103106954?text=Hola%20Profe%20Carlos,%20estoy%20interesado%20en%20tutorías%20de%20ecuaciones%20diferenciales" class="whatsapp-float" target="_blank" aria-label="Chat en WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+        // --- MODO OSCURO ---
+        const darkModeToggle = document.getElementById('darkModeToggle');
+        const darkModeIcon = document.getElementById('darkModeIcon');
+        
+        if (localStorage.getItem('darkMode') === 'enabled') {
+            document.body.classList.add('dark-mode');
+            darkModeIcon.textContent = '☀️';
+        }
+        
+        darkModeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            const isDark = document.body.classList.contains('dark-mode');
+            darkModeIcon.textContent = isDark ? '☀️' : '🌙';
+            localStorage.setItem('darkMode', isDark ? 'enabled' : 'disabled');
+        });
+
+        // --- ANIMACIÓN DE ECUACIONES ---
+        const equations = [
+            "dy/dx = f(x, y)",
+            "d²y/dx² + p(x)dy/dx + q(x)y = g(x)",
+            "L{f(t)} = ∫₀^∞ e^{-st}f(t)dt",
+            "dx/dt = ax + by, dy/dt = cx + dy"
+        ];
+        
+        let currentEquation = 0;
+        const equationElement = document.querySelector('.equation-display');
+        
+        function rotateEquation() {
+            if (equationElement) {
+                equationElement.style.opacity = '0';
+                equationElement.style.transform = 'translateY(-10px)';
+                
+                setTimeout(() => {
+                    currentEquation = (currentEquation + 1) % equations.length;
+                    equationElement.textContent = equations[currentEquation];
+                    equationElement.style.opacity = '1';
+                    equationElement.style.transform = 'translateY(0)';
+                }, 300);
+            }
+        }
+        
+        // Rotar ecuaciones cada 5 segundos
+        if (equationElement) {
+            setInterval(rotateEquation, 5000);
+        }
+
+        // --- EFECTO DE TARJETAS AL HACER HOVER ---
+        document.querySelectorAll('.content-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                const icon = this.querySelector('.card-icon i');
+                if (icon) {
+                    icon.style.transform = 'scale(1.2) rotate(5deg)';
+                    icon.style.transition = 'transform 0.3s ease';
+                }
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                const icon = this.querySelector('.card-icon i');
+                if (icon) {
+                    icon.style.transform = 'scale(1) rotate(0deg)';
+                }
+            });
+        });
+
+        // --- SCROLL SUAVE PARA ENLACES INTERNOS ---
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                
+                // Solo aplicar a enlaces internos (no a archivos .html)
+                if (href.startsWith('#') && href.length > 1) {
+                    e.preventDefault();
+                    const targetId = href.substring(1);
+                    const targetElement = document.getElementById(targetId);
+                    
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 100,
+                            behavior: 'smooth'
+                        });
+                    }
+                }
+            });
+        });
+
+        // --- MENSAJE DE BIENVENIDA EN CONSOLA ---
+        console.log("∫ Portal de Ecuaciones Diferenciales cargado exitosamente");
+        console.log("📚 Temas disponibles: EDO de primer orden, EDO lineales, Transformada de Laplace, Sistemas de EDO");
+        console.log("👨‍🏫 Profesor: Carlos Martínez");
+        console.log("📧 Contacto: carlossibaja644@gmail.com");
+        console.log("📱 WhatsApp: +57 310 310 6954");
+        
+        // Mostrar animación de carga de tarjetas
+        window.addEventListener('load', function() {
+            document.querySelectorAll('.content-card').forEach((card, index) => {
+                card.style.animationDelay = `${0.1 + index * 0.1}s`;
+            });
+        });
+    </script>
+
+  <script defer src="/assets/site-shell.js"></script>
+</body>
+</html>

@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mecánica Vivencial | Carlos Martínez</title>
+    <style>
+        /* --- VARIABLES --- */
+        :root {
+            --color-primario: #0077b6;
+            --color-secundario: #00b4d8;
+            --color-acento: #ffb703; /* Amarillo para resaltar "acción/experiencia" */
+            --color-fondo: #f8f9fa;
+            --color-texto: #2b2d42;
+            --color-blanco: #ffffff;
+            --borde-radio: 12px;
+            --sombra: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        .dark-mode {
+            --color-primario: #48cae4;
+            --color-secundario: #90e0ef;
+            --color-acento: #ffd60a;
+            --color-fondo: #121212;
+            --color-texto: #e0e0e0;
+            --color-blanco: #1e1e1e;
+            --sombra: 0 4px 12px rgba(0,0,0,0.5);
+        }
+
+        /* --- BASE --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, sans-serif;
+            background-color: var(--color-fondo);
+            color: var(--color-texto);
+            line-height: 1.6;
+            transition: all 0.3s ease;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* --- NAVBAR --- */
+        .navbar {
+            background-color: var(--color-blanco);
+            padding: 15px 0;
+            box-shadow: var(--sombra);
+            margin-bottom: 30px;
+            border-radius: 0 0 var(--borde-radio) var(--borde-radio);
+        }
+        
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-weight: 800;
+            color: var(--color-primario);
+            text-decoration: none;
+            font-size: 1.2rem;
+        }
+
+        .toggle-btn {
+            background: none;
+            border: 2px solid var(--color-primario);
+            color: var(--color-primario);
+            padding: 5px 12px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* --- HERO VIVENCIAL --- */
+        .hero {
+            text-align: center;
+            padding: 60px 20px;
+            background: linear-gradient(135deg, var(--color-primario), var(--color-secundario));
+            color: white;
+            border-radius: var(--borde-radio);
+            margin-bottom: 40px;
+            box-shadow: var(--sombra);
+        }
+
+        .hero h1 { font-size: 2.5rem; margin-bottom: 15px; }
+        .hero p { font-size: 1.2rem; opacity: 0.95; max-width: 700px; margin: 0 auto; }
+        
+        .cta-button {
+            display: inline-block;
+            margin-top: 20px;
+            background-color: var(--color-acento);
+            color: #333;
+            padding: 10px 25px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            box-shadow: 0 4px 0 rgba(0,0,0,0.2);
+            transition: transform 0.1s;
+        }
+        
+        .cta-button:active { transform: translateY(4px); box-shadow: none; }
+
+        /* --- SECCIONES --- */
+        .section-title {
+            text-align: center;
+            color: var(--color-primario);
+            margin-bottom: 30px;
+            font-size: 2rem;
+        }
+        
+        .intro-vivencial {
+            text-align: center;
+            font-style: italic;
+            margin-bottom: 40px;
+            color: var(--color-texto);
+            opacity: 0.8;
+        }
+
+        /* --- TARJETAS DE TEMAS --- */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+
+        .card {
+            background-color: var(--color-blanco);
+            padding: 25px;
+            border-radius: var(--borde-radio);
+            box-shadow: var(--sombra);
+            border-left: 5px solid var(--color-primario);
+            transition: transform 0.2s;
+        }
+
+        .card:hover { transform: translateY(-5px); }
+
+        .card h3 { color: var(--color-primario); margin-bottom: 10px; font-size: 1.5rem; }
+        
+        .card .experience-hook {
+            font-weight: bold;
+            color: var(--color-acento); /* Color llamativo */
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        /* --- FÓRMULAS COMO IMÁGENES (SOLUCIÓN LATEX) --- */
+        .formula-container {
+            background-color: white; /* Siempre blanco para contraste */
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            margin: 15px 0;
+            border: 1px solid #ddd;
+        }
+        
+        .formula-img {
+            max-width: 100%;
+            height: auto;
+            display: inline-block;
+            vertical-align: middle;
+        }
+
+        .formula-label {
+            display: block;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        /* --- EXPERIMENTOS / RETOS --- */
+        .reto-box {
+            background-color: var(--color-blanco);
+            border: 2px dashed var(--color-primario);
+            border-radius: var(--borde-radio);
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .reto-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .reto-icon { font-size: 1.5rem; }
+
+        /* --- FOOTER --- */
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            color: var(--color-texto);
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 600px) {
+            .hero h1 { font-size: 1.8rem; }
+            .grid { grid-template-columns: 1fr; }
+        }
+    </style>
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/assets/site-shell.css">
+  <meta name="site-route" content="/guias-estudio/fisica-segundaria/mecanica">
+  <meta name="site-category" content="Física">
+  <meta name="site-label" content="Mecanica">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="container">
+            <a href="#" class="logo">👨🏽‍🏫 Física Vivencial</a>
+            <button class="toggle-btn" id="modeBtn">Cambiar Modo</button>
+        </div>
+    </nav>
+
+    <div class="container">
+        
+        <header class="hero">
+            <h1>Mecánica: La Ciencia del Movimiento</h1>
+            <p>No memorices fórmulas. Entiende por qué te mueves, por qué te detienes y qué sientes cuando aceleras.</p>
+            <a href="#retos" class="cta-button">Ir a los Retos Prácticos</a>
+        </header>
+
+        <p class="intro-vivencial">
+            "La física no está en el libro, está en tus músculos cuando corres, en el autobús cuando frena y en la pelota que lanzas."
+        </p>
+
+        <h2 class="section-title">1. ¿Cómo nos movemos? (Cinemática)</h2>
+        <div class="grid">
+            <div class="card">
+                <span class="experience-hook">🤔 Piénsalo:</span>
+                <h3>Velocidad vs. Aceleración</h3>
+                <p>Ir rápido no se siente (puedes dormir en un avión a 800km/h). Lo que tu cuerpo siente es el <strong>cambio</strong> de velocidad (aceleración).</p>
+                
+                <div class="formula-container">
+                    <img src="https://latex.codecogs.com/png.latex?\dpi{150}\huge&space;v=\frac{d}{t}" alt="Velocidad" class="formula-img">
+                    <span class="formula-label">Velocidad Constante</span>
+                </div>
+                <div class="formula-container">
+                    <img src="https://latex.codecogs.com/png.latex?\dpi{150}\huge&space;a=\frac{v_f-v_i}{t}" alt="Aceleración" class="formula-img">
+                    <span class="formula-label">Aceleración (El cambio)</span>
+                </div>
+            </div>
+
+            <div class="reto-box">
+                <div class="reto-header">
+                    <span class="reto-icon">🏃🏽</span>
+                    <h3>Reto Vivencial: Tu propio MRU</h3>
+                </div>
+                <p>Camina 10 pasos en línea recta manteniendo el mismo ritmo exacto. ¿Es difícil? En la naturaleza, mantener una velocidad constante perfecta es casi imposible debido a la fricción. ¡Inténtalo!</p>
+            </div>
+        </div>
+
+        <h2 class="section-title">2. ¿Por qué nos movemos? (Dinámica)</h2>
+        <div class="grid">
+            <div class="card">
+                <span class="experience-hook">🚌 Siéntelo:</span>
+                <h3>La Ley de la Inercia</h3>
+                <p>Cuando el autobús frena de golpe, tu cuerpo quiere seguir avanzando. Esa resistencia al cambio es tu <strong>Masa</strong>.</p>
+                
+                <div class="formula-container">
+                    <img src="https://latex.codecogs.com/png.latex?\dpi{150}\huge&space;F=m\cdot&space;a" alt="Segunda Ley Newton" class="formula-img">
+                    <span class="formula-label">Fuerza = Masa x Aceleración</span>
+                </div>
+                <p style="font-size: 0.9em; color: #666;">
+                    Más masa ($m$) significa que es más difícil moverte (necesitas más fuerza $F$).
+                </p>
+            </div>
+
+            <div class="reto-box" id="retos">
+                <div class="reto-header">
+                    <span class="reto-icon">🛒</span>
+                    <h3>Experimento Casero: Inercia Visual</h3>
+                </div>
+                <p><strong>Materiales:</strong> Un vaso, una tarjeta rígida (naipe) y una moneda.</p>
+                <ol style="margin-left: 20px; margin-top: 10px;">
+                    <li>Pon la tarjeta sobre el vaso.</li>
+                    <li>Pon la moneda sobre la tarjeta.</li>
+                    <li>¡Dale un golpe seco y rápido a la tarjeta horizontalmente!</li>
+                </ol>
+                <p style="margin-top: 10px;"><strong>¿Qué pasó?</strong> La tarjeta se fue, pero la moneda "se quedó" por su inercia y cayó al vaso por gravedad.</p>
+            </div>
+        </div>
+
+        <h2 class="section-title">3. El Costo del Movimiento (Energía)</h2>
+        <div class="grid">
+            <div class="card">
+                <span class="experience-hook">🔋 Tu batería interna:</span>
+                <h3>Energía Cinética</h3>
+                <p>Si corres al doble de velocidad, el impacto si chocas es <strong>cuatro veces</strong> mayor. La velocidad importa más que la masa en la energía.</p>
+                
+                <div class="formula-container">
+                    <img src="https://latex.codecogs.com/png.latex?\dpi{150}\huge&space;E_k=\frac{1}{2}m\cdot&space;v^2" alt="Energía Cinética" class="formula-img">
+                    <span class="formula-label">Energía del Movimiento</span>
+                </div>
+            </div>
+            
+            <div class="card">
+                <span class="experience-hook">🏔️ Altura es Poder:</span>
+                <h3>Energía Potencial</h3>
+                <p>Cuanto más alto subes una piedra, más daño puede hacer al caer. Has "almacenado" trabajo en ella.</p>
+                <div class="formula-container">
+                    <img src="https://latex.codecogs.com/png.latex?\dpi{150}\huge&space;E_p=m\cdot&space;g\cdot&space;h" alt="Energía Potencial" class="formula-img">
+                    <span class="formula-label">Energía de la Posición</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Carlos Martínez | Aprende Física Viviéndola</p>
+    </footer>
+
+    <script>
+        // Script simple para modo oscuro
+        const btn = document.getElementById('modeBtn');
+        const body = document.body;
+        
+        // Chequear preferencia guardada
+        if(localStorage.getItem('theme') === 'dark') {
+            body.classList.add('dark-mode');
+        }
+
+        btn.addEventListener('click', () => {
+            body.classList.toggle('dark-mode');
+            localStorage.setItem('theme', body.classList.contains('dark-mode') ? 'dark' : 'light');
+        });
+    </script>
+
+  <script defer src="/assets/site-shell.js"></script>
+</body>
+</html>

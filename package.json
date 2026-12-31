@@ -1,0 +1,10 @@
+{
+  "name": "clases-carlos-martinez",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Plataforma web profesional de Tutorías de Ciencias, Guías Interactivas y Mundos Literarios — Prof. Carlos Martínez",
+  "scripts": {
+    "dev": "python3 -m http.server 8788 --directory public",
+    "deploy": "npx wrangler pages deploy public --project-name clases-carlos-martinez"
+  }
+}

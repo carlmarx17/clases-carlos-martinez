@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Odisea: Trigonometría de la Navegación | Tutorías Carlos</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        :root {
+            --azul-mar: #004d7a;
+            --azul-profundo: #002b4d;
+            --dorado: #c5a059;
+            --pergamino: #fdfaf0;
+            --texto: #1c1c1c;
+            --acento-rojo: #a63d40;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Gentium Book Plus', serif; background-color: var(--pergamino); color: var(--texto); line-height: 1.8; }
+
+        header {
+            background: var(--azul-profundo);
+            padding: 20px 0;
+            position: fixed; width: 100%; top: 0; z-index: 1000;
+            border-bottom: 4px solid var(--dorado);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+        .nav-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 0 20px; }
+        .logo { font-family: 'Cinzel', serif; color: var(--dorado); font-size: 1.4rem; text-decoration: none; font-weight: 700; letter-spacing: 1px; }
+        nav a { color: white; text-decoration: none; margin-left: 20px; font-family: 'Cinzel'; font-size: 0.85rem; transition: 0.3s; }
+        nav a:hover { color: var(--dorado); }
+
+        .hero {
+            height: 60vh;
+            background: linear-gradient(rgba(0, 43, 77, 0.7), rgba(0, 43, 77, 0.9)), 
+                        url('https://images.unsplash.com/photo-1510005485311-6677936a281a?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover; display: flex; align-items: center; justify-content: center; text-align: center; color: white;
+            border-bottom: 10px double var(--dorado);
+            padding-top: 80px;
+        }
+        .hero h1 { font-family: 'Cinzel'; font-size: 3.5rem; color: var(--dorado); text-shadow: 2px 2px 10px rgba(0,0,0,0.5); }
+        .hero p { font-size: 1.4rem; max-width: 800px; margin: 0 auto; font-style: italic; opacity: 0.9; }
+
+        section { padding: 80px 20px; max-width: 1100px; margin: 0 auto; }
+        .section-title { font-family: 'Cinzel'; text-align: center; font-size: 2.2rem; margin-bottom: 50px; color: var(--azul-profundo); border-bottom: 2px solid var(--dorado); display: inline-block; width: 100%; }
+
+        /* --- Estilo de Bloques --- */
+        .theory-card { 
+            background: white; padding: 40px; border-radius: 10px; 
+            border: 1px solid #ddd; box-shadow: 10px 10px 0 var(--dorado); 
+            margin-bottom: 50px; 
+        }
+        .theory-card h3 { font-family: 'Cinzel'; color: var(--azul-mar); margin-bottom: 20px; }
+        .math-box { background: #f8f9fa; padding: 25px; border-radius: 8px; border-left: 6px solid var(--azul-mar); margin: 25px 0; font-size: 1.2rem; overflow-x: auto; }
+
+        /* --- Simulador de Triangulación --- */
+        #simulador-trig { background: var(--azul-profundo); color: white; padding: 40px; border-radius: 20px; border: 2px solid var(--dorado); margin-bottom: 60px; }
+        .canvas-box { position: relative; width: 100%; height: 400px; background: #001524; border-radius: 10px; border: 1px solid #234; overflow: hidden; }
+        canvas { width: 100%; height: 100%; }
+        .controls { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 30px; }
+        .control-group label { display: block; margin-bottom: 10px; font-family: 'Cinzel'; color: var(--dorado); }
+        input[type="range"] { width: 100%; accent-color: var(--dorado); cursor: pointer; }
+
+        /* --- Quiz --- */
+        #quiz-section { background: white; padding: 45px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+        .quiz-option { 
+            display: block; width: 100%; padding: 18px; margin: 12px 0; 
+            border: 2px solid #eaeff2; border-radius: 10px; cursor: pointer; 
+            text-align: left; font-size: 1.1rem; transition: 0.3s; background: #fcfdfe;
+        }
+        .quiz-option:hover { background: #f0f7ff; border-color: var(--azul-mar); transform: translateX(5px); }
+        .correct { background: #e6ffed !important; border-color: #22c55e !important; color: #166534; }
+        .incorrect { background: #fff1f0 !important; border-color: #ef4444 !important; color: #991b1b; }
+
+        /* --- Contacto --- */
+        .contact-section { background: var(--azul-profundo); color: white; padding: 80px 20px; text-align: center; border-top: 5px solid var(--dorado); }
+        .whatsapp-btn {
+            display: inline-flex; align-items: center; gap: 15px; background: #25d366; color: white; 
+            padding: 18px 40px; border-radius: 50px; text-decoration: none; font-weight: bold; font-size: 1.3rem;
+            transition: 0.3s; margin-top: 25px; box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+        }
+        .whatsapp-btn:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(37, 211, 102, 0.5); }
+        .email-link { color: var(--dorado); text-decoration: none; font-size: 1.1rem; border-bottom: 1px dashed var(--dorado); }
+
+        footer { padding: 40px 0; text-align: center; background: #000; color: #777; font-size: 0.9rem; }
+
+        @media (max-width: 850px) { .hero h1 { font-size: 2.2rem; } .controls { grid-template-columns: 1fr; } }
+    </style>
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/assets/site-shell.css">
+  <meta name="site-route" content="/guias-estudio/matematicas-segundaria/trigonometria/aplicaicones-trigonometria">
+  <meta name="site-category" content="Matemáticas">
+  <meta name="site-label" content="Aplicaicones Trigonometria">
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">TRIGONO_ODISEA</a>
+            <nav>
+                <a href="#teoria">Fundamentos</a>
+                <a href="#leyes">Leyes del Triángulo</a>
+                <a href="#simulador">Laboratorio</a>
+                <a href="#quiz">Evaluación</a>
+                <a href="#contacto">Contacto</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Trigonometría de la Navegación</h1>
+            <p>"Aprende a medir la distancia a la costa y el rumbo hacia Ítaca usando la ciencia de los ángulos y los triángulos."</p>
+        </div>
+    </section>
+
+    <section id="teoria">
+        <h2 class="section-title">El Arte de la Triangulación</h2>
+        
+        <div class="theory-card">
+            <h3>1. Triangulación de Posición</h3>
+            <p>Para determinar la distancia a un punto de referencia (como el faro de una isla), Odiseo utiliza la triangulación. Si conoce la distancia entre dos puntos en su nave y mide los ángulos de observación hacia el faro, puede hallar su posición exacta.</p>
+            <div class="math-box">
+                $$\text{Relación SOH-CAH-TOA:}$$
+                $$\tan(\theta) = \frac{\text{Cateto Opuesto}}{\text{Cateto Adyacente}}$$
+            </div>
+            <p>Si la altura del mástil es conocida, midiendo el ángulo de depresión hacia un objeto en el mar, podemos calcular la distancia horizontal.</p>
+        </div>
+
+        <div class="theory-card" id="leyes">
+            <h3>2. Ley de Senos y Cosenos en el Mar</h3>
+            <p>Cuando el triángulo de navegación no es rectángulo (oblicuángulo), recurrimos a las leyes fundamentales de la trigonometría esférica aplicada al plano:</p>
+            <div class="math-box">
+                $$\frac{a}{\sin A} = \frac{b}{\sin B} = \frac{c}{\sin C}$$
+                $$a^2 = b^2 + c^2 - 2bc \cos A$$
+            </div>
+            <p>Estas herramientas permiten calcular el rumbo necesario para compensar la deriva causada por los vientos de Eolo.</p>
+        </div>
+    </section>
+
+    
+
+    <section id="simulador">
+        <h2 class="section-title">Laboratorio de Triangulación</h2>
+        <div id="simulador-trig">
+            <p style="text-align: center; margin-bottom: 20px;">Ajusta los ángulos de visión para calcular la distancia de la nave a Ítaca.</p>
+            <div class="canvas-box">
+                <canvas id="trigCanvas"></canvas>
+            </div>
+            <div class="controls">
+                <div class="control-group">
+                    <label>Ángulo de Elevación (\(\alpha\)): <span id="angVal">30</span>°</label>
+                    <input type="range" id="angSlider" min="10" max="80" step="1" value="30">
+                </div>
+                <div class="control-group">
+                    <label>Altura del Mástil (\(h\)): <span id="hVal">20</span> m</label>
+                    <input type="range" id="hSlider" min="5" max="50" step="1" value="20">
+                </div>
+            </div>
+            <div style="margin-top: 30px; padding: 25px; background: rgba(197, 160, 89, 0.1); border: 1px solid var(--dorado); border-radius: 10px;">
+                <h4 style="color: var(--dorado); margin-bottom: 15px;">Resultados de Navegación:</h4>
+                <p>Distancia Horizontal a Tierra (\(d = h / \tan \alpha\)): <span id="distRes" style="font-weight: bold; color: var(--dorado);">34.64</span> metros</p>
+                <p>Distancia Visual (Hipotenusa): <span id="hipRes">40.00</span> metros</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="quiz">
+        <h2 class="section-title">Desafío del Astrónomo</h2>
+        <div id="quiz-section">
+            <p class="question" id="quizQuestion" style="font-size: 1.3rem; margin-bottom: 25px; font-weight: bold; color: var(--azul-mar);">Si Odiseo ve la cima de un acantilado de 100m con un ángulo de elevación de 45°, ¿a qué distancia se encuentra de la base del acantilado?</p>
+            <div id="quizOptions">
+                <!-- Generado por JS -->
+            </div>
+            <p id="quizFeedback" style="margin-top: 25px; font-weight: bold; font-size: 1.1rem;"></p>
+        </div>
+    </section>
+
+    <section id="contacto" class="contact-section">
+        <h2 class="section-title" style="color: var(--dorado);">Navega con Seguridad en las Matemáticas</h2>
+        <p>¿Necesitas ayuda con trigonometría, geometría o cálculo aplicado? Estoy aquí para guiarte en tu travesía académica.</p>
+        
+        <div style="margin: 40px 0;">
+            <p style="font-size: 1.6rem; color: var(--dorado);"><strong>Carlos Martínez</strong></p>
+            <p>Tutorías Especializadas en Ciencias Exactas</p>
+            <p><i class="fas fa-envelope"></i> <a href="mailto:carlossibaja644@gmail.com" class="email-link">carlossibaja644@gmail.com</a></p>
+            <p><i class="fas fa-phone"></i> +57 310 310 6954</p>
+        </div>
+
+        <a href="https://wa.me/573103106954" target="_blank" class="whatsapp-btn">
+            <i class="fab fa-whatsapp"></i> Contactar por WhatsApp
+        </a>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Tutorías Pro - Carlos Martínez. Todos los derechos reservados.</p>
+        <p style="margin-top: 10px; font-style: italic;">"La trigonometría es el lenguaje con el que las estrellas hablan a los navegantes."</p>
+    </footer>
+
+    <script>
+        const canvas = document.getElementById('trigCanvas');
+        const ctx = canvas.getContext('2d');
+        const angSlider = document.getElementById('angSlider');
+        const hSlider = document.getElementById('hSlider');
+
+        function resize() {
+            canvas.width = canvas.parentElement.clientWidth;
+            canvas.height = canvas.parentElement.clientHeight;
+            draw();
+        }
+
+        function draw() {
+            ctx.clearRect(0,0, canvas.width, canvas.height);
+            const alpha = parseFloat(angSlider.value);
+            const h = parseFloat(hSlider.value);
+            
+            // Cálculos
+            const rad = alpha * (Math.PI / 180);
+            const dist = h / Math.tan(rad);
+            const hip = h / Math.sin(rad);
+
+            document.getElementById('angVal').innerText = alpha;
+            document.getElementById('hVal').innerText = h;
+            document.getElementById('distRes').innerText = dist.toFixed(2);
+            document.getElementById('hipRes').innerText = hip.toFixed(2);
+
+            // Dibujo Visual
+            const scale = canvas.width / (dist > 100 ? dist * 1.2 : 100);
+            const startX = 50;
+            const startY = canvas.height - 50;
+
+            // Mar (Línea base)
+            ctx.strokeStyle = "rgba(0, 77, 122, 0.5)";
+            ctx.setLineDash([5, 5]);
+            ctx.beginPath();
+            ctx.moveTo(startX, startY);
+            ctx.lineTo(startX + dist * scale, startY);
+            ctx.stroke();
+
+            // Altura (Mástil/Acantilado)
+            ctx.setLineDash([]);
+            ctx.strokeStyle = varColor('--dorado');
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.moveTo(startX + dist * scale, startY);
+            ctx.lineTo(startX + dist * scale, startY - h * scale);
+            ctx.stroke();
+
+            // Hipotenusa (Línea de visión)
+            ctx.strokeStyle = "white";
+            ctx.beginPath();
+            ctx.moveTo(startX, startY);
+            ctx.lineTo(startX + dist * scale, startY - h * scale);
+            ctx.stroke();
+
+            // Ángulo Alpha
+            ctx.fillStyle = "rgba(197, 160, 89, 0.3)";
+            ctx.beginPath();
+            ctx.moveTo(startX, startY);
+            ctx.arc(startX, startY, 40, 0, -rad, true);
+            ctx.fill();
+
+            // Iconos
+            ctx.fillStyle = "white";
+            ctx.font = "14px Arial";
+            ctx.fillText("α = " + alpha + "°", startX + 45, startY - 10);
+            ctx.fillText("h = " + h + "m", startX + dist * scale + 10, startY - h * scale / 2);
+            
+            // Nave
+            ctx.fillStyle = "#fff";
+            ctx.beginPath();
+            ctx.arc(startX, startY, 8, 0, Math.PI * 2);
+            ctx.fill();
+        }
+
+        function varColor(name) {
+            return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+        }
+
+        angSlider.addEventListener('input', draw);
+        hSlider.addEventListener('input', draw);
+        window.addEventListener('resize', resize);
+        resize();
+
+        // --- LÓGICA DEL QUIZ ---
+        const quizData = [
+            {
+                q: "Si Odiseo ve la cima de un acantilado de 100m con un ángulo de elevación de 45°, ¿a qué distancia se encuentra?",
+                o: ["50 metros", "100 metros", "141 metros", "200 metros"],
+                c: 1,
+                f: "Cuando el ángulo es de 45°, el cateto opuesto y el adyacente son iguales (tan 45° = 1)."
+            },
+            {
+                q: "¿Cuál es la función trigonométrica que relaciona el cateto adyacente y la hipotenusa?",
+                o: ["Seno", "Coseno", "Tangente", "Cotangente"],
+                c: 1,
+                f: "El Coseno es Adyacente / Hipotenusa (CAH)."
+            }
+        ];
+
+        let curQ = 0;
+
+        function loadQuiz() {
+            const data = quizData[curQ];
+            document.getElementById('quizQuestion').innerText = data.q;
+            const opts = document.getElementById('quizOptions');
+            opts.innerHTML = '';
+            
+            data.o.forEach((opt, i) => {
+                const btn = document.createElement('button');
+                btn.className = 'quiz-option';
+                btn.innerText = opt;
+                btn.onclick = () => checkQuiz(i, data.c, btn, data.f);
+                opts.appendChild(btn);
+            });
+        }
+
+        function checkQuiz(idx, correct, btn, feedback) {
+            const fb = document.getElementById('quizFeedback');
+            const btns = document.querySelectorAll('.quiz-option');
+            btns.forEach(b => b.disabled = true);
+
+            if(idx === correct) {
+                btn.classList.add('correct');
+                fb.innerText = "¡Sabiduría de Atenea! " + feedback;
+                fb.style.color = "#22c55e";
+            } else {
+                btn.classList.add('incorrect');
+                btns[correct].classList.add('correct');
+                fb.innerText = "Poseidón te ha confundido. " + feedback;
+                fb.style.color = "#ef4444";
+            }
+            
+            setTimeout(() => {
+                curQ = (curQ + 1) % quizData.length;
+                fb.innerText = '';
+                loadQuiz();
+            }, 5000);
+        }
+
+        loadQuiz();
+    </script>
+
+  <script defer src="/assets/site-shell.js"></script>
+</body>
+</html>

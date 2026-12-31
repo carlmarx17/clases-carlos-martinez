@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Operaciones Básicas - Aprende Matemáticas Divirtiéndote</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --color-primary: #4361ee;
+            --color-secondary: #3a0ca3;
+            --color-accent: #7209b7;
+            --color-light: #f8f9fa;
+            --color-dark: #212529;
+            --color-success: #4cc9f0;
+            --color-warning: #f72585;
+            --color-positive: #38b000;
+            --color-negative: #e63946;
+            --border-radius: 12px;
+            --box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--color-light);
+            color: var(--color-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,255,255,0.1)"/></svg>');
+            background-size: cover;
+        }
+
+        .header h1 {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            position: relative;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .header p {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .header .math-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        /* Navigation */
+        .nav {
+            background-color: white;
+            box-shadow: var(--box-shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--color-primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--color-dark);
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--color-primary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--color-primary);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 60px 0;
+        }
+
+        .section {
+            margin-bottom: 80px;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            margin-bottom: 30px;
+            color: var(--color-secondary);
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, var(--color-primary), var(--color-accent));
+            border-radius: 2px;
+        }
+
+        .card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 30px;
+            margin-bottom: 30px;
+            transition: var(--transition);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--color-primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card h3 i {
+            color: var(--color-accent);
+        }
+
+        /* Operation Cards */
+        .operation-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+
+        .operation-card {
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 30px;
+            text-align: center;
+            transition: var(--transition);
+            border-top: 5px solid var(--color-primary);
+        }
+
+        .operation-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .operation-icon {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            color: var(--color-primary);
+        }
+
+        .operation-card h4 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--color-secondary);
+        }
+
+        .rules-list {
+            text-align: left;
+            margin: 20px 0;
+        }
+
+        .rules-list li {
+            margin-bottom: 10px;
+            padding-left: 10px;
+        }
+
+        /* Interactive Calculator */
+        .calculator {
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 30px;
+            margin: 40px 0;
+        }
+
+        .calculator-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .calculator-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .calculator-inputs {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .input-group label {
+            font-weight: 600;
+            color: var(--color-secondary);
+        }
+
+        .input-group input, .input-group select {
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .input-group input:focus, .input-group select:focus {
+            outline: none;
+            border-color: var(--color-primary);
+        }
+
+        .calculate-btn {
+            padding: 15px 25px;
+            background-color: var(--color-primary);
+            color: white;
+            border: none;
+            border-radius: var(--border-radius);
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 10px;
+        }
+
+        .calculate-btn:hover {
+            background-color: var(--color-secondary);
+            transform: translateY(-3px);
+        }
+
+        .calculator-result {
+            background: rgba(67, 97, 238, 0.1);
+            border-radius: var(--border-radius);
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .result-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--color-primary);
+            text-align: center;
+            margin: 10px 0;
+        }
+
+        .result-explanation {
+            font-style: italic;
+            color: var(--color-dark);
+            text-align: center;
+        }
+
+        /* Practice Section */
+        .practice-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .practice-card {
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 25px;
+            transition: var(--transition);
+            border-top: 5px solid var(--color-primary);
+        }
+
+        .practice-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .practice-card h4 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: var(--color-secondary);
+        }
+
+        .check-btn {
+            padding: 10px 20px;
+            background-color: var(--color-success);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 15px;
+        }
+
+        .check-btn:hover {
+            background-color: #2a9dcc;
+        }
+
+        .result-message {
+            margin-top: 15px;
+            padding: 10px;
+            border-radius: var(--border-radius);
+            display: none;
+        }
+
+        .result-message.correct {
+            background-color: rgba(56, 176, 0, 0.2);
+            color: var(--color-positive);
+            display: block;
+        }
+
+        .result-message.incorrect {
+            background-color: rgba(230, 57, 70, 0.2);
+            color: var(--color-negative);
+            display: block;
+        }
+
+        /* Visual Examples */
+        .visual-examples {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .visual-item {
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 25px;
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .visual-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .visual-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: var(--color-primary);
+        }
+
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, var(--color-secondary) 0%, var(--color-dark) 100%);
+            color: white;
+            padding: 60px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-section h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background-color: var(--color-accent);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: white;
+            padding-left: 5px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.5rem;
+            }
+            
+            .nav-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/assets/site-shell.css">
+  <meta name="site-route" content="/guias-estudio/matematicas-segundaria/aritmetica/operaciones">
+  <meta name="site-category" content="Matemáticas">
+  <meta name="site-label" content="Operaciones">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <span class="math-icon">🧮</span>
+            <h1>Operaciones Básicas</h1>
+            <p>Aprende a sumar, restar, multiplicar y dividir números enteros de forma fácil y divertida</p>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="container nav-container">
+            <a href="/" class="logo">
+                <i class="fas fa-calculator"></i>
+                Matemáticas Jóvenes
+            </a>
+            <div class="nav-links">
+                <a href="#suma">Suma</a>
+                <a href="#resta">Resta</a>
+                <a href="#multiplicacion">Multiplicación</a>
+                <a href="#division">División</a>
+                <a href="#practica">Práctica</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Introducción -->
+            <section class="section">
+                <h2 class="section-title">Las Cuatro Operaciones Fundamentales</h2>
+                <div class="card">
+                    <h3><i class="fas fa-lightbulb"></i> ¿Qué son las operaciones básicas?</h3>
+                    <p>Las operaciones básicas son los cimientos de las matemáticas. Son herramientas que nos permiten combinar números para obtener resultados nuevos. Dominarlas es esencial para resolver problemas matemáticos más complejos.</p>
+                    
+                    <div class="operation-cards">
+                        <div class="operation-card">
+                            <div class="operation-icon">➕</div>
+                            <h4>Suma</h4>
+                            <p>Combinar cantidades para obtener un total</p>
+                        </div>
+                        <div class="operation-card">
+                            <div class="operation-icon">➖</div>
+                            <h4>Resta</h4>
+                            <p>Encontrar la diferencia entre dos cantidades</p>
+                        </div>
+                        <div class="operation-card">
+                            <div class="operation-icon">✖️</div>
+                            <h4>Multiplicación</h4>
+                            <p>Suma repetida de un mismo número</p>
+                        </div>
+                        <div class="operation-card">
+                            <div class="operation-icon">➗</div>
+                            <h4>División</h4>
+                            <p>Repartir en partes iguales</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Suma -->
+            <section id="suma" class="section">
+                <h2 class="section-title">Suma de Números Enteros</h2>
+                
+                <div class="card">
+                    <h3><i class="fas fa-plus-circle"></i> Reglas de la Suma</h3>
+                    <div class="rules-list">
+                        <ul>
+                            <li><strong>Mismo signo:</strong> Se suman los valores y se conserva el signo</li>
+                            <li><strong>Signos diferentes:</strong> Se restan los valores y se conserva el signo del número con mayor valor absoluto</li>
+                            <li><strong>Elemento neutro:</strong> Cualquier número sumado con cero da el mismo número</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="calculator">
+                    <h3>Calculadora de Suma</h3>
+                    <div class="calculator-grid">
+                        <div class="calculator-inputs">
+                            <div class="input-group">
+                                <label for="sum-num1">Primer número:</label>
+                                <input type="number" id="sum-num1" value="5">
+                            </div>
+                            <div class="input-group">
+                                <label for="sum-num2">Segundo número:</label>
+                                <input type="number" id="sum-num2" value="3">
+                            </div>
+                            <button class="calculate-btn" onclick="calculateSum()">
+                                <i class="fas fa-calculator"></i> Calcular Suma
+                            </button>
+                        </div>
+                        <div class="calculator-result">
+                            <h4>Resultado:</h4>
+                            <div class="result-value" id="sum-result">8</div>
+                            <div class="result-explanation" id="sum-explanation">5 + 3 = 8</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3><i class="fas fa-book-open"></i> Ejemplos Prácticos</h3>
+                    <div class="visual-examples">
+                        <div class="visual-item">
+                            <div class="visual-icon"><i class="fas fa-coins"></i></div>
+                            <h4>Dinero</h4>
+                            <p>Si tienes $5 y ganas $3 más, ahora tienes $8</p>
+                        </div>
+                        <div class="visual-item">
+                            <div class="visual-icon"><i class="fas fa-arrow-up"></i></div>
+                            <h4>Temperatura</h4>
+                            <p>Si la temperatura sube 3°C desde 5°C, ahora es 8°C</p>
+                        </div>
+                        <div class="visual-item">
+                            <div class="visual-icon"><i class="fas fa-building"></i></div>
+                            <h4>Edificios</h4>
+                            <p>Si subes 3 pisos desde el piso 5, llegas al piso 8</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Resta -->
+            <section id="resta" class="section">
+                <h2 class="section-title">Resta de Números Enteros</h2>
+                
+                <div class="card">
+                    <h3><i class="fas fa-minus-circle"></i> Reglas de la Resta</h3>
+                    <div class="rules-list">
+                        <ul>
+                            <li>Para restar un número, sumamos su opuesto: a - b = a + (-b)</li>
+                            <li>Restar un número positivo es igual que sumar un negativo</li>
+                            <li>Restar un número negativo es igual que sumar un positivo</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="calculator">
+                    <h3>Calculadora de Resta</h3>
+                    <div class="calculator-grid">
+                        <div class="calculator-inputs">
+                            <div class="input-group">
+                                <label for="sub-num1">Primer número (minuendo):</label>
+                                <input type="number" id="sub-num1" value="8">
+                            </div>
+                            <div class="input-group">
+                                <label for="sub-num2">Segundo número (sustraendo):</label>
+                                <input type="number" id="sub-num2" value="3">
+                            </div>
+                            <button class="calculate-btn" onclick="calculateSubtraction()">
+                                <i class="fas fa-calculator"></i> Calcular Resta
+                            </button>
+                        </div>
+                        <div class="calculator-result">
+                            <h4>Resultado:</h4>
+                            <div class="result-value" id="sub-result">5</div>
+                            <div class="result-explanation" id="sub-explanation">8 - 3 = 5</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Multiplicación -->
+            <section id="multiplicacion" class="section">
+                <h2 class="section-title">Multiplicación de Números Enteros</h2>
+                
+                <div class="card">
+                    <h3><i class="fas fa-times-circle"></i> Regla de Signos</h3>
+                    <div class="rules-list">
+                        <ul>
+                            <li>(+) × (+) = +</li>
+                            <li>(+) × (-) = -</li>
+                            <li>(-) × (+) = -</li>
+                            <li>(-) × (-) = +</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="calculator">
+                    <h3>Calculadora de Multiplicación</h3>
+                    <div class="calculator-grid">
+                        <div class="calculator-inputs">
+                            <div class="input-group">
+                                <label for="mult-num1">Primer factor:</label>
+                                <input type="number" id="mult-num1" value="4">
+                            </div>
+                            <div class="input-group">
+                                <label for="mult-num2">Segundo factor:</label>
+                                <input type="number" id="mult-num2" value="3">
+                            </div>
+                            <button class="calculate-btn" onclick="calculateMultiplication()">
+                                <i class="fas fa-calculator"></i> Calcular Multiplicación
+                            </button>
+                        </div>
+                        <div class="calculator-result">
+                            <h4>Resultado:</h4>
+                            <div class="result-value" id="mult-result">12</div>
+                            <div class="result-explanation" id="mult-explanation">4 × 3 = 12</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- División -->
+            <section id="division" class="section">
+                <h2 class="section-title">División de Números Enteros</h2>
+                
+                <div class="card">
+                    <h3><i class="fas fa-divide"></i> Reglas de la División</h3>
+                    <div class="rules-list">
+                        <ul>
+                            <li>Sigue la misma regla de signos que la multiplicación</li>
+                            <li>No se puede dividir entre cero</li>
+                            <li>El resultado de dividir dos números enteros puede no ser un número entero</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="calculator">
+                    <h3>Calculadora de División</h3>
+                    <div class="calculator-grid">
+                        <div class="calculator-inputs">
+                            <div class="input-group">
+                                <label for="div-num1">Dividendo:</label>
+                                <input type="number" id="div-num1" value="12">
+                            </div>
+                            <div class="input-group">
+                                <label for="div-num2">Divisor:</label>
+                                <input type="number" id="div-num2" value="3">
+                            </div>
+                            <button class="calculate-btn" onclick="calculateDivision()">
+                                <i class="fas fa-calculator"></i> Calcular División
+                            </button>
+                        </div>
+                        <div class="calculator-result">
+                            <h4>Resultado:</h4>
+                            <div class="result-value" id="div-result">4</div>
+                            <div class="result-explanation" id="div-explanation">12 ÷ 3 = 4</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Práctica -->
+            <section id="practica" class="section">
+                <h2 class="section-title">¡Pon a Prueba tus Conocimientos!</h2>
+                
+                <div class="practice-container">
+                    <div class="practice-card">
+                        <h4><i class="fas fa-plus"></i> Problema de Suma</h4>
+                        <p>Un buzo está a 5 metros bajo el mar y sube 3 metros. ¿A qué profundidad queda?</p>
+                        <input type="number" id="practice-sum" placeholder="Tu respuesta">
+                        <button class="check-btn" onclick="checkPracticeSum()">
+                            <i class="fas fa-check"></i> Comprobar
+                        </button>
+                        <div id="sum-practice-result" class="result-message"></div>
+                    </div>
+                    
+                    <div class="practice-card">
+                        <h4><i class="fas fa-minus"></i> Problema de Resta</h4>
+                        <p>La temperatura era de 8°C y bajó 12°C. ¿Cuál es la nueva temperatura?</p>
+                        <input type="number" id="practice-sub" placeholder="Tu respuesta">
+                        <button class="check-btn" onclick="checkPracticeSub()">
+                            <i class="fas fa-check"></i> Comprobar
+                        </button>
+                        <div id="sub-practice-result" class="result-message"></div>
+                    </div>
+                    
+                    <div class="practice-card">
+                        <h4><i class="fas fa-times"></i> Problema de Multiplicación</h4>
+                        <p>Si pierdo $5 cada día durante 3 días, ¿cuánto dinero he perdido en total?</p>
+                        <input type="number" id="practice-mult" placeholder="Tu respuesta">
+                        <button class="check-btn" onclick="checkPracticeMult()">
+                            <i class="fas fa-check"></i> Comprobar
+                        </button>
+                        <div id="mult-practice-result" class="result-message"></div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3><i class="fas fa-trophy"></i> ¿Listo para el siguiente nivel?</h3>
+                    <p>Ahora que dominas las operaciones básicas, puedes explorar otros temas matemáticos:</p>
+                    <div style="display: flex; gap: 15px; margin-top: 20px; flex-wrap: wrap;">
+                        <button class="calculate-btn" onclick="window.location.href='numeros-enteros.html'">
+                            <i class="fas fa-backward"></i> Números Enteros
+                        </button>
+                        <button class="calculate-btn" onclick="window.location.href='fracciones.html'">
+                            <i class="fas fa-forward"></i> Fracciones
+                        </button>
+                        <button class="calculate-btn" onclick="window.location.href='algebra.html'">
+                            <i class="fas fa-forward"></i> Álgebra Básica
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Matemáticas Jóvenes</h3>
+                    <p>Aprende matemáticas de forma divertida y accesible. Diseñado especialmente para estudiantes que quieren dominar los conceptos matemáticos fundamentales.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Enlaces Rápidos</h3>
+                    <ul class="footer-links">
+                        <li><a href="/">Inicio</a></li>
+                        <li><a href="numeros-enteros.html">Números Enteros</a></li>
+                        <li><a href="operaciones-basicas.html">Operaciones Básicas</a></li>
+                        <li><a href="fracciones.html">Fracciones</a></li>
+                        <li><a href="ejercicios.html">Ejercicios</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Contacto</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-envelope"></i> info@matematicasjovenes.com</li>
+                        <li><i class="fas fa-phone"></i> +57 310 310 6954</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Medellín, Colombia</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2023 Matemáticas Jóvenes. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Calculadora de Suma
+        function calculateSum() {
+            const num1 = parseInt(document.getElementById('sum-num1').value) || 0;
+            const num2 = parseInt(document.getElementById('sum-num2').value) || 0;
+            const result = num1 + num2;
+            
+            document.getElementById('sum-result').textContent = result;
+            document.getElementById('sum-explanation').textContent = `${num1} + ${num2} = ${result}`;
+        }
+
+        // Calculadora de Resta
+        function calculateSubtraction() {
+            const num1 = parseInt(document.getElementById('sub-num1').value) || 0;
+            const num2 = parseInt(document.getElementById('sub-num2').value) || 0;
+            const result = num1 - num2;
+            
+            document.getElementById('sub-result').textContent = result;
+            document.getElementById('sub-explanation').textContent = `${num1} - ${num2} = ${result}`;
+        }
+
+        // Calculadora de Multiplicación
+        function calculateMultiplication() {
+            const num1 = parseInt(document.getElementById('mult-num1').value) || 0;
+            const num2 = parseInt(document.getElementById('mult-num2').value) || 0;
+            const result = num1 * num2;
+            
+            document.getElementById('mult-result').textContent = result;
+            document.getElementById('mult-explanation').textContent = `${num1} × ${num2} = ${result}`;
+        }
+
+        // Calculadora de División
+        function calculateDivision() {
+            const num1 = parseInt(document.getElementById('div-num1').value) || 0;
+            const num2 = parseInt(document.getElementById('div-num2').value) || 1;
+            
+            if (num2 === 0) {
+                document.getElementById('div-result').textContent = "Error";
+                document.getElementById('div-explanation').textContent = "No se puede dividir entre cero";
+                return;
+            }
+            
+            const result = num1 / num2;
+            document.getElementById('div-result').textContent = result;
+            document.getElementById('div-explanation').textContent = `${num1} ÷ ${num2} = ${result}`;
+        }
+
+        // Verificar prácticas
+        function checkPracticeSum() {
+            const answer = parseInt(document.getElementById('practice-sum').value);
+            const resultDiv = document.getElementById('sum-practice-result');
+            
+            if (answer === -2) {
+                resultDiv.textContent = "¡Correcto! -5 + 3 = -2 metros";
+                resultDiv.className = "result-message correct";
+            } else {
+                resultDiv.textContent = "Incorrecto. Recuerda: -5 + 3 = -2";
+                resultDiv.className = "result-message incorrect";
+            }
+        }
+
+        function checkPracticeSub() {
+            const answer = parseInt(document.getElementById('practice-sub').value);
+            const resultDiv = document.getElementById('sub-practice-result');
+            
+            if (answer === -4) {
+                resultDiv.textContent = "¡Correcto! 8 - 12 = -4°C";
+                resultDiv.className = "result-message correct";
+            } else {
+                resultDiv.textContent = "Incorrecto. Recuerda: 8 - 12 = -4";
+                resultDiv.className = "result-message incorrect";
+            }
+        }
+
+        function checkPracticeMult() {
+            const answer = parseInt(document.getElementById('practice-mult').value);
+            const resultDiv = document.getElementById('mult-practice-result');
+            
+            if (answer === -15) {
+                resultDiv.textContent = "¡Correcto! -5 × 3 = -15 dólares";
+                resultDiv.className = "result-message correct";
+            } else {
+                resultDiv.textContent = "Incorrecto. Recuerda: -5 × 3 = -15";
+                resultDiv.className = "result-message incorrect";
+            }
+        }
+
+        // Inicializar las calculadoras
+        document.addEventListener('DOMContentLoaded', function() {
+            calculateSum();
+            calculateSubtraction();
+            calculateMultiplication();
+            calculateDivision();
+            
+            // Smooth scrolling para los enlaces de navegación
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+        });
+    </script>
+
+  <script defer src="/assets/site-shell.js"></script>
+</body>
+</html>

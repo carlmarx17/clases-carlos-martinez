@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mundo Mecánica · Solucionario Interactivo</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- MathJax para ecuaciones elegantes -->
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true
+            },
+            svg: { fontCache: 'global' }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <!-- Fuentes -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        body { font-family: 'Outfit', sans-serif; background-color: #f9fafb; }
+        .font-mono-custom { font-family: 'Fira Code', monospace; }
+        
+        .card-solucion {
+            background: white;
+            border-radius: 1.5rem;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.02);
+            border: 1px solid #f1f5f9;
+            transition: all 0.2s;
+        }
+        .card-solucion:hover {
+            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.1);
+            border-color: #cbd5e1;
+        }
+        
+        /* Sliders personalizados */
+        input[type=range] {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 6px;
+            background: #e2e8f0;
+            border-radius: 3px;
+            outline: none;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 20px;
+            height: 20px;
+            background: #3b82f6;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 0 8px #3b82f680;
+            border: 2px solid white;
+            margin-top: -7px;
+            transition: transform 0.1s;
+        }
+        input[type=range]::-webkit-slider-thumb:hover { transform: scale(1.2); }
+        
+        /* Scrollbar fina */
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #64748b; }
+        
+        /* Animación */
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+        .animate-fade-in { animation: fadeIn 0.3s ease-out; }
+    </style>
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/assets/site-shell.css">
+  <meta name="site-route" content="/guias-estudio/fisica-segundaria/mecanica/trabajo-y-energia/problemas-resueltos">
+  <meta name="site-category" content="Física">
+  <meta name="site-label" content="Problemas Resueltos">
+</head>
+<body class="text-slate-800 antialiased">
+
+    <!-- Navbar -->
+    <nav class="bg-white/80 backdrop-blur-md border-b border-slate-200 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <div class="bg-blue-600 p-2 rounded-lg text-white shadow-md shadow-blue-200">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                    </svg>
+                </div>
+                <span class="font-bold text-xl tracking-tight">Mundo <span class="text-blue-600">Mecánica</span></span>
+            </div>
+            <div class="hidden md:flex gap-2 bg-slate-100 p-1 rounded-full text-sm font-semibold" id="filter-container"></div>
+            <button id="mobile-menu-btn" class="md:hidden p-2 text-slate-600 hover:bg-slate-100 rounded-lg">☰</button>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden border-t border-slate-100 bg-white p-4 flex-col gap-2"></div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-4 py-8">
+        
+        <!-- Cabecera -->
+        <div class="mb-10 text-center md:text-left">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-slate-900 mb-3 tracking-tight">Solucionario de <span class="text-blue-600">Mecánica</span></h1>
+            <p class="text-lg text-slate-500 max-w-2xl">34 problemas resueltos paso a paso con ecuaciones formateadas en $\LaTeX$. Ajusta los parámetros y observa cómo cambia la solución.</p>
+        </div>
+
+        <!-- Grid de tarjetas -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5" id="grid-content"></div>
+        <div class="h-16"></div>
+    </main>
+
+    <!-- MODAL DE SOLUCIÓN DETALLADA -->
+    <div id="solucion-modal" class="fixed inset-0 z-50 hidden opacity-0 transition-opacity duration-300 bg-slate-900/80 backdrop-blur-sm">
+        <div class="absolute inset-2 md:inset-6 lg:inset-10 bg-white rounded-3xl shadow-2xl flex flex-col overflow-hidden transform scale-95 transition-all duration-300" id="modal-panel">
+            
+            <!-- Cabecera modal -->
+            <div class="h-16 border-b border-slate-200 bg-white flex items-center justify-between px-6 shrink-0">
+                <div class="flex items-center gap-3">
+                    <span id="modal-id-badge" class="bg-blue-100 text-blue-700 px-3 py-1 rounded-lg text-sm font-mono-custom font-bold">#00</span>
+                    <h3 id="modal-title" class="font-bold text-slate-800 text-lg truncate">Título del problema</h3>
+                </div>
+                <button onclick="cerrarModal()" class="text-slate-400 hover:text-red-600 hover:bg-red-50 p-2 px-4 rounded-lg transition flex items-center gap-1">
+                    <span>CERRAR</span>
+                    <span class="text-xl">×</span>
+                </button>
+            </div>
+
+            <!-- Contenido del modal: dos columnas -->
+            <div class="flex-1 flex flex-col lg:flex-row overflow-hidden bg-slate-50">
+                <!-- Panel izquierdo: enunciado y controles -->
+                <div class="w-full lg:w-[380px] xl:w-[420px] bg-white border-r border-slate-200 flex flex-col shrink-0 overflow-y-auto p-6 gap-6">
+                    <div>
+                        <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2 flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span> ENUNCIADO</h4>
+                        <p id="modal-text" class="text-sm text-slate-600 leading-relaxed border-l-2 border-slate-200 pl-4 py-1 italic"></p>
+                    </div>
+                    <div>
+                        <h4 class="text-xs font-bold text-blue-600 uppercase tracking-wider mb-4 flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-blue-500 animate-pulse"></span> VARIABLES INTERACTIVAS</h4>
+                        <div id="controls-list" class="space-y-5"></div>
+                        <p class="text-[10px] text-slate-400 mt-4 text-center italic">Ajusta los deslizadores y la solución se actualiza al instante.</p>
+                    </div>
+                </div>
+
+                <!-- Panel derecho: solución detallada -->
+                <div class="flex-1 p-6 lg:p-8 overflow-y-auto bg-slate-50">
+                    <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+                        <h4 class="text-sm font-bold text-blue-600 mb-4 flex items-center gap-2 uppercase tracking-wider">
+                            <span class="text-lg">📘</span> PROCEDIMIENTO DETALLADO
+                        </h4>
+                        <div id="solution-steps" class="font-mono-custom text-sm text-slate-700 space-y-3 leading-relaxed [&_.math]:text-blue-800"></div>
+                    </div>
+                    
+                    <!-- Tarjetas de resultado (valores numéricos) -->
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 mt-6" id="results-grid"></div>
+                    
+                    <div class="mt-6 text-xs text-slate-400 italic border-t border-slate-200 pt-4">
+                        *Las ecuaciones se renderizan con MathJax. Si alguna no se ve correctamente, recarga la página.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            "use strict";
+
+            // ------------------------------------------------------------
+            // CONFIGURACIÓN GLOBAL
+            // ------------------------------------------------------------
+            const G = 9.8;  // gravedad
+
+            // ------------------------------------------------------------
+            // BASE DE DATOS DE PROBLEMAS (34 problemas)
+            // ------------------------------------------------------------
+            const problems = [
+                { id: 1, cat: "Trabajo", title: "Caída de Barra", text: "1. ¿Cuánto trabajo realiza la fuerza gravitacional cuando una barra de hierro de 265 kg cae 2.8 m?", type: "work_gravity", params: { m: 265, d: 2.8 } },
+                { id: 2, cat: "Trabajo", title: "Bombero en Escalera", text: "2. Un bombero de 65.0 kg asciende un tramo de escaleras de 20 m de alto. ¿Cuánto trabajo se requiere?", type: "work_lift", params: { m: 65, h: 20 } },
+                { id: 3, cat: "Trabajo", title: "Caja en Suelo", text: "3. Una caja de 1300 N yace sobre el suelo. ¿Cuánto trabajo se requiere para moverla a rapidez constante a) 4 m a lo largo del suelo contra una fuerza de fricción de 230 N, y b) 4.0 m verticalmente?", type: "work_box_hybrid", params: { w: 1300, d: 4, fr: 230 } },
+                { id: 4, cat: "Trabajo", title: "Mudanza Horizontal", text: "4. ¿Cuánto trabajo realizaron los empleados de mudanzas (horizontalmente) al empujar una caja de 160 kg por 1073 m a través de un suelo rugoso sin aceleración, si el coeficiente efectivo de fricción fue de 0.50?", type: "work_friction_mu", params: { m: 160, d: 1073, mu: 0.5 } },
+                { id: 5, cat: "Cinética", title: "Aceleración de Caja", text: "5. Una caja de 5.0 kg de masa es acelera desde el reposo mediante una fuerza a una tasa de 2.0 m/s² durante 7.0 s. Encuentre el trabajo neto realizado sobre la caja.", type: "work_kinematics", params: { m: 5, a: 2, t: 7 } },
+                { id: 6, cat: "Trabajo", title: "Apilando Libros", text: "6. Ocho libros, cada uno de 4.3 cm de grueso y 1.7 kg de masa, yacen planos sobre una mesa. ¿Cuánto trabajo se requiere para apilarlos uno sobre otro?", type: "work_stacking", params: { n: 8, th_cm: 4.3, m: 1.7 } },
+                { id: 7, cat: "Plano Inclinado", title: "Piano Deslizante", text: "7. Un piano de 330 kg se desliza 3.6 m hacia abajo de un plano inclinado de 28° y un hombre que empuja sobre él, paralelo al plano, evita que acelere. El coeficiente efectivo de fricción cinética es 0.40. Calcule: a) fuerza hombre b) trabajo hombre c) trabajo fricción d) trabajo gravedad e) trabajo neto.", type: "incline_piano", params: { m: 330, d: 3.6, ang: 28, mu: 0.4 } },
+                { id: 8, cat: "Cinética", title: "Molécula de Oxígeno", text: "8. A temperatura ambiente, una molécula de oxígeno, con masa de $5.31\\times 10^{-26}$ kg, generalmente tiene una energía cinética aproximada de $6.21\\times 10^{-21}$ J. ¿Qué tan rápido se mueve la molécula?", type: "ke_velocity", params: { m_base: 5.31, m_exp: -26, ke_base: 6.21, ke_exp: -21 } },
+                { id: 9, cat: "Cinética", title: "Proporciones Energía", text: "9. a) Si la energia cinética de una flecha se duplica, ¿en qué factor aumenta su rapidez? b) Si su rapidez se duplica, ¿en qué factor aumenta su energía cinética?", type: "ke_scaling", params: { factor_ke: 2, factor_v: 2 } },
+                { id: 10, cat: "Cinética", title: "Detener Electrón", text: "10. ¿Cuánto trabajo se requiere para detener un electrón que se mueve con una rapidez de $1.90\\times 10^6$ m/s? (masa electrón $9.11\\times 10^{-31}$ kg)", type: "work_stop_particle", params: { m_base: 9.11, m_exp: -31, v_base: 1.9, v_exp: 6 } },
+                { id: 11, cat: "Cinética", title: "Frenar Automóvil", text: "11. ¿Cuánto trabajo se debe efectuar para detener un automóvil de 1250 kg que viaja a 105 km/h?", type: "work_stop_car", params: { m: 1250, v_kmh: 105 } },
+                { id: 12, cat: "Cinética", title: "Disparo de Flecha", text: "12. Una flecha de 88 g se dispara desde un arco cuya cuerda ejerce una fuerza promedio de 110 N sobre la flecha a lo largo de una distancia de 78 cm. ¿Cuál es la rapidez de la flecha cuando deja el arco?", type: "force_dist_vel", params: { m_g: 88, f: 110, d_cm: 78 } },
+                { id: 13, cat: "Cinética", title: "Atrapar Béisbol", text: "13. Una bola de béisbol de 140 g, que va a 32 m/s, se mueve 25 cm hacia atrás el guante de un jardinero cuando éste la atrapa. ¿Cuál es la fuerza promedio ejercida por la bola sobre el guante?", type: "stop_force_avg", params: { m_g: 140, v: 32, d_cm: 25 } },
+                { id: 14, cat: "Cinética", title: "Distancia Frenado", text: "14. Si la rapidez de un automóvil aumenta en un 50%, ¿en qué factor aumentará su distancia mínima de frenado, suponiendo que todas las demás condiciones son iguales? Ignore el tiempo de reacción.", type: "braking_ratio", params: { pct: 50 } },
+                { id: 15, cat: "Energía", title: "Piedra Lanza", text: "15. ¿A qué altura llegará una piedra de 1.85 kg si alguien que realiza 80 J de trabajo sobre ella la lanza en línea recta hacia arriba? Ignore la resistencia del aire.", type: "work_to_height", params: { m: 1.85, w: 80 } },
+                { id: 16, cat: "Energía", title: "Gota de Lluvia", text: "16. Una gota de lluvia de 0.05 mg cae con velocidad constante de 4 m/s. ¿Cuál es su energía cinética? Si cayera desde 500 m sin resistencia, ¿qué rapidez tendría al llegar al suelo?", type: "raindrop", params: { m_mg: 0.05, v_const: 4, h: 500 } },
+                { id: 17, cat: "Energía", title: "Carga Acelerada", text: "17. Una carga de 285 kg se eleva 22.0 m verticalmente con una aceleración equivalente al 16% de g mediante un solo cable. Determine: a) tensión b) trabajo neto c) trabajo cable d) trabajo gravedad e) rapidez final.", type: "lift_accel", params: { m: 285, h: 22, a_pct: 16 } },
+                { id: 18, cat: "Resortes", title: "Auto vs Resorte", text: "18. Un automóvil de 1200 kg que rueda sobre una superficie horizontal tiene rapidez 65 km/h cuando golpea un resorte horizontal y llega al reposo en una distancia de 2.2 m. ¿Cuál es la constante del resorte?", type: "spring_car", params: { m: 1200, v: 65, x: 2.2 } },
+                { id: 19, cat: "Energía", title: "Libro y Altura", text: "19. Una persona de 1.60 m de alto sube un libro de 2.10 kg desde el suelo hasta 2.20 m sobre éste. ¿Cuál es la energía potencial del libro en relación con a) el suelo, y b) la parte superior de la cabeza de la persona?", type: "pe_relative", params: { h_p: 1.6, m: 2.1, h_f: 2.2 } },
+                { id: 20, cat: "Energía", title: "Excursionista", text: "20. Un excursionista de 55 kg parte a una altura de 1600 m y asciende a la cima de un pico de 3300 m. a) ¿Cuál es el cambio en la energía potencial? b) ¿Trabajo mínimo requerido?", type: "pe_change", params: { m: 55, h1: 1600, h2: 3300 } },
+                { id: 21, cat: "Resortes", title: "Ley de Hooke", text: "21. Un resorte con $k=53$ N/m cuelga verticalmente junto a una regla (marca 15 cm). Si se une una masa de 2.5 kg, ¿dónde se alineará el extremo del resorte?", type: "spring_stretch", params: { k: 53, m: 2.5, mark: 15 } },
+                { id: 22, cat: "Conservación", title: "Esquiador Novato", text: "22. Un esquiador novato, que parte desde el reposo, se desliza hacia abajo por un plano inclinado de 35.0° que no tiene fricción y cuya altura vertical es de 185 m. ¿Cuál es su rapidez cuando alcanza el fondo?", type: "cons_slope", params: { h: 185, ang: 35 } },
+                { id: 23, cat: "Conservación", title: "Trineo Inclinado", text: "23. A un trineo se le da un empujón hacia arriba de un plano inclinado de 28.0° sin fricción. Alcanza una altura vertical máxima de 1.35 m. ¿Cuál fue su rapidez inicial?", type: "cons_height_vel", params: { h: 1.35 } },
+                { id: 24, cat: "Cinética", title: "Proyectil Ángulo", text: "24. Una bola de 0.40 kg se lanza con una rapidez de 12 m/s en un ángulo de 33°. a) Rapidez en punto más alto, b) Altura máxima.", type: "projectile_peak", params: { m: 0.4, v: 12, ang: 33 } },
+                { id: 25, cat: "Potencia", title: "Ciclista Colina", text: "25. Un ciclista intenta ascender una colina de 7.8° cuya altura vertical es de 150 m. Masa total 75 kg. a) Trabajo contra gravedad. b) Si cada rev mueve 5.1 m, calcule fuerza promedio en pedales (diámetro 36 cm).", type: "cyclist_hill", params: { m: 75, h: 150, ang: 7.8, rev_m: 5.1 } },
+                { id: 26, cat: "Resortes", title: "Resorte Fricción A", text: "26. Un bloque de 0.620 kg unido a resorte ($k=180$ N/m). Se comprime 5.0 cm, se libera, llega a 2.3 cm del otro lado. Hallar coeficiente fricción.", type: "spring_fric_mu", params: { m: 0.62, k: 180, x1: 5, x2: 2.3 } },
+                { id: 27, cat: "Resortes", title: "Resorte Fricción B", text: "27. Bloque 280 g, $\mu=0.30$. Fuerza $F=22$ N comprime 18 cm el resorte. Se libera. ¿A qué distancia se estirará más allá del equilibrio?", type: "spring_fric_x", params: { m_g: 280, mu: 0.3, f: 22, x_cm: 18 } },
+                { id: 28, cat: "Conservación", title: "Rebote Bola", text: "28. Una bola se suelta desde 2.0 m y rebota hasta 1.5 m. a) Fracción energía perdida. b) Rapidez rebote.", type: "bounce_loss", params: { h1: 2, h2: 1.5 } },
+                { id: 29, cat: "Trabajo", title: "Caja Dos Etapas", text: "29. Una caja de 110 kg, parte del reposo, fuerza 350 N. 15 m liso, luego 15 m rugoso ($\mu=0.30$). ¿Rapidez final?", type: "two_stage_box", params: { m: 110, f: 350, d: 15, mu: 0.3 } },
+                { id: 30, cat: "Energía", title: "Sonda Espacial", text: "30. Sonda 500 kg, empuje 2000 N por 2 km. Rapidez inicial 100 m/s. Convierte KE en PE para órbita ($g=1.5$ m/s²). ¿Altura alcanzada?", type: "space_probe", params: { m: 500, f: 2000, d_km: 2, v0: 100, g: 1.5 } },
+                { id: 31, cat: "Cinética", title: "Protón Eléctrico", text: "31. Protón $v_0=2.85\\times 10^8$ m/s. Fuerza frenado $1.8\\times 10^{-11}$ N por 2.5 m. Calcule velocidad final (en términos de $c$).", type: "proton_stop", params: { v_base: 2.85, f_base: 1.8, d: 2.5 } },
+                { id: 32, cat: "Conservación", title: "Proyectil Risco", text: "32. Proyectil disparado a 45° desde risco de 165 m, rapidez 175 m/s. ¿Rapidez al golpear suelo?", type: "cliff_conservation", params: { h: 165, v: 175 } },
+                { id: 33, cat: "Plano Inclinado", title: "Bloque Fuerzas", text: "33. Bloque 6.0 kg empujado 8.0 m hacia arriba de plano 37° con fuerza horizontal 75 N. $v_i=2.2$ m/s, $f_r=25$ N. Calcule todos los trabajos y energía final.", type: "incline_forces_full", params: { m: 6, d: 8, ang: 37, f: 75, fr: 25, vi: 2.2 } },
+                { id: 34, cat: "Potencia", title: "Potencia Auto", text: "34. Si un automóvil de 1500 kg puede acelerar desde 35 hasta 55 km/h en 3.2 s, ¿cuánto le tomará acelerar desde 55 hasta 75 km/h? (Potencia constante).", type: "power_accel_time", params: { m: 1500, v1: 35, v2: 55, t1: 3.2, v3: 75 } }
+            ];
+
+            // ------------------------------------------------------------
+            // CONFIGURACIÓN DE PARÁMETROS PARA CONTROLES
+            // ------------------------------------------------------------
+            const paramConfig = {
+                m: { label: 'Masa', unit: 'kg', min: 0.1, max: 500, step: 0.1 },
+                m_g: { label: 'Masa', unit: 'g', min: 0.1, max: 5000, step: 0.1 },
+                m_mg: { label: 'Masa', unit: 'mg', min: 0.001, max: 100, step: 0.001 },
+                d: { label: 'Distancia', unit: 'm', min: 0, max: 100, step: 0.01 },
+                h: { label: 'Altura', unit: 'm', min: 0, max: 500, step: 0.1 },
+                d_cm: { label: 'Distancia', unit: 'cm', min: 0, max: 500, step: 1 },
+                x_cm: { label: 'Compresión', unit: 'cm', min: 0, max: 100, step: 0.5 },
+                th_cm: { label: 'Grosor', unit: 'cm', min: 0.1, max: 20, step: 0.1 },
+                mu: { label: 'Coef. fricción μ', unit: '', min: 0, max: 1, step: 0.01 },
+                ang: { label: 'Ángulo', unit: '°', min: 0, max: 90, step: 0.5 },
+                f: { label: 'Fuerza', unit: 'N', min: 0, max: 1000, step: 1 },
+                fr: { label: 'Fricción', unit: 'N', min: 0, max: 500, step: 1 },
+                k: { label: 'Constante k', unit: 'N/m', min: 0, max: 1000, step: 1 },
+                v: { label: 'Velocidad', unit: 'm/s', min: 0, max: 200, step: 0.1 },
+                v_kmh: { label: 'Velocidad', unit: 'km/h', min: 0, max: 200, step: 1 },
+                v0: { label: 'Vel. inicial', unit: 'm/s', min: 0, max: 200, step: 0.1 },
+                v_const: { label: 'Vel. constante', unit: 'm/s', min: 0, max: 20, step: 0.1 },
+                w: { label: 'Peso', unit: 'N', min: 0, max: 5000, step: 1 },
+                a: { label: 'Aceleración', unit: 'm/s²', min: 0, max: 20, step: 0.1 },
+                t: { label: 'Tiempo', unit: 's', min: 0, max: 30, step: 0.1 },
+                n: { label: 'Número', unit: '', min: 1, max: 20, step: 1 },
+                pct: { label: 'Porcentaje', unit: '%', min: 0, max: 100, step: 1 },
+                a_pct: { label: 'Acel. % g', unit: '%', min: 0, max: 100, step: 1 },
+                rev_m: { label: 'Avance/rev', unit: 'm', min: 0.1, max: 10, step: 0.1 },
+                h_p: { label: 'Altura persona', unit: 'm', min: 0.5, max: 2.5, step: 0.01 },
+                h_f: { label: 'Altura final', unit: 'm', min: 0, max: 5, step: 0.01 },
+                h1: { label: 'Altura inicial', unit: 'm', min: 0, max: 5000, step: 10 },
+                h2: { label: 'Altura final', unit: 'm', min: 0, max: 5000, step: 10 },
+                x1: { label: 'Compresión inicial', unit: 'cm', min: 0, max: 20, step: 0.1 },
+                x2: { label: 'Compresión final', unit: 'cm', min: 0, max: 20, step: 0.1 },
+                d_km: { label: 'Distancia', unit: 'km', min: 0, max: 10, step: 0.1 },
+                v1: { label: 'v1', unit: 'km/h', min: 0, max: 200, step: 1 },
+                v2: { label: 'v2', unit: 'km/h', min: 0, max: 200, step: 1 },
+                v3: { label: 'v3', unit: 'km/h', min: 0, max: 200, step: 1 },
+                t1: { label: 'Tiempo 1', unit: 's', min: 0.1, max: 20, step: 0.1 },
+            };
+
+            // ------------------------------------------------------------
+            // UTILIDADES
+            // ------------------------------------------------------------
+            function formatNumber(n) {
+                if (typeof n !== 'number' || isNaN(n)) return '?';
+                return n.toLocaleString('es-ES', { maximumFractionDigits: 2 });
+            }
+
+            // ------------------------------------------------------------
+            // SOLVERS (cada función devuelve { steps, cards })
+            // ------------------------------------------------------------
+            const solvers = {
+                work_gravity: (p) => {
+                    const W = p.m * G * p.d;
+                    return {
+                        steps: [
+                            '**Paso 1:** El trabajo de la gravedad está dado por:',
+                            '$W = m \\cdot g \\cdot d$',
+                            '**Paso 2:** Sustituimos los valores:',
+                            `$W = ${p.m} \\cdot 9.8 \\cdot ${p.d}$`,
+                            `$W = ${formatNumber(W)} \\ \\text{J}$`
+                        ],
+                        cards: [{ label: 'Trabajo', value: formatNumber(W), unit: 'J' }]
+                    };
+                },
+                work_lift: (p) => {
+                    const W = p.m * G * p.h;
+                    return {
+                        steps: [
+                            '**Paso 1:** El trabajo necesario para elevar un cuerpo es:',
+                            '$W = m \\cdot g \\cdot h$',
+                            '**Paso 2:** Cálculo:',
+                            `$W = ${p.m} \\cdot 9.8 \\cdot ${p.h} = ${formatNumber(W)} \\ \\text{J}$`
+                        ],
+                        cards: [{ label: 'Trabajo', value: formatNumber(W), unit: 'J' }]
+                    };
+                },
+                work_box_hybrid: (p) => {
+                    const Wh = p.fr * p.d;
+                    const Wv = p.w * p.d;
+                    return {
+                        steps: [
+                            '**Parte A (horizontal):** La fuerza aplicada iguala a la fricción.',
+                            '$W_h = F_{fr} \\cdot d$',
+                            `$W_h = ${p.fr} \\cdot ${p.d} = ${formatNumber(Wh)} \\ \\text{J}$`,
+                            '**Parte B (vertical):** La fuerza necesaria es el peso.',
+                            '$W_v = Peso \\cdot d$',
+                            `$W_v = ${p.w} \\cdot ${p.d} = ${formatNumber(Wv)} \\ \\text{J}$`
+                        ],
+                        cards: [
+                            { label: 'W horizontal', value: formatNumber(Wh), unit: 'J' },
+                            { label: 'W vertical', value: formatNumber(Wv), unit: 'J' }
+                        ]
+                    };
+                },
+                work_friction_mu: (p) => {
+                    const N = p.m * G;
+                    const fr = p.mu * N;
+                    const W = fr * p.d;
+                    return {
+                        steps: [
+                            '**1. Normal:** $N = mg$',
+                            `$N = ${p.m} \\cdot 9.8 = ${formatNumber(N)} \\ \\text{N}$`,
+                            '**2. Fricción:** $f_r = \\mu N$',
+                            `$f_r = ${p.mu} \\cdot ${formatNumber(N)} = ${formatNumber(fr)} \\ \\text{N}$`,
+                            '**3. Trabajo:** $W = f_r \\cdot d$',
+                            `$W = ${formatNumber(fr)} \\cdot ${p.d} = ${formatNumber(W)} \\ \\text{J}$`
+                        ],
+                        cards: [
+                            { label: 'Fricción', value: formatNumber(fr), unit: 'N' },
+                            { label: 'Trabajo', value: formatNumber(W), unit: 'J' }
+                        ]
+                    };
+                },
+                work_kinematics: (p) => {
+                    const d = 0.5 * p.a * p.t ** 2;
+                    const F = p.m * p.a;
+                    const W = F * d;
+                    return {
+                        steps: [
+                            '**Distancia recorrida:** $d = \\frac{1}{2} a t^2$',
+                            `$d = 0.5 \\cdot ${p.a} \\cdot (${p.t})^2 = ${formatNumber(d)} \\ \\text{m}$`,
+                            '**Fuerza neta:** $F = m a$',
+                            `$F = ${p.m} \\cdot ${p.a} = ${formatNumber(F)} \\ \\text{N}$`,
+                            '**Trabajo neto:** $W = F d$',
+                            `$W = ${formatNumber(F)} \\cdot ${formatNumber(d)} = ${formatNumber(W)} \\ \\text{J}$`
+                        ],
+                        cards: [{ label: 'Trabajo neto', value: formatNumber(W), unit: 'J' }]
+                    };
+                },
+                work_stacking: (p) => {
+                    const h = p.th_cm / 100;
+                    const suma = p.n * (p.n - 1) / 2;
+                    const W = p.m * G * h * suma;
+                    return {
+                        steps: [
+                            '**Altura de cada libro:** $h = ' + p.th_cm + '\\ \\text{cm} = ' + formatNumber(h) + '\\ \\text{m}$',
+                            '**Suma de alturas:** $1+2+\\dots+' + (p.n-1) + ' = ' + suma + '$',
+                            '**Trabajo total:** $W = m g h \\sum_{i=1}^{n-1} i$',
+                            `$W = ${p.m} \\cdot 9.8 \\cdot ${formatNumber(h)} \\cdot ${suma} = ${formatNumber(W)} \\ \\text{J}$`
+                        ],
+                        cards: [{ label: 'Trabajo total', value: formatNumber(W), unit: 'J' }]
+                    };
+                },
+                incline_piano: (p) => {
+                    const rad = p.ang * Math.PI / 180;
+                    const Px = p.m * G * Math.sin(rad);
+                    const Py = p.m * G * Math.cos(rad);
+                    const fr = p.mu * Py;
+                    const Fh = Px - fr; // fuerza que debe hacer el hombre hacia arriba
+                    const W_hombre = -Fh * p.d;
+                    const W_fric = -fr * p.d;
+                    const W_grav = Px * p.d;
+                    const W_net = W_hombre + W_fric + W_grav;
+                    return {
+                        steps: [
+                            '**Descomposición del peso:**',
+                            '$P_x = mg\\sin\\theta = ' + formatNumber(Px) + '\\ \\text{N}$',
+                            '$P_y = mg\\cos\\theta = ' + formatNumber(Py) + '\\ \\text{N}$',
+                            '**Fricción:** $f_r = \\mu P_y = ' + formatNumber(fr) + '\\ \\text{N}$',
+                            '**Fuerza del hombre (para velocidad constante):** $F_h = P_x - f_r = ' + formatNumber(Fh) + '\\ \\text{N}$',
+                            '**Trabajos:**',
+                            '$W_h = -F_h d = ' + formatNumber(W_hombre) + '\\ \\text{J}$',
+                            '$W_{fr} = -f_r d = ' + formatNumber(W_fric) + '\\ \\text{J}$',
+                            '$W_g = P_x d = ' + formatNumber(W_grav) + '\\ \\text{J}$',
+                            '$W_{neto} = W_h + W_{fr} + W_g \\approx ' + formatNumber(W_net) + '\\ \\text{J}$ (debería ser 0)'
+                        ],
+                        cards: [
+                            { label: 'Fuerza hombre', value: formatNumber(Fh), unit: 'N' },
+                            { label: 'W neto', value: formatNumber(W_net), unit: 'J' }
+                        ]
+                    };
+                },
+                ke_velocity: (p) => {
+                    const m = p.m_base * Math.pow(10, p.m_exp);
+                    const K = p.ke_base * Math.pow(10, p.ke_exp);
+                    const v = Math.sqrt(2 * K / m);
+                    return {
+                        steps: [
+                            '**Datos:**',
+                            '$m = ' + p.m_base + '\\times 10^{' + p.m_exp + '} = ' + m.toExponential(2) + '\\ \\text{kg}$',
+                            '$K = ' + p.ke_base + '\\times 10^{' + p.ke_exp + '} = ' + K.toExponential(2) + '\\ \\text{J}$',
+                            '**Fórmula:** $K = \\frac{1}{2} m v^2 \\Rightarrow v = \\sqrt{\\frac{2K}{m}}$',
+                            '$v = \\sqrt{\\frac{2 \\cdot ' + K.toExponential(2) + '}{' + m.toExponential(2) + '}} = ' + formatNumber(v) + '\\ \\text{m/s}$'
+                        ],
+                        cards: [{ label: 'Rapidez', value: formatNumber(v), unit: 'm/s' }]
+                    };
+                },
+                ke_scaling: (p) => {
+                    return {
+                        steps: [
+                            '**a) Si $K$ se duplica:** $v \\propto \\sqrt{K} \\Rightarrow v\' = \\sqrt{2}v \\approx 1.41v$',
+                            '**b) Si $v$ se duplica:** $K \\propto v^2 \\Rightarrow K\' = 4K$'
+                        ],
+                        cards: [
+                            { label: 'Factor v', value: '1.41', unit: 'x' },
+                            { label: 'Factor K', value: '4.0', unit: 'x' }
+                        ]
+                    };
+                },
+                work_stop_particle: (p) => {
+                    const m = p.m_base * Math.pow(10, p.m_exp);
+                    const v = p.v_base * Math.pow(10, p.v_exp);
+                    const K = 0.5 * m * v * v;
+                    return {
+                        steps: [
+                            '**Masa:** $m = ' + m.toExponential(2) + '\\ \\text{kg}$',
+                            '**Velocidad:** $v = ' + v.toExponential(2) + '\\ \\text{m/s}$',
+                            '**Energía cinética:** $K = \\frac{1}{2} m v^2 = ' + K.toExponential(2) + '\\ \\text{J}$',
+                            '**Trabajo para detener:** $W = -K$ (en magnitud $' + K.toExponential(2) + '\\ \\text{J}$)'
+                        ],
+                        cards: [{ label: 'Trabajo (magnitud)', value: K.toExponential(2), unit: 'J' }]
+                    };
+                },
+                work_stop_car: (p) => {
+                    const v = p.v_kmh / 3.6;
+                    const K = 0.5 * p.m * v ** 2;
+                    return {
+                        steps: [
+                            '**Conversión a m/s:** $v = \\frac{' + p.v_kmh + '}{3.6} = ' + formatNumber(v) + '\\ \\text{m/s}$',
+                            '**Energía cinética:** $K = \\frac{1}{2} m v^2$',
+                            '$K = 0.5 \\cdot ' + p.m + ' \\cdot (' + formatNumber(v) + ')^2 = ' + formatNumber(K) + '\\ \\text{J}$',
+                            '**Trabajo para detener:** $W = -K$ (magnitud $' + formatNumber(K) + '\\ \\text{J}$)'
+                        ],
+                        cards: [{ label: 'Energía a disipar', value: formatNumber(K), unit: 'J' }]
+                    };
+                },
+                force_dist_vel: (p) => {
+                    const d = p.d_cm / 100;
+                    const m = p.m_g / 1000;
+                    const W = p.f * d;
+                    const v = Math.sqrt(2 * W / m);
+                    return {
+                        steps: [
+                            '**Distancia:** $d = ' + p.d_cm + '\\ \\text{cm} = ' + formatNumber(d) + '\\ \\text{m}$',
+                            '**Masa:** $m = ' + p.m_g + '\\ \\text{g} = ' + formatNumber(m) + '\\ \\text{kg}$',
+                            '**Trabajo realizado:** $W = F d = ' + p.f + ' \\cdot ' + formatNumber(d) + ' = ' + formatNumber(W) + '\\ \\text{J}$',
+                            '**Por teorema trabajo-energía:** $W = \\frac{1}{2} m v^2$',
+                            '$v = \\sqrt{\\frac{2W}{m}} = \\sqrt{\\frac{2 \\cdot ' + formatNumber(W) + '}{' + formatNumber(m) + '}} = ' + formatNumber(v) + '\\ \\text{m/s}$'
+                        ],
+                        cards: [{ label: 'Rapidez', value: formatNumber(v), unit: 'm/s' }]
+                    };
+                },
+                stop_force_avg: (p) => {
+                    const m = p.m_g / 1000;
+                    const d = p.d_cm / 100;
+                    const K = 0.5 * m * p.v ** 2;
+                    const F = K / d;
+                    return {
+                        steps: [
+                            '**Masa:** $m = ' + p.m_g + '\\ \\text{g} = ' + formatNumber(m) + '\\ \\text{kg}$',
+                            '**Distancia de frenado:** $d = ' + p.d_cm + '\\ \\text{cm} = ' + formatNumber(d) + '\\ \\text{m}$',
+                            '**Energía cinética inicial:** $K_i = \\frac{1}{2} m v^2$',
+                            '$K_i = 0.5 \\cdot ' + formatNumber(m) + ' \\cdot ' + p.v + '^2 = ' + formatNumber(K) + '\\ \\text{J}$',
+                            '**Trabajo del guante:** $W = F d = K_i$',
+                            '$F = \\frac{K_i}{d} = \\frac{' + formatNumber(K) + '}{' + formatNumber(d) + '} = ' + formatNumber(F) + '\\ \\text{N}$'
+                        ],
+                        cards: [{ label: 'Fuerza media', value: formatNumber(F), unit: 'N' }]
+                    };
+                },
+                braking_ratio: (p) => {
+                    const f = 1 + p.pct / 100;
+                    const factor = f ** 2;
+                    return {
+                        steps: [
+                            '**Aumento de velocidad:** $v\' = ' + p.pct + '\\% v = ' + formatNumber(f) + 'v$',
+                            '**Relación con distancia de frenado:** $d \\propto v^2$ (misma fuerza de frenado)',
+                            '$\\frac{d\'}{d} = \\left(\\frac{v\'}{v}\\right)^2 = (' + formatNumber(f) + ')^2 = ' + formatNumber(factor) + '$'
+                        ],
+                        cards: [{ label: 'Factor distancia', value: formatNumber(factor), unit: 'x' }]
+                    };
+                },
+                work_to_height: (p) => {
+                    const h = p.w / (p.m * G);
+                    return {
+                        steps: [
+                            '**Conservación de energía:** $W = m g h$',
+                            '$h = \\frac{W}{mg} = \\frac{' + p.w + '}{' + p.m + '\\cdot 9.8} = ' + formatNumber(h) + '\\ \\text{m}$'
+                        ],
+                        cards: [{ label: 'Altura máxima', value: formatNumber(h), unit: 'm' }]
+                    };
+                },
+                raindrop: (p) => {
+                    const m = p.m_mg * 1e-6;
+                    const K_const = 0.5 * m * p.v_const ** 2;
+                    const v_caida = Math.sqrt(2 * G * p.h);
+                    return {
+                        steps: [
+                            '**Masa:** $m = ' + p.m_mg + '\\ \\text{mg} = ' + m.toExponential(2) + '\\ \\text{kg}$',
+                            '**Energía cinética (vel constante):** $K = \\frac{1}{2} m v^2$',
+                            '$K = 0.5 \\cdot ' + m.toExponential(2) + ' \\cdot ' + p.v_const + '^2 = ' + K_const.toExponential(2) + '\\ \\text{J}$',
+                            '**Caída libre sin resistencia:** $v = \\sqrt{2gh}$',
+                            '$v = \\sqrt{2\\cdot 9.8 \\cdot ' + p.h + '} = ' + formatNumber(v_caida) + '\\ \\text{m/s}$'
+                        ],
+                        cards: [
+                            { label: 'K constante', value: K_const.toExponential(2), unit: 'J' },
+                            { label: 'v caída libre', value: formatNumber(v_caida), unit: 'm/s' }
+                        ]
+                    };
+                },
+                lift_accel: (p) => {
+                    const a = G * p.a_pct / 100;
+                    const T = p.m * (G + a);
+                    const Wnet = p.m * a * p.h;
+                    const Wcable = T * p.h;
+                    const Wgrav = -p.m * G * p.h;
+                    return {
+                        steps: [
+                            '**Aceleración:** $a = ' + p.a_pct + '\\% \\cdot g = ' + formatNumber(a) + '\\ \\text{m/s}^2$',
+                            '**Tensión:** $T = m(g+a)$',
+                            '$T = ' + p.m + '(9.8 + ' + formatNumber(a) + ') = ' + formatNumber(T) + '\\ \\text{N}$',
+                            '**Trabajo neto:** $W_{neto} = m \\cdot a \\cdot h$',
+                            '$W_{neto} = ' + p.m + ' \\cdot ' + formatNumber(a) + ' \\cdot ' + p.h + ' = ' + formatNumber(Wnet) + '\\ \\text{J}$',
+                            '**Trabajo del cable:** $W_{cable} = T h = ' + formatNumber(Wcable) + '\\ \\text{J}$',
+                            '**Trabajo de la gravedad:** $W_g = -m g h = ' + formatNumber(Wgrav) + '\\ \\text{J}$'
+                        ],
+                        cards: [
+                            { label: 'Tensión', value: formatNumber(T), unit: 'N' },
+                            { label: 'W neto', value: formatNumber(Wnet), unit: 'J' }
+                        ]
+                    };
+                },
+                spring_car: (p) => {
+                    const v = p.v / 3.6;
+                    const K = 0.5 * p.m * v ** 2;
+                    const k = 2 * K / (p.x ** 2);
+                    return {
+                        steps: [
+                            '**Velocidad en m/s:** $v = \\frac{' + p.v + '}{3.6} = ' + formatNumber(v) + '\\ \\text{m/s}$',
+                            '**Energía cinética:** $K = \\frac{1}{2} m v^2$',
+                            '$K = 0.5 \\cdot ' + p.m + ' \\cdot (' + formatNumber(v) + ')^2 = ' + formatNumber(K) + '\\ \\text{J}$',
+                            '**Energía elástica:** $\\frac{1}{2} k x^2 = K$',
+                            '$k = \\frac{2K}{x^2} = \\frac{2 \\cdot ' + formatNumber(K) + '}{(' + p.x + ')^2} = ' + formatNumber(k) + '\\ \\text{N/m}$'
+                        ],
+                        cards: [{ label: 'Constante k', value: formatNumber(k), unit: 'N/m' }]
+                    };
+                },
+                pe_relative: (p) => {
+                    const U_floor = p.m * G * p.h_f;
+                    const h_rel = p.h_f - p.h_p;
+                    const U_head = p.m * G * h_rel;
+                    return {
+                        steps: [
+                            '**a) Respecto al suelo:** $U = m g h_f$',
+                            '$U = ' + p.m + ' \\cdot 9.8 \\cdot ' + p.h_f + ' = ' + formatNumber(U_floor) + '\\ \\text{J}$',
+                            '**b) Respecto a la cabeza:** $h_{rel} = h_f - h_p = ' + formatNumber(h_rel) + '\\ \\text{m}$',
+                            '$U = m g h_{rel} = ' + formatNumber(U_head) + '\\ \\text{J}$'
+                        ],
+                        cards: [
+                            { label: 'U suelo', value: formatNumber(U_floor), unit: 'J' },
+                            { label: 'U cabeza', value: formatNumber(U_head), unit: 'J' }
+                        ]
+                    };
+                },
+                pe_change: (p) => {
+                    const dU = p.m * G * (p.h2 - p.h1);
+                    return {
+                        steps: [
+                            '**Cambio de energía potencial:** $\\Delta U = m g (h_2 - h_1)$',
+                            '$\\Delta U = ' + p.m + ' \\cdot 9.8 \\cdot (' + p.h2 + ' - ' + p.h1 + ') = ' + formatNumber(dU) + '\\ \\text{J}$',
+                            '**Trabajo mínimo necesario:** $W = \\Delta U = ' + formatNumber(dU) + '\\ \\text{J}$'
+                        ],
+                        cards: [{ label: 'ΔU', value: formatNumber(dU), unit: 'J' }]
+                    };
+                },
+                spring_stretch: (p) => {
+                    const dx = (p.m * G) / p.k;
+                    const dx_cm = dx * 100;
+                    const new_mark = p.mark + dx_cm;
+                    return {
+                        steps: [
+                            '**Equilibrio:** $k \\Delta x = m g$',
+                            '$\\Delta x = \\frac{mg}{k} = \\frac{' + p.m + ' \\cdot 9.8}{' + p.k + '} = ' + formatNumber(dx) + '\\ \\text{m} = ' + formatNumber(dx_cm) + '\\ \\text{cm}$',
+                            '**Marca final:** $x_{final} = x_0 + \\Delta x = ' + p.mark + ' + ' + formatNumber(dx_cm) + ' = ' + formatNumber(new_mark) + '\\ \\text{cm}$'
+                        ],
+                        cards: [
+                            { label: 'Estiramiento', value: formatNumber(dx_cm), unit: 'cm' },
+                            { label: 'Marca final', value: formatNumber(new_mark), unit: 'cm' }
+                        ]
+                    };
+                },
+                cons_slope: (p) => {
+                    const v = Math.sqrt(2 * G * p.h);
+                    return {
+                        steps: [
+                            '**Conservación de la energía:** $mgh = \\frac{1}{2} m v^2$',
+                            '$v = \\sqrt{2gh}$',
+                            '$v = \\sqrt{2 \\cdot 9.8 \\cdot ' + p.h + '} = ' + formatNumber(v) + '\\ \\text{m/s}$ (independiente del ángulo y masa)'
+                        ],
+                        cards: [{ label: 'Rapidez final', value: formatNumber(v), unit: 'm/s' }]
+                    };
+                },
+                cons_height_vel: (p) => {
+                    const v = Math.sqrt(2 * G * p.h);
+                    return {
+                        steps: [
+                            '**Conservación de la energía:** $\\frac{1}{2} m v^2 = mgh$',
+                            '$v = \\sqrt{2gh} = \\sqrt{2 \\cdot 9.8 \\cdot ' + p.h + '} = ' + formatNumber(v) + '\\ \\text{m/s}$'
+                        ],
+                        cards: [{ label: 'Rapidez inicial', value: formatNumber(v), unit: 'm/s' }]
+                    };
+                },
+                projectile_peak: (p) => {
+                    const rad = p.ang * Math.PI / 180;
+                    const vx = p.v * Math.cos(rad);
+                    const vy = p.v * Math.sin(rad);
+                    const h_max = vy ** 2 / (2 * G);
+                    return {
+                        steps: [
+                            '**a) En el punto más alto:** $v_y = 0$, solo queda $v_x = v \\cos\\theta$',
+                            '$v_x = ' + p.v + ' \\cdot \\cos(' + p.ang + '°) = ' + formatNumber(vx) + '\\ \\text{m/s}$',
+                            '**b) Altura máxima:** $h_{max} = \\frac{v_y^2}{2g}$',
+                            '$v_y = v \\sin\\theta = ' + formatNumber(vy) + '\\ \\text{m/s}$',
+                            '$h_{max} = \\frac{' + formatNumber(vy) + '^2}{2\\cdot 9.8} = ' + formatNumber(h_max) + '\\ \\text{m}$'
+                        ],
+                        cards: [
+                            { label: 'V cima', value: formatNumber(vx), unit: 'm/s' },
+                            { label: 'Altura máx', value: formatNumber(h_max), unit: 'm' }
+                        ]
+                    };
+                },
+                cyclist_hill: (p) => {
+                    const W_grav = p.m * G * p.h;
+                    const rad = p.ang * Math.PI / 180;
+                    const d_hill = p.h / Math.sin(rad);
+                    const revs = d_hill / p.rev_m;
+                    const d_pedals = revs * (Math.PI * 0.36);
+                    const F_avg = W_grav / d_pedals;
+                    return {
+                        steps: [
+                            '**a) Trabajo contra gravedad:** $W = mgh$',
+                            '$W = ' + p.m + ' \\cdot 9.8 \\cdot ' + p.h + ' = ' + formatNumber(W_grav) + '\\ \\text{J}$',
+                            '**b) Distancia recorrida:** $d = \\frac{h}{\\sin\\theta} = \\frac{' + p.h + '}{\\sin(' + p.ang + '°)} = ' + formatNumber(d_hill) + '\\ \\text{m}$',
+                            '**Número de revoluciones:** $N = \\frac{d}{' + p.rev_m + '} = ' + formatNumber(revs) + '$',
+                            '**Distancia tangencial en pedales:** $d_{ped} = N \\cdot (\\pi \\cdot 0.36) = ' + formatNumber(d_pedals) + '\\ \\text{m}$',
+                            '**Fuerza promedio:** $F = \\frac{W}{d_{ped}} = ' + formatNumber(F_avg) + '\\ \\text{N}$'
+                        ],
+                        cards: [
+                            { label: 'Trabajo', value: formatNumber(W_grav), unit: 'J' },
+                            { label: 'Fuerza', value: formatNumber(F_avg), unit: 'N' }
+                        ]
+                    };
+                },
+                spring_fric_mu: (p) => {
+                    const xi = p.x1 / 100;
+                    const xf = p.x2 / 100;
+                    const d = xi + xf;
+                    const Ei = 0.5 * p.k * xi ** 2;
+                    const Ef = 0.5 * p.k * xf ** 2;
+                    const Wfr = Ei - Ef;
+                    const N = p.m * G;
+                    const mu = Wfr / (N * d);
+                    return {
+                        steps: [
+                            '**Energía inicial:** $E_i = \\frac{1}{2} k x_1^2 = ' + formatNumber(Ei) + '\\ \\text{J}$',
+                            '**Energía final:** $E_f = \\frac{1}{2} k x_2^2 = ' + formatNumber(Ef) + '\\ \\text{J}$',
+                            '**Pérdida por fricción:** $W_{fr} = E_i - E_f = ' + formatNumber(Wfr) + '\\ \\text{J}$',
+                            '**Trabajo de fricción:** $W_{fr} = \\mu N (x_1 + x_2)$',
+                            '$N = mg = ' + formatNumber(N) + '\\ \\text{N}$',
+                            '$\\mu = \\frac{W_{fr}}{N (x_1+x_2)} = \\frac{' + formatNumber(Wfr) + '}{' + formatNumber(N) + ' \\cdot ' + formatNumber(d) + '} = ' + formatNumber(mu) + '$'
+                        ],
+                        cards: [{ label: 'Coef. μ', value: formatNumber(mu), unit: '' }]
+                    };
+                },
+                spring_fric_x: (p) => {
+                    const m = p.m_g / 1000;
+                    const xi = p.x_cm / 100;
+                    const k = p.f / xi;
+                    const fr = p.mu * m * G;
+                    const delta = (2 * fr) / k;
+                    const xf = xi - delta;
+                    return {
+                        steps: [
+                            '**Constante del resorte:** $k = \\frac{F}{x_{comp}} = \\frac{' + p.f + '}{' + formatNumber(xi) + '} = ' + formatNumber(k) + '\\ \\text{N/m}$',
+                            '**Fricción:** $f_r = \\mu m g = ' + p.mu + ' \\cdot ' + formatNumber(m) + ' \\cdot 9.8 = ' + formatNumber(fr) + '\\ \\text{N}$',
+                            '**Pérdida de elongación (ida y vuelta parcial):** $\\Delta = \\frac{2 f_r}{k} = ' + formatNumber(delta) + '\\ \\text{m}$',
+                            '**Elongación final:** $x_f = x_i - \\Delta = ' + formatNumber(xi) + ' - ' + formatNumber(delta) + ' = ' + formatNumber(xf) + '\\ \\text{m} = ' + formatNumber(xf*100) + '\\ \\text{cm}$'
+                        ],
+                        cards: [{ label: 'Estiramiento', value: formatNumber(xf*100), unit: 'cm' }]
+                    };
+                },
+                bounce_loss: (p) => {
+                    const loss = (p.h1 - p.h2) / p.h1 * 100;
+                    const v = Math.sqrt(2 * G * p.h2);
+                    return {
+                        steps: [
+                            '**a) Fracción de energía perdida:** $\\frac{E_i - E_f}{E_i} = \\frac{h_1 - h_2}{h_1}$',
+                            '$\\frac{' + p.h1 + ' - ' + p.h2 + '}{' + p.h1 + '} = ' + formatNumber(loss/100) + ' = ' + formatNumber(loss) + '\\%$',
+                            '**b) Rapidez de rebote:** $v = \\sqrt{2 g h_2} = \\sqrt{2 \\cdot 9.8 \\cdot ' + p.h2 + '} = ' + formatNumber(v) + '\\ \\text{m/s}$'
+                        ],
+                        cards: [
+                            { label: 'Pérdida', value: formatNumber(loss), unit: '%' },
+                            { label: 'V rebote', value: formatNumber(v), unit: 'm/s' }
+                        ]
+                    };
+                },
+                two_stage_box: (p) => {
+                    const W1 = p.f * p.d;
+                    const fr = p.mu * p.m * G;
+                    const W_fr = -fr * p.d;
+                    const W_neto = W1 + W1 + W_fr; // dos tramos de igual distancia
+                    const v = Math.sqrt(2 * W_neto / p.m);
+                    return {
+                        steps: [
+                            '**Etapa 1 (sin fricción):** $W_1 = F d = ' + p.f + ' \\cdot ' + p.d + ' = ' + formatNumber(W1) + '\\ \\text{J}$',
+                            '**Etapa 2 (con fricción):**',
+                            '$W_2 = F d = ' + formatNumber(W1) + '\\ \\text{J}$',
+                            '$W_{fr} = -\\mu m g d = -' + p.mu + ' \\cdot ' + p.m + ' \\cdot 9.8 \\cdot ' + p.d + ' = ' + formatNumber(W_fr) + '\\ \\text{J}$',
+                            '**Trabajo neto total:** $W_{neto} = W_1 + W_2 + W_{fr} = ' + formatNumber(W_neto) + '\\ \\text{J}$',
+                            '**Velocidad final:** $v = \\sqrt{\\frac{2W_{neto}}{m}} = \\sqrt{\\frac{2 \\cdot ' + formatNumber(W_neto) + '}{' + p.m + '}} = ' + formatNumber(v) + '\\ \\text{m/s}$'
+                        ],
+                        cards: [{ label: 'Velocidad final', value: formatNumber(v), unit: 'm/s' }]
+                    };
+                },
+                space_probe: (p) => {
+                    const d = p.d_km * 1000;
+                    const W_eng = p.f * d;
+                    const Ki = 0.5 * p.m * p.v0 ** 2;
+                    const E_total = Ki + W_eng;
+                    const h = E_total / (p.m * p.g);
+                    return {
+                        steps: [
+                            '**Trabajo del motor:** $W_{motor} = F \\cdot d = ' + p.f + ' \\cdot ' + formatNumber(d) + ' = ' + formatNumber(W_eng) + '\\ \\text{J}$',
+                            '**Energía cinética inicial:** $K_i = \\frac{1}{2} m v_0^2 = 0.5 \\cdot ' + p.m + ' \\cdot ' + p.v0 + '^2 = ' + formatNumber(Ki) + '\\ \\text{J}$',
+                            '**Energía total:** $E_{total} = K_i + W_{motor} = ' + formatNumber(E_total) + '\\ \\text{J}$',
+                            '**Conversión a potencial:** $E_{total} = m g h$',
+                            '$h = \\frac{E_{total}}{m g} = \\frac{' + formatNumber(E_total) + '}{' + p.m + ' \\cdot ' + p.g + '} = ' + formatNumber(h) + '\\ \\text{m}$'
+                        ],
+                        cards: [{ label: 'Altura', value: formatNumber(h), unit: 'm' }]
+                    };
+                },
+                proton_stop: (p) => {
+                    const m = 1.67e-27;
+                    const vi = p.v_base * 1e8;
+                    const F = p.f_base * 1e-11;
+                    const W = F * p.d;
+                    const Ki = 0.5 * m * vi ** 2;
+                    const Kf = Ki - W;
+                    const vf = Math.sqrt(2 * Kf / m);
+                    const c = 3e8;
+                    const frac = vf / c;
+                    return {
+                        steps: [
+                            '**Masa del protón:** $m_p = 1.67\\times 10^{-27}\\ \\text{kg}$',
+                            '**Velocidad inicial:** $v_0 = ' + p.v_base + '\\times 10^8 = ' + vi.toExponential(2) + '\\ \\text{m/s}$',
+                            '**Fuerza de frenado:** $F = ' + p.f_base + '\\times 10^{-11} = ' + F.toExponential(2) + '\\ \\text{N}$',
+                            '**Trabajo de frenado:** $W = F d = ' + W.toExponential(2) + '\\ \\text{J}$',
+                            '**Energía cinética inicial:** $K_i = \\frac{1}{2} m v_0^2 = ' + Ki.toExponential(2) + '\\ \\text{J}$',
+                            '**Energía final:** $K_f = K_i - W = ' + Kf.toExponential(2) + '\\ \\text{J}$',
+                            '**Velocidad final:** $v_f = \\sqrt{\\frac{2K_f}{m}} = ' + vf.toExponential(2) + '\\ \\text{m/s}$',
+                            '$v_f / c = ' + formatNumber(frac) + '$'
+                        ],
+                        cards: [{ label: 'v final (c)', value: formatNumber(frac), unit: '' }]
+                    };
+                },
+                cliff_conservation: (p) => {
+                    const vf = Math.sqrt(p.v ** 2 + 2 * G * p.h);
+                    return {
+                        steps: [
+                            '**Conservación de la energía:** $\\frac{1}{2} m v_f^2 = \\frac{1}{2} m v_0^2 + m g h$',
+                            '$v_f = \\sqrt{v_0^2 + 2 g h}$',
+                            '$v_f = \\sqrt{' + p.v + '^2 + 2 \\cdot 9.8 \\cdot ' + p.h + '} = ' + formatNumber(vf) + '\\ \\text{m/s}$'
+                        ],
+                        cards: [{ label: 'Velocidad final', value: formatNumber(vf), unit: 'm/s' }]
+                    };
+                },
+                incline_forces_full: (p) => {
+                    const rad = p.ang * Math.PI / 180;
+                    const Fx = p.f * Math.cos(rad);
+                    const Px = p.m * G * Math.sin(rad);
+                    const W_F = Fx * p.d;
+                    const W_g = -Px * p.d;
+                    const W_fr = -p.fr * p.d;
+                    const W_net = W_F + W_g + W_fr;
+                    const Ki = 0.5 * p.m * p.vi ** 2;
+                    const Kf = Ki + W_net;
+                    return {
+                        steps: [
+                            '**Componente de la fuerza horizontal paralela al plano:** $F_x = F \\cos\\theta$',
+                            '$F_x = ' + p.f + ' \\cos(' + p.ang + '°) = ' + formatNumber(Fx) + '\\ \\text{N}$',
+                            '**Componente del peso paralela al plano:** $P_x = mg \\sin\\theta$',
+                            '$P_x = ' + p.m + ' \\cdot 9.8 \\cdot \\sin(' + p.ang + '°) = ' + formatNumber(Px) + '\\ \\text{N}$',
+                            '**Trabajos:**',
+                            '$W_F = F_x \\cdot d = ' + formatNumber(W_F) + '\\ \\text{J}$',
+                            '$W_g = -P_x \\cdot d = ' + formatNumber(W_g) + '\\ \\text{J}$',
+                            '$W_{fr} = -f_r \\cdot d = ' + formatNumber(W_fr) + '\\ \\text{J}$',
+                            '$W_{neto} = ' + formatNumber(W_net) + '\\ \\text{J}$',
+                            '**Energía cinética inicial:** $K_i = \\frac{1}{2} m v_i^2 = ' + formatNumber(Ki) + '\\ \\text{J}$',
+                            '**Energía cinética final:** $K_f = K_i + W_{neto} = ' + formatNumber(Kf) + '\\ \\text{J}$'
+                        ],
+                        cards: [
+                            { label: 'W neto', value: formatNumber(W_net), unit: 'J' },
+                            { label: 'K final', value: formatNumber(Kf), unit: 'J' }
+                        ]
+                    };
+                },
+                power_accel_time: (p) => {
+                    const v1 = p.v1 / 3.6, v2 = p.v2 / 3.6, v3 = p.v3 / 3.6;
+                    const dK1 = 0.5 * p.m * (v2 ** 2 - v1 ** 2);
+                    const P = dK1 / p.t1;
+                    const dK2 = 0.5 * p.m * (v3 ** 2 - v2 ** 2);
+                    const t2 = dK2 / P;
+                    return {
+                        steps: [
+                            '**Conversión a m/s:**',
+                            '$v_1 = ' + p.v1 + '\\ \\text{km/h} = ' + formatNumber(v1) + '\\ \\text{m/s}$',
+                            '$v_2 = ' + p.v2 + '\\ \\text{km/h} = ' + formatNumber(v2) + '\\ \\text{m/s}$',
+                            '$v_3 = ' + p.v3 + '\\ \\text{km/h} = ' + formatNumber(v3) + '\\ \\text{m/s}$',
+                            '**Incremento de energía 1:** $\\Delta K_1 = \\frac{1}{2} m (v_2^2 - v_1^2)$',
+                            '$\\Delta K_1 = 0.5 \\cdot ' + p.m + ' \\cdot (' + formatNumber(v2) + '^2 - ' + formatNumber(v1) + '^2) = ' + formatNumber(dK1) + '\\ \\text{J}$',
+                            '**Potencia constante:** $P = \\frac{\\Delta K_1}{t_1} = \\frac{' + formatNumber(dK1) + '}{' + p.t1 + '} = ' + formatNumber(P) + '\\ \\text{W}$',
+                            '**Incremento de energía 2:** $\\Delta K_2 = \\frac{1}{2} m (v_3^2 - v_2^2) = ' + formatNumber(dK2) + '\\ \\text{J}$',
+                            '**Tiempo requerido:** $t_2 = \\frac{\\Delta K_2}{P} = ' + formatNumber(t2) + '\\ \\text{s}$'
+                        ],
+                        cards: [
+                            { label: 'Potencia', value: formatNumber(P), unit: 'W' },
+                            { label: 'Tiempo', value: formatNumber(t2), unit: 's' }
+                        ]
+                    };
+                }
+            };
+
+            // ------------------------------------------------------------
+            // ESTADO GLOBAL
+            // ------------------------------------------------------------
+            let currentProblem = null;
+            const modal = document.getElementById('solucion-modal');
+            const modalPanel = document.getElementById('modal-panel');
+
+            // ------------------------------------------------------------
+            // FUNCIONES DE INTERFAZ
+            // ------------------------------------------------------------
+            function initFilters() {
+                const categories = ['Todos', 'Trabajo', 'Cinética', 'Energía', 'Conservación', 'Resortes', 'Plano Inclinado', 'Potencia'];
+                const container = document.getElementById('filter-container');
+                const mobileMenu = document.getElementById('mobile-menu');
+                categories.forEach(cat => {
+                    const btn = document.createElement('button');
+                    btn.className = `px-4 py-1.5 rounded-full text-sm font-semibold transition ${cat === 'Todos' ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}`;
+                    btn.textContent = cat;
+                    btn.onclick = (e) => {
+                        filterGrid(cat, e.target);
+                        mobileMenu.classList.add('hidden');
+                    };
+                    container.appendChild(btn);
+
+                    const mBtn = document.createElement('button');
+                    mBtn.className = "w-full text-left px-3 py-2 rounded-lg hover:bg-slate-100 font-medium";
+                    mBtn.textContent = cat;
+                    mBtn.onclick = () => {
+                        filterGrid(cat);
+                        mobileMenu.classList.add('hidden');
+                    };
+                    mobileMenu.appendChild(mBtn);
+                });
+            }
+
+            function filterGrid(cat, targetBtn) {
+                renderGrid(cat);
+                if (targetBtn) {
+                    const parent = targetBtn.parentElement;
+                    Array.from(parent.children).forEach(btn => {
+                        btn.className = `px-4 py-1.5 rounded-full text-sm font-semibold transition bg-slate-100 text-slate-600 hover:bg-slate-200`;
+                    });
+                    targetBtn.className = `px-4 py-1.5 rounded-full text-sm font-semibold transition bg-blue-600 text-white`;
+                }
+            }
+
+            function renderGrid(filter) {
+                const grid = document.getElementById('grid-content');
+                grid.innerHTML = '';
+                const filtered = filter === 'Todos' ? problems : problems.filter(p => p.cat === filter);
+                filtered.forEach((prob, idx) => {
+                    const card = document.createElement('div');
+                    card.className = "card-solucion p-5 cursor-pointer hover:-translate-y-1 transition-all duration-200 animate-fade-in";
+                    card.style.animationDelay = `${idx * 30}ms`;
+                    card.onclick = () => abrirModal(prob);
+                    const iconMap = { 'Trabajo': '📦', 'Cinética': '⚡', 'Plano Inclinado': '📐', 'Energía': '🔋', 'Resortes': '➰', 'Conservación': '🔄', 'Potencia': '⏱️' };
+                    card.innerHTML = `
+                        <div class="flex justify-between items-start mb-2">
+                            <span class="text-xs font-mono-custom text-blue-600 bg-blue-50 px-2 py-0.5 rounded border border-blue-100">#${prob.id}</span>
+                            <span class="text-2xl opacity-30">${iconMap[prob.cat] || '📝'}</span>
+                        </div>
+                        <h3 class="font-bold text-slate-800 text-base mb-2">${prob.title}</h3>
+                        <p class="text-xs text-slate-500 line-clamp-3">${prob.text.replace(/\\$/g, '').substring(0, 100)}...</p>
+                    `;
+                    grid.appendChild(card);
+                });
+            }
+
+            function abrirModal(problem) {
+                currentProblem = JSON.parse(JSON.stringify(problem));
+                document.getElementById('modal-id-badge').textContent = `#${problem.id} ${problem.cat}`;
+                document.getElementById('modal-title').textContent = problem.title;
+                document.getElementById('modal-text').textContent = problem.text.replace(/\\\$/g, ''); // mostrar enunciado sin LaTeX
+                construirControles(currentProblem);
+                resolverActual();
+                modal.classList.remove('hidden');
+                setTimeout(() => {
+                    modal.classList.remove('opacity-0');
+                    modalPanel.classList.remove('scale-95');
+                }, 10);
+            }
+
+            function cerrarModal() {
+                modal.classList.add('opacity-0');
+                modalPanel.classList.add('scale-95');
+                setTimeout(() => modal.classList.add('hidden'), 300);
+            }
+
+            function construirControles(problem) {
+                const container = document.getElementById('controls-list');
+                container.innerHTML = '';
+                Object.entries(problem.params).forEach(([key, val]) => {
+                    const config = paramConfig[key] || { label: key, unit: '', min: 0, max: val*3 || 100, step: 1 };
+                    const wrapper = document.createElement('div');
+                    const displayId = `disp-${key}-${Math.random().toString(36).substr(2, 5)}`;
+                    wrapper.innerHTML = `
+                        <div class="flex justify-between text-sm text-slate-600 mb-1">
+                            <span>${config.label}</span>
+                            <span class="font-mono-custom text-blue-600 bg-blue-50 px-2 py-0.5 rounded" id="${displayId}">${val} <span class="text-slate-400 text-xs">${config.unit}</span></span>
+                        </div>
+                        <input type="range" data-key="${key}" data-display="${displayId}" min="${config.min}" max="${config.max}" step="${config.step}" value="${val}" class="w-full">
+                    `;
+                    container.appendChild(wrapper);
+                });
+                container.querySelectorAll('input[type=range]').forEach(input => {
+                    input.addEventListener('input', (e) => {
+                        const key = e.target.dataset.key;
+                        const val = parseFloat(e.target.value);
+                        document.getElementById(e.target.dataset.display).innerHTML = `${val} <span class="text-slate-400 text-xs">${paramConfig[key]?.unit || ''}</span>`;
+                        currentProblem.params[key] = val;
+                        resolverActual();
+                    });
+                });
+            }
+
+            function resolverActual() {
+                if (!currentProblem) return;
+                const solver = solvers[currentProblem.type];
+                if (!solver) {
+                    document.getElementById('solution-steps').innerHTML = '<p class="text-red-600">Solución no disponible.</p>';
+                    return;
+                }
+                try {
+                    const result = solver(currentProblem.params);
+                    actualizarUI(result);
+                } catch (error) {
+                    document.getElementById('solution-steps').innerHTML = `<p class="text-red-600">Error: ${error.message}</p>`;
+                }
+            }
+
+            function actualizarUI({ steps, cards }) {
+                // Pasos: convertir **texto** en negritas con <strong> y mantener LaTeX intacto
+                const stepsHtml = steps.map(s => {
+                    let processed = s.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+                    return `<div class="mb-2">${processed}</div>`;
+                }).join('');
+                document.getElementById('solution-steps').innerHTML = stepsHtml;
+
+                // Tarjetas de resultados numéricos
+                const resultsGrid = document.getElementById('results-grid');
+                resultsGrid.innerHTML = '';
+                cards.forEach(c => {
+                    const div = document.createElement('div');
+                    div.className = "bg-white p-3 rounded-xl border border-slate-200 flex flex-col items-start shadow-sm";
+                    div.innerHTML = `<span class="text-xs text-slate-500 uppercase font-bold">${c.label}</span><span class="text-xl font-mono-custom text-blue-700">${c.value} <span class="text-sm text-slate-400">${c.unit}</span></span>`;
+                    resultsGrid.appendChild(div);
+                });
+
+                // Reprocesar MathJax
+                if (window.MathJax) {
+                    MathJax.typesetPromise?.();
+                }
+            }
+
+            // ------------------------------------------------------------
+            // INICIALIZACIÓN
+            // ------------------------------------------------------------
+            document.addEventListener('DOMContentLoaded', () => {
+                initFilters();
+                renderGrid('Todos');
+                document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+                    document.getElementById('mobile-menu').classList.toggle('hidden');
+                });
+            });
+
+            window.cerrarModal = cerrarModal; // para el onclick del botón cerrar
+        })();
+    </script>
+
+    <!-- Footer con autoría -->
+    <footer class="border-t border-slate-200 mt-12 py-6 text-center text-sm text-slate-400 bg-white">
+        <p>© 2025 Mundo Mecánica · Desarrollado por Prof. Carlos Alberto Martinez Sibaja</p>
+        <p class="mt-1">Soluciones interactivas con $\LaTeX$ y Tailwind CSS.</p>
+    </footer>
+
+  <script defer src="/assets/site-shell.js"></script>
+</body>
+</html>

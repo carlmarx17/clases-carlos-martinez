@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mundo Química | Solubilidad y Soluciones</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Space+Grotesk:wght@300;500;700&display=swap" rel="stylesheet">
+    
+    
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <style>
+        :root {
+            --primary: #8b5cf6; /* Violeta para Soluciones */
+            --primary-light: #a78bfa;
+            --primary-dark: #7c3aed;
+            --secondary: #06b6d4; /* Cyan para el Solvente/Agua */
+            --secondary-light: #67e8f9;
+            --accent: #f43f5e; /* Rojo para Temperatura */
+            --accent-light: #fb7185;
+            --success: #10b981;
+            --dark-bg: #0f172a;
+            --dark-card: #1e293b;
+            --dark-border: #334155;
+            --light-bg: #f8fafc;
+            --light-card: #ffffff;
+            --light-border: #e2e8f0;
+            --text-dark: #1e293b;
+            --text-light: #f1f5f9;
+            --radius-lg: 24px;
+            --radius-md: 16px;
+            --radius-sm: 8px;
+            --shadow-lg: 0 20px 40px rgba(0, 0, 0, 0.1);
+            --shadow-dark: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--light-bg);
+            color: var(--text-dark);
+            line-height: 1.7;
+            transition: all 0.5s ease;
+        }
+
+        body.dark-mode {
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+        }
+
+        /* --- Header / Navegación --- */
+        .header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            padding: 2rem 0;
+            border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+            margin-bottom: 3rem;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .nav-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: white;
+        }
+
+        .logo-icon {
+            background: white;
+            width: 50px;
+            height: 50px;
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-weight: 800;
+            font-size: 1.5rem;
+        }
+
+        .theme-toggle {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .theme-toggle:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.1);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 1rem;
+        }
+
+        .nav-btn {
+            background: rgba(255, 255, 255, 0.15);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .nav-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            text-align: center;
+            padding: 3rem 0;
+        }
+
+        .hero h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 800;
+            background: linear-gradient(to right, #ffffff, var(--secondary-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.9);
+            max-width: 800px;
+            margin: 0 auto 2rem;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            background: var(--secondary);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 700;
+            margin-bottom: 2rem;
+        }
+
+        /* --- Ficha Técnica (Nueva Sección) --- */
+        .meta-card {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: var(--radius-md);
+            padding: 1.5rem;
+            margin: 2rem auto 0;
+            max-width: 800px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+            color: white;
+            backdrop-filter: blur(5px);
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .meta-icon { font-size: 1.2rem; }
+        .meta-label { font-weight: 600; font-size: 0.9rem; text-transform: uppercase; opacity: 0.8; }
+        .meta-value { font-weight: 700; font-size: 1.1rem; }
+
+        /* --- Tarjetas Principales --- */
+        .card {
+            background: var(--light-card);
+            border-radius: var(--radius-lg);
+            padding: 2.5rem;
+            margin-bottom: 3rem;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--light-border);
+            transition: all 0.3s ease;
+        }
+
+        .dark-mode .card {
+            background: var(--dark-card);
+            border-color: var(--dark-border);
+            box-shadow: var(--shadow-dark);
+        }
+
+        .section-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.2rem;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .section-title .number {
+            background: var(--primary);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.5rem;
+        }
+
+        /* --- Analogía --- */
+        .analogy-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .analogy-card {
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.1), rgba(6, 182, 212, 0.1));
+            border-radius: var(--radius-md);
+            padding: 2rem;
+            border-left: 5px solid var(--primary);
+            transition: transform 0.3s ease;
+        }
+
+        .analogy-card:hover { transform: translateY(-5px); }
+
+        .analogy-card .icon { font-size: 2.5rem; margin-bottom: 1rem; }
+
+        /* --- Simulación --- */
+        .simulation-card {
+            background: linear-gradient(135deg, var(--dark-card), #1a1f36);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            margin: 3rem 0;
+            color: white;
+        }
+
+        .simulation-controls {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .control-group {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 1.5rem;
+            border-radius: var(--radius-md);
+        }
+
+        .slider-label {
+            display: flex; justify-content: space-between; margin-bottom: 0.5rem; font-weight: 600;
+        }
+        .slider-value { color: var(--secondary-light); font-weight: 700; }
+
+        input[type="range"] {
+            width: 100%; height: 8px; border-radius: 4px; background: rgba(255, 255, 255, 0.1);
+            outline: none; -webkit-appearance: none;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none; width: 20px; height: 20px; border-radius: 50%;
+            background: var(--primary); cursor: pointer;
+        }
+
+        .simulation-area {
+            width: 100%; height: 400px; position: relative; margin: 2rem 0;
+            overflow: hidden; border-radius: var(--radius-md);
+            background: linear-gradient(to bottom, #dbeafe 0%, #3b82f6 100%); /* Efecto agua */
+            border: 4px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .dark-mode .simulation-area {
+             background: linear-gradient(to bottom, #1e293b 0%, #1e40af 100%);
+        }
+
+        .beaker-glass {
+            position: absolute; top: 20px; bottom: 20px; left: 50%; transform: translateX(-50%);
+            width: 300px; border-left: 5px solid rgba(255,255,255,0.5); 
+            border-right: 5px solid rgba(255,255,255,0.5);
+            border-bottom: 5px solid rgba(255,255,255,0.5);
+            border-radius: 0 0 20px 20px;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .solute-particle {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #fbbf24, #d97706); /* Partículas doradas */
+            box-shadow: 0 0 5px rgba(0,0,0,0.2);
+        }
+
+        .saturation-status {
+            position: absolute; top: 10px; right: 10px;
+            background: rgba(0,0,0,0.7); color: white; padding: 10px;
+            border-radius: var(--radius-sm); font-weight: bold;
+        }
+
+        /* --- Gráficos --- */
+        .graph-container {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 2rem; margin: 3rem 0;
+        }
+        .graph-card {
+            background: var(--light-card); border-radius: var(--radius-md); padding: 1.5rem; box-shadow: var(--shadow-lg);
+        }
+        .dark-mode .graph-card { background: var(--dark-card); }
+        .graph-canvas { width: 100%; height: 250px; }
+
+        /* --- Leyes y Factores --- */
+        .laws-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin: 2rem 0;
+        }
+        .law-card {
+            background: var(--light-card); border-radius: var(--radius-md); padding: 2rem;
+            border-top: 4px solid var(--primary); transition: all 0.3s ease;
+        }
+        .dark-mode .law-card { background: var(--dark-card); }
+        .law-card:hover { transform: translateY(-5px); box-shadow: 0 15px 30px rgba(0,0,0,0.1); }
+        .law-icon {
+            width: 60px; height: 60px; border-radius: var(--radius-md); background: var(--primary);
+            display: flex; align-items: center; justify-content: center; font-size: 1.8rem;
+            color: white; margin-bottom: 1rem;
+        }
+        .law-card.temp .law-icon { background: var(--accent); }
+        .law-card.pressure .law-icon { background: var(--secondary); }
+
+        .law-formula {
+            font-size: 1.3rem; text-align: center; margin: 1.5rem 0; padding: 1rem;
+            background: rgba(139, 92, 246, 0.1); border-radius: var(--radius-sm);
+            font-family: 'Space Grotesk', monospace;
+        }
+
+        /* --- Quiz --- */
+        .quiz-card {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            border-radius: var(--radius-lg); padding: 3rem; color: white; margin: 3rem 0;
+        }
+        .question {
+            background: rgba(255, 255, 255, 0.1); border-radius: var(--radius-md);
+            padding: 2rem; margin: 1.5rem 0; backdrop-filter: blur(10px);
+        }
+        .option {
+            background: rgba(255, 255, 255, 0.15); border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: var(--radius-sm); padding: 1rem; margin: 0.75rem 0;
+            cursor: pointer; transition: all 0.3s ease; display: flex; align-items: center; gap: 1rem;
+        }
+        .option:hover { background: rgba(255, 255, 255, 0.25); transform: translateX(5px); }
+        .option.correct { background: rgba(16, 185, 129, 0.5); border-color: var(--success); }
+        .option.incorrect { background: rgba(239, 68, 68, 0.5); border-color: var(--accent); }
+        .option-letter {
+            background: white; color: var(--primary); width: 30px; height: 30px;
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            font-weight: 800; flex-shrink: 0;
+        }
+
+        /* --- Footer --- */
+        .footer {
+            background: var(--dark-card); color: white; padding: 4rem 0; margin-top: 4rem;
+            border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+        }
+        .contact-btn {
+            display: inline-block; background: var(--primary); color: white;
+            padding: 0.75rem 1.5rem; border-radius: 50px; text-decoration: none; font-weight: 600;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .meta-card { flex-direction: column; gap: 1rem; align-items: flex-start; }
+            .beaker-glass { width: 80%; }
+        }
+    </style>
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/assets/site-shell.css">
+  <meta name="site-route" content="/guias-estudio/quimica-segundaria/soluciones/solubilidad-y-factores-que-la-afectan">
+  <meta name="site-category" content="Química">
+  <meta name="site-label" content="Solubilidad y Factores que la Afectan">
+</head>
+<body>
+
+<div class="header">
+    <div class="container">
+        <div class="nav-bar">
+            <div class="logo">
+                <div class="logo-icon">Q</div>
+                <span>Mundo Química</span>
+            </div>
+            <button class="theme-toggle" id="themeToggle">
+                <span id="themeIcon">🌙</span>
+            </button>
+        </div>
+        
+        <div class="nav-links">
+            <a href="#analogia" class="nav-btn">Analogía</a>
+            <a href="#simulacion" class="nav-btn">Lab Virtual</a>
+            <a href="#factores" class="nav-btn">Factores</a>
+            <a href="#graficos" class="nav-btn">Curvas</a>
+            <a href="#quiz" class="nav-btn">Quiz ICFES</a>
+        </div>
+        
+        <div class="hero">
+            <div class="hero-tag">Disoluciones Químicas</div>
+            <h1>Solubilidad y Factores</h1>
+            <p class="hero-subtitle">¿Por qué el azúcar se disuelve mejor en café caliente que en helado? Descubre la ciencia detrás de las mezclas perfectas.</p>
+            
+            <div class="meta-card">
+                <div class="meta-item">
+                    <span class="meta-icon">⏱️</span>
+                    <div>
+                        <div class="meta-label">Duración Estimada</div>
+                        <div class="meta-value">90 Minutos</div>
+                    </div>
+                </div>
+                <div class="meta-item">
+                    <span class="meta-icon">📚</span>
+                    <div>
+                        <div class="meta-label">Formato</div>
+                        <div class="meta-value">Teórico-Práctico (Web)</div>
+                    </div>
+                </div>
+                <div class="meta-item">
+                    <span class="meta-icon">🎯</span>
+                    <div>
+                        <div class="meta-label">Nivel</div>
+                        <div class="meta-value">Bachillerato / Media</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    
+    <section class="card" id="analogia">
+        <div class="section-title">
+            <span class="number">01</span>
+            <span>La Analogía del "Té Dulce"</span>
+        </div>
+        
+        <p style="font-size: 1.1rem; margin-bottom: 1.5rem;">Imagina que el <strong>Solvente</strong> (agua) es una fiesta y el <strong>Soluto</strong> (azúcar) son los invitados. La <strong>Temperatura</strong> es el ambiente de la fiesta. </p>
+        
+        <div class="analogy-grid">
+            <div class="analogy-card">
+                <div class="icon">🧊</div>
+                <h3>Solución Insaturada</h3>
+                <p>La fiesta está vacía. Puedes invitar a más gente (azúcar) y todos entran cómodamente. El té aún no está muy dulce.</p>
+            </div>
+            
+            <div class="analogy-card temp">
+                <div class="icon">⚖️</div>
+                <h3>Solución Saturada</h3>
+                <p>La fiesta está llena. Si intentas meter a una persona más, no cabe. Es el <strong>límite de solubilidad</strong> a esa temperatura.</p>
+            </div>
+            
+            <div class="analogy-card pressure">
+                <div class="icon">💥</div>
+                <h3>Precipitado</h3>
+                <p>Si fuerzas a entrar más invitados de los que caben, se quedarán sentados en el suelo (fondo del vaso). Eso es el azúcar que no se disuelve.</p>
+            </div>
+        </div>
+    </section>
+    
+    <section class="card" id="simulacion">
+        <div class="section-title">
+            <span class="number">02</span>
+            <span>Simulador de Solubilidad</span>
+        </div>
+        
+        <p>Añade soluto y cambia la temperatura. Observa cómo el calor permite disolver más partículas. Si bajas la temperatura con mucho soluto, ¡verás precipitación!</p>
+        
+        <div class="simulation-card">
+            <div class="simulation-controls">
+                <div class="control-group">
+                    <h3>🌡️ Temperatura del Agua</h3>
+                    <div class="slider-container">
+                        <div class="slider-label">
+                            <span>Energía (Calor)</span>
+                            <span class="slider-value" id="tempValue">50 °C</span>
+                        </div>
+                        <input type="range" id="tempSlider" min="10" max="90" value="50">
+                    </div>
+                    <p style="font-size: 0.9rem; opacity: 0.9;">Mayor temperatura = Mayor capacidad de disolver (Saturación más alta)</p>
+                </div>
+                
+                <div class="control-group">
+                    <h3>🍬 Cantidad de Soluto</h3>
+                    <div class="slider-container">
+                        <div class="slider-label">
+                            <span>Gramos agregados</span>
+                            <span class="slider-value" id="soluteValue">20 g</span>
+                        </div>
+                        <input type="range" id="soluteSlider" min="5" max="100" value="20">
+                    </div>
+                    <p style="font-size: 0.9rem; opacity: 0.9;">Añade partículas al vaso.</p>
+                </div>
+            </div>
+            
+            <div class="simulation-area">
+                <div class="saturation-status" id="satStatus">Estado: Insaturado</div>
+                <div class="beaker-glass" id="beaker">
+                    </div>
+            </div>
+            
+            <div style="text-align: center;">
+                <button onclick="resetSimulation()" class="contact-btn">Reiniciar Experimento</button>
+            </div>
+        </div>
+    </section>
+    
+    <section class="card" id="graficos">
+        <div class="section-title">
+            <span class="number">03</span>
+            <span>Curvas de Solubilidad</span>
+        </div>
+        
+        <p>El comportamiento cambia drásticamente dependiendo si el soluto es un sólido (como sal) o un gas (como el gas de una gaseosa).</p>
+        
+        <div class="graph-container">
+            <div class="graph-card">
+                <div class="graph-title" style="color: var(--accent);">📈 Sólidos en Líquidos</div>
+                <p>Generalmente, al <strong>aumentar la temperatura</strong>, aumenta la solubilidad. (Ej: Azúcar en agua).</p>
+                <canvas id="solidChart" class="graph-canvas"></canvas>
+            </div>
+            
+            <div class="graph-card">
+                <div class="graph-title" style="color: var(--secondary);">📉 Gases en Líquidos</div>
+                <p>Al <strong>aumentar la temperatura</strong>, el gas se escapa (disminuye solubilidad). (Ej: Gaseosa caliente pierde gas).</p>
+                <canvas id="gasChart" class="graph-canvas"></canvas>
+            </div>
+            
+            <div class="graph-card">
+                <div class="graph-title" style="color: var(--primary);">🍾 Ley de Henry (Presión)</div>
+                <p>Para gases: A <strong>mayor presión</strong>, mayor solubilidad. (Por eso las gaseosas se envasan a presión).</p>
+                <canvas id="henryChart" class="graph-canvas"></canvas>
+            </div>
+        </div>
+    </section>
+    
+    <section class="card" id="factores">
+        <div class="section-title">
+            <span class="number">04</span>
+            <span>Factores Determinantes</span>
+        </div>
+        
+        <div class="laws-grid">
+            <div class="law-card temp">
+                <div class="law-icon">T</div>
+                <h3>Temperatura</h3>
+                <p><strong>Sólidos:</strong> El calor ayuda a romper la red cristalina. (+T = +Solubilidad).</p>
+                <p><strong>Gases:</strong> El calor da energía cinética al gas para que escape del líquido. (+T = -Solubilidad).</p>
+            </div>
+            
+            <div class="law-card">
+                <div class="law-icon">N</div>
+                <h3>Naturaleza Química</h3>
+                <p><strong>"Lo semejante disuelve a lo semejante".</strong></p>
+                <p>Sustancias polares (agua) disuelven polares (sal, alcohol). No disuelven apolares (aceite).</p>
+                <div class="law-formula">Polar ≠ Apolar</div>
+            </div>
+            
+            <div class="law-card pressure">
+                <div class="law-icon">P</div>
+                <h3>Presión</h3>
+                <p>Solo afecta significativamente a los <strong>Gases</strong>.</p>
+                <p>Ley de Henry: La solubilidad de un gas es proporcional a la presión parcial sobre el líquido.</p>
+                <div class="law-formula">\[ S_g = k \cdot P_g \]</div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="card" id="quiz">
+        <div class="section-title">
+            <span class="number">05</span>
+            <span>Desafío de Conceptos</span>
+        </div>
+        
+        <div class="quiz-card">
+            <h2 style="text-align: center; margin-bottom: 2rem;">📝 Preguntas Tipo Examen</h2>
+            
+            <div class="question">
+                <p><strong>PREGUNTA 1.</strong> Un estudiante abre una botella de gaseosa fría y observa pocas burbujas. Luego, abre una botella de gaseosa caliente y el líquido se derrama con mucha espuma. Esto sucede porque:</p>
+                
+                <div class="option" onclick="checkAnswer(this, false)">
+                    <div class="option-letter">A</div>
+                    <div>El calor aumenta la presión interna del vidrio.</div>
+                </div>
+                
+                <div class="option" onclick="checkAnswer(this, true)">
+                    <div class="option-letter">B</div>
+                    <div>Al aumentar la temperatura, disminuye la solubilidad del gas (CO₂), haciendo que escape rápidamente.</div>
+                </div>
+                
+                <div class="option" onclick="checkAnswer(this, false)">
+                    <div class="option-letter">C</div>
+                    <div>El gas se vuelve líquido con el calor.</div>
+                </div>
+                
+                <div id="feedback1" style="margin-top: 1rem; font-weight: 600; display: none;"></div>
+            </div>
+            
+            <div class="question">
+                <p><strong>PREGUNTA 2.</strong> Tienes un vaso con agua y aceite que no se mezclan. ¿Qué factor explica este fenómeno?</p>
+                
+                <div class="option" onclick="checkAnswer2(this, true)">
+                    <div class="option-letter">A</div>
+                    <div>Naturaleza química: El agua es polar y el aceite es apolar.</div>
+                </div>
+                
+                <div class="option" onclick="checkAnswer2(this, false)">
+                    <div class="option-letter">B</div>
+                    <div>Diferencia de temperatura entre ambos líquidos.</div>
+                </div>
+                
+                <div class="option" onclick="checkAnswer2(this, false)">
+                    <div class="option-letter">C</div>
+                    <div>La presión atmosférica impide la mezcla.</div>
+                </div>
+                
+                <div id="feedback2" style="margin-top: 1rem; font-weight: 600; display: none;"></div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 2rem;">
+                <button onclick="resetQuiz()" class="contact-btn" style="border: 1px solid white;">Reiniciar Quiz</button>
+            </div>
+        </div>
+    </section>
+    
+    <footer class="footer">
+        <div class="container">
+            <div style="text-align: center;">
+                <div class="logo" style="justify-content: center; margin-bottom: 1rem;">
+                    <div class="logo-icon">Q</div>
+                    <span>Mundo Química</span>
+                </div>
+                <p>© 2024 Guía de Solubilidad | Prof. Carlos Sibaja</p>
+                <div style="margin-top: 2rem;">
+                     <a href="mailto:carlossibaja644@gmail.com" class="contact-btn">Contactar Profesor</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+</div>
+
+<script>
+    // =========== MODO OSCURO ===========
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+    const body = document.body;
+    
+    themeToggle.addEventListener('click', () => {
+        body.classList.toggle('dark-mode');
+        themeIcon.textContent = body.classList.contains('dark-mode') ? '☀️' : '🌙';
+    });
+
+    // =========== SIMULACIÓN: DISOLUCIÓN Y PRECIPITACIÓN ===========
+    let particles = [];
+    let animationId;
+    
+    function createParticles() {
+        const container = document.getElementById('beaker');
+        const temp = parseInt(document.getElementById('tempSlider').value);
+        const amount = parseInt(document.getElementById('soluteSlider').value);
+        
+        // Actualizar textos
+        document.getElementById('tempValue').textContent = `${temp} °C`;
+        document.getElementById('soluteValue').textContent = `${amount} g`;
+        
+        // Calcular Límite de Solubilidad (Fórmula ficticia para simulación)
+        // Ejemplo: A 10°C caben 20g, a 90°C caben 100g.
+        const saturationLimit = temp + 10; 
+        
+        // Estado de Saturación
+        const statusDiv = document.getElementById('satStatus');
+        if (amount < saturationLimit) {
+            statusDiv.textContent = "Estado: Insaturado (Se disuelve bien)";
+            statusDiv.style.background = "rgba(16, 185, 129, 0.8)"; // Verde
+        } else if (amount === saturationLimit) {
+            statusDiv.textContent = "Estado: Saturado (Límite exacto)";
+            statusDiv.style.background = "rgba(245, 158, 11, 0.8)"; // Amarillo
+        } else {
+            statusDiv.textContent = `Estado: Sobresaturado (Precipitado: ${amount - saturationLimit}g)`;
+            statusDiv.style.background = "rgba(239, 68, 68, 0.8)"; // Rojo
+        }
+
+        // Limpiar
+        container.innerHTML = '';
+        particles = [];
+
+        // Crear partículas
+        for (let i = 0; i < amount; i++) {
+            const p = document.createElement('div');
+            p.className = 'solute-particle';
+            
+            // Tamaño
+            const size = 6 + Math.random() * 4;
+            p.style.width = `${size}px`;
+            p.style.height = `${size}px`;
+            
+            // Lógica: Si i < limite, flota (disuelto). Si i > limite, cae (precipitado).
+            const isDissolved = i < saturationLimit;
+            
+            // Posición inicial
+            let x = Math.random() * 280; // Ancho del vaso aprox
+            let y = isDissolved ? Math.random() * 300 : 350; // Disuelto vs Fondo
+            
+            p.style.left = `${x}px`;
+            p.style.top = `${y}px`;
+            
+            // Datos para animación
+            p.data = {
+                x: x,
+                y: y,
+                vx: (Math.random() - 0.5) * (temp / 10), // Velocidad basada en temp
+                vy: (Math.random() - 0.5) * (temp / 10),
+                isDissolved: isDissolved
+            };
+            
+            container.appendChild(p);
+            particles.push(p);
+        }
+        
+        if (animationId) cancelAnimationFrame(animationId);
+        animate();
+    }
+    
+    function animate() {
+        particles.forEach(p => {
+            const d = p.data;
+            
+            if (d.isDissolved) {
+                // Movimiento Browniano (Disuelto)
+                d.x += d.vx;
+                d.y += d.vy;
+                
+                // Rebotes en paredes del vaso (aprox 300x400)
+                if (d.x <= 0 || d.x >= 290) d.vx *= -1;
+                if (d.y <= 0 || d.y >= 390) d.vy *= -1;
+                
+                p.style.left = `${d.x}px`;
+                p.style.top = `${d.y}px`;
+            } else {
+                // Precipitado (Acumulado en el fondo)
+                // Pequeña vibración, pero se quedan abajo
+                let jitter = (Math.random() - 0.5) * 0.5;
+                p.style.left = `${d.x + jitter}px`;
+                p.style.top = `${380 + jitter * 2}px`; // Fondo del vaso
+            }
+        });
+        animationId = requestAnimationFrame(animate);
+    }
+    
+    function resetSimulation() {
+        document.getElementById('tempSlider').value = 50;
+        document.getElementById('soluteSlider').value = 20;
+        createParticles();
+    }
+    
+    // Listeners Simulación
+    document.getElementById('tempSlider').addEventListener('input', createParticles);
+    document.getElementById('soluteSlider').addEventListener('input', createParticles);
+
+    // =========== GRÁFICOS ===========
+    function initCharts() {
+        // 1. Sólidos (Curva exponencial suave)
+        new Chart(document.getElementById('solidChart'), {
+            type: 'line',
+            data: {
+                labels: [0, 20, 40, 60, 80, 100],
+                datasets: [{
+                    label: 'Solubilidad (g/100ml)',
+                    data: [10, 30, 45, 60, 90, 130],
+                    borderColor: '#f43f5e',
+                    backgroundColor: 'rgba(244, 63, 94, 0.1)',
+                    fill: true, tension: 0.4
+                }]
+            },
+            options: { plugins: { title: { display: true, text: 'Temperatura vs Solubilidad (Sólidos)' } } }
+        });
+
+        // 2. Gases (Curva descendente)
+        new Chart(document.getElementById('gasChart'), {
+            type: 'line',
+            data: {
+                labels: [0, 20, 40, 60, 80, 100],
+                datasets: [{
+                    label: 'Solubilidad Gas',
+                    data: [100, 70, 45, 25, 10, 5],
+                    borderColor: '#06b6d4',
+                    backgroundColor: 'rgba(6, 182, 212, 0.1)',
+                    fill: true, tension: 0.4
+                }]
+            },
+            options: { plugins: { title: { display: true, text: 'Temperatura vs Solubilidad (Gases)' } } }
+        });
+
+        // 3. Henry (Lineal Presión)
+        new Chart(document.getElementById('henryChart'), {
+            type: 'line',
+            data: {
+                labels: [1, 2, 3, 4, 5], // Atmósferas
+                datasets: [{
+                    label: 'Solubilidad Gas',
+                    data: [10, 20, 30, 40, 50],
+                    borderColor: '#8b5cf6',
+                    borderDash: [5, 5],
+                    backgroundColor: 'rgba(139, 92, 246, 0.1)',
+                    fill: true
+                }]
+            },
+            options: { 
+                plugins: { title: { display: true, text: 'Presión vs Solubilidad (Ley de Henry)' } },
+                scales: { x: { title: { display: true, text: 'Presión (atm)' } } }
+            }
+        });
+    }
+
+    // =========== QUIZ ===========
+    function checkAnswer(el, isCorrect) {
+        const feedback = document.getElementById('feedback1');
+        displayFeedback(el, isCorrect, feedback, '✅ ¡Correcto! El calor da energía al gas para escapar.', '❌ Incorrecto. Piénsalo: ¿El gas se queda o se va con el calor?');
+    }
+
+    function checkAnswer2(el, isCorrect) {
+        const feedback = document.getElementById('feedback2');
+        displayFeedback(el, isCorrect, feedback, '✅ ¡Correcto! Lo semejante disuelve lo semejante.', '❌ Incorrecto. Revisa el concepto de Polaridad.');
+    }
+
+    function displayFeedback(el, isCorrect, feedbackEl, successMsg, errorMsg) {
+        const options = el.parentElement.querySelectorAll('.option');
+        options.forEach(opt => opt.style.pointerEvents = 'none'); // Bloquear
+        
+        if (isCorrect) {
+            el.classList.add('correct');
+            feedbackEl.textContent = successMsg;
+            feedbackEl.style.color = '#10b981';
+        } else {
+            el.classList.add('incorrect');
+            feedbackEl.textContent = errorMsg;
+            feedbackEl.style.color = '#ef4444';
+        }
+        feedbackEl.style.display = 'block';
+    }
+
+    function resetQuiz() {
+        document.querySelectorAll('.option').forEach(opt => {
+            opt.classList.remove('correct', 'incorrect');
+            opt.style.pointerEvents = 'auto';
+        });
+        document.getElementById('feedback1').style.display = 'none';
+        document.getElementById('feedback2').style.display = 'none';
+    }
+
+    // Inicializar
+    window.onload = function() {
+        createParticles();
+        initCharts();
+        
+        // Animación de entrada
+        const cards = document.querySelectorAll('.card');
+        cards.forEach((card, index) => {
+            setTimeout(() => {
+                card.style.opacity = '1';
+                card.style.transform = 'translateY(0)';
+            }, index * 200);
+        });
+    };
+</script>
+
+  <script defer src="/assets/site-shell.js"></script>
+</body>
+</html>

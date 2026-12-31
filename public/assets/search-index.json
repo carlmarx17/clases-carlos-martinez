@@ -1,0 +1,944 @@
+[
+  {
+    "title": "Carlos Martínez — Tutorías de Ciencias y Mundos Literarios",
+    "label": "Inicio",
+    "category": "Inicio",
+    "path": "/"
+  },
+  {
+    "title": "Carlos Martinez Academy | Ciencias & Idiomas",
+    "label": "Cursos Disponibles",
+    "category": "Cursos",
+    "path": "/cursos-disponibles/"
+  },
+  {
+    "title": "Nicole Marulanda | High Impact English 2026",
+    "label": "High Impact English for Business",
+    "category": "Cursos",
+    "path": "/cursos-disponibles/course-english-for-business/"
+  },
+  {
+    "title": "Metodología Científica | Nicole Marulanda",
+    "label": "Metodología — English for Business",
+    "category": "Cursos",
+    "path": "/cursos-disponibles/course-english-for-business/methodology/"
+  },
+  {
+    "title": "Registro | Nicole Marulanda High Impact English",
+    "label": "Registro — English for Business",
+    "category": "Cursos",
+    "path": "/cursos-disponibles/course-english-for-business/register/"
+  },
+  {
+    "title": "Syllabus 2026 | Nicole Marulanda",
+    "label": "Horarios y Syllabus — English for Business",
+    "category": "Cursos",
+    "path": "/cursos-disponibles/course-english-for-business/schedule/"
+  },
+  {
+    "title": "Student Dashboard | Nicole Marulanda",
+    "label": "Student Dashboard — English for Business",
+    "category": "Cursos",
+    "path": "/cursos-disponibles/course-english-for-business/student-dashboard/"
+  },
+  {
+    "title": "FutureLab | Bootcamp de Ciencias Aplicadas",
+    "label": "FutureLab — Bootcamp de Ciencias",
+    "category": "Cursos",
+    "path": "/cursos-disponibles/curso-ciencia-para-ninos/"
+  },
+  {
+    "title": "Diferenciación Numérica: Guía Maestra | C. Martinez",
+    "label": "Curso Universitario — Diferenciación Numérica",
+    "category": "Cursos",
+    "path": "/cursos-disponibles/curso-para-universitarios/"
+  },
+  {
+    "title": "NM Teens | Level Up Your English",
+    "label": "NM Teens — English for Kids & Teens",
+    "category": "Cursos",
+    "path": "/cursos-disponibles/english-for-kids/"
+  },
+  {
+    "title": "Universo de Saberes - Biblioteca y Temas",
+    "label": "Universo de Saberes — Biblioteca",
+    "category": "Guías de Estudio",
+    "path": "/guias-de-estudio/"
+  },
+  {
+    "title": "Universo de Saberes - Recursos Educativos del Profesor Carlos Martínez",
+    "label": "Guias Estudio",
+    "category": "Guías de Estudio",
+    "path": "/guias-estudio/"
+  },
+  {
+    "title": "Biología Interactiva | El Mundo Vivo",
+    "label": "Biologia Segundaria",
+    "category": "Biología",
+    "path": "/guias-estudio/biologia-segundaria/"
+  },
+  {
+    "title": "El Cuerpo Humano - Sistemas | Frankenstein",
+    "label": "Cuerpo Humano",
+    "category": "Biología",
+    "path": "/guias-estudio/biologia-segundaria/cuerpo-humano/"
+  },
+  {
+    "title": "Aparato Digestivo | Frankenstein",
+    "label": "Aparato Digestivo",
+    "category": "Biología",
+    "path": "/guias-estudio/biologia-segundaria/cuerpo-humano/aparato-digestivo/"
+  },
+  {
+    "title": "Ecología: El Entorno de Macondo",
+    "label": "Ecologia",
+    "category": "Biología",
+    "path": "/guias-estudio/biologia-segundaria/ecologia/"
+  },
+  {
+    "title": "La Ciénaga: Ecosistemas y Barreras - Guías de Estudio Interactivas",
+    "label": "Ecosistemas y Biomas",
+    "category": "Biología",
+    "path": "/guias-estudio/biologia-segundaria/ecologia/ecosistemas-y-biomas/"
+  },
+  {
+    "title": "Climatología Mágica | Estudio Avanzado de Macondo",
+    "label": "Metrologia Macondo",
+    "category": "Biología",
+    "path": "/guias-estudio/biologia-segundaria/ecologia/metrologia-macondo/"
+  },
+  {
+    "title": "Genética: Un Mundo Feliz - Centro de Condicionamiento Central",
+    "label": "Genetica",
+    "category": "Biología",
+    "path": "/guias-estudio/biologia-segundaria/genetica/"
+  },
+  {
+    "title": "ADN y ARN: Gattaca - Tu Código Genético es Tu Destino",
+    "label": "ADN y ARN",
+    "category": "Biología",
+    "path": "/guias-estudio/biologia-segundaria/genetica/adn-y-arn/"
+  },
+  {
+    "title": "Leyes de Mendel - Genética Divertida",
+    "label": "Leyes de Mendel",
+    "category": "Biología",
+    "path": "/guias-estudio/biologia-segundaria/genetica/leyes-de-mendel/"
+  },
+  {
+    "title": "Teoría Celular | Historia de la Vida",
+    "label": "Teoria Celular",
+    "category": "Biología",
+    "path": "/guias-estudio/biologia-segundaria/teoria-celular/"
+  },
+  {
+    "title": "Mitosis y Meiosis: La Fábrica y el Baile Celular",
+    "label": "Mitosis y Meiosis",
+    "category": "Biología",
+    "path": "/guias-estudio/biologia-segundaria/teoria-celular/mitosis-y-meiosis/"
+  },
+  {
+    "title": "Biología | Nivel Secundaria",
+    "label": "Biologia Universitaria",
+    "category": "Biología",
+    "path": "/guias-estudio/biologia-universitaria/"
+  },
+  {
+    "title": "Neurociencia del Soma | Condicionamiento vs Aprendizaje",
+    "label": "Neurociencia del Soma",
+    "category": "Biología",
+    "path": "/guias-estudio/biologia-universitaria/neurociencia-del-soma/"
+  },
+  {
+    "title": "Mundo Veterinaria | Farmacología Interactiva",
+    "label": "Veterinaria",
+    "category": "Biología",
+    "path": "/guias-estudio/biologia-universitaria/veterinaria/"
+  },
+  {
+    "title": "La Odisea Bioquímica: La Isla de los Carbohidratos",
+    "label": "Bioquimica",
+    "category": "Bioquímica",
+    "path": "/guias-estudio/bioquimica/"
+  },
+  {
+    "title": "La Odisea Bioquímica: El Mar de los Lípidos",
+    "label": "Lipidos",
+    "category": "Bioquímica",
+    "path": "/guias-estudio/bioquimica/lipidos/"
+  },
+  {
+    "title": "La Odisea Bioquímica: La Tierra de las Proteínas",
+    "label": "Proteinas",
+    "category": "Bioquímica",
+    "path": "/guias-estudio/bioquimica/proteinas/"
+  },
+  {
+    "title": "Física - Secundaria | Carlos Martínez",
+    "label": "Fisica Segundaria",
+    "category": "Física",
+    "path": "/guias-estudio/fisica-segundaria/"
+  },
+  {
+    "title": "El Principito | Astronomía y Filosofía",
+    "label": "Astronomia",
+    "category": "Física",
+    "path": "/guias-estudio/fisica-segundaria/astronomia/"
+  },
+  {
+    "title": "Tratado de Astrobiología | Guerra de los Mundos",
+    "label": "Astrobiologia",
+    "category": "Física",
+    "path": "/guias-estudio/fisica-segundaria/astronomia/astrobiologia/"
+  },
+  {
+    "title": "Mundo Astronomía Interactiva | Prof. Carlos Alberto Martinez",
+    "label": "Coordenadas Astornomicas",
+    "category": "Física",
+    "path": "/guias-estudio/fisica-segundaria/astronomia/coordenadas-astornomicas/"
+  },
+  {
+    "title": "Calor y Temperatura | Aprendizaje Vivencial",
+    "label": "Calor y Temperatura",
+    "category": "Física",
+    "path": "/guias-estudio/fisica-segundaria/calor-y-temperatura/"
+  },
+  {
+    "title": "Dilatación Térmica: La Magia de la Expansión | Tutorías de Ciencias",
+    "label": "Dilatacion Termica",
+    "category": "Física",
+    "path": "/guias-estudio/fisica-segundaria/calor-y-temperatura/dilatacion-termica/"
+  },
+  {
+    "title": "Mundo Termodinámica: El Calor en Acción - Carlos Martinez Clases",
+    "label": "Calorimetria",
+    "category": "Física",
+    "path": "/guias-estudio/fisica-segundaria/calorimetria/"
+  },
+  {
+    "title": "Electricidad | Descubre la Energía que Mueve el Mundo",
+    "label": "Electricidad",
+    "category": "Física",
+    "path": "/guias-estudio/fisica-segundaria/electricidad/"
+  },
+  {
+    "title": "Ley de Ohm: Aprende Electricidad | Carlos Sibaja",
+    "label": "Ley de Ohm",
+    "category": "Física",
+    "path": "/guias-estudio/fisica-segundaria/electricidad/ley-de-ohm/"
+  },
+  {
+    "title": "Mecánica Vivencial | Carlos Martínez",
+    "label": "Mecanica",
+    "category": "Física",
+    "path": "/guias-estudio/fisica-segundaria/mecanica/"
+  },
+  {
+    "title": "Mundo Físico · Cinemática (MRU · MRUV · Caída Libre)",
+    "label": "Cinematica",
+    "category": "Física",
+    "path": "/guias-estudio/fisica-segundaria/mecanica/cinematica/"
+  },
+  {
+    "title": "Física Pro | Prof. Carlos Sibaja",
+    "label": "Movimiento Circular",
+    "category": "Física",
+    "path": "/guias-estudio/fisica-segundaria/mecanica/cinematica/movimiento-circular/"
+  },
+  {
+    "title": "Conservación de la Cantidad de Movimiento | Física Interactiva",
+    "label": "Conservacion Momento",
+    "category": "Física",
+    "path": "/guias-estudio/fisica-segundaria/mecanica/conservacion-momento/"
+  },
+  {
+    "title": "Conversión de Unidades: Guía Definitiva | Profesor Carlos Martínez",
+    "label": "Conversion de Unidades",
+    "category": "Física",
+    "path": "/guias-estudio/fisica-segundaria/mecanica/conversion-de-unidades/"
+  },
+  {
+    "title": "Mundo Físico · Leyes de Newton (Flashcards + Quiz)",
+    "label": "Leyes de Newton",
+    "category": "Física",
+    "path": "/guias-estudio/fisica-segundaria/mecanica/leyes-de-newton/"
+  },
+  {
+    "title": "Mundo Físico | Dinámica y Leyes de Newton",
+    "label": "Ejersiios Resuletos",
+    "category": "Física",
+    "path": "/guias-estudio/fisica-segundaria/mecanica/leyes-de-newton/ejersiios-resuletos/"
+  },
+  {
+    "title": "Magnitudes: Conceptos y Aplicaciones Reales",
+    "label": "Magnitudes",
+    "category": "Física",
+    "path": "/guias-estudio/fisica-segundaria/mecanica/magnitudes/"
+  },
+  {
+    "title": "Trabajo y Energía - Guía Interactiva | Física",
+    "label": "Trabajo y Energia",
+    "category": "Física",
+    "path": "/guias-estudio/fisica-segundaria/mecanica/trabajo-y-energia/"
+  },
+  {
+    "title": "Potencia en Física · Mundo Mecánica",
+    "label": "Potencia",
+    "category": "Física",
+    "path": "/guias-estudio/fisica-segundaria/mecanica/trabajo-y-energia/potencia/"
+  },
+  {
+    "title": "Mundo Mecánica · Solucionario Interactivo",
+    "label": "Problemas Resueltos",
+    "category": "Física",
+    "path": "/guias-estudio/fisica-segundaria/mecanica/trabajo-y-energia/problemas-resueltos/"
+  },
+  {
+    "title": "Odisea Vectorial: Navegación Interestelar | Prof. Carlos Martínez",
+    "label": "Vectores",
+    "category": "Física",
+    "path": "/guias-estudio/fisica-segundaria/mecanica/vectores/"
+  },
+  {
+    "title": "Óptica - Guía Pedagógica Completa | Física para Secundaria",
+    "label": "Optica",
+    "category": "Física",
+    "path": "/guias-estudio/fisica-segundaria/optica/"
+  },
+  {
+    "title": "Alicia: Óptica a través del Espejo | Prof. Carlos Alberto Martínez",
+    "label": "Espejos",
+    "category": "Física",
+    "path": "/guias-estudio/fisica-segundaria/optica/espejos/"
+  },
+  {
+    "title": "Arrietty: El Mundo de las Lentes | Prof. Carlos Alberto Martínez",
+    "label": "Lentes",
+    "category": "Física",
+    "path": "/guias-estudio/fisica-segundaria/optica/lentes/"
+  },
+  {
+    "title": "Física Universitaria: Guía de Supervivencia",
+    "label": "Fisica Universitaria",
+    "category": "Física",
+    "path": "/guias-estudio/fisica-universitaria/"
+  },
+  {
+    "title": "Electromagnetismo Avanzado - Guía de Estudio",
+    "label": "Electromagnetismo",
+    "category": "Física",
+    "path": "/guias-estudio/fisica-universitaria/electromagnetismo/"
+  },
+  {
+    "title": "Ley de Coulomb - El Poder de las Cargas",
+    "label": "Ley de Columb",
+    "category": "Física",
+    "path": "/guias-estudio/fisica-universitaria/electromagnetismo/ley-de-columb/"
+  },
+  {
+    "title": "Mundo Física | Prof. Carlos Alberto Martinez",
+    "label": "Leyes de Kirchoff",
+    "category": "Física",
+    "path": "/guias-estudio/fisica-universitaria/electromagnetismo/leyes-de-kirchoff/"
+  },
+  {
+    "title": "Mecánica Clásica - El Origen de Todo",
+    "label": "Mecanica",
+    "category": "Física",
+    "path": "/guias-estudio/fisica-universitaria/mecanica/"
+  },
+  {
+    "title": "Cinemática Vectorial: El Movimiento en 3D",
+    "label": "Cinematica Vectorial",
+    "category": "Física",
+    "path": "/guias-estudio/fisica-universitaria/mecanica/cinematica-vectorial/"
+  },
+  {
+    "title": "Mecánica del Cuerpo Rígido - Nivel Avanzado",
+    "label": "Cuerpo Rigidio",
+    "category": "Física",
+    "path": "/guias-estudio/fisica-universitaria/mecanica/cuerpo-rigidio/"
+  },
+  {
+    "title": "Dinámica Universitaria - MathJax v3 Enabled",
+    "label": "Dinamica",
+    "category": "Física",
+    "path": "/guias-estudio/fisica-universitaria/mecanica/dinamica/"
+  },
+  {
+    "title": "Sistemas de Referencia | Masterclass Física",
+    "label": "Sistemas de Referencia — Masterclass Física",
+    "category": "Guías de Estudio",
+    "path": "/guias-estudio/fisica-universitaria/mecanica/neurociencia-del-soma/"
+  },
+  {
+    "title": "Sistemas de Referencia | Masterclass Física",
+    "label": "Sistema de referencia",
+    "category": "Física",
+    "path": "/guias-estudio/fisica-universitaria/mecanica/sistema-de-referencia/"
+  },
+  {
+    "title": "Matemáticas Secundaria - Guía Completa",
+    "label": "Matematicas Segundaria",
+    "category": "Matemáticas",
+    "path": "/guias-estudio/matematicas-segundaria/"
+  },
+  {
+    "title": "Expresiones Algebraicas - Guía Gen Z",
+    "label": "Algebra Basica",
+    "category": "Matemáticas",
+    "path": "/guias-estudio/matematicas-segundaria/algebra-basica/"
+  },
+  {
+    "title": "Ecuaciones de 1er Grado | Aprende Fácil",
+    "label": "Ecuaciones de primer grado",
+    "category": "Matemáticas",
+    "path": "/guias-estudio/matematicas-segundaria/algebra-basica/ecuaciones-de-primer-grado/"
+  },
+  {
+    "title": "Mundo Factorización | Aprende Matemáticas Jugando",
+    "label": "Factorizacion",
+    "category": "Matemáticas",
+    "path": "/guias-estudio/matematicas-segundaria/algebra-basica/factorizacion/"
+  },
+  {
+    "title": "Sistemas de Ecuaciones Lineales | Guía Completa",
+    "label": "Sistemas de ecuaciones",
+    "category": "Matemáticas",
+    "path": "/guias-estudio/matematicas-segundaria/algebra-basica/sistemas-de-ecuaciones/"
+  },
+  {
+    "title": "Aritmética: La Base de Todo",
+    "label": "Aritmetica",
+    "category": "Matemáticas",
+    "path": "/guias-estudio/matematicas-segundaria/aritmetica/"
+  },
+  {
+    "title": "Mundo Fracción | Aprende Matemáticas Jugando",
+    "label": "Fracciones",
+    "category": "Matemáticas",
+    "path": "/guias-estudio/matematicas-segundaria/aritmetica/fracciones/"
+  },
+  {
+    "title": "Números Enteros - Aprende Matemáticas Divirtiéndote",
+    "label": "Numeros enteros y racionales",
+    "category": "Matemáticas",
+    "path": "/guias-estudio/matematicas-segundaria/aritmetica/numeros-enteros-y-racionales/"
+  },
+  {
+    "title": "Operaciones Básicas - Aprende Matemáticas Divirtiéndote",
+    "label": "Operaciones",
+    "category": "Matemáticas",
+    "path": "/guias-estudio/matematicas-segundaria/aritmetica/operaciones/"
+  },
+  {
+    "title": "Mundo Porcentaje | Prof. Carlos Alberto Martinez",
+    "label": "Porcentajes",
+    "category": "Matemáticas",
+    "path": "/guias-estudio/matematicas-segundaria/aritmetica/porcentajes/"
+  },
+  {
+    "title": "Mundo Proporción | Prof. Carlos Alberto Martinez",
+    "label": "Proporciones y razones",
+    "category": "Matemáticas",
+    "path": "/guias-estudio/matematicas-segundaria/aritmetica/proporciones-y-razones/"
+  },
+  {
+    "title": "La Regla de 3: El Secreto del Universo - Carlos Martinez Clases",
+    "label": "Reglas de 3",
+    "category": "Matemáticas",
+    "path": "/guias-estudio/matematicas-segundaria/aritmetica/reglas-de-3/"
+  },
+  {
+    "title": "Mundo Cuadrático | Explora las Parábolas",
+    "label": "Funcion Cuadratica",
+    "category": "Matemáticas",
+    "path": "/guias-estudio/matematicas-segundaria/funcion-cuadratica/"
+  },
+  {
+    "title": "Apuntes para Emi 🌊 | Función Exponencial",
+    "label": "Funcion Exponencl ejercicio",
+    "category": "Matemáticas",
+    "path": "/guias-estudio/matematicas-segundaria/funcion-exponencl-ejercicio/"
+  },
+  {
+    "title": "Geometría: El Mapa del Universo",
+    "label": "Geometria",
+    "category": "Matemáticas",
+    "path": "/guias-estudio/matematicas-segundaria/geometria/"
+  },
+  {
+    "title": "Geometría y Teoremas en la Guerra de Troya",
+    "label": "Perimetros Y Areas",
+    "category": "Matemáticas",
+    "path": "/guias-estudio/matematicas-segundaria/geometria/perimetros-y-areas/"
+  },
+  {
+    "title": "Teorema de Pitágoras | Aprende Matemáticas",
+    "label": "Pitagoras",
+    "category": "Matemáticas",
+    "path": "/guias-estudio/matematicas-segundaria/geometria/pitagoras/"
+  },
+  {
+    "title": "Astronomía en tu Vida Diaria | Prof. Carlos Alberto Martinez",
+    "label": "Teorema de Tales",
+    "category": "Matemáticas",
+    "path": "/guias-estudio/matematicas-segundaria/geometria/teorema-de-tales/"
+  },
+  {
+    "title": "Trigonometría - El Arte de los Triángulos",
+    "label": "Trigonometria",
+    "category": "Matemáticas",
+    "path": "/guias-estudio/matematicas-segundaria/trigonometria/"
+  },
+  {
+    "title": "Odisea: Trigonometría de la Navegación | Tutorías Carlos",
+    "label": "Aplicaicones Trigonometria",
+    "category": "Matemáticas",
+    "path": "/guias-estudio/matematicas-segundaria/trigonometria/aplicaicones-trigonometria/"
+  },
+  {
+    "title": "Matemáticas Universitarias | Carlos Martínez",
+    "label": "Matematicas Universitarias",
+    "category": "Matemáticas",
+    "path": "/guias-estudio/matematicas-universitarias/"
+  },
+  {
+    "title": "Álgebra Lineal | Vectores, Matrices y Transformaciones",
+    "label": "Algebra Lineal",
+    "category": "Matemáticas",
+    "path": "/guias-estudio/matematicas-universitarias/algebra-lineal/"
+  },
+  {
+    "title": "Álgebra Lineal | Matrices y Determinantes",
+    "label": "Matrices y Determinantes",
+    "category": "Matemáticas",
+    "path": "/guias-estudio/matematicas-universitarias/algebra-lineal/matrices-y-determinantes/"
+  },
+  {
+    "title": "Álgebra Lineal | Sistemas de Ecuaciones Lineales",
+    "label": "Sistemas de Ecuaciones Lineales",
+    "category": "Matemáticas",
+    "path": "/guias-estudio/matematicas-universitarias/algebra-lineal/sistemas-de-ecuaciones-lineales/"
+  },
+  {
+    "title": "Master en Transformaciones Lineales | Visualizador Interactivo",
+    "label": "Transformaciones Lineales",
+    "category": "Matemáticas",
+    "path": "/guias-estudio/matematicas-universitarias/algebra-lineal/transformaciones-lineales/"
+  },
+  {
+    "title": "Cálculo Diferencial | Límites y Derivadas Interactivo",
+    "label": "Calculo Diferencial",
+    "category": "Matemáticas",
+    "path": "/guias-estudio/matematicas-universitarias/calculo-diferencial/"
+  },
+  {
+    "title": "Derivadas | Guía Interactiva y Tutorías",
+    "label": "Derivadas",
+    "category": "Matemáticas",
+    "path": "/guias-estudio/matematicas-universitarias/calculo-diferencial/derivadas/"
+  },
+  {
+    "title": "Gemas del Infinito Funcional | Prof. Carlos Martinez",
+    "label": "Funciones",
+    "category": "Matemáticas",
+    "path": "/guias-estudio/matematicas-universitarias/calculo-diferencial/funciones/"
+  },
+  {
+    "title": "Mundo Exponencial | Ejercicios y Soluciones",
+    "label": "Funciones Exponenciales",
+    "category": "Matemáticas",
+    "path": "/guias-estudio/matematicas-universitarias/calculo-diferencial/funciones/funciones-exponenciales/"
+  },
+  {
+    "title": "Límites y Continuidad | Guía Interactiva",
+    "label": "Limites y continuidad",
+    "category": "Matemáticas",
+    "path": "/guias-estudio/matematicas-universitarias/calculo-diferencial/limites-y-continuidad/"
+  },
+  {
+    "title": "Odisea Optimus | Prof. Carlos Alberto Martínez",
+    "label": "Optimizacion",
+    "category": "Matemáticas",
+    "path": "/guias-estudio/matematicas-universitarias/calculo-diferencial/optimizacion/"
+  },
+  {
+    "title": "Regla de la Cadena | Tutorías de Ciencias",
+    "label": "Regla de la Cadena",
+    "category": "Matemáticas",
+    "path": "/guias-estudio/matematicas-universitarias/calculo-diferencial/regla-de-la-cadena/"
+  },
+  {
+    "title": "Cálculo Integral Interactivo | Matemáticas Avanzadas",
+    "label": "Calculo Integral",
+    "category": "Matemáticas",
+    "path": "/guias-estudio/matematicas-universitarias/calculo-integral/"
+  },
+  {
+    "title": "Aplicaciones de Integrales | Economía y Ciencias Sociales",
+    "label": "Aplicaciones",
+    "category": "Matemáticas",
+    "path": "/guias-estudio/matematicas-universitarias/calculo-integral/aplicaciones/"
+  },
+  {
+    "title": "Cálculo Integral | Integrales Definidas e Indefinidas",
+    "label": "Integral Definida e Indefinida",
+    "category": "Matemáticas",
+    "path": "/guias-estudio/matematicas-universitarias/calculo-integral/integral-definida-e-indefinida/"
+  },
+  {
+    "title": "La Divina Comedia del Cálculo: El Infierno de Riemann",
+    "label": "Sumas de Riemann",
+    "category": "Matemáticas",
+    "path": "/guias-estudio/matematicas-universitarias/calculo-integral/sumas-de-riemann/"
+  },
+  {
+    "title": "La Divina Comedia del Cálculo: El Purgatorio de las Técnicas",
+    "label": "Tecnicas de Integracion",
+    "category": "Matemáticas",
+    "path": "/guias-estudio/matematicas-universitarias/calculo-integral/tecnicas-de-integracion/"
+  },
+  {
+    "title": "Paraíso Matemático: El Teorema Fundamental del Cálculo",
+    "label": "Teorema Fundamental del Calculo",
+    "category": "Matemáticas",
+    "path": "/guias-estudio/matematicas-universitarias/calculo-integral/teorema-fundamental-del-calculo/"
+  },
+  {
+    "title": "Ecuación de Bernoulli | Mate Interactiva",
+    "label": "Ecuacion Diferencial de Bernoulli",
+    "category": "Matemáticas",
+    "path": "/guias-estudio/matematicas-universitarias/ecuacion-diferencial-de-bernoulli/"
+  },
+  {
+    "title": "Ecuación de Bernoulli | Mate Interactiva",
+    "label": "Ecuacion Diferencial de bernoulli",
+    "category": "Matemáticas",
+    "path": "/guias-estudio/matematicas-universitarias/ecuacion-diferencial-de-bernoulli/"
+  },
+  {
+    "title": "Ecuaciones Diferenciales - Portal de Aprendizaje",
+    "label": "Ecuaciones Diferenciales",
+    "category": "Matemáticas",
+    "path": "/guias-estudio/matematicas-universitarias/ecuaciones-diferenciales/"
+  },
+  {
+    "title": "EDOs Lineales: Teoría, Ejemplos y Soluciones | Tutorías Carlos",
+    "label": "EDO Lineales",
+    "category": "Matemáticas",
+    "path": "/guias-estudio/matematicas-universitarias/ecuaciones-diferenciales/edo-lineales/"
+  },
+  {
+    "title": "EDO de Primer Orden - Ecuaciones Diferenciales",
+    "label": "EDO Primer Orden",
+    "category": "Matemáticas",
+    "path": "/guias-estudio/matematicas-universitarias/ecuaciones-diferenciales/edo-primer-orden/"
+  },
+  {
+    "title": "Estadística y Probabilidad - Sobrevive al Semestre",
+    "label": "Probabilidad y Estadistica",
+    "category": "Matemáticas",
+    "path": "/guias-estudio/matematicas-universitarias/probabilidad-y-estadistica/"
+  },
+  {
+    "title": "Inferencia Estadística: El Método Sherlock Holmes Pro | Carlos Sibaja",
+    "label": "Deduccion",
+    "category": "Matemáticas",
+    "path": "/guias-estudio/matematicas-universitarias/probabilidad-y-estadistica/deduccion/"
+  },
+  {
+    "title": "Inferencia Estadística | Prof. Carlos Alberto Martínez",
+    "label": "Inferencia Estadistica",
+    "category": "Matemáticas",
+    "path": "/guias-estudio/matematicas-universitarias/probabilidad-y-estadistica/inferencia-estadistica/"
+  },
+  {
+    "title": "Métodos Numéricos | Prof. Carlos Martínez",
+    "label": "Metodos Numericos",
+    "category": "Métodos Numéricos",
+    "path": "/guias-estudio/metodos-numericos/"
+  },
+  {
+    "title": "Diferenciación Numérica | Laboratorio Interactivo",
+    "label": "Diferencias Finitas",
+    "category": "Métodos Numéricos",
+    "path": "/guias-estudio/metodos-numericos/diferencias-finitas/"
+  },
+  {
+    "title": "Método de Newton-Raphson | Prof. Carlos Martínez",
+    "label": "Newton Rapson",
+    "category": "Métodos Numéricos",
+    "path": "/guias-estudio/metodos-numericos/newton-rapson/"
+  },
+  {
+    "title": "Resumen de Química | Tutorías de Ciencias",
+    "label": "Quimica Segundaria",
+    "category": "Química",
+    "path": "/guias-estudio/quimica-segundaria/"
+  },
+  {
+    "title": "Matchmaker Atómico | Taller de Estructuras de Lewis",
+    "label": "Estructuras de lewis",
+    "category": "Química",
+    "path": "/guias-estudio/quimica-segundaria/estructuras-de-lewis/"
+  },
+  {
+    "title": "Manual de Parejas Atómicas | Tipos de Enlaces",
+    "label": "Enlaces Quimicos",
+    "category": "Química",
+    "path": "/guias-estudio/quimica-segundaria/estructuras-de-lewis/enlaces-quimicos/"
+  },
+  {
+    "title": "Mundo Química · Leyes de los Gases",
+    "label": "Gases",
+    "category": "Química",
+    "path": "/guias-estudio/quimica-segundaria/gases/"
+  },
+  {
+    "title": "Modelos Atómicos | Evolución de la Materia",
+    "label": "Modelos Atomicos",
+    "category": "Química",
+    "path": "/guias-estudio/quimica-segundaria/modelos-atomicos/"
+  },
+  {
+    "title": "Mundo Química | Prof. Carlos Alberto Martinez",
+    "label": "Distribuciones Electronicas",
+    "category": "Química",
+    "path": "/guias-estudio/quimica-segundaria/modelos-atomicos/distribuciones-electronicas/"
+  },
+  {
+    "title": "Átomos, Compuestos y Mezclas | Mundo Química",
+    "label": "Mezclas , Elementos y Compuestos",
+    "category": "Química",
+    "path": "/guias-estudio/quimica-segundaria/modelos-atomicos/mezclas-elementos-y-compuestos/"
+  },
+  {
+    "title": "Nomenclatura Inorgánica | Mundo Química",
+    "label": "Nomenclatura",
+    "category": "Química",
+    "path": "/guias-estudio/quimica-segundaria/nomenclatura/"
+  },
+  {
+    "title": "Estados de Oxidación | Guía Completa con Ejercicios",
+    "label": "Estados de Oxidacion",
+    "category": "Química",
+    "path": "/guias-estudio/quimica-segundaria/nomenclatura/estados-de-oxidacion/"
+  },
+  {
+    "title": "Mundo Química Orgánica | Prof. Carlos Alberto Martinez",
+    "label": "Quimca Organica",
+    "category": "Química",
+    "path": "/guias-estudio/quimica-segundaria/quimca-organica/"
+  },
+  {
+    "title": "Mundo Funciones Oxigenadas | Prof. Carlos Alberto Martinez",
+    "label": "Funciones Oxigenadas",
+    "category": "Química",
+    "path": "/guias-estudio/quimica-segundaria/quimca-organica/funciones-oxigenadas/"
+  },
+  {
+    "title": "Mundo Hidrocarburos | Prof. Carlos Alberto Martinez",
+    "label": "Hidrocarburos",
+    "category": "Química",
+    "path": "/guias-estudio/quimica-segundaria/quimca-organica/hidrocarburos/"
+  },
+  {
+    "title": "Mundo Nomenclatura IUPAC | Prof. Carlos Alberto Martinez",
+    "label": "Nomenclatura",
+    "category": "Química",
+    "path": "/guias-estudio/quimica-segundaria/quimca-organica/nomenclatura/"
+  },
+  {
+    "title": "Mundo Reacciones Orgánicas | Prof. Carlos Alberto Martinez",
+    "label": "Reacciones Organicas",
+    "category": "Química",
+    "path": "/guias-estudio/quimica-segundaria/quimca-organica/reacciones-organicas/"
+  },
+  {
+    "title": "Química Orgánica Interactiva | Grupos Funcionales",
+    "label": "Resimen",
+    "category": "Química",
+    "path": "/guias-estudio/quimica-segundaria/quimca-organica/resimen/"
+  },
+  {
+    "title": "Laboratorio Virtual de Reacciones Químicas",
+    "label": "Reacciones Quimicas",
+    "category": "Química",
+    "path": "/guias-estudio/quimica-segundaria/reacciones-quimicas/"
+  },
+  {
+    "title": "Nomenclatura Inorgánica | Mundo Química",
+    "label": "Estecquiometria",
+    "category": "Química",
+    "path": "/guias-estudio/quimica-segundaria/reacciones-quimicas/estecquiometria/"
+  },
+  {
+    "title": "Soluciones Químicas - Laboratorio Virtual",
+    "label": "Soluciones",
+    "category": "Química",
+    "path": "/guias-estudio/quimica-segundaria/soluciones/"
+  },
+  {
+    "title": "Ácidos y Bases en Macondo | Química del Realismo Mágico",
+    "label": "Acidos y Bases",
+    "category": "Química",
+    "path": "/guias-estudio/quimica-segundaria/soluciones/acidos-y-bases/"
+  },
+  {
+    "title": "Química Interactiva · Concentraciones y Conversiones",
+    "label": "Ejersicios Resueltos",
+    "category": "Química",
+    "path": "/guias-estudio/quimica-segundaria/soluciones/ejersicios-resueltos/"
+  },
+  {
+    "title": "Mundo Química | Solubilidad y Soluciones",
+    "label": "Solubilidad y Factores que la Afectan",
+    "category": "Química",
+    "path": "/guias-estudio/quimica-segundaria/soluciones/solubilidad-y-factores-que-la-afectan/"
+  },
+  {
+    "title": "Tabla Periódica Interactiva | Química Elemental",
+    "label": "Tabla Periodica",
+    "category": "Química",
+    "path": "/guias-estudio/quimica-segundaria/tabla-periodica/"
+  },
+  {
+    "title": "Mundo Tabla Periódica | Prof. Carlos Alberto Martinez",
+    "label": "Propiedades periodicas",
+    "category": "Química",
+    "path": "/guias-estudio/quimica-segundaria/tabla-periodica/propiedades-periodicas/"
+  },
+  {
+    "title": "Calculus Inferno",
+    "label": "Calculus Inferno — La Divina Comedia",
+    "category": "Juegos Beta",
+    "path": "/juegos-beta/calculus-inferno/"
+  },
+  {
+    "title": "La Ilíada: Geometría Analítica de la Guerra de Troya",
+    "label": "La Ilíada: Tiro Parabólico y Geometría Analítica",
+    "category": "Juegos Beta",
+    "path": "/juegos-beta/la-iliada-tiro-parabolico/"
+  },
+  {
+    "title": "100 Años de Soledad: Infierno Matemático",
+    "label": "100 Años de Soledad: Infierno Matemático",
+    "category": "Juegos Beta",
+    "path": "/juegos-beta/macondo-infierno-matematico/"
+  },
+  {
+    "title": "Biblioteca de Mundos - Universo Literario",
+    "label": "Mundos Literarios Excusive",
+    "category": "Mundos Literarios",
+    "path": "/mundos-literarios-excusive/"
+  },
+  {
+    "title": "Frankenstein y el Sistema Inmune | Tutorías Carlos Sibaja",
+    "label": "Frankestein",
+    "category": "Mundos Literarios",
+    "path": "/mundos-literarios-excusive/frankestein/"
+  },
+  {
+    "title": "Jurassic Park: Clonación y ADN | Universo de Saberes",
+    "label": "Jurasic",
+    "category": "Mundos Literarios",
+    "path": "/mundos-literarios-excusive/jurasic/"
+  },
+  {
+    "title": "La Ciencia de Macondo | Prof. Carlos Alberto Martínez",
+    "label": "Macondo",
+    "category": "Mundos Literarios",
+    "path": "/mundos-literarios-excusive/macondo/"
+  },
+  {
+    "title": "El Laboratorio de Melquíades | Tutorías Carlos Sibaja",
+    "label": "Descubrimientos cientificos",
+    "category": "Mundos Literarios",
+    "path": "/mundos-literarios-excusive/macondo/descubrimientos-cientificos/"
+  },
+  {
+    "title": "Macondo: Genética y Herencia | Tutorías Carlos Sibaja",
+    "label": "Peligros de la Endogamia",
+    "category": "Mundos Literarios",
+    "path": "/mundos-literarios-excusive/macondo/peligros-de-la-endogamia/"
+  },
+  {
+    "title": "Tratado de Astronomía y Navegación | La Odisea Estelar",
+    "label": "Odisea",
+    "category": "Mundos Literarios",
+    "path": "/mundos-literarios-excusive/odisea/"
+  },
+  {
+    "title": "Astronomía Homérica: El Cielo de la Ilíada",
+    "label": "Astronomía Homérica: El Cielo de la Ilíada",
+    "category": "Mundos Literarios",
+    "path": "/mundos-literarios-excusive/odisea/astronomia-homerica/"
+  },
+  {
+    "title": "Física Estelar | Tutorías Carlos Sibaja",
+    "label": "Principito",
+    "category": "Mundos Literarios",
+    "path": "/mundos-literarios-excusive/principito/"
+  },
+  {
+    "title": "Astrobiología del B-612 | Tutorías Carlos Sibaja",
+    "label": "Astobiologia en el asteroide",
+    "category": "Mundos Literarios",
+    "path": "/mundos-literarios-excusive/principito/astobiologia-en-el-asteroide/"
+  },
+  {
+    "title": "Ecología del B-612 | Tutorías Carlos Sibaja",
+    "label": "Bao baos",
+    "category": "Mundos Literarios",
+    "path": "/mundos-literarios-excusive/principito/bao-baos/"
+  },
+  {
+    "title": "Tratado de Ciencias Forenses | Sherlock Holmes Edition",
+    "label": "Sherlock",
+    "category": "Mundos Literarios",
+    "path": "/mundos-literarios-excusive/sherlock/"
+  },
+  {
+    "title": "Mundo Holmes | La Enciclopedia de la Lógica",
+    "label": "Logica",
+    "category": "Mundos Literarios",
+    "path": "/mundos-literarios-excusive/sherlock/logica/"
+  },
+  {
+    "title": "Toxicología Holmesiana | Análisis Completo de Venenos en Sherlock Holmes",
+    "label": "Venenos",
+    "category": "Mundos Literarios",
+    "path": "/mundos-literarios-excusive/sherlock/venenos/"
+  },
+  {
+    "title": "Viaje al Centro de la Tierra | Tutorías Carlos Sibaja",
+    "label": "Vaije al centro de la tierra",
+    "category": "Mundos Literarios",
+    "path": "/mundos-literarios-excusive/vaije-al-centro-de-la-tierra/"
+  },
+  {
+    "title": "Horizonte Científico | Prof. Carlos Martínez",
+    "label": "Noticias",
+    "category": "Noticias",
+    "path": "/noticias/"
+  },
+  {
+    "title": "Simulacro Matemáticas - Salomé",
+    "label": "Simulacro ICFES de Matemáticas",
+    "category": "Zona de Alumnos",
+    "path": "/simulacro-icfes/"
+  },
+  {
+    "title": "Portal de Estudiantes | Carlos Martínez",
+    "label": "Zona de Alumnos",
+    "category": "Zona de Alumnos",
+    "path": "/zona-de-alumnos/"
+  },
+  {
+    "title": "Juegos Beta Interactivos — Física y Cálculo",
+    "label": "Juegos Beta",
+    "category": "Juegos Beta",
+    "path": "/juegos-beta/"
+  }
+]

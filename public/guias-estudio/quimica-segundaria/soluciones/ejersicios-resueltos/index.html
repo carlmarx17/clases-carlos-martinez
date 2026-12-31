@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Química Interactiva · Concentraciones y Conversiones</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- MathJax para ecuaciones elegantes -->
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true
+            },
+            svg: { fontCache: 'global' }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <!-- Fuentes -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        body { font-family: 'Outfit', sans-serif; background-color: #f9fafb; }
+        .font-mono-custom { font-family: 'Fira Code', monospace; }
+        
+        .card-solucion {
+            background: white;
+            border-radius: 1.5rem;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.02);
+            border: 1px solid #f1f5f9;
+            transition: all 0.2s;
+        }
+        .card-solucion:hover {
+            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.1);
+            border-color: #cbd5e1;
+        }
+        
+        /* Sliders personalizados */
+        input[type=range] {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 6px;
+            background: #e2e8f0;
+            border-radius: 3px;
+            outline: none;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 20px;
+            height: 20px;
+            background: #3b82f6;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 0 8px #3b82f680;
+            border: 2px solid white;
+            margin-top: -7px;
+            transition: transform 0.1s;
+        }
+        input[type=range]::-webkit-slider-thumb:hover { transform: scale(1.2); }
+        
+        /* Scrollbar fina */
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #64748b; }
+        
+        /* Animación */
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+        .animate-fade-in { animation: fadeIn 0.3s ease-out; }
+    </style>
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/assets/site-shell.css">
+  <meta name="site-route" content="/guias-estudio/quimica-segundaria/soluciones/ejersicios-resueltos">
+  <meta name="site-category" content="Química">
+  <meta name="site-label" content="Ejersicios Resueltos">
+</head>
+<body class="text-slate-800 antialiased">
+
+    <!-- Navbar -->
+    <nav class="bg-white/80 backdrop-blur-md border-b border-slate-200 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <div class="bg-blue-600 p-2 rounded-lg text-white shadow-md shadow-blue-200">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.384-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+                    </svg>
+                </div>
+                <span class="font-bold text-xl tracking-tight">Química <span class="text-blue-600">Interactiva</span></span>
+            </div>
+            <div class="hidden md:flex gap-2 bg-slate-100 p-1 rounded-full text-sm font-semibold" id="filter-container"></div>
+            <button id="mobile-menu-btn" class="md:hidden p-2 text-slate-600 hover:bg-slate-100 rounded-lg">☰</button>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden border-t border-slate-100 bg-white p-4 flex-col gap-2"></div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-4 py-8">
+        
+        <!-- Cabecera -->
+        <div class="mb-10 text-center md:text-left">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-slate-900 mb-3 tracking-tight">Solucionario de <span class="text-blue-600">Química</span></h1>
+            <p class="text-lg text-slate-500 max-w-2xl">Concentraciones porcentuales y conversiones mol-masa-moléculas. Ajusta los parámetros y observa cómo cambia la solución.</p>
+        </div>
+
+        <!-- Grid de tarjetas -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5" id="grid-content"></div>
+        <div class="h-16"></div>
+    </main>
+
+    <!-- MODAL DE SOLUCIÓN DETALLADA (mismo formato que mecánica) -->
+    <div id="solucion-modal" class="fixed inset-0 z-50 hidden opacity-0 transition-opacity duration-300 bg-slate-900/80 backdrop-blur-sm">
+        <div class="absolute inset-2 md:inset-6 lg:inset-10 bg-white rounded-3xl shadow-2xl flex flex-col overflow-hidden transform scale-95 transition-all duration-300" id="modal-panel">
+            
+            <!-- Cabecera modal -->
+            <div class="h-16 border-b border-slate-200 bg-white flex items-center justify-between px-6 shrink-0">
+                <div class="flex items-center gap-3">
+                    <span id="modal-id-badge" class="bg-blue-100 text-blue-700 px-3 py-1 rounded-lg text-sm font-mono-custom font-bold">#00</span>
+                    <h3 id="modal-title" class="font-bold text-slate-800 text-lg truncate">Título del problema</h3>
+                </div>
+                <button onclick="cerrarModal()" class="text-slate-400 hover:text-red-600 hover:bg-red-50 p-2 px-4 rounded-lg transition flex items-center gap-1">
+                    <span>CERRAR</span>
+                    <span class="text-xl">×</span>
+                </button>
+            </div>
+
+            <!-- Contenido del modal: dos columnas -->
+            <div class="flex-1 flex flex-col lg:flex-row overflow-hidden bg-slate-50">
+                <!-- Panel izquierdo: enunciado y controles -->
+                <div class="w-full lg:w-[380px] xl:w-[420px] bg-white border-r border-slate-200 flex flex-col shrink-0 overflow-y-auto p-6 gap-6">
+                    <div>
+                        <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2 flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span> ENUNCIADO</h4>
+                        <p id="modal-text" class="text-sm text-slate-600 leading-relaxed border-l-2 border-slate-200 pl-4 py-1 italic"></p>
+                    </div>
+                    <div>
+                        <h4 class="text-xs font-bold text-blue-600 uppercase tracking-wider mb-4 flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-blue-500 animate-pulse"></span> VARIABLES INTERACTIVAS</h4>
+                        <div id="controls-list" class="space-y-5"></div>
+                        <p class="text-[10px] text-slate-400 mt-4 text-center italic">Ajusta los deslizadores y la solución se actualiza al instante.</p>
+                    </div>
+                </div>
+
+                <!-- Panel derecho: solución detallada -->
+                <div class="flex-1 p-6 lg:p-8 overflow-y-auto bg-slate-50">
+                    <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+                        <h4 class="text-sm font-bold text-blue-600 mb-4 flex items-center gap-2 uppercase tracking-wider">
+                            <span class="text-lg">📘</span> PROCEDIMIENTO DETALLADO
+                        </h4>
+                        <div id="solution-steps" class="font-mono-custom text-sm text-slate-700 space-y-3 leading-relaxed [&_.math]:text-blue-800"></div>
+                    </div>
+                    
+                    <!-- Tarjetas de resultado (valores numéricos) -->
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 mt-6" id="results-grid"></div>
+                    
+                    <div class="mt-6 text-xs text-slate-400 italic border-t border-slate-200 pt-4">
+                        *Las ecuaciones se renderizan con MathJax. Si alguna no se ve correctamente, recarga la página.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            "use strict";
+
+            // ------------------------------------------------------------
+            // CONFIGURACIÓN GLOBAL
+            // ------------------------------------------------------------
+            const G = 9.8; // no se usa en química, pero lo dejamos por compatibilidad
+            const NA = 6.022e23; // Número de Avogadro
+            const VM = 22.4; // Volumen molar en L/mol (CN)
+
+            // ------------------------------------------------------------
+            // BASE DE DATOS DE PROBLEMAS (química)
+            // ------------------------------------------------------------
+            const problems = [
+                { id: 1, cat: "% m/m", title: "% m/m básico", text: "Calcula el % m/m de una solución que tiene 6 gramos de soluto en 80 gramos de disolución.", type: "porcentaje_masa", params: { soluto: 6, solucion: 80 } },
+                { id: 2, cat: "% m/m", title: "% m/m con solvente", text: "Calcula el % m/m de una solución que tiene 10 g de soluto y 110 g de solvente.", type: "porcentaje_masa_solvente", params: { soluto: 10, solvente: 110 } },
+                { id: 3, cat: "% m/m", title: "Masa de soluto desde %", text: "Calcula la masa de soluto que tendría una disolución de 220 g con concentración 4% m/m.", type: "masa_soluto_desde_porcentaje", params: { solucion: 220, porcentaje: 4 } },
+                { id: 4, cat: "% m/m", title: "Soluto y solvente desde %", text: "¿Cuántos gramos de soluto y solvente hay en 320 g de solución al 5% m/m?", type: "soluto_solvente_desde_porcentaje", params: { solucion: 320, porcentaje: 5 } },
+                { id: 5, cat: "% v/v", title: "% v/v básico", text: "Calcular el % v/v de 170 mL de dióxido de carbono en una lata de 355 mL de refresco.", type: "porcentaje_volumen", params: { soluto: 170, solucion: 355 } },
+                { id: 6, cat: "% v/v", title: "Volumen total desde %", text: "¿Qué volumen total de cerveza tiene una lata de 5º y 17.25 mL de alcohol etílico? (5º significa 5% v/v)", type: "volumen_desde_porcentaje", params: { soluto: 17.25, porcentaje: 5 } },
+                { id: 7, cat: "% v/v", title: "Volumen de alcohol en vino", text: "En la etiqueta de una botella de vino de 750 mL se lee 12º. ¿Qué cantidad de alcohol etílico contiene?", type: "volumen_soluto_desde_porcentaje", params: { solucion: 750, porcentaje: 12 } },
+                { id: 8, cat: "% v/v", title: "Preparar disolución", text: "Indicar el volumen de vinagre que se tiene que disolver en agua para preparar 250 mL de una disolución al 25% v/v.", type: "volumen_soluto_desde_porcentaje", params: { solucion: 250, porcentaje: 25 } },
+                { id: 9, cat: "Conversiones", title: "Masa a moles", text: "¿Cuántos moles hay en 36 g de agua (H₂O, masa molar = 18 g/mol)?", type: "masa_a_moles", params: { masa: 36, masaMolar: 18 } },
+                { id: 10, cat: "Conversiones", title: "Moles a moléculas", text: "¿Cuántas moléculas hay en 2 moles de CO₂?", type: "moles_a_moleculas", params: { moles: 2 } },
+                { id: 11, cat: "Conversiones", title: "Moles a volumen", text: "¿Qué volumen ocupan 3 moles de gas ideal en condiciones normales (22.4 L/mol)?", type: "moles_a_volumen", params: { moles: 3 } },
+                { id: 12, cat: "Conversiones", title: "Moléculas a moles", text: "¿Cuántos moles son $1.2044 \\times 10^{24}$ moléculas?", type: "moleculas_a_moles", params: { moleculas: 1.2044e24 } },
+                { id: 13, cat: "Conversiones", title: "Conversión completa", text: "Considera 54 g de agua (H₂O, masa molar = 18 g/mol). Calcula: a) moles, b) moléculas, c) volumen en CN.", type: "conversion_completa", params: { masa: 54, masaMolar: 18 } },
+                { id: 14, cat: "% m/m", title: "Problema extra", text: "Calcula el % m/m de una solución que tiene 15 gramos de soluto en 120 gramos de solución.", type: "porcentaje_masa", params: { soluto: 15, solucion: 120 } },
+                { id: 15, cat: "% m/m", title: "Problema extra 2", text: "Calcula el % m/m de una solución que tiene 35 g de soluto y 150 g de solvente.", type: "porcentaje_masa_solvente", params: { soluto: 35, solvente: 150 } },
+                { id: 16, cat: "% m/m", title: "Masa de soluto", text: "Calcula la masa de soluto que tendría una solución de 146 g y concentración 6% m/m.", type: "masa_soluto_desde_porcentaje", params: { solucion: 146, porcentaje: 6 } },
+                { id: 17, cat: "% m/m", title: "Soluto y solvente", text: "¿Cuántos gramos de soluto y solvente hay en 450 g de solución al 7.5% m/m?", type: "soluto_solvente_desde_porcentaje", params: { solucion: 450, porcentaje: 7.5 } },
+                { id: 18, cat: "% v/v", title: "% v/v en aire", text: "Calcula el % v/v de 50 mL de monóxido de carbono en 3000 mL de aire.", type: "porcentaje_volumen", params: { soluto: 50, solucion: 3000 } },
+                { id: 19, cat: "% v/v", title: "Ácido acético en vinagre", text: "El vinagre tiene una concentración de 1.5% v/v. ¿Cuánto ácido acético hay en 1050 mL de vinagre?", type: "volumen_soluto_desde_porcentaje", params: { solucion: 1050, porcentaje: 1.5 } },
+                { id: 20, cat: "Comparación", title: "¿Quién ingiere más alcohol?", text: "Persona A: cerveza 355 mL al 5.3% v/v. Persona B: ron 35 mL al 39% v/v. ¿Quién ingiere más alcohol?", type: "comparacion_alcohol", params: { volA: 355, pctA: 5.3, volB: 35, pctB: 39 } }
+            ];
+
+            // ------------------------------------------------------------
+            // CONFIGURACIÓN DE PARÁMETROS PARA CONTROLES
+            // ------------------------------------------------------------
+            const paramConfig = {
+                soluto: { label: 'Soluto', unit: 'g', min: 0.1, max: 200, step: 0.1 },
+                solucion: { label: 'Solución', unit: 'g', min: 1, max: 500, step: 1 },
+                solvente: { label: 'Solvente', unit: 'g', min: 1, max: 500, step: 1 },
+                porcentaje: { label: 'Concentración', unit: '%', min: 0.1, max: 100, step: 0.1 },
+                masa: { label: 'Masa', unit: 'g', min: 0.1, max: 200, step: 0.1 },
+                masaMolar: { label: 'Masa molar', unit: 'g/mol', min: 1, max: 200, step: 1 },
+                moles: { label: 'Moles', unit: 'mol', min: 0.1, max: 10, step: 0.1 },
+                moleculas: { label: 'Moléculas', unit: '', min: 1e22, max: 1e25, step: 1e22 },
+                volA: { label: 'Volumen A', unit: 'mL', min: 100, max: 1000, step: 5 },
+                volB: { label: 'Volumen B', unit: 'mL', min: 10, max: 100, step: 1 },
+                pctA: { label: '% v/v A', unit: '%', min: 0.1, max: 100, step: 0.1 },
+                pctB: { label: '% v/v B', unit: '%', min: 0.1, max: 100, step: 0.1 },
+            };
+
+            // ------------------------------------------------------------
+            // UTILIDADES
+            // ------------------------------------------------------------
+            function formatNumber(n) {
+                if (typeof n !== 'number' || isNaN(n)) return '?';
+                return n.toLocaleString('es-ES', { maximumFractionDigits: 2 });
+            }
+
+            function formatCientifico(n) {
+                if (Math.abs(n) > 1e3 || Math.abs(n) < 1e-3) {
+                    return n.toExponential(2);
+                }
+                return formatNumber(n);
+            }
+
+            // ------------------------------------------------------------
+            // SOLVERS (cada función devuelve { steps, cards })
+            // ------------------------------------------------------------
+            const solvers = {
+                porcentaje_masa: (p) => {
+                    const porcentaje = (p.soluto / p.solucion) * 100;
+                    return {
+                        steps: [
+                            '**Fórmula:** $\\% m/m = \\frac{\\text{masa soluto}}{\\text{masa disolución}} \\times 100$',
+                            `**Sustitución:** $\\% = \\frac{${p.soluto}}{${p.solucion}} \\times 100$`,
+                            `**Resultado:** $\\% = ${formatNumber(porcentaje)}\\%$`
+                        ],
+                        cards: [{ label: '% m/m', value: formatNumber(porcentaje), unit: '%' }]
+                    };
+                },
+                porcentaje_masa_solvente: (p) => {
+                    const solucion = p.soluto + p.solvente;
+                    const porcentaje = (p.soluto / solucion) * 100;
+                    return {
+                        steps: [
+                            '**Paso 1:** Calcular masa de disolución:',
+                            `$m_{disolución} = m_{soluto} + m_{solvente} = ${p.soluto} + ${p.solvente} = ${solucion}\\ \\text{g}$`,
+                            '**Fórmula:** $\\% m/m = \\frac{m_{soluto}}{m_{disolución}} \\times 100$',
+                            `$\\% = \\frac{${p.soluto}}{${solucion}} \\times 100 = ${formatNumber(porcentaje)}\\%$`
+                        ],
+                        cards: [{ label: '% m/m', value: formatNumber(porcentaje), unit: '%' }]
+                    };
+                },
+                masa_soluto_desde_porcentaje: (p) => {
+                    const masaSoluto = (p.porcentaje * p.solucion) / 100;
+                    return {
+                        steps: [
+                            '**Despeje de la fórmula:** $\\% = \\frac{m_{soluto}}{m_{disolución}} \\times 100 \\Rightarrow m_{soluto} = \\frac{\\% \\times m_{disolución}}{100}$',
+                            `$m_{soluto} = \\frac{${p.porcentaje} \\times ${p.solucion}}{100} = ${formatNumber(masaSoluto)}\\ \\text{g}$`
+                        ],
+                        cards: [{ label: 'Masa soluto', value: formatNumber(masaSoluto), unit: 'g' }]
+                    };
+                },
+                soluto_solvente_desde_porcentaje: (p) => {
+                    const masaSoluto = (p.porcentaje * p.solucion) / 100;
+                    const masaSolvente = p.solucion - masaSoluto;
+                    return {
+                        steps: [
+                            '**Cálculo del soluto:** $m_{soluto} = \\frac{\\% \\times m_{disolución}}{100}$',
+                            `$m_{soluto} = \\frac{${p.porcentaje} \\times ${p.solucion}}{100} = ${formatNumber(masaSoluto)}\\ \\text{g}$`,
+                            '**Masa del solvente:** $m_{solvente} = m_{disolución} - m_{soluto}$',
+                            `$m_{solvente} = ${p.solucion} - ${formatNumber(masaSoluto)} = ${formatNumber(masaSolvente)}\\ \\text{g}$`
+                        ],
+                        cards: [
+                            { label: 'Masa soluto', value: formatNumber(masaSoluto), unit: 'g' },
+                            { label: 'Masa solvente', value: formatNumber(masaSolvente), unit: 'g' }
+                        ]
+                    };
+                },
+                porcentaje_volumen: (p) => {
+                    const porcentaje = (p.soluto / p.solucion) * 100;
+                    return {
+                        steps: [
+                            '**Fórmula:** $\\% v/v = \\frac{V_{soluto}}{V_{disolución}} \\times 100$',
+                            `$\\% = \\frac{${p.soluto}}{${p.solucion}} \\times 100 = ${formatNumber(porcentaje)}\\%$`
+                        ],
+                        cards: [{ label: '% v/v', value: formatNumber(porcentaje), unit: '%' }]
+                    };
+                },
+                volumen_desde_porcentaje: (p) => {
+                    const volumen = (p.soluto * 100) / p.porcentaje;
+                    return {
+                        steps: [
+                            '**Despeje de la fórmula:** $\\% = \\frac{V_{soluto}}{V_{disolución}} \\times 100 \\Rightarrow V_{disolución} = \\frac{V_{soluto} \\times 100}{\\%}$',
+                            `$V_{disolución} = \\frac{${p.soluto} \\times 100}{${p.porcentaje}} = ${formatNumber(volumen)}\\ \\text{mL}$`
+                        ],
+                        cards: [{ label: 'Volumen total', value: formatNumber(volumen), unit: 'mL' }]
+                    };
+                },
+                volumen_soluto_desde_porcentaje: (p) => {
+                    const volumen = (p.porcentaje * p.solucion) / 100;
+                    return {
+                        steps: [
+                            '**Despeje de la fórmula:** $V_{soluto} = \\frac{\\% \\times V_{disolución}}{100}$',
+                            `$V_{soluto} = \\frac{${p.porcentaje} \\times ${p.solucion}}{100} = ${formatNumber(volumen)}\\ \\text{mL}$`
+                        ],
+                        cards: [{ label: 'Volumen soluto', value: formatNumber(volumen), unit: 'mL' }]
+                    };
+                },
+                masa_a_moles: (p) => {
+                    const moles = p.masa / p.masaMolar;
+                    return {
+                        steps: [
+                            '**Fórmula:** $n = \\frac{m}{M}$',
+                            `$n = \\frac{${p.masa}}{${p.masaMolar}} = ${formatNumber(moles)}\\ \\text{mol}$`
+                        ],
+                        cards: [{ label: 'Moles', value: formatNumber(moles), unit: 'mol' }]
+                    };
+                },
+                moles_a_moleculas: (p) => {
+                    const moleculas = p.moles * NA;
+                    return {
+                        steps: [
+                            '**Fórmula:** $N = n \\times N_A$',
+                            `$N = ${p.moles} \\times 6.022\\times 10^{23} = ${formatCientifico(moleculas)}\\ \\text{moléculas}$`
+                        ],
+                        cards: [{ label: 'Moléculas', value: formatCientifico(moleculas), unit: '' }]
+                    };
+                },
+                moles_a_volumen: (p) => {
+                    const volumen = p.moles * VM;
+                    return {
+                        steps: [
+                            '**Fórmula (CN):** $V = n \\times 22.4\\ \\text{L/mol}$',
+                            `$V = ${p.moles} \\times 22.4 = ${formatNumber(volumen)}\\ \\text{L}$`
+                        ],
+                        cards: [{ label: 'Volumen', value: formatNumber(volumen), unit: 'L' }]
+                    };
+                },
+                moleculas_a_moles: (p) => {
+                    const moles = p.moleculas / NA;
+                    return {
+                        steps: [
+                            '**Fórmula:** $n = \\frac{N}{N_A}$',
+                            `$n = \\frac{${formatCientifico(p.moleculas)}}{6.022\\times 10^{23}} = ${formatNumber(moles)}\\ \\text{mol}$`
+                        ],
+                        cards: [{ label: 'Moles', value: formatNumber(moles), unit: 'mol' }]
+                    };
+                },
+                conversion_completa: (p) => {
+                    const moles = p.masa / p.masaMolar;
+                    const moleculas = moles * NA;
+                    const volumen = moles * VM;
+                    return {
+                        steps: [
+                            '**a) Moles:** $n = \\frac{m}{M} = \\frac{' + p.masa + '}{' + p.masaMolar + '} = ' + formatNumber(moles) + '\\ \\text{mol}$',
+                            '**b) Moléculas:** $N = n \\times N_A = ' + formatNumber(moles) + ' \\times 6.022\\times 10^{23} = ' + formatCientifico(moleculas) + '\\ \\text{moléculas}$',
+                            '**c) Volumen en CN:** $V = n \\times 22.4 = ' + formatNumber(moles) + ' \\times 22.4 = ' + formatNumber(volumen) + '\\ \\text{L}$'
+                        ],
+                        cards: [
+                            { label: 'Moles', value: formatNumber(moles), unit: 'mol' },
+                            { label: 'Moléculas', value: formatCientifico(moleculas), unit: '' },
+                            { label: 'Volumen', value: formatNumber(volumen), unit: 'L' }
+                        ]
+                    };
+                },
+                comparacion_alcohol: (p) => {
+                    const alcoholA = (p.pctA * p.volA) / 100;
+                    const alcoholB = (p.pctB * p.volB) / 100;
+                    const quien = alcoholA > alcoholB ? 'Persona A' : 'Persona B';
+                    return {
+                        steps: [
+                            '**Alcohol persona A:** $V_A = \\frac{\\%_A \\times V_A}{100}$',
+                            `$V_A = \\frac{${p.pctA} \\times ${p.volA}}{100} = ${formatNumber(alcoholA)}\\ \\text{mL}$`,
+                            '**Alcohol persona B:** $V_B = \\frac{\\%_B \\times V_B}{100}$',
+                            `$V_B = \\frac{${p.pctB} \\times ${p.volB}}{100} = ${formatNumber(alcoholB)}\\ \\text{mL}$`,
+                            `**Conclusión:** Ingresa más alcohol **${quien}**.`
+                        ],
+                        cards: [
+                            { label: 'Alcohol A', value: formatNumber(alcoholA), unit: 'mL' },
+                            { label: 'Alcohol B', value: formatNumber(alcoholB), unit: 'mL' }
+                        ]
+                    };
+                }
+            };
+
+            // ------------------------------------------------------------
+            // ESTADO GLOBAL
+            // ------------------------------------------------------------
+            let currentProblem = null;
+            const modal = document.getElementById('solucion-modal');
+            const modalPanel = document.getElementById('modal-panel');
+
+            // ------------------------------------------------------------
+            // FUNCIONES DE INTERFAZ (idénticas a las de mecánica)
+            // ------------------------------------------------------------
+            function initFilters() {
+                const categories = ['Todos', '% m/m', '% v/v', 'Conversiones', 'Comparación'];
+                const container = document.getElementById('filter-container');
+                const mobileMenu = document.getElementById('mobile-menu');
+                categories.forEach(cat => {
+                    const btn = document.createElement('button');
+                    btn.className = `px-4 py-1.5 rounded-full text-sm font-semibold transition ${cat === 'Todos' ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}`;
+                    btn.textContent = cat;
+                    btn.onclick = (e) => {
+                        filterGrid(cat, e.target);
+                        mobileMenu.classList.add('hidden');
+                    };
+                    container.appendChild(btn);
+
+                    const mBtn = document.createElement('button');
+                    mBtn.className = "w-full text-left px-3 py-2 rounded-lg hover:bg-slate-100 font-medium";
+                    mBtn.textContent = cat;
+                    mBtn.onclick = () => {
+                        filterGrid(cat);
+                        mobileMenu.classList.add('hidden');
+                    };
+                    mobileMenu.appendChild(mBtn);
+                });
+            }
+
+            function filterGrid(cat, targetBtn) {
+                renderGrid(cat);
+                if (targetBtn) {
+                    const parent = targetBtn.parentElement;
+                    Array.from(parent.children).forEach(btn => {
+                        btn.className = `px-4 py-1.5 rounded-full text-sm font-semibold transition bg-slate-100 text-slate-600 hover:bg-slate-200`;
+                    });
+                    targetBtn.className = `px-4 py-1.5 rounded-full text-sm font-semibold transition bg-blue-600 text-white`;
+                }
+            }
+
+            function renderGrid(filter) {
+                const grid = document.getElementById('grid-content');
+                grid.innerHTML = '';
+                const filtered = filter === 'Todos' ? problems : problems.filter(p => p.cat === filter);
+                filtered.forEach((prob, idx) => {
+                    const card = document.createElement('div');
+                    card.className = "card-solucion p-5 cursor-pointer hover:-translate-y-1 transition-all duration-200 animate-fade-in";
+                    card.style.animationDelay = `${idx * 30}ms`;
+                    card.onclick = () => abrirModal(prob);
+                    const iconMap = { '% m/m': '⚖️', '% v/v': '🧪', 'Conversiones': '🔄', 'Comparación': '⚖️' };
+                    card.innerHTML = `
+                        <div class="flex justify-between items-start mb-2">
+                            <span class="text-xs font-mono-custom text-blue-600 bg-blue-50 px-2 py-0.5 rounded border border-blue-100">#${prob.id}</span>
+                            <span class="text-2xl opacity-30">${iconMap[prob.cat] || '📝'}</span>
+                        </div>
+                        <h3 class="font-bold text-slate-800 text-base mb-2">${prob.title}</h3>
+                        <p class="text-xs text-slate-500 line-clamp-3">${prob.text.replace(/\\$/g, '').substring(0, 100)}...</p>
+                    `;
+                    grid.appendChild(card);
+                });
+            }
+
+            function abrirModal(problem) {
+                currentProblem = JSON.parse(JSON.stringify(problem));
+                document.getElementById('modal-id-badge').textContent = `#${problem.id} ${problem.cat}`;
+                document.getElementById('modal-title').textContent = problem.title;
+                document.getElementById('modal-text').textContent = problem.text.replace(/\\\$/g, '');
+                construirControles(currentProblem);
+                resolverActual();
+                modal.classList.remove('hidden');
+                setTimeout(() => {
+                    modal.classList.remove('opacity-0');
+                    modalPanel.classList.remove('scale-95');
+                }, 10);
+            }
+
+            function cerrarModal() {
+                modal.classList.add('opacity-0');
+                modalPanel.classList.add('scale-95');
+                setTimeout(() => modal.classList.add('hidden'), 300);
+            }
+
+            function construirControles(problem) {
+                const container = document.getElementById('controls-list');
+                container.innerHTML = '';
+                Object.entries(problem.params).forEach(([key, val]) => {
+                    const config = paramConfig[key] || { label: key, unit: '', min: 0, max: val*3 || 100, step: 1 };
+                    const wrapper = document.createElement('div');
+                    const displayId = `disp-${key}-${Math.random().toString(36).substr(2, 5)}`;
+                    wrapper.innerHTML = `
+                        <div class="flex justify-between text-sm text-slate-600 mb-1">
+                            <span>${config.label}</span>
+                            <span class="font-mono-custom text-blue-600 bg-blue-50 px-2 py-0.5 rounded" id="${displayId}">${val} <span class="text-slate-400 text-xs">${config.unit}</span></span>
+                        </div>
+                        <input type="range" data-key="${key}" data-display="${displayId}" min="${config.min}" max="${config.max}" step="${config.step}" value="${val}" class="w-full">
+                    `;
+                    container.appendChild(wrapper);
+                });
+                container.querySelectorAll('input[type=range]').forEach(input => {
+                    input.addEventListener('input', (e) => {
+                        const key = e.target.dataset.key;
+                        const val = parseFloat(e.target.value);
+                        document.getElementById(e.target.dataset.display).innerHTML = `${val} <span class="text-slate-400 text-xs">${paramConfig[key]?.unit || ''}</span>`;
+                        currentProblem.params[key] = val;
+                        resolverActual();
+                    });
+                });
+            }
+
+            function resolverActual() {
+                if (!currentProblem) return;
+                const solver = solvers[currentProblem.type];
+                if (!solver) {
+                    document.getElementById('solution-steps').innerHTML = '<p class="text-red-600">Solución no disponible.</p>';
+                    return;
+                }
+                try {
+                    const result = solver(currentProblem.params);
+                    actualizarUI(result);
+                } catch (error) {
+                    document.getElementById('solution-steps').innerHTML = `<p class="text-red-600">Error: ${error.message}</p>`;
+                }
+            }
+
+            function actualizarUI({ steps, cards }) {
+                const stepsHtml = steps.map(s => {
+                    let processed = s.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+                    return `<div class="mb-2">${processed}</div>`;
+                }).join('');
+                document.getElementById('solution-steps').innerHTML = stepsHtml;
+
+                const resultsGrid = document.getElementById('results-grid');
+                resultsGrid.innerHTML = '';
+                cards.forEach(c => {
+                    const div = document.createElement('div');
+                    div.className = "bg-white p-3 rounded-xl border border-slate-200 flex flex-col items-start shadow-sm";
+                    div.innerHTML = `<span class="text-xs text-slate-500 uppercase font-bold">${c.label}</span><span class="text-xl font-mono-custom text-blue-700">${c.value} <span class="text-sm text-slate-400">${c.unit}</span></span>`;
+                    resultsGrid.appendChild(div);
+                });
+
+                if (window.MathJax) {
+                    MathJax.typesetPromise?.();
+                }
+            }
+
+            // ------------------------------------------------------------
+            // INICIALIZACIÓN
+            // ------------------------------------------------------------
+            document.addEventListener('DOMContentLoaded', () => {
+                initFilters();
+                renderGrid('Todos');
+                document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+                    document.getElementById('mobile-menu').classList.toggle('hidden');
+                });
+            });
+
+            window.cerrarModal = cerrarModal;
+        })();
+    </script>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-200 mt-12 py-6 text-center text-sm text-slate-400 bg-white">
+        <p>© 2025 Química Interactiva · Mismo formato que Mundo Mecánica</p>
+        <p class="mt-1">Ejercicios de porcentaje y conversiones con $\LaTeX$ y sliders</p>
+    </footer>
+
+  <script defer src="/assets/site-shell.js"></script>
+</body>
+</html>

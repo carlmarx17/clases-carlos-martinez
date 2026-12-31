@@ -1,0 +1,2152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laboratorio Virtual de Reacciones Químicas</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* --- ESTILOS BASE --- */
+        :root {
+            --color-primario: #3a86ff;
+            --color-secundario: #ff006e;
+            --color-terciario: #8338ec;
+            --color-fondo: #f8f9fa;
+            --color-texto: #212529;
+            --color-blanco: #ffffff;
+            --color-gris-oscuro: #343a40;
+            --color-gris-medio: #6c757d;
+            --color-gris-claro: #e9ecef;
+            --color-exito: #38b000;
+            --color-peligro: #e63946;
+            --color-advertencia: #ff9e00;
+            --color-info: #0077b6;
+            --color-whatsapp: #25d366;
+            
+            --sombra-suave: 0 4px 12px rgba(0,0,0,0.08);
+            --sombra-media: 0 6px 20px rgba(0,0,0,0.12);
+            --sombra-fuerte: 0 10px 30px rgba(0,0,0,0.15);
+            --transition: all 0.3s ease;
+            --transition-lenta: all 0.5s ease;
+        }
+
+        .dark-mode {
+            --color-fondo: #0d1117;
+            --color-texto: #e6edf3;
+            --color-blanco: #161b22;
+            --color-gris-oscuro: #f8f9fa;
+            --color-gris-medio: #8b949e;
+            --color-gris-claro: #21262d;
+            --sombra-suave: 0 4px 12px rgba(0,0,0,0.25);
+            --sombra-media: 0 6px 20px rgba(0,0,0,0.3);
+            --sombra-fuerte: 0 10px 30px rgba(0,0,0,0.4);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Segoe UI", Helvetica, Arial, sans-serif;
+            background-color: var(--color-fondo);
+            color: var(--color-texto);
+            line-height: 1.7;
+            transition: var(--transition);
+            padding-bottom: 80px;
+            overflow-x: hidden;
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+        /* --- NUEVO: LOADING SCREEN --- */
+        #loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--color-primario) 0%, var(--color-terciario) 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+        }
+
+        .loading-content {
+            text-align: center;
+            color: white;
+        }
+
+        .loading-title {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .loading-subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 40px;
+        }
+
+        .loading-spinner {
+            width: 80px;
+            height: 80px;
+            border: 8px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+            margin-bottom: 30px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .loading-progress {
+            width: 300px;
+            height: 8px;
+            background-color: rgba(255,255,255,0.2);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 20px;
+        }
+
+        .loading-progress-bar {
+            height: 100%;
+            width: 0%;
+            background-color: white;
+            border-radius: 4px;
+            transition: width 0.3s ease;
+        }
+
+        /* --- NAVBAR MEJORADA --- */
+        .navbar {
+            background-color: var(--color-blanco);
+            box-shadow: var(--sombra-media);
+            padding: 1rem 0;
+            position: sticky; top: 0; z-index: 1000;
+            backdrop-filter: blur(10px);
+            background-color: rgba(255,255,255,0.9);
+        }
+
+        .dark-mode .navbar {
+            background-color: rgba(22, 27, 34, 0.9);
+        }
+        
+        .navbar .container { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+        }
+        
+        .navbar .logo { 
+            font-size: 1.5rem; 
+            font-weight: bold; 
+            color: var(--color-texto);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: var(--transition);
+        }
+        
+        .navbar .logo:hover { 
+            color: var(--color-primario);
+            transform: translateY(-2px);
+        }
+        
+        .logo-icon {
+            background: linear-gradient(135deg, var(--color-primario) 0%, var(--color-terciario) 100%);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+        }
+        
+        .navbar .nav-controls {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .navbar .nav-btn {
+            padding: 10px 22px; 
+            background-color: var(--color-primario); 
+            color: white;
+            text-decoration: none; 
+            border-radius: 25px; 
+            font-weight: 500; 
+            font-size: 0.95rem; 
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .navbar .nav-btn:hover { 
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(58, 134, 255, 0.3);
+        }
+        
+        .dark-mode-toggle { 
+            background: none; 
+            border: none; 
+            cursor: pointer; 
+            font-size: 1.5rem; 
+            padding: 8px;
+            border-radius: 50%;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 48px;
+            height: 48px;
+        }
+        
+        .dark-mode-toggle:hover {
+            background-color: var(--color-gris-claro);
+        }
+        
+        .dark-mode .dark-mode-toggle:hover {
+            background-color: rgba(255,255,255,0.1);
+        }
+
+        /* --- HEADER HERO --- */
+        .hero {
+            background: linear-gradient(135deg, var(--color-primario) 0%, var(--color-terciario) 100%);
+            color: white;
+            padding: 100px 0;
+            margin-bottom: 60px;
+            position: relative;
+            overflow: hidden;
+            border-radius: 0 0 30px 30px;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                radial-gradient(circle at 20% 80%, rgba(255,255,255,0.1) 0%, transparent 20%),
+                radial-gradient(circle at 80% 20%, rgba(255,255,255,0.1) 0%, transparent 20%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            font-weight: 800;
+            line-height: 1.2;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 40px;
+            opacity: 0.9;
+        }
+
+        .hero-badges {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .hero-badge {
+            background-color: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition);
+        }
+
+        .hero-badge:hover {
+            background-color: rgba(255,255,255,0.25);
+            transform: translateY(-3px);
+        }
+
+        /* --- ÍNDICE DE NAVEGACIÓN --- */
+        .nav-index {
+            background-color: var(--color-blanco);
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 40px;
+            box-shadow: var(--sombra-suave);
+            position: sticky;
+            top: 80px;
+            z-index: 999;
+        }
+        
+        .nav-index h3 {
+            color: var(--color-primario);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.4rem;
+        }
+        
+        .index-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .index-link {
+            padding: 10px 20px;
+            background-color: var(--color-gris-claro);
+            border-radius: 30px;
+            text-decoration: none;
+            color: var(--color-texto);
+            font-weight: 500;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.95rem;
+        }
+        
+        .index-link:hover {
+            background-color: var(--color-primario);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(58, 134, 255, 0.2);
+        }
+        
+        .dark-mode .index-link {
+            background-color: rgba(255,255,255,0.05);
+        }
+
+        /* --- SECCIONES DE CONTENIDO --- */
+        .content-section {
+            background-color: var(--color-blanco);
+            border-radius: 20px; 
+            padding: 40px; 
+            margin-bottom: 40px;
+            box-shadow: var(--sombra-suave);
+            transition: var(--transition);
+            border: 1px solid transparent;
+            overflow: hidden;
+        }
+        
+        .content-section:hover {
+            box-shadow: var(--sombra-media);
+            border-color: rgba(58, 134, 255, 0.1);
+        }
+        
+        .section-title {
+            color: var(--color-primario); 
+            padding-bottom: 15px; 
+            margin-bottom: 30px; 
+            font-size: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--color-primario) 0%, var(--color-terciario) 100%);
+            border-radius: 2px;
+        }
+        
+        .section-subtitle {
+            color: var(--color-secundario);
+            margin: 25px 0 15px;
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        /* --- SIMULACIÓN 1: BALANCEO DE ECUACIONES --- */
+        .balance-sim-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-top: 30px;
+        }
+        
+        @media (max-width: 900px) {
+            .balance-sim-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .equation-container {
+            background-color: var(--color-gris-claro);
+            border-radius: 15px;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .dark-mode .equation-container {
+            background-color: rgba(255,255,255,0.05);
+        }
+        
+        .equation-display {
+            font-size: 2.2rem;
+            font-family: "Cambria Math", "Times New Roman", serif;
+            margin-bottom: 30px;
+            text-align: center;
+            padding: 20px;
+            background-color: var(--color-blanco);
+            border-radius: 10px;
+            width: 100%;
+            box-shadow: var(--sombra-suave);
+        }
+        
+        .dark-mode .equation-display {
+            background-color: rgba(255,255,255,0.05);
+        }
+        
+        .coefficient-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        
+        .coefficient-group {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .coefficient-group label {
+            font-weight: bold;
+            color: var(--color-primario);
+        }
+        
+        .coefficient-input {
+            width: 80px;
+            padding: 10px;
+            border: 2px solid var(--color-gris-medio);
+            border-radius: 10px;
+            text-align: center;
+            font-size: 1.2rem;
+            font-weight: bold;
+            background-color: var(--color-blanco);
+            color: var(--color-texto);
+            transition: var(--transition);
+        }
+        
+        .coefficient-input:focus {
+            border-color: var(--color-primario);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(58, 134, 255, 0.2);
+        }
+        
+        .balance-feedback {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: bold;
+            display: none;
+        }
+        
+        .balance-correct {
+            background-color: rgba(56, 176, 0, 0.1);
+            color: var(--color-exito);
+            border: 2px solid var(--color-exito);
+        }
+        
+        .balance-incorrect {
+            background-color: rgba(230, 57, 70, 0.1);
+            color: var(--color-peligro);
+            border: 2px solid var(--color-peligro);
+        }
+        
+        .simulation-controls {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .sim-btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1rem;
+        }
+        
+        .sim-btn-primary {
+            background-color: var(--color-primario);
+            color: white;
+        }
+        
+        .sim-btn-primary:hover {
+            background-color: #2a75ff;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(58, 134, 255, 0.3);
+        }
+        
+        .sim-btn-secondary {
+            background-color: var(--color-gris-claro);
+            color: var(--color-texto);
+        }
+        
+        .dark-mode .sim-btn-secondary {
+            background-color: rgba(255,255,255,0.1);
+        }
+        
+        .sim-btn-secondary:hover {
+            background-color: var(--color-gris-medio);
+            color: white;
+            transform: translateY(-3px);
+        }
+        
+        /* --- SIMULACIÓN 2: REACTIVO LIMITANTE --- */
+        .limiting-reactant-sim {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-top: 30px;
+        }
+        
+        @media (max-width: 900px) {
+            .limiting-reactant-sim {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .reaction-visualization {
+            background-color: var(--color-gris-claro);
+            border-radius: 15px;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 300px;
+        }
+        
+        .dark-mode .reaction-visualization {
+            background-color: rgba(255,255,255,0.05);
+        }
+        
+        .molecule-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .molecule {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            box-shadow: var(--sombra-media);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .molecule::before {
+            content: "";
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.3) 0%, transparent 70%);
+            z-index: 1;
+        }
+        
+        .molecule-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+        }
+        
+        .molecule-1 {
+            background: linear-gradient(135deg, #3a86ff 0%, #4361ee 100%);
+        }
+        
+        .molecule-2 {
+            background: linear-gradient(135deg, #ff006e 0%, #f72585 100%);
+        }
+        
+        .molecule-3 {
+            background: linear-gradient(135deg, #38b000 0%, #2d9141 100%);
+        }
+        
+        .reaction-arrow {
+            font-size: 2.5rem;
+            color: var(--color-gris-medio);
+        }
+        
+        .reactants-controls {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+        
+        .reactant-control {
+            background-color: var(--color-gris-claro);
+            padding: 20px;
+            border-radius: 15px;
+        }
+        
+        .dark-mode .reactant-control {
+            background-color: rgba(255,255,255,0.05);
+        }
+        
+        .reactant-control h4 {
+            margin-bottom: 15px;
+            color: var(--color-primario);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .reactant-slider {
+            width: 100%;
+            height: 10px;
+            border-radius: 5px;
+            background-color: #ddd;
+            outline: none;
+            -webkit-appearance: none;
+        }
+        
+        .dark-mode .reactant-slider {
+            background-color: #555;
+        }
+        
+        .reactant-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: var(--color-primario);
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        
+        .reactant-slider::-moz-range-thumb {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: var(--color-primario);
+            cursor: pointer;
+            border: none;
+        }
+        
+        .reactant-info {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+            font-size: 0.9rem;
+            color: var(--color-gris-medio);
+        }
+        
+        .limiting-result {
+            margin-top: 30px;
+            padding: 25px;
+            background-color: var(--color-gris-claro);
+            border-radius: 15px;
+            text-align: center;
+        }
+        
+        .dark-mode .limiting-result {
+            background-color: rgba(255,255,255,0.05);
+        }
+        
+        .limiting-result h4 {
+            margin-bottom: 15px;
+            color: var(--color-secundario);
+        }
+        
+        .result-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--color-primario);
+            margin: 10px 0;
+        }
+        
+        /* --- VIDEOS DE YOUTUBE --- */
+        .videos-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .video-card {
+            background-color: var(--color-blanco);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--sombra-suave);
+            transition: var(--transition);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .video-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--sombra-fuerte);
+        }
+        
+        .video-thumbnail {
+            position: relative;
+            width: 100%;
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .video-thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition-lenta);
+        }
+        
+        .video-card:hover .video-thumbnail img {
+            transform: scale(1.05);
+        }
+        
+        .video-play-btn {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 70px;
+            height: 70px;
+            background-color: rgba(255, 0, 110, 0.9);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: white;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+        }
+        
+        .video-play-btn:hover {
+            background-color: rgba(255, 0, 110, 1);
+            transform: translate(-50%, -50%) scale(1.1);
+        }
+        
+        .video-info {
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .video-title {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: var(--color-texto);
+            font-weight: 600;
+        }
+        
+        .video-description {
+            color: var(--color-gris-medio);
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+            flex-grow: 1;
+        }
+        
+        .video-duration {
+            display: inline-block;
+            background-color: var(--color-primario);
+            color: white;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        /* --- MODAL PARA VIDEOS --- */
+        .video-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.85);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+        
+        .video-modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .video-modal-content {
+            width: 90%;
+            max-width: 900px;
+            background-color: var(--color-blanco);
+            border-radius: 15px;
+            overflow: hidden;
+            transform: translateY(30px);
+            transition: var(--transition-lenta);
+        }
+        
+        .video-modal.active .video-modal-content {
+            transform: translateY(0);
+        }
+        
+        .video-modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            background-color: var(--color-primario);
+            color: white;
+        }
+        
+        .video-modal-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+        
+        .video-modal-close {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.8rem;
+            cursor: pointer;
+            transition: var(--transition);
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+        
+        .video-modal-close:hover {
+            background-color: rgba(255,255,255,0.2);
+        }
+        
+        .video-modal-body {
+            padding: 0;
+        }
+        
+        .video-modal-iframe {
+            width: 100%;
+            height: 500px;
+            border: none;
+        }
+        
+        @media (max-width: 768px) {
+            .video-modal-iframe {
+                height: 300px;
+            }
+        }
+        
+        /* --- QUIZ INTERACTIVO --- */
+        .quiz-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .quiz-card {
+            background-color: var(--color-blanco);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: var(--sombra-suave);
+            transition: var(--transition);
+        }
+        
+        .quiz-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--sombra-media);
+        }
+        
+        .quiz-question {
+            margin-bottom: 20px;
+            font-weight: 600;
+            color: var(--color-texto);
+            font-size: 1.1rem;
+        }
+        
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .quiz-option {
+            padding: 12px 18px;
+            background-color: var(--color-gris-claro);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 2px solid transparent;
+            text-align: left;
+            color: var(--color-texto);
+            font-size: 1rem;
+        }
+        
+        .quiz-option:hover {
+            background-color: rgba(58, 134, 255, 0.1);
+            border-color: rgba(58, 134, 255, 0.3);
+        }
+        
+        .quiz-option.correct {
+            background-color: rgba(56, 176, 0, 0.15);
+            border-color: var(--color-exito);
+            color: var(--color-exito);
+        }
+        
+        .quiz-option.incorrect {
+            background-color: rgba(230, 57, 70, 0.15);
+            border-color: var(--color-peligro);
+            color: var(--color-peligro);
+        }
+        
+        .quiz-feedback {
+            margin-top: 15px;
+            padding: 12px;
+            border-radius: 10px;
+            display: none;
+            font-weight: 500;
+        }
+        
+        .quiz-feedback.correct {
+            background-color: rgba(56, 176, 0, 0.1);
+            color: var(--color-exito);
+            border-left: 4px solid var(--color-exito);
+        }
+        
+        .quiz-feedback.incorrect {
+            background-color: rgba(230, 57, 70, 0.1);
+            color: var(--color-peligro);
+            border-left: 4px solid var(--color-peligro);
+        }
+        
+        .quiz-results {
+            margin-top: 40px;
+            padding: 30px;
+            background: linear-gradient(135deg, var(--color-primario) 0%, var(--color-terciario) 100%);
+            border-radius: 15px;
+            color: white;
+            text-align: center;
+            display: none;
+        }
+        
+        .quiz-results.active {
+            display: block;
+        }
+        
+        .quiz-score {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+        
+        .quiz-message {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            opacity: 0.9;
+        }
+        
+        /* --- BOTÓN WHATSAPP FLOTANTE --- */
+        .whatsapp-float {
+            position: fixed; 
+            width: 70px; 
+            height: 70px; 
+            bottom: 25px; 
+            right: 25px;
+            background-color: var(--color-whatsapp); 
+            color: #FFF; 
+            border-radius: 50px;
+            text-align: center; 
+            font-size: 40px; 
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.3);
+            z-index: 2000; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center;
+            text-decoration: none; 
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .whatsapp-float:hover { 
+            transform: scale(1.1) rotate(5deg); 
+            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4);
+        }
+        
+        .whatsapp-float::after {
+            content: "¿Consultas?";
+            position: absolute;
+            right: 80px;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: var(--color-whatsapp);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            white-space: nowrap;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+        
+        .whatsapp-float:hover::after {
+            opacity: 1;
+            visibility: visible;
+            right: 85px;
+        }
+
+        /* --- FOOTER --- */
+        .footer {
+            background-color: var(--color-gris-oscuro);
+            color: white;
+            padding: 60px 0 30px;
+            margin-top: 80px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 20px;
+            font-size: 1.4rem;
+            color: white;
+        }
+        
+        .footer-section p {
+            margin-bottom: 20px;
+            opacity: 0.8;
+            line-height: 1.6;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            opacity: 0.8;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .footer-links a:hover {
+            opacity: 1;
+            color: var(--color-primario);
+            transform: translateX(5px);
+        }
+        
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            opacity: 0.8;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+        
+        /* --- ANIMACIONES --- */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .content-section {
+            animation: fadeInUp 0.6s ease-out;
+        }
+        
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .balance-sim-container,
+            .limiting-reactant-sim {
+                grid-template-columns: 1fr;
+            }
+            
+            .videos-section {
+                grid-template-columns: 1fr;
+            }
+            
+            .quiz-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .navbar .container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .index-links {
+                justify-content: center;
+            }
+            
+            .whatsapp-float::after {
+                display: none;
+            }
+        }
+        
+        /* --- SCROLLBAR PERSONALIZADA --- */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: var(--color-gris-claro);
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--color-primario);
+            border-radius: 5px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: #2a75ff;
+        }
+    </style>
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/assets/site-shell.css">
+  <meta name="site-route" content="/guias-estudio/quimica-segundaria/reacciones-quimicas">
+  <meta name="site-category" content="Química">
+  <meta name="site-label" content="Reacciones Quimicas">
+</head>
+<body>
+
+    <!-- Loading Screen -->
+    <div id="loading-screen">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <h1 class="loading-title">Laboratorio Virtual de Química</h1>
+            <p class="loading-subtitle">Cargando simulaciones interactivas...</p>
+            <div class="loading-progress">
+                <div class="loading-progress-bar" id="loading-bar"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <header class="navbar">
+        <div class="container">
+            <a href="/" class="logo">
+                <div class="logo-icon">⚗️</div>
+                <span>Química Interactiva</span>
+            </a>
+            <div class="nav-controls">
+                <a href="/" class="nav-btn">
+                    <i class="fas fa-home"></i>
+                    <span>Inicio</span>
+                </a>
+                <button class="dark-mode-toggle" id="darkModeToggle">
+                    <span id="darkModeIcon">🌙</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Reacciones Químicas en Acción</h1>
+                <p>Explora, simula y comprende las reacciones químicas a través de laboratorios virtuales, videos espectaculares y ejercicios interactivos.</p>
+                
+                <div class="hero-badges">
+                    <div class="hero-badge">
+                        <i class="fas fa-flask"></i>
+                        <span>Simulaciones Interactivas</span>
+                    </div>
+                    <div class="hero-badge">
+                        <i class="fas fa-video"></i>
+                        <span>Videos en HD</span>
+                    </div>
+                    <div class="hero-badge">
+                        <i class="fas fa-gamepad"></i>
+                        <span>Aprendizaje Gamificado</span>
+                    </div>
+                    <div class="hero-badge">
+                        <i class="fas fa-graduation-cap"></i>
+                        <span>Tutorías Personalizadas</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="container">
+        <!-- Índice de Navegación -->
+        <section class="nav-index">
+            <h3><i class="fas fa-map-signs"></i> Navega por el Laboratorio</h3>
+            <div class="index-links">
+                <a href="#balanceo" class="index-link"><i class="fas fa-balance-scale"></i> Balanceo de Ecuaciones</a>
+                <a href="#limitante" class="index-link"><i class="fas fa-calculator"></i> Reactivo Limitante</a>
+                <a href="#videos" class="index-link"><i class="fas fa-video"></i> Videos de Reacciones</a>
+                <a href="#quiz" class="index-link"><i class="fas fa-brain"></i> Pon a Prueba tu Conocimiento</a>
+                <a href="#contacto" class="index-link"><i class="fas fa-envelope"></i> Contacto</a>
+            </div>
+        </section>
+
+        <!-- Sección 1: Balanceo de Ecuaciones -->
+        <section class="content-section" id="balanceo">
+            <h2 class="section-title">
+                <i class="fas fa-balance-scale"></i>
+                1. Simulación: Balanceo de Ecuaciones Químicas
+            </h2>
+            <p>Balancea la ecuación química ajustando los coeficientes estequiométricos. Una ecuación balanceada cumple con la <strong>Ley de Conservación de la Masa</strong>: el número de átomos de cada elemento debe ser igual en reactivos y productos.</p>
+            
+            <div class="balance-sim-container">
+                <div class="equation-container">
+                    <div class="equation-display" id="equationDisplay">
+                        <span id="coeffA">1</span>H₂ + <span id="coeffB">1</span>O₂ → <span id="coeffC">1</span>H₂O
+                    </div>
+                    
+                    <div class="coefficient-controls">
+                        <div class="coefficient-group">
+                            <label for="coeffAInput">Coeficiente H₂</label>
+                            <input type="number" id="coeffAInput" class="coefficient-input" min="1" max="10" value="1" onchange="updateEquation()">
+                        </div>
+                        
+                        <div class="coefficient-group">
+                            <label for="coeffBInput">Coeficiente O₂</label>
+                            <input type="number" id="coeffBInput" class="coefficient-input" min="1" max="10" value="1" onchange="updateEquation()">
+                        </div>
+                        
+                        <div class="coefficient-group">
+                            <label for="coeffCInput">Coeficiente H₂O</label>
+                            <input type="number" id="coeffCInput" class="coefficient-input" min="1" max="10" value="1" onchange="updateEquation()">
+                        </div>
+                    </div>
+                    
+                    <div id="balanceFeedback" class="balance-feedback"></div>
+                </div>
+                
+                <div>
+                    <h3 class="section-subtitle"><i class="fas fa-lightbulb"></i> ¿Cómo balancear ecuaciones?</h3>
+                    <p>Para balancear la ecuación <strong>H₂ + O₂ → H₂O</strong>:</p>
+                    <ol style="margin: 15px 0 15px 20px;">
+                        <li>Cuenta los átomos de cada elemento en reactivos y productos.</li>
+                        <li>En este caso: Reactivos: 2H, 2O | Productos: 2H, 1O</li>
+                        <li>Los átomos de oxígeno no están balanceados (2 vs 1).</li>
+                        <li>Coloca un coeficiente 2 frente a H₂O: H₂ + O₂ → 2H₂O</li>
+                        <li>Ahora tenemos: Reactivos: 2H, 2O | Productos: 4H, 2O</li>
+                        <li>Los átomos de hidrógeno no están balanceados (2 vs 4).</li>
+                        <li>Coloca un coeficiente 2 frente a H₂: 2H₂ + O₂ → 2H₂O</li>
+                        <li>¡Balanceada! Reactivos: 4H, 2O | Productos: 4H, 2O</li>
+                    </ol>
+                    
+                    <div class="simulation-controls">
+                        <button class="sim-btn sim-btn-primary" onclick="checkBalance()">
+                            <i class="fas fa-check-circle"></i>
+                            Verificar Balanceo
+                        </button>
+                        <button class="sim-btn sim-btn-secondary" onclick="resetBalance()">
+                            <i class="fas fa-redo"></i>
+                            Reiniciar
+                        </button>
+                        <button class="sim-btn sim-btn-secondary" onclick="showAnswer()">
+                            <i class="fas fa-eye"></i>
+                            Ver Solución
+                        </button>
+                    </div>
+                    
+                    <div style="margin-top: 25px; padding: 20px; background-color: rgba(58, 134, 255, 0.1); border-radius: 10px;">
+                        <h4><i class="fas fa-atom"></i> Consejos para balancear ecuaciones</h4>
+                        <ul style="margin-top: 10px;">
+                            <li>Empieza balanceando los elementos que aparecen en un solo compuesto en cada lado.</li>
+                            <li>Balancea los átomos que no sean hidrógeno ni oxígeno primero.</li>
+                            <li>Deja el hidrógeno y oxígeno para el final.</li>
+                            <li>Usa coeficientes fraccionarios si es necesario, luego multiplica por el denominador.</li>
+                            <li>Verifica que todos los átomos estén balanceados al final.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección 2: Reactivo Limitante -->
+        <section class="content-section" id="limitante">
+            <h2 class="section-title">
+                <i class="fas fa-calculator"></i>
+                2. Simulación: Reactivo Limitante y en Exceso
+            </h2>
+            <p>En una reacción química, el <strong>reactivo limitante</strong> es el que se consume primero y limita la cantidad de producto que se puede formar. El <strong>reactivo en exceso</strong> es el que sobra después de que la reacción se completa.</p>
+            
+            <div class="limiting-reactant-sim">
+                <div class="reaction-visualization">
+                    <h3 style="margin-bottom: 20px; color: var(--color-primario);">Reacción: N₂ + 3H₂ → 2NH₃</h3>
+                    
+                    <div class="molecule-container">
+                        <div class="molecule molecule-1" id="moleculeN2">
+                            <div class="molecule-content">
+                                <div style="font-size: 1.8rem;">N₂</div>
+                                <div id="n2Amount">1 mol</div>
+                            </div>
+                        </div>
+                        
+                        <div style="font-size: 2rem; color: var(--color-gris-medio);">+</div>
+                        
+                        <div class="molecule molecule-2" id="moleculeH2">
+                            <div class="molecule-content">
+                                <div style="font-size: 1.8rem;">3H₂</div>
+                                <div id="h2Amount">3 mol</div>
+                            </div>
+                        </div>
+                        
+                        <div class="reaction-arrow">→</div>
+                        
+                        <div class="molecule molecule-3" id="moleculeNH3">
+                            <div class="molecule-content">
+                                <div style="font-size: 1.8rem;">2NH₃</div>
+                                <div id="nh3Amount">2 mol</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div id="reactionStatus" style="text-align: center; margin-top: 20px; padding: 15px; border-radius: 10px; background-color: rgba(56, 176, 0, 0.1); color: var(--color-exito); font-weight: bold;">
+                        Reacción balanceada
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="section-subtitle"><i class="fas fa-sliders-h"></i> Ajusta las Cantidades</h3>
+                    <p>Modifica las cantidades de reactivos para observar cómo cambia el reactivo limitante y la cantidad de producto formado.</p>
+                    
+                    <div class="reactants-controls">
+                        <div class="reactant-control">
+                            <h4><i class="fas fa-atom"></i> Nitrógeno (N₂)</h4>
+                            <input type="range" class="reactant-slider" id="n2Slider" min="0.5" max="5" step="0.1" value="1" oninput="updateLimitingReaction()">
+                            <div class="reactant-info">
+                                <span>0.5 mol</span>
+                                <span id="n2Value">1.0 mol</span>
+                                <span>5.0 mol</span>
+                            </div>
+                        </div>
+                        
+                        <div class="reactant-control">
+                            <h4><i class="fas fa-atom"></i> Hidrógeno (H₂)</h4>
+                            <input type="range" class="reactant-slider" id="h2Slider" min="0.5" max="10" step="0.1" value="3" oninput="updateLimitingReaction()">
+                            <div class="reactant-info">
+                                <span>0.5 mol</span>
+                                <span id="h2Value">3.0 mol</span>
+                                <span>10.0 mol</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="limiting-result">
+                        <h4><i class="fas fa-vial"></i> Resultados de la Reacción</h4>
+                        <div style="margin: 20px 0;">
+                            <div>Reactivo limitante:</div>
+                            <div class="result-value" id="limitingReactant">Ninguno</div>
+                        </div>
+                        
+                        <div style="margin: 20px 0;">
+                            <div>Cantidad de NH₃ producido:</div>
+                            <div class="result-value" id="nh3Produced">2.00 mol</div>
+                        </div>
+                        
+                        <div style="margin: 20px 0;">
+                            <div>Reactivo en exceso:</div>
+                            <div class="result-value" id="excessReactant">Ninguno</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="margin-top: 30px; padding: 25px; background-color: rgba(255, 0, 110, 0.05); border-radius: 15px;">
+                <h4 class="section-subtitle"><i class="fas fa-info-circle"></i> ¿Cómo identificar el reactivo limitante?</h4>
+                <p>Para la reacción <strong>N₂ + 3H₂ → 2NH₃</strong>:</p>
+                <ol style="margin: 15px 0 15px 20px;">
+                    <li>Calcula los moles de cada reactivo.</li>
+                    <li>Determina la relación molar requerida (1 mol N₂ : 3 moles H₂).</li>
+                    <li>Divide los moles de cada reactivo entre su coeficiente estequiométrico.</li>
+                    <li>El reactivo con el valor más pequeño es el limitante.</li>
+                    <li>Ejemplo: Con 2 mol N₂ y 4 mol H₂ → N₂: 2/1 = 2, H₂: 4/3 ≈ 1.33 → H₂ es limitante.</li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- Sección 3: Videos de Reacciones Químicas -->
+        <section class="content-section" id="videos">
+            <h2 class="section-title">
+                <i class="fas fa-video"></i>
+                3. Videos de Reacciones Químicas Espectaculares
+            </h2>
+            <p>Observa reacciones químicas reales en el laboratorio. Haz clic en cualquier video para reproducirlo en pantalla completa.</p>
+            
+            <div class="videos-section">
+                <!-- Video 1 -->
+                <div class="video-card">
+                    <div class="video-thumbnail">
+                        <img src="https://img.youtube.com/vi/HOKV2p6qrzc/maxresdefault.jpg" alt="Reacción de sodio con agua">
+                        <button class="video-play-btn" onclick="playVideo('HOKV2p6qrzc', 'Reacción de sodio con agua')">
+                            <i class="fas fa-play"></i>
+                        </button>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">Reacción de sodio con agua</h3>
+                        <p class="video-description">El sodio metálico reacciona violentamente con el agua produciendo hidróxido de sodio e hidrógeno gas.</p>
+                        <div class="video-duration">2:15 min</div>
+                    </div>
+                </div>
+                
+                <!-- Video 2 -->
+                <div class="video-card">
+                    <div class="video-thumbnail">
+                        <img src="https://img.youtube.com/vi/5vK8V9_3-OE/maxresdefault.jpg" alt="Reacción termita">
+                        <button class="video-play-btn" onclick="playVideo('5vK8V9_3-OE', 'Reacción termita (óxido de hierro con aluminio)')">
+                            <i class="fas fa-play"></i>
+                        </button>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">Reacción termita</h3>
+                        <p class="video-description">El aluminio reduce al óxido de hierro en una reacción altamente exotérmica que produce hierro fundido.</p>
+                        <div class="video-duration">3:42 min</div>
+                    </div>
+                </div>
+                
+                <!-- Video 3 -->
+                <div class="video-card">
+                    <div class="video-thumbnail">
+                        <img src="https://img.youtube.com/vi/5n7kBkBcXgo/maxresdefault.jpg" alt="Reacción del yodato de potasio">
+                        <button class="video-play-btn" onclick="playVideo('5n7kBkBcXgo', 'Reacción del yodato de potasio (reloj de yodo)')">
+                            <i class="fas fa-play"></i>
+                        </button>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">Reloj de yodo</h3>
+                        <p class="video-description">Reacción redox que cambia de incolora a azul oscuro después de un tiempo determinado.</p>
+                        <div class="video-duration">4:20 min</div>
+                    </div>
+                </div>
+                
+                <!-- Video 4 -->
+                <div class="video-card">
+                    <div class="video-thumbnail">
+                        <img src="https://img.youtube.com/vi/66Y0W2Pvl8E/maxresdefault.jpg" alt="Reacción de descomposición del peróxido de hidrógeno">
+                        <button class="video-play-btn" onclick="playVideo('66Y0W2Pvl8E', 'Reacción de descomposición del peróxido de hidrógeno')">
+                            <i class="fas fa-play"></i>
+                        </button>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">Descomposición de H₂O₂</h3>
+                        <p class="video-description">El peróxido de hidrógeno se descompone en agua y oxígeno gas con ayuda de un catalizador.</p>
+                        <div class="video-duration">2:58 min</div>
+                    </div>
+                </div>
+                
+                <!-- Video 5 -->
+                <div class="video-card">
+                    <div class="video-thumbnail">
+                        <img src="https://img.youtube.com/vi/X2T7IpuYm-o/maxresdefault.jpg" alt="Reacción ácido-base">
+                        <button class="video-play-btn" onclick="playVideo('X2T7IpuYm-o', 'Reacción ácido-base con indicador')">
+                            <i class="fas fa-play"></i>
+                        </button>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">Reacción ácido-base</h3>
+                        <p class="video-description">Titulación ácido-base con fenolftaleína como indicador, cambiando de incoloro a rosa.</p>
+                        <div class="video-duration">3:15 min</div>
+                    </div>
+                </div>
+                
+                <!-- Video 6 -->
+                <div class="video-card">
+                    <div class="video-thumbnail">
+                        <img src="https://img.youtube.com/vi/8yp7cBxrC_4/maxresdefault.jpg" alt="Pila electroquímica">
+                        <button class="video-play-btn" onclick="playVideo('8yp7cBxrC_4', 'Pila electroquímica de Zn y Cu')">
+                            <i class="fas fa-play"></i>
+                        </button>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">Pila electroquímica</h3>
+                        <p class="video-description">Pila voltaica de zinc y cobre que genera corriente eléctrica a partir de una reacción redox.</p>
+                        <div class="video-duration">4:50 min</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="margin-top: 30px; text-align: center;">
+                <p><em>Nota: Estos videos están alojados en YouTube y muestran experimentos realizados por profesionales en condiciones controladas. No intentes reproducirlos sin supervisión.</em></p>
+            </div>
+        </section>
+
+        <!-- Sección 4: Quiz Interactivo -->
+        <section class="content-section" id="quiz">
+            <h2 class="section-title">
+                <i class="fas fa-brain"></i>
+                4. Pon a Prueba tu Conocimiento
+            </h2>
+            <p>Responde las siguientes preguntas sobre reacciones químicas. ¡Cada respuesta correcta suma puntos!</p>
+            
+            <div class="quiz-container">
+                <!-- Pregunta 1 -->
+                <div class="quiz-card">
+                    <div class="quiz-question">1. ¿Cuál es el reactivo limitante en la reacción 2H₂ + O₂ → 2H₂O si tenemos 4 moles de H₂ y 1 mol de O₂?</div>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="checkQuizAnswer(this, false, 'quiz1')">A) H₂</button>
+                        <button class="quiz-option" onclick="checkQuizAnswer(this, true, 'quiz1')">B) O₂</button>
+                        <button class="quiz-option" onclick="checkQuizAnswer(this, false, 'quiz1')">C) Ambos son limitantes</button>
+                        <button class="quiz-option" onclick="checkQuizAnswer(this, false, 'quiz1')">D) Ninguno es limitante</button>
+                    </div>
+                    <div id="quiz1-feedback" class="quiz-feedback"></div>
+                </div>
+                
+                <!-- Pregunta 2 -->
+                <div class="quiz-card">
+                    <div class="quiz-question">2. En una ecuación química balanceada, ¿qué ley se cumple?</div>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="checkQuizAnswer(this, false, 'quiz2')">A) Ley de Boyle</button>
+                        <button class="quiz-option" onclick="checkQuizAnswer(this, true, 'quiz2')">B) Ley de Conservación de la Masa</button>
+                        <button class="quiz-option" onclick="checkQuizAnswer(this, false, 'quiz2')">C) Ley de Charles</button>
+                        <button class="quiz-option" onclick="checkQuizAnswer(this, false, 'quiz2')">D) Ley de Gravitación Universal</button>
+                    </div>
+                    <div id="quiz2-feedback" class="quiz-feedback"></div>
+                </div>
+                
+                <!-- Pregunta 3 -->
+                <div class="quiz-card">
+                    <div class="quiz-question">3. ¿Qué tipo de reacción es: 2Na + Cl₂ → 2NaCl?</div>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="checkQuizAnswer(this, true, 'quiz3')">A) Síntesis o combinación</button>
+                        <button class="quiz-option" onclick="checkQuizAnswer(this, false, 'quiz3')">B) Descomposición</button>
+                        <button class="quiz-option" onclick="checkQuizAnswer(this, false, 'quiz3')">C) Sustitución simple</button>
+                        <button class="quiz-option" onclick="checkQuizAnswer(this, false, 'quiz3')">D) Doble desplazamiento</button>
+                    </div>
+                    <div id="quiz3-feedback" class="quiz-feedback"></div>
+                </div>
+                
+                <!-- Pregunta 4 -->
+                <div class="quiz-card">
+                    <div class="quiz-question">4. En la reacción de combustión: CH₄ + 2O₂ → CO₂ + 2H₂O, ¿cuántas moléculas de oxígeno se necesitan para quemar 2 moléculas de metano?</div>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="checkQuizAnswer(this, false, 'quiz4')">A) 2</button>
+                        <button class="quiz-option" onclick="checkQuizAnswer(this, true, 'quiz4')">B) 4</button>
+                        <button class="quiz-option" onclick="checkQuizAnswer(this, false, 'quiz4')">C) 6</button>
+                        <button class="quiz-option" onclick="checkQuizAnswer(this, false, 'quiz4')">D) 8</button>
+                    </div>
+                    <div id="quiz4-feedback" class="quiz-feedback"></div>
+                </div>
+                
+                <!-- Pregunta 5 -->
+                <div class="quiz-card">
+                    <div class="quiz-question">5. ¿Cuál es el coeficiente para balancear el oxígeno en: Fe + O₂ → Fe₂O₃?</div>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="checkQuizAnswer(this, false, 'quiz5')">A) 1</button>
+                        <button class="quiz-option" onclick="checkQuizAnswer(this, false, 'quiz5')">B) 2</button>
+                        <button class="quiz-option" onclick="checkQuizAnswer(this, true, 'quiz5')">C) 3</button>
+                        <button class="quiz-option" onclick="checkQuizAnswer(this, false, 'quiz5')">D) 4</button>
+                    </div>
+                    <div id="quiz5-feedback" class="quiz-feedback"></div>
+                </div>
+                
+                <!-- Pregunta 6 -->
+                <div class="quiz-card">
+                    <div class="quiz-question">6. ¿Qué indica un cambio de color en una reacción química?</div>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="checkQuizAnswer(this, false, 'quiz6')">A) Siempre formación de un gas</button>
+                        <button class="quiz-option" onclick="checkQuizAnswer(this, true, 'quiz6')">B) Posible formación de una nueva sustancia</button>
+                        <button class="quiz-option" onclick="checkQuizAnswer(this, false, 'quiz6')">C) Que la reacción es endotérmica</button>
+                        <button class="quiz-option" onclick="checkQuizAnswer(this, false, 'quiz6')">D) Que la reacción es reversible</button>
+                    </div>
+                    <div id="quiz6-feedback" class="quiz-feedback"></div>
+                </div>
+            </div>
+            
+            <div class="simulation-controls" style="justify-content: center; margin-top: 40px;">
+                <button class="sim-btn sim-btn-primary" onclick="showQuizResults()">
+                    <i class="fas fa-chart-bar"></i>
+                    Ver Resultados del Quiz
+                </button>
+                <button class="sim-btn sim-btn-secondary" onclick="resetQuiz()">
+                    <i class="fas fa-redo"></i>
+                    Reiniciar Quiz
+                </button>
+            </div>
+            
+            <div class="quiz-results" id="quizResults">
+                <div class="quiz-score" id="quizScore">0/6</div>
+                <div class="quiz-message" id="quizMessage">¡Completa el quiz para ver tus resultados!</div>
+                <button class="sim-btn sim-btn-secondary" onclick="resetQuiz()" style="background-color: rgba(255,255,255,0.2); color: white;">
+                    <i class="fas fa-redo"></i>
+                    Intentar de nuevo
+                </button>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer" id="contacto">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-flask"></i> Laboratorio Virtual de Química</h3>
+                    <p>Plataforma educativa interactiva para aprender química a través de simulaciones, videos y ejercicios prácticos.</p>
+                    <p>Desarrollado por el Prof. Carlos Martínez para facilitar el aprendizaje de conceptos químicos complejos.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3><i class="fas fa-link"></i> Enlaces Rápidos</h3>
+                    <ul class="footer-links">
+                        <li><a href="#balanceo"><i class="fas fa-chevron-right"></i> Balanceo de Ecuaciones</a></li>
+                        <li><a href="#limitante"><i class="fas fa-chevron-right"></i> Reactivo Limitante</a></li>
+                        <li><a href="#videos"><i class="fas fa-chevron-right"></i> Videos de Reacciones</a></li>
+                        <li><a href="#quiz"><i class="fas fa-chevron-right"></i> Quiz Interactivo</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3><i class="fas fa-envelope"></i> Contacto</h3>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <span>+57 310 310 6954</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>carlossibaja644@gmail.com</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Tutorías presenciales y virtuales</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fab fa-whatsapp"></i>
+                            <span>WhatsApp: +57 310 310 6954</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 Laboratorio Virtual de Química. Todos los derechos reservados. | Desarrollado con <i class="fas fa-heart" style="color: #ff006e;"></i> para estudiantes de química</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal para videos -->
+    <div class="video-modal" id="videoModal">
+        <div class="video-modal-content">
+            <div class="video-modal-header">
+                <div class="video-modal-title" id="videoModalTitle">Video de Reacción Química</div>
+                <button class="video-modal-close" onclick="closeVideo()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="video-modal-body">
+                <iframe class="video-modal-iframe" id="videoIframe" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+
+    <!-- Botón de WhatsApp flotante -->
+    <a href="https://wa.me/573103106954?text=Hola%20Profe%20Carlos,%20estoy%20interesado%20en%20una%20tutoría%20de%20química" class="whatsapp-float" target="_blank" aria-label="Chat en WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+        // --- LOADING SCREEN ---
+        document.addEventListener('DOMContentLoaded', function() {
+            const loadingScreen = document.getElementById('loading-screen');
+            const loadingBar = document.getElementById('loading-bar');
+            
+            // Simular progreso de carga
+            let progress = 0;
+            const interval = setInterval(() => {
+                progress += Math.random() * 15;
+                if (progress > 100) progress = 100;
+                loadingBar.style.width = `${progress}%`;
+                
+                if (progress >= 100) {
+                    clearInterval(interval);
+                    // Ocultar pantalla de carga después de un breve retraso
+                    setTimeout(() => {
+                        loadingScreen.style.opacity = '0';
+                        loadingScreen.style.visibility = 'hidden';
+                    }, 500);
+                }
+            }, 200);
+        });
+
+        // --- MODO OSCURO ---
+        const darkModeToggle = document.getElementById('darkModeToggle');
+        const darkModeIcon = document.getElementById('darkModeIcon');
+        
+        if (localStorage.getItem('darkMode') === 'enabled') {
+            document.body.classList.add('dark-mode');
+            darkModeIcon.textContent = '☀️';
+        }
+        
+        darkModeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            const isDark = document.body.classList.contains('dark-mode');
+            darkModeIcon.textContent = isDark ? '☀️' : '🌙';
+            localStorage.setItem('darkMode', isDark ? 'enabled' : 'disabled');
+        });
+
+        // --- SIMULACIÓN 1: BALANCEO DE ECUACIONES ---
+        function updateEquation() {
+            const coeffA = document.getElementById('coeffAInput').value;
+            const coeffB = document.getElementById('coeffBInput').value;
+            const coeffC = document.getElementById('coeffCInput').value;
+            
+            document.getElementById('coeffA').textContent = coeffA;
+            document.getElementById('coeffB').textContent = coeffB;
+            document.getElementById('coeffC').textContent = coeffC;
+            
+            // Ocultar feedback anterior
+            const feedback = document.getElementById('balanceFeedback');
+            feedback.style.display = 'none';
+        }
+        
+        function checkBalance() {
+            const coeffA = parseInt(document.getElementById('coeffAInput').value);
+            const coeffB = parseInt(document.getElementById('coeffBInput').value);
+            const coeffC = parseInt(document.getElementById('coeffCInput').value);
+            
+            const feedback = document.getElementById('balanceFeedback');
+            
+            // Calcular átomos
+            // Reactivos: H = 2*coeffA, O = 2*coeffB
+            // Productos: H = 2*coeffC, O = coeffC
+            
+            const hReactivos = 2 * coeffA;
+            const oReactivos = 2 * coeffB;
+            const hProductos = 2 * coeffC;
+            const oProductos = coeffC;
+            
+            if (hReactivos === hProductos && oReactivos === oProductos) {
+                feedback.textContent = "✅ ¡Correcto! La ecuación está balanceada. Átomos de H: " + hReactivos + ", Átomos de O: " + oReactivos;
+                feedback.className = "balance-feedback balance-correct";
+                feedback.style.display = 'block';
+                
+                // Animación de celebración
+                celebrateBalance();
+            } else {
+                feedback.textContent = "❌ La ecuación no está balanceada. H: " + hReactivos + " vs " + hProductos + ", O: " + oReactivos + " vs " + oProductos;
+                feedback.className = "balance-feedback balance-incorrect";
+                feedback.style.display = 'block';
+            }
+        }
+        
+        function celebrateBalance() {
+            const equationDisplay = document.getElementById('equationDisplay');
+            equationDisplay.style.transform = 'scale(1.05)';
+            equationDisplay.style.transition = 'transform 0.3s ease';
+            
+            setTimeout(() => {
+                equationDisplay.style.transform = 'scale(1)';
+            }, 300);
+            
+            // Crear efectos de confeti
+            for (let i = 0; i < 20; i++) {
+                createConfetti();
+            }
+        }
+        
+        function createConfetti() {
+            const confetti = document.createElement('div');
+            confetti.style.position = 'fixed';
+            confetti.style.width = '10px';
+            confetti.style.height = '10px';
+            confetti.style.backgroundColor = getRandomColor();
+            confetti.style.borderRadius = '50%';
+            confetti.style.left = Math.random() * 100 + 'vw';
+            confetti.style.top = '-20px';
+            confetti.style.zIndex = '9999';
+            confetti.style.pointerEvents = 'none';
+            document.body.appendChild(confetti);
+            
+            // Animación
+            const animation = confetti.animate([
+                { transform: 'translateY(0) rotate(0deg)', opacity: 1 },
+                { transform: `translateY(${window.innerHeight + 20}px) rotate(${Math.random() * 360}deg)`, opacity: 0 }
+            ], {
+                duration: 1000 + Math.random() * 1000,
+                easing: 'cubic-bezier(0.215, 0.610, 0.355, 1)'
+            });
+            
+            animation.onfinish = () => {
+                confetti.remove();
+            };
+        }
+        
+        function getRandomColor() {
+            const colors = ['#3a86ff', '#ff006e', '#8338ec', '#38b000', '#ff9e00'];
+            return colors[Math.floor(Math.random() * colors.length)];
+        }
+        
+        function resetBalance() {
+            document.getElementById('coeffAInput').value = 1;
+            document.getElementById('coeffBInput').value = 1;
+            document.getElementById('coeffCInput').value = 1;
+            updateEquation();
+            
+            const feedback = document.getElementById('balanceFeedback');
+            feedback.style.display = 'none';
+        }
+        
+        function showAnswer() {
+            document.getElementById('coeffAInput').value = 2;
+            document.getElementById('coeffBInput').value = 1;
+            document.getElementById('coeffCInput').value = 2;
+            updateEquation();
+            
+            const feedback = document.getElementById('balanceFeedback');
+            feedback.textContent = "💡 Solución: 2H₂ + O₂ → 2H₂O. Esto balancea los átomos (4H y 2O en ambos lados).";
+            feedback.className = "balance-feedback balance-correct";
+            feedback.style.display = 'block';
+        }
+
+        // --- SIMULACIÓN 2: REACTIVO LIMITANTE ---
+        function updateLimitingReaction() {
+            // Obtener valores de los sliders
+            const n2 = parseFloat(document.getElementById('n2Slider').value);
+            const h2 = parseFloat(document.getElementById('h2Slider').value);
+            
+            // Actualizar display
+            document.getElementById('n2Value').textContent = n2.toFixed(1);
+            document.getElementById('h2Value').textContent = h2.toFixed(1);
+            document.getElementById('n2Amount').textContent = n2.toFixed(1) + " mol";
+            document.getElementById('h2Amount').textContent = h2.toFixed(1) + " mol";
+            
+            // Calcular reactivo limitante y producto formado
+            // Reacción: N₂ + 3H₂ → 2NH₃
+            // Relación estequiométrica: 1 mol N₂ : 3 moles H₂ : 2 moles NH₃
+            
+            const ratioN2 = n2 / 1; // Coeficiente de N₂ es 1
+            const ratioH2 = h2 / 3; // Coeficiente de H₂ es 3
+            
+            let limitingReactant = "";
+            let nh3Produced = 0;
+            let excessReactant = "";
+            let excessAmount = 0;
+            
+            if (ratioN2 < ratioH2) {
+                // N₂ es limitante
+                limitingReactant = "N₂ (Nitrógeno)";
+                nh3Produced = n2 * 2; // 2 moles de NH₃ por cada mol de N₂
+                
+                // Calcular exceso de H₂
+                const h2Needed = n2 * 3;
+                excessAmount = h2 - h2Needed;
+                excessReactant = `H₂ (${excessAmount.toFixed(2)} mol en exceso)`;
+                
+                // Efectos visuales
+                document.getElementById('moleculeN2').style.transform = 'scale(1.1)';
+                document.getElementById('moleculeH2').style.transform = 'scale(1)';
+            } else if (ratioH2 < ratioN2) {
+                // H₂ es limitante
+                limitingReactant = "H₂ (Hidrógeno)";
+                nh3Produced = (h2 / 3) * 2; // 2 moles de NH₃ por cada 3 moles de H₂
+                
+                // Calcular exceso de N₂
+                const n2Needed = h2 / 3;
+                excessAmount = n2 - n2Needed;
+                excessReactant = `N₂ (${excessAmount.toFixed(2)} mol en exceso)`;
+                
+                // Efectos visuales
+                document.getElementById('moleculeN2').style.transform = 'scale(1)';
+                document.getElementById('moleculeH2').style.transform = 'scale(1.1)';
+            } else {
+                // Reactivos en proporción estequiométrica exacta
+                limitingReactant = "Ambos (proporción exacta)";
+                nh3Produced = n2 * 2;
+                excessReactant = "Ninguno";
+                
+                // Efectos visuales
+                document.getElementById('moleculeN2').style.transform = 'scale(1.05)';
+                document.getElementById('moleculeH2').style.transform = 'scale(1.05)';
+            }
+            
+            // Actualizar resultados
+            document.getElementById('limitingReactant').textContent = limitingReactant;
+            document.getElementById('nh3Produced').textContent = nh3Produced.toFixed(2) + " mol";
+            document.getElementById('nh3Amount').textContent = nh3Produced.toFixed(2) + " mol";
+            document.getElementById('excessReactant').textContent = excessReactant;
+            
+            // Actualizar estado de la reacción
+            const reactionStatus = document.getElementById('reactionStatus');
+            if (excessAmount > 0) {
+                reactionStatus.textContent = "Reacción completa con reactivo en exceso";
+                reactionStatus.style.backgroundColor = "rgba(255, 158, 0, 0.1)";
+                reactionStatus.style.color = "var(--color-advertencia)";
+            } else {
+                reactionStatus.textContent = "Reacción balanceada (sin exceso)";
+                reactionStatus.style.backgroundColor = "rgba(56, 176, 0, 0.1)";
+                reactionStatus.style.color = "var(--color-exito)";
+            }
+            
+            // Resetear transformaciones después de un tiempo
+            setTimeout(() => {
+                document.getElementById('moleculeN2').style.transform = 'scale(1)';
+                document.getElementById('moleculeH2').style.transform = 'scale(1)';
+            }, 500);
+        }
+
+        // --- VIDEOS DE YOUTUBE ---
+        function playVideo(videoId, title) {
+            const modal = document.getElementById('videoModal');
+            const iframe = document.getElementById('videoIframe');
+            const modalTitle = document.getElementById('videoModalTitle');
+            
+            // Configurar iframe con el video
+            iframe.src = `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0&modestbranding=1`;
+            modalTitle.textContent = title;
+            
+            // Mostrar modal
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden'; // Prevenir scroll
+        }
+        
+        function closeVideo() {
+            const modal = document.getElementById('videoModal');
+            const iframe = document.getElementById('videoIframe');
+            
+            // Detener video
+            iframe.src = '';
+            
+            // Ocultar modal
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto'; // Restaurar scroll
+        }
+        
+        // Cerrar modal al hacer clic fuera del contenido
+        document.getElementById('videoModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeVideo();
+            }
+        });
+
+        // --- QUIZ INTERACTIVO ---
+        let quizScore = 0;
+        let questionsAnswered = 0;
+        const totalQuestions = 6;
+        
+        function checkQuizAnswer(button, isCorrect, questionId) {
+            // Evitar múltiples respuestas
+            if (button.classList.contains('correct') || button.classList.contains('incorrect')) {
+                return;
+            }
+            
+            // Deshabilitar todos los botones de esta pregunta
+            const parent = button.parentNode;
+            const buttons = parent.querySelectorAll('.quiz-option');
+            buttons.forEach(btn => {
+                btn.style.pointerEvents = 'none';
+            });
+            
+            // Marcar respuesta
+            if (isCorrect) {
+                button.classList.add('correct');
+                quizScore++;
+                
+                // Mostrar feedback
+                const feedback = document.getElementById(`${questionId}-feedback`);
+                feedback.textContent = "✅ ¡Correcto! Buen trabajo.";
+                feedback.classList.add('correct');
+                feedback.style.display = 'block';
+            } else {
+                button.classList.add('incorrect');
+                
+                // Encontrar la respuesta correcta
+                const correctButton = parent.querySelector(`[onclick*="checkQuizAnswer(this, true, '${questionId.split('-')[0]}')"]`);
+                if (correctButton) {
+                    correctButton.classList.add('correct');
+                }
+                
+                // Mostrar feedback
+                const feedback = document.getElementById(`${questionId}-feedback`);
+                feedback.textContent = "❌ Incorrecto. Revisa los conceptos y vuelve a intentarlo.";
+                feedback.classList.add('incorrect');
+                feedback.style.display = 'block';
+            }
+            
+            questionsAnswered++;
+            
+            // Si se respondieron todas las preguntas, mostrar resultados
+            if (questionsAnswered === totalQuestions) {
+                setTimeout(showQuizResults, 500);
+            }
+        }
+        
+        function showQuizResults() {
+            const resultsContainer = document.getElementById('quizResults');
+            const scoreElement = document.getElementById('quizScore');
+            const messageElement = document.getElementById('quizMessage');
+            
+            // Calcular porcentaje
+            const percentage = Math.round((quizScore / totalQuestions) * 100);
+            
+            // Actualizar puntuación
+            scoreElement.textContent = `${quizScore}/${totalQuestions} (${percentage}%)`;
+            
+            // Mostrar mensaje según desempeño
+            let message = "";
+            if (percentage >= 90) {
+                message = "🎉 ¡Excelente! Dominas completamente las reacciones químicas.";
+            } else if (percentage >= 70) {
+                message = "👍 ¡Muy bien! Tienes un buen conocimiento de las reacciones químicas.";
+            } else if (percentage >= 50) {
+                message = "📚 Bien, pero puedes mejorar. Revisa los conceptos y practica más.";
+            } else {
+                message = "💡 Necesitas repasar los conceptos básicos. ¡Sigue practicando!";
+            }
+            
+            messageElement.textContent = message;
+            
+            // Mostrar resultados
+            resultsContainer.classList.add('active');
+            
+            // Desplazar suavemente a los resultados
+            resultsContainer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+        
+        function resetQuiz() {
+            // Reiniciar variables
+            quizScore = 0;
+            questionsAnswered = 0;
+            
+            // Reiniciar botones
+            document.querySelectorAll('.quiz-option').forEach(button => {
+                button.classList.remove('correct', 'incorrect');
+                button.style.pointerEvents = 'auto';
+            });
+            
+            // Ocultar feedback
+            document.querySelectorAll('.quiz-feedback').forEach(feedback => {
+                feedback.style.display = 'none';
+                feedback.classList.remove('correct', 'incorrect');
+            });
+            
+            // Ocultar resultados
+            document.getElementById('quizResults').classList.remove('active');
+        }
+
+        // --- SCROLL SUAVE PARA ENLACES DE ANCLA ---
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // --- INICIALIZACIÓN ---
+        // Inicializar simulación de balanceo
+        updateEquation();
+        
+        // Inicializar simulación de reactivo limitante
+        updateLimitingReaction();
+        
+        // Mostrar mensaje de bienvenida en consola
+        console.log("⚗️ Laboratorio Virtual de Reacciones Químicas cargado exitosamente");
+        console.log("👨‍🔬 Desarrollado por: Prof. Carlos Martínez");
+        console.log("📧 Contacto: carlossibaja644@gmail.com");
+        console.log("📱 WhatsApp: +57 310 310 6954");
+    </script>
+
+  <script defer src="/assets/site-shell.js"></script>
+</body>
+</html>

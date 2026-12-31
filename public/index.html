@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prof. Carlos Martínez | Tutorías de Ciencias, Guías Interactivas y Mundos Literarios</title>
+  <meta name="description" content="Tutorías personalizadas de Matemáticas, Física, Química, Biología y Métodos Numéricos con el físico Carlos Martínez. Accede a más de 150 guías interactivas, Mundos Literarios, juegos educativos y simulacros ICFES.">
+  <link rel="canonical" href="https://www.clasescarlosmartinez.site/">
+  <meta property="og:title" content="Prof. Carlos Martínez | Tutorías de Ciencias y Mundos Literarios">
+  <meta property="og:description" content="Más de 150 guías interactivas de ciencias, Mundos Literarios exclusivos, cursos 2026 y tutorías personalizadas online o presenciales en Bogotá.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.clasescarlosmartinez.site/">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/assets/site-shell.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "EducationalOrganization",
+    "name": "Clases Carlos Martínez",
+    "url": "https://www.clasescarlosmartinez.site",
+    "email": "infocursos@clasescarlosmartinez.site",
+    "telephone": "+573103106954",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Bogotá",
+      "addressCountry": "CO"
+    },
+    "founder": {
+      "@type": "Person",
+      "name": "Carlos Alberto Martínez Sibaja",
+      "jobTitle": "Físico y Tutor de Ciencias",
+      "sameAs": [
+        "https://www.linkedin.com/in/carlos-alberto-martinez-sibaja-748b072bb/"
+      ]
+    }
+  }
+  </script>
+  <style>
+    :root {
+      --navy-950: #060b18;
+      --navy-900: #0b1326;
+      --navy-800: #13203d;
+      --navy-700: #1d325c;
+      --blue-500: #2563eb;
+      --sky-400: #38bdf8;
+      --gold-400: #f59e0b;
+      --emerald-400: #34d399;
+      --purple-400: #a78bfa;
+      --slate-50: #f8fafc;
+      --slate-100: #f1f5f9;
+      --slate-200: #e2e8f0;
+      --slate-400: #94a3b8;
+      --slate-600: #475569;
+      --slate-800: #1e293b;
+      --slate-900: #0f172a;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      color: var(--slate-900);
+      background: var(--slate-50);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4 {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      letter-spacing: -0.025em;
+      line-height: 1.18;
+    }
+    a { color: inherit; }
+
+    .container {
+      width: 100%;
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background: rgba(6, 11, 24, 0.84);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+    }
+    .header-inner {
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: #fff;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 1.08rem;
+      white-space: nowrap;
+    }
+    .brand img { width: 34px; height: 34px; border-radius: 9px; }
+    .brand span small {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: var(--sky-400);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .main-nav a {
+      text-decoration: none;
+      color: #cbd5e1;
+      font-size: 0.9rem;
+      font-weight: 500;
+      padding: 8px 12px;
+      border-radius: 10px;
+      transition: background 0.15s, color 0.15s;
+      white-space: nowrap;
+    }
+    .main-nav a:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.08);
+    }
+    .header-cta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .btn-search {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(30, 41, 59, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      color: #cbd5e1;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: border-color 0.15s, color 0.15s;
+    }
+    .btn-search:hover { border-color: var(--sky-400); color: #fff; }
+    .btn-primary-sm {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #2563eb, #0284c7);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.88rem;
+      padding: 9px 16px;
+      border-radius: 10px;
+      white-space: nowrap;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .btn-primary-sm:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px rgba(37, 99, 235, 0.4);
+    }
+    .mobile-toggle {
+      display: none;
+      background: rgba(30, 41, 59, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      color: #fff;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+    .mobile-drawer {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      padding: 12px 24px 20px;
+      background: var(--navy-900);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+    }
+    .mobile-drawer.is-open { display: flex; }
+    .mobile-drawer a {
+      color: #e2e8f0;
+      text-decoration: none;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-weight: 500;
+    }
+    .mobile-drawer a:hover { background: rgba(56, 189, 248, 0.14); }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      padding: 136px 0 92px;
+      background:
+        radial-gradient(ellipse 80% 60% at 20% 0%, rgba(37, 99, 235, 0.28), transparent 65%),
+        radial-gradient(ellipse 60% 50% at 85% 20%, rgba(245, 158, 11, 0.16), transparent 60%),
+        linear-gradient(180deg, var(--navy-950) 0%, var(--navy-900) 60%, #101d38 100%);
+      color: #fff;
+      overflow: hidden;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #7dd3fc;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 22px;
+    }
+    .hero h1 {
+      font-size: clamp(2.35rem, 5vw, 3.75rem);
+      font-weight: 800;
+      margin-bottom: 20px;
+    }
+    .hero h1 .gradient {
+      background: linear-gradient(135deg, #38bdf8 0%, #93c5fd 50%, #fbbf24 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-sub {
+      font-size: 1.12rem;
+      color: #cbd5e1;
+      max-width: 600px;
+      margin-bottom: 28px;
+    }
+    .hero-search-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      width: 100%;
+      max-width: 540px;
+      padding: 13px 18px;
+      border-radius: 14px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      color: #94a3b8;
+      font-size: 0.96rem;
+      cursor: pointer;
+      margin-bottom: 26px;
+      text-align: left;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .hero-search-bar:hover {
+      border-color: var(--sky-400);
+      box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.12);
+      color: #e2e8f0;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .btn-hero-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 24px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #2563eb, #0284c7);
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 12px 30px rgba(37, 99, 235, 0.35);
+      transition: transform 0.15s;
+    }
+    .btn-hero-primary:hover { transform: translateY(-2px); }
+    .btn-hero-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 24px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #fff;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.15s;
+    }
+    .btn-hero-secondary:hover { background: rgba(255, 255, 255, 0.14); }
+
+    /* Hero right panel */
+    .hero-panel {
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 24px;
+      padding: 28px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.4);
+    }
+    .panel-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--sky-400);
+      margin-bottom: 16px;
+    }
+    .quick-hub-list {
+      display: grid;
+      gap: 12px;
+    }
+    .quick-hub {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 13px 14px;
+      border-radius: 14px;
+      background: rgba(30, 41, 59, 0.65);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      text-decoration: none;
+      transition: border-color 0.15s, transform 0.15s, background 0.15s;
+    }
+    .quick-hub:hover {
+      border-color: var(--sky-400);
+      background: rgba(30, 41, 59, 0.95);
+      transform: translateX(4px);
+    }
+    .quick-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+    .quick-hub strong { display: block; color: #f8fafc; font-size: 0.96rem; }
+    .quick-hub span { display: block; color: #94a3b8; font-size: 0.82rem; }
+
+    /* Stats Strip */
+    .stats-strip {
+      background: #fff;
+      border-bottom: 1px solid var(--slate-200);
+      padding: 28px 0;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      text-align: center;
+    }
+    .stat-num {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.9rem;
+      font-weight: 800;
+      color: var(--navy-800);
+    }
+    .stat-label { font-size: 0.88rem; color: var(--slate-600); font-weight: 500; }
+
+    /* Sections */
+    .section { padding: 84px 0; }
+    .section-dark {
+      background: linear-gradient(180deg, #0b1120 0%, #111936 100%);
+      color: #f8fafc;
+    }
+    .section-head {
+      max-width: 720px;
+      margin: 0 auto 52px;
+      text-align: center;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--blue-500);
+      margin-bottom: 10px;
+    }
+    .section-dark .eyebrow { color: var(--gold-400); }
+    .section-head h2 {
+      font-size: clamp(1.85rem, 3.6vw, 2.65rem);
+      margin-bottom: 14px;
+    }
+    .section-head p { color: var(--slate-600); font-size: 1.05rem; }
+    .section-dark .section-head p { color: var(--slate-400); }
+
+    /* Ecosystem cards */
+    .cards-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .eco-card {
+      background: #fff;
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    }
+    .eco-card:hover {
+      transform: translateY(-5px);
+      border-color: #93c5fd;
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.08);
+    }
+    .eco-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-size: 1.35rem;
+      margin-bottom: 18px;
+    }
+    .eco-card h3 { font-size: 1.25rem; margin-bottom: 10px; color: var(--slate-900); }
+    .eco-card p { color: var(--slate-600); font-size: 0.95rem; margin-bottom: 22px; }
+    .eco-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--blue-500);
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-decoration: none;
+    }
+    .eco-link:hover { gap: 12px; }
+
+    /* Mundos Literarios Showcase */
+    .worlds-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+    .world-card {
+      position: relative;
+      padding: 24px;
+      border-radius: 18px;
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      text-decoration: none;
+      color: #f8fafc;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 190px;
+    }
+    .world-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold-400);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+    }
+    .world-genre {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold-400);
+      margin-bottom: 8px;
+    }
+    .world-card h3 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.4rem;
+      margin-bottom: 8px;
+    }
+    .world-card p { color: #94a3b8; font-size: 0.9rem; margin-bottom: 16px; }
+    .world-cta { font-size: 0.85rem; font-weight: 600; color: var(--sky-400); }
+
+    /* Services */
+    .service-list { list-style: none; display: grid; gap: 8px; margin-bottom: 20px; }
+    .service-list li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+      color: var(--slate-600);
+    }
+    .service-list i { color: #10b981; font-size: 0.85rem; }
+
+    /* About */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .about-card {
+      background: linear-gradient(135deg, var(--navy-900), var(--navy-700));
+      color: #fff;
+      border-radius: 24px;
+      padding: 36px;
+      box-shadow: 0 24px 50px rgba(15, 23, 42, 0.16);
+    }
+    .credentials {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 28px;
+    }
+    .cred {
+      background: #fff;
+      border: 1px solid var(--slate-200);
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .cred strong { display: block; color: var(--slate-900); font-size: 0.95rem; margin-bottom: 4px; }
+    .cred span { color: var(--slate-600); font-size: 0.86rem; }
+
+    /* Contact */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 36px;
+      align-items: start;
+    }
+    .contact-info-box {
+      background: var(--navy-900);
+      color: #fff;
+      border-radius: 22px;
+      padding: 34px;
+    }
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .contact-item i {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--sky-400);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .contact-item a { color: #cbd5e1; text-decoration: none; }
+    .contact-item a:hover { color: #fff; }
+    .social-row { display: flex; gap: 10px; margin-top: 26px; }
+    .social-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .social-wa { background: #16a34a; color: #fff; }
+    .social-li { background: #0a66c2; color: #fff; }
+
+    .contact-form-box {
+      background: #fff;
+      border: 1px solid var(--slate-200);
+      border-radius: 22px;
+      padding: 34px;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.06);
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .field { margin-bottom: 16px; }
+    .field label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--slate-800);
+      margin-bottom: 6px;
+    }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--slate-900);
+      background: #fff;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      outline: none;
+      border-color: var(--blue-500);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+    .submit-btn {
+      width: 100%;
+      padding: 14px 20px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #2563eb, #0284c7);
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.15s;
+    }
+    .submit-btn:hover { opacity: 0.94; }
+    .submit-btn:disabled { opacity: 0.65; cursor: not-allowed; }
+    .form-feedback {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      display: none;
+    }
+    .form-feedback.ok { display: block; background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+    .form-feedback.err { display: block; background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+
+    /* Footer */
+    footer {
+      background: var(--navy-950);
+      color: #94a3b8;
+      padding: 56px 0 32px;
+      border-top: 1px solid rgba(148, 163, 184, 0.14);
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1fr;
+      gap: 32px;
+      margin-bottom: 36px;
+    }
+    footer h4 { color: #f8fafc; font-size: 0.95rem; margin-bottom: 14px; }
+    footer ul { list-style: none; display: grid; gap: 8px; }
+    footer a { text-decoration: none; color: #94a3b8; font-size: 0.9rem; }
+    footer a:hover { color: #fff; }
+    .footer-bottom {
+      border-top: 1px solid rgba(148, 163, 184, 0.14);
+      padding-top: 22px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 1024px) {
+      .main-nav { display: none; }
+      .mobile-toggle { display: inline-grid; place-items: center; }
+      .hero-grid, .about-grid, .contact-grid { grid-template-columns: 1fr; }
+      .cards-3 { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 640px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .cards-3, .credentials, .form-row, .footer-grid { grid-template-columns: 1fr; }
+      .btn-primary-sm { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand">
+        <img src="/assets/favicon.svg" alt="Clases Carlos Martínez">
+        <span>Carlos Martínez <small>Ciencias &amp; Astronomía</small></span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navegación principal">
+        <a href="/guias-estudio/">Guías de Estudio</a>
+        <a href="/mundos-literarios-excusive/">Mundos Literarios</a>
+        <a href="/cursos-disponibles/">Cursos</a>
+        <a href="/juegos-beta/">Juegos Beta</a>
+        <a href="/zona-de-alumnos/">Zona de Alumnos</a>
+        <a href="/noticias/">Noticias</a>
+      </nav>
+
+      <div class="header-cta">
+        <button type="button" class="btn-search" data-cm-open-search aria-label="Buscar en todo el sitio">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <span>Buscar</span>
+          <span class="cm-shell-kbd">⌘K</span>
+        </button>
+        <a href="#contacto" class="btn-primary-sm">Clase Gratis</a>
+        <button type="button" class="mobile-toggle" id="mobileToggle" aria-label="Abrir menú">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+    <nav class="mobile-drawer" id="mobileDrawer" aria-label="Menú móvil">
+      <a href="/guias-estudio/">Guías de Estudio</a>
+      <a href="/mundos-literarios-excusive/">Mundos Literarios</a>
+      <a href="/cursos-disponibles/">Cursos Disponibles</a>
+      <a href="/juegos-beta/">Juegos Beta</a>
+      <a href="/zona-de-alumnos/">Zona de Alumnos</a>
+      <a href="/noticias/">Noticias</a>
+      <a href="#contacto">Reserva tu Clase Gratis</a>
+    </nav>
+  </header>
+
+  <section class="hero" id="inicio">
+    <div class="container hero-grid">
+      <div>
+        <span class="hero-pill"><i class="fa-solid fa-atom"></i> Plataforma Educativa Interactiva • 2026</span>
+        <h1>Domina las <span class="gradient">Ciencias Exactas</span> con guías interactivas y tutoría real</h1>
+        <p class="hero-sub">Aprende Matemáticas, Física, Química, Biología y Métodos Numéricos con un físico con más de 8 años de experiencia. Clases online o presenciales en Bogotá adaptadas a tu ritmo.</p>
+
+        <button type="button" class="hero-search-bar" data-cm-open-search>
+          <span><i class="fa-solid fa-magnifying-glass" style="color:#38bdf8;margin-right:8px;"></i> Buscar entre 150+ guías, temas y mundos literarios...</span>
+          <span class="cm-shell-kbd">⌘K</span>
+        </button>
+
+        <div class="hero-actions">
+          <a href="#contacto" class="btn-hero-primary"><i class="fa-solid fa-calendar-check"></i> Reserva tu Clase Gratis</a>
+          <a href="/guias-estudio/" class="btn-hero-secondary"><i class="fa-solid fa-book-open"></i> Explorar Guías</a>
+        </div>
+      </div>
+
+      <aside class="hero-panel" aria-label="Accesos rápidos">
+        <div class="panel-title">Accesos Directos de la Plataforma</div>
+        <div class="quick-hub-list">
+          <a class="quick-hub" href="/guias-estudio/">
+            <div class="quick-icon" style="background:rgba(56,189,248,0.16);color:#38bdf8;"><i class="fa-solid fa-layer-group"></i></div>
+            <div>
+              <strong>Universo de Saberes</strong>
+              <span>130+ guías interactivas de colegio y universidad</span>
+            </div>
+          </a>
+          <a class="quick-hub" href="/mundos-literarios-excusive/">
+            <div class="quick-icon" style="background:rgba(245,158,11,0.16);color:#fbbf24;"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+            <div>
+              <strong>Mundos Literarios Exclusive</strong>
+              <span>Ciencia explicada desde Macondo, El Principito, Odisea y más</span>
+            </div>
+          </a>
+          <a class="quick-hub" href="/cursos-disponibles/">
+            <div class="quick-icon" style="background:rgba(52,211,153,0.16);color:#34d399;"><i class="fa-solid fa-graduation-cap"></i></div>
+            <div>
+              <strong>Cursos Disponibles 2026</strong>
+              <span>Ciencias aplicadas, universitarios e inglés de alto impacto</span>
+            </div>
+          </a>
+          <a class="quick-hub" href="/zona-de-alumnos/">
+            <div class="quick-icon" style="background:rgba(167,139,250,0.16);color:#c4b5fd;"><i class="fa-solid fa-user-graduate"></i></div>
+            <div>
+              <strong>Zona de Alumnos &amp; ICFES</strong>
+              <span>Portal estudiantil, talleres y simulacros interactivos</span>
+            </div>
+          </a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="stats-strip" aria-label="Métricas de la plataforma">
+    <div class="container stats-grid">
+      <div><div class="stat-num">150+</div><div class="stat-label">Páginas y Guías Interactivas</div></div>
+      <div><div class="stat-num">7</div><div class="stat-label">Mundos Literarios Científicos</div></div>
+      <div><div class="stat-num">8+ años</div><div class="stat-label">Experiencia en Tutorías</div></div>
+      <div><div class="stat-num">100%</div><div class="stat-label">Online y Presencial (Bogotá)</div></div>
+    </div>
+  </section>
+
+  <section class="section" id="recursos">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Ecosistema de Aprendizaje</span>
+        <h2>Todo tu material académico en un solo lugar</h2>
+        <p>Explora guías paso a paso, simulaciones físicas, cursos intensivos, videojuegos educativos y actualidad científica.</p>
+      </div>
+
+      <div class="cards-3">
+        <article class="eco-card">
+          <div>
+            <div class="eco-icon" style="background:#eff6ff;color:#2563eb;"><i class="fa-solid fa-atom"></i></div>
+            <h3>Guías de Estudio</h3>
+            <p>Álgebra, cálculo, ecuaciones diferenciales, física universitaria y escolar, química orgánica, biología, bioquímica y métodos numéricos.</p>
+          </div>
+          <a class="eco-link" href="/guias-estudio/">Explorar Guías <i class="fa-solid fa-arrow-right"></i></a>
+        </article>
+
+        <article class="eco-card">
+          <div>
+            <div class="eco-icon" style="background:#fffbeb;color:#d97706;"><i class="fa-solid fa-book-atlas"></i></div>
+            <h3>Mundos Literarios</h3>
+            <p>Sumérgete en la ciencia detrás de los grandes clásicos de la literatura: astrobiología, genética, física estelar, venenos y navegación.</p>
+          </div>
+          <a class="eco-link" href="/mundos-literarios-excusive/">Entrar a la Biblioteca <i class="fa-solid fa-arrow-right"></i></a>
+        </article>
+
+        <article class="eco-card">
+          <div>
+            <div class="eco-icon" style="background:#ecfdf5;color:#059669;"><i class="fa-solid fa-chalkboard-user"></i></div>
+            <h3>Cursos Disponibles 2026</h3>
+            <p>Programas intensivos de ciencias aplicadas (FutureLab), diferenciación numérica universitaria y cursos de inglés con metodología científica.</p>
+          </div>
+          <a class="eco-link" href="/cursos-disponibles/">Ver Oferta Académica <i class="fa-solid fa-arrow-right"></i></a>
+        </article>
+
+        <article class="eco-card">
+          <div>
+            <div class="eco-icon" style="background:#f5f3ff;color:#7c3aed;"><i class="fa-solid fa-gamepad"></i></div>
+            <h3>Juegos Beta Interactivos</h3>
+            <p>Aprende tiro parabólico con <em>La Ilíada</em>, cálculo diferencial en <em>Calculus Inferno</em> y retos matemáticos en <em>Macondo</em>.</p>
+          </div>
+          <a class="eco-link" href="/juegos-beta/">Abrir Laboratorio <i class="fa-solid fa-arrow-right"></i></a>
+        </article>
+
+        <article class="eco-card">
+          <div>
+            <div class="eco-icon" style="background:#f0f9ff;color:#0284c7;"><i class="fa-solid fa-user-check"></i></div>
+            <h3>Zona de Alumnos &amp; ICFES</h3>
+            <p>Acceso rápido a rutas personalizadas de estudio, ejercicios resueltos y el simulacro interactivo de matemáticas tipo ICFES.</p>
+          </div>
+          <a class="eco-link" href="/zona-de-alumnos/">Ir al Portal <i class="fa-solid fa-arrow-right"></i></a>
+        </article>
+
+        <article class="eco-card">
+          <div>
+            <div class="eco-icon" style="background:#fef2f2;color:#dc2626;"><i class="fa-solid fa-newspaper"></i></div>
+            <h3>Horizonte Científico</h3>
+            <p>Artículos, descubrimientos recientes de astronomía, física moderna y reflexiones educativas para mantener viva la curiosidad científica.</p>
+          </div>
+          <a class="eco-link" href="/noticias/">Leer Noticias <i class="fa-solid fa-arrow-right"></i></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-dark" id="mundos">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Colección Destacada</span>
+        <h2>Mundos Literarios: Ciencia a través de la narrativa</h2>
+        <p>Cada universo literario desbloquea tratados interactivos, laboratorios conceptuales y conexiones científicas reales.</p>
+      </div>
+
+      <div class="worlds-grid">
+        <a class="world-card" href="/mundos-literarios-excusive/macondo/">
+          <div>
+            <div class="world-genre">Realismo Mágico • Genética &amp; Ciencia</div>
+            <h3>Macondo</h3>
+            <p>Los peligros de la endogamia en los Buendía, descubrimientos científicos y metrología en Cien Años de Soledad.</p>
+          </div>
+          <span class="world-cta">Explorar Macondo →</span>
+        </a>
+
+        <a class="world-card" href="/mundos-literarios-excusive/principito/">
+          <div>
+            <div class="world-genre">Clásico • Física Estelar &amp; Astrobiología</div>
+            <h3>El Principito</h3>
+            <p>Gravedad en el asteroide B-612, ecología de los baobabs y astrobiología aplicada.</p>
+          </div>
+          <span class="world-cta">Explorar B-612 →</span>
+        </a>
+
+        <a class="world-card" href="/mundos-literarios-excusive/jurasic/">
+          <div>
+            <div class="world-genre">Ciencia Ficción • ADN &amp; Caos</div>
+            <h3>Jurassic Park</h3>
+            <p>Clonación, paleobiología, degradación genética del ADN en ámbar y teoría del caos.</p>
+          </div>
+          <span class="world-cta">Explorar Isla Nublar →</span>
+        </a>
+
+        <a class="world-card" href="/mundos-literarios-excusive/odisea/">
+          <div>
+            <div class="world-genre">Épica • Astronomía &amp; Navegación</div>
+            <h3>La Odisea</h3>
+            <p>Tratado de astronomía homérica, constelaciones de navegación y biología marina del Mediterráneo.</p>
+          </div>
+          <span class="world-cta">Navegar La Odisea →</span>
+        </a>
+
+        <a class="world-card" href="/mundos-literarios-excusive/sherlock/">
+          <div>
+            <div class="world-genre">Misterio • Forense &amp; Lógica</div>
+            <h3>Sherlock Holmes</h3>
+            <p>Tratado de ciencias forenses, toxicología de venenos y lógica deductiva aplicada.</p>
+          </div>
+          <span class="world-cta">Investigar con Holmes →</span>
+        </a>
+
+        <a class="world-card" href="/mundos-literarios-excusive/frankestein/">
+          <div>
+            <div class="world-genre">Gótico • Bioética &amp; Inmunología</div>
+            <h3>Frankenstein</h3>
+            <p>Galvanismo, sistema inmune, anatomía de trasplantes y límites de la bioética moderna.</p>
+          </div>
+          <span class="world-cta">Entrar al Laboratorio →</span>
+        </a>
+
+        <a class="world-card" href="/mundos-literarios-excusive/vaije-al-centro-de-la-tierra/">
+          <div>
+            <div class="world-genre">Aventura • Geología &amp; Vulcanología</div>
+            <h3>Viaje al Centro de la Tierra</h3>
+            <p>Estratos geológicos, presión y gradiente geotérmico, paleontología y volcanes.</p>
+          </div>
+          <span class="world-cta">Descender al Núcleo →</span>
+        </a>
+
+        <a class="world-card" href="/mundos-literarios-excusive/" style="background:linear-gradient(135deg,rgba(37,99,235,0.28),rgba(245,158,11,0.18));border-color:rgba(245,158,11,0.45);">
+          <div>
+            <div class="world-genre">Biblioteca Completa</div>
+            <h3>Ver todos los Mundos</h3>
+            <p>Explora el catálogo completo con filtros por género, subtemas y próximos universos en desarrollo.</p>
+          </div>
+          <span class="world-cta" style="color:#fbbf24;">Abrir Biblioteca Completa →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="servicios">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Tutorías Personalizadas</span>
+        <h2>Acompañamiento real desde bachillerato hasta universidad</h2>
+        <p>Sesiones 1 a 1 o grupales diseñadas para que entiendas el porqué detrás de cada fórmula y alcances tus metas académicas.</p>
+      </div>
+
+      <div class="cards-3">
+        <article class="eco-card">
+          <div>
+            <div class="eco-icon" style="background:#eff6ff;color:#2563eb;"><i class="fa-solid fa-square-root-variable"></i></div>
+            <h3>Matemáticas</h3>
+            <p>Desde bases escolares hasta cálculo universitario, álgebra lineal, ecuaciones diferenciales y estadística.</p>
+            <ul class="service-list">
+              <li><i class="fa-solid fa-circle-check"></i> Tutorías personalizadas paso a paso</li>
+              <li><i class="fa-solid fa-circle-check"></i> Resolución de talleres y parciales</li>
+              <li><i class="fa-solid fa-circle-check"></i> Preparación ICFES y admisiones</li>
+            </ul>
+          </div>
+          <a class="eco-link" href="/guias-estudio/matematicas-universitarias/">Ver guías de Matemáticas <i class="fa-solid fa-arrow-right"></i></a>
+        </article>
+
+        <article class="eco-card">
+          <div>
+            <div class="eco-icon" style="background:#f0f9ff;color:#0284c7;"><i class="fa-solid fa-satellite"></i></div>
+            <h3>Física y Astronomía</h3>
+            <p>Mecánica clásica y vectorial, electromagnetismo, óptica, termodinámica, astronomía y métodos numéricos.</p>
+            <ul class="service-list">
+              <li><i class="fa-solid fa-circle-check"></i> Simulaciones interactivas en vivo</li>
+              <li><i class="fa-solid fa-circle-check"></i> Demostraciones con ejemplos reales</li>
+              <li><i class="fa-solid fa-circle-check"></i> Laboratorios y análisis de datos</li>
+            </ul>
+          </div>
+          <a class="eco-link" href="/guias-estudio/fisica-universitaria/">Ver guías de Física <i class="fa-solid fa-arrow-right"></i></a>
+        </article>
+
+        <article class="eco-card">
+          <div>
+            <div class="eco-icon" style="background:#ecfdf5;color:#059669;"><i class="fa-solid fa-flask-vial"></i></div>
+            <h3>Química, Biología y Bioquímica</h3>
+            <p>Química orgánica, inorgánica y estequiometría, genética molecular, teoría celular y rutas bioquímicas.</p>
+            <ul class="service-list">
+              <li><i class="fa-solid fa-circle-check"></i> Balanceo, nomenclatura y reacciones</li>
+              <li><i class="fa-solid fa-circle-check"></i> Guías visuales y mapas conceptuales</li>
+              <li><i class="fa-solid fa-circle-check"></i> Preparación de exámenes y exposiciones</li>
+            </ul>
+          </div>
+          <a class="eco-link" href="/guias-estudio/quimica-segundaria/">Ver guías de Química <i class="fa-solid fa-arrow-right"></i></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="sobre-mi" style="background:#fff;border-top:1px solid var(--slate-200);border-bottom:1px solid var(--slate-200);">
+    <div class="container about-grid">
+      <div>
+        <span class="eyebrow">Sobre Mí</span>
+        <h2 style="font-size:clamp(1.85rem,3.5vw,2.5rem);margin-bottom:18px;">Carlos Alberto Martínez Sibaja</h2>
+        <p style="color:var(--slate-600);font-size:1.03rem;margin-bottom:16px;">
+          Soy físico con más de 8 años de experiencia ayudando a estudiantes de colegio y universidad a superar sus retos en ciencias exactas. Actualmente curso la <strong>Maestría en Astronomía</strong> y cuento con diplomados en enseñanza que respaldan mi compromiso con una educación rigurosa y humana.
+        </p>
+        <p style="color:var(--slate-600);font-size:1.03rem;">
+          Mi metodología se adapta a las necesidades de cada alumno, combinando rigor matemático, intuición física, simulaciones digitales y narrativa para hacer que la ciencia sea clara, práctica y fascinante.
+        </p>
+
+        <div class="credentials">
+          <div class="cred">
+            <strong><i class="fa-solid fa-user-astronaut" style="color:#2563eb;margin-right:6px;"></i> Formación</strong>
+            <span>Físico • Maestría en Astronomía</span>
+          </div>
+          <div class="cred">
+            <strong><i class="fa-solid fa-award" style="color:#2563eb;margin-right:6px;"></i> Experiencia</strong>
+            <span>8+ años como tutor y docente</span>
+          </div>
+          <div class="cred">
+            <strong><i class="fa-solid fa-sliders" style="color:#2563eb;margin-right:6px;"></i> Método</strong>
+            <span>Personalizado, visual y adaptable</span>
+          </div>
+          <div class="cred">
+            <strong><i class="fa-solid fa-compass" style="color:#2563eb;margin-right:6px;"></i> Modalidad</strong>
+            <span>Online global y presencial en Bogotá</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-card">
+        <span style="display:inline-block;padding:6px 12px;border-radius:999px;background:rgba(56,189,248,0.16);color:#7dd3fc;font-size:0.8rem;font-weight:700;margin-bottom:18px;">Filosofía de Enseñanza</span>
+        <blockquote style="font-family:'Playfair Display',Georgia,serif;font-size:1.45rem;line-height:1.45;margin-bottom:24px;color:#f8fafc;">
+          “Cuando conectas una ecuación con una historia, un experimento o el cielo nocturno, deja de ser memoria y se convierte en comprensión verdadera.”
+        </blockquote>
+        <div style="display:flex;align-items:center;gap:14px;padding-top:18px;border-top:1px solid rgba(148,163,184,0.2);">
+          <div style="width:48px;height:48px;border-radius:14px;background:rgba(56,189,248,0.2);display:grid;place-items:center;font-size:1.3rem;color:#7dd3fc;">
+            <i class="fa-solid fa-graduation-cap"></i>
+          </div>
+          <div>
+            <strong style="display:block;font-size:1rem;">Prof. Carlos Martínez</strong>
+            <span style="font-size:0.86rem;color:#94a3b8;">Físico • Tutoría de Ciencias Exactas</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="contacto">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Contacto Directo</span>
+        <h2>Reserva tu primera clase de diagnóstico gratis</h2>
+        <p>Cuéntame qué materia necesitas reforzar, tu nivel y tu objetivo. Te responderé personalmente.</p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-info-box">
+          <h3 style="font-size:1.4rem;margin-bottom:10px;">Hablemos hoy</h3>
+          <p style="color:#94a3b8;font-size:0.95rem;margin-bottom:26px;">Atención rápida por WhatsApp o correo para coordinar horarios online o presenciales en Bogotá.</p>
+
+          <div class="contact-item">
+            <i class="fa-solid fa-envelope"></i>
+            <div>
+              <strong style="display:block;font-size:0.9rem;">Correo Electrónico</strong>
+              <a href="mailto:infocursos@clasescarlosmartinez.site">infocursos@clasescarlosmartinez.site</a>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <i class="fa-solid fa-phone"></i>
+            <div>
+              <strong style="display:block;font-size:0.9rem;">Teléfono / WhatsApp</strong>
+              <a href="https://wa.me/573103106954" target="_blank" rel="noopener">+57 310 310 6954</a>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <i class="fa-solid fa-location-dot"></i>
+            <div>
+              <strong style="display:block;font-size:0.9rem;">Ubicación</strong>
+              <span style="color:#cbd5e1;">Clases online y presenciales en Bogotá, Colombia</span>
+            </div>
+          </div>
+
+          <div class="social-row">
+            <a class="social-btn social-wa" href="https://wa.me/573103106954?text=Hola%20Profesor%20Carlos%2C%20quisiera%20informaci%C3%B3n%20sobre%20tutor%C3%ADas." target="_blank" rel="noopener">
+              <i class="fa-brands fa-whatsapp"></i> WhatsApp
+            </a>
+            <a class="social-btn social-li" href="https://www.linkedin.com/in/carlos-alberto-martinez-sibaja-748b072bb/" target="_blank" rel="noopener">
+              <i class="fa-brands fa-linkedin-in"></i> LinkedIn
+            </a>
+          </div>
+        </div>
+
+        <div class="contact-form-box">
+          <form id="contactForm">
+            <div class="form-row">
+              <div class="field">
+                <label for="nombre">Nombre completo *</label>
+                <input type="text" id="nombre" name="nombre" required placeholder="Tu nombre">
+              </div>
+              <div class="field">
+                <label for="email">Correo electrónico *</label>
+                <input type="email" id="email" name="email" required placeholder="tu@correo.com">
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="telefono">Teléfono / WhatsApp</label>
+                <input type="tel" id="telefono" name="telefono" placeholder="+57 300 000 0000">
+              </div>
+              <div class="field">
+                <label for="materia">Materia de interés *</label>
+                <select id="materia" name="materia" required>
+                  <option value="">Selecciona una materia</option>
+                  <option value="matematicas">Matemáticas</option>
+                  <option value="fisica">Física</option>
+                  <option value="quimica">Química</option>
+                  <option value="biologia">Biología / Bioquímica</option>
+                  <option value="metodos-numericos">Métodos Numéricos</option>
+                  <option value="otra">Otra / Curso específico</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="mensaje">Cuéntame tu objetivo o tema *</label>
+              <textarea id="mensaje" name="mensaje" rows="4" required placeholder="Nivel (colegio/universidad), temas que quieres reforzar y disponibilidad horaria..."></textarea>
+            </div>
+
+            <button type="submit" class="submit-btn" id="submitBtn">
+              <i class="fa-solid fa-paper-plane" style="margin-right:8px;"></i> Enviar Solicitud
+            </button>
+            <div id="formFeedback" class="form-feedback" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="/" class="brand" style="margin-bottom:14px;">
+            <img src="/assets/favicon.svg" alt="CM">
+            <span>Carlos Martínez</span>
+          </a>
+          <p style="font-size:0.9rem;max-width:300px;margin-top:10px;">Plataforma de tutorías personalizadas, guías interactivas de ciencias y Mundos Literarios.</p>
+        </div>
+        <div>
+          <h4>Plataforma</h4>
+          <ul>
+            <li><a href="/guias-estudio/">Guías de Estudio</a></li>
+            <li><a href="/mundos-literarios-excusive/">Mundos Literarios</a></li>
+            <li><a href="/cursos-disponibles/">Cursos Disponibles</a></li>
+            <li><a href="/juegos-beta/">Juegos Beta</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Estudiantes</h4>
+          <ul>
+            <li><a href="/zona-de-alumnos/">Zona de Alumnos</a></li>
+            <li><a href="/simulacro-icfes/">Simulacro ICFES</a></li>
+            <li><a href="/noticias/">Horizonte Científico</a></li>
+            <li><a href="#contacto">Clase Gratis</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contacto</h4>
+          <ul>
+            <li><a href="mailto:infocursos@clasescarlosmartinez.site">infocursos@clasescarlosmartinez.site</a></li>
+            <li><a href="https://wa.me/573103106954" target="_blank" rel="noopener">+57 310 310 6954</a></li>
+            <li><a href="https://www.linkedin.com/in/carlos-alberto-martinez-sibaja-748b072bb/" target="_blank" rel="noopener">LinkedIn</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Carlos Martínez — Tutorías de Ciencias. Todos los derechos reservados.</span>
+        <span>Bogotá, Colombia • Clases Online y Presenciales</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    const mobileToggle = document.getElementById('mobileToggle');
+    const mobileDrawer = document.getElementById('mobileDrawer');
+    mobileToggle.addEventListener('click', () => mobileDrawer.classList.toggle('is-open'));
+    mobileDrawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileDrawer.classList.remove('is-open')));
+
+    // EmailJS integration (preserved from original site)
+    if (window.emailjs) {
+      emailjs.init("rpJQgG9n_1cC-TO1U");
+    }
+
+    const form = document.getElementById('contactForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const feedback = document.getElementById('formFeedback');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      feedback.className = 'form-feedback';
+      feedback.textContent = '';
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin" style="margin-right:8px;"></i> Enviando...';
+
+      const now = new Date().toLocaleString('es-CO', { timeZone: 'America/Bogota' });
+      const params = {
+        nombre: form.nombre.value.trim(),
+        email: form.email.value.trim(),
+        telefono: form.telefono.value.trim() || 'No proporcionado',
+        materia: form.materia.value,
+        mensaje: form.mensaje.value.trim(),
+        fecha: now
+      };
+
+      try {
+        await emailjs.send('service_kpy79fu', 'template_7d4bgzv', params);
+        feedback.className = 'form-feedback ok';
+        feedback.textContent = '¡Mensaje enviado con éxito! Carlos te responderá muy pronto.';
+        form.reset();
+      } catch (err) {
+        feedback.className = 'form-feedback err';
+        feedback.innerHTML = 'No pudimos enviar el formulario en este momento. Escríbenos directo por <a href="https://wa.me/573103106954" target="_blank" rel="noopener" style="text-decoration:underline;font-weight:700;">WhatsApp</a>.';
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = '<i class="fa-solid fa-paper-plane" style="margin-right:8px;"></i> Enviar Solicitud';
+      }
+    });
+  </script>
+  <script defer src="/assets/site-shell.js"></script>
+</body>
+</html>

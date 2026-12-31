@@ -1,0 +1,1404 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paraíso Matemático: El Teorema Fundamental del Cálculo</title>
+    <style>
+        /* --- VARIABLES PARAÍSO MATEMÁTICO --- */
+        :root {
+            --color-paraiso: #FFD700;
+            --color-paraiso-claro: #FFF8DC;
+            --color-paraiso-intenso: #FFAA00;
+            --color-beatriz: #4A90E2;
+            --color-teorema: #06D6A0;
+            --color-derivada: #EF476F;
+            --color-integral: #3A86FF;
+            --color-conexion: #9D4EDD;
+            --color-fondo: #f0f8ff;
+            --color-texto: #1a1a2e;
+            --color-blanco: #ffffff;
+            --color-gris: #6c757d;
+            --color-gris-claro: #e9ecef;
+            --color-gris-medio: #adb5bd;
+            --color-gris-oscuro: #495057;
+            
+            /* Gradientes celestiales */
+            --gradiente-paraiso: linear-gradient(135deg, #FFD700, #FFAA00);
+            --gradiente-beatriz: linear-gradient(135deg, #4A90E2, #2E86AB);
+            --gradiente-teorema: linear-gradient(135deg, #06D6A0, #0CB48A);
+            --gradiente-conexion: linear-gradient(135deg, #9D4EDD, #7B2CBF);
+            --gradiente-cielo: linear-gradient(135deg, #87CEEB, #E0F7FF);
+            
+            /* Sombras celestiales */
+            --sombra-suave: 0 5px 15px rgba(255, 215, 0, 0.1);
+            --sombra-media: 0 8px 25px rgba(255, 215, 0, 0.15);
+            --sombra-fuerte: 0 12px 30px rgba(255, 215, 0, 0.2);
+            --sombra-dorada: 0 10px 20px rgba(255, 215, 0, 0.3);
+            
+            /* Bordes */
+            --borde-redondeado-lg: 20px;
+            --borde-redondeado-md: 15px;
+            --borde-redondeado-sm: 10px;
+            
+            /* Transiciones */
+            --transicion: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --transicion-lenta: all 0.8s ease;
+        }
+
+        .modo-oscuro {
+            --color-paraiso: #FFD700;
+            --color-paraiso-claro: #2d2d2d;
+            --color-paraiso-intenso: #FFAA00;
+            --color-beatriz: #5a7dff;
+            --color-teorema: #06D6A0;
+            --color-derivada: #ff5d8f;
+            --color-integral: #5a7dff;
+            --color-conexion: #9d4edd;
+            --color-fondo: #121212;
+            --color-texto: #e0e0e0;
+            --color-blanco: #1e1e1e;
+            --color-gris: #a0a0a0;
+            --color-gris-claro: #2d2d2d;
+            --color-gris-medio: #4a4a4a;
+            --color-gris-oscuro: #363636;
+            
+            --gradiente-cielo: linear-gradient(135deg, #0d1b2a, #1b263b);
+            
+            --sombra-suave: 0 5px 15px rgba(255, 215, 0, 0.1);
+            --sombra-media: 0 8px 25px rgba(255, 215, 0, 0.15);
+            --sombra-fuerte: 0 12px 30px rgba(0, 0, 0, 0.5);
+            --sombra-dorada: 0 10px 20px rgba(255, 215, 0, 0.2);
+        }
+
+        /* --- ESTILOS BASE --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', 'Inter', system-ui, sans-serif;
+            background-color: var(--color-fondo);
+            color: var(--color-texto);
+            line-height: 1.6;
+            transition: var(--transicion);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .contenedor {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px 60px;
+        }
+
+        /* --- NAVBAR --- */
+        .navbar {
+            background-color: var(--color-blanco);
+            padding: 15px 30px;
+            border-radius: 50px;
+            margin: 20px auto;
+            box-shadow: var(--sombra-media);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1100px;
+            position: sticky;
+            top: 20px;
+            z-index: 1000;
+            border: 2px solid var(--color-paraiso);
+        }
+
+        .logo { 
+            font-size: 1.5rem; 
+            font-weight: 800; 
+            color: var(--color-paraiso); 
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo span:first-child {
+            font-size: 2rem;
+            animation: brillo 3s infinite alternate;
+        }
+
+        .boton-modo {
+            background: var(--color-gris-claro);
+            border: none;
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            color: var(--color-texto);
+            font-weight: bold;
+            transition: var(--transicion);
+        }
+        
+        .boton-modo:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--sombra-suave);
+        }
+
+        .boton-volver {
+            background: var(--color-gris-claro);
+            border: none;
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            color: var(--color-texto);
+            font-weight: bold;
+            transition: var(--transicion);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.9rem;
+        }
+        
+        .boton-volver:hover {
+            background: var(--color-paraiso);
+            color: var(--color-texto);
+        }
+
+        /* --- ANIMACIONES CELESTIALES --- */
+        @keyframes brillo {
+            0% { text-shadow: 0 0 5px var(--color-paraiso); }
+            100% { text-shadow: 0 0 20px var(--color-paraiso), 0 0 30px var(--color-paraiso-intenso); }
+        }
+
+        @keyframes flotar {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes girar {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes latir {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes aparecer {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animacion-brillo {
+            animation: brillo 3s infinite alternate;
+        }
+
+        .animacion-flotar {
+            animation: flotar 5s ease-in-out infinite;
+        }
+
+        .animacion-girar {
+            animation: girar 20s linear infinite;
+        }
+
+        .animacion-latir {
+            animation: latir 2s ease-in-out infinite;
+        }
+
+        .animacion-aparecer {
+            animation: aparecer 1s ease forwards;
+        }
+
+        /* --- HERO PARAÍSO --- */
+        .hero-paraiso {
+            background: var(--gradiente-cielo);
+            color: var(--color-texto);
+            padding: 80px 20px;
+            border-radius: var(--borde-redondeado-lg);
+            text-align: center;
+            margin-bottom: 50px;
+            box-shadow: var(--sombra-fuerte);
+            position: relative;
+            overflow: hidden;
+            border: 3px solid var(--color-paraiso);
+        }
+
+        .hero-paraiso::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url('https://latex.codecogs.com/svg.latex?\Large&space;\int_a^b&space;f(x)\,dx&space;=&space;F(b)-F(a)');
+            background-size: 400px;
+            background-repeat: repeat;
+            opacity: 0.05;
+        }
+
+        .hero-paraiso h1 { 
+            font-size: 3.5rem; 
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+            color: var(--color-paraiso);
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+        }
+
+        .hero-paraiso p {
+            font-size: 1.4rem;
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+            color: var(--color-texto);
+            font-style: italic;
+        }
+
+        .frase-gancho {
+            font-size: 1.8rem;
+            margin-top: 30px;
+            color: var(--color-beatriz);
+            font-weight: bold;
+            position: relative;
+            padding: 20px;
+            border-radius: var(--borde-redondeado-md);
+            background: rgba(255, 255, 255, 0.1);
+            display: inline-block;
+            backdrop-filter: blur(5px);
+            border: 2px solid var(--color-beatriz);
+        }
+
+        .icono-paraiso {
+            font-size: 5rem;
+            margin-bottom: 20px;
+            display: block;
+            animation: flotar 6s infinite alternate, brillo 4s infinite;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* --- SECCIÓN BEATRIZ (TEOREMA FUNDAMENTAL) --- */
+        .seccion-beatriz {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin: 60px 0;
+            align-items: center;
+        }
+
+        @media (max-width: 768px) {
+            .seccion-beatriz {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .beatriz-presentacion {
+            background: var(--color-blanco);
+            border-radius: var(--borde-redondeado-lg);
+            padding: 40px;
+            box-shadow: var(--sombra-media);
+            border-left: 8px solid var(--color-beatriz);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .beatriz-presentacion::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradiente-beatriz);
+        }
+
+        .beatriz-presentacion h2 {
+            color: var(--color-beatriz);
+            margin-bottom: 20px;
+            font-size: 2.2rem;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .beatriz-presentacion h2 span {
+            background: var(--gradiente-beatriz);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+        }
+
+        .beatriz-descripcion {
+            background: var(--color-blanco);
+            border-radius: var(--borde-redondeado-lg);
+            padding: 40px;
+            box-shadow: var(--sombra-media);
+            border-right: 8px solid var(--color-teorema);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .beatriz-descripcion::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradiente-teorema);
+        }
+
+        .beatriz-descripcion h3 {
+            color: var(--color-teorema);
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+
+        /* --- TEOREMA FUNDAMENTAL --- */
+        .teorema-fundamental {
+            background: var(--color-blanco);
+            border-radius: var(--borde-redondeado-lg);
+            padding: 40px;
+            margin: 60px 0;
+            box-shadow: var(--sombra-media);
+            border: 3px solid transparent;
+            border-image: var(--gradiente-paraiso);
+            border-image-slice: 1;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .teorema-fundamental::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradiente-paraiso);
+        }
+
+        .teorema-fundamental h2 {
+            color: var(--color-paraiso);
+            margin-bottom: 30px;
+            font-size: 2.5rem;
+            text-align: center;
+        }
+
+        .partes-teorema {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        @media (max-width: 768px) {
+            .partes-teorema {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .parte-teorema {
+            background: var(--color-fondo);
+            border-radius: var(--borde-redondeado-md);
+            padding: 30px;
+            border-top: 5px solid;
+            transition: var(--transicion);
+        }
+
+        .parte-teorema:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--sombra-suave);
+        }
+
+        .parte-teorema.primera {
+            border-top-color: var(--color-derivada);
+        }
+
+        .parte-teorema.segunda {
+            border-top-color: var(--color-integral);
+        }
+
+        .parte-teorema h3 {
+            font-size: 1.6rem;
+            margin-bottom: 15px;
+            color: inherit;
+        }
+
+        .parte-teorema.primera h3 {
+            color: var(--color-derivada);
+        }
+
+        .parte-teorema.segunda h3 {
+            color: var(--color-integral);
+        }
+
+        .formula-teorema {
+            background: var(--color-blanco);
+            padding: 30px;
+            border-radius: var(--borde-redondeado-md);
+            margin: 30px 0;
+            text-align: center;
+            border: 2px solid var(--color-paraiso);
+            overflow-x: auto;
+            position: relative;
+        }
+
+        .formula-teorema img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .modo-oscuro .formula-teorema img {
+            filter: invert(1);
+        }
+
+        /* --- CONEXIÓN DERIVADA-INTEGRAL --- */
+        .conexion-derivada-integral {
+            background: linear-gradient(135deg, rgba(157, 78, 221, 0.1), rgba(58, 134, 255, 0.1));
+            border-radius: var(--borde-redondeado-lg);
+            padding: 50px;
+            margin: 60px 0;
+            position: relative;
+            overflow: hidden;
+            border: 2px dashed var(--color-conexion);
+        }
+
+        .conexion-derivada-integral::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradiente-conexion);
+        }
+
+        .conexion-derivada-integral h2 {
+            color: var(--color-conexion);
+            margin-bottom: 30px;
+            font-size: 2.2rem;
+            text-align: center;
+        }
+
+        .diagrama-conexion {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            margin: 40px 0;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        @media (max-width: 768px) {
+            .diagrama-conexion {
+                flex-direction: column;
+            }
+        }
+
+        .nodo {
+            background: var(--color-blanco);
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--sombra-media);
+            transition: var(--transicion);
+            position: relative;
+            border: 4px solid;
+        }
+
+        .nodo:hover {
+            transform: scale(1.05);
+            box-shadow: var(--sombra-fuerte);
+        }
+
+        .nodo-derivada {
+            border-color: var(--color-derivada);
+        }
+
+        .nodo-integral {
+            border-color: var(--color-integral);
+        }
+
+        .nodo-conexion {
+            border-color: var(--color-conexion);
+        }
+
+        .icono-nodo {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+
+        .flecha-conexion {
+            font-size: 3rem;
+            color: var(--color-conexion);
+            animation: latir 2s infinite;
+        }
+
+        /* --- EJEMPLOS INTERACTIVOS --- */
+        .ejemplos-interactivos {
+            background: var(--color-blanco);
+            border-radius: var(--borde-redondeado-lg);
+            padding: 40px;
+            margin: 60px 0;
+            box-shadow: var(--sombra-media);
+            border-top: 5px solid var(--color-teorema);
+        }
+
+        .ejemplos-interactivos h2 {
+            color: var(--color-teorema);
+            margin-bottom: 30px;
+            font-size: 2.2rem;
+            text-align: center;
+        }
+
+        .selector-ejemplo {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .btn-ejemplo {
+            padding: 12px 25px;
+            border: none;
+            border-radius: var(--borde-redondeado-md);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transicion);
+            box-shadow: var(--sombra-suave);
+            background: var(--color-gris-claro);
+            color: var(--color-texto);
+        }
+
+        .btn-ejemplo.active {
+            transform: translateY(-3px);
+            box-shadow: var(--sombra-media);
+            color: white;
+        }
+
+        .btn-ejemplo.activo1.active { background: var(--gradiente-teorema); }
+        .btn-ejemplo.activo2.active { background: var(--gradiente-beatriz); }
+        .btn-ejemplo.activo3.active { background: var(--gradiente-conexion); }
+
+        .area-ejemplo {
+            background: var(--color-fondo);
+            border-radius: var(--borde-redondeado-md);
+            padding: 30px;
+            margin-bottom: 30px;
+            border: 2px solid var(--color-gris-medio);
+        }
+
+        .ecuacion-ejemplo {
+            font-family: 'Cambria', 'Times New Roman', serif;
+            font-size: 2rem;
+            text-align: center;
+            padding: 20px;
+            background: var(--color-blanco);
+            border-radius: var(--borde-redondeado-sm);
+            margin: 20px auto;
+            border: 2px solid var(--color-gris-claro);
+            max-width: 600px;
+            overflow-x: auto;
+        }
+
+        .pasos-solucion {
+            background: var(--color-blanco);
+            border-radius: var(--borde-redondeado-md);
+            padding: 25px;
+            margin-top: 20px;
+            border-left: 5px solid var(--color-teorema);
+            animation: aparecer 0.5s ease;
+            text-align: left;
+        }
+
+        .paso-ejemplo {
+            margin-bottom: 15px;
+            padding-left: 20px;
+            border-left: 3px solid var(--color-gris-medio);
+            position: relative;
+        }
+
+        .paso-ejemplo::before {
+            content: '';
+            position: absolute;
+            left: -8px;
+            top: 0;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--color-teorema);
+        }
+
+        /* --- GRÁFICO INTERACTIVO --- */
+        .grafico-interactivo {
+            background: var(--color-blanco);
+            border-radius: var(--borde-redondeado-lg);
+            padding: 40px;
+            margin: 60px 0;
+            box-shadow: var(--sombra-media);
+            border: 3px solid var(--color-paraiso);
+        }
+
+        .grafico-interactivo h2 {
+            color: var(--color-paraiso);
+            margin-bottom: 30px;
+            font-size: 2.2rem;
+            text-align: center;
+        }
+
+        .contenedor-grafico {
+            height: 400px;
+            background: var(--color-fondo);
+            border-radius: var(--borde-redondeado-md);
+            border: 2px dashed var(--color-gris-medio);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .area-grafico {
+            width: 90%;
+            height: 90%;
+            position: relative;
+        }
+
+        .eje-x, .eje-y {
+            position: absolute;
+            background: var(--color-gris-oscuro);
+        }
+
+        .eje-x {
+            width: 100%;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+        }
+
+        .eje-y {
+            width: 2px;
+            height: 100%;
+            left: 0;
+            bottom: 0;
+        }
+
+        .funcion-grafico {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 80%;
+            background: linear-gradient(to top, rgba(58, 134, 255, 0.3), transparent);
+            clip-path: polygon(0% 100%, 0% 20%, 25% 40%, 50% 10%, 75% 60%, 100% 0%, 100% 100%);
+        }
+
+        .punto-a, .punto-b {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: var(--color-derivada);
+            border-radius: 50%;
+            bottom: 0;
+            transform: translate(-50%, 50%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 0.8rem;
+        }
+
+        .punto-b {
+            background: var(--color-integral);
+            right: 0;
+            transform: translate(50%, 50%);
+        }
+
+        .area-sombreada {
+            position: absolute;
+            bottom: 0;
+            left: 10%;
+            width: 80%;
+            height: 70%;
+            background: linear-gradient(to top, rgba(6, 214, 160, 0.4), transparent);
+            border-top: 2px solid var(--color-teorema);
+        }
+
+        .leyenda-grafico {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .item-leyenda {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .color-leyenda {
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+        }
+
+        .color-derivada { background: var(--color-derivada); }
+        .color-integral { background: var(--color-integral); }
+        .color-teorema { background: var(--color-teorema); }
+        .color-area { background: rgba(6, 214, 160, 0.4); }
+
+        /* --- APLICACIONES REALES --- */
+        .aplicaciones-reales {
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.1), rgba(74, 144, 226, 0.1));
+            border-radius: var(--borde-redondeado-lg);
+            padding: 50px;
+            margin: 60px 0;
+            border: 2px solid var(--color-paraiso);
+        }
+
+        .aplicaciones-reales h2 {
+            color: var(--color-paraiso);
+            margin-bottom: 30px;
+            font-size: 2.2rem;
+            text-align: center;
+        }
+
+        .grid-aplicaciones {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .aplicacion {
+            background: var(--color-blanco);
+            border-radius: var(--borde-redondeado-md);
+            padding: 25px;
+            box-shadow: var(--sombra-suave);
+            transition: var(--transicion);
+            border-top: 5px solid var(--color-teorema);
+        }
+
+        .aplicacion:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--sombra-media);
+        }
+
+        .aplicacion h3 {
+            color: var(--color-teorema);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* --- CULMINACIÓN --- */
+        .culminacion {
+            background: var(--gradiente-cielo);
+            border-radius: var(--borde-redondeado-lg);
+            padding: 60px 40px;
+            margin: 60px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border: 3px solid var(--color-paraiso);
+        }
+
+        .culminacion::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradiente-paraiso);
+        }
+
+        .culminacion h2 {
+            color: var(--color-paraiso);
+            margin-bottom: 30px;
+            font-size: 2.8rem;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+        }
+
+        .culminacion p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto 40px;
+            line-height: 1.8;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .hero-paraiso h1 { font-size: 2.5rem; }
+            .frase-gancho { font-size: 1.4rem; }
+            .seccion-beatriz { grid-template-columns: 1fr; }
+            .partes-teorema { grid-template-columns: 1fr; }
+            .diagrama-conexion { flex-direction: column; }
+            .selector-ejemplo { flex-direction: column; align-items: center; }
+            .btn-ejemplo { width: 100%; max-width: 300px; }
+            .ecuacion-ejemplo { font-size: 1.5rem; }
+            .navbar { flex-direction: column; gap: 15px; align-items: stretch; }
+            .botones-nav { display: flex; justify-content: space-between; }
+        }
+
+        @media (max-width: 480px) {
+            .hero-paraiso h1 { font-size: 2rem; }
+            .frase-gancho { font-size: 1.2rem; }
+            .teorema-fundamental h2 { font-size: 2rem; }
+            .conexion-derivada-integral h2 { font-size: 1.8rem; }
+            .culminacion h2 { font-size: 2.2rem; }
+            .culminacion p { font-size: 1.1rem; }
+        }
+    </style>
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/assets/site-shell.css">
+  <meta name="site-route" content="/guias-estudio/matematicas-universitarias/calculo-integral/teorema-fundamental-del-calculo">
+  <meta name="site-category" content="Matemáticas">
+  <meta name="site-label" content="Teorema Fundamental del Calculo">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">
+            <span>✨</span>
+            <span>Paraíso Matemático</span>
+        </div>
+        <div class="botones-nav">
+            <a href="purgatorio-tecnicas.html" class="boton-volver">⬅️ Purgatorio de las Técnicas</a>
+            <button class="boton-modo" id="botonModo">🌙 Modo Noche</button>
+        </div>
+    </nav>
+
+    <div class="contenedor">
+        
+        <!-- Hero Paraíso -->
+        <header class="hero-paraiso animacion-aparecer">
+            <div class="icono-paraiso animacion-flotar">🌟</div>
+            <h1 class="animacion-brillo">Paraíso Matemático</h1>
+            <p>La revelación final donde todo cobra sentido. El encuentro con Beatriz: el Teorema Fundamental del Cálculo.</p>
+            
+            <div class="frase-gancho animacion-latir">
+                "El amor que mueve el sol y las demás estrellas... y resuelve cualquier antiderivada."
+            </div>
+        </header>
+
+        <!-- Sección Beatriz -->
+        <div class="seccion-beatriz animacion-aparecer">
+            <div class="beatriz-presentacion">
+                <h2><span>∫</span> Beatriz: El Teorema Fundamental</h2>
+                <p>Después del arduo viaje por el Infierno de las Sumas de Riemann y el Purgatorio de las Técnicas de Integración, finalmente alcanzas la cima del Paraíso Matemático.</p>
+                
+                <div style="margin: 25px 0; padding: 20px; background: rgba(74, 144, 226, 0.1); border-radius: var(--borde-redondeado-sm); border-left: 4px solid var(--color-beatriz);">
+                    <p>Aquí te espera Beatriz, la guía celestial que representa la conexión suprema entre el cambio (derivada) y la acumulación (integral).</p>
+                </div>
+                
+                <p>Beatriz no es una persona, sino la <strong>revelación matemática</strong> que unifica los dos conceptos fundamentales del cálculo. Es la respuesta a tu búsqueda, la razón por la que estudiaste límites, derivadas, sumas de Riemann y técnicas de integración.</p>
+            </div>
+            
+            <div class="beatriz-descripcion">
+                <h3>La Belleza de la Conexión</h3>
+                <p>El Teorema Fundamental del Cálculo es el puente entre dos mundos aparentemente distintos:</p>
+                
+                <ul style="margin-left: 20px; margin-top: 15px;">
+                    <li style="margin-bottom: 10px;"><strong>La Derivada</strong> – Estudio del cambio instantáneo, de cómo las cosas varían en un punto.</li>
+                    <li style="margin-bottom: 10px;"><strong>La Integral</strong> – Estudio de la acumulación, del área total bajo una curva.</li>
+                </ul>
+                
+                <div style="margin-top: 25px; padding: 15px; background: rgba(6, 214, 160, 0.1); border-radius: var(--borde-redondeado-sm);">
+                    <p style="font-style: italic; margin: 0;">"Beatriz te muestra que estas dos operaciones son inversas una de la otra. Derivar e integrar son como subir y bajar una montaña por caminos diferentes, pero llegando al mismo lugar."</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Teorema Fundamental -->
+        <div class="teorema-fundamental animacion-aparecer">
+            <h2 class="animacion-brillo">El Teorema Fundamental del Cálculo</h2>
+            
+            <div class="partes-teorema">
+                <div class="parte-teorema primera">
+                    <h3>Primera Parte</h3>
+                    <p>Si <em>f</em> es continua en [a, b] y definimos:</p>
+                    <div style="text-align: center; margin: 15px 0;">
+                        <img src="https://latex.codecogs.com/svg.latex?\large&space;F(x)&space;=&space;\int_a^x&space;f(t)\,dt" 
+                             alt="Función área" style="max-width: 100%;">
+                    </div>
+                    <p>Entonces <em>F</em> es diferenciable en (a, b) y:</p>
+                    <div style="text-align: center; margin: 15px 0;">
+                        <img src="https://latex.codecogs.com/svg.latex?\large&space;F'(x)&space;=&space;f(x)" 
+                             alt="Derivada de la función área" style="max-width: 100%;">
+                    </div>
+                    <p><strong>Interpretación:</strong> La derivada de la función área bajo la curva es la función original.</p>
+                </div>
+                
+                <div class="parte-teorema segunda">
+                    <h3>Segunda Parte</h3>
+                    <p>Si <em>f</em> es continua en [a, b] y <em>F</em> es cualquier antiderivada de <em>f</em> (F' = f), entonces:</p>
+                    <div style="text-align: center; margin: 15px 0;">
+                        <img src="https://latex.codecogs.com/svg.latex?\large&space;\int_a^b&space;f(x)\,dx&space;=&space;F(b)&space;-&space;F(a)" 
+                             alt="Teorema Fundamental del Cálculo" style="max-width: 100%;">
+                    </div>
+                    <p><strong>Interpretación:</strong> Para calcular el área bajo la curva, basta con encontrar una antiderivada y evaluarla en los extremos.</p>
+                </div>
+            </div>
+            
+            <div class="formula-teorema animacion-latir">
+                <img src="https://latex.codecogs.com/svg.latex?\huge&space;\int_a^b&space;f(x)\,dx&space;=&space;F(b)&space;-&space;F(a)&space;=&space;\left[F(x)\right]_a^b" 
+                     alt="Teorema Fundamental del Cálculo" style="max-width: 100%;">
+            </div>
+            
+            <div style="background: rgba(255, 215, 0, 0.1); padding: 20px; border-radius: var(--borde-redondeado-md); margin-top: 30px; border-left: 4px solid var(--color-paraiso);">
+                <h4 style="color: var(--color-paraiso); margin-bottom: 10px;">Significado Profundo</h4>
+                <p>Este teorema conecta el <strong>Cálculo Diferencial</strong> (estudio de derivadas y tasas de cambio) con el <strong>Cálculo Integral</strong> (estudio de áreas y acumulación). Sin él, tendríamos que calcular cada integral usando límites de sumas de Riemann, un proceso infinitamente más laborioso.</p>
+            </div>
+        </div>
+
+        <!-- Conexión Derivada-Integral -->
+        <div class="conexion-derivada-integral animacion-aparecer">
+            <h2>La Gran Conexión: Derivada ⇄ Integral</h2>
+            
+            <div class="diagrama-conexion">
+                <div class="nodo nodo-derivada animacion-flotar">
+                    <div class="icono-nodo">f'(x)</div>
+                    <h4>Derivada</h4>
+                    <p>Tasa de cambio</p>
+                </div>
+                
+                <div class="flecha-conexion">⇄</div>
+                
+                <div class="nodo nodo-conexion animacion-latir">
+                    <div class="icono-nodo">∫</div>
+                    <h4>Teorema Fundamental</h4>
+                    <p>Conexión Suprema</p>
+                </div>
+                
+                <div class="flecha-conexion">⇄</div>
+                
+                <div class="nodo nodo-integral animacion-flotar" style="animation-delay: 1s;">
+                    <div class="icono-nodo">∫ f(x)dx</div>
+                    <h4>Integral</h4>
+                    <p>Acumulación</p>
+                </div>
+            </div>
+            
+            <p style="text-align: center; max-width: 800px; margin: 0 auto; font-size: 1.1rem;">
+                El Teorema Fundamental establece que <strong>derivar e integrar son operaciones inversas</strong>. 
+                Si derivas una función y luego integras el resultado (o viceversa), vuelves a la función original (salvo constantes).
+            </p>
+            
+            <div style="display: flex; justify-content: center; margin-top: 30px;">
+                <div style="background: var(--color-blanco); padding: 20px; border-radius: var(--borde-redondeado-md); max-width: 600px; text-align: center; box-shadow: var(--sombra-suave);">
+                    <img src="https://latex.codecogs.com/svg.latex?\large&space;\frac{d}{dx}\left[\int_a^x&space;f(t)\,dt\right]&space;=&space;f(x)\quad\text{y}\quad\int_a^b&space;F'(x)\,dx&space;=&space;F(b)-F(a)" 
+                         alt="Operaciones inversas" style="max-width: 100%;">
+                </div>
+            </div>
+        </div>
+
+        <!-- Ejemplos Interactivos -->
+        <div class="ejemplos-interactivos animacion-aparecer">
+            <h2>Ejemplos de la Revelación</h2>
+            <p style="text-align: center; margin-bottom: 30px;">
+                Observa cómo el Teorema Fundamental simplifica enormemente el cálculo de áreas y volúmenes.
+            </p>
+            
+            <div class="selector-ejemplo">
+                <button class="btn-ejemplo activo1 active" onclick="seleccionarEjemplo(1)">Ejemplo 1: Área bajo una parábola</button>
+                <button class="btn-ejemplo activo2" onclick="seleccionarEjemplo(2)">Ejemplo 2: Área bajo seno</button>
+                <button class="btn-ejemplo activo3" onclick="seleccionarEjemplo(3)">Ejemplo 3: Volumen de revolución</button>
+            </div>
+            
+            <div class="area-ejemplo">
+                <h3 id="titulo-ejemplo" style="color: var(--color-teorema); margin-bottom: 20px; text-align: center;">
+                    Calcular el área bajo f(x) = x² desde x=0 hasta x=2
+                </h3>
+                
+                <div class="ecuacion-ejemplo" id="ecuacion-ejemplo">
+                    <img src="https://latex.codecogs.com/svg.latex?\Large&space;\int_0^2&space;x^2\,dx" 
+                         alt="Integral de x² de 0 a 2" style="max-width: 100%;">
+                </div>
+                
+                <div style="text-align: center; margin: 20px 0;">
+                    <button class="boton-modo" onclick="mostrarSolucion()" id="btn-mostrar-solucion" style="padding: 12px 25px; background: var(--gradiente-teorema); color: white;">
+                        <span>👁️ Mostrar Solución con el Teorema Fundamental</span>
+                    </button>
+                </div>
+                
+                <div class="pasos-solucion" id="pasos-solucion">
+                    <div class="paso-ejemplo">
+                        <strong>Paso 1: Encontrar una antiderivada</strong>
+                        <div style="margin-top: 5px;">
+                            <img src="https://latex.codecogs.com/svg.latex?\large&space;\text{Si}&space;f(x)=x^2,\quad\text{entonces}&space;F(x)=\frac{x^3}{3}&space;\text{(pues}&space;\frac{d}{dx}\frac{x^3}{3}=x^2)" 
+                                 style="max-width: 100%;">
+                        </div>
+                    </div>
+                    <div class="paso-ejemplo">
+                        <strong>Paso 2: Aplicar el Teorema Fundamental</strong>
+                        <div style="margin-top: 5px;">
+                            <img src="https://latex.codecogs.com/svg.latex?\large&space;\int_0^2&space;x^2\,dx&space;=&space;F(2)-F(0)&space;=&space;\left[\frac{x^3}{3}\right]_0^2" 
+                                 style="max-width: 100%;">
+                        </div>
+                    </div>
+                    <div class="paso-ejemplo">
+                        <strong>Paso 3: Evaluar en los límites</strong>
+                        <div style="margin-top: 5px;">
+                            <img src="https://latex.codecogs.com/svg.latex?\large&space;=\frac{2^3}{3}&space;-&space;\frac{0^3}{3}&space;=&space;\frac{8}{3}&space;-&space;0&space;=&space;\frac{8}{3}" 
+                                 style="max-width: 100%;">
+                        </div>
+                    </div>
+                    <div class="paso-ejemplo">
+                        <strong>Paso 4: Interpretación</strong>
+                        <div style="margin-top: 5px;">
+                            El área bajo la curva <em>y = x²</em> desde x=0 hasta x=2 es exactamente <strong>8/3 ≈ 2.667 unidades cuadradas</strong>.
+                        </div>
+                    </div>
+                    <div class="paso-ejemplo">
+                        <strong>Paso 5: Verificación conceptual</strong>
+                        <div style="margin-top: 5px;">
+                            Derivando el resultado: <img src="https://latex.codecogs.com/svg.latex?\large&space;\frac{d}{dx}\left(\frac{x^3}{3}\right)&space;=&space;x^2" 
+                                 style="vertical-align: middle;"> ✓
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Gráfico Interactivo -->
+        <div class="grafico-interactivo animacion-aparecer">
+            <h2>Visualización del Teorema Fundamental</h2>
+            <p style="text-align: center; margin-bottom: 30px;">
+                El área bajo la curva f(x) entre a y b es F(b) - F(a), donde F es una antiderivada de f.
+            </p>
+            
+            <div class="contenedor-grafico">
+                <div class="area-grafico">
+                    <div class="eje-x"></div>
+                    <div class="eje-y"></div>
+                    <div class="funcion-grafico"></div>
+                    <div class="area-sombreada"></div>
+                    <div class="punto-a">a</div>
+                    <div class="punto-b">b</div>
+                </div>
+            </div>
+            
+            <div class="leyenda-grafico">
+                <div class="item-leyenda">
+                    <div class="color-leyenda color-derivada"></div>
+                    <span>Punto a (límite inferior)</span>
+                </div>
+                <div class="item-leyenda">
+                    <div class="color-leyenda color-integral"></div>
+                    <span>Punto b (límite superior)</span>
+                </div>
+                <div class="item-leyenda">
+                    <div class="color-leyenda color-teorema"></div>
+                    <span>Función f(x)</span>
+                </div>
+                <div class="item-leyenda">
+                    <div class="color-leyenda color-area"></div>
+                    <span>Área = F(b) - F(a)</span>
+                </div>
+            </div>
+            
+            <div style="margin-top: 30px; text-align: center;">
+                <div style="background: var(--color-fondo); padding: 15px; border-radius: var(--borde-redondeado-md); display: inline-block; border-left: 4px solid var(--color-teorema);">
+                    <p style="margin: 0; font-style: italic;">"El área total bajo la curva desde a hasta b se calcula simplemente restando los valores de la antiderivada en esos puntos."</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Aplicaciones Reales -->
+        <div class="aplicaciones-reales animacion-aparecer">
+            <h2>El Amor que Mueve el Mundo: Aplicaciones del Teorema Fundamental</h2>
+            <p style="text-align: center; margin-bottom: 20px; max-width: 800px; margin-left: auto; margin-right: auto;">
+                Así como "el amor mueve el sol y las demás estrellas" en la Divina Comedia, el Teorema Fundamental del Cálculo mueve la ciencia y la tecnología modernas.
+            </p>
+            
+            <div class="grid-aplicaciones">
+                <div class="aplicacion">
+                    <h3>📈 Cálculo de áreas y volúmenes</h3>
+                    <p>Desde el área de terrenos irregulares hasta el volumen de tanques de combustible, el teorema permite calcular cantidades físicas de forma precisa.</p>
+                </div>
+                
+                <div class="aplicacion">
+                    <h3>🚀 Física y movimiento</h3>
+                    <p>La velocidad es la derivada de la posición respecto al tiempo. La distancia total recorrida es la integral de la velocidad.</p>
+                    <div style="margin-top: 10px; font-family: monospace; background: rgba(0,0,0,0.05); padding: 8px; border-radius: 5px;">
+                        Distancia = ∫ velocidad dt
+                    </div>
+                </div>
+                
+                <div class="aplicacion">
+                    <h3>💰 Economía y finanzas</h3>
+                    <p>El costo marginal es la derivada de la función de costo. El costo total es la integral del costo marginal.</p>
+                </div>
+                
+                <div class="aplicacion">
+                    <h3>⚡ Ingeniería eléctrica</h3>
+                    <p>La corriente es la derivada de la carga. La carga total es la integral de la corriente en el tiempo.</p>
+                    <div style="margin-top: 10px; font-family: monospace; background: rgba(0,0,0,0.05); padding: 8px; border-radius: 5px;">
+                        Q = ∫ I(t) dt
+                    </div>
+                </div>
+                
+                <div class="aplicacion">
+                    <h3>🌍 Ciencias ambientales</h3>
+                    <p>Para calcular la contaminación total liberada en un período, se integra la tasa de emisión respecto al tiempo.</p>
+                </div>
+                
+                <div class="aplicacion">
+                    <h3>🩺 Medicina y farmacología</h3>
+                    <p>La concentración de un fármaco en sangre se modela con ecuaciones diferenciales. La dosis total absorbida es una integral.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Culminación -->
+        <div class="culminacion animacion-aparecer">
+            <h2 class="animacion-brillo">La Revelación Final</h2>
+            
+            <p>
+                Has completado el viaje iniciático en el cálculo: desde el <strong>Infierno de las Sumas de Riemann</strong> (límites y definiciones), 
+                pasando por el <strong>Purgatorio de las Técnicas de Integración</strong> (métodos y práctica), hasta llegar a este 
+                <strong>Paraíso Matemático</strong> donde todo se conecta en una revelación sublime.
+            </p>
+            
+            <div style="background: rgba(255, 255, 255, 0.2); padding: 30px; border-radius: var(--borde-redondeado-md); margin: 40px 0; backdrop-filter: blur(5px); border: 2px solid var(--color-paraiso);">
+                <p style="font-size: 1.5rem; font-style: italic; text-align: center;">
+                    "El Teorema Fundamental del Cálculo no es solo una herramienta matemática; 
+                    es una visión profunda de cómo el cambio y la acumulación están entrelazados en la estructura misma de la realidad."
+                </p>
+            </div>
+            
+            <p>
+                Beatriz, el Teorema Fundamental, te ha mostrado que derivadas e integrales son dos caras de la misma moneda, 
+                dos perspectivas complementarias para entender un mundo en constante cambio. 
+                Lo que separas al derivar, lo unes al integrar.
+            </p>
+            
+            <div style="margin-top: 50px; display: flex; justify-content: center; gap: 30px; flex-wrap: wrap;">
+                <button class="boton-modo" onclick="reiniciarViaje()" style="padding: 15px 30px; background: var(--gradiente-paraiso); color: var(--color-texto); font-size: 1.1rem;">
+                    <span>🔄 Reiniciar el Viaje desde el Infierno</span>
+                </button>
+                <button class="boton-modo" onclick="descargarCertificado()" style="padding: 15px 30px; background: var(--gradiente-beatriz); color: white; font-size: 1.1rem;">
+                    <span>📜 Descargar Certificado de Maestría</span>
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Modo oscuro/claro
+        const botonModo = document.getElementById('botonModo');
+        const body = document.body;
+
+        if(localStorage.getItem('temaParaiso') === 'oscuro') {
+            body.classList.add('modo-oscuro');
+            botonModo.textContent = '☀️ Modo Día';
+        }
+
+        botonModo.addEventListener('click', () => {
+            body.classList.toggle('modo-oscuro');
+            
+            if(body.classList.contains('modo-oscuro')){
+                botonModo.textContent = '☀️ Modo Día';
+                localStorage.setItem('temaParaiso', 'oscuro');
+            } else {
+                botonModo.textContent = '🌙 Modo Noche';
+                localStorage.setItem('temaParaiso', 'claro');
+            }
+        });
+
+        // Variables para ejemplos interactivos
+        const ejemplos = [
+            {
+                titulo: "Calcular el área bajo f(x) = x² desde x=0 hasta x=2",
+                ecuacion: "\\int_0^2 x^2\\,dx",
+                pasos: [
+                    "Encontrar una antiderivada: Si f(x)=x², entonces F(x)=x³/3 (pues d/dx(x³/3)=x²)",
+                    "Aplicar el Teorema Fundamental: ∫₀² x² dx = F(2) - F(0) = [x³/3]₀²",
+                    "Evaluar en los límites: = 2³/3 - 0³/3 = 8/3 - 0 = 8/3",
+                    "Interpretación: El área bajo la curva y = x² desde x=0 hasta x=2 es exactamente 8/3 ≈ 2.667 unidades cuadradas.",
+                    "Verificación conceptual: Derivando el resultado: d/dx(x³/3) = x² ✓"
+                ],
+                color: "var(--color-teorema)"
+            },
+            {
+                titulo: "Calcular el área bajo f(x) = sin(x) desde x=0 hasta x=π",
+                ecuacion: "\\int_0^{\\pi} \\sin(x)\\,dx",
+                pasos: [
+                    "Encontrar una antiderivada: Si f(x)=sin(x), entonces F(x)=-cos(x) (pues d/dx(-cos(x))=sin(x))",
+                    "Aplicar el Teorema Fundamental: ∫₀^π sin(x) dx = F(π) - F(0) = [-cos(x)]₀^π",
+                    "Evaluar en los límites: = (-cos(π)) - (-cos(0)) = (-(-1)) - (-1) = 1 - (-1) = 2",
+                    "Interpretación: El área bajo la curva y = sin(x) desde x=0 hasta x=π es exactamente 2 unidades cuadradas.",
+                    "Nota: Aunque sin(x) es positiva y negativa en [0,π], el área neta es 2 (el área sobre el eje menos el área bajo el eje)."
+                ],
+                color: "var(--color-beatriz)"
+            },
+            {
+                titulo: "Calcular el volumen del sólido al rotar y=x² alrededor del eje x desde x=0 hasta x=1",
+                ecuacion: "\\pi\\int_0^1 (x^2)^2\\,dx = \\pi\\int_0^1 x^4\\,dx",
+                pasos: [
+                    "Fórmula del volumen de revolución: V = π∫[f(x)]² dx",
+                    "Sustituir f(x)=x²: V = π∫₀¹ (x²)² dx = π∫₀¹ x⁴ dx",
+                    "Encontrar una antiderivada: Si g(x)=x⁴, entonces G(x)=x⁵/5",
+                    "Aplicar el Teorema Fundamental: π∫₀¹ x⁴ dx = π[G(1) - G(0)] = π[x⁵/5]₀¹",
+                    "Evaluar en los límites: = π(1⁵/5 - 0⁵/5) = π(1/5 - 0) = π/5",
+                    "Interpretación: El volumen del sólido generado es π/5 ≈ 0.628 unidades cúbicas."
+                ],
+                color: "var(--color-conexion)"
+            }
+        ];
+        
+        let ejemploActual = 0;
+        
+        function seleccionarEjemplo(numero) {
+            // Actualizar botones activos
+            document.querySelectorAll('.btn-ejemplo').forEach((btn, index) => {
+                btn.classList.remove('active');
+                if(index === numero-1) btn.classList.add('active');
+            });
+            
+            // Actualizar ejemplo actual
+            ejemploActual = numero - 1;
+            const ejemplo = ejemplos[ejemploActual];
+            
+            // Actualizar interfaz
+            document.getElementById('titulo-ejemplo').textContent = ejemplo.titulo;
+            document.getElementById('titulo-ejemplo').style.color = ejemplo.color;
+            
+            // Actualizar ecuación
+            document.getElementById('ecuacion-ejemplo').innerHTML = 
+                `<img src="https://latex.codecogs.com/svg.latex?\\Large&space;${ejemplo.ecuacion}" 
+                      alt="${ejemplo.titulo}" style="max-width: 100%;">`;
+            
+            // Actualizar pasos de solución
+            const pasosDiv = document.getElementById('pasos-solucion');
+            pasosDiv.innerHTML = '';
+            
+            ejemplo.pasos.forEach((paso, index) => {
+                const pasoDiv = document.createElement('div');
+                pasoDiv.className = 'paso-ejemplo';
+                pasoDiv.innerHTML = `<strong>Paso ${index + 1}:</strong> ${paso}`;
+                pasosDiv.appendChild(pasoDiv);
+            });
+            
+            // Ocultar pasos
+            pasosDiv.style.display = 'none';
+            
+            // Actualizar botón
+            document.getElementById('btn-mostrar-solucion').innerHTML = '<span>👁️ Mostrar Solución con el Teorema Fundamental</span>';
+        }
+        
+        function mostrarSolucion() {
+            const pasosDiv = document.getElementById('pasos-solucion');
+            const boton = document.getElementById('btn-mostrar-solucion');
+            
+            if (pasosDiv.style.display === 'none' || pasosDiv.style.display === '') {
+                pasosDiv.style.display = 'block';
+                boton.innerHTML = '<span>🙈 Ocultar Solución</span>';
+            } else {
+                pasosDiv.style.display = 'none';
+                boton.innerHTML = '<span>👁️ Mostrar Solución con el Teorema Fundamental</span>';
+            }
+        }
+        
+        function reiniciarViaje() {
+            if (confirm("¿Estás seguro de que quieres reiniciar el viaje desde el principio?\n\nPerderás tu progreso actual pero podrás experimentar nuevamente el Infierno de Riemann, el Purgatorio de las Técnicas y este Paraíso Matemático.")) {
+                // Limpiar localStorage
+                localStorage.removeItem('progresoPurgatorio');
+                localStorage.removeItem('purgatorioCompletado');
+                
+                // Redirigir al Infierno de Riemann
+                setTimeout(() => {
+                    window.location.href = "infierno-riemann.html";
+                }, 500);
+            }
+        }
+        
+        function descargarCertificado() {
+            const certificado = `
+            <!DOCTYPE html>
+            <html>
+            <head>
+                <title>Certificado de Maestría en Cálculo</title>
+                <style>
+                    body { font-family: 'Times New Roman', serif; text-align: center; padding: 50px; }
+                    .certificado { border: 20px solid gold; padding: 60px; max-width: 800px; margin: 0 auto; background: white; }
+                    h1 { color: #8B4513; font-size: 3rem; }
+                    p { font-size: 1.2rem; margin: 20px 0; }
+                    .firma { margin-top: 50px; border-top: 2px solid black; display: inline-block; padding-top: 10px; }
+                </style>
+            </head>
+            <body>
+                <div class="certificado">
+                    <h1>CERTIFICADO DE MAESTRÍA</h1>
+                    <p>Otorgado a:</p>
+                    <h2>${prompt("Ingresa tu nombre para el certificado:", "Estudiante del Cálculo")}</h2>
+                    <p>Por haber completado exitosamente el viaje iniciático a través de:</p>
+                    <ul style="list-style: none; padding: 0;">
+                        <li>✓ El Infierno de las Sumas de Riemann</li>
+                        <li>✓ El Purgatorio de las Técnicas de Integración</li>
+                        <li>✓ El Paraíso del Teorema Fundamental del Cálculo</li>
+                    </ul>
+                    <p>Demostrando dominio de los conceptos fundamentales del cálculo diferencial e integral.</p>
+                    <div class="firma">
+                        <p>Beatriz, el Teorema Fundamental</p>
+                        <p>Guía del Paraíso Matemático</p>
+                    </div>
+                    <p style="margin-top: 30px; font-style: italic;">Fecha: ${new Date().toLocaleDateString()}</p>
+                </div>
+            
+  <script defer src="/assets/site-shell.js"></script>
+</body>
+            </html>
+            `;
+            
+            const ventana = window.open('', '_blank');
+            ventana.document.write(certificado);
+            ventana.document.close();
+            
+            setTimeout(() => {
+                ventana.print();
+            }, 500);
+        }
+        
+        // Inicialización
+        document.addEventListener('DOMContentLoaded', function() {
+            // Configurar el primer ejemplo
+            seleccionarEjemplo(1);
+            
+            // Añadir clase de animación a elementos con delay
+            const elementos = document.querySelectorAll('.animacion-aparecer');
+            elementos.forEach((elemento, index) => {
+                elemento.style.animationDelay = `${index * 0.2}s`;
+            });
+            
+            // Efecto de scroll para animaciones
+            window.addEventListener('scroll', () => {
+                const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+                const elementosFlotantes = document.querySelectorAll('.animacion-flotar');
+                
+                elementosFlotantes.forEach((elemento, index) => {
+                    const velocidad = 0.5 + (index * 0.1);
+                    const desplazamiento = Math.sin(scrollTop * 0.01 * velocidad) * 10;
+                    elemento.style.transform = `translateY(${desplazamiento}px)`;
+                });
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cinemática Vectorial: El Movimiento en 3D</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- MathJax para ecuaciones matemáticas -->
+    
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        :root {
+            --primary: #00d2ff;
+            --secondary: #3a7bd5;
+            --accent: #ff007a;
+            --accent2: #ffcc00;
+            --bg: #0a0a1a;
+            --card-bg: #111126;
+            --text: #e0e0ff;
+            --glass: rgba(255, 255, 255, 0.05);
+            --border: rgba(0, 210, 255, 0.2);
+            --success: #00ff88;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Inter', system-ui, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.8;
+            margin: 0;
+            padding-bottom: 100px;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(58, 123, 213, 0.1) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(255, 0, 122, 0.1) 0%, transparent 20%),
+                radial-gradient(circle at 50% 50%, rgba(0, 210, 255, 0.05) 0%, transparent 30%);
+        }
+
+        .container { 
+            max-width: 1200px; 
+            margin: 0 auto; 
+            padding: 0 30px; 
+        }
+
+        /* --- HEADER STEAMPUNK/FUTURISTA MEJORADO --- */
+        .hero {
+            padding: 120px 0 80px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                linear-gradient(45deg, rgba(58, 123, 213, 0.1) 0%, transparent 50%),
+                linear-gradient(135deg, rgba(255, 0, 122, 0.1) 0%, transparent 50%);
+            z-index: -1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        h1 { 
+            font-size: 4.5rem; 
+            margin: 0 0 20px 0; 
+            font-weight: 900;
+            background: linear-gradient(90deg, var(--primary), var(--accent), var(--accent2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 30px rgba(0, 210, 255, 0.3);
+            letter-spacing: -1px;
+            animation: glow 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 20px rgba(0, 210, 255, 0.3); }
+            to { text-shadow: 0 0 30px rgba(0, 210, 255, 0.5), 0 0 40px rgba(255, 0, 122, 0.3); }
+        }
+
+        .hero-subtitle {
+            font-size: 1.3rem;
+            color: rgba(224, 224, 255, 0.8);
+            max-width: 700px;
+            margin: 0 auto 40px;
+            line-height: 1.6;
+        }
+
+        /* --- SECCIONES PEDAGÓGICAS MEJORADAS --- */
+        .module {
+            background: rgba(17, 17, 38, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 25px;
+            padding: 50px;
+            margin-bottom: 60px;
+            border: 1px solid var(--border);
+            box-shadow: 
+                0 10px 30px rgba(0, 0, 0, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .module:hover {
+            transform: translateY(-5px);
+            box-shadow: 
+                0 15px 40px rgba(0, 0, 0, 0.4),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1),
+                0 0 20px rgba(0, 210, 255, 0.1);
+        }
+
+        .module::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+        }
+
+        .module-title {
+            color: var(--primary);
+            font-size: 2.2rem;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-weight: 700;
+        }
+
+        .module-title i {
+            font-size: 1.8rem;
+            width: 50px;
+            height: 50px;
+            background: rgba(0, 210, 255, 0.1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(0, 210, 255, 0.3);
+        }
+
+        /* --- ESTILOS MEJORADOS PARA FÓRMULAS --- */
+        .math-container {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            margin: 30px 0;
+        }
+
+        .formula-box {
+            background: rgba(0, 20, 40, 0.6);
+            border-radius: 15px;
+            padding: 25px;
+            border-left: 4px solid var(--primary);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .formula-box:hover {
+            background: rgba(0, 30, 60, 0.7);
+            transform: translateX(5px);
+            border-left-color: var(--accent);
+        }
+
+        .formula-box::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent 60%, rgba(0, 210, 255, 0.05) 100%);
+            pointer-events: none;
+        }
+
+        .formula-title {
+            font-size: 1.1rem;
+            color: var(--accent2);
+            margin-bottom: 15px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .formula-title i {
+            color: var(--primary);
+        }
+
+        /* Estilos para las ecuaciones de MathJax */
+        .math-display {
+            font-size: 1.5rem;
+            text-align: center;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            border: 1px solid rgba(0, 210, 255, 0.2);
+            overflow-x: auto;
+            margin: 15px 0;
+        }
+
+        .math-display .mjx-math {
+            color: #fff !important;
+        }
+
+        .math-display:hover {
+            border-color: var(--accent);
+            box-shadow: 0 0 15px rgba(255, 0, 122, 0.1);
+        }
+
+        /* --- VECTOR BOX MEJORADO --- */
+        .vector-box {
+            background: rgba(0, 210, 255, 0.08);
+            border-radius: 15px;
+            padding: 25px;
+            margin: 25px 0;
+            border: 1px solid rgba(0, 210, 255, 0.3);
+            position: relative;
+            overflow: hidden;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 1.2rem;
+        }
+
+        .vector-box::before {
+            content: "VECTOR";
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 0.7rem;
+            color: var(--primary);
+            opacity: 0.5;
+            letter-spacing: 1px;
+        }
+
+        .vector-box .math {
+            color: #fff;
+            text-align: center;
+            font-size: 1.4rem;
+        }
+
+        /* --- EJERCICIOS MEJORADOS --- */
+        .exercise {
+            border: 2px solid var(--accent);
+            padding: 30px;
+            border-radius: 20px;
+            margin-top: 40px;
+            position: relative;
+            background: rgba(255, 0, 122, 0.05);
+            box-shadow: 0 10px 20px rgba(255, 0, 122, 0.1);
+        }
+
+        .exercise-label {
+            position: absolute;
+            top: -15px;
+            left: 20px;
+            background: linear-gradient(90deg, var(--accent), #ff6699);
+            color: white;
+            padding: 5px 20px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+            box-shadow: 0 5px 15px rgba(255, 0, 122, 0.3);
+        }
+
+        .btn-solve {
+            background: linear-gradient(90deg, var(--accent), #ff3366);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 15px;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(255, 0, 122, 0.3);
+        }
+
+        .btn-solve:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 0, 122, 0.4);
+        }
+
+        .btn-solve:active {
+            transform: translateY(0);
+        }
+
+        .solution {
+            margin-top: 25px;
+            padding: 20px;
+            background: rgba(0, 210, 255, 0.1);
+            border-radius: 10px;
+            border-left: 4px solid var(--success);
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- NAVBAR MEJORADA --- */
+        .nav-dots {
+            position: fixed;
+            right: 25px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            z-index: 100;
+        }
+
+        .dot {
+            width: 14px;
+            height: 14px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .dot:hover {
+            background: rgba(0, 210, 255, 0.5);
+            transform: scale(1.2);
+        }
+
+        .dot.active {
+            background: var(--primary);
+            box-shadow: 0 0 10px var(--primary), 0 0 20px var(--primary);
+            transform: scale(1.3);
+        }
+
+        .dot::after {
+            content: attr(data-title);
+            position: absolute;
+            right: 25px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.8rem;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .dot:hover::after {
+            opacity: 1;
+        }
+
+        /* --- EJEMPLOS VISUALES --- */
+        .visual-example {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin: 30px 0;
+        }
+
+        @media (max-width: 768px) {
+            .visual-example {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .visual-box {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 15px;
+            padding: 25px;
+            border: 1px solid rgba(0, 210, 255, 0.2);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .visual-title {
+            color: var(--accent2);
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .coordinate-system {
+            width: 200px;
+            height: 200px;
+            position: relative;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 10px;
+            margin: 15px 0;
+            overflow: hidden;
+        }
+
+        /* --- FOOTER MEJORADO --- */
+        footer {
+            text-align: center;
+            margin-top: 80px;
+            padding: 30px;
+            color: rgba(224, 224, 255, 0.6);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+        }
+
+        footer a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            h1 { font-size: 3rem; }
+            .module { padding: 30px; }
+            .module-title { font-size: 1.8rem; }
+            .nav-dots { right: 15px; }
+        }
+
+        @media (max-width: 480px) {
+            h1 { font-size: 2.5rem; }
+            .container { padding: 0 20px; }
+            .hero { padding: 80px 0 40px; }
+        }
+
+        /* --- ANIMACIONES DE SCROLL --- */
+        .module, .formula-box, .vector-box {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .module.visible, .formula-box.visible, .vector-box.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/assets/site-shell.css">
+  <meta name="site-route" content="/guias-estudio/fisica-universitaria/mecanica/cinematica-vectorial">
+  <meta name="site-category" content="Física">
+  <meta name="site-label" content="Cinematica Vectorial">
+</head>
+<body>
+
+    <header class="hero">
+        <div class="hero-content">
+            <h1>CINEMÁTICA VECTORIAL</h1>
+            <p class="hero-subtitle">La descripción matemática del movimiento en el espacio tridimensional. Donde la posición, velocidad y aceleración se describen como vectores que evolucionan con el tiempo.</p>
+            <div style="display: flex; justify-content: center; gap: 20px; margin-top: 30px; flex-wrap: wrap;">
+                <div style="background: rgba(0, 210, 255, 0.1); padding: 10px 20px; border-radius: 50px; border: 1px solid rgba(0, 210, 255, 0.3);">
+                    <span style="color: var(--primary);">🧭</span> Movimiento 3D
+                </div>
+                <div style="background: rgba(255, 0, 122, 0.1); padding: 10px 20px; border-radius: 50px; border: 1px solid rgba(255, 0, 122, 0.3);">
+                    <span style="color: var(--accent);">📐</span> Análisis Vectorial
+                </div>
+                <div style="background: rgba(255, 204, 0, 0.1); padding: 10px 20px; border-radius: 50px; border: 1px solid rgba(255, 204, 0, 0.3);">
+                    <span style="color: var(--accent2);">⚡</span> Derivadas Temporales
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+
+        <!-- SECCIÓN 1: VECTOR POSICIÓN -->
+        <section id="section1" class="module">
+            <h2 class="module-title"><i class="fas fa-location-crosshairs"></i> 1. El Vector Posición \( \vec{r}(t) \)</h2>
+            <p>En cinemática vectorial, describimos la posición de una partícula mediante un vector que va desde el origen del sistema de coordenadas hasta la posición actual de la partícula. A medida que el tiempo avanza, este vector cambia, definiendo así la <strong>trayectoria</strong> de la partícula.</p>
+            
+            <div class="math-container">
+                <div class="formula-box">
+                    <div class="formula-title"><i class="fas fa-vector-square"></i> Vector Posición en 3D</div>
+                    <div class="math-display">
+                        \[ \vec{r}(t) = x(t)\hat{i} + y(t)\hat{j} + z(t)\hat{k} \]
+                    </div>
+                    <p>Donde \( \hat{i}, \hat{j}, \hat{k} \) son los vectores unitarios que forman la base cartesiana, y \( x(t), y(t), z(t) \) son las funciones que describen la posición en cada eje.</p>
+                </div>
+            </div>
+
+            <div class="visual-example">
+                <div class="visual-box">
+                    <div class="visual-title">Representación Gráfica</div>
+                    <div style="font-size: 4rem; margin: 20px 0;">📍 → 🚀</div>
+                    <p>El vector posición va desde el origen (0,0,0) hasta la posición actual de la partícula.</p>
+                </div>
+                <div class="visual-box">
+                    <div class="visual-title">Componentes Cartesianas</div>
+                    <div style="font-size: 1.2rem; font-family: monospace; margin: 15px 0;">
+                        x(t) = posición en eje X<br>
+                        y(t) = posición en eje Y<br>
+                        z(t) = posición en eje Z
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 2: VELOCIDAD -->
+        <section id="section2" class="module">
+            <h2 class="module-title"><i class="fas fa-wind"></i> 2. Velocidad: Derivada Temporal del Vector Posición</h2>
+            <p>La velocidad es la tasa de cambio del vector posición con respecto al tiempo. Es un vector tangente a la trayectoria en cada punto, que indica tanto la rapidez como la dirección del movimiento.</p>
+            
+            <div class="math-container">
+                <div class="formula-box">
+                    <div class="formula-title"><i class="fas fa-running"></i> Definición Vectorial de Velocidad</div>
+                    <div class="math-display">
+                        \[ \vec{v}(t) = \frac{d\vec{r}}{dt} = \lim_{\Delta t \to 0} \frac{\vec{r}(t+\Delta t) - \vec{r}(t)}{\Delta t} \]
+                    </div>
+                </div>
+                
+                <div class="formula-box">
+                    <div class="formula-title"><i class="fas fa-expand-alt"></i> Componentes de la Velocidad</div>
+                    <div class="math-display">
+                        \[ \vec{v}(t) = v_x(t)\hat{i} + v_y(t)\hat{j} + v_z(t)\hat{k} = \frac{dx}{dt}\hat{i} + \frac{dy}{dt}\hat{j} + \frac{dz}{dt}\hat{k} \]
+                    </div>
+                </div>
+            </div>
+
+            <div class="vector-box">
+                <div class="math">
+                    \[ \vec{v}(t) = \dot{x}(t)\hat{i} + \dot{y}(t)\hat{j} + \dot{z}(t)\hat{k} \]
+                </div>
+                <p style="text-align: center; margin-top: 10px; font-size: 0.9rem; color: rgba(255,255,255,0.7);">La notación con punto indica derivada respecto al tiempo</p>
+            </div>
+
+            <p><strong>Nota importante:</strong> Si el módulo de \( \vec{v} \) es constante pero su dirección cambia (como en movimiento circular uniforme), ¡existe aceleración! La velocidad es un vector, por lo que cambios en su dirección implican aceleración aunque la rapidez sea constante.</p>
+        </section>
+
+        <!-- SECCIÓN 3: ACELERACIÓN -->
+        <section id="section3" class="module">
+            <h2 class="module-title"><i class="fas fa-gauge-high"></i> 3. Aceleración: Descomposición Intrínseca</h2>
+            <p>La aceleración vectorial se puede descomponer en dos componentes perpendiculares que tienen significados físicos diferentes: la aceleración tangencial (cambia la rapidez) y la aceleración normal o centrípeta (cambia la dirección).</p>
+            
+            <div class="math-container">
+                <div class="formula-box">
+                    <div class="formula-title"><i class="fas fa-arrows-alt-h"></i> Definición de Aceleración</div>
+                    <div class="math-display">
+                        \[ \vec{a}(t) = \frac{d\vec{v}}{dt} = \frac{d^2\vec{r}}{dt^2} = \ddot{x}(t)\hat{i} + \ddot{y}(t)\hat{j} + \ddot{z}(t)\hat{k} \]
+                    </div>
+                </div>
+                
+                <div class="formula-box">
+                    <div class="formula-title"><i class="fas fa-project-diagram"></i> Componentes Intrínsecas</div>
+                    <div class="math-display">
+                        \[ \vec{a} = a_t \hat{u}_t + a_n \hat{u}_n = \frac{dv}{dt} \hat{u}_t + \frac{v^2}{\rho} \hat{u}_n \]
+                    </div>
+                    <p>Donde \( \hat{u}_t \) es el vector unitario tangente, \( \hat{u}_n \) es el vector unitario normal, y \( \rho \) es el radio de curvatura de la trayectoria.</p>
+                </div>
+            </div>
+
+            <div class="visual-example">
+                <div class="visual-box">
+                    <div class="visual-title">Aceleración Tangencial</div>
+                    <div style="font-size: 2.5rem; margin: 15px 0;">↗️</div>
+                    <p>Cambia el módulo de la velocidad (rapidez). Es la derivada de la rapidez respecto al tiempo.</p>
+                    <div style="margin-top: 10px; color: var(--primary);">
+                        \( a_t = \frac{d|\vec{v}|}{dt} \)
+                    </div>
+                </div>
+                <div class="visual-box">
+                    <div class="visual-title">Aceleración Normal</div>
+                    <div style="font-size: 2.5rem; margin: 15px 0;">⤵️</div>
+                    <p>Cambia la dirección de la velocidad. Es perpendicular a la trayectoria y apunta hacia el centro de curvatura.</p>
+                    <div style="margin-top: 10px; color: var(--accent);">
+                        \( a_n = \frac{v^2}{\rho} \)
+                    </div>
+                </div>
+            </div>
+
+            <p style="margin-top: 25px; padding: 15px; background: rgba(255, 204, 0, 0.1); border-radius: 10px; border-left: 3px solid var(--accent2);">
+                <strong>💡 Casos especiales:</strong> Si \( \rho \to \infty \) (línea recta), \( a_n = 0 \). En movimiento circular uniforme, \( a_t = 0 \) y \( a_n = \frac{v^2}{R} \).
+            </p>
+        </section>
+
+        <!-- SECCIÓN 4: MOVIMIENTO DE PROYECTILES -->
+        <section id="section4" class="module">
+            <h2 class="module-title"><i class="fas fa-rocket"></i> 4. Cinemática de Proyectiles</h2>
+            <p>El movimiento de proyectiles es un caso particular donde la aceleración es constante (gravedad) y actúa solo en el eje vertical. Es la combinación de un MRU en el eje horizontal y un MRUA en el eje vertical.</p>
+            
+            <div class="math-container">
+                <div class="formula-box">
+                    <div class="formula-title"><i class="fas fa-bullseye"></i> Ecuaciones Paramétricas</div>
+                    <div class="math-display">
+                        \[ \begin{cases}
+                        x(t) = x_0 + v_{0x}t \\
+                        y(t) = y_0 + v_{0y}t - \frac{1}{2}gt^2 \\
+                        z(t) = z_0 + v_{0z}t
+                        \end{cases} \]
+                    </div>
+                    <p>Donde \( \vec{v}_0 = v_{0x}\hat{i} + v_{0y}\hat{j} + v_{0z}\hat{k} \) es la velocidad inicial y \( g \approx 9.8 \, \text{m/s}^2 \) es la aceleración gravitatoria.</p>
+                </div>
+            </div>
+
+            <div class="exercise">
+                <span class="exercise-label">PROBLEMA RESUELTO</span>
+                <p>Se lanza un proyectil desde el origen con velocidad inicial \( \vec{v}_0 = 30\hat{i} + 40\hat{j} \, \text{m/s} \). Considerando \( g = 9.8 \, \text{m/s}^2 \) y despreciando la resistencia del aire, determine:</p>
+                <ol>
+                    <li>El vector posición a los \( t = 2 \, \text{s} \).</li>
+                    <li>El vector velocidad a los \( t = 2 \, \text{s} \).</li>
+                    <li>La altura máxima alcanzada.</li>
+                </ol>
+                
+                <button class="btn-solve" onclick="showProjectileSolution()">Mostrar Solución Paso a Paso</button>
+                
+                <div id="projectile-solution" class="solution">
+                    <h4 style="color: var(--success); margin-top: 0;">Resolución:</h4>
+                    
+                    <p><strong>1. Vector posición en \( t = 2 \, \text{s} \):</strong></p>
+                    <div class="math-display" style="font-size: 1.3rem; margin: 10px 0;">
+                        \[ \vec{r}(2) = (30 \cdot 2)\hat{i} + \left(40 \cdot 2 - \frac{1}{2} \cdot 9.8 \cdot 2^2\right)\hat{j} \]
+                    </div>
+                    <div class="math-display" style="font-size: 1.3rem; margin: 10px 0;">
+                        \[ \vec{r}(2) = 60\hat{i} + (80 - 19.6)\hat{j} = 60\hat{i} + 60.4\hat{j} \, \text{m} \]
+                    </div>
+                    
+                    <p><strong>2. Vector velocidad en \( t = 2 \, \text{s} \):</strong></p>
+                    <div class="math-display" style="font-size: 1.3rem; margin: 10px 0;">
+                        \[ \vec{v}(2) = 30\hat{i} + (40 - 9.8 \cdot 2)\hat{j} = 30\hat{i} + 20.4\hat{j} \, \text{m/s} \]
+                    </div>
+                    
+                    <p><strong>3. Altura máxima:</strong></p>
+                    <div class="math-display" style="font-size: 1.3rem; margin: 10px 0;">
+                        \[ y_{\text{max}} = \frac{v_{0y}^2}{2g} = \frac{40^2}{2 \cdot 9.8} = \frac{1600}{19.6} \approx 81.63 \, \text{m} \]
+                    </div>
+                    
+                    <p style="margin-top: 15px; color: var(--accent2); font-weight: bold;">
+                        ✅ El proyectil alcanza una altura máxima de aproximadamente 81.63 metros.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 5: CINEMÁTICA ANGULAR -->
+        <section id="section5" class="module">
+            <h2 class="module-title"><i class="fas fa-sync"></i> 5. Cinemática Angular Vectorial</h2>
+            <p>Para el movimiento circular, es conveniente usar magnitudes angulares. La posición se describe mediante un ángulo, y definimos la velocidad angular y aceleración angular como vectores perpendiculares al plano de rotación.</p>
+            
+            <div class="math-container">
+                <div class="formula-box">
+                    <div class="formula-title"><i class="fas fa-circle-notch"></i> Relaciones entre magnitudes lineales y angulares</div>
+                    <div class="math-display">
+                        \[ \vec{v} = \vec{\omega} \times \vec{r} \quad \text{y} \quad \vec{a} = \vec{\alpha} \times \vec{r} + \vec{\omega} \times (\vec{\omega} \times \vec{r}) \]
+                    </div>
+                    <p>Donde \( \vec{\omega} \) es la velocidad angular y \( \vec{\alpha} \) es la aceleración angular.</p>
+                </div>
+                
+                <div class="formula-box">
+                    <div class="formula-title"><i class="fas fa-arrows-rotate"></i> Movimiento Circular Uniforme (MCU)</div>
+                    <div class="math-display">
+                        \[ \begin{cases}
+                        \theta(t) = \theta_0 + \omega t \\
+                        v = \omega R \\
+                        a_n = \omega^2 R = \frac{v^2}{R} \\
+                        a_t = 0
+                        \end{cases} \]
+                    </div>
+                </div>
+            </div>
+
+            <div class="vector-box">
+                <div class="math">
+                    \[ \vec{\omega} = \frac{d\theta}{dt} \hat{k} \quad \text{(para rotación en el plano XY)} \]
+                </div>
+                <p style="text-align: center; margin-top: 10px; font-size: 0.9rem; color: rgba(255,255,255,0.7);">El vector velocidad angular es perpendicular al plano de rotación</p>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 6: RETO DE EXAMEN -->
+        <section id="section6" class="module">
+            <h2 class="module-title" style="color: var(--accent);"><i class="fas fa-skull-crossbones"></i> 6. Reto de Examen Universitario</h2>
+            <p>Una partícula se mueve en el plano XY según la ecuación \( \vec{r}(t) = (t^3)\hat{i} + (2t)\hat{j} \), donde \( t \) está en segundos y \( \vec{r} \) en metros. Determine:</p>
+            <ol>
+                <li>Los vectores velocidad y aceleración en función del tiempo.</li>
+                <li>El radio de curvatura de la trayectoria en \( t = 1 \, \text{s} \).</li>
+                <li>La aceleración tangencial y normal en \( t = 1 \, \text{s} \).</li>
+            </ol>
+            
+            <button class="btn-solve" onclick="showExamSolution()">Revelar Solución</button>
+            
+            <div id="exam-solution" class="solution">
+                <h4 style="color: var(--success); margin-top: 0;">Solución del reto:</h4>
+                
+                <p><strong>1. Vectores velocidad y aceleración:</strong></p>
+                <div class="math-display" style="font-size: 1.3rem; margin: 10px 0;">
+                    \[ \vec{v}(t) = \frac{d\vec{r}}{dt} = 3t^2\hat{i} + 2\hat{j} \]
+                </div>
+                <div class="math-display" style="font-size: 1.3rem; margin: 10px 0;">
+                    \[ \vec{a}(t) = \frac{d\vec{v}}{dt} = 6t\hat{i} \]
+                </div>
+                
+                <p><strong>2. Radio de curvatura en \( t = 1 \, \text{s} \):</strong></p>
+                <div class="math-display" style="font-size: 1.3rem; margin: 10px 0;">
+                    \[ \rho = \frac{v^3}{|\vec{v} \times \vec{a}|} = \frac{(3\cdot1^2 + 2)^{3/2}}{|(3\hat{i} + 2\hat{j}) \times (6\hat{i})|} \]
+                </div>
+                <div class="math-display" style="font-size: 1.3rem; margin: 10px 0;">
+                    \[ \rho = \frac{(3+2)^{3/2}}{|12\hat{k}|} = \frac{5^{3/2}}{12} \approx \frac{11.18}{12} \approx 0.93 \, \text{m} \]
+                </div>
+                
+                <p><strong>3. Componentes intrínsecas en \( t = 1 \, \text{s} \):</strong></p>
+                <div class="math-display" style="font-size: 1.3rem; margin: 10px 0;">
+                    \[ a_t = \frac{\vec{v} \cdot \vec{a}}{v} = \frac{(3\hat{i} + 2\hat{j}) \cdot (6\hat{i})}{\sqrt{13}} = \frac{18}{\sqrt{13}} \approx 5.0 \, \text{m/s}^2 \]
+                </div>
+                <div class="math-display" style="font-size: 1.3rem; margin: 10px 0;">
+                    \[ a_n = \frac{|\vec{v} \times \vec{a}|}{v} = \frac{12}{\sqrt{13}} \approx 3.33 \, \text{m/s}^2 \]
+                </div>
+                
+                <p style="margin-top: 15px; color: var(--accent); font-weight: bold;">
+                    🎯 El radio de curvatura es aproximadamente 0.93 m, con \( a_t \approx 5.0 \, \text{m/s}^2 \) y \( a_n \approx 3.33 \, \text{m/s}^2 \).
+                </p>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- NAVIGATION DOTS -->
+    <div class="nav-dots">
+        <div class="dot active" data-title="Vector Posición" onclick="scrollToSection('section1')"></div>
+        <div class="dot" data-title="Velocidad" onclick="scrollToSection('section2')"></div>
+        <div class="dot" data-title="Aceleración" onclick="scrollToSection('section3')"></div>
+        <div class="dot" data-title="Proyectiles" onclick="scrollToSection('section4')"></div>
+        <div class="dot" data-title="Cinemática Angular" onclick="scrollToSection('section5')"></div>
+        <div class="dot" data-title="Reto de Examen" onclick="scrollToSection('section6')"></div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>© 2025 - Departamento de Física Teórica | "La cinemática vectorial: donde la belleza de las matemáticas se encuentra con la realidad del movimiento."</p>
+            <p style="margin-top: 10px; font-size: 0.8rem; color: rgba(224, 224, 255, 0.5);">
+                Este material educativo utiliza MathJax para la renderización de ecuaciones matemáticas.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Configuración de MathJax
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true,
+                processEnvironments: true
+            },
+            options: {
+                skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre'],
+                ignoreHtmlClass: 'tex2jax_ignore'
+            }
+        };
+
+        // Funciones para mostrar soluciones
+        function showProjectileSolution() {
+            const solution = document.getElementById('projectile-solution');
+            solution.style.display = 'block';
+            solution.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        
+        function showExamSolution() {
+            const solution = document.getElementById('exam-solution');
+            solution.style.display = 'block';
+            solution.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        
+        // Navegación por puntos
+        function scrollToSection(sectionId) {
+            const section = document.getElementById(sectionId);
+            if (section) {
+                section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                
+                // Actualizar puntos activos
+                document.querySelectorAll('.dot').forEach(dot => {
+                    dot.classList.remove('active');
+                });
+                
+                // Encontrar el índice de la sección
+                const sections = document.querySelectorAll('section');
+                sections.forEach((sec, index) => {
+                    if (sec.id === sectionId) {
+                        document.querySelectorAll('.dot')[index].classList.add('active');
+                    }
+                });
+            }
+        }
+        
+        // Detectar sección activa al hacer scroll
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section');
+            const dots = document.querySelectorAll('.dot');
+            let currentSection = '';
+            
+            sections.forEach((section, index) => {
+                const rect = section.getBoundingClientRect();
+                if (rect.top <= window.innerHeight / 2 && rect.bottom >= window.innerHeight / 2) {
+                    currentSection = section.id;
+                    
+                    // Actualizar puntos
+                    dots.forEach(dot => dot.classList.remove('active'));
+                    if (dots[index]) dots[index].classList.add('active');
+                }
+            });
+        });
+        
+        // Animación de elementos al hacer scroll
+        function checkVisibility() {
+            const elements = document.querySelectorAll('.module, .formula-box, .vector-box');
+            
+            elements.forEach(element => {
+                const rect = element.getBoundingClientRect();
+                const isVisible = rect.top < window.innerHeight - 100;
+                
+                if (isVisible) {
+                    element.classList.add('visible');
+                }
+            });
+        }
+        
+        window.addEventListener('scroll', checkVisibility);
+        window.addEventListener('load', checkVisibility);
+        
+        // Inicializar visibilidad
+        document.addEventListener('DOMContentLoaded', checkVisibility);
+    </script>
+
+  <script defer src="/assets/site-shell.js"></script>
+</body>
+</html>

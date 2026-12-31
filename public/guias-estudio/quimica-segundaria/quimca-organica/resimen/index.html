@@ -1,0 +1,1539 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Química Orgánica Interactiva | Grupos Funcionales</title>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        /* --- Variables Estilo "Laboratorio Orgánico" --- */
+        :root {
+            --paper-bg: #fdfbf7;
+            --ink-color: #2c3e50;
+            --accent-gold: #d4a017;
+            --accent-green: #388e3c;
+            --accent-blue: #1976d2;
+            --accent-red: #d32f2f;
+            --highlight: #f1f8e9;
+            --radius: 12px;
+            --shadow: 0 6px 15px rgba(44, 62, 80, 0.1);
+            
+            --carbon-color: #333333;
+            --hydrogen-color: #888888;
+            --oxygen-color: #e53935;
+            --nitrogen-color: #1e88e5;
+            --sulfur-color: #f9a825;
+            --halogen-color: #8e24aa;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background-color: var(--paper-bg);
+            color: var(--ink-color);
+            line-height: 1.7;
+            background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23388e3c' fill-opacity='0.05'%3E%3Cpath d='M50 50c0-5.523 4.477-10 10-10s10 4.477 10 10-4.477 10-10 10c0 5.523-4.477 10-10 10s-10-4.477-10-10 4.477-10 10-10zM10 10c0-5.523 4.477-10 10-10s10 4.477 10 10-4.477 10-10 10c0 5.523-4.477 10-10 10S0 25.523 0 20s4.477-10 10-10zm10 8c4.418 0 8-3.582 8-8s-3.582-8-8-8-8 3.582-8 8 3.582 8 8 8zm40 40c4.418 0 8-3.582 8-8s-3.582-8-8-8-8 3.582-8 8 3.582 8 8 8z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+        h1, h2, h3 {
+            font-family: 'Merriweather', serif;
+            color: var(--ink-color);
+        }
+
+        nav {
+            background: white;
+            border-bottom: 3px solid var(--accent-green);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow);
+        }
+
+        nav .container { display: flex; justify-content: space-between; align-items: center; }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent-green);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--ink-color);
+            margin-left: 20px;
+            font-weight: 600;
+            transition: color 0.3s;
+            padding: 5px 10px;
+            border-radius: 5px;
+        }
+        .nav-links a:hover { 
+            color: var(--accent-green); 
+            background: var(--highlight);
+        }
+
+        .hero {
+            text-align: center;
+            padding: 60px 0 40px;
+        }
+
+        .hero h1 { 
+            font-size: 3rem; 
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, var(--accent-green), var(--accent-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero p { 
+            font-size: 1.2rem; 
+            max-width: 700px; 
+            margin: 0 auto 20px; 
+            opacity: 0.8; 
+        }
+        
+        .organic-badge {
+            display: inline-block;
+            background: var(--accent-green);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .controls-panel {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+            margin-bottom: 30px;
+            border: 1px solid #e0e0e0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .category-selector {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .category-btn {
+            background: var(--paper-bg);
+            border: 2px solid #ddd;
+            padding: 12px;
+            border-radius: 10px;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .category-btn:hover { border-color: var(--accent-green); background: var(--highlight); }
+        
+        .category-btn.active {
+            border-color: var(--accent-green);
+            background: var(--highlight);
+            transform: scale(1.02);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        .category-btn .indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .gallery-section {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            border: 1px solid #ddd;
+            margin-bottom: 50px;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .functional-group-card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            border: 2px solid transparent;
+            transition: all 0.3s;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            height: 100%;
+        }
+
+        .functional-group-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-green);
+            box-shadow: 0 10px 25px rgba(56, 142, 60, 0.1);
+        }
+
+        .functional-group-card.active {
+            border-color: var(--accent-gold);
+            background: #fffdf0;
+            box-shadow: 0 0 0 3px rgba(212, 160, 23, 0.1);
+        }
+
+        .structure-container {
+            width: 180px;
+            height: 120px;
+            margin: 15px 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #f9f9f9;
+            border-radius: 10px;
+            border: 1px solid #eee;
+        }
+
+        .molecule-canvas {
+            width: 160px;
+            height: 100px;
+        }
+
+        .group-name {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--ink-color);
+        }
+
+        .group-formula {
+            font-family: 'Courier New', monospace;
+            background: #f5f5f5;
+            padding: 5px 10px;
+            border-radius: 5px;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+        }
+
+        .group-category {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-top: 5px;
+        }
+
+        .info-panel {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            border: 1px solid #ddd;
+            margin-bottom: 50px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .structure-display {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            border: 3px solid var(--accent-green);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .large-structure {
+            width: 300px;
+            height: 200px;
+            margin: 20px auto;
+        }
+
+        .atom-legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .atom-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.8rem;
+        }
+
+        .atom-color {
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+        }
+
+        .properties-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .property-box {
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 4px solid var(--accent-green);
+        }
+
+        .property-box h4 {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 5px;
+        }
+
+        .property-box p {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .examples-list {
+            grid-column: span 2;
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid var(--accent-blue);
+        }
+
+        .examples-list h4 {
+            font-size: 1rem;
+            color: var(--accent-blue);
+            margin-bottom: 10px;
+        }
+
+        .examples-list ul {
+            list-style-type: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .examples-list li {
+            background: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            border: 1px solid #ddd;
+        }
+
+        .reaction-simulator {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            border: 1px solid #ddd;
+            margin-bottom: 50px;
+        }
+
+        .reaction-container {
+            background: #f9f9f9;
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 300px;
+        }
+
+        .reaction-visualization {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 30px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        .reaction-molecule {
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            border: 2px solid #ddd;
+            text-align: center;
+            min-width: 150px;
+        }
+
+        .reaction-arrow {
+            font-size: 2rem;
+            color: var(--accent-green);
+            font-weight: bold;
+        }
+
+        .reaction-controls {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+            justify-content: center;
+        }
+
+        .reaction-btn {
+            background: var(--accent-green);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .reaction-btn:hover {
+            background: var(--accent-blue);
+            transform: translateY(-3px);
+        }
+
+        .footer {
+            text-align: center;
+            padding: 40px;
+            border-top: 2px solid var(--accent-green);
+            background: white;
+            margin-top: 40px;
+        }
+
+        .footer h3 {
+            margin-bottom: 15px;
+            color: var(--accent-green);
+        }
+
+        .tutor-btn {
+            margin-top: 15px; 
+            padding: 12px 30px; 
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            border: none; 
+            border-radius: 5px; 
+            cursor: pointer; 
+            color: white; 
+            font-weight: bold;
+            font-size: 1rem;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .tutor-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(37, 211, 102, 0.4);
+            background: linear-gradient(135deg, #128C7E, #25D366);
+        }
+
+        @media (max-width: 1100px) {
+            .info-panel {
+                grid-template-columns: 1fr;
+            }
+            
+            .large-structure {
+                width: 250px;
+                height: 150px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+            .controls-panel { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+            .properties-grid { grid-template-columns: 1fr; }
+            .gallery-grid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+            .reaction-visualization { flex-direction: column; }
+            
+            .mobile-menu-btn {
+                display: block;
+                background: none;
+                border: none;
+                font-size: 1.5rem;
+                cursor: pointer;
+            }
+        }
+
+        @keyframes bondRotation {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .rotating {
+            animation: bondRotation 20s linear infinite;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+        }
+
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #25D366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+            z-index: 1000;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            background: #128C7E;
+        }
+
+        .loading {
+            opacity: 0.7;
+            pointer-events: none;
+        }
+    </style>
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/assets/site-shell.css">
+  <meta name="site-route" content="/guias-estudio/quimica-segundaria/quimca-organica/resimen">
+  <meta name="site-category" content="Química">
+  <meta name="site-label" content="Resimen">
+</head>
+<body>
+    <!-- Botón flotante de WhatsApp -->
+    <a href="https://wa.link/3zyxd2" target="_blank" class="whatsapp-float" title="Contactar por WhatsApp">
+        <span style="font-size: 2rem;">💬</span>
+    </a>
+
+    <nav>
+        <div class="container">
+            <a href="#" class="logo">⚗️ Química Orgánica</a>
+            <button class="mobile-menu-btn" onclick="toggleMenu()">☰</button>
+            <div class="nav-links" id="navLinks">
+                <a href="#grupos">Grupos Funcionales</a>
+                <a href="#informacion">Información</a>
+                <a href="#reacciones">Reacciones</a>
+                <a href="#clases">Clases</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <section class="hero">
+            <span class="organic-badge">Química del Carbono</span>
+            <h1>El Lenguaje de la Vida</h1>
+            <p>Descubre los grupos funcionales que definen las propiedades de millones de compuestos orgánicos, desde medicamentos hasta plásticos y materiales biológicos.</p>
+        </section>
+
+        <section id="grupos">
+            <h2 style="text-align: center; margin-bottom: 20px;">🔬 Catálogo de Grupos Funcionales</h2>
+            <div class="controls-panel">
+                <div class="category-selector">
+                    <div class="category-btn active" onclick="setCategory('todos')">
+                        <span class="indicator" style="background: #388e3c;"></span>
+                        <span>Todos los Grupos</span>
+                    </div>
+                    <div class="category-btn" onclick="setCategory('oxigenados')">
+                        <span class="indicator" style="background: #e53935;"></span>
+                        <span>Compuestos Oxigenados</span>
+                    </div>
+                    <div class="category-btn" onclick="setCategory('nitrogenados')">
+                        <span class="indicator" style="background: #1e88e5;"></span>
+                        <span>Compuestos Nitrogenados</span>
+                    </div>
+                </div>
+                
+                <div class="category-selector">
+                    <div class="category-btn" onclick="setCategory('carbonilicos')">
+                        <span class="indicator" style="background: #8e24aa;"></span>
+                        <span>Grupos Carbonílicos</span>
+                    </div>
+                    <div class="category-btn" onclick="setCategory('hidrocarburos')">
+                        <span class="indicator" style="background: #333;"></span>
+                        <span>Hidrocarburos</span>
+                    </div>
+                    <div class="category-btn" onclick="setCategory('acidicos')">
+                        <span class="indicator" style="background: #f9a825;"></span>
+                        <span>Grupos Ácidos</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="gallery-section">
+                <div class="gallery-grid" id="functionalGroupsGrid">
+                    <!-- Los grupos se generan con JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <section class="info-panel" id="informacion">
+            <div class="structure-display">
+                <h3 style="margin-bottom: 15px; color: var(--accent-green);" id="groupTitle">Grupo Funcional</h3>
+                <div class="large-structure">
+                    <canvas id="largeMoleculeCanvas"></canvas>
+                </div>
+                
+                <div class="atom-legend">
+                    <div class="atom-item">
+                        <div class="atom-color" style="background: var(--carbon-color);"></div>
+                        <span>Carbono (C)</span>
+                    </div>
+                    <div class="atom-item">
+                        <div class="atom-color" style="background: var(--hydrogen-color);"></div>
+                        <span>Hidrógeno (H)</span>
+                    </div>
+                    <div class="atom-item">
+                        <div class="atom-color" style="background: var(--oxygen-color);"></div>
+                        <span>Oxígeno (O)</span>
+                    </div>
+                    <div class="atom-item">
+                        <div class="atom-color" style="background: var(--nitrogen-color);"></div>
+                        <span>Nitógeno (N)</span>
+                    </div>
+                    <div class="atom-item">
+                        <div class="atom-color" style="background: var(--halogen-color);"></div>
+                        <span>Halógeno (X)</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="properties-grid">
+                <div class="property-box">
+                    <h4>Fórmula General</h4>
+                    <p id="generalFormula">R-OH</p>
+                </div>
+                <div class="property-box">
+                    <h4>Prefijo/Sufijo</h4>
+                    <p id="nomenclature">-ol (alcoholes)</p>
+                </div>
+                <div class="property-box">
+                    <h4>Polaridad</h4>
+                    <p id="polarity">Polar</p>
+                </div>
+                <div class="property-box">
+                    <h4>Punto de Ebullición</h4>
+                    <p id="boilingPoint">Alto (debido a puentes H)</p>
+                </div>
+                <div class="property-box">
+                    <h4>Solubilidad en Agua</h4>
+                    <p id="solubility">Alta (grupos pequeños)</p>
+                </div>
+                <div class="property-box">
+                    <h4>Reactividad</h4>
+                    <p id="reactivity">Media-Alta</p>
+                </div>
+                
+                <div class="examples-list">
+                    <h4>Ejemplos Comunes</h4>
+                    <ul id="examplesList">
+                        <li>Metanol (CH₃OH)</li>
+                        <li>Etanol (C₂H₅OH)</li>
+                        <li>Isopropanol ((CH₃)₂CHOH)</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="reaction-simulator" id="reacciones">
+            <h2 style="text-align: center; margin-bottom: 20px;">⚡ Simulador de Reacciones Orgánicas</h2>
+            <p style="text-align: center; margin-bottom: 20px; max-width: 800px; margin-left: auto; margin-right: auto;">
+                Observa cómo los grupos funcionales participan en reacciones químicas comunes. Selecciona un grupo funcional y una reacción para visualizarla.
+            </p>
+            
+            <div class="reaction-container">
+                <div class="reaction-visualization">
+                    <div class="reaction-molecule">
+                        <div style="font-size: 1.2rem; font-weight: bold; margin-bottom: 10px;" id="reactant1Name">Alcano</div>
+                        <canvas id="reactant1Canvas" width="120" height="80"></canvas>
+                    </div>
+                    
+                    <div class="reaction-arrow">+</div>
+                    
+                    <div class="reaction-molecule">
+                        <div style="font-size: 1.2rem; font-weight: bold; margin-bottom: 10px;" id="reactant2Name">Cl₂</div>
+                        <canvas id="reactant2Canvas" width="120" height="80"></canvas>
+                    </div>
+                    
+                    <div class="reaction-arrow">→</div>
+                    
+                    <div class="reaction-molecule">
+                        <div style="font-size: 1.2rem; font-weight: bold; margin-bottom: 10px;" id="productName">Cloruro de alquilo</div>
+                        <canvas id="productCanvas" width="120" height="80"></canvas>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 20px; text-align: center;">
+                    <h4 id="reactionName">Reacción de Halogenación</h4>
+                    <p id="reactionDescription" style="max-width: 600px; margin: 10px auto;">
+                        Sustitución de un hidrógeno por un halógeno en presencia de luz UV.
+                    </p>
+                </div>
+                
+                <div class="reaction-controls">
+                    <select id="reactionType" style="padding: 10px; border-radius: 5px; border: 1px solid #ddd;">
+                        <option value="halogenacion">Halogenación</option>
+                        <option value="oxidacion">Oxidación de Alcohol</option>
+                        <option value="esterificacion">Esterificación</option>
+                        <option value="saponificacion">Saponificación</option>
+                    </select>
+                    
+                    <button class="reaction-btn" onclick="runReaction()">Ejecutar Reacción</button>
+                    <button class="reaction-btn" onclick="resetReaction()" style="background: #666;">Reiniciar</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer class="footer" id="clases">
+        <div class="container">
+            <h3>¿Necesitas ayuda con Química Orgánica?</h3>
+            <p style="max-width: 600px; margin: 0 auto 20px;">
+                Domina la nomenclatura, reacciones y mecanismos de química orgánica con clases personalizadas. 
+                Ideal para estudiantes de química, farmacia, ingeniería y ciencias biológicas.
+            </p>
+            <a href="https://wa.link/3zyxd2" target="_blank" class="tutor-btn">
+                📱 Contactar por WhatsApp
+            </a>
+            <p style="margin-top: 30px; font-size: 0.8rem; opacity: 0.6;">
+                © 2025 Laboratorio de Química Orgánica | Material educativo para nivel universitario
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // --- Datos de los Grupos Funcionales ---
+        const functionalGroups = [
+            {
+                id: 1,
+                name: "Alcano",
+                formula: "CₙH₂ₙ₊₂",
+                category: "hidrocarburos",
+                generalFormula: "R-H",
+                nomenclature: "-ano",
+                polarity: "No polar",
+                boilingPoint: "Bajo (solo fuerzas de London)",
+                solubility: "Insoluble en agua",
+                reactivity: "Baja (solo combustión y halogenación)",
+                examples: ["Metano (CH₄)", "Etano (C₂H₆)", "Propano (C₃H₈)", "Butano (C₄H₁₀)"],
+                structure: {
+                    type: "alkane",
+                    atoms: [
+                        { type: "C", x: 50, y: 50 },
+                        { type: "C", x: 90, y: 50 },
+                        { type: "C", x: 130, y: 50 }
+                    ],
+                    bonds: [
+                        { from: 0, to: 1, type: "single" },
+                        { from: 1, to: 2, type: "single" }
+                    ]
+                }
+            },
+            {
+                id: 2,
+                name: "Alqueno",
+                formula: "CₙH₂ₙ",
+                category: "hidrocarburos",
+                generalFormula: "R-CH=CH-R'",
+                nomenclature: "-eno",
+                polarity: "Ligeramente polar",
+                boilingPoint: "Similar a alcanos",
+                solubility: "Insoluble en agua",
+                reactivity: "Media (adición electrófila)",
+                examples: ["Eteno (C₂H₄)", "Propeno (C₃H₆)", "Buteno (C₄H₈)", "Isopreno (C₅H₈)"],
+                structure: {
+                    type: "alkene",
+                    atoms: [
+                        { type: "C", x: 50, y: 50 },
+                        { type: "C", x: 90, y: 50 }
+                    ],
+                    bonds: [
+                        { from: 0, to: 1, type: "double" }
+                    ]
+                }
+            },
+            {
+                id: 3,
+                name: "Alquino",
+                formula: "CₙH₂ₙ₋₂",
+                category: "hidrocarburos",
+                generalFormula: "R-C≡C-R'",
+                nomenclature: "-ino",
+                polarity: "Ligeramente polar",
+                boilingPoint: "Similar a alcanos",
+                solubility: "Insoluble en agua",
+                reactivity: "Alta (adición electrófila)",
+                examples: ["Etino (C₂H₂)", "Propino (C₃H₄)", "Butino (C₄H₆)", "Fenilacetileno (C₈H₆)"],
+                structure: {
+                    type: "alkyne",
+                    atoms: [
+                        { type: "C", x: 50, y: 50 },
+                        { type: "C", x: 90, y: 50 }
+                    ],
+                    bonds: [
+                        { from: 0, to: 1, type: "triple" }
+                    ]
+                }
+            },
+            {
+                id: 4,
+                name: "Alcohol",
+                formula: "R-OH",
+                category: "oxigenados",
+                generalFormula: "R-OH",
+                nomenclature: "-ol",
+                polarity: "Polar",
+                boilingPoint: "Alto (puentes de hidrógeno)",
+                solubility: "Alta (grupos pequeños)",
+                reactivity: "Media (oxidación, esterificación)",
+                examples: ["Metanol (CH₃OH)", "Etanol (C₂H₅OH)", "Isopropanol (C₃H₇OH)", "Glicerol (C₃H₈O₃)"],
+                structure: {
+                    type: "alcohol",
+                    atoms: [
+                        { type: "C", x: 50, y: 50 },
+                        { type: "O", x: 90, y: 50 },
+                        { type: "H", x: 110, y: 50 }
+                    ],
+                    bonds: [
+                        { from: 0, to: 1, type: "single" },
+                        { from: 1, to: 2, type: "single" }
+                    ]
+                }
+            },
+            {
+                id: 5,
+                name: "Aldehído",
+                formula: "R-CHO",
+                category: "carbonilicos",
+                generalFormula: "R-CHO",
+                nomenclature: "-al",
+                polarity: "Polar",
+                boilingPoint: "Medio (dipolo-dipolo)",
+                solubility: "Media (hasta 4 carbonos)",
+                reactivity: "Alta (oxidación, adición nucleofílica)",
+                examples: ["Formaldehído (HCHO)", "Acetaldehído (CH₃CHO)", "Benzaldehído (C₆H₅CHO)", "Vanilina (C₈H₈O₃)"],
+                structure: {
+                    type: "aldehyde",
+                    atoms: [
+                        { type: "C", x: 50, y: 50 },
+                        { type: "O", x: 90, y: 50 }
+                    ],
+                    bonds: [
+                        { from: 0, to: 1, type: "double" }
+                    ]
+                }
+            },
+            {
+                id: 6,
+                name: "Cetona",
+                formula: "R-CO-R'",
+                category: "carbonilicos",
+                generalFormula: "R-CO-R'",
+                nomenclature: "-ona",
+                polarity: "Polar",
+                boilingPoint: "Medio (dipolo-dipolo)",
+                solubility: "Media (hasta 5 carbonos)",
+                reactivity: "Media (adición nucleofílica)",
+                examples: ["Acetona (CH₃COCH₃)", "Butanona (C₄H₈O)", "Ciclohexanona (C₆H₁₀O)", "Testosterona (C₁₉H₂₈O₂)"],
+                structure: {
+                    type: "ketone",
+                    atoms: [
+                        { type: "C", x: 50, y: 50 },
+                        { type: "C", x: 70, y: 30 },
+                        { type: "C", x: 70, y: 70 },
+                        { type: "O", x: 90, y: 50 }
+                    ],
+                    bonds: [
+                        { from: 0, to: 1, type: "single" },
+                        { from: 0, to: 2, type: "single" },
+                        { from: 0, to: 3, type: "double" }
+                    ]
+                }
+            },
+            {
+                id: 7,
+                name: "Ácido Carboxílico",
+                formula: "R-COOH",
+                category: "acidicos",
+                generalFormula: "R-COOH",
+                nomenclature: "-oico",
+                polarity: "Muy polar",
+                boilingPoint: "Muy alto (puentes H diméricos)",
+                solubility: "Alta (hasta 4 carbonos)",
+                reactivity: "Alta (neutralización, esterificación)",
+                examples: ["Ácido fórmico (HCOOH)", "Ácido acético (CH₃COOH)", "Ácido benzoico (C₆H₅COOH)", "Ácido cítrico (C₆H₈O₇)"],
+                structure: {
+                    type: "carboxylic",
+                    atoms: [
+                        { type: "C", x: 50, y: 50 },
+                        { type: "O", x: 80, y: 40 },
+                        { type: "O", x: 80, y: 60 },
+                        { type: "H", x: 100, y: 60 }
+                    ],
+                    bonds: [
+                        { from: 0, to: 1, type: "double" },
+                        { from: 0, to: 2, type: "single" },
+                        { from: 2, to: 3, type: "single" }
+                    ]
+                }
+            },
+            {
+                id: 8,
+                name: "Éster",
+                formula: "R-COO-R'",
+                category: "carbonilicos",
+                generalFormula: "R-COO-R'",
+                nomenclature: "-oato de alquilo",
+                polarity: "Polar",
+                boilingPoint: "Medio (dipolo-dipolo)",
+                solubility: "Baja en agua",
+                reactivity: "Media (hidrólisis, transesterificación)",
+                examples: ["Acetato de etilo (CH₃COOC₂H₅)", "Aspirina (C₉H₈O₄)", "Triglicéridos", "Polímeros (PET)"],
+                structure: {
+                    type: "ester",
+                    atoms: [
+                        { type: "C", x: 50, y: 50 },
+                        { type: "O", x: 70, y: 30 },
+                        { type: "O", x: 90, y: 50 },
+                        { type: "C", x: 110, y: 50 }
+                    ],
+                    bonds: [
+                        { from: 0, to: 1, type: "double" },
+                        { from: 0, to: 2, type: "single" },
+                        { from: 2, to: 3, type: "single" }
+                    ]
+                }
+            },
+            {
+                id: 9,
+                name: "Amina",
+                formula: "R-NH₂",
+                category: "nitrogenados",
+                generalFormula: "R-NH₂ (primaria)",
+                nomenclature: "-amina",
+                polarity: "Polar",
+                boilingPoint: "Medio (puentes H)",
+                solubility: "Alta (grupos pequeños)",
+                reactivity: "Media (básica, formación de sales)",
+                examples: ["Metilamina (CH₃NH₂)", "Anilina (C₆H₅NH₂)", "Adrenalina (C₉H₁₃NO₃)", "Dopamina (C₈H₁₁NO₂)"],
+                structure: {
+                    type: "amine",
+                    atoms: [
+                        { type: "C", x: 50, y: 50 },
+                        { type: "N", x: 90, y: 50 },
+                        { type: "H", x: 110, y: 40 },
+                        { type: "H", x: 110, y: 60 }
+                    ],
+                    bonds: [
+                        { from: 0, to: 1, type: "single" },
+                        { from: 1, to: 2, type: "single" },
+                        { from: 1, to: 3, type: "single" }
+                    ]
+                }
+            },
+            {
+                id: 10,
+                name: "Amida",
+                formula: "R-CONH₂",
+                category: "nitrogenados",
+                generalFormula: "R-CONH₂",
+                nomenclature: "-amida",
+                polarity: "Muy polar",
+                boilingPoint: "Alto (puentes H)",
+                solubility: "Media (grupos pequeños)",
+                reactivity: "Baja (hidrólisis ácida/básica)",
+                examples: ["Acetamida (CH₃CONH₂)", "Urea (CO(NH₂)₂)", "Proteínas (enlace peptídico)", "Nylon"],
+                structure: {
+                    type: "amide",
+                    atoms: [
+                        { type: "C", x: 50, y: 50 },
+                        { type: "O", x: 80, y: 40 },
+                        { type: "N", x: 80, y: 60 },
+                        { type: "H", x: 100, y: 50 },
+                        { type: "H", x: 100, y: 70 }
+                    ],
+                    bonds: [
+                        { from: 0, to: 1, type: "double" },
+                        { from: 0, to: 2, type: "single" },
+                        { from: 2, to: 3, type: "single" },
+                        { from: 2, to: 4, type: "single" }
+                    ]
+                }
+            },
+            {
+                id: 11,
+                name: "Éter",
+                formula: "R-O-R'",
+                category: "oxigenados",
+                generalFormula: "R-O-R'",
+                nomenclature: "éter (alcoxi-alcano)",
+                polarity: "Ligeramente polar",
+                boilingPoint: "Bajo (no tiene puentes H)",
+                solubility: "Baja en agua",
+                reactivity: "Baja (síntesis de Williamson)",
+                examples: ["Éter dietílico (C₂H₅OC₂H₅)", "Anetol (C₁₀H₁₂O)", "Dioxano (C₄H₈O₂)", "THF (C₄H₈O)"],
+                structure: {
+                    type: "ether",
+                    atoms: [
+                        { type: "C", x: 30, y: 50 },
+                        { type: "O", x: 70, y: 50 },
+                        { type: "C", x: 110, y: 50 }
+                    ],
+                    bonds: [
+                        { from: 0, to: 1, type: "single" },
+                        { from: 1, to: 2, type: "single" }
+                    ]
+                }
+            },
+            {
+                id: 12,
+                name: "Haluro de Alquilo",
+                formula: "R-X",
+                category: "hidrocarburos",
+                generalFormula: "R-X (X = F, Cl, Br, I)",
+                nomenclature: "halo-alcano",
+                polarity: "Polar",
+                boilingPoint: "Medio (dipolo-dipolo)",
+                solubility: "Insoluble en agua",
+                reactivity: "Alta (sustitución nucleofílica)",
+                examples: ["Clorometano (CH₃Cl)", "Cloroformo (CHCl₃)", "Freones", "Teflón (politetrafluoroetileno)"],
+                structure: {
+                    type: "alkyl-halide",
+                    atoms: [
+                        { type: "C", x: 50, y: 50 },
+                        { type: "Cl", x: 90, y: 50 }
+                    ],
+                    bonds: [
+                        { from: 0, to: 1, type: "single" }
+                    ]
+                }
+            }
+        ];
+
+        // Variables globales
+        let selectedGroup = functionalGroups[3];
+        let currentCategory = 'todos';
+        let currentReaction = 'halogenacion';
+
+        // --- Inicialización ---
+        document.addEventListener('DOMContentLoaded', function() {
+            generateGroupGallery();
+            drawLargeMolecule();
+            setupReaction();
+            setupEventListeners();
+            
+            // Mostrar mensaje de bienvenida
+            setTimeout(() => {
+                console.log("✅ Química Orgánica Interactiva cargada correctamente");
+            }, 500);
+        });
+
+        // --- Generar Galería ---
+        function generateGroupGallery() {
+            const galleryGrid = document.getElementById('functionalGroupsGrid');
+            galleryGrid.innerHTML = '';
+            
+            let filteredGroups = functionalGroups;
+            if (currentCategory !== 'todos') {
+                filteredGroups = functionalGroups.filter(group => group.category === currentCategory);
+            }
+            
+            filteredGroups.forEach(group => {
+                const card = document.createElement('div');
+                card.className = 'functional-group-card';
+                if (group.id === selectedGroup.id) {
+                    card.classList.add('active');
+                }
+                
+                card.setAttribute('data-id', group.id);
+                card.innerHTML = `
+                    <div class="group-name">${group.name}</div>
+                    <div class="group-formula">${group.formula}</div>
+                    <div class="structure-container">
+                        <canvas class="molecule-canvas" id="canvas-${group.id}" width="160" height="100"></canvas>
+                    </div>
+                    <div class="group-category" style="background: ${getCategoryColor(group.category)}; color: white;">
+                        ${getCategoryName(group.category)}
+                    </div>
+                `;
+                
+                card.addEventListener('click', () => selectGroup(group.id));
+                galleryGrid.appendChild(card);
+                
+                drawSmallMolecule(group.id, group.structure);
+            });
+        }
+
+        // --- Dibujar Molécula Pequeña ---
+        function drawSmallMolecule(groupId, structure) {
+            const canvas = document.getElementById(`canvas-${groupId}`);
+            if (!canvas) return;
+            
+            const ctx = canvas.getContext('2d');
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            // Dibujar enlaces
+            ctx.lineWidth = 2;
+            structure.bonds.forEach(bond => {
+                const atom1 = structure.atoms[bond.from];
+                const atom2 = structure.atoms[bond.to];
+                
+                const x1 = atom1.x * 1.2;
+                const y1 = atom1.y * 0.8;
+                const x2 = atom2.x * 1.2;
+                const y2 = atom2.y * 0.8;
+                
+                ctx.beginPath();
+                ctx.moveTo(x1, y1);
+                ctx.lineTo(x2, y2);
+                ctx.strokeStyle = '#666';
+                ctx.stroke();
+                
+                if (bond.type === 'double') {
+                    ctx.beginPath();
+                    ctx.moveTo(x1, y1 - 3);
+                    ctx.lineTo(x2, y2 - 3);
+                    ctx.stroke();
+                } else if (bond.type === 'triple') {
+                    ctx.beginPath();
+                    ctx.moveTo(x1, y1 - 4);
+                    ctx.lineTo(x2, y2 - 4);
+                    ctx.stroke();
+                    ctx.beginPath();
+                    ctx.moveTo(x1, y1 + 4);
+                    ctx.lineTo(x2, y2 + 4);
+                    ctx.stroke();
+                }
+            });
+            
+            // Dibujar átomos
+            structure.atoms.forEach(atom => {
+                const x = atom.x * 1.2;
+                const y = atom.y * 0.8;
+                
+                let color, radius;
+                switch(atom.type) {
+                    case 'C': color = '#333333'; radius = 8; break;
+                    case 'O': color = '#e53935'; radius = 7; break;
+                    case 'N': color = '#1e88e5'; radius = 7; break;
+                    case 'H': color = '#888888'; radius = 5; break;
+                    case 'Cl': color = '#8e24aa'; radius = 8; break;
+                    default: color = '#666'; radius = 6;
+                }
+                
+                ctx.beginPath();
+                ctx.arc(x, y, radius, 0, Math.PI * 2);
+                ctx.fillStyle = color;
+                ctx.fill();
+                
+                ctx.strokeStyle = 'white';
+                ctx.lineWidth = 1;
+                ctx.stroke();
+                
+                if (atom.type !== 'H') {
+                    ctx.fillStyle = 'white';
+                    ctx.font = 'bold 10px Arial';
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText(atom.type, x, y);
+                }
+            });
+        }
+
+        // --- Dibujar Molécula Grande ---
+        function drawLargeMolecule() {
+            const canvas = document.getElementById('largeMoleculeCanvas');
+            if (!canvas) return;
+            
+            const ctx = canvas.getContext('2d');
+            canvas.width = 300;
+            canvas.height = 200;
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            const structure = selectedGroup.structure;
+            const centerX = canvas.width / 2;
+            const centerY = canvas.height / 2;
+            
+            let avgX = 0, avgY = 0;
+            structure.atoms.forEach(atom => {
+                avgX += atom.x;
+                avgY += atom.y;
+            });
+            avgX /= structure.atoms.length;
+            avgY /= structure.atoms.length;
+            
+            const scale = 1.5;
+            const offsetX = centerX - avgX * scale;
+            const offsetY = centerY - avgY * scale;
+            
+            // Enlaces
+            ctx.lineWidth = 3;
+            structure.bonds.forEach(bond => {
+                const atom1 = structure.atoms[bond.from];
+                const atom2 = structure.atoms[bond.to];
+                
+                const x1 = atom1.x * scale + offsetX;
+                const y1 = atom1.y * scale + offsetY;
+                const x2 = atom2.x * scale + offsetX;
+                const y2 = atom2.y * scale + offsetY;
+                
+                ctx.beginPath();
+                ctx.moveTo(x1, y1);
+                ctx.lineTo(x2, y2);
+                ctx.strokeStyle = '#666';
+                ctx.stroke();
+                
+                if (bond.type === 'double') {
+                    ctx.beginPath();
+                    ctx.moveTo(x1, y1 - 4);
+                    ctx.lineTo(x2, y2 - 4);
+                    ctx.stroke();
+                } else if (bond.type === 'triple') {
+                    ctx.beginPath();
+                    ctx.moveTo(x1, y1 - 6);
+                    ctx.lineTo(x2, y2 - 6);
+                    ctx.stroke();
+                    ctx.beginPath();
+                    ctx.moveTo(x1, y1 + 6);
+                    ctx.lineTo(x2, y2 + 6);
+                    ctx.stroke();
+                }
+            });
+            
+            // Átomos
+            structure.atoms.forEach(atom => {
+                const x = atom.x * scale + offsetX;
+                const y = atom.y * scale + offsetY;
+                
+                let color, radius, label;
+                switch(atom.type) {
+                    case 'C': color = '#333333'; radius = 12; label = 'C'; break;
+                    case 'O': color = '#e53935'; radius = 11; label = 'O'; break;
+                    case 'N': color = '#1e88e5'; radius = 11; label = 'N'; break;
+                    case 'H': color = '#888888'; radius = 8; label = 'H'; break;
+                    case 'Cl': color = '#8e24aa'; radius = 12; label = 'Cl'; break;
+                    default: color = '#666'; radius = 10; label = atom.type;
+                }
+                
+                ctx.beginPath();
+                ctx.arc(x, y, radius, 0, Math.PI * 2);
+                ctx.fillStyle = color;
+                ctx.fill();
+                
+                ctx.strokeStyle = 'white';
+                ctx.lineWidth = 2;
+                ctx.stroke();
+                
+                ctx.fillStyle = 'white';
+                ctx.font = 'bold 12px Arial';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(label, x, y);
+            });
+        }
+
+        // --- Seleccionar Grupo ---
+        function selectGroup(groupId) {
+            selectedGroup = functionalGroups.find(g => g.id === groupId);
+            updateGroupInfo();
+            drawLargeMolecule();
+            generateGroupGallery();
+            
+            // Scroll suave a la información
+            document.getElementById('informacion').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // --- Actualizar Información ---
+        function updateGroupInfo() {
+            document.getElementById('groupTitle').textContent = selectedGroup.name;
+            document.getElementById('generalFormula').textContent = selectedGroup.generalFormula;
+            document.getElementById('nomenclature').textContent = selectedGroup.nomenclature;
+            document.getElementById('polarity').textContent = selectedGroup.polarity;
+            document.getElementById('boilingPoint').textContent = selectedGroup.boilingPoint;
+            document.getElementById('solubility').textContent = selectedGroup.solubility;
+            document.getElementById('reactivity').textContent = selectedGroup.reactivity;
+            
+            const examplesList = document.getElementById('examplesList');
+            examplesList.innerHTML = '';
+            selectedGroup.examples.forEach(example => {
+                const li = document.createElement('li');
+                li.textContent = example;
+                examplesList.appendChild(li);
+            });
+        }
+
+        // --- Configurar Categoría ---
+        function setCategory(category) {
+            currentCategory = category;
+            
+            // Actualizar botones
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Encontrar el botón clickeado y activarlo
+            event.currentTarget.classList.add('active');
+            
+            generateGroupGallery();
+        }
+
+        // --- Funciones Auxiliares ---
+        function getCategoryName(category) {
+            const names = {
+                'hidrocarburos': 'Hidrocarburos',
+                'oxigenados': 'Oxigenados',
+                'nitrogenados': 'Nitrogenados',
+                'carbonilicos': 'Carbonílicos',
+                'acidicos': 'Ácidos'
+            };
+            return names[category] || category;
+        }
+
+        function getCategoryColor(category) {
+            const colors = {
+                'hidrocarburos': '#333',
+                'oxigenados': '#e53935',
+                'nitrogenados': '#1e88e5',
+                'carbonilicos': '#8e24aa',
+                'acidicos': '#f9a825'
+            };
+            return colors[category] || '#666';
+        }
+
+        // --- Simulador de Reacciones ---
+        function setupReaction() {
+            updateReaction();
+        }
+
+        function updateReaction() {
+            const reactionType = document.getElementById('reactionType').value;
+            currentReaction = reactionType;
+            
+            switch(reactionType) {
+                case 'halogenacion':
+                    document.getElementById('reactionName').textContent = 'Halogenación Radicalaria';
+                    document.getElementById('reactionDescription').textContent = 'Sustitución de un hidrógeno por un halógeno en presencia de luz UV. Reacción típica de alcanos.';
+                    document.getElementById('reactant1Name').textContent = 'Metano';
+                    document.getElementById('reactant2Name').textContent = 'Cl₂';
+                    document.getElementById('productName').textContent = 'Clorometano';
+                    drawReactionMolecule('reactant1Canvas', 'alkane');
+                    drawReactionMolecule('reactant2Canvas', 'cl2');
+                    drawReactionMolecule('productCanvas', 'alkyl-chloride');
+                    break;
+                    
+                case 'oxidacion':
+                    document.getElementById('reactionName').textContent = 'Oxidación de Alcohol Primario';
+                    document.getElementById('reactionDescription').textContent = 'Oxidación de alcohol primario a aldehído usando un agente oxidante suave como PCC.';
+                    document.getElementById('reactant1Name').textContent = 'Etanol';
+                    document.getElementById('reactant2Name').textContent = 'PCC';
+                    document.getElementById('productName').textContent = 'Acetaldehído';
+                    drawReactionMolecule('reactant1Canvas', 'alcohol');
+                    drawReactionMolecule('reactant2Canvas', 'oxidant');
+                    drawReactionMolecule('productCanvas', 'aldehyde');
+                    break;
+                    
+                case 'esterificacion':
+                    document.getElementById('reactionName').textContent = 'Esterificación de Fischer';
+                    document.getElementById('reactionDescription').textContent = 'Reacción de ácido carboxílico con alcohol para formar éster, catalizada por ácido.';
+                    document.getElementById('reactant1Name').textContent = 'Ácido acético';
+                    document.getElementById('reactant2Name').textContent = 'Etanol';
+                    document.getElementById('productName').textContent = 'Acetato de etilo';
+                    drawReactionMolecule('reactant1Canvas', 'carboxylic');
+                    drawReactionMolecule('reactant2Canvas', 'alcohol');
+                    drawReactionMolecule('productCanvas', 'ester');
+                    break;
+                    
+                case 'saponificacion':
+                    document.getElementById('reactionName').textContent = 'Saponificación';
+                    document.getElementById('reactionDescription').textContent = 'Hidrólisis básica de éster para formar alcohol y sal de ácido carboxílico.';
+                    document.getElementById('reactant1Name').textContent = 'Triglicérido';
+                    document.getElementById('reactant2Name').textContent = 'NaOH';
+                    document.getElementById('productName').textContent = 'Jabón + Glicerol';
+                    drawReactionMolecule('reactant1Canvas', 'ester');
+                    drawReactionMolecule('reactant2Canvas', 'base');
+                    drawReactionMolecule('productCanvas', 'soap');
+                    break;
+            }
+        }
+
+        function drawReactionMolecule(canvasId, type) {
+            const canvas = document.getElementById(canvasId);
+            if (!canvas) return;
+            
+            const ctx = canvas.getContext('2d');
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            switch(type) {
+                case 'alkane':
+                    ctx.beginPath();
+                    ctx.arc(60, 40, 15, 0, Math.PI * 2);
+                    ctx.fillStyle = '#333333';
+                    ctx.fill();
+                    ctx.fillStyle = 'white';
+                    ctx.font = 'bold 12px Arial';
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText('C', 60, 40);
+                    break;
+                    
+                case 'cl2':
+                    ctx.beginPath();
+                    ctx.arc(40, 40, 10, 0, Math.PI * 2);
+                    ctx.fillStyle = '#8e24aa';
+                    ctx.fill();
+                    ctx.fillStyle = 'white';
+                    ctx.font = 'bold 10px Arial';
+                    ctx.fillText('Cl', 40, 40);
+                    
+                    ctx.beginPath();
+                    ctx.arc(80, 40, 10, 0, Math.PI * 2);
+                    ctx.fillStyle = '#8e24aa';
+                    ctx.fill();
+                    ctx.fillStyle = 'white';
+                    ctx.fillText('Cl', 80, 40);
+                    
+                    ctx.beginPath();
+                    ctx.moveTo(50, 40);
+                    ctx.lineTo(70, 40);
+                    ctx.strokeStyle = '#666';
+                    ctx.lineWidth = 2;
+                    ctx.stroke();
+                    break;
+                    
+                case 'alkyl-chloride':
+                    ctx.beginPath();
+                    ctx.arc(60, 40, 12, 0, Math.PI * 2);
+                    ctx.fillStyle = '#333333';
+                    ctx.fill();
+                    ctx.fillStyle = 'white';
+                    ctx.font = 'bold 12px Arial';
+                    ctx.fillText('C', 60, 40);
+                    
+                    ctx.beginPath();
+                    ctx.arc(90, 40, 10, 0, Math.PI * 2);
+                    ctx.fillStyle = '#8e24aa';
+                    ctx.fill();
+                    ctx.fillStyle = 'white';
+                    ctx.font = 'bold 10px Arial';
+                    ctx.fillText('Cl', 90, 40);
+                    
+                    ctx.beginPath();
+                    ctx.moveTo(72, 40);
+                    ctx.lineTo(80, 40);
+                    ctx.strokeStyle = '#666';
+                    ctx.lineWidth = 2;
+                    ctx.stroke();
+                    break;
+                    
+                default:
+                    ctx.fillStyle = '#666';
+                    ctx.font = 'bold 14px Arial';
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText('Molécula', 60, 40);
+            }
+        }
+
+        function runReaction() {
+            const reactionContainer = document.querySelector('.reaction-container');
+            const arrow = document.querySelector('.reaction-arrow');
+            
+            // Animación
+            reactionContainer.style.transition = 'all 0.5s';
+            reactionContainer.style.transform = 'scale(1.05)';
+            arrow.style.transform = 'rotate(180deg)';
+            arrow.style.transition = 'transform 1s';
+            arrow.style.color = '#d32f2f';
+            
+            setTimeout(() => {
+                reactionContainer.style.transform = 'scale(1)';
+                arrow.style.transform = 'rotate(0deg)';
+                arrow.style.color = '#388e3c';
+                
+                // Mostrar mensaje
+                alert('¡Reacción completada! Se han formado nuevos enlaces químicos.');
+            }, 1000);
+        }
+
+        function resetReaction() {
+            updateReaction();
+        }
+
+        // --- Menu Móvil ---
+        function toggleMenu() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+        }
+
+        // --- Configurar Event Listeners ---
+        function setupEventListeners() {
+            // Selector de reacción
+            document.getElementById('reactionType').addEventListener('change', updateReaction);
+            
+            // Smooth scroll para navegación
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    if(this.getAttribute('href') === '#') return;
+                    
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    
+                    if(targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                        
+                        // Cerrar menú móvil si está abierto
+                        if (window.innerWidth <= 768) {
+                            document.getElementById('navLinks').style.display = 'none';
+                        }
+                    }
+                });
+            });
+            
+            // Ajustar menú en resize
+            window.addEventListener('resize', function() {
+                if (window.innerWidth > 768) {
+                    document.getElementById('navLinks').style.display = 'flex';
+                } else {
+                    document.getElementById('navLinks').style.display = 'none';
+                }
+            });
+            
+            // Inicializar menú móvil
+            if (window.innerWidth <= 768) {
+                document.getElementById('navLinks').style.display = 'none';
+            }
+        }
+    </script>
+
+  <script defer src="/assets/site-shell.js"></script>
+</body>
+</html>

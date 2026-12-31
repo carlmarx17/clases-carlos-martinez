@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teorema de Pitágoras | Aprende Matemáticas</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            /* Paleta Refinada */
+            --color-principal: #ff6b35;
+            --color-principal-dark: #e85d2a;
+            --color-secundario: #ff9e1f;
+            --color-acento: #00b4d8;
+            
+            /* Colores Didácticos */
+            --color-cateto-a: #e63946;
+            --color-cateto-b: #1d3557;
+            --color-hipotenusa: #2a9d8f;
+            
+            /* UI */
+            --color-fondo: #f0f4f8;
+            --color-texto: #2d3436;
+            --color-blanco: #ffffff;
+            --color-borde: #dfe6e9;
+            
+            --gradiente-principal: linear-gradient(135deg, var(--color-principal), #ff8f5a);
+            --sombra-suave: 0 10px 30px rgba(0,0,0, 0.08);
+            --sombra-hover: 0 20px 40px rgba(255, 107, 53, 0.2);
+            --radio-borde: 24px;
+            --transicion: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .modo-oscuro {
+            --color-fondo: #0f172a;
+            --color-texto: #e2e8f0;
+            --color-blanco: #1e293b;
+            --color-borde: #334155;
+            --color-cateto-b: #60a5fa; /* Azul más claro para modo oscuro */
+            --sombra-suave: 0 10px 30px rgba(0,0,0, 0.4);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: var(--color-fondo);
+            /* Patrón de cuadrícula sutil */
+            background-image: radial-gradient(var(--color-borde) 1px, transparent 1px);
+            background-size: 20px 20px;
+            color: var(--color-texto);
+            line-height: 1.6;
+            transition: background-color 0.4s ease, color 0.4s ease;
+        }
+
+        h1, h2, h3, .btn-nav, .logo {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        .contenedor { 
+            max-width: 1100px; 
+            margin: 0 auto; 
+            padding: 0 20px;
+        }
+
+        /* --- Navbar --- */
+        .navbar {
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 15px 30px;
+            border-radius: 50px;
+            margin: 20px auto 40px;
+            box-shadow: var(--sombra-suave);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky; 
+            top: 20px; 
+            z-index: 1000;
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+        
+        .modo-oscuro .navbar {
+            background-color: rgba(30, 41, 59, 0.9);
+            border-color: rgba(255,255,255,0.1);
+        }
+
+        .logo {
+            font-size: 1.5rem; 
+            font-weight: 700; 
+            color: var(--color-principal); 
+            text-decoration: none;
+            display: flex; 
+            align-items: center; 
+            gap: 10px;
+        }
+
+        .logo-img { font-size: 1.8rem; animation: flotar 3s ease-in-out infinite; }
+
+        .botones-nav { display: flex; gap: 10px; }
+
+        .btn-nav {
+            background: transparent;
+            border: 2px solid transparent;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            color: var(--color-texto);
+            cursor: pointer;
+            transition: var(--transicion);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .btn-nav:hover {
+            background: rgba(255, 107, 53, 0.1);
+            color: var(--color-principal);
+        }
+        
+        .btn-nav.activo {
+            background: var(--color-principal);
+            color: white;
+        }
+
+        /* --- Hero --- */
+        .hero {
+            background: var(--gradiente-principal);
+            color: white;
+            padding: 60px 40px;
+            border-radius: var(--radio-borde);
+            text-align: center;
+            margin-bottom: 50px;
+            box-shadow: var(--sombra-suave);
+            position: relative; 
+            overflow: hidden;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .hero h1 { font-size: clamp(2rem, 5vw, 3.5rem); margin-bottom: 15px; }
+        .hero p { font-size: 1.2rem; opacity: 0.95; max-width: 700px; margin: 0 auto; }
+
+        /* --- Grid Tarjetas --- */
+        .grid-3 { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
+            gap: 25px; 
+            margin-bottom: 50px; 
+        }
+        
+        .tarjeta {
+            background: var(--color-blanco); 
+            padding: 25px; 
+            border-radius: var(--radio-borde);
+            box-shadow: var(--sombra-suave); 
+            transition: var(--transicion); 
+            text-align: center; 
+            cursor: pointer;
+            border: 1px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .modo-oscuro .tarjeta { border-color: var(--color-borde); }
+
+        .tarjeta:hover { 
+            transform: translateY(-8px); 
+            box-shadow: var(--sombra-hover);
+        }
+        
+        .tarjeta.roja:hover { border-color: var(--color-cateto-a); }
+        .tarjeta.azul:hover { border-color: var(--color-cateto-b); }
+        .tarjeta.verde:hover { border-color: var(--color-hipotenusa); }
+        
+        .emoji-grande { font-size: 3rem; margin-bottom: 15px; display: block; }
+
+        .badge {
+            position: absolute;
+            top: 15px; right: 15px;
+            background: var(--color-fondo);
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 800;
+        }
+
+        /* --- Visualizador Interactivo --- */
+        .visualizador-container {
+            background: var(--color-blanco); 
+            border-radius: var(--radio-borde);
+            padding: 40px; 
+            margin: 50px 0; 
+            box-shadow: var(--sombra-suave); 
+            border: 2px solid var(--color-borde);
+        }
+        
+        .panel-control {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .canvas-wrapper {
+            flex: 1;
+            min-width: 300px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: var(--color-fondo);
+            border-radius: 20px;
+            padding: 20px;
+            position: relative;
+        }
+
+        canvas {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .controles {
+            flex: 0 0 300px;
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .control-group {
+            background: var(--color-fondo);
+            padding: 20px;
+            border-radius: 16px;
+            transition: transform 0.2s;
+        }
+        
+        .control-group:hover { transform: scale(1.02); }
+
+        .control-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .label-cateto { font-weight: 700; font-size: 1.1rem; }
+        
+        .input-display {
+            background: var(--color-blanco);
+            border: 2px solid transparent;
+            width: 60px;
+            text-align: center;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: var(--color-texto);
+            padding: 5px;
+        }
+
+        /* Sliders Personalizados */
+        input[type=range] {
+            width: 100%;
+            -webkit-appearance: none;
+            background: transparent;
+        }
+
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 20px;
+            width: 20px;
+            border-radius: 50%;
+            background: var(--color-texto);
+            cursor: pointer;
+            margin-top: -8px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+        }
+
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 6px;
+            cursor: pointer;
+            background: #d1d8dd;
+            border-radius: 10px;
+        }
+
+        /* Colores específicos para sliders */
+        .slider-a::-webkit-slider-thumb { background: var(--color-cateto-a); }
+        .slider-a::-webkit-slider-runnable-track { background: rgba(230, 57, 70, 0.2); }
+        
+        .slider-b::-webkit-slider-thumb { background: var(--color-cateto-b); }
+        .slider-b::-webkit-slider-runnable-track { background: rgba(29, 53, 87, 0.2); }
+
+        .modo-oscuro .slider-b::-webkit-slider-runnable-track { background: rgba(96, 165, 250, 0.3); }
+
+
+        .resultado-box {
+            text-align: center;
+            margin-top: 20px;
+            padding: 20px;
+            background: linear-gradient(135deg, rgba(42, 157, 143, 0.1), rgba(42, 157, 143, 0.2));
+            border-radius: 16px;
+            border: 1px solid var(--color-hipotenusa);
+        }
+
+        /* --- Sección Teoría --- */
+        .seccion {
+            background: var(--color-blanco);
+            padding: 40px;
+            border-radius: var(--radio-borde);
+            margin: 40px 0;
+            box-shadow: var(--sombra-suave);
+        }
+
+        .formula-grande {
+            background: var(--color-fondo);
+            padding: 30px;
+            border-radius: 16px;
+            text-align: center;
+            margin: 30px 0;
+            border-left: 6px solid var(--color-principal);
+        }
+
+        .formula-texto {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 800;
+            font-family: 'Fredoka', monospace;
+            letter-spacing: 2px;
+        }
+
+        .formula-texto span:nth-child(1) { color: var(--color-cateto-a); }
+        .formula-texto span:nth-child(2) { color: var(--color-cateto-b); }
+        .formula-texto span:nth-child(3) { color: var(--color-hipotenusa); }
+
+        .ejemplo {
+            background: rgba(0, 180, 216, 0.1);
+            padding: 25px;
+            border-radius: 15px;
+            border-left: 5px solid var(--color-acento);
+        }
+
+        .lista-pasos {
+            list-style: none;
+            counter-reset: paso-counter;
+        }
+
+        .lista-pasos li {
+            position: relative;
+            padding-left: 50px;
+            margin-bottom: 15px;
+        }
+
+        .lista-pasos li::before {
+            counter-increment: paso-counter;
+            content: counter(paso-counter);
+            position: absolute;
+            left: 0; top: 0;
+            width: 35px; height: 35px;
+            background: var(--color-principal);
+            color: white;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: bold;
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        /* --- Footer --- */
+        .footer {
+            background: var(--color-blanco);
+            padding: 50px 0 30px;
+            margin-top: 60px;
+            text-align: center;
+            border-top: 1px solid var(--color-borde);
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+
+        .btn-contacto {
+            text-decoration: none;
+            padding: 12px 24px;
+            border-radius: 30px;
+            color: white;
+            font-weight: bold;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: transform 0.2s;
+        }
+        
+        .btn-contacto:hover { transform: translateY(-3px); }
+        .btn-email { background: linear-gradient(135deg, #FF6B6B, #EE5253); }
+        .btn-wa { background: linear-gradient(135deg, #1DD1A1, #10AC84); }
+
+        /* Animaciones */
+        @keyframes flotar { 
+            0%, 100% { transform: translateY(0); } 
+            50% { transform: translateY(-5px); } 
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animar { animation: fadeIn 0.6s ease-out forwards; opacity: 0; }
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.2s; }
+        .delay-3 { animation-delay: 0.3s; }
+
+        /* Responsive Canvas Adjustments */
+        @media (max-width: 768px) {
+            .navbar { padding: 10px 20px; flex-direction: column; gap: 15px; }
+            .hero { padding: 40px 20px; }
+            .panel-control { flex-direction: column; align-items: center; }
+            .canvas-wrapper, .controles { width: 100%; flex: auto; }
+        }
+    </style>
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/assets/site-shell.css">
+  <meta name="site-route" content="/guias-estudio/matematicas-segundaria/geometria/pitagoras">
+  <meta name="site-category" content="Matemáticas">
+  <meta name="site-label" content="Pitagoras">
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="#" class="logo">
+            <span class="logo-img">📐</span>
+            <span>Teorema de Pitágoras</span>
+        </a>
+        <div class="botones-nav">
+            <button class="btn-nav" onclick="scrollToSection('teoria')">
+                <i class="fas fa-book"></i> Teoría
+            </button>
+            <button class="btn-nav" onclick="scrollToSection('interactivo')">
+                <i class="fas fa-flask"></i> Laboratorio
+            </button>
+            <button class="btn-nav" id="botonModo">
+                <i class="fas fa-moon"></i>
+            </button>
+        </div>
+    </nav>
+
+    <div class="contenedor">
+        
+        <header class="hero animar">
+            <h1>📐 Teorema de Pitágoras</h1>
+            <p>Descubre la relación mágica entre los lados de un triángulo rectángulo. Interactúa, aprende y visualiza.</p>
+        </header>
+
+        <!-- Conceptos Fundamentales (Cards) -->
+        <div class="grid-3">
+            <div class="tarjeta roja animar delay-1" onclick="explicar('cateto')">
+                <span class="badge">Catetos</span>
+                <span class="emoji-grande">📏</span>
+                <h3 style="color: var(--color-cateto-a);">Lado A y B</h3>
+                <p>Son los lados que forman el ángulo recto de 90°. ¡Los protagonistas de la suma!</p>
+            </div>
+            <div class="tarjeta azul animar delay-2" onclick="explicar('hipotenusa')">
+                <span class="badge">Mayor</span>
+                <span class="emoji-grande">🧗</span>
+                <h3 style="color: var(--color-cateto-b);">Hipotenusa (c)</h3>
+                <p>El lado más largo, opuesto al ángulo recto. Es como un tobogán que une los catetos.</p>
+            </div>
+            <div class="tarjeta verde animar delay-3" onclick="explicar('recto')">
+                <span class="badge">90°</span>
+                <span class="emoji-grande">📐</span>
+                <h3 style="color: var(--color-hipotenusa);">Ángulo Recto</h3>
+                <p>Es la esquina perfecta. Sin este ángulo de 90 grados, la magia no funciona.</p>
+            </div>
+        </div>
+
+        <!-- Visualizador Interactivo -->
+        <div id="interactivo" class="visualizador-container animar">
+            <div style="text-align: center; margin-bottom: 30px;">
+                <h2 style="color: var(--color-principal);">🎨 Laboratorio Interactivo</h2>
+                <p style="opacity: 0.7;">Modifica los valores y observa cómo cambia el triángulo en tiempo real.</p>
+            </div>
+
+            <div class="panel-control">
+                <div class="canvas-wrapper">
+                    <canvas id="canvasTriangulo"></canvas>
+                </div>
+
+                <div class="controles">
+                    <!-- Control Cateto A -->
+                    <div class="control-group">
+                        <div class="control-header">
+                            <label class="label-cateto" style="color: var(--color-cateto-a);">Cateto a (Base)</label>
+                            <input type="number" id="input-a" class="input-display" value="3" min="1" max="15" readonly>
+                        </div>
+                        <input type="range" id="slider-a" class="slider-a" min="1" max="15" value="3" step="1">
+                    </div>
+
+                    <!-- Control Cateto B -->
+                    <div class="control-group">
+                        <div class="control-header">
+                            <label class="label-cateto" style="color: var(--color-cateto-b);">Cateto b (Altura)</label>
+                            <input type="number" id="input-b" class="input-display" value="4" min="1" max="15" readonly>
+                        </div>
+                        <input type="range" id="slider-b" class="slider-b" min="1" max="15" value="4" step="1">
+                    </div>
+
+                    <!-- Resultado -->
+                    <div class="resultado-box">
+                        <div style="font-size: 0.9rem; margin-bottom: 5px; color: var(--color-texto);">Hipotenusa calculada:</div>
+                        <div style="font-size: 2rem; font-weight: 800; color: var(--color-hipotenusa);">
+                            c = <span id="resultado-c">5.00</span>
+                        </div>
+                        <div style="font-size: 0.85rem; opacity: 0.7; margin-top: 5px;">
+                            √(a² + b²)
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sección Teórica -->
+        <section id="teoria" class="seccion animar">
+            <h2 style="color: var(--color-principal); margin-bottom: 20px;">📖 Explicación Paso a Paso</h2>
+            
+            <p>El <strong>Teorema de Pitágoras</strong> establece que en todo triángulo rectángulo:</p>
+
+            <div class="formula-grande">
+                <div class="formula-texto">
+                    <span>a²</span> + <span>b²</span> = <span>c²</span>
+                </div>
+                <p style="margin-top: 15px; font-weight: 600;">La suma de los cuadrados de los catetos es igual al cuadrado de la hipotenusa.</p>
+            </div>
+
+            <h3>¿Cómo resolverlo?</h3>
+            <ol class="lista-pasos" style="margin-top: 20px;">
+                <li>Identifica los catetos (<strong>a</strong> y <strong>b</strong>) y la hipotenusa (<strong>c</strong>).</li>
+                <li>Eleva al cuadrado el valor de cada cateto (multiplícalo por sí mismo).</li>
+                <li>Suma esos dos resultados.</li>
+                <li>Calcula la raíz cuadrada de esa suma para obtener la longitud de la hipotenusa.</li>
+            </ol>
+
+            <div class="ejemplo">
+                <h4 style="color: var(--color-acento); margin-bottom: 10px;">Ejemplo Práctico:</h4>
+                <p>Si a = 3 y b = 4:</p>
+                <p><strong>3² + 4² = c²</strong> &rarr; 9 + 16 = 25</p>
+                <p>La raíz cuadrada de 25 es <strong>5</strong>. ¡La hipotenusa mide 5!</p>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="contenedor">
+                <h3 style="color: var(--color-principal);">📞 Contacto & Soporte</h3>
+                <p style="margin: 10px 0;">¿Dudas sobre geometría? Estamos para ayudarte.</p>
+                
+                <div class="contact-links">
+                    <a href="mailto:carlossibaja644@gmail.com" class="btn-contacto btn-email">
+                        <i class="fas fa-envelope"></i> Enviar Email
+                    </a>
+                    <a href="https://wa.me/573103106954" class="btn-contacto btn-wa" target="_blank">
+                        <i class="fab fa-whatsapp"></i> WhatsApp
+                    </a>
+                </div>
+
+                <div style="margin-top: 30px; font-size: 0.9rem; opacity: 0.6;">
+                    <p>© 2024 Teorema de Pitágoras | Matemáticas Interactivas</p>
+                    <p>Diseñado para estudiantes curiosos.</p>
+                </div>
+            </div>
+        </footer>
+
+    </div>
+
+    <script>
+        // --- LOGICA DEL MODO OSCURO ---
+        const btnModo = document.getElementById('botonModo');
+        const iconModo = btnModo.querySelector('i');
+        
+        btnModo.addEventListener('click', () => {
+            document.body.classList.toggle('modo-oscuro');
+            if(document.body.classList.contains('modo-oscuro')){
+                iconModo.className = 'fas fa-sun';
+            } else {
+                iconModo.className = 'fas fa-moon';
+            }
+            dibujar(); // Redibujar para actualizar colores del canvas
+        });
+
+        // --- NAVEGACIÓN SUAVE ---
+        function scrollToSection(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function explicar(tipo) {
+            const textos = {
+                cateto: "Los CATETOS son los lados que forman la 'L' del triángulo (el ángulo recto). En la fórmula son 'a' y 'b'.",
+                hipotenusa: "La HIPOTENUSA siempre es el lado inclinado opuesto al ángulo recto. ¡Es el camino más largo!",
+                recto: "El ÁNGULO RECTO mide exactamente 90°. Se representa con un cuadradito en la esquina."
+            };
+            // Usamos un alert simple pero se podría mejorar con un modal
+            alert(textos[tipo]);
+        }
+
+        // --- LOGICA DEL CANVAS ---
+        const canvas = document.getElementById('canvasTriangulo');
+        const ctx = canvas.getContext('2d');
+        
+        // Elementos DOM
+        const sliderA = document.getElementById('slider-a');
+        const sliderB = document.getElementById('slider-b');
+        const inputA = document.getElementById('input-a');
+        const inputB = document.getElementById('input-b');
+        const resultC = document.getElementById('resultado-c');
+
+        // Sincronizar Sliders e Inputs
+        function actualizarValores(source) {
+            if(source === 'slider') {
+                inputA.value = sliderA.value;
+                inputB.value = sliderB.value;
+            }
+            dibujar();
+        }
+
+        sliderA.addEventListener('input', () => actualizarValores('slider'));
+        sliderB.addEventListener('input', () => actualizarValores('slider'));
+
+        // Función Principal de Dibujo
+        function dibujar() {
+            // Obtener valores
+            const a = parseInt(sliderA.value);
+            const b = parseInt(sliderB.value);
+            const c = Math.sqrt(a*a + b*b);
+
+            // Actualizar texto resultado HTML
+            resultC.textContent = c.toFixed(2);
+
+            // Ajustar Canvas para Alta Resolución (Retina)
+            const dpr = window.devicePixelRatio || 1;
+            const rect = canvas.parentNode.getBoundingClientRect();
+            
+            canvas.width = rect.width * dpr;
+            canvas.height = 400 * dpr; // Altura fija base
+            
+            // Escalar contexto
+            ctx.scale(dpr, dpr);
+            canvas.style.width = `${rect.width}px`;
+            canvas.style.height = `400px`;
+
+            // Limpiar
+            const width = rect.width;
+            const height = 400;
+            ctx.clearRect(0, 0, width, height);
+
+            // Definir Colores según tema
+            const style = getComputedStyle(document.body);
+            const colA = style.getPropertyValue('--color-cateto-a').trim();
+            const colB = style.getPropertyValue('--color-cateto-b').trim();
+            const colC = style.getPropertyValue('--color-hipotenusa').trim();
+            const colTexto = style.getPropertyValue('--color-texto').trim();
+
+            // Lógica de Escalado y Centrado
+            // Margen de seguridad de 60px por lado
+            const padding = 60;
+            const maxDrawWidth = width - (padding * 2);
+            const maxDrawHeight = height - (padding * 2);
+
+            // Unidades 'pixels' por unidad de valor 'a' o 'b'
+            // Elegimos la escala más pequeña para que quepa todo
+            const scaleX = maxDrawWidth / (a + 1); // +1 para dar aire
+            const scaleY = maxDrawHeight / (b + 1);
+            const scale = Math.min(scaleX, scaleY);
+
+            // Calcular dimensiones en pixeles del triángulo
+            const triWidth = a * scale;
+            const triHeight = b * scale;
+
+            // Calcular punto de inicio (esquina del ángulo recto) para que quede CENTRADO
+            const startX = (width - triWidth) / 2;
+            const startY = (height + triHeight) / 2; // + porque Y crece hacia abajo
+
+            // Coordenadas de los vertices
+            // C (Ángulo Recto)
+            const cx = startX;
+            const cy = startY;
+            
+            // A (Extremo del cateto 'a' - horizontal)
+            const ax = startX + triWidth;
+            const ay = startY;
+
+            // B (Extremo del cateto 'b' - vertical)
+            const bx = startX;
+            const by = startY - triHeight;
+
+            // Configuración de línea
+            ctx.lineWidth = 6;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+            ctx.font = 'bold 16px Nunito';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+
+            // 1. Dibujar Ángulo Recto
+            const sqSize = 20;
+            ctx.beginPath();
+            ctx.strokeStyle = style.getPropertyValue('--color-texto').trim();
+            ctx.lineWidth = 2;
+            ctx.moveTo(cx + sqSize, cy);
+            ctx.lineTo(cx + sqSize, cy - sqSize);
+            ctx.lineTo(cx, cy - sqSize);
+            ctx.stroke();
+
+            // Restaurar ancho de línea
+            ctx.lineWidth = 6;
+
+            // 2. Dibujar Cateto A (Base)
+            ctx.beginPath();
+            ctx.strokeStyle = colA;
+            ctx.moveTo(cx, cy);
+            ctx.lineTo(ax, ay);
+            ctx.stroke();
+
+            // 3. Dibujar Cateto B (Altura)
+            ctx.beginPath();
+            ctx.strokeStyle = colB;
+            ctx.moveTo(cx, cy);
+            ctx.lineTo(bx, by);
+            ctx.stroke();
+
+            // 4. Dibujar Hipotenusa
+            ctx.beginPath();
+            ctx.strokeStyle = colC;
+            ctx.moveTo(ax, ay);
+            ctx.lineTo(bx, by);
+            ctx.stroke();
+
+            // 5. Etiquetas de Texto
+            ctx.fillStyle = colTexto;
+            
+            // Texto A
+            ctx.fillStyle = colA;
+            ctx.fillText(`a = ${a}`, cx + triWidth/2, cy + 30);
+            
+            // Texto B
+            ctx.fillStyle = colB;
+            ctx.fillText(`b = ${b}`, cx - 40, cy - triHeight/2);
+            
+            // Texto C (Hipotenusa)
+            ctx.fillStyle = colC;
+            // Cálculo posición etiqueta hipotenusa
+            const midHypX = (ax + bx) / 2;
+            const midHypY = (ay + by) / 2;
+            // Offset ligero hacia afuera
+            const offsetX = 20; 
+            const offsetY = -20;
+            ctx.fillText(`c = ${c.toFixed(2)}`, midHypX + offsetX, midHypY + offsetY);
+        }
+
+        // Eventos de ventana
+        window.addEventListener('resize', dibujar);
+        window.addEventListener('load', dibujar);
+        
+        // Animación de entrada inicial suave
+        setTimeout(dibujar, 100);
+
+    </script>
+
+  <script defer src="/assets/site-shell.js"></script>
+</body>
+</html>

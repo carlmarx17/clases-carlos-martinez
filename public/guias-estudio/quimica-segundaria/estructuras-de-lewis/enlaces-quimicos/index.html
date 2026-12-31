@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manual de Parejas Atómicas | Tipos de Enlaces</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: #fdf2f8;
+            scroll-behavior: smooth;
+        }
+        .card-shadow {
+            box-shadow: 0 10px 25px -5px rgba(219, 39, 119, 0.1), 0 8px 10px -6px rgba(219, 39, 119, 0.1);
+        }
+        .bond-card {
+            transition: all 0.3s ease;
+        }
+        .bond-card:hover {
+            transform: translateY(-5px);
+        }
+        .electron-cloud {
+            background: radial-gradient(circle, rgba(219,39,119,0.2) 0%, rgba(253,242,248,0) 70%);
+        }
+    </style>
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/assets/site-shell.css">
+  <meta name="site-route" content="/guias-estudio/quimica-segundaria/estructuras-de-lewis/enlaces-quimicos">
+  <meta name="site-category" content="Química">
+  <meta name="site-label" content="Enlaces Quimicos">
+</head>
+<body class="text-slate-800">
+
+    <!-- Navegación -->
+    <nav class="bg-white/90 backdrop-blur-md border-b border-pink-100 sticky top-0 z-50 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <div class="bg-pink-600 p-2 rounded-lg text-white">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                    </svg>
+                </div>
+                <span class="font-bold text-xl tracking-tight">Parejas <span class="text-pink-600">Atómicas</span></span>
+            </div>
+            <div class="hidden lg:flex gap-6 text-sm font-semibold text-slate-500">
+                <a href="#estilos" class="hover:text-pink-600 transition">Estilos de Relación</a>
+                <a href="#ejemplos" class="hover:text-pink-600 transition">Casos Reales</a>
+                <a href="#test" class="hover:text-pink-600 transition">Test de Cupido</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-5xl mx-auto px-4 py-12">
+        
+        <!-- Hero -->
+        <header class="mb-16 text-center">
+            <h1 class="text-5xl font-black text-slate-900 mb-4 italic leading-tight">
+                ¿Qué tipo de <span class="text-pink-600 underline decoration-pink-200">pareja química</span> eres?
+            </h1>
+            <p class="text-slate-600 text-lg">En el universo, los enlaces son como las relaciones: unos comparten todo, otros se aprovechan y algunos simplemente viven en comunidad.</p>
+        </header>
+
+        <!-- Tipos de Parejas (Enlaces) -->
+        <section id="estilos" class="mb-20">
+            <div class="grid md:grid-cols-2 gap-8">
+                
+                <!-- ENLACE IÓNICO -->
+                <div class="bond-card bg-white p-8 rounded-[2rem] card-shadow border border-pink-50 relative overflow-hidden">
+                    <div class="absolute -right-4 -top-4 w-24 h-24 bg-pink-100 rounded-full opacity-50"></div>
+                    <span class="text-4xl mb-4 block">🎁</span>
+                    <h3 class="text-2xl font-bold text-slate-900 mb-2">Enlace Iónico</h3>
+                    <p class="text-pink-600 font-bold text-sm mb-4 uppercase tracking-widest">"La relación de interés"</p>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-6">
+                        Aquí no se comparte nada. Un átomo es tan fuerte que le <strong>arrebata</strong> un electrón al otro. El que pierde se vuelve positivo (+) y el que gana, negativo (-). Se quedan juntos solo porque los opuestos se atraen.
+                    </p>
+                    <div class="bg-pink-50 p-4 rounded-2xl border border-pink-100">
+                        <span class="text-xs font-bold text-pink-700 block mb-1 underline">Pareja Típica:</span>
+                        <p class="text-sm font-mono text-pink-900">Metal (da) + No Metal (recibe)</p>
+                        <p class="text-xs text-pink-500 mt-2 font-bold italic">Ejemplo del Taller: KF (Fluoruro de Potasio)</p>
+                    </div>
+                </div>
+
+                <!-- COVALENTE APOLAR -->
+                <div class="bond-card bg-white p-8 rounded-[2rem] card-shadow border border-blue-50 relative overflow-hidden">
+                    <div class="absolute -right-4 -top-4 w-24 h-24 bg-blue-100 rounded-full opacity-50"></div>
+                    <span class="text-4xl mb-4 block">⚖️</span>
+                    <h3 class="text-2xl font-bold text-slate-900 mb-2">Covalente Apolar</h3>
+                    <p class="text-blue-600 font-bold text-sm mb-4 uppercase tracking-widest">"La pareja perfecta"</p>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-6">
+                        Es la relación más sana. Ambos átomos tienen la misma fuerza, así que <strong>comparten sus electrones 50/50</strong>. Nadie manda sobre el otro, no hay polos, solo equilibrio total.
+                    </p>
+                    <div class="bg-blue-50 p-4 rounded-2xl border border-blue-100">
+                        <span class="text-xs font-bold text-blue-700 block mb-1 underline">Pareja Típica:</span>
+                        <p class="text-sm font-mono text-blue-900">Dos No Metales idénticos</p>
+                        <p class="text-xs text-blue-500 mt-2 font-bold italic">Ejemplo del Taller: Cl—Cl o H—H</p>
+                    </div>
+                </div>
+
+                <!-- COVALENTE POLAR -->
+                <div class="bond-card bg-white p-8 rounded-[2rem] card-shadow border border-purple-50 relative overflow-hidden">
+                    <div class="absolute -right-4 -top-4 w-24 h-24 bg-purple-100 rounded-full opacity-50"></div>
+                    <span class="text-4xl mb-4 block">🤨</span>
+                    <h3 class="text-2xl font-bold text-slate-900 mb-2">Covalente Polar</h3>
+                    <p class="text-purple-600 font-bold text-sm mb-4 uppercase tracking-widest">"La relación tóxica"</p>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-6">
+                        Dicen que comparten, pero es mentira. Uno de los dos es más <strong>electronegativo (mandón)</strong> y atrae los electrones hacia su lado la mayor parte del tiempo. Se crean polos: uno queda "un poquito" negativo y el otro positivo.
+                    </p>
+                    <div class="bg-purple-50 p-4 rounded-2xl border border-purple-100">
+                        <span class="text-xs font-bold text-purple-700 block mb-1 underline">Pareja Típica:</span>
+                        <p class="text-sm font-mono text-purple-900">No Metales diferentes</p>
+                        <p class="text-xs text-purple-500 mt-2 font-bold italic">Ejemplo del Taller: H—Cl (Ácido Clorhídrico)</p>
+                    </div>
+                </div>
+
+                <!-- ENLACE METÁLICO -->
+                <div class="bond-card bg-white p-8 rounded-[2rem] card-shadow border border-orange-50 relative overflow-hidden">
+                    <div class="absolute -right-4 -top-4 w-24 h-24 bg-orange-100 rounded-full opacity-50"></div>
+                    <span class="text-4xl mb-4 block">🌊</span>
+                    <h3 class="text-2xl font-bold text-slate-900 mb-2">Enlace Metálico</h3>
+                    <p class="text-orange-600 font-bold text-sm mb-4 uppercase tracking-widest">"La comuna hippie"</p>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-6">
+                        Aquí no hay parejas exclusivas. Todos los átomos sueltan sus electrones y forman un <strong>"mar de electrones"</strong> que fluye libremente entre todos. Por eso los metales conducen tan bien la electricidad: ¡sus electrones son libres!
+                    </p>
+                    <div class="bg-orange-50 p-4 rounded-2xl border border-orange-100">
+                        <span class="text-xs font-bold text-orange-700 block mb-1 underline">Pareja Típica:</span>
+                        <p class="text-sm font-mono text-orange-900">Muchos átomos de Metal juntos</p>
+                        <p class="text-xs text-orange-500 mt-2 font-bold italic">Ejemplo: Una barra de Hierro (Fe)</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Tabla de Compatibilidad (Análisis del taller) -->
+        <section id="ejemplos" class="mb-20">
+            <h2 class="text-2xl font-bold text-center mb-10">Resumen de Compatibilidad Atómica</h2>
+            <div class="overflow-x-auto rounded-3xl border border-pink-100 card-shadow bg-white">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-pink-600 text-white">
+                            <th class="p-4 text-sm font-bold uppercase tracking-wider">¿Quiénes son?</th>
+                            <th class="p-4 text-sm font-bold uppercase tracking-wider">¿Qué pasa con el electrón?</th>
+                            <th class="p-4 text-sm font-bold uppercase tracking-wider">Tipo de Relación</th>
+                            <th class="p-4 text-sm font-bold uppercase tracking-wider text-center">Fuerza</th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-slate-600">
+                        <tr class="border-b border-pink-50">
+                            <td class="p-4 text-sm">No Metal + No Metal (Iguales)</td>
+                            <td class="p-4 text-sm">Compartido 50/50</td>
+                            <td class="p-4 font-bold text-blue-600">Covalente Apolar</td>
+                            <td class="p-4 text-center">⭐⭐</td>
+                        </tr>
+                        <tr class="border-b border-pink-50">
+                            <td class="p-4 text-sm">No Metal + No Metal (Diferentes)</td>
+                            <td class="p-4 text-sm">Compartido desigual</td>
+                            <td class="p-4 font-bold text-purple-600">Covalente Polar</td>
+                            <td class="p-4 text-center">⭐⭐⭐</td>
+                        </tr>
+                        <tr class="border-b border-pink-50">
+                            <td class="p-4 text-sm">Metal + No Metal</td>
+                            <td class="p-4 text-sm italic">Robo/Transferencia</td>
+                            <td class="p-4 font-bold text-pink-600">Iónico</td>
+                            <td class="p-4 text-center text-xl">💪</td>
+                        </tr>
+                        <tr>
+                            <td class="p-4 text-sm">Metal + Metal</td>
+                            <td class="p-4 text-sm">Libertad total (Mar)</td>
+                            <td class="p-4 font-bold text-orange-600">Metálico</td>
+                            <td class="p-4 text-center">⛓️</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-900 text-white py-12 text-center">
+        <p class="text-pink-500 font-bold mb-2">Agencia de Cupido Atómica</p>
+        <p class="text-xs text-slate-400">Porque hasta los átomos necesitan una buena relación.</p>
+    </footer>
+
+
+  <script defer src="/assets/site-shell.js"></script>
+</body>
+</html>

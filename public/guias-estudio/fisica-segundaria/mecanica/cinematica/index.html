@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mundo Físico · Cinemática (MRU · MRUV · Caída Libre)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Fuente Outfit & Fira Code -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Fira+Code:wght@400&display=swap" rel="stylesheet">
+    
+    <!-- Configuración MathJax (Fórmulas Matemáticas) -->
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
+            svg: { fontCache: 'global' }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <style>
+        * { font-family: 'Outfit', sans-serif; }
+        body { background: #f8fafc; transition: background 0.3s; }
+        
+        /* FLASHCARDS 3D */
+        .flashcard {
+            background: transparent;
+            width: 100%;
+            height: 240px; /* Un poco más alto para las fórmulas */
+            perspective: 1000px;
+            cursor: pointer;
+        }
+        .flashcard-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+            border-radius: 1.5rem;
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.1);
+        }
+        .flashcard:hover .flashcard-inner, .flashcard.flipped .flashcard-inner {
+            transform: rotateY(180deg);
+        }
+        .flashcard-front, .flashcard-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        .flashcard-front {
+            background: white;
+            border: 2px solid #e2e8f0;
+            color: #1e293b;
+        }
+        .flashcard-back {
+            background: linear-gradient(135deg, #0077b6 0%, #0096c7 100%);
+            color: white;
+            transform: rotateY(180deg);
+            border: 2px solid #0077b6;
+        }
+
+        /* TARJETAS DE LEYES / EJERCICIOS */
+        .law-card {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 2rem;
+            box-shadow: 0 20px 35px -10px rgba(0,119,182,0.15);
+            border-left: 8px solid #ffb703;
+            transition: all 0.3s;
+        }
+        .law-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 30px 45px -10px rgba(0,119,182,0.25);
+        }
+
+        /* SIMULADORES */
+        .simulador-card {
+            background: white;
+            border-radius: 2rem;
+            padding: 2rem;
+            box-shadow: 0 20px 35px -10px rgba(0,119,182,0.1);
+            border: 1px solid #e2e8f0;
+            overflow: hidden;
+        }
+        canvas {
+            background: #f1f5f9;
+            border-radius: 1rem;
+            width: 100%;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        /* QUIZ */
+        .quiz-option {
+            transition: all 0.2s;
+            border: 2px solid #e2e8f0;
+            border-radius: 1rem;
+            padding: 1rem;
+            margin-bottom: 0.75rem;
+            cursor: pointer;
+            font-weight: 500;
+        }
+        .quiz-option:hover {
+            background: #f1f5f9;
+            border-color: #0077b6;
+        }
+        .quiz-option.selected {
+            background: #0077b6;
+            color: white;
+            border-color: #0077b6;
+        }
+        .feedback {
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 0.75rem;
+            font-weight: 600;
+            animation: fadeIn 0.3s ease-in;
+        }
+        .correct { background: #d1fae5; color: #065f46; border-left: 6px solid #10b981; }
+        .incorrect { background: #fee2e2; color: #991b1b; border-left: 6px solid #ef4444; }
+
+        /* SOLUCIONES */
+        .solucion {
+            display: none;
+            background: #f0f9ff;
+            padding: 1.5rem;
+            border-radius: 1rem;
+            margin-top: 1rem;
+            border-left: 6px solid #0077b6;
+            animation: slideDown 0.3s ease-out;
+        }
+        .solucion.mostrar { display: block; }
+        
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes slideDown { from { transform: translateY(-10px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+        .btn-solucion {
+            background: #0077b6;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 2rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: 0.2s;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 6px -1px rgba(0, 119, 182, 0.3);
+        }
+        .btn-solucion:hover {
+            background: #005f8c;
+            transform: translateY(-1px);
+            box-shadow: 0 6px 8px -1px rgba(0, 119, 182, 0.4);
+        }
+    </style>
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/assets/site-shell.css">
+  <meta name="site-route" content="/guias-estudio/fisica-segundaria/mecanica/cinematica">
+  <meta name="site-category" content="Física">
+  <meta name="site-label" content="Cinematica">
+</head>
+<body class="antialiased selection:bg-[#ffb703] selection:text-[#023047]">
+
+    <!-- NAVBAR -->
+    <nav class="bg-white/90 backdrop-blur-md shadow-sm sticky top-0 z-50 border-b border-gray-200">
+        <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <div class="bg-[#0077b6] p-2 rounded-lg text-white shadow-lg shadow-blue-200">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                    </svg>
+                </div>
+                <span class="font-bold text-xl tracking-tight text-gray-900">Mundo <span class="text-[#0077b6]">Cinemático</span></span>
+            </div>
+            <div class="hidden md:flex gap-1 bg-slate-100 p-1 rounded-full text-sm font-semibold">
+                <a href="#conceptos" class="px-4 py-1.5 rounded-full hover:bg-white hover:text-[#0077b6] hover:shadow-sm transition">Conceptos</a>
+                <a href="#simuladores" class="px-4 py-1.5 rounded-full hover:bg-white hover:text-[#0077b6] hover:shadow-sm transition">Simuladores</a>
+                <a href="#graficos" class="px-4 py-1.5 rounded-full hover:bg-white hover:text-[#0077b6] hover:shadow-sm transition">Gráficos</a>
+                <a href="#ejercicios" class="px-4 py-1.5 rounded-full hover:bg-white hover:text-[#0077b6] hover:shadow-sm transition">Ejercicios</a>
+                <a href="#quiz" class="px-4 py-1.5 rounded-full hover:bg-white hover:text-[#0077b6] hover:shadow-sm transition">Quiz</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-6xl mx-auto px-4 py-12">
+
+        <!-- ========== HERO ========== -->
+        <section class="text-center mb-16">
+            <div class="inline-block px-4 py-1.5 bg-blue-50 text-[#0077b6] border border-blue-100 rounded-full text-sm font-bold mb-6">
+                🚀 Física Mecánica · Nivel 1
+            </div>
+            <h1 class="text-5xl md:text-6xl font-extrabold text-gray-900 mb-6 leading-tight">
+                Cinemática: <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#0077b6] to-[#00b4d8]">El arte de moverse</span>
+            </h1>
+            <p class="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
+                Entiende cómo se mueven las cosas sin preocuparte (todavía) por qué se mueven. Velocidad, posición y aceleración explicadas visualmente.
+            </p>
+        </section>
+
+        <!-- ========== CONCEPTOS (FORMULAS) ========== -->
+        <section id="conceptos" class="mb-24">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-800 mb-3">Las 3 Reglas del Juego</h2>
+                <p class="text-gray-500">Fórmulas esenciales para describir el movimiento.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- MRU -->
+                <div class="law-card group">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center text-xl">🚗</div>
+                        <h3 class="text-2xl font-bold text-[#0077b6]">MRU</h3>
+                    </div>
+                    <p class="text-gray-600 mb-4 text-sm">Movimiento Rectilíneo Uniforme. Velocidad constante en línea recta.</p>
+                    <div class="bg-blue-50 p-4 rounded-xl text-center border border-blue-100">
+                        <p class="mb-2 font-bold text-gray-700 text-xs uppercase tracking-wider">Ecuación Posición</p>
+                        <span class="text-lg math-font">$x = x_0 + v \cdot t$</span>
+                    </div>
+                    <p class="text-gray-400 mt-4 text-xs italic text-center">"Recorre distancias iguales en tiempos iguales"</p>
+                </div>
+
+                <!-- MRUV -->
+                <div class="law-card group relative top-0 md:-top-4 border-l-[#fb8500]">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-full bg-orange-100 flex items-center justify-center text-xl">🚀</div>
+                        <h3 class="text-2xl font-bold text-[#fb8500]">MRUV</h3>
+                    </div>
+                    <p class="text-gray-600 mb-4 text-sm">Movimiento Rectilíneo Uniformemente Variado. Aceleración constante.</p>
+                    <div class="bg-orange-50 p-4 rounded-xl text-center border border-orange-100 space-y-3">
+                        <div>
+                            <p class="mb-1 font-bold text-gray-700 text-xs uppercase">Velocidad</p>
+                            <span class="text-lg math-font">$v = v_0 + a \cdot t$</span>
+                        </div>
+                        <div class="border-t border-orange-200 pt-2">
+                            <p class="mb-1 font-bold text-gray-700 text-xs uppercase">Posición</p>
+                            <span class="text-lg math-font">$x = x_0 + v_0 t + \frac{1}{2} a t^2$</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Caída Libre -->
+                <div class="law-card group border-l-[#023047]">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center text-xl">🍎</div>
+                        <h3 class="text-2xl font-bold text-[#023047]">Caída Libre</h3>
+                    </div>
+                    <p class="text-gray-600 mb-4 text-sm">Un caso especial de MRUV donde la aceleración es la gravedad ($g$).</p>
+                    <div class="bg-gray-100 p-4 rounded-xl text-center border border-gray-200">
+                        <p class="mb-2 font-bold text-gray-700 text-xs uppercase">Altura</p>
+                        <span class="text-lg math-font">$h = \frac{1}{2} g t^2$</span>
+                        <p class="mt-2 text-xs text-gray-500">$g \approx 9.8 \, m/s^2$</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== FLASHCARDS 3D ========== -->
+        <section id="repaso" class="mb-24">
+            <h3 class="text-2xl font-bold text-gray-700 mb-8 text-center flex items-center justify-center gap-2">
+                <span>🧠</span> Tarjetas de Memoria <span class="text-sm font-normal text-gray-400 ml-2">(Clic para girar)</span>
+            </h3>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Card 1 -->
+                <div class="flashcard" onclick="this.classList.toggle('flipped')">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front">
+                            <span class="text-4xl mb-4 text-[#0077b6]">❓</span>
+                            <h4 class="font-bold text-xl text-gray-800">Unidad de Aceleración</h4>
+                            <p class="text-sm text-gray-500 mt-2">¿En qué se mide 'a' en el SI?</p>
+                        </div>
+                        <div class="flashcard-back">
+                            <span class="text-4xl mb-4">📏</span>
+                            <p class="text-2xl font-bold math-font">$m/s^2$</p>
+                            <p class="text-sm mt-2 font-medium opacity-90">Metros por segundo cuadrado</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 2 -->
+                <div class="flashcard" onclick="this.classList.toggle('flipped')">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front">
+                            <span class="text-4xl mb-4 text-[#0077b6]">📈</span>
+                            <h4 class="font-bold text-xl text-gray-800">Gráfica v vs t en MRU</h4>
+                            <p class="text-sm text-gray-500 mt-2">¿Qué forma tiene?</p>
+                        </div>
+                        <div class="flashcard-back">
+                            <span class="text-4xl mb-4">➖</span>
+                            <p class="text-xl font-bold">Recta Horizontal</p>
+                            <p class="text-sm mt-2 opacity-90">Porque la velocidad no cambia.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 3 -->
+                <div class="flashcard" onclick="this.classList.toggle('flipped')">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front">
+                            <span class="text-4xl mb-4 text-[#0077b6]">🔄</span>
+                            <h4 class="font-bold text-xl text-gray-800">Velocidad en altura máx.</h4>
+                            <p class="text-sm text-gray-500 mt-2">En un tiro vertical hacia arriba.</p>
+                        </div>
+                        <div class="flashcard-back">
+                            <span class="text-4xl mb-4">🛑</span>
+                            <p class="text-2xl font-bold math-font">$v = 0$</p>
+                            <p class="text-sm mt-2 opacity-90">Se detiene un instante antes de caer.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== SIMULADORES ========== -->
+        <section id="simuladores" class="mb-24">
+            <h2 class="text-3xl font-bold text-center text-gray-800 mb-4">🧪 Laboratorio Virtual</h2>
+            <p class="text-center text-gray-500 mb-12">Experimenta con el movimiento en tiempo real.</p>
+            
+            <div class="grid lg:grid-cols-2 gap-10">
+                <!-- SIMULADOR MRU -->
+                <div class="simulador-card">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-2xl font-bold text-[#0077b6] flex items-center gap-2">🚗 Simulador MRU</h3>
+                        <div class="px-3 py-1 bg-blue-100 text-blue-800 rounded-lg text-xs font-bold font-mono">v = cte</div>
+                    </div>
+                    
+                    <div class="relative rounded-2xl overflow-hidden border border-gray-200 shadow-inner bg-slate-50">
+                        <canvas id="canvasMRU" width="600" height="200"></canvas>
+                        <!-- Overlay de datos -->
+                        <div class="absolute top-4 right-4 bg-white/90 backdrop-blur px-3 py-1 rounded-lg text-xs font-mono border border-gray-200 shadow-sm">
+                            x: <span id="posMRU" class="font-bold text-[#0077b6]">0.0</span> m
+                        </div>
+                    </div>
+
+                    <div class="mt-6 space-y-6">
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <label class="text-sm font-bold text-gray-700">Velocidad ($\vec{v}$)</label>
+                                <span id="velMRUvalor" class="text-[#0077b6] font-bold bg-blue-50 px-2 py-0.5 rounded text-sm">2.0 m/s</span>
+                            </div>
+                            <input type="range" id="velMRU" min="0" max="10" step="0.5" value="2" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-[#0077b6]">
+                        </div>
+                        <div class="flex gap-3">
+                            <button id="iniciarMRU" class="flex-1 bg-[#0077b6] text-white px-4 py-3 rounded-xl font-bold hover:bg-[#005f8c] transition shadow-md active:scale-95">▶ Iniciar</button>
+                            <button id="detenerMRU" class="flex-1 bg-white border-2 border-gray-200 text-gray-700 px-4 py-3 rounded-xl font-bold hover:bg-gray-50 transition active:scale-95">⏸ Pausa</button>
+                            <button id="reiniciarMRU" class="bg-[#ffb703] text-white px-4 py-3 rounded-xl font-bold hover:bg-[#e6a500] transition shadow-md active:scale-95 text-xl">↺</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SIMULADOR CAÍDA LIBRE -->
+                <div class="simulador-card border-t-[#ffb703]">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-2xl font-bold text-[#e85d04] flex items-center gap-2">🍎 Simulador Caída Libre</h3>
+                        <div class="px-3 py-1 bg-orange-100 text-orange-800 rounded-lg text-xs font-bold font-mono">a = g</div>
+                    </div>
+
+                    <div class="relative rounded-2xl overflow-hidden border border-gray-200 shadow-inner bg-slate-50">
+                        <canvas id="canvasCaida" width="600" height="300"></canvas>
+                        <div class="absolute top-4 right-4 bg-white/90 backdrop-blur px-3 py-1 rounded-lg text-xs font-mono border border-gray-200 shadow-sm text-right">
+                            <div class="mb-1">t: <span id="tiempoCaida" class="font-bold text-[#e85d04]">0.00</span> s</div>
+                            <div>v: <span id="velCaidaDisplay" class="font-bold text-gray-600">0.0</span> m/s</div>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 space-y-6">
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <label class="text-sm font-bold text-gray-700">Altura Inicial ($h_0$)</label>
+                                <span id="alturaValor" class="text-[#e85d04] font-bold bg-orange-50 px-2 py-0.5 rounded text-sm">60 m</span>
+                            </div>
+                            <input type="range" id="alturaCaida" min="10" max="100" step="5" value="60" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-[#e85d04]">
+                        </div>
+                        <div class="flex gap-3">
+                            <button id="iniciarCaida" class="flex-1 bg-[#e85d04] text-white px-4 py-3 rounded-xl font-bold hover:bg-[#dc2f02] transition shadow-md active:scale-95">🔻 Soltar Objeto</button>
+                            <button id="reiniciarCaida" class="bg-[#ffb703] text-white px-4 py-3 rounded-xl font-bold hover:bg-[#e6a500] transition shadow-md active:scale-95 text-xl">↺</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== GRÁFICO COMPARATIVO ========== -->
+        <section id="graficos" class="mb-24">
+            <div class="bg-white p-8 md:p-12 rounded-[2.5rem] card-shadow border border-slate-100">
+                <div class="text-center mb-8">
+                    <span class="text-sm font-bold text-[#0077b6] tracking-wider uppercase">Geometría del Movimiento</span>
+                    <h2 class="text-3xl font-bold mb-2">Comparativa Gráfica: x(t)</h2>
+                    <p class="text-gray-500">Observa cómo cambia la posición con el tiempo en MRU vs. MRUV.</p>
+                </div>
+                
+                <div class="h-80 w-full">
+                    <canvas id="motionChart"></canvas>
+                </div>
+                
+                <div class="grid grid-cols-2 gap-4 mt-8">
+                    <div class="p-4 bg-blue-50 rounded-xl border border-blue-100">
+                        <h4 class="font-bold text-[#0077b6] mb-1">MRU (Línea Azul)</h4>
+                        <p class="text-sm text-gray-600">Es una <strong>recta</strong>. La pendiente es constante (velocidad constante).</p>
+                    </div>
+                    <div class="p-4 bg-orange-50 rounded-xl border border-orange-100">
+                        <h4 class="font-bold text-[#e85d04] mb-1">MRUV (Línea Naranja)</h4>
+                        <p class="text-sm text-gray-600">Es una <strong>parábola</strong>. La pendiente aumenta con el tiempo (aceleración).</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== EJERCICIOS RESUELTOS ========== -->
+        <section id="ejercicios" class="mb-24">
+            <h2 class="text-3xl font-bold text-center text-gray-800 mb-12">📝 Ejercicios Prácticos</h2>
+            <div class="grid md:grid-cols-2 gap-8">
+                
+                <!-- Ejercicio 1 -->
+                <div class="law-card">
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="bg-[#0077b6] text-white px-3 py-1 rounded-lg text-xs font-bold">MRU · Encuentro</span>
+                        <span class="text-gray-400 font-serif italic text-lg">#1</span>
+                    </div>
+                    <p class="text-gray-700 font-medium mb-4 leading-relaxed">
+                        Un auto sale de A hacia B a $80 \, km/h$. Simultáneamente, otro sale de B hacia A a $100 \, km/h$. La distancia AB es $360 \, km$. ¿Cuánto tardan en encontrarse?
+                    </p>
+                    <button class="btn-solucion w-full" data-target="sol1">Ver Solución</button>
+                    <div id="sol1" class="solucion">
+                        <p class="text-sm text-gray-600 mb-2 font-bold">Paso 1: Velocidad Relativa</p>
+                        <p class="math-font text-gray-800 mb-4">$v_{rel} = v_A + v_B = 80 + 100 = 180 \, km/h$</p>
+                        
+                        <p class="text-sm text-gray-600 mb-2 font-bold">Paso 2: Calcular Tiempo</p>
+                        <p class="math-font text-gray-800 mb-2">$t = \frac{d}{v_{rel}} = \frac{360}{180}$</p>
+                        <p class="math-font text-[#0077b6] font-bold text-lg">$t = 2 \, horas$</p>
+                    </div>
+                </div>
+
+                <!-- Ejercicio 2 -->
+                <div class="law-card border-l-[#e85d04]">
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="bg-[#e85d04] text-white px-3 py-1 rounded-lg text-xs font-bold">MRUV · Frenado</span>
+                        <span class="text-gray-400 font-serif italic text-lg">#2</span>
+                    </div>
+                    <p class="text-gray-700 font-medium mb-4 leading-relaxed">
+                        Un tren viaja a $30 \, m/s$ y frena con una desaceleración de $2 \, m/s^2$. ¿Qué distancia recorre hasta detenerse?
+                    </p>
+                    <button class="btn-solucion w-full bg-[#e85d04] hover:bg-[#dc2f02]" data-target="sol2">Ver Solución</button>
+                    <div id="sol2" class="solucion border-l-[#e85d04]">
+                        <p class="text-sm text-gray-600 mb-2 font-bold">Usamos la ecuación independiente del tiempo:</p>
+                        <p class="math-font text-gray-800 mb-4">$v_f^2 = v_0^2 + 2 \cdot a \cdot d$</p>
+                        
+                        <p class="text-sm text-gray-600 mb-2 font-bold">Sustituimos ($v_f=0, a=-2$):</p>
+                        <p class="math-font text-gray-800 mb-2">$0 = 30^2 + 2(-2)d$</p>
+                        <p class="math-font text-gray-800 mb-2">$0 = 900 - 4d \implies 4d = 900$</p>
+                        <p class="math-font text-[#e85d04] font-bold text-lg">$d = 225 \, m$</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ========== QUIZ ========== -->
+        <section id="quiz" class="max-w-3xl mx-auto mb-20">
+            <div class="bg-white rounded-[2.5rem] shadow-xl p-8 md:p-12 border border-gray-100">
+                <h2 class="text-3xl font-bold text-center text-gray-800 mb-8">🎯 Quiz Rápido</h2>
+                
+                <div class="space-y-8">
+                    <!-- Q1 -->
+                    <div class="quiz-item" id="q1">
+                        <p class="font-bold text-lg text-gray-800 mb-4">1. En un gráfico Posición vs Tiempo (x-t), ¿qué representa la pendiente?</p>
+                        <div class="space-y-2">
+                            <div class="quiz-option" data-correct="false">A) La Aceleración</div>
+                            <div class="quiz-option" data-correct="true">B) La Velocidad</div>
+                            <div class="quiz-option" data-correct="false">C) El desplazamiento total</div>
+                        </div>
+                        <div class="feedback hidden"></div>
+                    </div>
+
+                    <!-- Q2 -->
+                    <div class="quiz-item" id="q2">
+                        <p class="font-bold text-lg text-gray-800 mb-4">2. Si lanzas una pelota hacia arriba, ¿cuál es su aceleración en el punto más alto?</p>
+                        <div class="space-y-2">
+                            <div class="quiz-option" data-correct="false">A) Cero</div>
+                            <div class="quiz-option" data-correct="true">B) 9.8 m/s² hacia abajo</div>
+                            <div class="quiz-option" data-correct="false">C) Depende de la masa</div>
+                        </div>
+                        <div class="feedback hidden"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="py-12 text-center text-gray-400 text-sm border-t border-gray-200 bg-white">
+        <p>&copy; 2026 Mundo Cinemático · Física Interactiva</p>
+    </footer>
+
+    <script>
+        // --- 1. SIMULADOR MRU ---
+        const canvasMRU = document.getElementById('canvasMRU');
+        const ctxMRU = canvasMRU.getContext('2d');
+        const velInput = document.getElementById('velMRU');
+        const velDisplay = document.getElementById('velMRUvalor');
+        const posDisplay = document.getElementById('posMRU');
+        
+        let x = 50; // Posición inicial
+        let v = 2.0; // Velocidad inicial
+        let animationIdMRU;
+        let isRunningMRU = false;
+        let roadOffset = 0; // Para el efecto parallax del suelo
+
+        function drawCar(x, y) {
+            // Cuerpo del coche
+            ctxMRU.fillStyle = '#0077b6';
+            ctxMRU.beginPath();
+            ctxMRU.roundRect(x, y, 60, 30, 8); // Cuerpo principal
+            ctxMRU.fill();
+            
+            // Cabina
+            ctxMRU.fillStyle = '#caf0f8';
+            ctxMRU.beginPath();
+            ctxMRU.roundRect(x + 10, y - 15, 40, 20, [10, 10, 0, 0]);
+            ctxMRU.fill();
+
+            // Ruedas
+            ctxMRU.fillStyle = '#333';
+            ctxMRU.beginPath();
+            ctxMRU.arc(x + 15, y + 30, 8, 0, Math.PI * 2);
+            ctxMRU.arc(x + 45, y + 30, 8, 0, Math.PI * 2);
+            ctxMRU.fill();
+
+            // Vector Velocidad (Flecha)
+            const arrowLength = v * 8; // Escalar longitud según velocidad
+            if (v > 0) {
+                ctxMRU.strokeStyle = '#ef4444'; // Rojo para el vector
+                ctxMRU.lineWidth = 3;
+                ctxMRU.beginPath();
+                ctxMRU.moveTo(x + 30, y - 25);
+                ctxMRU.lineTo(x + 30 + arrowLength + 20, y - 25);
+                ctxMRU.stroke();
+                
+                // Punta de flecha
+                ctxMRU.beginPath();
+                ctxMRU.moveTo(x + 30 + arrowLength + 20, y - 25);
+                ctxMRU.lineTo(x + 30 + arrowLength + 15, y - 30);
+                ctxMRU.lineTo(x + 30 + arrowLength + 15, y - 20);
+                ctxMRU.fillStyle = '#ef4444';
+                ctxMRU.fill();
+                
+                // Etiqueta v
+                ctxMRU.fillStyle = '#ef4444';
+                ctxMRU.font = 'bold 12px sans-serif';
+                ctxMRU.fillText('v', x + 30 + arrowLength/2 + 10, y - 30);
+            }
+        }
+
+        function drawMRU() {
+            ctxMRU.clearRect(0, 0, canvasMRU.width, canvasMRU.height);
+            
+            // Dibujar Suelo con efecto de movimiento (líneas de carretera)
+            ctxMRU.fillStyle = '#e2e8f0';
+            ctxMRU.fillRect(0, 130, canvasMRU.width, 70);
+            
+            ctxMRU.strokeStyle = 'white';
+            ctxMRU.lineWidth = 4;
+            ctxMRU.setLineDash([20, 20]);
+            ctxMRU.lineDashOffset = -roadOffset; // Movimiento del suelo
+            ctxMRU.beginPath();
+            ctxMRU.moveTo(0, 165);
+            ctxMRU.lineTo(canvasMRU.width, 165);
+            ctxMRU.stroke();
+            ctxMRU.setLineDash([]); // Reset
+
+            // Dibujar coche
+            drawCar(x, 100);
+        }
+
+        function updateMRU() {
+            if (!isRunningMRU) return;
+            
+            // Mover coche
+            x += v * 0.8; // Escala de movimiento
+            roadOffset += v * 0.8; // Mover suelo
+            
+            // Loop infinito
+            if (x > canvasMRU.width) {
+                x = -60;
+            }
+
+            // Actualizar texto
+            posDisplay.textContent = ((x + 60) * 0.1).toFixed(1); // Simulación de metros
+
+            drawMRU();
+            animationIdMRU = requestAnimationFrame(updateMRU);
+        }
+
+        velInput.addEventListener('input', (e) => {
+            v = parseFloat(e.target.value);
+            velDisplay.textContent = v.toFixed(1) + ' m/s';
+            if (!isRunningMRU) drawMRU(); // Redibujar flecha estática
+        });
+
+        document.getElementById('iniciarMRU').addEventListener('click', () => {
+            if (!isRunningMRU) {
+                isRunningMRU = true;
+                updateMRU();
+            }
+        });
+        document.getElementById('detenerMRU').addEventListener('click', () => {
+            isRunningMRU = false;
+            cancelAnimationFrame(animationIdMRU);
+        });
+        document.getElementById('reiniciarMRU').addEventListener('click', () => {
+            isRunningMRU = false;
+            cancelAnimationFrame(animationIdMRU);
+            x = 50;
+            drawMRU();
+            posDisplay.textContent = "0.0";
+        });
+
+        drawMRU(); // Init
+
+        // --- 2. SIMULADOR CAÍDA LIBRE ---
+        const canvasCaida = document.getElementById('canvasCaida');
+        const ctxCaida = canvasCaida.getContext('2d');
+        const alturaInput = document.getElementById('alturaCaida');
+        const alturaDisplay = document.getElementById('alturaValor');
+        const timeDisplay = document.getElementById('tiempoCaida');
+        const velCaidaDisplay = document.getElementById('velCaidaDisplay');
+
+        let yBall = 40;
+        let h0 = 60; // Metros
+        let t = 0;
+        let g = 9.8;
+        let isFalling = false;
+        let pixelsPerMeter = 3; // Escala
+        let ghosts = []; // Rastros
+
+        function drawBall(y, currentV) {
+            // Pelota
+            ctxCaida.fillStyle = '#e85d04';
+            ctxCaida.beginPath();
+            ctxCaida.arc(canvasCaida.width / 2, y, 12, 0, Math.PI * 2);
+            ctxCaida.fill();
+            
+            // Vector Velocidad (crece con la caída)
+            const arrowLength = currentV * 2; 
+            if (currentV > 0.1) {
+                ctxCaida.strokeStyle = '#333';
+                ctxCaida.lineWidth = 2;
+                ctxCaida.beginPath();
+                ctxCaida.moveTo(canvasCaida.width / 2 + 20, y);
+                ctxCaida.lineTo(canvasCaida.width / 2 + 20, y - arrowLength); // Vector apunta arriba porque v es negativo en coord std, pero aqui y crece hacia abajo. Espera, v en caida libre aumenta hacia abajo.
+                // En canvas Y crece hacia abajo. V es positiva hacia abajo visualmente.
+                ctxCaida.moveTo(canvasCaida.width / 2 + 20, y);
+                ctxCaida.lineTo(canvasCaida.width / 2 + 20, y + arrowLength); 
+                ctxCaida.stroke();
+
+                // Punta flecha
+                ctxCaida.beginPath();
+                ctxCaida.moveTo(canvasCaida.width / 2 + 20, y + arrowLength);
+                ctxCaida.lineTo(canvasCaida.width / 2 + 15, y + arrowLength - 5);
+                ctxCaida.lineTo(canvasCaida.width / 2 + 25, y + arrowLength - 5);
+                ctxCaida.fillStyle = '#333';
+                ctxCaida.fill();
+                
+                // Etiqueta v
+                ctxCaida.fillText('v', canvasCaida.width / 2 + 30, y + arrowLength/2);
+            }
+        }
+
+        function drawScene() {
+            ctxCaida.clearRect(0, 0, canvasCaida.width, canvasCaida.height);
+            
+            // Suelo
+            ctxCaida.fillStyle = '#94a3b8';
+            ctxCaida.fillRect(0, canvasCaida.height - 20, canvasCaida.width, 20);
+
+            // Regla / Escala
+            ctxCaida.strokeStyle = '#cbd5e1';
+            ctxCaida.beginPath();
+            ctxCaida.moveTo(50, 20);
+            ctxCaida.lineTo(50, canvasCaida.height - 20);
+            ctxCaida.stroke();
+            // Marcas
+            for(let i=0; i<=100; i+=10) {
+                // Mapear metros a pixeles (inverso)
+                // Suelo es 0m (canvas.height - 20). Arriba es h0.
+                // Simplifiquemos: Escala fija visual.
+            }
+
+            // Fantasmas (Rastro)
+            ghosts.forEach(g => {
+                ctxCaida.fillStyle = 'rgba(232, 93, 4, 0.2)';
+                ctxCaida.beginPath();
+                ctxCaida.arc(canvasCaida.width / 2, g, 10, 0, Math.PI * 2);
+                ctxCaida.fill();
+            });
+
+            const currentV = g * t;
+            drawBall(yBall, currentV);
+        }
+
+        function updateCaida() {
+            if (!isFalling) return;
+
+            t += 0.05; // Paso de tiempo
+            
+            // Ecuación: y = y0 + 0.5 * g * t^2 (en pixeles, y0 es top)
+            // Metros reales recorridos:
+            const distMetros = 0.5 * g * t * t;
+            const distPixels = distMetros * pixelsPerMeter;
+            
+            yBall = 40 + distPixels;
+
+            // Guardar rastro cada cierto tiempo
+            if (Math.floor(t * 100) % 10 === 0) {
+                ghosts.push(yBall);
+            }
+
+            // Colisión suelo
+            if (yBall >= canvasCaida.height - 32) {
+                yBall = canvasCaida.height - 32;
+                isFalling = false;
+            }
+
+            // UI Updates
+            timeDisplay.textContent = t.toFixed(2);
+            velCaidaDisplay.textContent = (g * t).toFixed(1);
+
+            drawScene();
+            if (isFalling) requestAnimationFrame(updateCaida);
+        }
+
+        alturaInput.addEventListener('input', (e) => {
+            h0 = parseInt(e.target.value);
+            alturaDisplay.textContent = h0 + ' m';
+            // Ajustar escala visual: mas altura = mas pixeles por metro NO, al reves.
+            // Para que quepa en pantalla:
+            // Altura disponible = canvas.height - 60.
+            pixelsPerMeter = (canvasCaida.height - 60) / h0;
+            
+            // Reset visual
+            yBall = 40;
+            ghosts = [];
+            drawScene();
+        });
+
+        document.getElementById('iniciarCaida').addEventListener('click', () => {
+            if (!isFalling) {
+                isFalling = true;
+                t = 0;
+                ghosts = [];
+                yBall = 40;
+                pixelsPerMeter = (canvasCaida.height - 60) / h0;
+                updateCaida();
+            }
+        });
+        document.getElementById('reiniciarCaida').addEventListener('click', () => {
+            isFalling = false;
+            t = 0;
+            yBall = 40;
+            ghosts = [];
+            timeDisplay.textContent = "0.00";
+            velCaidaDisplay.textContent = "0.0";
+            drawScene();
+        });
+
+        // Init Caida
+        pixelsPerMeter = (canvasCaida.height - 60) / 60;
+        drawScene();
+
+
+        // --- 3. GRÁFICO CHART.JS (COMPARATIVA) ---
+        const ctxChart = document.getElementById('motionChart').getContext('2d');
+        
+        // Generar datos
+        const timeLabels = [0, 1, 2, 3, 4, 5, 6, 7, 8];
+        const dataMRU = timeLabels.map(t => 10 * t); // v = 10 m/s
+        const dataMRUV = timeLabels.map(t => 0 + 0*t + 0.5 * 4 * t*t); // a = 4 m/s^2
+
+        new Chart(ctxChart, {
+            type: 'line',
+            data: {
+                labels: timeLabels,
+                datasets: [
+                    {
+                        label: 'MRU (v = 10 m/s)',
+                        data: dataMRU,
+                        borderColor: '#0077b6',
+                        backgroundColor: 'transparent',
+                        borderWidth: 3,
+                        tension: 0
+                    },
+                    {
+                        label: 'MRUV (a = 4 m/s²)',
+                        data: dataMRUV,
+                        borderColor: '#e85d04',
+                        backgroundColor: 'transparent',
+                        borderWidth: 3,
+                        tension: 0.4
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'top' },
+                    tooltip: {
+                        mode: 'index',
+                        intersect: false,
+                    }
+                },
+                scales: {
+                    x: {
+                        title: { display: true, text: 'Tiempo (s)' }
+                    },
+                    y: {
+                        title: { display: true, text: 'Posición (m)' }
+                    }
+                }
+            }
+        });
+
+        // --- 4. SOLUCIONES Y QUIZ ---
+        // (Lógica reutilizada y pulida)
+        document.querySelectorAll('.btn-solucion').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const target = document.getElementById(this.dataset.target);
+                target.classList.toggle('mostrar');
+                this.textContent = target.classList.contains('mostrar') ? 'Ocultar Solución' : 'Ver Solución';
+            });
+        });
+
+        document.querySelectorAll('.quiz-option').forEach(opt => {
+            opt.addEventListener('click', function() {
+                const parent = this.closest('.quiz-item');
+                const feedback = parent.querySelector('.feedback');
+                const isCorrect = this.dataset.correct === "true";
+                
+                // Reset visual
+                parent.querySelectorAll('.quiz-option').forEach(o => {
+                    o.classList.remove('selected', 'bg-red-100', 'border-red-500', 'text-red-800', 'bg-green-100', 'border-green-500', 'text-green-800');
+                    o.classList.add('border-gray-200');
+                });
+
+                this.classList.remove('border-gray-200');
+                
+                feedback.classList.remove('hidden', 'correct', 'incorrect');
+                
+                if (isCorrect) {
+                    this.classList.add('bg-green-100', 'border-green-500', 'text-green-800');
+                    feedback.textContent = "✅ ¡Correcto!";
+                    feedback.classList.add('correct');
+                } else {
+                    this.classList.add('bg-red-100', 'border-red-500', 'text-red-800');
+                    feedback.textContent = "❌ Inténtalo de nuevo.";
+                    feedback.classList.add('incorrect');
+                }
+            });
+        });
+    </script>
+
+  <script defer src="/assets/site-shell.js"></script>
+</body>
+</html>

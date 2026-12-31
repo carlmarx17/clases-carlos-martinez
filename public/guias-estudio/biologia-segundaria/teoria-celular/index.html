@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teoría Celular | Historia de la Vida</title>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        /* --- Variables Estilo "Explorador/Vintage" --- */
+        :root {
+            --paper-bg: #fdfbf7;       /* Color papel antiguo */
+            --ink-color: #2c3e50;      /* Azul tinta oscuro */
+            --accent-gold: #d4a017;    /* Dorado latón */
+            --accent-green: #558b2f;   /* Verde botánico */
+            --highlight: #fff9c4;      /* Resaltador amarillo suave */
+            --radius: 12px;
+            --shadow: 0 6px 15px rgba(44, 62, 80, 0.1);
+        }
+
+        /* --- Reset y Base --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background-color: var(--paper-bg);
+            color: var(--ink-color);
+            line-height: 1.7;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23d4a017' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .container { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+
+        h1, h2, h3 {
+            font-family: 'Merriweather', serif;
+            color: var(--ink-color);
+        }
+
+        /* --- Navbar --- */
+        nav {
+            background: white;
+            border-bottom: 3px solid var(--accent-gold);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow);
+        }
+
+        nav .container { display: flex; justify-content: space-between; align-items: center; }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent-green);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--ink-color);
+            margin-left: 20px;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+        .nav-links a:hover { color: var(--accent-gold); }
+
+        /* --- Hero Section --- */
+        .hero {
+            text-align: center;
+            padding: 60px 0;
+        }
+
+        .hero h1 { font-size: 3rem; margin-bottom: 10px; }
+        .hero p { font-size: 1.2rem; max-width: 700px; margin: 0 auto; opacity: 0.8; }
+        
+        .postulados-badge {
+            display: inline-block;
+            background: var(--accent-green);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        /* --- Los 3 Postulados (Cards) --- */
+        .postulados-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 60px;
+        }
+
+        .postulado-card {
+            background: white;
+            border: 1px solid #e0e0e0;
+            padding: 30px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            border-left: 5px solid var(--accent-gold);
+            transition: transform 0.3s;
+        }
+
+        .postulado-card:hover { transform: translateY(-5px); }
+
+        .num-postulado {
+            font-size: 3rem;
+            font-family: 'Merriweather', serif;
+            color: rgba(212, 160, 23, 0.2);
+            position: absolute;
+            top: 10px;
+            right: 20px;
+        }
+
+        .postulado-card h3 { margin-bottom: 15px; position: relative; z-index: 1; }
+
+        /* --- Laboratorio Histórico (Interactive) --- */
+        .lab-section {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: var(--shadow);
+            border: 1px solid #ddd;
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 40px;
+            margin-bottom: 80px;
+        }
+
+        .timeline-controls {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .scientist-btn {
+            background: var(--paper-bg);
+            border: 2px solid #ddd;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .scientist-btn:hover { border-color: var(--accent-gold); background: #fffdf0; }
+        
+        .scientist-btn.active {
+            border-color: var(--accent-green);
+            background: #e8f5e9;
+            transform: scale(1.02);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        .scientist-btn h4 { margin-bottom: 5px; color: var(--ink-color); }
+        .scientist-btn span { font-size: 0.85rem; color: #666; font-style: italic; }
+
+        /* El Microscopio */
+        .microscope-view {
+            position: relative;
+            background: #222;
+            border-radius: 20px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            border: 10px solid #444;
+            box-shadow: inset 0 0 50px rgba(0,0,0,0.8);
+        }
+        
+        /* Efecto Lente Circular */
+        .lens-mask {
+            width: 350px;
+            height: 350px;
+            border-radius: 50%;
+            overflow: hidden;
+            position: relative;
+            border: 15px solid rgba(212, 160, 23, 0.8); /* Borde de latón */
+            box-shadow: 0 0 30px rgba(0,0,0,0.5);
+            background: #e0f2f1; /* Luz de microscopio */
+        }
+
+        canvas { width: 100%; height: 100%; }
+
+        .lens-overlay {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: radial-gradient(circle, transparent 40%, rgba(0,0,0,0.2) 80%, rgba(0,0,0,0.6) 100%);
+            pointer-events: none;
+        }
+
+        .info-discovery {
+            margin-top: 20px;
+            text-align: center;
+            color: #ddd;
+            font-style: italic;
+        }
+
+        /* --- Footer --- */
+        .footer {
+            text-align: center;
+            padding: 40px;
+            border-top: 2px solid var(--accent-gold);
+            background: white;
+            margin-top: 40px;
+        }
+
+        /* Responsive */
+        @media (max-width: 800px) {
+            .lab-section { grid-template-columns: 1fr; }
+            .lens-mask { width: 280px; height: 280px; margin: 0 auto; }
+            .hero h1 { font-size: 2rem; }
+        }
+    </style>
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/assets/site-shell.css">
+  <meta name="site-route" content="/guias-estudio/biologia-segundaria/teoria-celular">
+  <meta name="site-category" content="Biología">
+  <meta name="site-label" content="Teoria Celular">
+</head>
+<body>
+
+    <nav>
+        <div class="container">
+            <a href="#" class="logo">🔬 Historia Celular</a>
+            <div class="nav-links">
+                <a href="#postulados">Postulados</a>
+                <a href="#historia">Línea de Tiempo</a>
+                <a href="#contacto">Clases</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <section class="hero">
+            <span class="postulados-badge">Biología Fundamental</span>
+            <h1>La Teoría que Cambió Todo</h1>
+            <p>Antes de 1665, nadie sabía que estabamos hechos de piezas diminutas. Descubre cómo pasamos de no saber nada a entender la unidad básica de la vida.</p>
+        </section>
+
+        <section id="postulados">
+            <h2 style="text-align: center; margin-bottom: 30px;">Los 3 Principios Sagrados</h2>
+            <div class="postulados-grid">
+                <div class="postulado-card">
+                    <span class="num-postulado">1</span>
+                    <h3>Unidad Estructural</h3>
+                    <p>Todos los seres vivos (plantas, animales, bacterias) están formados por una o más células.</p>
+                </div>
+                <div class="postulado-card">
+                    <span class="num-postulado">2</span>
+                    <h3>Unidad Funcional</h3>
+                    <p>La célula es la unidad más pequeña que puede realizar todas las funciones vitales (respirar, nutrirse, etc.).</p>
+                </div>
+                <div class="postulado-card">
+                    <span class="num-postulado">3</span>
+                    <h3>Unidad de Origen</h3>
+                    <p>Toda célula proviene de otra célula preexistente. (¡No aparecen por magia!).</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="lab-section" id="historia">
+            <div class="timeline-controls">
+                <h3 style="margin-bottom: 15px;">🔍 ¿Quién mira por el microscopio?</h3>
+                
+                <div class="scientist-btn active" onclick="setScientist('hooke')">
+                    <h4>1665: Robert Hooke</h4>
+                    <span>Observa un corcho y acuña el término "Célula".</span>
+                </div>
+                
+                <div class="scientist-btn" onclick="setScientist('leeuwenhoek')">
+                    <h4>1674: Anton van Leeuwenhoek</h4>
+                    <span>Mejora lentes y ve "Animálculos" (bacterias) vivos en agua.</span>
+                </div>
+                
+                <div class="scientist-btn" onclick="setScientist('schleiden')">
+                    <h4>1838: Matthias Schleiden</h4>
+                    <span>Concluye que todas las <strong>plantas</strong> están hechas de células.</span>
+                </div>
+                
+                <div class="scientist-btn" onclick="setScientist('schwann')">
+                    <h4>1839: Theodor Schwann</h4>
+                    <span>Extiende la teoría: ¡Los <strong>animales</strong> también son células!</span>
+                </div>
+                
+                <div class="scientist-btn" onclick="setScientist('virchow')">
+                    <h4>1855: Rudolf Virchow</h4>
+                    <span>"Omnis cellula e cellula": Las células se dividen.</span>
+                </div>
+            </div>
+
+            <div class="microscope-view">
+                <div class="lens-mask">
+                    <canvas id="scopeCanvas"></canvas>
+                    <div class="lens-overlay"></div>
+                </div>
+                <p class="info-discovery" id="discoveryText">
+                    Vista del corcho: Hooke vio pequeñas celdas vacías parecidas a un panal.
+                </p>
+            </div>
+        </section>
+    </div>
+
+    <footer class="footer">
+        <h3>¿Te apasiona la biología?</h3>
+        <p>Aprende más sobre mitosis, meiosis y orgánulos en mis clases personalizadas.</p>
+        <button style="margin-top: 15px; padding: 10px 25px; background: var(--accent-gold); border: none; border-radius: 5px; cursor: pointer; color: white; font-weight: bold;">Contactar Tutor</button>
+        <p style="margin-top: 20px; font-size: 0.8rem; opacity: 0.6;">© 2025 Laboratorio Educativo</p>
+    </footer>
+
+    <script>
+        // --- Configuración Canvas ---
+        const canvas = document.getElementById('scopeCanvas');
+        const ctx = canvas.getContext('2d');
+        let currentScientist = 'hooke';
+        let time = 0;
+
+        // Ajustar tamaño interno del canvas para alta resolución
+        canvas.width = 400;
+        canvas.height = 400;
+
+        // Textos descriptivos
+        const descriptions = {
+            hooke: "Vista del Corcho: Hooke vio paredes celulares de células vegetales muertas. Parecían las celdas de un monje.",
+            leeuwenhoek: "Agua de estanque: ¡Vida en movimiento! Pequeños organismos nadando frenéticamente.",
+            schleiden: "Tejido Vegetal: Estructuras rectangulares y verdes ordenadas, formando la estructura de la planta.",
+            schwann: "Tejido Animal: Células más redondas, suaves y complejas formando el cartílago.",
+            virchow: "Mitosis: El momento exacto en que una célula madre se divide para crear dos células hijas."
+        };
+
+        // --- Generación de "Animálculos" aleatorios ---
+        const animalculos = [];
+        for(let i=0; i<15; i++) {
+            animalculos.push({
+                x: Math.random() * 400,
+                y: Math.random() * 400,
+                speedX: (Math.random() - 0.5) * 2,
+                speedY: (Math.random() - 0.5) * 2,
+                size: Math.random() * 3 + 2
+            });
+        }
+
+        // --- Loop de Animación ---
+        function draw() {
+            // Fondo "Luz de microscopio"
+            ctx.fillStyle = '#e0f2f1'; 
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            time += 0.05;
+
+            switch(currentScientist) {
+                case 'hooke':
+                    drawHooke();
+                    break;
+                case 'leeuwenhoek':
+                    drawLeeuwenhoek();
+                    break;
+                case 'schleiden':
+                    drawSchleiden();
+                    break;
+                case 'schwann':
+                    drawSchwann();
+                    break;
+                case 'virchow':
+                    drawVirchow();
+                    break;
+            }
+
+            // Efecto de suciedad/imperfección de lente antigua
+            drawGrain();
+
+            requestAnimationFrame(draw);
+        }
+
+        // --- Dibujo: Hooke (Corcho - Celdillas estáticas) ---
+        function drawHooke() {
+            ctx.strokeStyle = '#8d6e63'; // Marrón corcho
+            ctx.lineWidth = 3;
+            
+            const size = 40;
+            for(let x=0; x<canvas.width; x+=size) {
+                for(let y=0; y<canvas.height; y+=size) {
+                    // Dibujar hexágonos/rectángulos imperfectos
+                    ctx.strokeRect(x, y, size, size);
+                }
+            }
+        }
+
+        // --- Dibujo: Leeuwenhoek (Bacterias moviéndose) ---
+        function drawLeeuwenhoek() {
+            ctx.fillStyle = '#263238'; // Bacterias oscuras
+            
+            animalculos.forEach(bug => {
+                // Movimiento browniano
+                bug.x += bug.speedX + Math.sin(time * 5) * 0.5;
+                bug.y += bug.speedY + Math.cos(time * 5) * 0.5;
+
+                // Rebote
+                if(bug.x < 0 || bug.x > 400) bug.speedX *= -1;
+                if(bug.y < 0 || bug.y > 400) bug.speedY *= -1;
+
+                // Dibujar
+                ctx.beginPath();
+                ctx.ellipse(bug.x, bug.y, bug.size * 2, bug.size, time * 2, 0, Math.PI * 2);
+                ctx.fill();
+                
+                // Flagelo (colita)
+                ctx.beginPath();
+                ctx.moveTo(bug.x, bug.y);
+                ctx.lineTo(bug.x + Math.sin(time*10)*10, bug.y + 10);
+                ctx.stroke();
+            });
+        }
+
+        // --- Dibujo: Schleiden (Células Vegetales) ---
+        function drawSchleiden() {
+            ctx.strokeStyle = '#2e7d32'; // Verde pared
+            ctx.fillStyle = '#a5d6a7'; // Verde claro
+            ctx.lineWidth = 4;
+            
+            const w = 80;
+            const h = 50;
+            
+            for(let x=20; x<400; x+=w) {
+                for(let y=20; y<400; y+=h) {
+                    ctx.fillRect(x+2, y+2, w-4, h-4);
+                    ctx.strokeRect(x, y, w, h);
+                    
+                    // Núcleo
+                    ctx.fillStyle = '#1b5e20';
+                    ctx.beginPath();
+                    ctx.arc(x + w/2, y + h/2, 8, 0, Math.PI*2);
+                    ctx.fill();
+                    ctx.fillStyle = '#a5d6a7'; // Restaurar color
+                }
+            }
+        }
+
+        // --- Dibujo: Schwann (Células Animales) ---
+        function drawSchwann() {
+            ctx.fillStyle = '#ffcdd2'; // Rosa tejido
+            ctx.strokeStyle = '#e57373';
+            
+            // Dibujar patrón hexagonal suave (tejido epitelial)
+            for(let i=0; i<30; i++) {
+                const cx = (i % 5) * 80 + 40;
+                const cy = Math.floor(i / 5) * 70 + 40;
+                
+                ctx.beginPath();
+                ctx.arc(cx, cy, 35, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.stroke();
+                
+                // Núcleo
+                ctx.fillStyle = '#b71c1c';
+                ctx.beginPath();
+                ctx.arc(cx, cy, 10, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.fillStyle = '#ffcdd2';
+            }
+        }
+
+        // --- Dibujo: Virchow (Mitosis) ---
+        function drawVirchow() {
+            // Ciclo de división basado en el tiempo
+            const cycle = (Math.sin(time) + 1) / 2; // 0 a 1
+            const separation = cycle * 40;
+            const pinch = 100 - (cycle * 30); // Estrechamiento
+
+            const cx = 200;
+            const cy = 200;
+
+            ctx.fillStyle = '#ce93d8'; // Violeta (tinción)
+            
+            // Dibujar dos círculos que se separan y unen (Metabola effect simple)
+            ctx.beginPath();
+            ctx.arc(cx - separation, cy, 50, 0, Math.PI * 2);
+            ctx.arc(cx + separation, cy, 50, 0, Math.PI * 2);
+            ctx.fill();
+            
+            // Núcleos duplicándose
+            ctx.fillStyle = '#4a148c';
+            ctx.beginPath();
+            ctx.arc(cx - separation, cy, 15, 0, Math.PI * 2);
+            ctx.arc(cx + separation, cy, 15, 0, Math.PI * 2);
+            ctx.fill();
+            
+            ctx.fillStyle = "#333";
+            ctx.font = "16px Arial";
+            ctx.fillText("Omnis cellula e cellula", 120, 350);
+        }
+
+        function drawGrain() {
+            // Ruido estático para parecer lente vieja
+            ctx.fillStyle = "rgba(0,0,0,0.05)";
+            for(let i=0; i<20; i++) {
+                ctx.fillRect(Math.random()*400, Math.random()*400, 2, 2);
+            }
+        }
+
+        // --- Interacción ---
+        function setScientist(name) {
+            currentScientist = name;
+            
+            // Actualizar botones
+            document.querySelectorAll('.scientist-btn').forEach(btn => btn.classList.remove('active'));
+            event.currentTarget.classList.add('active'); // Nota: usa currentTarget para asegurar que toma el div
+            
+            // Actualizar texto
+            document.getElementById('discoveryText').textContent = descriptions[name];
+        }
+
+        // Iniciar
+        draw();
+
+    </script>
+
+  <script defer src="/assets/site-shell.js"></script>
+</body>
+</html>

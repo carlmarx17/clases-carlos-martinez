@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Odisea Bioquímica: La Isla de los Carbohidratos</title>
+    <style>
+        /* --- VARIABLES BIOQUÍMICAS --- */
+        :root {
+            --color-carbohidratos: #4CAF50;
+            --color-carbohidratos-claro: #C8E6C9;
+            --color-carbohidratos-intenso: #2E7D32;
+            --color-lipidos: #FF9800;
+            --color-proteinas: #2196F3;
+            --color-nucleicos: #9C27B0;
+            --color-metabolismo: #F44336;
+            --color-ulises: #795548;
+            --color-itaca: #3F51B5;
+            --color-mar: #03A9F4;
+            --color-fondo: #f5f5f5;
+            --color-texto: #212121;
+            --color-blanco: #ffffff;
+            --color-gris: #757575;
+            --color-gris-claro: #e0e0e0;
+            
+            /* Gradientes */
+            --gradiente-mar: linear-gradient(135deg, #03A9F4, #01579B);
+            --gradiente-tierra: linear-gradient(135deg, #795548, #5D4037);
+            --gradiente-carbohidratos: linear-gradient(135deg, #4CAF50, #2E7D32);
+            
+            /* Sombras */
+            --sombra-suave: 0 5px 15px rgba(0, 0, 0, 0.1);
+            --sombra-media: 0 8px 25px rgba(0, 0, 0, 0.15);
+            --sombra-fuerte: 0 12px 30px rgba(0, 0, 0, 0.2);
+            
+            /* Bordes */
+            --borde-redondeado-lg: 20px;
+            --borde-redondeado-md: 15px;
+            --borde-redondeado-sm: 10px;
+            
+            /* Transiciones */
+            --transicion: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --transicion-lenta: all 0.8s ease;
+        }
+
+        .modo-oscuro {
+            --color-fondo: #121212;
+            --color-texto: #e0e0e0;
+            --color-blanco: #1e1e1e;
+            --color-gris: #b0b0b0;
+            --color-gris-claro: #2d2d2d;
+            --sombra-suave: 0 5px 15px rgba(0, 0, 0, 0.3);
+            --sombra-media: 0 8px 25px rgba(0, 0, 0, 0.4);
+            --sombra-fuerte: 0 12px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        /* --- ESTILOS BASE --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', 'Inter', system-ui, sans-serif;
+            background-color: var(--color-fondo);
+            color: var(--color-texto);
+            line-height: 1.6;
+            transition: var(--transicion);
+            min-height: 100vh;
+            background-image: radial-gradient(circle at 10% 20%, rgba(76, 175, 80, 0.05) 0%, transparent 20%),
+                              radial-gradient(circle at 90% 80%, rgba(33, 150, 243, 0.05) 0%, transparent 20%);
+        }
+
+        .contenedor {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px 60px;
+        }
+
+        /* --- NAVBAR --- */
+        .navbar {
+            background-color: var(--color-blanco);
+            padding: 15px 30px;
+            border-radius: 50px;
+            margin: 20px auto;
+            box-shadow: var(--sombra-media);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1100px;
+            position: sticky;
+            top: 20px;
+            z-index: 1000;
+            border: 2px solid var(--color-carbohidratos);
+        }
+
+        .logo { 
+            font-size: 1.5rem; 
+            font-weight: 800; 
+            color: var(--color-carbohidratos); 
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo span:first-child {
+            font-size: 2rem;
+            animation: brillo 3s infinite alternate;
+        }
+
+        .boton-modo {
+            background: var(--color-gris-claro);
+            border: none;
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            color: var(--color-texto);
+            font-weight: bold;
+            transition: var(--transicion);
+        }
+        
+        .boton-modo:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--sombra-suave);
+        }
+
+        /* --- HERO ODISEA --- */
+        .hero-odisea {
+            background: var(--gradiente-mar);
+            color: white;
+            padding: 80px 20px;
+            border-radius: var(--borde-redondeado-lg);
+            text-align: center;
+            margin-bottom: 50px;
+            box-shadow: var(--sombra-fuerte);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-odisea::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url('https://cdn-icons-png.flaticon.com/512/3094/3094979.png');
+            background-size: 200px;
+            background-repeat: repeat;
+            opacity: 0.1;
+        }
+
+        .hero-odisea h1 { 
+            font-size: 3.5rem; 
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+            text-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero-odisea p {
+            font-size: 1.4rem;
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+            color: rgba(255, 255, 255, 0.95);
+            font-style: italic;
+        }
+
+        .icono-odisea {
+            font-size: 5rem;
+            margin-bottom: 20px;
+            display: block;
+            animation: flotar 6s infinite alternate;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* --- ANIMACIONES --- */
+        @keyframes brillo {
+            0% { text-shadow: 0 0 5px var(--color-carbohidratos); }
+            100% { text-shadow: 0 0 20px var(--color-carbohidratos), 0 0 30px var(--color-carbohidratos-intenso); }
+        }
+
+        @keyframes flotar {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        @keyframes aparecer {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes navegar {
+            0% { transform: translateX(-100px); }
+            100% { transform: translateX(calc(100vw + 100px)); }
+        }
+
+        .animacion-brillo {
+            animation: brillo 3s infinite alternate;
+        }
+
+        .animacion-flotar {
+            animation: flotar 5s ease-in-out infinite;
+        }
+
+        .animacion-aparecer {
+            animation: aparecer 1s ease forwards;
+        }
+
+        /* --- MAPA DEL VIAJE --- */
+        .mapa-viaje {
+            background: var(--color-blanco);
+            border-radius: var(--borde-redondeado-lg);
+            padding: 40px;
+            margin: 60px 0;
+            box-shadow: var(--sombra-media);
+            border: 3px solid var(--color-carbohidratos);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .mapa-viaje::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, 
+                var(--color-carbohidratos) 0%, 
+                var(--color-lipidos) 25%, 
+                var(--color-proteinas) 50%, 
+                var(--color-nucleicos) 75%, 
+                var(--color-metabolismo) 100%);
+        }
+
+        .mapa-viaje h2 {
+            color: var(--color-carbohidratos);
+            margin-bottom: 30px;
+            font-size: 2.2rem;
+            text-align: center;
+        }
+
+        .etapas-viaje {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 40px 0;
+            position: relative;
+        }
+
+        @media (max-width: 768px) {
+            .etapas-viaje {
+                flex-direction: column;
+                gap: 30px;
+            }
+        }
+
+        .etapa {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+            width: 18%;
+        }
+
+        @media (max-width: 768px) {
+            .etapa {
+                width: 100%;
+                flex-direction: row;
+                gap: 20px;
+            }
+        }
+
+        .punto-etapa {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--color-gris-claro);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 10px;
+            font-weight: bold;
+            transition: var(--transicion);
+            border: 3px solid transparent;
+            font-size: 1.5rem;
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            .punto-etapa {
+                margin-bottom: 0;
+            }
+        }
+
+        .etapa.activa .punto-etapa {
+            transform: scale(1.1);
+        }
+
+        .etapa.carbohidratos .punto-etapa { 
+            background: var(--gradiente-carbohidratos); 
+            border-color: var(--color-carbohidratos);
+        }
+        .etapa.lipidos .punto-etapa { 
+            background: linear-gradient(135deg, var(--color-lipidos), #FF5722); 
+            border-color: var(--color-lipidos);
+        }
+        .etapa.proteinas .punto-etapa { 
+            background: linear-gradient(135deg, var(--color-proteinas), #0D47A1); 
+            border-color: var(--color-proteinas);
+        }
+        .etapa.nucleicos .punto-etapa { 
+            background: linear-gradient(135deg, var(--color-nucleicos), #6A1B9A); 
+            border-color: var(--color-nucleicos);
+        }
+        .etapa.metabolismo .punto-etapa { 
+            background: linear-gradient(135deg, var(--color-metabolismo), #B71C1C); 
+            border-color: var(--color-metabolismo);
+        }
+
+        .etapa.itaca .punto-etapa {
+            background: linear-gradient(135deg, var(--color-itaca), #1A237E);
+            border-color: var(--color-itaca);
+            animation: brillo 2s infinite alternate;
+        }
+
+        .nombre-etapa {
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .etapa.activa .nombre-etapa {
+            color: var(--color-carbohidratos);
+            font-weight: bold;
+        }
+
+        .linea-viaje {
+            position: absolute;
+            top: 30px;
+            left: 10%;
+            right: 10%;
+            height: 3px;
+            background: var(--color-gris-claro);
+            z-index: 1;
+        }
+
+        @media (max-width: 768px) {
+            .linea-viaje {
+                display: none;
+            }
+        }
+
+        /* --- BARCO DE ULISES --- */
+        .barco-ulises {
+            position: fixed;
+            bottom: 20px;
+            left: -100px;
+            width: 100px;
+            z-index: 100;
+            animation: navegar 30s linear infinite;
+            opacity: 0.9;
+            pointer-events: none;
+        }
+
+        .barco-ulises img {
+            width: 100%;
+            filter: drop-shadow(0 5px 5px rgba(0,0,0,0.3));
+        }
+
+        /* --- ISLA CARBOHIDRATOS --- */
+        .isla-tema {
+            background: var(--color-blanco);
+            border-radius: var(--borde-redondeado-lg);
+            padding: 40px;
+            margin: 60px 0;
+            box-shadow: var(--sombra-media);
+            border-left: 8px solid var(--color-carbohidratos);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .isla-tema::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradiente-carbohidratos);
+        }
+
+        .isla-tema h2 {
+            color: var(--color-carbohidratos);
+            margin-bottom: 20px;
+            font-size: 2.2rem;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .isla-tema h2 span {
+            background: var(--gradiente-carbohidratos);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+        }
+
+        .metafora-isla {
+            background: linear-gradient(135deg, rgba(76, 175, 80, 0.1), rgba(46, 125, 50, 0.1));
+            border-radius: var(--borde-redondeado-md);
+            padding: 25px;
+            margin: 25px 0;
+            border-left: 4px solid var(--color-carbohidratos-intenso);
+            font-style: italic;
+        }
+
+        /* --- ESTRUCTURA CARBOHIDRATOS --- */
+        .estructura-carbohidratos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .tipo-carbohidrato {
+            background: var(--color-blanco);
+            border-radius: var(--borde-redondeado-md);
+            padding: 25px;
+            box-shadow: var(--sombra-suave);
+            transition: var(--transicion);
+            border-top: 5px solid var(--color-carbohidratos);
+        }
+
+        .tipo-carbohidrato:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--sombra-media);
+        }
+
+        .tipo-carbohidrato h3 {
+            color: var(--color-carbohidratos-intenso);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .tipo-carbohidrato h3 span {
+            background: var(--color-carbohidratos);
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .ejemplos {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .ejemplo {
+            background: var(--color-carbohidratos-claro);
+            color: var(--color-carbohidratos-intenso);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        /* --- FORMULAS QUÍMICAS --- */
+        .formulas-quimicas {
+            background: var(--color-blanco);
+            border-radius: var(--borde-redondeado-lg);
+            padding: 40px;
+            margin: 60px 0;
+            box-shadow: var(--sombra-media);
+            border-top: 5px solid var(--color-carbohidratos-intenso);
+            text-align: center;
+        }
+
+        .formulas-quimicas h2 {
+            color: var(--color-carbohidratos-intenso);
+            margin-bottom: 30px;
+            font-size: 2rem;
+        }
+
+        .grid-formulas {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .formula {
+            background: var(--color-fondo);
+            border-radius: var(--borde-redondeado-md);
+            padding: 20px;
+            border: 2px solid var(--color-carbohidratos-claro);
+            transition: var(--transicion);
+        }
+
+        .formula:hover {
+            transform: translateY(-5px);
+            border-color: var(--color-carbohidratos);
+            box-shadow: var(--sombra-suave);
+        }
+
+        .formula h4 {
+            color: var(--color-carbohidratos);
+            margin-bottom: 15px;
+        }
+
+        .imagen-formula {
+            max-width: 100%;
+            height: auto;
+            border-radius: var(--borde-redondeado-sm);
+            margin-top: 10px;
+        }
+
+        /* --- FUNCIONES BIOLÓGICAS --- */
+        .funciones-biologicas {
+            background: linear-gradient(135deg, rgba(76, 175, 80, 0.1), rgba(200, 230, 201, 0.1));
+            border-radius: var(--borde-redondeado-lg);
+            padding: 40px;
+            margin: 60px 0;
+            border: 2px dashed var(--color-carbohidratos);
+        }
+
+        .funciones-biologicas h2 {
+            color: var(--color-carbohidratos-intenso);
+            margin-bottom: 30px;
+            font-size: 2rem;
+            text-align: center;
+        }
+
+        .grid-funciones {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .funcion {
+            background: var(--color-blanco);
+            border-radius: var(--borde-redondeado-md);
+            padding: 25px;
+            box-shadow: var(--sombra-suave);
+            border-left: 5px solid var(--color-carbohidratos);
+            transition: var(--transicion);
+        }
+
+        .funcion:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--sombra-media);
+        }
+
+        .funcion h3 {
+            color: var(--color-carbohidratos);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .icono-funcion {
+            background: var(--color-carbohidratos);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        /* --- DESAFÍOS DE ULISES --- */
+        .desafios-ulises {
+            background: var(--gradiente-tierra);
+            color: white;
+            border-radius: var(--borde-redondeado-lg);
+            padding: 40px;
+            margin: 60px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .desafios-ulises::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--color-ulises), var(--color-carbohidratos));
+        }
+
+        .desafios-ulises h2 {
+            color: white;
+            margin-bottom: 30px;
+            font-size: 2rem;
+            text-align: center;
+        }
+
+        .desafio {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: var(--borde-redondeado-md);
+            padding: 25px;
+            margin-bottom: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: var(--transicion);
+        }
+
+        .desafio:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .respuesta-desafio {
+            background: rgba(255, 255, 255, 0.9);
+            color: var(--color-texto);
+            border-radius: var(--borde-redondeado-sm);
+            padding: 15px;
+            margin-top: 15px;
+            display: none;
+            animation: aparecer 0.5s ease;
+        }
+
+        .respuesta-desafio.mostrar {
+            display: block;
+        }
+
+        /* --- NAVEGACIÓN --- */
+        .navegacion-viaje {
+            display: flex;
+            justify-content: space-between;
+            margin: 40px 0;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .btn-viaje {
+            padding: 15px 30px;
+            border: none;
+            border-radius: var(--borde-redondeado-md);
+            font-weight: bold;
+            cursor: pointer;
+            transition: var(--transicion);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: var(--sombra-media);
+            font-size: 1.1rem;
+        }
+
+        .btn-viaje.anterior {
+            background: var(--color-gris-claro);
+            color: var(--color-texto);
+        }
+
+        .btn-viaje.siguiente {
+            background: var(--gradiente-carbohidratos);
+            color: white;
+        }
+
+        .btn-viaje:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--sombra-fuerte);
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .hero-odisea h1 { font-size: 2.5rem; }
+            .hero-odisea p { font-size: 1.1rem; }
+            .estructura-carbohidratos { grid-template-columns: 1fr; }
+            .grid-formulas { grid-template-columns: 1fr; }
+            .grid-funciones { grid-template-columns: 1fr; }
+            .navegacion-viaje { flex-direction: column; }
+            .btn-viaje { width: 100%; justify-content: center; }
+            .barco-ulises { display: none; }
+            .navbar { flex-direction: column; gap: 15px; align-items: stretch; }
+        }
+
+        @media (max-width: 480px) {
+            .hero-odisea h1 { font-size: 2rem; }
+            .isla-tema h2 { font-size: 1.8rem; }
+            .formulas-quimicas h2, .funciones-biologicas h2 { font-size: 1.6rem; }
+        }
+    </style>
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/assets/site-shell.css">
+  <meta name="site-route" content="/guias-estudio/bioquimica">
+  <meta name="site-category" content="Bioquímica">
+  <meta name="site-label" content="Bioquimica">
+</head>
+<body>
+
+    <!-- Barco de Ulises navegando -->
+    <div class="barco-ulises">
+        <img src="https://cdn-icons-png.flaticon.com/512/3094/3094979.png" alt="Barco de Ulises">
+    </div>
+
+    <nav class="navbar">
+        <div class="logo">
+            <span>⚓</span>
+            <span>La Odisea Bioquímica</span>
+        </div>
+        <button class="boton-modo" id="botonModo">🌙 Modo Noche</button>
+    </nav>
+
+    <div class="contenedor">
+        
+        <!-- Hero Odisea -->
+        <header class="hero-odisea animacion-aparecer">
+            <div class="icono-odisea animacion-flotar">🌊</div>
+            <h1>La Odisea Bioquímica</h1>
+            <p>El viaje de Ulises de regreso a Ítaca, una metáfora del aprendizaje de la bioquímica. Cada isla representa un tema esencial para llegar a tu destino: el dominio de la vida molecular.</p>
+        </header>
+
+        <!-- Mapa del Viaje -->
+        <div class="mapa-viaje animacion-aparecer">
+            <h2>El Mapa del Viaje de Regreso a Ítaca</h2>
+            <p style="text-align: center; margin-bottom: 20px;">
+                Ulises debe superar 5 etapas esenciales en su viaje de regreso. Cada etapa representa un pilar fundamental de la bioquímica.
+            </p>
+            
+            <div class="linea-viaje"></div>
+            
+            <div class="etapas-viaje">
+                <div class="etapa carbohidratos activa">
+                    <div class="punto-etapa">C</div>
+                    <div class="nombre-etapa">Isla de los Carbohidratos</div>
+                </div>
+                
+                <div class="etapa lipidos">
+                    <div class="punto-etapa">L</div>
+                    <div class="nombre-etapa">Mar de los Lípidos</div>
+                </div>
+                
+                <div class="etapa proteinas">
+                    <div class="punto-etapa">P</div>
+                    <div class="nombre-etapa">Tierra de las Proteínas</div>
+                </div>
+                
+                <div class="etapa nucleicos">
+                    <div class="punto-etapa">N</div>
+                    <div class="nombre-etapa">Archipiélago de los Ácidos Nucleicos</div>
+                </div>
+                
+                <div class="etapa metabolismo">
+                    <div class="punto-etapa">M</div>
+                    <div class="nombre-etapa">Océano del Metabolismo</div>
+                </div>
+                
+                <div class="etapa itaca">
+                    <div class="punto-etapa">🏠</div>
+                    <div class="nombre-etapa">Ítaca: Dominio Bioquímico</div>
+                </div>
+            </div>
+            
+            <div style="background: var(--color-fondo); padding: 20px; border-radius: var(--borde-redondeado-md); margin-top: 40px; text-align: center;">
+                <p style="margin: 0; font-style: italic;">
+                    "Como Ulises enfrentó a Polifemo y sorteó a las Sirenas, tú enfrentarás monosacáridos y sorteárás rutas metabólicas. 
+                    Cada conocimiento te acerca más a tu Ítaca particular: el entendimiento completo de la bioquímica."
+                </p>
+            </div>
+        </div>
+
+        <!-- Isla de los Carbohidratos -->
+        <div class="isla-tema animacion-aparecer">
+            <h2><span>C</span> Isla de los Carbohidratos: La Tierra de la Energía Rápida</h2>
+            
+            <div class="metafora-isla">
+                <p>
+                    <strong>La metáfora:</strong> Ulises llega a la primera isla de su viaje. Aquí encuentra fuentes de energía rápida 
+                    que le permitirán continuar su travesía. Los carbohidratos son como los víveres que Ulises recolecta: 
+                    algunos son simples y de acción inmediata (monosacáridos), otros más complejos que proporcionan energía sostenida (polisacáridos).
+                </p>
+            </div>
+            
+            <p>
+                Los carbohidratos, también llamados glúcidos o azúcares, son biomoléculas compuestas principalmente por carbono, hidrógeno y oxígeno. 
+                Son la principal fuente de energía para la mayoría de los seres vivos y cumplen funciones estructurales y de reconocimiento celular.
+            </p>
+            
+            <h3 style="color: var(--color-carbohidratos-intenso); margin-top: 30px; margin-bottom: 20px;">Clasificación de los Carbohidratos</h3>
+            
+            <div class="estructura-carbohidratos">
+                <div class="tipo-carbohidrato">
+                    <h3><span>1</span> Monosacáridos</h3>
+                    <p>Unidades básicas e indivisibles de los carbohidratos. Son los azúcares más simples.</p>
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li>Glucosa: principal combustible celular</li>
+                        <li>Fructosa: azúcar de las frutas</li>
+                        <li>Galactosa: componente de la lactosa</li>
+                        <li>Ribosa: componente del ARN</li>
+                        <li>Desoxirribosa: componente del ADN</li>
+                    </ul>
+                    <div class="ejemplos">
+                        <span class="ejemplo">C₆H₁₂O₆</span>
+                        <span class="ejemplo">Aldosas</span>
+                        <span class="ejemplo">Cetosas</span>
+                    </div>
+                </div>
+                
+                <div class="tipo-carbohidrato">
+                    <h3><span>2</span> Disacáridos</h3>
+                    <p>Formados por dos monosacáridos unidos mediante enlace glucosídico.</p>
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li>Sacarosa: glucosa + fructosa (azúcar común)</li>
+                        <li>Lactosa: glucosa + galactosa (azúcar de la leche)</li>
+                        <li>Maltosa: glucosa + glucosa (azúcar de malta)</li>
+                    </ul>
+                    <div class="ejemplos">
+                        <span class="ejemplo">C₁₂H₂₂O₁₁</span>
+                        <span class="ejemplo">Enlace O-glucosídico</span>
+                    </div>
+                </div>
+                
+                <div class="tipo-carbohidrato">
+                    <h3><span>3</span> Polisacáridos</h3>
+                    <p>Macromoléculas formadas por muchas unidades de monosacáridos.</p>
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li>Almidón: reserva energética en plantas</li>
+                        <li>Glucógeno: reserva energética en animales</li>
+                        <li>Celulosa: componente estructural de plantas</li>
+                        <li>Quitina: componente de exoesqueletos</li>
+                    </ul>
+                    <div class="ejemplos">
+                        <span class="ejemplo">(C₆H₁₀O₅)ₙ</span>
+                        <span class="ejemplo">Homopolisacáridos</span>
+                        <span class="ejemplo">Heteropolisacáridos</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Fórmulas Químicas -->
+        <div class="formulas-quimicas animacion-aparecer">
+            <h2>Estructuras Químicas Clave</h2>
+            <p>Las fórmulas químicas son como los mapas que Ulises consulta para navegar. Conócelas para entender el territorio bioquímico.</p>
+            
+            <div class="grid-formulas">
+                <div class="formula">
+                    <h4>Glucosa (Fórmula lineal)</h4>
+                    <div style="background: white; padding: 15px; border-radius: var(--borde-redondeado-sm); margin-top: 10px;">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/D-glucose-chain-2D-Fischer.png/300px-D-glucose-chain-2D-Fischer.png" 
+                             alt="Fórmula de la glucosa" class="imagen-formula" style="max-height: 150px;">
+                    </div>
+                    <p style="margin-top: 10px; font-size: 0.9rem;">C₆H₁₂O₆ - Aldohexosa</p>
+                </div>
+                
+                <div class="formula">
+                    <h4>Glucosa (Fórmula cíclica)</h4>
+                    <div style="background: white; padding: 15px; border-radius: var(--borde-redondeado-sm); margin-top: 10px;">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/Glucose_cyclic_forms.svg/300px-Glucose_cyclic_forms.svg.png" 
+                             alt="Glucosa cíclica" class="imagen-formula" style="max-height: 150px;">
+                    </div>
+                    <p style="margin-top: 10px; font-size: 0.9rem;">Forma piranósica α-D-glucopiranosa</p>
+                </div>
+                
+                <div class="formula">
+                    <h4>Sacarosa</h4>
+                    <div style="background: white; padding: 15px; border-radius: var(--borde-redondeado-sm); margin-top: 10px;">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/Saccharose2.svg/300px-Saccharose2.svg.png" 
+                             alt="Sacarosa" class="imagen-formula" style="max-height: 150px;">
+                    </div>
+                    <p style="margin-top: 10px; font-size: 0.9rem;">C₁₂H₂₂O₁₁ - Glucosa + Fructosa</p>
+                </div>
+                
+                <div class="formula">
+                    <h4>Almidón (Amilosa)</h4>
+                    <div style="background: white; padding: 15px; border-radius: var(--borde-redondeado-sm); margin-top: 10px;">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/Amylose2.svg/300px-Amylose2.svg.png" 
+                             alt="Amilosa" class="imagen-formula" style="max-height: 150px;">
+                    </div>
+                    <p style="margin-top: 10px; font-size: 0.9rem;">Polímero de glucosa con enlaces α(1→4)</p>
+                </div>
+            </div>
+            
+            <div style="background: var(--color-carbohidratos-claro); padding: 20px; border-radius: var(--borde-redondeado-md); margin-top: 30px; text-align: left;">
+                <h4 style="color: var(--color-carbohidratos-intenso); margin-bottom: 10px;">Importante:</h4>
+                <p style="margin: 0;">
+                    Los enlaces glucosídicos determinan las propiedades de los carbohidratos. Los enlaces α son digeribles por humanos 
+                    (almidón), mientras que los enlaces β no lo son (celulosa). Ulises debe conocer estos "mapas moleculares" para 
+                    aprovechar la energía de cada isla.
+                </p>
+            </div>
+        </div>
+
+        <!-- Funciones Biológicas -->
+        <div class="funciones-biologicas animacion-aparecer">
+            <h2>Funciones Biológicas: El Botín de la Isla</h2>
+            <p style="text-align: center; margin-bottom: 20px;">
+                Cada función que cumplen los carbohidratos es como un tesoro que Ulises encuentra en la isla y que le ayudará en su viaje.
+            </p>
+            
+            <div class="grid-funciones">
+                <div class="funcion">
+                    <h3><div class="icono-funcion">⚡</div> Energética</h3>
+                    <p>Principal fuente de energía para las células. La glucosa es el combustible universal en la respiración celular.</p>
+                    <div style="background: rgba(76, 175, 80, 0.1); padding: 10px; border-radius: var(--borde-redondeado-sm); margin-top: 10px;">
+                        <strong>ATP:</strong> 1 glucosa → ~36 ATP
+                    </div>
+                </div>
+                
+                <div class="funcion">
+                    <h3><div class="icono-funcion">🏗️</div> Estructural</h3>
+                    <p>Forman parte de estructuras celulares. La celulosa en plantas y la quitina en hongos y artrópodos.</p>
+                    <div style="background: rgba(76, 175, 80, 0.1); padding: 10px; border-radius: var(--borde-redondeado-sm); margin-top: 10px;">
+                        <strong>Celulosa:</strong> Polímero más abundante en la Tierra
+                    </div>
+                </div>
+                
+                <div class="funcion">
+                    <h3><div class="icono-funcion">🧬</div> De reserva</h3>
+                    <p>Almacenan energía para uso futuro. Almidón en plantas, glucógeno en animales (hígado y músculo).</p>
+                    <div style="background: rgba(76, 175, 80, 0.1); padding: 10px; border-radius: var(--borde-redondeado-sm); margin-top: 10px;">
+                        <strong>Glucógeno:</strong> Reserva rápida de glucosa
+                    </div>
+                </div>
+                
+                <div class="funcion">
+                    <h3><div class="icono-funcion">🔍</div> De reconocimiento</h3>
+                    <p>Glicoproteínas y glicolípidos en membranas celulares intervienen en reconocimiento celular e inmunidad.</p>
+                    <div style="background: rgba(76, 175, 80, 0.1); padding: 10px; border-radius: var(--borde-redondeado-sm); margin-top: 10px;">
+                        <strong>Grupos sanguíneos:</strong> Determinados por oligosacáridos
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Desafíos de Ulises -->
+        <div class="desafios-ulises animacion-aparecer">
+            <h2>Los Desafíos de Ulises en la Isla de los Carbohidratos</h2>
+            <p style="text-align: center; margin-bottom: 30px; color: rgba(255, 255, 255, 0.9);">
+                Para demostrar que has comprendido los carbohidratos y puedes continuar tu viaje, resuelve estos desafíos.
+            </p>
+            
+            <div class="desafio">
+                <h3 style="color: white; margin-bottom: 10px;">Desafío 1: El Monstruo de una Cabeza</h3>
+                <p style="color: rgba(255, 255, 255, 0.9);">
+                    Identifica cuál de estos es un monosacárido:
+                    a) Sacarosa, b) Maltosa, c) Glucosa, d) Lactosa
+                </p>
+                <button class="btn-viaje siguiente" onclick="mostrarRespuesta(1)" style="margin-top: 10px; background: rgba(255, 255, 255, 0.2);">
+                    <span>🔑 Ver Respuesta</span>
+                </button>
+                <div class="respuesta-desafio" id="respuesta-1">
+                    <strong>Respuesta correcta: c) Glucosa</strong>
+                    <p style="margin-top: 10px;">
+                        La glucosa es un monosacárido (aldohexosa). Sacarosa, maltosa y lactosa son disacáridos formados por la unión de dos monosacáridos.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="desafio">
+                <h3 style="color: white; margin-bottom: 10px;">Desafío 2: Las Sirenas Estructurales</h3>
+                <p style="color: rgba(255, 255, 255, 0.9);">
+                    ¿Cuál de estos polisacáridos tiene función estructural en lugar de reserva energética?
+                    a) Almidón, b) Glucógeno, c) Celulosa, d) Amilosa
+                </p>
+                <button class="btn-viaje siguiente" onclick="mostrarRespuesta(2)" style="margin-top: 10px; background: rgba(255, 255, 255, 0.2);">
+                    <span>🔑 Ver Respuesta</span>
+                </button>
+                <div class="respuesta-desafio" id="respuesta-2">
+                    <strong>Respuesta correcta: c) Celulosa</strong>
+                    <p style="margin-top: 10px;">
+                        La celulosa es el principal componente estructural de la pared celular vegetal. Almidón, glucógeno y amilosa tienen función de reserva energética.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="desafio">
+                <h3 style="color: white; margin-bottom: 10px;">Desafío 3: El Cíclope Químico</h3>
+                <p style="color: rgba(255, 255, 255, 0.9);">
+                    ¿Qué tipo de enlace une los monosacáridos en los disacáridos y polisacáridos?
+                </p>
+                <button class="btn-viaje siguiente" onclick="mostrarRespuesta(3)" style="margin-top: 10px; background: rgba(255, 255, 255, 0.2);">
+                    <span>🔑 Ver Respuesta</span>
+                </button>
+                <div class="respuesta-desafio" id="respuesta-3">
+                    <strong>Respuesta: Enlace glucosídico u O-glucosídico</strong>
+                    <p style="margin-top: 10px;">
+                        Es un enlace covalente que se forma entre el carbono anomérico de un monosacárido y un grupo hidroxilo de otro monosacárido, con eliminación de una molécula de agua (reacción de condensación).
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navegación -->
+        <div class="navegacion-viaje animacion-aparecer">
+            <button class="btn-viaje anterior" onclick="irAInicio()">
+                <span>🏠</span> Inicio del Viaje
+            </button>
+            
+            <button class="btn-viaje siguiente" onclick="siguienteIsla()">
+                <span>⚓</span> Navegar al Mar de los Lípidos
+            </button>
+        </div>
+
+    </div>
+
+    <script>
+        // Modo oscuro/claro
+        const botonModo = document.getElementById('botonModo');
+        const body = document.body;
+
+        if(localStorage.getItem('temaOdisea') === 'oscuro') {
+            body.classList.add('modo-oscuro');
+            botonModo.textContent = '☀️ Modo Día';
+        }
+
+        botonModo.addEventListener('click', () => {
+            body.classList.toggle('modo-oscuro');
+            
+            if(body.classList.contains('modo-oscuro')){
+                botonModo.textContent = '☀️ Modo Día';
+                localStorage.setItem('temaOdisea', 'oscuro');
+            } else {
+                botonModo.textContent = '🌙 Modo Noche';
+                localStorage.setItem('temaOdisea', 'claro');
+            }
+        });
+
+        // Mostrar/ocultar respuestas de desafíos
+        function mostrarRespuesta(numero) {
+            const respuesta = document.getElementById(`respuesta-${numero}`);
+            const boton = event.target.closest('button');
+            
+            respuesta.classList.toggle('mostrar');
+            
+            if (respuesta.classList.contains('mostrar')) {
+                boton.innerHTML = '<span>🙈 Ocultar Respuesta</span>';
+            } else {
+                boton.innerHTML = '<span>🔑 Ver Respuesta</span>';
+            }
+        }
+
+        // Navegación entre islas
+        function siguienteIsla() {
+            // Marcar progreso
+            localStorage.setItem('progresoOdisea', 'lipidos');
+            
+            // Animación de transición
+            document.body.style.opacity = '0.7';
+            document.body.style.transition = 'opacity 0.5s';
+            
+            // Mostrar mensaje
+            alert("¡Excelente! Has dominado la Isla de los Carbohidratos.\n\nUlises zarpa hacia el próximo desafío: el Mar de los Lípidos, donde aprenderás sobre grasas, membranas y energía almacenada.");
+            
+            // Simular redirección (en implementación real sería un enlace)
+            setTimeout(() => {
+                // En una implementación completa, esto redirigiría a lipidos.html
+                window.location.href = "#";
+                document.body.style.opacity = '1';
+            }, 1000);
+        }
+
+        function irAInicio() {
+            // Redirigir al inicio del viaje
+            setTimeout(() => {
+                window.location.href = "index.html";
+            }, 500);
+        }
+
+        // Control de la animación del barco
+        const barco = document.querySelector('.barco-ulises');
+        let velocidadBarco = 30; // segundos para completar la animación
+
+        // Ajustar velocidad del barco según scroll
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            const alturaDocumento = document.documentElement.scrollHeight - window.innerHeight;
+            const progresoScroll = scrollTop / alturaDocumento;
+            
+            // Aumentar velocidad a medida que se hace scroll
+            velocidadBarco = 30 - (progresoScroll * 20);
+            if (velocidadBarco < 10) velocidadBarco = 10;
+            
+            barco.style.animationDuration = `${velocidadBarco}s`;
+        });
+
+        // Inicialización
+        document.addEventListener('DOMContentLoaded', function() {
+            // Añadir clase de animación a elementos con delay
+            const elementos = document.querySelectorAll('.animacion-aparecer');
+            elementos.forEach((elemento, index) => {
+                elemento.style.animationDelay = `${index * 0.2}s`;
+            });
+            
+            // Verificar progreso previo
+            const progreso = localStorage.getItem('progresoOdisea');
+            if (progreso) {
+                // Actualizar mapa del viaje según progreso
+                const etapas = document.querySelectorAll('.etapa');
+                etapas.forEach(etapa => {
+                    etapa.classList.remove('activa');
+                });
+                
+                document.querySelector(`.etapa.${progreso}`).classList.add('activa');
+            }
+            
+            // Mostrar barco
+            setTimeout(() => {
+                barco.style.display = 'block';
+            }, 1000);
+        });
+    </script>
+
+  <script defer src="/assets/site-shell.js"></script>
+</body>
+</html>

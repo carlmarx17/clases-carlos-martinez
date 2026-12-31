@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mecánica Clásica - El Origen de Todo</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+      window.MathJax = {
+        tex: {
+          inlineMath: [['$', '$'], ['\\(', '\\)']],
+          displayMath: [['$$', '$$'], ['\\[', '\\]']],
+          processEscapes: true
+        }
+      };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" id="MathJax-script" async></script>
+
+    <style>
+        :root {
+            --primario: #3b82f6;
+            --secundario: #1d4ed8;
+            --fondo: #020617;
+            --tarjeta: #0f172a;
+            --texto: #f1f5f9;
+            --enfasis: #10b981;
+            --peligro: #ef4444;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--fondo);
+            color: var(--texto);
+            line-height: 1.8;
+            margin: 0;
+        }
+
+        .container { max-width: 1100px; margin: 0 auto; padding: 40px 20px; }
+
+        /* --- HERO --- */
+        header {
+            text-align: center;
+            padding: 120px 0;
+            background: radial-gradient(circle at center, #1e293b 0%, #020617 100%);
+            border-bottom: 2px solid var(--primario);
+        }
+
+        h1 { font-size: 4.5rem; margin: 0; font-weight: 900; letter-spacing: -2px; }
+        .hero-subtitle { font-size: 1.5rem; opacity: 0.7; margin-top: 10px; }
+
+        /* --- ROADMAP / HUB --- */
+        .roadmap {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: -60px;
+        }
+
+        .hub-card {
+            background: var(--tarjeta);
+            padding: 35px;
+            border-radius: 24px;
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: inherit;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .hub-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primario);
+            box-shadow: 0 0 20px rgba(59, 130, 246, 0.4);
+        }
+
+        .hub-card i { font-size: 2.5rem; color: var(--primario); margin-bottom: 20px; }
+
+        /* --- CONTENIDO --- */
+        .section {
+            background: var(--tarjeta);
+            padding: 50px;
+            border-radius: 30px;
+            margin: 60px 0;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .title-sec { color: var(--enfasis); font-size: 2rem; margin-bottom: 30px; display: flex; align-items: center; gap: 15px; }
+
+        .formula-box {
+            background: #000;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            border: 1px solid var(--primario);
+            margin: 30px 0;
+        }
+
+        .humor-box {
+            background: rgba(16, 185, 129, 0.1);
+            border-left: 5px solid var(--enfasis);
+            padding: 25px;
+            border-radius: 10px;
+            margin: 30px 0;
+            font-style: italic;
+        }
+
+        .tag {
+            background: var(--secundario);
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+
+        footer { text-align: center; padding: 60px 0; opacity: 0.4; }
+    </style>
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/assets/site-shell.css">
+  <meta name="site-route" content="/guias-estudio/fisica-universitaria/mecanica">
+  <meta name="site-category" content="Física">
+  <meta name="site-label" content="Mecanica">
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <h1>Mecánica Clásica</h1>
+            <p class="hero-subtitle">El manual de instrucciones del Universo Físico.</p>
+        </div>
+    </header>
+
+    <div class="container">
+
+        <div class="roadmap">
+            <a href="#cinematica" class="hub-card">
+                <i class="fas fa-route"></i>
+                <span class="tag">Pilar 1</span>
+                <h3>Cinemática</h3>
+                <p>El estudio del movimiento sin preocuparse por sus causas. Posición, velocidad y aceleración.</p>
+            </a>
+            <a href="#dinamica" class="hub-card">
+                <i class="fas fa-force-sensor"></i>
+                <span class="tag">Pilar 2</span>
+                <h3>Dinámica</h3>
+                <p>¿Por qué se mueven las cosas? Fuerzas, energía y las leyes sagradas de Newton.</p>
+            </a>
+            <a href="#cuerpo-rigido" class="hub-card">
+                <i class="fas fa-cube"></i>
+                <span class="tag">Pilar 3</span>
+                <h3>Cuerpo Rígido</h3>
+                <p>Cuando los objetos dejan de ser puntos y empiezan a rotar y rodar.</p>
+            </a>
+        </div>
+
+        <section class="section">
+            <h2 class="title-sec"><i class="fas fa-info-circle"></i> ¿Qué es la Mecánica?</h2>
+            <p>La Mecánica es la rama de la física que estudia el movimiento de los cuerpos y su evolución en el tiempo bajo la acción de fuerzas. Se divide tradicionalmente en tres grandes áreas:</p>
+            <ol style="margin-left: 20px; margin-top: 15px;">
+                <li><strong>Estática:</strong> Cuerpos en equilibrio (fuerza neta = 0).</li>
+                <li><strong>Cinemática:</strong> Descripción matemática del movimiento.</li>
+                <li><strong>Dinámica:</strong> Relación entre movimiento y fuerzas.</li>
+            </ol>
+            
+            <div class="humor-box">
+                "Dato para sobrevivir: En esta etapa, asumiremos que todos los objetos son 'vacas esféricas' en el vacío. Si añades aire o formas irregulares, el cálculo se vuelve una pesadilla... y para eso están los clusters de computación." 🐄🌌
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="title-sec"><i class="fas fa-ruler-combined"></i> El Toolkit del Físico</h2>
+            <p>Para describir la realidad, necesitamos tres pilares que definen el espacio-tiempo clásico:</p>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; text-align: center;">
+                <div style="background: rgba(255,255,255,0.05); padding: 20px; border-radius: 15px;">
+                    <i class="fas fa-arrows-alt" style="font-size: 2rem; color: var(--enfasis);"></i>
+                    <h4>Espacio ($\vec{r}$)</h4>
+                    <p>Medido en Metros ($m$).</p>
+                </div>
+                <div style="background: rgba(255,255,255,0.05); padding: 20px; border-radius: 15px;">
+                    <i class="fas fa-clock" style="font-size: 2rem; color: var(--enfasis);"></i>
+                    <h4>Tiempo ($t$)</h4>
+                    <p>Medido en Segundos ($s$).</p>
+                </div>
+                <div style="background: rgba(255,255,255,0.05); padding: 20px; border-radius: 15px;">
+                    <i class="fas fa-weight-hanging" style="font-size: 2rem; color: var(--enfasis);"></i>
+                    <h4>Masa ($m$)</h4>
+                    <p>Medido en Kilogramos ($kg$).</p>
+                </div>
+            </div>
+
+            <p style="margin-top: 30px;">Toda la mecánica clásica se construye combinando estas tres unidades. Por ejemplo, la fuerza es:</p>
+            <div class="formula-box">
+                $$1 \, \text{Newton} = 1 \, \frac{kg \cdot m}{s^2}$$
+            </div>
+        </section>
+
+        <section class="section" style="border-left: 5px solid var(--peligro);">
+            <h2 class="title-sec" style="color: var(--peligro);"><i class="fas fa-infinity"></i> El Lenguaje de la Mecánica</h2>
+            <p>Newton no solo descubrió leyes, inventó el **Cálculo Diferencial e Integral** para poder expresarlas. En la universidad, ya no usamos fórmulas de "velocidad es distancia entre tiempo". Usamos derivadas:</p>
+            
+            <div class="formula-box">
+                $$\vec{v} = \frac{d\vec{r}}{dt} \quad , \quad \vec{a} = \frac{d\vec{v}}{dt} = \frac{d^2\vec{r}}{dt^2}$$
+            </div>
+            
+            
+            
+            <p>Entender la mecánica es entender cómo cambian las cosas instantáneamente. Si dominas la derivada, dominas el movimiento.</p>
+        </section>
+
+        <section class="section" style="text-align: center;">
+            <h2 class="title-sec" style="justify-content: center;"><i class="fas fa-graduation-cap"></i> ¿Por dónde empezar?</h2>
+            <p>Si eres nuevo, te recomiendo empezar por <strong>Cinemática Vectorial</strong>. Es donde aprendes a dibujar las "flechas" que guiarán todo tu camino.</p>
+            <br>
+            <div style="display: flex; justify-content: center; gap: 20px;">
+                <button class="btn-exp" onclick="window.location.href='#cinematica'">Ir a Cinemática</button>
+                <button class="btn-exp" style="background: var(--enfasis);" onclick="window.location.href='#dinamica'">Ir a Dinámica</button>
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>2025 - Guías de Estudio de Física Universitaria | Profesor Carlos Martínez</p>
+            <p style="font-size: 0.8rem;">"La mecánica es el paraíso de las ciencias matemáticas." - Leonardo da Vinci</p>
+        </div>
+    </footer>
+
+
+  <script defer src="/assets/site-shell.js"></script>
+</body>
+</html>

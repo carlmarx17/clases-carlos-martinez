@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ecología: El Entorno de Macondo</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:wght@400;600;700&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background-color: #f8f5e9;
+            color: #4a3728;
+            line-height: 1.6;
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%238f9779' fill-opacity='0.1' fill-rule='evenodd'/%3E%3C/svg%3E");
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            border: 1px solid #d8c9a6;
+        }
+        
+        .subject-header {
+            background: linear-gradient(135deg, #2d5a27 0%, #4a7c3a 30%, #8f9779 100%);
+            color: #f4eccf;
+            padding: 40px 30px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .subject-header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23f4eccf' fill-opacity='0.1' fill-rule='evenodd'/%3E%3C/svg%3E");
+            opacity: 0.1;
+        }
+        
+        .header-content {
+            display: flex;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .subject-icon {
+            font-size: 4rem;
+            margin-right: 25px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .subject-title {
+            flex: 1;
+        }
+        
+        .subject-title h1 {
+            font-family: 'Crimson Text', serif;
+            font-size: 2.8rem;
+            margin-bottom: 8px;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
+        }
+        
+        .subject-level {
+            font-size: 1.2rem;
+            font-style: italic;
+            opacity: 0.9;
+            letter-spacing: 1px;
+        }
+        
+        .subject-quote {
+            font-style: italic;
+            font-size: 1.1rem;
+            margin-top: 20px;
+            padding: 15px;
+            background-color: rgba(45, 90, 39, 0.2);
+            border-radius: 8px;
+            border-left: 4px solid #f4eccf;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .subject-body {
+            padding: 40px 30px;
+            background-color: #fefcf3;
+            position: relative;
+        }
+        
+        .intro-text {
+            font-size: 1.1rem;
+            margin-bottom: 40px;
+            padding-bottom: 25px;
+            border-bottom: 2px dashed #d8c9a6;
+            line-height: 1.8;
+        }
+        
+        .topics-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(500px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .topic-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid #e2d8bd;
+        }
+        
+        .topic-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .topic-header {
+            background: linear-gradient(to right, #3a6b31, #5a8c4a);
+            color: white;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .topic-header h3 {
+            font-family: 'Crimson Text', serif;
+            font-size: 1.5rem;
+            margin: 0;
+        }
+        
+        .topic-icon {
+            font-size: 1.8rem;
+        }
+        
+        .topic-description {
+            padding: 20px;
+            font-size: 0.95rem;
+            color: #5a4a3a;
+            border-bottom: 1px dashed #e2d8bd;
+        }
+        
+        .subtopics {
+            padding: 0 20px 20px;
+            list-style-type: none;
+        }
+        
+        .subtopic-item {
+            padding: 10px 0;
+            border-bottom: 1px dotted #e2d8bd;
+            display: flex;
+            align-items: center;
+        }
+        
+        .subtopic-item:last-child {
+            border-bottom: none;
+        }
+        
+        .subtopic-item::before {
+            content: "🌱";
+            margin-right: 10px;
+            font-size: 0.9rem;
+        }
+        
+        .references-section {
+            background-color: #f4f0e4;
+            border-radius: 12px;
+            padding: 30px;
+            margin-top: 40px;
+            border-left: 5px solid #8f9779;
+        }
+        
+        .references-section h3 {
+            font-family: 'Crimson Text', serif;
+            color: #2d5a27;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .references-section h3 i {
+            margin-right: 10px;
+        }
+        
+        .reference-category {
+            margin-bottom: 25px;
+        }
+        
+        .reference-category h4 {
+            color: #4a7c3a;
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+            border-bottom: 1px solid #d8c9a6;
+            padding-bottom: 5px;
+        }
+        
+        .reference-item {
+            padding: 8px 0;
+            display: flex;
+        }
+        
+        .reference-item i {
+            color: #8f9779;
+            margin-right: 10px;
+            margin-top: 4px;
+        }
+        
+        .expand-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: background 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .expand-btn:hover {
+            background: rgba(255, 255, 255, 0.4);
+        }
+        
+        .footer-note {
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+            font-style: italic;
+            color: #7a6a5a;
+            border-top: 1px solid #d8c9a6;
+            font-size: 0.9rem;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        @media (max-width: 768px) {
+            .topics-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .subject-header {
+                padding: 25px 20px;
+            }
+            
+            .subject-title h1 {
+                font-size: 2rem;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .subject-icon {
+                margin-right: 0;
+                margin-bottom: 15px;
+            }
+        }
+        
+        .literary-reference {
+            background-color: #f9f5eb;
+            border-left: 4px solid #8f9779;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 0 8px 8px 0;
+            font-size: 0.9rem;
+        }
+        
+        .literary-reference i {
+            color: #8f9779;
+            margin-right: 8px;
+        }
+        
+        .topic-link {
+            color: #2d5a27;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-block;
+            margin-top: 15px;
+            transition: color 0.3s;
+        }
+        
+        .topic-link:hover {
+            color: #4a7c3a;
+            text-decoration: underline;
+        }
+    </style>
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/assets/site-shell.css">
+  <meta name="site-route" content="/guias-estudio/biologia-segundaria/ecologia">
+  <meta name="site-category" content="Biología">
+  <meta name="site-label" content="Ecologia">
+</head>
+<body>
+    <div class="container">
+        <div class="subject-header">
+            <div class="header-content">
+                <div class="subject-icon">🌿</div>
+                <div class="subject-title">
+                    <h1>Ecología: El Entorno de Macondo</h1>
+                    <div class="subject-level">Ciencia de la Casa (Oikos) - Un estudio literario-ecológico</div>
+                </div>
+            </div>
+            <div class="subject-quote">
+                "Macondo era entonces una aldea de veinte casas de barro y cañabrava construidas a la orilla de un río de aguas diáfanas que se precipitaban por un lecho de piedras pulidas, blancas y enormes como huevos prehistóricos." — Gabriel García Márquez, <em>Cien años de soledad</em>
+            </div>
+        </div>
+        
+        <div class="subject-body">
+            <div class="intro-text">
+                <p>Este curso explora la ecología a través del lente literario de Macondo, el mítico pueblo de <em>Cien años de soledad</em>. Estudiaremos los principios ecológicos fundamentales mientras analizamos cómo el entorno natural moldea el destino de sus habitantes y cómo las fuerzas naturales se convierten en personajes simbólicos dentro de la narrativa.</p>
+                <p>Desde el aislamiento geográfico que permitió la especiación de una estirpe solitaria, hasta los descomponedores que finalmente reclamaron la materia orgánica de la casa Buendía, descubriremos que la ecología es la historia de las interacciones: entre organismos, entre especies y entre la humanidad y su entorno.</p>
+            </div>
+            
+            <div class="topics-container">
+                <!-- Tema 1 -->
+                <div class="topic-card">
+                    <div class="topic-header">
+                        <h3><i class="fas fa-water topic-icon"></i> 1. La Ciénaga: Ecosistemas y Biomas</h3>
+                        <button class="expand-btn" onclick="toggleSubtopics(this)">▼</button>
+                    </div>
+                    <div class="topic-description">
+                        <p>Analizando los factores bióticos y abióticos que aislaron a Macondo del mundo, creando un ecosistema único donde la realidad y lo maravilloso coexisten.</p>
+                        
+                        <div class="literary-reference">
+                            <i class="fas fa-book-open"></i>
+                            <strong>Referencia literaria:</strong> "El mundo era tan reciente, que muchas cosas carecían de nombre, y para mencionarlas había que señalarlas con el dedo." (García Márquez, 1967)
+                        </div>
+                    </div>
+                    <ul class="subtopics">
+                        <li class="subtopic-item">Biotopo y Biocenosis (El río y las piedras prehistóricas)</li>
+                        <li class="subtopic-item">Ecosistemas acuáticos vs. terrestres en la región caribeña</li>
+                        <li class="subtopic-item">Sucesión ecológica (Del asentamiento a la ruina)</li>
+                        <li class="subtopic-item">Biodiversidad en ecosistemas aislados</li>
+                    </ul>
+                    <a href="/guias-estudio/biologia-segundaria/ecologia/ecosistemas-y-biomas/" class="topic-link">Explorar este tema en profundidad →</a>
+                </div>
+                
+                <!-- Tema 2 -->
+                <div class="topic-card">
+                    <div class="topic-header">
+                        <h3><i class="fas fa-seedling topic-icon"></i> 2. Las Hormigas: Flujo de Energía</h3>
+                        <button class="expand-btn" onclick="toggleSubtopics(this)">▼</button>
+                    </div>
+                    <div class="topic-description">
+                        <p>"Porque la estirpe estaba condenada". El papel de los productores, consumidores y los descomponedores finales en el ciclo trófico macondiano.</p>
+                        
+                        <div class="literary-reference">
+                            <i class="fas fa-book-open"></i>
+                            <strong>Referencia literaria:</strong> "Era un huracán de hormigas coloradas... destinadas a arrasar con toda rastro de vida de los Buendía." (García Márquez, 1967)
+                        </div>
+                    </div>
+                    <ul class="subtopics">
+                        <li class="subtopic-item">Niveles tróficos y pirámides de energía</li>
+                        <li class="subtopic-item">Productores primarios (La vegetación exuberante)</li>
+                        <li class="subtopic-item">Descomponedores y reciclaje de materia (Las hormigas coloradas)</li>
+                        <li class="subtopic-item">Eficiencia energética en cadenas alimentarias</li>
+                    </ul>
+                    <a href="cadenas-troficas.html" class="topic-link">Explorar este tema en profundidad →</a>
+                </div>
+                
+                <!-- Tema 3 -->
+                <div class="topic-card">
+                    <div class="topic-header">
+                        <h3><i class="fas fa-cloud-rain topic-icon"></i> 3. El Diluvio: Ciclos Biogeoquímicos</h3>
+                        <button class="expand-btn" onclick="toggleSubtopics(this)">▼</button>
+                    </div>
+                    <div class="topic-description">
+                        <p>Llovió cuatro años, once meses y dos días. Estudio del ciclo hidrológico y el carbono en condiciones climáticas extremas y su impacto en los ecosistemas.</p>
+                        
+                        <div class="literary-reference">
+                            <i class="fas fa-book-open"></i>
+                            <strong>Referencia literaria:</strong> "El mundo se fue volviendo eternamente gris... la vegetación se hizo tan tenue que Aureliano Segundo llegó a confundir un perro con un mulo." (García Márquez, 1967)
+                        </div>
+                    </div>
+                    <ul class="subtopics">
+                        <li class="subtopic-item">El Ciclo del Agua (Precipitación y escorrentía)</li>
+                        <li class="subtopic-item">Ciclo del Carbono y Nitrógeno en ecosistemas tropicales</li>
+                        <li class="subtopic-item">Impacto de factores climáticos extremos</li>
+                        <li class="subtopic-item">Alteraciones antropogénicas en ciclos naturales</li>
+                    </ul>
+                    <a href="ciclos.html" class="topic-link">Explorar este tema en profundidad →</a>
+                </div>
+                
+                <!-- Tema 4 -->
+                <div class="topic-card">
+                    <div class="topic-header">
+                        <h3><i class="fas fa-butterfly topic-icon"></i> 4. Las Mariposas Amarillas: Interacciones</h3>
+                        <button class="expand-btn" onclick="toggleSubtopics(this)">▼</button>
+                    </div>
+                    <div class="topic-description">
+                        <p>Simbolismo, competencia y depredación a través de Mauricio Babilonia y la naturaleza. Las relaciones ecológicas como metáfora de las humanas.</p>
+                        
+                        <div class="literary-reference">
+                            <i class="fas fa-book-open"></i>
+                            <strong>Referencia literaria:</strong> "Siempre recordaría a Mauricio Babilonia como lo vio... rodeado de una nube de mariposas amarillas." (García Márquez, 1967)
+                        </div>
+                    </div>
+                    <ul class="subtopics">
+                        <li class="subtopic-item">Relaciones Intraespecíficas (La familia y la competencia)</li>
+                        <li class="subtopic-item">Relaciones Interespecíficas (Mutualismo, Parasitismo, Comensalismo)</li>
+                        <li class="subtopic-item">Coevolución y nicho ecológico</li>
+                        <li class="subtopic-item">Simbolismo natural en la literatura</li>
+                    </ul>
+                    <a href="relaciones.html" class="topic-link">Explorar este tema en profundidad →</a>
+                </div>
+            </div>
+            
+            <!-- Nueva sección de referencias -->
+            <div class="references-section">
+                <h3><i class="fas fa-book"></i> Referencias y Fuentes</h3>
+                
+                <div class="reference-category">
+                    <h4>Referencias Literarias</h4>
+                    <div class="reference-item">
+                        <i class="fas fa-quote-right"></i>
+                        <div>García Márquez, G. (1967). <em>Cien años de soledad</em>. Buenos Aires: Editorial Sudamericana.</div>
+                    </div>
+                    <div class="reference-item">
+                        <i class="fas fa-quote-right"></i>
+                        <div>García Márquez, G. (1972). <em>La increíble y triste historia de la cándida Eréndira y de su abuela desalmada</em>. Barcelona: Plaza & Janés.</div>
+                    </div>
+                    <div class="reference-item">
+                        <i class="fas fa-quote-right"></i>
+                        <div>Bell-Villada, G. H. (1990). <em>García Márquez: The Man and His Work</em>. University of North Carolina Press.</div>
+                    </div>
+                </div>
+                
+                <div class="reference-category">
+                    <h4>Referencias Científicas</h4>
+                    <div class="reference-item">
+                        <i class="fas fa-leaf"></i>
+                        <div>Begon, M., Townsend, C. R., & Harper, J. L. (2006). <em>Ecology: From Individuals to Ecosystems</em>. Blackwell Publishing.</div>
+                    </div>
+                    <div class="reference-item">
+                        <i class="fas fa-leaf"></i>
+                        <div>Odum, E. P., & Barrett, G. W. (2005). <em>Fundamentals of Ecology</em>. Brooks/Cole.</div>
+                    </div>
+                    <div class="reference-item">
+                        <i class="fas fa-leaf"></i>
+                        <div>Smith, T. M., & Smith, R. L. (2015). <em>Elements of Ecology</em>. Pearson.</div>
+                    </div>
+                </div>
+                
+                <div class="reference-category">
+                    <h4>Estudios Interdisciplinarios</h4>
+                    <div class="reference-item">
+                        <i class="fas fa-university"></i>
+                        <div>Glaudemans, A. (2014). <em>Ecocriticism and the Magical Realist Tradition</em>. Journal of Literary Studies, 30(3), 45-62.</div>
+                    </div>
+                    <div class="reference-item">
+                        <i class="fas fa-university"></i>
+                        <div>Heise, U. K. (2006). <em>The Hitchhiker's Guide to Ecocriticism</em>. PMLA, 121(2), 503-516.</div>
+                    </div>
+                    <div class="reference-item">
+                        <i class="fas fa-university"></i>
+                        <div>Zapata, M. (2009). <em>Naturaleza y cultura en la obra de García Márquez</em>. Revista de Estudios Colombianos, 35, 23-40.</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-note">
+                <p>Este material de estudio combina ecología y literatura latinoamericana. Las referencias a Macondo y sus personajes pertenecen a la obra de Gabriel García Márquez. El diseño educativo busca ilustrar cómo la literatura puede servir como puente para comprender conceptos científicos complejos.</p>
+                <p style="margin-top: 10px;">© 2023 Instituto de Estudios Interdisciplinarios "Macondo". Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Función para expandir/colapsar subtemas
+        function toggleSubtopics(button) {
+            const topicCard = button.closest('.topic-card');
+            const subtopics = topicCard.querySelector('.subtopics');
+            const topicLink = topicCard.querySelector('.topic-link');
+            
+            if (subtopics.style.display === 'none' || !subtopics.style.display) {
+                subtopics.style.display = 'block';
+                topicLink.style.display = 'inline-block';
+                button.innerHTML = '▲';
+            } else {
+                subtopics.style.display = 'none';
+                topicLink.style.display = 'none';
+                button.innerHTML = '▼';
+            }
+        }
+        
+        // Inicializar todos los subtemas como expandidos
+        document.addEventListener('DOMContentLoaded', function() {
+            const expandButtons = document.querySelectorAll('.expand-btn');
+            expandButtons.forEach(button => {
+                button.innerHTML = '▲';
+            });
+        });
+        
+        // Efecto de animación al hacer scroll
+        window.addEventListener('scroll', function() {
+            const topicCards = document.querySelectorAll('.topic-card');
+            const windowHeight = window.innerHeight;
+            
+            topicCards.forEach(card => {
+                const cardTop = card.getBoundingClientRect().top;
+                
+                if (cardTop < windowHeight - 100) {
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }
+            });
+        });
+        
+        // Inicializar opacidad y posición de las tarjetas
+        document.addEventListener('DOMContentLoaded', function() {
+            const topicCards = document.querySelectorAll('.topic-card');
+            topicCards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                
+                // Animación escalonada
+                setTimeout(() => {
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, 100 + (index * 150));
+            });
+        });
+    </script>
+
+  <script defer src="/assets/site-shell.js"></script>
+</body>
+</html>

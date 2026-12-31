@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expresiones Algebraicas - Guía Gen Z</title>
+    <style>
+        :root {
+            --color-primario: #004a99;
+            --color-secundario: #007bff;
+            --color-matematicas: #ff6b6b;
+            --color-gaming: #9b59b6;
+            --color-social: #3498db;
+            --color-musica: #e74c3c;
+            --color-tech: #2ecc71;
+            --color-fondo: #f8f9fa;
+            --color-texto: #333333;
+            --color-blanco: #ffffff;
+            --color-gris-oscuro: #212529;
+            --color-gris-medio: #6c757d;
+            --color-gris-claro: #e9ecef;
+            --sombra-suave: 0 4px 6px rgba(0,0,0,0.1);
+            --sombra-media: 0 8px 16px rgba(0,0,0,0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--color-fondo);
+            color: var(--color-texto);
+            line-height: 1.8;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: linear-gradient(135deg, var(--color-matematicas) 0%, var(--color-gaming) 100%);
+            box-shadow: var(--sombra-suave);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .navbar .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--color-blanco);
+            text-decoration: none;
+        }
+
+        .navbar .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background-color: var(--color-blanco);
+            color: var(--color-matematicas);
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .navbar .back-btn:hover {
+            transform: translateX(-3px);
+            box-shadow: var(--sombra-media);
+        }
+
+        /* Header */
+        .guide-header {
+            background: linear-gradient(135deg, var(--color-matematicas) 0%, var(--color-gaming) 50%, var(--color-social) 100%);
+            color: var(--color-blanco);
+            padding: 60px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .guide-header::before {
+            content: "🎮 📱 🎵 💻";
+            position: absolute;
+            font-size: 8rem;
+            opacity: 0.1;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .guide-header .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .guide-header h1 {
+            color: var(--color-blanco);
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .guide-header .subtitle {
+            font-size: 1.3rem;
+            opacity: 0.95;
+            margin-bottom: 10px;
+        }
+
+        .guide-header .tags {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .tag {
+            background-color: rgba(255, 255, 255, 0.2);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            backdrop-filter: blur(10px);
+        }
+
+        /* Contenido principal */
+        .main-content {
+            max-width: 1000px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+
+        .content-section {
+            background-color: var(--color-blanco);
+            padding: 40px;
+            margin-bottom: 30px;
+            border-radius: 15px;
+            box-shadow: var(--sombra-suave);
+            transition: transform 0.3s ease;
+        }
+
+        .content-section:hover {
+            transform: translateY(-5px);
+        }
+
+        .content-section h2 {
+            color: var(--color-matematicas);
+            font-size: 2rem;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid var(--color-gris-claro);
+        }
+
+        .content-section h3 {
+            color: var(--color-gaming);
+            font-size: 1.5rem;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+
+        .content-section h4 {
+            color: var(--color-gris-oscuro);
+            font-size: 1.2rem;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+
+        .content-section p {
+            margin-bottom: 15px;
+        }
+
+        .content-section ul, .content-section ol {
+            margin-left: 30px;
+            margin-bottom: 20px;
+        }
+
+        .content-section li {
+            margin-bottom: 10px;
+        }
+
+        /* Cajas de información temáticas */
+        .info-box {
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 12px;
+            border-left: 4px solid;
+        }
+
+        .info-box.gaming {
+            background: linear-gradient(135deg, #f5e8ff 0%, #e8d5ff 100%);
+            border-left-color: var(--color-gaming);
+        }
+
+        .info-box.social {
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            border-left-color: var(--color-social);
+        }
+
+        .info-box.musica {
+            background: linear-gradient(135deg, #ffebee 0%, #ffcdd2 100%);
+            border-left-color: var(--color-musica);
+        }
+
+        .info-box.tech {
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+            border-left-color: var(--color-tech);
+        }
+
+        .info-box h4 {
+            margin-top: 0;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Fórmulas */
+        .formula-box {
+            background: linear-gradient(135deg, #fff5f5 0%, #ffe0e0 100%);
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 15px;
+            text-align: center;
+            font-family: 'Courier New', monospace;
+            font-size: 1.4rem;
+            font-weight: bold;
+            border: 3px solid var(--color-matematicas);
+            box-shadow: var(--sombra-suave);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .formula-box:hover {
+            transform: scale(1.02);
+            box-shadow: 0 10px 20px rgba(255, 107, 107, 0.2);
+        }
+
+        /* Ejemplos */
+        .example-box {
+            background-color: #f9f9f9;
+            border: 3px solid var(--color-gris-claro);
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 15px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .example-box:hover {
+            border-color: var(--color-matematicas);
+        }
+
+        .example-box::before {
+            content: attr(data-icon);
+            position: absolute;
+            top: -15px;
+            left: 20px;
+            background-color: var(--color-blanco);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 1.5rem;
+            box-shadow: var(--sombra-suave);
+        }
+
+        .example-box h4 {
+            color: var(--color-matematicas);
+            margin-top: 10px;
+            margin-bottom: 15px;
+        }
+
+        .solution-step {
+            background-color: var(--color-blanco);
+            padding: 15px;
+            margin: 10px 0;
+            border-left: 3px solid var(--color-matematicas);
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .solution-step:hover {
+            transform: translateX(5px);
+        }
+
+        /* Anatomía del término algebraico mejorada */
+        .anatomia-container {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 30px;
+            margin: 25px 0;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: var(--sombra-suave);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .anatomia-container::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--color-matematicas), var(--color-gaming), var(--color-social));
+        }
+
+        .anatomia-titulo {
+            font-weight: bold;
+            color: var(--color-gaming);
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+
+        .termino-central {
+            font-size: 4rem;
+            font-weight: bold;
+            margin: 30px 0;
+            color: var(--color-matematicas);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .anatomia-elementos {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .elemento-anatomia {
+            flex: 1;
+            min-width: 150px;
+            padding: 15px;
+            border-radius: 10px;
+            background-color: var(--color-blanco);
+            box-shadow: var(--sombra-suave);
+            transition: all 0.3s ease;
+        }
+
+        .elemento-anatomia:hover {
+            transform: translateY(-5px);
+        }
+
+        .elemento-anatomia h4 {
+            margin-top: 0;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .elemento-anatomia p {
+            margin-bottom: 0;
+            font-size: 0.9rem;
+        }
+
+        .signo {
+            border-top: 4px solid var(--color-gaming);
+        }
+
+        .coeficiente {
+            border-top: 4px solid var(--color-social);
+        }
+
+        .variable {
+            border-top: 4px solid var(--color-tech);
+        }
+
+        .exponente {
+            border-top: 4px solid var(--color-musica);
+        }
+
+        /* Memes matemáticos */
+        .meme-box {
+            background: linear-gradient(135deg, #fff9c4 0%, #fff59d 100%);
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 15px;
+            border: 3px dashed var(--color-matematicas);
+            text-align: center;
+            font-style: italic;
+            transition: all 0.3s ease;
+        }
+
+        .meme-box:hover {
+            transform: rotate(-1deg);
+        }
+
+        /* Elementos interactivos */
+        .interactive-element {
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .interactive-element:hover {
+            transform: scale(1.05);
+        }
+
+        .click-reveal {
+            background-color: var(--color-gris-claro);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .click-reveal:hover {
+            background-color: var(--color-gaming);
+            color: white;
+        }
+
+        .hidden-content {
+            display: none;
+            margin-top: 15px;
+            padding: 15px;
+            background-color: var(--color-blanco);
+            border-radius: 10px;
+            border-left: 4px solid var(--color-tech);
+        }
+
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, var(--color-gris-oscuro) 0%, #1a1a1a 100%);
+            color: var(--color-blanco);
+            padding: 40px 20px;
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .guide-header h1 {
+                font-size: 2rem;
+            }
+
+            .content-section {
+                padding: 25px 20px;
+            }
+
+            .formula-box {
+                font-size: 1.1rem;
+            }
+
+            .termino-central {
+                font-size: 3rem;
+            }
+
+            .anatomia-elementos {
+                flex-direction: column;
+            }
+        }
+
+        /* Animaciones */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .floating {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        /* Elementos de progreso */
+        .progress-container {
+            background-color: var(--color-gris-claro);
+            border-radius: 10px;
+            margin: 20px 0;
+            height: 10px;
+        }
+
+        .progress-bar {
+            height: 100%;
+            border-radius: 10px;
+            background: linear-gradient(90deg, var(--color-matematicas), var(--color-gaming));
+            width: 0%;
+            transition: width 1s ease-in-out;
+        }
+
+        /* Estilos para la sección de práctica */
+        .practice-section {
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+            padding: 25px;
+            border-radius: 15px;
+            margin: 25px 0;
+        }
+
+        .practice-question {
+            margin-bottom: 20px;
+        }
+
+        .practice-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .practice-option {
+            padding: 10px 15px;
+            background-color: var(--color-blanco);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .practice-option:hover {
+            background-color: var(--color-gris-claro);
+        }
+
+        .practice-option.correct {
+            background-color: #d4edda;
+            border-left: 4px solid var(--color-tech);
+        }
+
+        .practice-option.incorrect {
+            background-color: #f8d7da;
+            border-left: 4px solid var(--color-musica);
+        }
+    </style>
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/assets/site-shell.css">
+  <meta name="site-route" content="/guias-estudio/matematicas-segundaria/algebra-basica">
+  <meta name="site-category" content="Matemáticas">
+  <meta name="site-label" content="Algebra Basica">
+</head>
+<body>
+    <!-- Navbar -->
+    <header class="navbar">
+        <div class="container">
+            <a href="/" class="logo">👨🏽‍🏫 Carlos Martínez | Álgebra Level Up</a>
+            <a href="/guias-estudio/matematicas-segundaria/" class="back-btn">← Volver</a>
+        </div>
+    </header>
+
+    <!-- Header -->
+    <section class="guide-header">
+        <div class="container">
+            <h1>🧩 Expresiones Algebraicas</h1>
+            <p class="subtitle">Domina el lenguaje de las matemáticas con ejemplos de tu vida diaria</p>
+            <div class="tags">
+                <span class="tag">🎮 Gaming</span>
+                <span class="tag">📱 Social Media</span>
+                <span class="tag">🎵 Música</span>
+                <span class="tag">💻 Tech</span>
+                <span class="tag">🛒 Shopping</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contenido Principal -->
+    <main class="main-content">
+        <!-- Barra de progreso -->
+        <div class="progress-container">
+            <div class="progress-bar" id="progress-bar"></div>
+        </div>
+
+        <!-- Introducción -->
+        <div class="content-section">
+            <h2>🧩 ¿Qué son las Expresiones Algebraicas?</h2>
+            
+            <p>Una <strong>expresión algebraica</strong> es como una receta matemática: combinas números, variables y operaciones para crear algo nuevo. Es el lenguaje fundamental del álgebra que te permite representar situaciones de la vida real.</p>
+
+            <div class="info-box gaming">
+                <h4>🎮 Expresiones = Recetas de videojuegos</h4>
+                <p>En los videojuegos, las expresiones algebraicas se usan para:</p>
+                <ul>
+                    <li><strong>Daño de armas:</strong> Daño = Ataque base × Multiplicador de crítico</li>
+                    <li><strong>Experiencia:</strong> XP = XP base + (Nivel × Modificador)</li>
+                    <li><strong>Estadísticas:</strong> Vida máxima = Vida base + (Constitución × 10)</li>
+                </ul>
+            </div>
+
+            <h3>Partes de una expresión algebraica</h3>
+            <p>Toda expresión algebraica está formada por:</p>
+            <ul>
+                <li><strong>Variables:</strong> Letras que representan valores desconocidos (x, y, z)</li>
+                <li><strong>Constantes:</strong> Números fijos que no cambian (5, -3, 2.5)</li>
+                <li><strong>Coeficientes:</strong> Números que multiplican a las variables</li>
+                <li><strong>Operadores:</strong> Símbolos que indican operaciones (+, -, ×, ÷)</li>
+                <li><strong>Exponentes:</strong> Números que indican potencias (x², y³)</li>
+            </ul>
+        </div>
+
+        <!-- Anatomía de un término algebraico -->
+        <div class="content-section">
+            <h2>🔍 Anatomía de un Término Algebraico</h2>
+
+            <p>Un <strong>término algebraico</strong> es la unidad básica de una expresión. Es como un personaje en un juego con sus estadísticas específicas.</p>
+
+            <div class="anatomia-container">
+                <div class="anatomia-titulo">Anatomía de un Término Algebraico</div>
+                
+                <div class="termino-central" id="termino-central">
+                    -5x²
+                </div>
+
+                <div class="anatomia-elementos">
+                    <div class="elemento-anatomia signo">
+                        <h4>📊 Signo</h4>
+                        <p>Indica si el término es positivo (+) o negativo (-).</p>
+                        <p><strong>En nuestro ejemplo:</strong> El signo es negativo (-)</p>
+                    </div>
+
+                    <div class="elemento-anatomia coeficiente">
+                        <h4>🔢 Coeficiente</h4>
+                        <p>El número que multiplica a la variable.</p>
+                        <p><strong>En nuestro ejemplo:</strong> El coeficiente es 5</p>
+                    </div>
+
+                    <div class="elemento-anatomia variable">
+                        <h4>📝 Variable</h4>
+                        <p>La letra que representa un valor desconocido.</p>
+                        <p><strong>En nuestro ejemplo:</strong> La variable es x</p>
+                    </div>
+
+                    <div class="elemento-anatomia exponente">
+                        <h4>🚀 Exponente</h4>
+                        <p>Indica la potencia a la que está elevada la variable.</p>
+                        <p><strong>En nuestro ejemplo:</strong> El exponente es 2</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-box social">
+                <h4>📱 Términos en redes sociales</h4>
+                <p>Imagina que estás analizando tu perfil de Instagram:</p>
+                <ul>
+                    <li><strong>5x</strong> = 5 veces el número de seguidores (x)</li>
+                    <li><strong>3y</strong> = 3 veces el número de likes (y)</li>
+                    <li><strong>-2z</strong> = 2 veces el número de unfollows (z) con signo negativo</li>
+                </ul>
+                <p>Cada término representa una parte diferente de tu engagement en redes.</p>
+            </div>
+        </div>
+
+        <!-- Simplificación de expresiones -->
+        <div class="content-section">
+            <h2>✨ Simplificando Expresiones Algebraicas</h2>
+
+            <p>Simplificar una expresión es como organizar tu inventario en un juego: agrupas elementos similares para tener una visión más clara.</p>
+
+            <h3>Términos semejantes</h3>
+            <p>Los <strong>términos semejantes</strong> son aquellos que tienen las mismas variables con los mismos exponentes. Es como tener diferentes skins del mismo personaje.</p>
+
+            <div class="formula-box" onclick="showExplanation('semejantes')">
+                3x + 5x = 8x
+            </div>
+
+            <p style="text-align: center; margin-top: 10px;"><em>¡Solo puedes sumar o restar términos semejantes!</em></p>
+
+            <div class="example-box musica" data-icon="🎵">
+                <h4>Ejemplo Música: Tu playlist favorita</h4>
+                <p><strong>Situación:</strong> Tienes 3x canciones de reggaeton, 2x canciones de pop, y agregas 4x canciones más de reggaeton. ¿Cuántas canciones tienes de cada género?</p>
+                
+                <div class="solution-step">
+                    <p><strong>Expresión inicial:</strong></p>
+                    <p>3x (reggaeton) + 2x (pop) + 4x (reggaeton)</p>
+                </div>
+
+                <div class="solution-step">
+                    <p><strong>Agrupar términos semejantes:</strong></p>
+                    <p>= (3x + 4x) + 2x</p>
+                    <p>= 7x + 2x</p>
+                </div>
+
+                <div class="solution-step">
+                    <p><strong>Resultado:</strong></p>
+                    <p>7x canciones de reggaeton y 2x canciones de pop</p>
+                </div>
+
+                <div class="solution-step">
+                    <p><strong>Si x = 10:</strong></p>
+                    <p>= 70 canciones de reggaeton y 20 canciones de pop</p>
+                    <p>¡Tienes una playlist de 90 canciones! 🎧</p>
+                </div>
+            </div>
+
+            <h3>Simplificación paso a paso</h3>
+            <p>Para simplificar una expresión compleja, sigue estos pasos:</p>
+
+            <div class="info-box tech">
+                <h4>💻 Pasos para simplificar</h4>
+                <ol>
+                    <li><strong>Eliminar paréntesis:</strong> Usa la propiedad distributiva</li>
+                    <li><strong>Identificar términos semejantes:</strong> Busca variables y exponentes iguales</li>
+                    <li><strong>Agrupar términos semejantes:</strong> Reúnelos juntos</li>
+                    <li><strong>Combinar coeficientes:</strong> Suma o resta los números</li>
+                    <li><strong>Escribir la expresión simplificada:</strong> Ordena los términos</li>
+                </ol>
+            </div>
+
+            <div class="example-box social" data-icon="📱">
+                <h4>Ejemplo Instagram: Engagement total</h4>
+                <p><strong>Problema:</strong> Tienes 3 posts con x likes cada uno, 2 stories con 2x likes cada una, y pierdes x likes por un post que borraste. ¿Cuántos likes tienes en total?</p>
+                
+                <div class="solution-step">
+                    <p><strong>Expresión:</strong></p>
+                    <p>Likes totales = 3x + 2(2x) - x</p>
+                </div>
+
+                <div class="solution-step">
+                    <p><strong>Paso 1: Eliminar paréntesis</strong></p>
+                    <p>= 3x + 4x - x</p>
+                </div>
+
+                <div class="solution-step">
+                    <p><strong>Paso 2: Agrupar términos semejantes</strong></p>
+                    <p>= (3 + 4 - 1)x</p>
+                    <p>= 6x</p>
+                </div>
+
+                <div class="solution-step">
+                    <p><strong>Respuesta:</strong></p>
+                    <p>Tienes <strong>6x likes</strong> en total. Si cada post original tenía 100 likes (x=100), tienes 600 likes totales. 📸✨</p>
+                </div>
+            </div>
+
+            <!-- Elemento interactivo: Revelar información adicional -->
+            <div class="click-reveal" onclick="toggleContent('simplification-tip')">
+                💡 Haz clic para ver un truco de simplificación
+            </div>
+            <div id="simplification-tip" class="hidden-content">
+                <p><strong>El truco del color:</strong> Cuando tengas una expresión con muchos términos, usa colores para agrupar términos semejantes.</p>
+                <p>Por ejemplo: <span style="color: #ff6b6b;">3x</span> + <span style="color: #3498db;">2y</span> + <span style="color: #ff6b6b;">5x</span> - <span style="color: #3498db;">y</span> + 7</p>
+                <p>Agrupa: <span style="color: #ff6b6b;">(3x + 5x)</span> + <span style="color: #3498db;">(2y - y)</span> + 7 = <span style="color: #ff6b6b;">8x</span> + <span style="color: #3498db;">y</span> + 7</p>
+                <p>¡Así es más fácil no perder ningún término!</p>
+            </div>
+        </div>
+
+        <!-- Evaluación de expresiones -->
+        <div class="content-section">
+            <h2>🔢 Evaluando Expresiones Algebraicas</h2>
+
+            <p>Evaluar una expresión significa reemplazar las variables con valores numéricos específicos. Es como personalizar una configuración en tu juego favorito.</p>
+
+            <div class="example-box gaming" data-icon="🎮">
+                <h4>Ejemplo Gaming: Daño de un arma</h4>
+                <p><strong>Situación:</strong> En tu juego favorito, el daño de un arma se calcula con la expresión: <strong>3x + 2y + 10</strong>, donde x es tu nivel de fuerza e y es el nivel del arma.</p>
+                
+                <div class="solution-step">
+                    <p><strong>Si tienes:</strong></p>
+                    <p>• Fuerza (x) = 5</p>
+                    <p>• Nivel del arma (y) = 3</p>
+                </div>
+
+                <div class="solution-step">
+                    <p><strong>Sustituir en la expresión:</strong></p>
+                    <p>Daño = 3(5) + 2(3) + 10</p>
+                </div>
+
+                <div class="solution-step">
+                    <p><strong>Calcular:</strong></p>
+                    <p>= 15 + 6 + 10</p>
+                    <p>= 31</p>
+                </div>
+
+                <div class="solution-step">
+                    <p><strong>Resultado:</strong></p>
+                    <p>¡Tu arma hace 31 puntos de daño! ⚔️</p>
+                </div>
+            </div>
+
+            <div class="meme-box">
+                <p>"Evaluar expresiones es como poner códigos de trucos en un juego: cambias las variables y obtienes resultados diferentes" 😎</p>
+            </div>
+
+            <h3>Orden de operaciones</h3>
+            <p>Para evaluar correctamente una expresión, sigue el orden de operaciones:</p>
+
+            <div class="info-box social">
+                <h4>📱 PEMDAS: Tu aliado en matemáticas</h4>
+                <p><strong>P</strong> - Paréntesis primero</p>
+                <p><strong>E</strong> - Exponentes (potencias)</p>
+                <p><strong>MD</strong> - Multiplicación y División (de izquierda a derecha)</p>
+                <p><strong>AS</strong> - Adición y Sustracción (de izquierda a derecha)</p>
+                <p>¡Recuerda: "Por favor, Excusa Mi Deber Asignado Señor"!</p>
+            </div>
+
+            <!-- Práctica interactiva -->
+            <div class="practice-section">
+                <h3>🔄 Práctica rápida</h3>
+                <div class="practice-question">
+                    <p>Simplifica la siguiente expresión: 2(x + 3) + 3(2x - 1)</p>
+                    <div class="practice-options">
+                        <div class="practice-option" onclick="checkAnswer(this, 'incorrect')">5x + 3</div>
+                        <div class="practice-option" onclick="checkAnswer(this, 'correct')">8x + 3</div>
+                        <div class="practice-option" onclick="checkAnswer(this, 'incorrect')">8x + 9</div>
+                        <div class="practice-option" onclick="checkAnswer(this, 'incorrect')">2x + 6</div>
+                    </div>
+                </div>
+
+                <div class="practice-question">
+                    <p>Evalúa la expresión 4x - 2y + 7 cuando x = 3 e y = 2</p>
+                    <div class="practice-options">
+                        <div class="practice-option" onclick="checkAnswer(this, 'incorrect')">9</div>
+                        <div class="practice-option" onclick="checkAnswer(this, 'incorrect')">13</div>
+                        <div class="practice-option" onclick="checkAnswer(this, 'correct')">15</div>
+                        <div class="practice-option" onclick="checkAnswer(this, 'incorrect')">17</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Resumen -->
+        <div class="content-section">
+            <h2>📚 Resumen: Expresiones Algebraicas</h2>
+
+            <div class="info-box tech">
+                <h4>💡 Conceptos clave que aprendiste</h4>
+                <ul>
+                    <li><strong>Expresión algebraica:</strong> Combinación de números, variables y operaciones</li>
+                    <li><strong>Término algebraico:</strong> Unidad básica con signo, coeficiente, variable y exponente</li>
+                    <li><strong>Términos semejantes:</strong> Tienen las mismas variables con los mismos exponentes</li>
+                    <li><strong>Simplificación:</strong> Agrupar y combinar términos semejantes</li>
+                    <li><strong>Evaluación:</strong> Sustituir variables por valores y calcular</li>
+                </ul>
+            </div>
+
+            <div class="meme-box">
+                <p>"Las expresiones algebraicas son como los emojis en tus mensajes: combinaciones simples que transmiten ideas complejas" 🤔➗✖️➕➖</p>
+            </div>
+
+            <h3>¿Listo para el siguiente nivel?</h3>
+            <p>Ahora que dominas las expresiones algebraicas, estás listo para enfrentarte a ecuaciones, donde usarás estas expresiones para resolver problemas del mundo real.</p>
+
+            <div class="click-reveal" onclick="toggleContent('next-steps')">
+                🚀 Haz clic para ver qué sigue
+            </div>
+            <div id="next-steps" class="hidden-content">
+                <p><strong>Próximos temas:</strong></p>
+                <ul>
+                    <li><strong>Ecuaciones lineales:</strong> Resolver problemas como "si gasto x en skins, ¿cuánto me queda?"</li>
+                    <li><strong>Sistemas de ecuaciones:</strong> Resolver múltiples variables a la vez</li>
+                    <li><strong>Inecuaciones:</strong> Determinar rangos de valores posibles</li>
+                </ul>
+                <p>¡Cada tema te acerca más a dominar completamente el álgebra!</p>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="container">
+                <p>© 2025 Álgebra Level Up | Diseñado para la Gen Z con ❤️</p>
+                <p>¿Tienes dudas? Envíame un mensaje al whatsapp: 3103106954</p>
+            </div>
+        </footer>
+    </main>
+
+    <script>
+        // Función para mostrar/ocultar contenido
+        function toggleContent(id) {
+            const element = document.getElementById(id);
+            if (element.style.display === "block") {
+                element.style.display = "none";
+            } else {
+                element.style.display = "block";
+            }
+        }
+
+        // Función para mostrar explicación al hacer clic en fórmulas
+        function showExplanation(type) {
+            let message = "";
+            
+            switch(type) {
+                case 'semejantes':
+                    message = "¡Correcto! 3x + 5x = 8x porque ambos términos tienen la misma variable (x) con el mismo exponente (1). Es como sumar 3 manzanas + 5 manzanas = 8 manzanas.";
+                    break;
+            }
+            
+            alert(message);
+        }
+
+        // Función para verificar respuestas en prácticas
+        function checkAnswer(element, type) {
+            // Remover clases previas
+            const options = element.parentElement.querySelectorAll('.practice-option');
+            options.forEach(opt => {
+                opt.classList.remove('correct', 'incorrect');
+            });
+            
+            // Aplicar clase según el tipo de respuesta
+            element.classList.add(type);
+            
+            // Mostrar mensaje
+            if (type === 'correct') {
+                setTimeout(() => {
+                    alert('¡Correcto! 🎉 Has dominado este concepto.');
+                }, 300);
+            } else {
+                setTimeout(() => {
+                    alert('¡Casi! 🤔 Revisa los pasos nuevamente.');
+                }, 300);
+            }
+        }
+
+        // Actualizar barra de progreso al hacer scroll
+        window.addEventListener('scroll', () => {
+            const winHeight = window.innerHeight;
+            const docHeight = document.documentElement.scrollHeight;
+            const scrollTop = window.pageYOffset;
+            const scrollPercent = scrollTop / (docHeight - winHeight);
+            const progressBar = document.getElementById('progress-bar');
+            
+            progressBar.style.width = `${scrollPercent * 100}%`;
+        });
+
+        // Inicializar barra de progreso
+        document.addEventListener('DOMContentLoaded', () => {
+            const progressBar = document.getElementById('progress-bar');
+            progressBar.style.width = '0%';
+            
+            // Efecto de animación en el término central
+            const terminoCentral = document.getElementById('termino-central');
+            let isOriginal = true;
+            
+            setInterval(() => {
+                if (isOriginal) {
+                    terminoCentral.textContent = "7y³";
+                    terminoCentral.style.color = "#9b59b6";
+                } else {
+                    terminoCentral.textContent = "-5x²";
+                    terminoCentral.style.color = "#ff6b6b";
+                }
+                isOriginal = !isOriginal;
+            }, 3000);
+        });
+    </script>
+
+  <script defer src="/assets/site-shell.js"></script>
+</body>
+</html>

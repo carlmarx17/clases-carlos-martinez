@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nomenclatura Inorgánica | Mundo Química</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <style>
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: #f8fafc;
+            scroll-behavior: smooth;
+        }
+        .card-shadow {
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card-shadow:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 30px -5px rgba(0, 0, 0, 0.1), 0 10px 15px -5px rgba(0, 0, 0, 0.05);
+        }
+        .tab-active {
+            background-color: #059669;
+            color: white;
+            box-shadow: 0 4px 12px rgba(5, 150, 105, 0.3);
+        }
+        .formula-box {
+            background: linear-gradient(135deg, #064e3b 0%, #065f46 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        .formula-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at top right, rgba(255,255,255,0.1) 0%, transparent 60%);
+        }
+        .animate-pop {
+            animation: pop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .valence-positive {
+            background-color: #dcfce7;
+            color: #166534;
+            border: 1px solid #bbf7d0;
+        }
+        .valence-negative {
+            background-color: #fef3c7;
+            color: #92400e;
+            border: 1px solid #fde68a;
+        }
+        .valence-both {
+            background: linear-gradient(90deg, #dcfce7 50%, #fef3c7 50%);
+            color: #166534;
+            border: 1px solid #e2e8f0;
+        }
+        @keyframes pop {
+            0% { transform: scale(0.95); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 */
+            height: 0;
+            overflow: hidden;
+            border-radius: 1.5rem;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        .gradient-text {
+            background: linear-gradient(to right, #059669, #0d9488);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .blob {
+            position: absolute;
+            filter: blur(40px);
+            z-index: -1;
+            opacity: 0.5;
+            animation: float 10s infinite ease-in-out;
+        }
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(20px, -20px); }
+        }
+    </style>
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/assets/site-shell.css">
+  <meta name="site-route" content="/guias-estudio/quimica-segundaria/reacciones-quimicas/estecquiometria">
+  <meta name="site-category" content="Química">
+  <meta name="site-label" content="Estecquiometria">
+</head>
+<body class="text-slate-800 relative">
+
+    <!-- Fondo decorativo -->
+    <div class="blob bg-emerald-200 w-96 h-96 rounded-full top-0 left-0"></div>
+    <div class="blob bg-teal-100 w-96 h-96 rounded-full bottom-0 right-0"></div>
+
+    <!-- Navegación -->
+    <nav class="bg-white/80 backdrop-blur-md border-b border-emerald-100 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="bg-gradient-to-br from-emerald-500 to-teal-600 p-2.5 rounded-xl text-white shadow-lg shadow-emerald-200">
+                    <i class="ph-bold ph-flask text-2xl"></i>
+                </div>
+                <div>
+                    <span class="font-extrabold text-2xl tracking-tight block leading-none">Mundo <span class="text-emerald-600">Química</span></span>
+                    <span class="text-xs text-slate-400 font-medium tracking-widest uppercase">Prof. Martinez Sibaja</span>
+                </div>
+            </div>
+            <div class="hidden md:flex gap-8 text-sm font-bold tracking-wide">
+                <a href="#inicio" class="text-slate-500 hover:text-emerald-600 transition flex items-center gap-2"><i class="ph ph-house"></i> Inicio</a>
+                <a href="#video-clase" class="text-slate-500 hover:text-emerald-600 transition flex items-center gap-2"><i class="ph ph-video"></i> Clase Maestra</a>
+                <a href="#explorador" class="text-slate-500 hover:text-emerald-600 transition flex items-center gap-2"><i class="ph ph-compass"></i> Explorador</a>
+                <a href="#simulacion" class="text-slate-500 hover:text-emerald-600 transition flex items-center gap-2"><i class="ph ph-atom"></i> Laboratorio</a>
+                <a href="#recursos" class="text-slate-500 hover:text-emerald-600 transition flex items-center gap-2"><i class="ph ph-books"></i> Recursos</a>
+            </div>
+             <a href="#practica" class="hidden md:flex bg-emerald-600 text-white px-5 py-2.5 rounded-full font-bold hover:bg-emerald-700 transition shadow-lg shadow-emerald-200 items-center gap-2">
+                <i class="ph-bold ph-pencil-simple"></i> Practicar
+            </a>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-4 py-12 space-y-24">
+        
+        <!-- Hero Section -->
+        <section id="inicio" class="flex flex-col md:flex-row items-center gap-16">
+            <div class="flex-1 space-y-6">
+                <span class="inline-flex items-center gap-2 px-4 py-2 bg-emerald-50 text-emerald-700 rounded-full text-sm font-bold border border-emerald-100">
+                    <span class="relative flex h-3 w-3">
+                      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                      <span class="relative inline-flex rounded-full h-3 w-3 bg-emerald-500"></span>
+                    </span>
+                    Nueva Unidad: Nomenclatura IUPAC
+                </span>
+                <h1 class="text-5xl md:text-7xl font-extrabold text-slate-900 leading-tight">
+                    El lenguaje secreto de las <span class="gradient-text">Moléculas</span>
+                </h1>
+                <p class="text-xl text-slate-600 leading-relaxed max-w-xl">
+                    La química es como la cocina: necesitas saber el nombre exacto de los ingredientes para que la receta funcione. Aprende a nombrar compuestos con analogías simples y simulaciones interactivas.
+                </p>
+                <div class="flex flex-wrap gap-4 pt-4">
+                    <a href="#video-clase" class="px-8 py-4 bg-emerald-600 text-white rounded-2xl font-bold hover:bg-emerald-700 transition shadow-xl shadow-emerald-200 flex items-center gap-2 transform hover:scale-105 duration-200">
+                        <i class="ph-fill ph-play-circle text-xl"></i> Ver Clase del Profe
+                    </a>
+                    <a href="#simulacion" class="px-8 py-4 bg-white border-2 border-slate-200 text-slate-700 rounded-2xl font-bold hover:bg-slate-50 transition flex items-center gap-2 transform hover:scale-105 duration-200">
+                        <i class="ph-bold ph-game-controller text-xl"></i> Jugar con Átomos
+                    </a>
+                </div>
+            </div>
+            <div class="flex-1 relative hidden md:block">
+                <!-- Decorative Elements -->
+                <div class="absolute top-0 right-10 w-24 h-24 bg-yellow-400 rounded-full blur-3xl opacity-20 animate-pulse"></div>
+                <div class="absolute bottom-10 left-10 w-32 h-32 bg-emerald-400 rounded-full blur-3xl opacity-20 animate-pulse delay-1000"></div>
+                
+                <div class="relative z-10 grid grid-cols-2 gap-6 rotate-3 hover:rotate-0 transition-transform duration-500">
+                    <div class="bg-white p-8 rounded-[2rem] card-shadow border border-emerald-50 text-center transform translate-y-8">
+                        <div class="w-16 h-16 bg-red-100 rounded-2xl flex items-center justify-center mx-auto mb-4 text-3xl">🧂</div>
+                        <div class="text-4xl font-bold text-slate-800 mb-2">NaCl</div>
+                        <div class="text-xs text-slate-400 uppercase font-bold tracking-widest">Cloruro de Sodio</div>
+                        <div class="mt-4 text-sm text-slate-500 bg-slate-50 p-2 rounded-lg">"La sal de mesa"</div>
+                    </div>
+                    <div class="bg-gradient-to-br from-emerald-600 to-teal-700 p-8 rounded-[2rem] card-shadow text-white text-center">
+                        <div class="w-16 h-16 bg-white/20 rounded-2xl flex items-center justify-center mx-auto mb-4 text-3xl backdrop-blur-sm">💧</div>
+                        <div class="text-4xl font-bold mb-2">H₂O</div>
+                        <div class="text-xs text-emerald-200 uppercase font-bold tracking-widest">Óxido de Hidrógeno</div>
+                        <div class="mt-4 text-sm text-emerald-100 bg-white/10 p-2 rounded-lg">"Agua pura"</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Video Principal -->
+        <section id="video-clase" class="scroll-mt-24">
+            <div class="bg-white rounded-[3rem] p-8 md:p-12 shadow-2xl border border-slate-100 overflow-hidden relative">
+                <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-emerald-400 via-teal-500 to-cyan-500"></div>
+                
+                <div class="grid lg:grid-cols-2 gap-12">
+                    <div>
+                        <div class="inline-flex items-center gap-2 text-emerald-600 font-bold mb-4 uppercase tracking-wider text-sm">
+                            <i class="ph-fill ph-chalkboard-teacher text-lg"></i> La Explicación del Profe
+                        </div>
+                        <h2 class="text-3xl md:text-4xl font-bold mb-6 text-slate-900">Estequiometría y Nomenclatura: <br><span class="text-emerald-600">La Analogía de los Brownies</span></h2>
+                        
+                        <div class="space-y-6 text-lg text-slate-600">
+                            <p>
+                                ¿Te has preguntado por qué H₂O es agua y H₂O₂ es agua oxigenada (que no debes beber)? ¡Es como una receta de cocina!
+                            </p>
+                            <div class="bg-amber-50 p-6 rounded-2xl border border-amber-100 flex gap-4">
+                                <div class="text-3xl">🍪</div>
+                                <div>
+                                    <h4 class="font-bold text-amber-800 mb-1">La Receta Química</h4>
+                                    <p class="text-sm text-amber-700/80">
+                                        En el video, uso la preparación de brownies para explicar cómo las cantidades exactas importan. En nomenclatura pasa igual: 
+                                        <strong>1 átomo cambia todo el sabor (y el nombre).</strong>
+                                    </p>
+                                </div>
+                            </div>
+                            <p>
+                                <strong class="text-slate-800">En este video aprenderás:</strong>
+                                <ul class="list-none space-y-2 mt-2 ml-2">
+                                    <li class="flex items-center gap-2"><i class="ph-fill ph-check-circle text-emerald-500"></i> Por qué las proporciones son ley.</li>
+                                    <li class="flex items-center gap-2"><i class="ph-fill ph-check-circle text-emerald-500"></i> Cómo leer una "receta" química.</li>
+                                    <li class="flex items-center gap-2"><i class="ph-fill ph-check-circle text-emerald-500"></i> Balanceo de ecuaciones (los ingredientes justos).</li>
+                                </ul>
+                            </p>
+                        </div>
+                    </div>
+                    <div class="relative group">
+                        <div class="absolute -inset-1 bg-gradient-to-r from-emerald-600 to-teal-600 rounded-[1.6rem] blur opacity-25 group-hover:opacity-50 transition duration-1000 group-hover:duration-200"></div>
+                        <div class="video-container bg-slate-900 rounded-2xl relative z-10">
+                            <!-- Video incrustado -->
+                            <iframe src="https://www.youtube.com/embed/gL9JUy97-8A" title="Estequiometría con Brownies" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                        </div>
+                        <p class="text-center text-sm text-slate-400 mt-4 italic">
+                            Video oficial: "Estoquiometría con Brownies: Fundamentos y Recetas" - Quantic Jokes
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sistemas de Nomenclatura -->
+        <section id="sistemas">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-emerald-600 font-bold uppercase tracking-wider text-sm">Fundamentos</span>
+                <h2 class="text-3xl md:text-4xl font-bold mt-2 mb-4">Los 3 Sistemas de Nombres</h2>
+                <p class="text-slate-500">La IUPAC nos da tres formas de nombrar. Piensa en ellas como "Nombre formal", "Apodo" y "Nombre técnico".</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="bg-white p-8 rounded-[2rem] card-shadow border border-slate-100 relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-blue-50 rounded-bl-[100px] -mr-8 -mt-8 transition-all group-hover:bg-blue-100"></div>
+                    <div class="relative z-10">
+                        <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-xl flex items-center justify-center text-2xl font-bold mb-6">1</div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-3">Sistemática (IUPAC)</h3>
+                        <p class="text-slate-500 text-sm mb-6 leading-relaxed">
+                            La más lógica. Cuenta átomos con prefijos griegos. Es como decir "Dos panes, una carne".
+                        </p>
+                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-100">
+                            <div class="flex justify-between items-end mb-2">
+                                <span class="font-bold text-slate-700">Fe₂O₃</span>
+                                <span class="text-xs text-blue-600 font-bold bg-blue-50 px-2 py-1 rounded">La más usada</span>
+                            </div>
+                            <div class="text-sm font-mono text-emerald-600">Trióxido de dihierro</div>
+                            <div class="text-[10px] text-slate-400 mt-1 flex gap-2">
+                                <span>Tri = 3 (O)</span>
+                                <span>Di = 2 (Fe)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-white p-8 rounded-[2rem] card-shadow border border-slate-100 relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-purple-50 rounded-bl-[100px] -mr-8 -mt-8 transition-all group-hover:bg-purple-100"></div>
+                    <div class="relative z-10">
+                        <div class="w-12 h-12 bg-purple-100 text-purple-600 rounded-xl flex items-center justify-center text-2xl font-bold mb-6">2</div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-3">Stock</h3>
+                        <p class="text-slate-500 text-sm mb-6 leading-relaxed">
+                            Indica la valencia con números romanos entre paréntesis. Ideal para metales con varias "personalidades".
+                        </p>
+                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-100">
+                            <div class="flex justify-between items-end mb-2">
+                                <span class="font-bold text-slate-700">Fe₂O₃</span>
+                            </div>
+                            <div class="text-sm font-mono text-emerald-600">Óxido de hierro (III)</div>
+                            <div class="text-[10px] text-slate-400 mt-1">
+                                El hierro usó su valencia +3
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-white p-8 rounded-[2rem] card-shadow border border-slate-100 relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-orange-50 rounded-bl-[100px] -mr-8 -mt-8 transition-all group-hover:bg-orange-100"></div>
+                    <div class="relative z-10">
+                        <div class="w-12 h-12 bg-orange-100 text-orange-600 rounded-xl flex items-center justify-center text-2xl font-bold mb-6">3</div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-3">Tradicional</h3>
+                        <p class="text-slate-500 text-sm mb-6 leading-relaxed">
+                            La clásica. Usa sufijos como -oso (pequeño) e -ico (grande). Requiere memorizar valencias.
+                        </p>
+                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-100">
+                            <div class="flex justify-between items-end mb-2">
+                                <span class="font-bold text-slate-700">Fe₂O₃</span>
+                                <span class="text-xs text-orange-600 font-bold bg-orange-50 px-2 py-1 rounded">Antigua</span>
+                            </div>
+                            <div class="text-sm font-mono text-emerald-600">Óxido Férrico</div>
+                            <div class="text-[10px] text-slate-400 mt-1">
+                                -ico porque usó la mayor (3)
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Explorador Interactivo -->
+        <section id="explorador" class="bg-white rounded-[3rem] p-6 md:p-12 card-shadow border border-slate-100 overflow-hidden relative">
+             <div class="absolute top-0 left-0 w-full h-full overflow-hidden z-0 opacity-30">
+                <div class="absolute top-10 right-10 text-9xl text-slate-50 opacity-50 font-black rotate-12">H</div>
+                <div class="absolute bottom-10 left-10 text-9xl text-slate-50 opacity-50 font-black -rotate-12">O</div>
+            </div>
+
+            <div class="relative z-10">
+                <div class="text-center mb-10">
+                    <h2 class="text-3xl font-bold">Explorador de Funciones Químicas</h2>
+                    <p class="text-slate-500 mt-2">Haz clic para desbloquear el conocimiento de cada familia.</p>
+                </div>
+
+                <!-- Tabs -->
+                <div class="flex flex-wrap justify-center gap-3 mb-12">
+                    <button onclick="showFunction('oxidos')" id="tab-oxidos" class="tab-btn px-6 py-3 rounded-full text-sm font-bold bg-slate-100 hover:bg-slate-200 transition flex items-center gap-2"><div class="w-2 h-2 rounded-full bg-red-500"></div> Óxidos</button>
+                    <button onclick="showFunction('hidroxidos')" id="tab-hidroxidos" class="tab-btn px-6 py-3 rounded-full text-sm font-bold bg-slate-100 hover:bg-slate-200 transition flex items-center gap-2"><div class="w-2 h-2 rounded-full bg-blue-500"></div> Hidróxidos</button>
+                    <button onclick="showFunction('acidos')" id="tab-acidos" class="tab-btn px-6 py-3 rounded-full text-sm font-bold bg-slate-100 hover:bg-slate-200 transition flex items-center gap-2"><div class="w-2 h-2 rounded-full bg-yellow-500"></div> Ácidos</button>
+                    <button onclick="showFunction('hidruros')" id="tab-hidruros" class="tab-btn px-6 py-3 rounded-full text-sm font-bold bg-slate-100 hover:bg-slate-200 transition flex items-center gap-2"><div class="w-2 h-2 rounded-full bg-purple-500"></div> Hidruros</button>
+                    <button onclick="showFunction('sales')" id="tab-sales" class="tab-btn px-6 py-3 rounded-full text-sm font-bold bg-slate-100 hover:bg-slate-200 transition flex items-center gap-2"><div class="w-2 h-2 rounded-full bg-emerald-500"></div> Sales</button>
+                </div>
+
+                <!-- Contenido Dinámico -->
+                <div id="function-content" class="animate-pop min-h-[400px]">
+                    <!-- JS rellena esto -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Simulación PHET -->
+        <section id="simulacion" class="scroll-mt-24">
+            <div class="bg-slate-900 rounded-[3rem] p-8 md:p-12 text-white shadow-2xl relative overflow-hidden">
+                <!-- Background Glows -->
+                <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-emerald-600/20 rounded-full blur-[100px]"></div>
+                
+                <div class="relative z-10 flex flex-col items-center">
+                    <div class="bg-emerald-500/20 backdrop-blur-sm border border-emerald-500/30 px-4 py-1 rounded-full text-emerald-300 font-bold text-xs uppercase tracking-widest mb-4">
+                        Laboratorio Virtual
+                    </div>
+                    <h2 class="text-3xl md:text-5xl font-bold mb-6 text-center">Construye tus Moléculas</h2>
+                    <p class="text-slate-300 text-center max-w-2xl mb-10 text-lg">
+                        Arrastra átomos, forma enlaces y observa cómo cambia el nombre y la estructura en 3D. ¡Intenta crear agua (H₂O) o dióxido de carbono (CO₂)!
+                    </p>
+
+                    <div class="w-full bg-black rounded-3xl overflow-hidden shadow-2xl border border-slate-700" style="height: 600px;">
+                        <iframe src="https://phet.colorado.edu/sims/html/build-a-molecule/latest/build-a-molecule_all.html" width="100%" height="100%" scrolling="no" allowfullscreen></iframe>
+                    </div>
+                    
+                    <div class="mt-6 flex gap-4 text-sm text-slate-400">
+                        <span class="flex items-center gap-2"><i class="ph-fill ph-mouse-left"></i> Arrastra átomos</span>
+                        <span class="flex items-center gap-2"><i class="ph-fill ph-cube-transparent"></i> Ver en 3D</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Recursos Khan Academy -->
+        <section id="recursos">
+            <div class="flex items-center justify-between mb-10">
+                <h2 class="text-3xl font-bold text-slate-900">Material Recomendado</h2>
+                <span class="hidden md:inline-block text-slate-500 text-sm">Selección de Khan Academy</span>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Video 1 -->
+                <a href="https://www.youtube.com/watch?v=73KCpugOGV0" target="_blank" class="group bg-white rounded-2xl overflow-hidden card-shadow border border-slate-100 hover:border-emerald-200 transition block">
+                    <div class="aspect-video bg-slate-200 relative">
+                        <img src="https://img.youtube.com/vi/73KCpugOGV0/mqdefault.jpg" alt="Funciones Químicas" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-black/30 flex items-center justify-center opacity-0 group-hover:opacity-100 transition">
+                            <i class="ph-fill ph-play-circle text-4xl text-white"></i>
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-bold text-slate-800 mb-2 group-hover:text-emerald-600 transition line-clamp-2">Funciones químicas inorgánicas y nomenclatura</h3>
+                        <p class="text-xs text-slate-500">Khan Academy Español</p>
+                    </div>
+                </a>
+
+                <!-- Video 2 -->
+                <a href="https://www.youtube.com/watch?v=ewUxbErmWpg" target="_blank" class="group bg-white rounded-2xl overflow-hidden card-shadow border border-slate-100 hover:border-emerald-200 transition block">
+                    <div class="aspect-video bg-slate-200 relative">
+                        <img src="https://img.youtube.com/vi/ewUxbErmWpg/mqdefault.jpg" alt="Nombrar iónicos" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-black/30 flex items-center justify-center opacity-0 group-hover:opacity-100 transition">
+                            <i class="ph-fill ph-play-circle text-4xl text-white"></i>
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-bold text-slate-800 mb-2 group-hover:text-emerald-600 transition line-clamp-2">Cómo nombrar un compuesto iónico</h3>
+                        <p class="text-xs text-slate-500">Khan Academy Español</p>
+                    </div>
+                </a>
+
+                <!-- Video 3 -->
+                <a href="https://www.youtube.com/watch?v=ymgT-MbKLNM" target="_blank" class="group bg-white rounded-2xl overflow-hidden card-shadow border border-slate-100 hover:border-emerald-200 transition block">
+                    <div class="aspect-video bg-slate-200 relative">
+                        <img src="https://img.youtube.com/vi/ymgT-MbKLNM/mqdefault.jpg" alt="Iones polivalentes" class="w-full h-full object-cover">
+                         <div class="absolute inset-0 bg-black/30 flex items-center justify-center opacity-0 group-hover:opacity-100 transition">
+                            <i class="ph-fill ph-play-circle text-4xl text-white"></i>
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-bold text-slate-800 mb-2 group-hover:text-emerald-600 transition line-clamp-2">Compuestos con iones polivalentes</h3>
+                        <p class="text-xs text-slate-500">Khan Academy Español</p>
+                    </div>
+                </a>
+                
+                 <!-- Video 4 -->
+                 <a href="https://www.youtube.com/watch?v=3cYiVhtjIxs" target="_blank" class="group bg-white rounded-2xl overflow-hidden card-shadow border border-slate-100 hover:border-emerald-200 transition block">
+                    <div class="aspect-video bg-slate-200 relative">
+                        <img src="https://img.youtube.com/vi/3cYiVhtjIxs/mqdefault.jpg" alt="Iones polivalentes" class="w-full h-full object-cover">
+                         <div class="absolute inset-0 bg-black/30 flex items-center justify-center opacity-0 group-hover:opacity-100 transition">
+                            <i class="ph-fill ph-play-circle text-4xl text-white"></i>
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-bold text-slate-800 mb-2 group-hover:text-emerald-600 transition line-clamp-2">Iones poliatómicos comunes</h3>
+                        <p class="text-xs text-slate-500">Khan Academy Español</p>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- Zona de Práctica -->
+        <section id="practica" class="mb-16">
+            <div class="bg-gradient-to-br from-emerald-900 to-slate-900 text-white rounded-[3.5rem] p-10 md:p-16 relative overflow-hidden shadow-2xl">
+                <div class="absolute top-0 right-0 w-96 h-96 bg-emerald-500/10 rounded-full blur-[80px]"></div>
+                <div class="absolute bottom-0 left-0 w-64 h-64 bg-teal-500/10 rounded-full blur-[60px]"></div>
+                
+                <h2 class="text-3xl md:text-4xl font-bold mb-2 text-center relative z-10">Desafío Final</h2>
+                <p class="text-emerald-200/80 text-center mb-12 relative z-10">Demuestra que eres un maestro de la nomenclatura</p>
+                
+                <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto relative z-10">
+                    <!-- Quiz 1 -->
+                    <div class="bg-white/5 backdrop-blur-md p-8 rounded-3xl border border-white/10 hover:bg-white/10 transition duration-300">
+                        <h4 class="text-emerald-400 font-bold mb-4 uppercase tracking-widest text-xs flex items-center gap-2">
+                            <i class="ph-fill ph-flask"></i> Identifica la Fórmula
+                        </h4>
+                        <p class="text-xl font-medium mb-6">¿Cuál es la fórmula correcta del <strong>Hidróxido de Magnesio</strong>?</p>
+                        <div class="grid grid-cols-2 gap-3">
+                            <button onclick="checkQuiz(this, false)" class="quiz-btn p-4 bg-slate-800 hover:bg-slate-700 rounded-xl transition text-center font-mono text-lg border border-transparent hover:border-slate-500">MgOH</button>
+                            <button onclick="checkQuiz(this, true)" class="quiz-btn p-4 bg-slate-800 hover:bg-slate-700 rounded-xl transition text-center font-mono text-lg border border-transparent hover:border-slate-500">Mg(OH)₂</button>
+                        </div>
+                         <p class="text-xs text-slate-400 mt-4 opacity-0 transition-opacity result-msg">Recuerda: El Mg trabaja con +2 y el OH con -1, ¡se cruzan!</p>
+                    </div>
+
+                    <!-- Quiz 2 -->
+                    <div class="bg-white/5 backdrop-blur-md p-8 rounded-3xl border border-white/10 hover:bg-white/10 transition duration-300">
+                        <h4 class="text-emerald-400 font-bold mb-4 uppercase tracking-widest text-xs flex items-center gap-2">
+                            <i class="ph-fill ph-tag"></i> Nombra el Compuesto
+                        </h4>
+                        <p class="text-xl font-medium mb-6">¿Cómo se llama tradicionalmente el compuesto <strong>H₂SO₄</strong>?</p>
+                        <div class="space-y-3">
+                            <button onclick="checkQuiz(this, true)" class="quiz-btn w-full p-4 bg-slate-800 hover:bg-slate-700 rounded-xl transition text-left font-medium flex justify-between items-center group border border-transparent hover:border-slate-500">
+                                Ácido Sulfúrico
+                                <i class="ph-bold ph-arrow-right opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                            </button>
+                            <button onclick="checkQuiz(this, false)" class="quiz-btn w-full p-4 bg-slate-800 hover:bg-slate-700 rounded-xl transition text-left font-medium flex justify-between items-center group border border-transparent hover:border-slate-500">
+                                Ácido Sulfuroso
+                                <i class="ph-bold ph-arrow-right opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                            </button>
+                        </div>
+                        <p class="text-xs text-slate-400 mt-4 opacity-0 transition-opacity result-msg">¡Bien! Terminación -ico porque el Azufre usa su valencia mayor (+6).</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Perfil Docente -->
+        <section class="bg-white rounded-[3rem] p-8 md:p-12 card-shadow border border-emerald-100 flex flex-col md:flex-row items-center gap-8 relative overflow-hidden">
+            <div class="absolute right-0 bottom-0 w-64 h-64 bg-gradient-to-tl from-emerald-50 to-transparent rounded-tl-full opacity-50"></div>
+            
+            <div class="w-32 h-32 bg-emerald-100 rounded-full flex items-center justify-center text-6xl shadow-inner relative z-10 shrink-0">
+                👨‍🔬
+            </div>
+            <div class="flex-1 text-center md:text-left relative z-10">
+                <h2 class="text-3xl font-bold text-slate-900 mb-2">Prof. Carlos Alberto Martinez Sibaja</h2>
+                <p class="text-emerald-600 font-medium mb-4">Ingeniero Químico & Educador</p>
+                <p class="text-slate-500 text-lg mb-6 max-w-2xl">
+                    "La química no es magia, es cocina con átomos". Contáctame para clases particulares, resolución de guías o para profundizar en química orgánica e inorgánica.
+                </p>
+                <div class="flex flex-wrap justify-center md:justify-start gap-4 text-sm font-bold">
+                    <a href="mailto:carlossibaja644@gmail.com" class="bg-slate-50 text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 px-6 py-3 rounded-xl transition border border-slate-100 flex items-center gap-2">
+                        <i class="ph-fill ph-envelope"></i> carlossibaja644@gmail.com
+                    </a>
+                    <span class="bg-slate-50 text-slate-700 px-6 py-3 rounded-xl border border-slate-100 flex items-center gap-2">
+                        <i class="ph-fill ph-whatsapp"></i> 3103106954
+                    </span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="py-12 bg-slate-900 text-center text-slate-400 text-sm mt-12">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="flex justify-center items-center gap-2 mb-4 text-2xl text-emerald-500">
+                <i class="ph-fill ph-atom"></i>
+            </div>
+            <p>&copy; 2026 - Mundo Química Interactiva</p>
+            <p class="mt-2 text-slate-600">Diseñado para estudiantes apasionados por la ciencia.</p>
+        </div>
+    </footer>
+
+    <script>
+        const data = {
+            oxidos: {
+                title: "Óxidos",
+                subtitle: "Oxígeno + Elemento",
+                desc: "Son compuestos binarios. El oxígeno actúa como el 'ladrón' de 2 electrones (valencia -2).",
+                formula: "M₂Oₙ",
+                color: "text-red-600",
+                bg: "bg-red-50",
+                border: "border-red-100",
+                icon: "🔥",
+                rules: [
+                    "<b>Básicos:</b> Metal + Oxígeno. Forman bases al reaccionar con agua.",
+                    "<b>Ácidos (Anhídridos):</b> No Metal + Oxígeno. Forman ácidos con agua.",
+                    "<b>Clave:</b> Siempre intercambia las valencias. Si son pares, ¡simplifica!"
+                ],
+                examples: [
+                    {f: "Na₂O", n: "Óxido de sodio (Básico)"},
+                    {f: "CO₂", n: "Dióxido de carbono (Ácido)"},
+                    {f: "FeO", n: "Óxido ferroso"}
+                ]
+            },
+            hidroxidos: {
+                title: "Hidróxidos",
+                subtitle: "Óxido Básico + Agua",
+                desc: "Se reconocen fácil por el grupo funcional OH⁻¹. Son jabonosos al tacto y amargos.",
+                formula: "M(OH)ₙ",
+                color: "text-blue-600",
+                bg: "bg-blue-50",
+                border: "border-blue-100",
+                icon: "🧼",
+                rules: [
+                    "El grupo OH siempre tiene carga -1.",
+                    "El metal conserva su valencia positiva.",
+                    "Nomenclatura fácil: 'Hidróxido de [Metal]'"
+                ],
+                examples: [
+                    {f: "Mg(OH)₂", n: "Leche de magnesia"},
+                    {f: "NaOH", n: "Sosa cáustica"},
+                    {f: "Fe(OH)₃", n: "Hidróxido férrico"}
+                ]
+            },
+            acidos: {
+                title: "Ácidos",
+                subtitle: "Hidrógeno + ...",
+                desc: "Sustancias que liberan iones H⁺. Tienen sabor agrio (como el limón).",
+                formula: "HA / HXO",
+                color: "text-yellow-600",
+                bg: "bg-yellow-50",
+                border: "border-yellow-100",
+                icon: "🍋",
+                rules: [
+                    "<b>Hidrácidos:</b> H + No Metal (sin oxígeno). Terminan en -hídrico.",
+                    "<b>Oxácidos:</b> H + No Metal + O. Terminan en -oso o -ico.",
+                    "El Hidrógeno siempre actúa con +1."
+                ],
+                examples: [
+                    {f: "HCl", n: "Ácido clorhídrico (Estómago)"},
+                    {f: "H₂SO₄", n: "Ácido sulfúrico (Baterías)"},
+                    {f: "HNO₃", n: "Ácido nítrico"}
+                ]
+            },
+            hidruros: {
+                title: "Hidruros",
+                subtitle: "Metal + Hidrógeno",
+                desc: "Aquí el hidrógeno es el 'negativo' (-1), algo poco común. Se combina con metales.",
+                formula: "MHₙ",
+                color: "text-purple-600",
+                bg: "bg-purple-50",
+                border: "border-purple-100",
+                icon: "⚡",
+                rules: [
+                    "El Metal usa su valencia positiva.",
+                    "El Hidrógeno usa valencia -1.",
+                    "Se nombran simplemente: 'Hidruro de [Metal]'."
+                ],
+                examples: [
+                    {f: "LiH", n: "Hidruro de litio"},
+                    {f: "CaH₂", n: "Hidruro de calcio"},
+                    {f: "NaH", n: "Hidruro de sodio"}
+                ]
+            },
+            sales: {
+                title: "Sales",
+                subtitle: "Ácido + Base",
+                desc: "El resultado de una neutralización. El H del ácido es reemplazado por un metal.",
+                formula: "MX",
+                color: "text-emerald-600",
+                bg: "bg-emerald-50",
+                border: "border-emerald-100",
+                icon: "🧂",
+                rules: [
+                    "<b>Binarias:</b> Metal + No Metal (Terminan en -uro).",
+                    "<b>Oxisales:</b> Metal + No Metal + O (Terminan en -ito o -ato).",
+                    "Regla del Pato: 'Oso chiquito (oso->ito), Pico de pato (ico->ato)'."
+                ],
+                examples: [
+                    {f: "NaCl", n: "Cloruro de sodio"},
+                    {f: "CaCO₃", n: "Carbonato de calcio"},
+                    {f: "KI", n: "Yoduro de potasio"}
+                ]
+            }
+        };
+
+        const contentDiv = document.getElementById('function-content');
+
+        function showFunction(key) {
+            const item = data[key];
+            
+            // Update buttons
+            document.querySelectorAll('.tab-btn').forEach(b => {
+                b.classList.remove('tab-active', 'bg-slate-800', 'text-white');
+                b.classList.add('bg-slate-100');
+            });
+            const activeBtn = document.getElementById(`tab-${key}`);
+            activeBtn.classList.add('tab-active');
+            activeBtn.classList.remove('bg-slate-100');
+
+            // Render content
+            contentDiv.innerHTML = `
+                <div class="grid lg:grid-cols-12 gap-8 items-start animate-pop">
+                    <!-- Info Column -->
+                    <div class="lg:col-span-7 space-y-6">
+                        <div class="flex items-start gap-4">
+                            <div class="w-16 h-16 ${item.bg} ${item.color} rounded-2xl flex items-center justify-center text-4xl shadow-sm border ${item.border}">
+                                ${item.icon}
+                            </div>
+                            <div>
+                                <h3 class="text-3xl font-bold text-slate-900">${item.title}</h3>
+                                <div class="text-sm font-bold text-slate-400 uppercase tracking-wider">${item.subtitle}</div>
+                            </div>
+                        </div>
+                        
+                        <p class="text-lg text-slate-600 leading-relaxed border-l-4 ${item.border.replace('border', 'border-l')} pl-4">
+                            ${item.desc}
+                        </p>
+                        
+                        <div class="bg-white rounded-3xl p-6 border border-slate-100 shadow-sm">
+                            <h4 class="font-bold text-sm uppercase tracking-widest text-slate-400 mb-4 flex items-center gap-2">
+                                <i class="ph-bold ph-list-checks"></i> Reglas de Oro
+                            </h4>
+                            <ul class="space-y-3">
+                                ${item.rules.map(r => `
+                                    <li class="flex items-start gap-3 text-slate-700 bg-slate-50 p-3 rounded-xl">
+                                        <i class="ph-fill ph-check-circle ${item.color} mt-1 text-lg"></i>
+                                        <span class="text-sm">${r}</span>
+                                    </li>
+                                `).join('')}
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Examples Column -->
+                    <div class="lg:col-span-5 space-y-6">
+                        <div class="formula-box p-10 rounded-[2.5rem] text-white text-center shadow-xl relative overflow-hidden group">
+                            <div class="absolute inset-0 bg-black/10 group-hover:bg-transparent transition"></div>
+                            <div class="relative z-10">
+                                <div class="text-xs uppercase font-bold opacity-70 mb-2 tracking-[0.2em]">Fórmula General</div>
+                                <div class="text-6xl font-black tracking-tight drop-shadow-md">${item.formula}</div>
+                            </div>
+                        </div>
+
+                        <div class="space-y-3">
+                             <h4 class="font-bold text-xs uppercase tracking-widest text-slate-400 ml-2">Ejemplos Reales</h4>
+                             ${item.examples.map(ex => `
+                                <div class="flex items-center justify-between bg-white p-4 rounded-2xl border border-slate-100 shadow-sm hover:border-emerald-200 hover:shadow-md transition cursor-default group">
+                                    <span class="font-bold text-xl text-slate-700 group-hover:text-emerald-600 transition">${ex.f}</span>
+                                    <span class="text-sm text-slate-500 bg-slate-50 px-3 py-1 rounded-full border border-slate-100 group-hover:bg-emerald-50 group-hover:text-emerald-700 transition">${ex.n}</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function checkQuiz(btn, isCorrect) {
+            const container = btn.closest('.grid') || btn.closest('.space-y-3');
+            const allButtons = container.querySelectorAll('button');
+            const msg = btn.closest('div.p-8').querySelector('.result-msg');
+            
+            allButtons.forEach(b => b.disabled = true);
+            
+            if (isCorrect) {
+                btn.classList.remove('bg-slate-800', 'hover:bg-slate-700');
+                btn.classList.add('bg-emerald-600', 'text-white', 'shadow-lg', 'shadow-emerald-900/50', 'border-emerald-400');
+                btn.innerHTML += ' <i class="ph-bold ph-check text-xl ml-2"></i>';
+                
+                // Animación de confeti simple
+                confettiEffect(btn);
+            } else {
+                btn.classList.remove('bg-slate-800', 'hover:bg-slate-700');
+                btn.classList.add('bg-rose-600', 'text-white', 'opacity-50');
+                btn.innerHTML += ' <i class="ph-bold ph-x text-xl ml-2"></i>';
+                
+                // Mostrar la correcta
+                allButtons.forEach(b => {
+                    if (b !== btn && b.onclick.toString().includes('true')) {
+                        b.classList.add('ring-2', 'ring-emerald-500', 'text-emerald-300');
+                    }
+                });
+            }
+            
+            // Mostrar mensaje explicativo
+            if(msg) {
+                msg.classList.remove('opacity-0');
+                msg.classList.add('opacity-100');
+            }
+        }
+
+        function confettiEffect(btn) {
+            // Simulación visual simple
+            const rect = btn.getBoundingClientRect();
+            // Aquí se podría implementar canvas-confetti si se cargara la librería
+        }
+
+        // Iniciar con Óxidos
+        window.onload = () => showFunction('oxidos');
+    </script>
+
+  <script defer src="/assets/site-shell.js"></script>
+</body>
+</html>

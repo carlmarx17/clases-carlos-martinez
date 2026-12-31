@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Viaje al Centro de la Tierra | Tutorías Carlos Sibaja</title>
+    
+    <!-- Tipografías de Google -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Space+Grotesk:wght@300;500;700&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome para iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- MathJax para Ecuaciones Geofísicas -->
+    
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    
+    <style>
+        :root {
+            --primary: #e67e22; /* Naranja Magma */
+            --primary-glow: rgba(230, 126, 34, 0.4);
+            --secondary: #d35400; /* Tierra Profunda */
+            --accent: #f1c40f; /* Núcleo de Hierro */
+            --bg-dark: #0d0d0d;
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --card-border: rgba(255, 255, 255, 0.08);
+            --text-main: #f0f0f5;
+            --text-dim: #b0b0b0;
+            --radius: 24px;
+            --font-classic: 'UnifrakturMaguntia', cursive;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- Fondo de Partículas --- */
+        #starfield {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            background: radial-gradient(circle at center, #2c1a0a 0%, #050505 100%);
+        }
+
+        .contenedor { max-width: 1000px; margin: 0 auto; padding: 20px; }
+
+        /* --- Hero --- */
+        .hero {
+            height: 70vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            font-weight: 700;
+            background: linear-gradient(to bottom, #fff 30%, var(--primary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-family: var(--font-classic);
+            color: var(--accent);
+            font-size: 1.5rem;
+            letter-spacing: 2px;
+        }
+
+        /* --- Tarjetas Glassmorphism --- */
+        .tarjeta {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--card-border);
+            padding: 50px;
+            border-radius: var(--radius);
+            margin-bottom: 60px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.2rem;
+            color: var(--text-main);
+            margin-bottom: 25px;
+            display: flex; align-items: center; gap: 15px;
+        }
+
+        h2 span { 
+            color: var(--primary);
+            font-family: var(--font-classic);
+            font-size: 2.5rem;
+        }
+
+        /* --- Imagen Fija CORREGIDA --- */
+        .image-container {
+            width: 100%;
+            border-radius: var(--radius);
+            overflow: hidden;
+            border: 2px solid var(--primary);
+            margin: 30px 0;
+            box-shadow: 0 0 30px var(--primary-glow);
+            position: relative;
+            background: #000;
+        }
+
+        .image-fixed {
+            width: 100%;
+            height: 500px; /* Altura fija para mejor visualización */
+            object-fit: contain; /* Ajusta la imagen manteniendo proporciones */
+            display: block;
+            user-select: none;
+            -webkit-user-drag: none;
+            background: #000;
+        }
+
+        .image-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 10px 20px;
+            font-size: 0.9rem;
+            text-align: center;
+        }
+
+        /* --- Contenido Pedagógico --- */
+        .highlight-box {
+            background: rgba(230, 126, 34, 0.1);
+            border-left: 5px solid var(--primary);
+            padding: 25px;
+            border-radius: 12px;
+            margin: 25px 0;
+        }
+
+        .alert-box {
+            background: rgba(241, 196, 15, 0.1);
+            border-left: 5px solid var(--accent);
+            padding: 25px;
+            border-radius: 12px;
+            margin: 25px 0;
+        }
+
+        /* --- Diagrama de Fase Interactivo --- */
+        .diagram-container {
+            width: 100%;
+            min-height: 500px;
+            border-radius: 15px;
+            overflow: hidden;
+            border: 2px solid var(--accent);
+            margin: 30px 0;
+            position: relative;
+            background: #1a1a1a;
+        }
+
+        /* --- Sección de Estados de la Materia --- */
+        .states-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+
+        .state-card {
+            background: rgba(255,255,255,0.02);
+            border-radius: 15px;
+            padding: 30px;
+            border-top: 4px solid;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .state-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .state-card.solid {
+            border-color: #3498db;
+        }
+
+        .state-card.liquid {
+            border-color: #2ecc71;
+        }
+
+        .state-card.gas {
+            border-color: #9b59b6;
+        }
+
+        .state-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        /* --- Video Container --- */
+        .video-container {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%;
+            height: 0;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 2px solid var(--accent);
+            margin: 30px 0;
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+        }
+
+        /* --- Preguntas Tipo ICFES --- */
+        .icfes-header {
+            background: var(--primary);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 800;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+
+        .pregunta-card {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid var(--card-border);
+            padding: 30px;
+            border-radius: 20px;
+            margin-top: 30px;
+        }
+
+        .opcion {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 18px;
+            border-radius: 12px;
+            margin: 10px 0;
+            cursor: pointer;
+            transition: 0.3s;
+            display: flex; gap: 15px;
+        }
+
+        .opcion:hover { 
+            background: rgba(230, 126, 34, 0.15); 
+            transform: translateX(10px); 
+        }
+        
+        .opcion.correcta { 
+            background: #27ae60 !important; 
+            color: white; 
+        }
+        
+        .opcion.incorrecta { 
+            background: #c0392b !important; 
+            color: white; 
+        }
+
+        /* --- Cita de Imagen --- */
+        .image-citation {
+            background: rgba(255,255,255,0.05);
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+            font-size: 0.85rem;
+            color: var(--text-dim);
+            border-left: 3px solid var(--accent);
+        }
+
+        /* --- Footer --- */
+        .footer {
+            background: linear-gradient(to top, rgba(230, 126, 34, 0.1), transparent);
+            padding: 80px 40px;
+            text-align: center;
+            border-top: 1px solid var(--card-border);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px; 
+            margin-top: 40px;
+        }
+
+        .contact-card {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 20px;
+            border: 1px solid var(--card-border);
+        }
+
+        .contact-card a { 
+            color: var(--primary); 
+            text-decoration: none; 
+            font-weight: 700; 
+        }
+
+        /* --- Animaciones --- */
+        .reveal { 
+            opacity: 0; 
+            transform: translateY(30px); 
+            transition: 1s all ease; 
+        }
+        
+        .reveal.active { 
+            opacity: 1; 
+            transform: translateY(0); 
+        }
+        
+        /* --- Responsive --- */
+        @media (max-width: 768px) {
+            .tarjeta { padding: 30px; }
+            h2 { font-size: 1.8rem; }
+            .hero { height: 50vh; }
+            .image-fixed { height: 300px; }
+            .diagram-container { height: 400px; }
+        }
+    </style>
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/assets/site-shell.css">
+  <meta name="site-route" content="/mundos-literarios-excusive/vaije-al-centro-de-la-tierra">
+  <meta name="site-category" content="Mundos Literarios">
+  <meta name="site-label" content="Vaije al centro de la tierra">
+</head>
+<body>
+
+<canvas id="starfield"></canvas>
+
+<div class="contenedor">
+    <!-- Hero -->
+    <header class="hero reveal">
+        <p>Geofísica y Ciencias de la Tierra</p>
+        <h1>Viaje al Centro<br>de la Tierra</h1>
+        <p style="margin-top: 20px; font-family: 'Outfit'; font-size: 1rem; letter-spacing: normal;">
+            Explorando la estructura interna y los diagramas de fase
+        </p>
+    </header>
+
+    <!-- Sección 1: Verne vs Realidad -->
+    <section class="tarjeta reveal">
+        <h2><span>I.</span> La Estructura Interna de la Tierra</h2>
+        <p>Julio Verne imaginaba un centro de la Tierra con océanos internos, dinosaurios y aire respirable. Hoy sabemos que la realidad es mucho más extrema y fascinante desde el punto de vista geofísico.</p>
+        
+        <div class="image-container">
+            <!-- Imagen de Drive - Formato CORREGIDO -->
+            <img src="https://drive.google.com/thumbnail?id=112NbD5Babvh2UjD_bxWB4GnwNUJB_Bhg&sz=w1000" 
+                 alt="Estructura interna de la Tierra" 
+                 class="image-fixed">
+            <div class="image-caption">Capas concéntricas de la Tierra: Corteza, Manto, Núcleo Externo e Interno</div>
+        </div>
+
+        <div class="highlight-box">
+            <h3><i class="fas fa-layer-group"></i> Capas Principales</h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-top: 20px;">
+                <div>
+                    <h4 style="color: #e74c3c;">Corteza</h4>
+                    <p>0-70 km, sólida, rocas de silicatos</p>
+                </div>
+                <div>
+                    <h4 style="color: #e67e22;">Manto</h4>
+                    <p>70-2,890 km, sólido plástico, peridotita</p>
+                </div>
+                <div>
+                    <h4 style="color: #f1c40f;">Núcleo Externo</h4>
+                    <p>2,890-5,150 km, líquido, hierro-níquel</p>
+                </div>
+                <div>
+                    <h4 style="color: #3498db;">Núcleo Interno</h4>
+                    <p>5,150-6,371 km, sólido, hierro cristalino</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección 2: Diagramas de Fase -->
+    <section class="tarjeta reveal">
+        <h2><span>II.</span> Diagramas de Fase: Sólido, Líquido y Gaseoso</h2>
+        <p>Un diagrama de fase muestra los estados de la materia en función de la temperatura y presión. Para entender por qué el núcleo interno es sólido a pesar de su altísima temperatura, necesitamos comprender estos diagramas.</p>
+        
+        <div class="image-container">
+            <!-- Diagrama de fase con enlace proporcionado -->
+            <img src="https://lh4.googleusercontent.com/proxy/0DWdQQs1MsiNpJ55QzQCU3Ax9N8YnZaisOl9wai1yZonyc3cngCWz067qjWu5Q-xC36PXgB9_VfmnVE7kPbvkbG6R696i7-oQfoqHyYgD5afSVaBr0qqIn2KeyOf9pw9SMsYBDJcqt6OddiG33YEAOZOIx0t0r8FX8QcQukhWiEB9VYyNhf35A" 
+                 alt="Diagrama de fase mostrando sólido, líquido y gas" 
+                 class="image-fixed"
+                 onerror="this.onerror=null; this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Phase-diag.svg/800px-Phase-diag.svg.png';">
+            <div class="image-caption">Diagrama de fase general que muestra las transiciones entre estados sólido, líquido y gaseoso</div>
+        </div>
+
+        <div class="image-citation">
+            <strong>Fuente:</strong> Diagrama de fase general mostrando la relación entre presión y temperatura para las transiciones de fase. Los puntos clave incluyen el punto triple (donde coexisten las tres fases) y el punto crítico (donde las fases líquida y gaseosa se vuelven indistinguibles).
+        </div>
+
+        <div class="states-grid">
+            <div class="state-card solid">
+                <div class="state-icon" style="color: #3498db;">
+                    <i class="fas fa-cube"></i>
+                </div>
+                <h3>Estado Sólido</h3>
+                <p>Forma y volumen definidos. Átomos vibran en posiciones fijas dentro de una red cristalina.</p>
+                <div style="margin-top: 15px; color: #3498db;">
+                    <strong>Ejemplo:</strong> Núcleo interno terrestre
+                </div>
+            </div>
+            
+            <div class="state-card liquid">
+                <div class="state-icon" style="color: #2ecc71;">
+                    <i class="fas fa-tint"></i>
+                </div>
+                <h3>Estado Líquido</h3>
+                <p>Volumen definido pero forma variable. Átomos pueden moverse pero mantienen cohesión.</p>
+                <div style="margin-top: 15px; color: #2ecc71;">
+                    <strong>Ejemplo:</strong> Núcleo externo terrestre
+                </div>
+            </div>
+            
+            <div class="state-card gas">
+                <div class="state-icon" style="color: #9b59b6;">
+                    <i class="fas fa-wind"></i>
+                </div>
+                <h3>Estado Gaseoso</h3>
+                <p>Sin forma ni volumen definidos. Átomos se mueven libremente y ocupan todo el espacio disponible.</p>
+                <div style="margin-top: 15px; color: #9b59b6;">
+                    <strong>Ejemplo:</strong> Atmósfera terrestre
+                </div>
+            </div>
+        </div>
+
+        <div class="highlight-box">
+            <h3><i class="fas fa-atom"></i> El Misterio del Núcleo Interno Sólido</h3>
+            <p>Aunque el núcleo interno está más caliente (≈5,700°C) que el núcleo externo (≈4,400°C), la presión extrema (3.6 millones de atmósferas) eleva el punto de fusión del hierro por encima de su temperatura actual.</p>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-top: 20px;">
+                <div style="background: rgba(52, 152, 219, 0.1); padding: 15px; border-radius: 10px;">
+                    <strong>Núcleo Interno:</strong><br>
+                    T = 5,700°C<br>
+                    P = 3.6M atm<br>
+                    <span style="color: #3498db;">ESTADO: SÓLIDO</span>
+                </div>
+                <div style="background: rgba(46, 204, 113, 0.1); padding: 15px; border-radius: 10px;">
+                    <strong>Núcleo Externo:</strong><br>
+                    T = 4,400°C<br>
+                    P = 1.3M atm<br>
+                    <span style="color: #2ecc71;">ESTADO: LÍQUIDO</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="alert-box">
+            <h3><i class="fas fa-exclamation-triangle"></i> Puntos Clave en el Diagrama de Fase</h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-top: 20px;">
+                <div>
+                    <strong>Punto Triple:</strong> Punto donde coexisten las tres fases (sólido, líquido y gas) en equilibrio.
+                </div>
+                <div>
+                    <strong>Punto Crítico:</strong> Temperatura y presión por encima de las cuales las fases líquida y gaseosa se vuelven indistinguibles (fluido supercrítico).
+                </div>
+                <div>
+                    <strong>Línea de Fusión/Solidificación:</strong> Separa las fases sólida y líquida. Para la mayoría de sustancias, tiene pendiente positiva (a mayor presión, mayor temperatura de fusión).
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección 3: Ondas Sísmicas -->
+    <section class="tarjeta reveal">
+        <h2><span>III.</span> Ondas Sísmicas: El "Ecógrafo" Terrestre</h2>
+        <p>Como no podemos viajar físicamente al centro de la Tierra, utilizamos las ondas sísmicas generadas por terremotos para estudiar la estructura interna.</p>
+        
+        <div class="video-container">
+            <iframe src="https://www.youtube.com/embed/QWwozGPgiLY?start=426" allowfullscreen></iframe>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-top: 30px;">
+            <div style="background: rgba(230,126,34,0.1); padding: 20px; border-radius: 10px;">
+                <h4 style="color: var(--primary);">Ondas P (Primarias)</h4>
+                <p>Longitudinales, más rápidas (6-8 km/s), atraviesan sólidos y líquidos.</p>
+                <div style="margin-top: 10px; font-size: 0.9rem;">
+                    <strong>Velocidad:</strong> \( v_p = \sqrt{\frac{K + \frac{4}{3}μ}{ρ}} \)
+                </div>
+            </div>
+            <div style="background: rgba(241,196,15,0.1); padding: 20px; border-radius: 10px;">
+                <h4 style="color: var(--accent);">Ondas S (Secundarias)</h4>
+                <p>Transversales, más lentas (3-4 km/s), solo viajan por sólidos.</p>
+                <div style="margin-top: 10px; font-size: 0.9rem;">
+                    <strong>Velocidad:</strong> \( v_s = \sqrt{\frac{μ}{ρ}} \)
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección 4: Desafío ICFES -->
+    <section class="tarjeta reveal">
+        <div class="icfes-header">DESAFÍO TIPO ICFES</div>
+        <h2><span>IV.</span> Preguntas de Ciencias Naturales</h2>
+        
+        <div class="pregunta-card">
+            <p><strong>PREGUNTA 1.</strong> En un diagrama de fase del agua, la línea que separa las fases sólida y líquida tiene pendiente negativa. Esto significa que:</p>
+            
+            <div class="opcion" onclick="responder(this, false, 'La pendiente negativa indica que el hielo se funde a menor temperatura cuando aumenta la presión.')">
+                A. Al aumentar la presión, el hielo se funde a mayor temperatura.
+            </div>
+            <div class="opcion" onclick="responder(this, true, '¡Correcto! El agua es una sustancia anómala: el hielo se funde a menor temperatura bajo mayor presión.')">
+                B. Al aumentar la presión, el hielo se funde a menor temperatura.
+            </div>
+            <div class="opcion" onclick="responder(this, false, 'La pendiente se refiere a la relación presión-temperatura, no al volumen.')">
+                C. El volumen del hielo es mayor que el del agua líquida.
+            </div>
+            <div class="opcion" onclick="responder(this, false, 'La anomalía del agua es específica; la mayoría de sustancias tienen pendiente positiva.')">
+                D. Todos los materiales presentan este comportamiento.
+            </div>
+            <div id="res1" style="margin-top:15px; font-weight:800; color: var(--primary);"></div>
+        </div>
+
+        <div class="pregunta-card">
+            <p><strong>PREGUNTA 2.</strong> Si el núcleo interno terrestre es más caliente que el núcleo externo pero se encuentra en estado sólido, esto se explica porque:</p>
+            
+            <div class="opcion" onclick="responder(this, false, 'La composición es similar (hierro-níquel) en ambos núcleos.')">
+                A. Su composición química es diferente a la del núcleo externo.
+            </div>
+            <div class="opcion" onclick="responder(this, true, '¡Exacto! La presión extremadamente alta (3.6M atm) eleva el punto de fusión del hierro.')">
+                B. La presión extremadamente alta eleva su punto de fusión.
+            </div>
+            <div class="opcion" onclick="responder(this, false, 'Ambos núcleos están compuestos principalmente de hierro.')">
+                C. Está compuesto de materiales con puntos de fusión más altos.
+            </div>
+            <div class="opcion" onclick="responder(this, false, 'La gravedad afecta la presión, pero no es el mecanismo directo.')">
+                D. La gravedad es nula en el centro de la Tierra.
+            </div>
+            <div id="res2" style="margin-top:15px; font-weight:800; color: var(--primary);"></div>
+        </div>
+    </section>
+
+    <!-- Sección de Navegación -->
+    <section class="reveal">
+        <h2 style="text-align: center; margin-bottom: 40px;">¿Qué Aventura Científica Exploraremos Después?</h2>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; margin: 40px 0;">
+            <div style="background: var(--card-bg); padding: 30px; border-radius: 20px; border: 1px solid var(--card-border); text-align: center;">
+                <div style="font-size: 2.5rem; color: var(--primary); margin-bottom: 15px;">
+                    <i class="fas fa-dna"></i>
+                </div>
+                <h3 style="color: var(--primary); margin-bottom: 10px;">Genética y CRISPR</h3>
+                <p>Edición genética y biología molecular moderna</p>
+                <button onclick="sugerirTema('genetica')" style="margin-top: 15px; background: var(--primary); color: white; border: none; padding: 10px 20px; border-radius: 50px; cursor: pointer;">
+                    <i class="fas fa-vote-yea"></i> Votar por este tema
+                </button>
+            </div>
+            
+            <div style="background: var(--card-bg); padding: 30px; border-radius: 20px; border: 1px solid var(--card-border); text-align: center;">
+                <div style="font-size: 2.5rem; color: var(--primary); margin-bottom: 15px;">
+                    <i class="fas fa-satellite"></i>
+                </div>
+                <h3 style="color: var(--primary); margin-bottom: 10px;">Astrofísica</h3>
+                <p>Agujeros negros, exoplanetas y cosmología</p>
+                <button onclick="sugerirTema('astrofisica')" style="margin-top: 15px; background: var(--primary); color: white; border: none; padding: 10px 20px; border-radius: 50px; cursor: pointer;">
+                    <i class="fas fa-vote-yea"></i> Votar por este tema
+                </button>
+            </div>
+            
+            <div style="background: var(--card-bg); padding: 30px; border-radius: 20px; border: 1px solid var(--card-border); text-align: center;">
+                <div style="font-size: 2.5rem; color: var(--primary); margin-bottom: 15px;">
+                    <i class="fas fa-brain"></i>
+                </div>
+                <h3 style="color: var(--primary); margin-bottom: 10px;">Neurociencia</h3>
+                <p>Cómo funciona la memoria y el aprendizaje</p>
+                <button onclick="sugerirTema('neurociencia')" style="margin-top: 15px; background: var(--primary); color: white; border: none; padding: 10px 20px; border-radius: 50px; cursor: pointer;">
+                    <i class="fas fa-vote-yea"></i> Votar por este tema
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer reveal">
+        <h2>¿Quieres explorar más allá de la superficie?</h2>
+        <p>Aprende Geología, Física y Ciencias Naturales con metodología científica.</p>
+        
+        <div class="contact-grid">
+            <div class="contact-card">
+                <p style="margin-bottom:10px;"><i class="fab fa-whatsapp"></i> Tutorías Personalizadas</p>
+                <a href="https://wa.me/573103106954">WhatsApp: Carlos Sibaja</a>
+            </div>
+            <div class="contact-card">
+                <p style="margin-bottom:10px;"><i class="fas fa-envelope"></i> Material de Estudio</p>
+                <a href="mailto:carlossibaja644@gmail.com">Solicitar Recursos</a>
+            </div>
+            <div class="contact-card">
+                <p style="margin-bottom:10px;"><i class="fas fa-book"></i> Bibliografía</p>
+                <a href="https://www.usgs.gov" target="_blank">USGS Geología</a>
+            </div>
+        </div>
+        
+        <div style="margin-top: 40px; padding: 20px; background: rgba(255,255,255,0.02); border-radius: 10px;">
+            <h3 style="color: var(--primary); margin-bottom: 15px;">Referencias Científicas</h3>
+            <ul style="text-align: left; max-width: 800px; margin: 0 auto; font-size: 0.9rem;">
+                <li>Anzellini, S., et al. (2013). Melting of iron at Earth's inner core boundary based on fast X-ray diffraction. <em>Science, 340</em>(6131), 464-466.</li>
+                <li>Dziewonski, A. M., & Anderson, D. L. (1981). Preliminary reference Earth model (PREM). <em>Physics of the Earth and Planetary Interiors, 25</em>(4), 297-356.</li>
+                <li>Gutenberg, B. (1959). <em>Physics of the Earth's interior</em>. Academic Press.</li>
+            </ul>
+        </div>
+    </footer>
+</div>
+
+<script>
+    // --- Sistema de Partículas ---
+    const canvas = document.getElementById('starfield');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+
+    function init() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        particles = Array.from({length: 100}, () => ({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
+            size: Math.random() * 2 + 0.5,
+            opacity: Math.random() * 0.5 + 0.2,
+            speedX: (Math.random() - 0.5) * 0.3,
+            speedY: (Math.random() - 0.5) * 0.3
+        }));
+    }
+
+    function animate() {
+        ctx.fillStyle = 'rgba(13, 13, 13, 0.05)';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        
+        particles.forEach(p => {
+            ctx.fillStyle = `rgba(230, 126, 34, ${p.opacity})`;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+            ctx.fill();
+            
+            p.x += p.speedX;
+            p.y += p.speedY;
+            
+            if(p.x < 0 || p.x > canvas.width) p.speedX *= -1;
+            if(p.y < 0 || p.y > canvas.height) p.speedY *= -1;
+            
+            p.opacity += (Math.random() - 0.5) * 0.02;
+            if(p.opacity < 0.1) p.opacity = 0.1;
+            if(p.opacity > 0.7) p.opacity = 0.7;
+        });
+        
+        requestAnimationFrame(animate);
+    }
+
+    window.onresize = init;
+    init(); 
+    animate();
+
+    // --- Lógica del Quiz ---
+    function responder(el, correcta, msg) {
+        const parent = el.parentElement;
+        const feedback = parent.querySelector('div[id^="res"]');
+        const opciones = parent.querySelectorAll('.opcion');
+
+        opciones.forEach(o => {
+            o.style.pointerEvents = 'none';
+            o.classList.remove('correcta', 'incorrecta');
+        });
+
+        if(correcta) {
+            el.classList.add('correcta');
+            feedback.innerHTML = "🌋 ¡CORRECTO! " + msg;
+            feedback.style.color = "var(--primary)";
+        } else {
+            el.classList.add('incorrecta');
+            feedback.innerHTML = "🌑 INTENTA NUEVAMENTE: " + msg;
+            feedback.style.color = "#c0392b";
+        }
+    }
+
+    // --- Función para sugerir tema ---
+    function sugerirTema(tema) {
+        const temasCompletos = {
+            'genetica': 'Genética y CRISPR: Editando el Código de la Vida',
+            'astrofisica': 'Astrofísica: Agujeros Negros y Exoplanetas',
+            'neurociencia': 'Neurociencia: Los Misterios del Cerebro'
+        };
+        
+        alert(`¡Excelente elección!\n\nHas votado por:\n"${temasCompletos[tema]}"\n\nEsta temática será considerada para la próxima lección interactiva.`);
+        
+        // Registrar el voto (aquí podrías enviar a un servidor)
+        console.log(`Voto registrado para: ${temasCompletos[tema]}`);
+        
+        // Opcional: Mostrar contador de votos
+        let votos = JSON.parse(localStorage.getItem('votos_temas')) || {};
+        votos[tema] = (votos[tema] || 0) + 1;
+        localStorage.setItem('votos_temas', JSON.stringify(votos));
+        
+        // Mostrar mensaje de agradecimiento
+        const botones = document.querySelectorAll('button');
+        botones.forEach(boton => {
+            if (boton.textContent.includes('Votar por este tema')) {
+                boton.innerHTML = '<i class="fas fa-check"></i> ¡Voto Registrado!';
+                boton.style.background = '#27ae60';
+                boton.disabled = true;
+            }
+        });
+    }
+
+    // --- Scroll Reveal ---
+    function reveal() {
+        document.querySelectorAll('.reveal').forEach(r => {
+            if(r.getBoundingClientRect().top < window.innerHeight - 100) {
+                r.classList.add('active');
+            }
+        });
+    }
+    window.addEventListener('scroll', reveal);
+    window.onload = reveal;
+</script>
+
+
+  <script defer src="/assets/site-shell.js"></script>
+</body>
+</html>

@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tratado de Astrobiología | Guerra de los Mundos</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Share+Tech+Mono&family=Cinzel:wght@400;700&family=Exo+2:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --nave: #0a1a2a;
+            --marciano: #8b0000;
+            --tecnologia: #00b4d8;
+            --pantalla: #00ff9d;
+            --polvo: #a0522d;
+            --borde-nave: 1px solid var(--tecnologia);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: #000;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(10, 26, 42, 0.8) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(139, 0, 0, 0.3) 0%, transparent 20%);
+            color: #e0e0e0;
+            font-family: 'Exo 2', sans-serif;
+            line-height: 1.6;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        /* Efecto de terminal parpadeante */
+        .terminal-cursor::after {
+            content: "|";
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* --- CONTENEDOR TIPO INTERFAZ DE NAVE --- */
+        .interfaz-nave {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: rgba(10, 26, 42, 0.95);
+            padding: 40px;
+            box-shadow: 
+                0 0 80px rgba(0, 180, 216, 0.3),
+                inset 0 0 100px rgba(0, 0, 0, 0.7);
+            border-radius: 2px;
+            border: 15px solid #1a1a1a;
+            position: relative;
+            overflow: hidden;
+            border-image: linear-gradient(45deg, var(--tecnologia), var(--marciano)) 1;
+        }
+
+        /* --- EFECTOS DE PANTALLA --- */
+        .interfaz-nave::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                linear-gradient(rgba(0, 255, 157, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 157, 0.03) 1px, transparent 1px);
+            background-size: 20px 20px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .scan-line {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(to right, transparent, var(--pantalla), transparent);
+            animation: scan 3s linear infinite;
+            z-index: 1;
+        }
+
+        @keyframes scan {
+            0% { top: 0%; }
+            100% { top: 100%; }
+        }
+
+        /* --- ENCABEZADO --- */
+        header {
+            text-align: center;
+            border-bottom: 2px solid var(--marciano);
+            margin-bottom: 40px;
+            padding-bottom: 30px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .header-alert {
+            font-family: 'Share Tech Mono', monospace;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 0.9rem;
+            color: var(--pantalla);
+            margin-bottom: 10px;
+            animation: alert-pulse 2s infinite;
+        }
+
+        @keyframes alert-pulse {
+            0%, 100% { opacity: 0.7; }
+            50% { opacity: 1; }
+        }
+
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3.5rem;
+            color: var(--tecnologia);
+            margin: 10px 0;
+            text-shadow: 0 0 10px rgba(0, 180, 216, 0.5);
+            position: relative;
+        }
+
+        h1::after {
+            content: "";
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 300px;
+            height: 3px;
+            background: linear-gradient(to right, transparent, var(--marciano), transparent);
+        }
+
+        .subtitulo {
+            font-family: 'Cinzel', serif;
+            font-size: 1.5rem;
+            color: #ccc;
+            font-style: italic;
+            margin-top: 15px;
+        }
+
+        /* --- IMAGEN PRINCIPAL (ESPACIO PARA TU IMAGEN) --- */
+        .hero-image-container {
+            width: 100%;
+            height: 500px;
+            border: 3px solid var(--tecnologia);
+            margin: 40px 0;
+            overflow: hidden;
+            position: relative;
+            background: #000;
+            box-shadow: 0 0 30px rgba(139, 0, 0, 0.5);
+            z-index: 2;
+        }
+
+        .hero-image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: contrast(1.2) saturate(1.1);
+            transition: transform 8s ease;
+        }
+
+        .hero-image-container:hover img {
+            transform: scale(1.05);
+        }
+
+        .caption {
+            background: rgba(139, 0, 0, 0.85);
+            color: var(--pantalla);
+            padding: 10px 20px;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.9rem;
+            text-align: center;
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+        }
+
+        /* --- SECCIONES --- */
+        .seccion {
+            margin-bottom: 60px;
+            position: relative;
+            z-index: 2;
+            background: rgba(20, 30, 40, 0.6);
+            padding: 30px;
+            border-left: 5px solid var(--tecnologia);
+        }
+
+        .titulo-seccion {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: var(--tecnologia);
+        }
+
+        .titulo-seccion::before {
+            content: "▶";
+            color: var(--marciano);
+            font-size: 1.5rem;
+        }
+
+        .columnas {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        /* --- BIOFIRMAS --- */
+        .biofirmas-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .biofirma-card {
+            background: rgba(10, 26, 42, 0.8);
+            border: 1px solid var(--tecnologia);
+            padding: 20px;
+            position: relative;
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+
+        .biofirma-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 180, 216, 0.2);
+            border-color: var(--pantalla);
+        }
+
+        .biofirma-card h4 {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--pantalla);
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        .nivel-deteccion {
+            height: 5px;
+            background: #333;
+            margin: 15px 0;
+            position: relative;
+        }
+
+        .nivel-deteccion::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            background: var(--tecnologia);
+            width: var(--nivel);
+        }
+
+        /* --- ESPECTROS Y DETECCIÓN --- */
+        .espectro-container {
+            background: #000;
+            padding: 20px;
+            margin: 30px 0;
+            border: 1px solid var(--tecnologia);
+            position: relative;
+        }
+
+        .espectro-linea {
+            height: 30px;
+            margin: 10px 0;
+            position: relative;
+            background: linear-gradient(90deg, #000, #111);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .espectro-pico {
+            position: absolute;
+            bottom: 0;
+            height: 100%;
+            width: 4px;
+            background: var(--pantalla);
+            transform-origin: bottom;
+            animation: pico-glow 2s infinite;
+            animation-delay: calc(var(--i) * 0.2s);
+        }
+
+        @keyframes pico-glow {
+            0%, 100% { box-shadow: 0 0 5px var(--pantalla); }
+            50% { box-shadow: 0 0 15px var(--pantalla); }
+        }
+
+        /* --- MÉTODOS DE DETECCIÓN --- */
+        .metodos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .metodo-card {
+            background: rgba(30, 40, 50, 0.8);
+            border: 1px solid var(--tecnologia);
+            padding: 25px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .metodo-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--pantalla);
+        }
+
+        .img-drive-small {
+            width: 100%;
+            height: 200px;
+            background: #111;
+            margin-bottom: 20px;
+            border: 1px solid var(--tecnologia);
+            object-fit: cover;
+            filter: contrast(1.2) saturate(1.1);
+        }
+
+        .metodo-card h4 {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--tecnologia);
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            border-bottom: 1px solid var(--marciano);
+            padding-bottom: 5px;
+        }
+
+        /* --- PANEL DE DETECCIÓN INTERACTIVO --- */
+        .panel-deteccion {
+            background: #000;
+            color: var(--pantalla);
+            padding: 30px;
+            font-family: 'Share Tech Mono', monospace;
+            border: 5px double var(--tecnologia);
+            margin-top: 30px;
+            box-shadow: 0 0 30px rgba(0, 255, 157, 0.1);
+        }
+
+        .canvas-container {
+            width: 100%;
+            height: 400px;
+            background: #000;
+            margin-bottom: 20px;
+            position: relative;
+            border: 1px solid rgba(0, 180, 216, 0.3);
+            overflow: hidden;
+        }
+
+        .datos-deteccion {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .dato-item {
+            background: rgba(10, 26, 42, 0.8);
+            padding: 15px;
+            border-left: 3px solid var(--marciano);
+        }
+
+        /* --- BOTONES --- */
+        .btn-tecnologico {
+            background: transparent;
+            color: var(--tecnologia);
+            border: 1px solid var(--tecnologia);
+            padding: 12px 25px;
+            font-family: 'Orbitron', sans-serif;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-tecnologico:hover {
+            background: var(--tecnologia);
+            color: #000;
+            box-shadow: 0 0 15px rgba(0, 180, 216, 0.7);
+        }
+
+        .btn-marciano {
+            background: transparent;
+            color: var(--marciano);
+            border: 1px solid var(--marciano);
+            padding: 12px 25px;
+            font-family: 'Orbitron', sans-serif;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-marciano:hover {
+            background: var(--marciano);
+            color: #000;
+            box-shadow: 0 0 15px rgba(139, 0, 0, 0.7);
+        }
+
+        /* --- CITA DE H.G. WELLS --- */
+        .cita-wells {
+            font-family: 'Cinzel', serif;
+            font-size: 1.4rem;
+            text-align: center;
+            padding: 30px;
+            margin: 40px 0;
+            background: rgba(139, 0, 0, 0.1);
+            border-top: 2px solid var(--marciano);
+            border-bottom: 2px solid var(--marciano);
+            font-style: italic;
+            color: #ccc;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 900px) {
+            .columnas { grid-template-columns: 1fr; }
+            .interfaz-nave { padding: 20px; }
+            h1 { font-size: 2.5rem; }
+            .metodos-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 600px) {
+            .biofirmas-container { grid-template-columns: 1fr; }
+            .hero-image-container { height: 300px; }
+            h1 { font-size: 2rem; }
+        }
+    </style>
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/assets/site-shell.css">
+  <meta name="site-route" content="/guias-estudio/fisica-segundaria/astronomia/astrobiologia">
+  <meta name="site-category" content="Física">
+  <meta name="site-label" content="Astrobiologia">
+</head>
+<body>
+
+    <article class="interfaz-nave">
+        <!-- Efectos visuales -->
+        <div class="scan-line"></div>
+        
+        <header>
+            <p class="header-alert">ALERTA: DETECCIÓN DE BIOFIRMAS - CLASIFICADO</p>
+            <h1 class="terminal-cursor">ASTROBIOLOGÍA</h1>
+            <p class="subtitulo">Guerra de los Mundos: Métodos de Detección de Vida Extraterrestre</p>
+        </header>
+
+        <!-- CITA DE H.G. WELLS -->
+        <div class="cita-wells">
+            "No debemos juzgar a los marcianos con demasiada dureza. Somos nosotros, los hombres, 
+            criaturas de sangre y carne que invadimos y diezmamos a nuestras propias especies." - H.G. Wells
+        </div>
+
+        <!-- ESPACIO PARA IMAGEN PRINCIPAL DESDE DRIVE -->
+        <div class="hero-image-container">
+            <!-- REEMPLAZA EL SRC CON TU ENLACE DE IMAGEN DE GOOGLE DRIVE -->
+            <img src="https://images.unsplash.com/photo-1446776653964-20c1d3a81b06?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80" alt="Exoplaneta y su estrella">
+            <div class="caption">FIG. 01: EXOPLANETA CON POSIBLES BIOFIRMAS ATMOSFÉRICAS - ALERTA NIVEL 3</div>
+        </div>
+
+        <section class="seccion">
+            <div class="titulo-seccion">🪐 I. BIOFIRMAS: INDICADORES DE VIDA</div>
+            <div class="columnas">
+                <p>
+                    <span style="color: var(--tecnologia); font-size: 2rem; float: left; margin-right: 10px; font-family: 'Orbitron';">>_</span>
+                    En la búsqueda de vida extraterrestre, las <b>biofirmas</b> son indicadores observables que sugieren la presencia de vida pasada o presente. Inspirados por la invasión marciana de H.G. Wells, hemos desarrollado protocolos para detectar señales de vida basadas en la desequilibrio químico atmosférico.
+                </p>
+                <p>
+                    La <b>Astrobiología de Campo</b> estudia los límites de la vida en condiciones extremas de la Tierra para extrapolar a exoplanetas. Los trípodes marcianos de Wells emitían señales de calor y radiación que, desde nuestra perspectiva actual, constituirían biofirmas tecnológicas detectables a distancia.
+                </p>
+            </div>
+
+            <!-- BIOFIRMAS -->
+            <div class="biofirmas-container">
+                <div class="biofirma-card">
+                    <h4>Oxígeno Molecular (O₂)</h4>
+                    <p><small>En altas concentraciones, sugiere fotosíntesis. Los marcianos de Wells respirarían una atmósfera diferente.</small></p>
+                    <div class="nivel-deteccion" style="--nivel: 85%;"></div>
+                    <div style="font-size: 0.8rem; color: var(--pantalla);">CONFIABILIDAD: 85%</div>
+                </div>
+                
+                <div class="biofirma-card">
+                    <h4>Metano (CH₄) + Oxígeno</h4>
+                    <p><small>Combinación inestable que sugiere producción biológica continua. Posible metabolismo marciano.</small></p>
+                    <div class="nivel-deteccion" style="--nivel: 70%;"></div>
+                    <div style="font-size: 0.8rem; color: var(--pantalla);">CONFIABILIDAD: 70%</div>
+                </div>
+                
+                <div class="biofirma-card">
+                    <h4>Clorofila Vegetal</h4>
+                    <p><small>Firma espectral en el "borde rojo" (reflectancia alta en infrarrojo cercano). Flora marciana posible.</small></p>
+                    <div class="nivel-deteccion" style="--nivel: 60%;"></div>
+                    <div style="font-size: 0.8rem; color: var(--pantalla);">CONFIABILIDAD: 60%</div>
+                </div>
+                
+                <div class="biofirma-card">
+                    <h4>Tecnofirmas</h4>
+                    <p><small>Señales de tecnología: luces artificiales, contaminantes industriales, transmisiones de radio. Trípodes detectables.</small></p>
+                    <div class="nivel-deteccion" style="--nivel: 45%;"></div>
+                    <div style="font-size: 0.8rem; color: var(--pantalla);">CONFIABILIDAD: 45%</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="seccion">
+            <div class="titulo-seccion">📡 II. ESPECTROSCOPIA: ANALIZANDO ATMÓSFERAS</div>
+            <p>La espectroscopia de transmisión analiza la luz de una estrella que pasa por la atmósfera de un exoplaneta, revelando su composición química mediante líneas de absorción.</p>
+            
+            <!-- ESPECTRO INTERACTIVO -->
+            <div class="espectro-container">
+                <h4 style="color: var(--pantalla); margin-bottom: 20px;">ESPECTRO DE ABSORCIÓN ATMOSFÉRICA - EXOPLANETA "MARCIANO B"</h4>
+                <div class="espectro-linea">
+                    <!-- Picos de absorción -->
+                    <div class="espectro-pico" style="left: 15%; height: 80%; --i: 1;" title="H₂O - Vapor de agua"></div>
+                    <div class="espectro-pico" style="left: 30%; height: 100%; --i: 2;" title="O₂ - Oxígeno molecular"></div>
+                    <div class="espectro-pico" style="left: 45%; height: 60%; --i: 3;" title="CO₂ - Dióxido de carbono"></div>
+                    <div class="espectro-pico" style="left: 60%; height: 90%; --i: 4;" title="CH₄ - Metano"></div>
+                    <div class="espectro-pico" style="left: 75%; height: 40%; --i: 5;" title="O₃ - Ozono"></div>
+                    <div class="espectro-pico" style="left: 85%; height: 70%; --i: 6;" title="N₂O - Óxido nitroso"></div>
+                </div>
+                <div style="display: flex; justify-content: space-between; margin-top: 10px; font-size: 0.8rem;">
+                    <span>400 nm (Visible)</span>
+                    <span>800 nm (Infrarrojo Cercano)</span>
+                </div>
+                <div style="margin-top: 20px; display: flex; gap: 20px; flex-wrap: wrap;">
+                    <button class="btn-tecnologico" onclick="simularDeteccion('oxigeno')">Simular Detección O₂</button>
+                    <button class="btn-tecnologico" onclick="simularDeteccion('metano')">Simular Detección CH₄</button>
+                    <button class="btn-marciano" onclick="simularDeteccion('tecnofirma')">Buscar Tecnofirmas</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="seccion">
+            <div class="titulo-seccion">🔭 III. MÉTODOS DE DETECCIÓN DE EXOPLANETAS</div>
+            <p>Para encontrar mundos potencialmente habitables, los astrónomos utilizan múltiples técnicas que hubieran detectado a Marte como planeta habitable en la época de Wells:</p>
+            
+            <div class="metodos-grid">
+                
+                <!-- CARD 1: TRÁNSITO -->
+                <div class="metodo-card">
+                    <!-- Espacio Imagen Drive -->
+                    <img src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" class="img-drive-small" alt="Método de tránsito">
+                    <h4>Método de Tránsito</h4>
+                    <p><small>Detecta la minúscula disminución de luz cuando un planeta pasa frente a su estrella. Permite medir tamaño y atmósfera.</small></p>
+                    <div style="margin-top: 15px; color: var(--pantalla); font-family: 'Share Tech Mono';">
+                        EFICACIA: 92% | PLANETAS DETECTADOS: 3,874
+                    </div>
+                </div>
+
+                <!-- CARD 2: VELOCIDAD RADIAL -->
+                <div class="metodo-card">
+                    <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" class="img-drive-small" alt="Método de velocidad radial">
+                    <h4>Velocidad Radial</h4>
+                    <p><small>Mide el "bamboleo" de una estrella causado por la gravedad de sus planetas. Revela masa y órbita.</small></p>
+                    <div style="margin-top: 15px; color: var(--pantalla); font-family: 'Share Tech Mono';">
+                        EFICACIA: 87% | PLANETAS DETECTADOS: 1,023
+                    </div>
+                </div>
+
+                <!-- CARD 3: IMAGEN DIRECTA -->
+                <div class="metodo-card">
+                    <img src="https://images.unsplash.com/photo-1543722530-d2c3201371e7?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" class="img-drive-small" alt="Imagen directa">
+                    <h4>Imagen Directa</h4>
+                    <p><small>Bloquea la luz de la estrella para fotografiar directamente el planeta. Ideal para planetas jóvenes y calientes.</small></p>
+                    <div style="margin-top: 15px; color: var(--pantalla); font-family: 'Share Tech Mono';">
+                        EFICACIA: 65% | PLANETAS DETECTADOS: 112
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- PANEL DE DETECCIÓN INTERACTIVO -->
+        <section class="seccion">
+            <div class="titulo-seccion">🛰️ IV. PANEL DE DETECCIÓN MARCIANA</div>
+            <p>Simulador de detección de señales marcianas basado en la tecnología descrita por H.G. Wells. Ajusta los parámetros para buscar biofirmas.</p>
+            
+            <div class="panel-deteccion">
+                <div class="canvas-container" id="deteccionContainer">
+                    <canvas id="deteccionCanvas"></canvas>
+                    <div style="position: absolute; bottom: 10px; right: 10px; pointer-events: none; color: var(--pantalla); font-size: 0.8rem; font-family: 'Share Tech Mono';">
+                        SISTEMA ACTIVO | ESCANEANDO EXOPLANETA...
+                    </div>
+                </div>
+                
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;">
+                    <div style="flex: 1; min-width: 250px;">
+                        <h4 style="color: var(--tecnologia); margin-bottom: 10px;">PARÁMETROS DE BÚSQUEDA</h4>
+                        <div style="margin-bottom: 10px;">
+                            <label style="display: block; margin-bottom: 5px;">Tipo de Biofirma:</label>
+                            <select id="biofirmaSelect" style="background: #000; color: var(--pantalla); border: 1px solid var(--tecnologia); padding: 8px; width: 100%;">
+                                <option value="oxigeno">Oxígeno Molecular (O₂)</option>
+                                <option value="metano">Metano (CH₄)</option>
+                                <option value="clorofila">Clorofila (Borde Rojo)</option>
+                                <option value="tecnofirma">Tecnofirma (Señales Artificiales)</option>
+                            </select>
+                        </div>
+                        <div style="margin-bottom: 10px;">
+                            <label style="display: block; margin-bottom: 5px;">Sensibilidad del Escáner:</label>
+                            <input type="range" id="sensibilidadSlider" min="1" max="100" value="50" style="width: 100%;">
+                        </div>
+                    </div>
+                    
+                    <div style="display: flex; flex-direction: column; gap: 10px;">
+                        <button class="btn-tecnologico" onclick="iniciarEscaneo()">INICIAR ESCANEO</button>
+                        <button class="btn-marciano" onclick="resetEscaneo()">REINICIAR SISTEMA</button>
+                    </div>
+                </div>
+                
+                <div class="datos-deteccion" id="resultadosDeteccion">
+                    <!-- Los resultados se mostrarán aquí dinámicamente -->
+                </div>
+            </div>
+        </section>
+
+        <!-- SEGUNDA IMAGEN -->
+        <div class="hero-image-container" style="margin-top: 50px; height: 400px;">
+            <!-- REEMPLAZA EL SRC CON TU ENLACE DE IMAGEN DE GOOGLE DRIVE -->
+            <img src="https://images.unsplash.com/photo-1465101162946-4377e57745c3?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80" alt="Paisaje marciano">
+            <div class="caption">FIG. 02: RECONSTRUCCIÓN DE LA ATMÓSFERA MARCIANA SEGÚN H.G. WELLS - ZONA DE IMPACTO</div>
+        </div>
+
+        <section class="seccion">
+            <div class="titulo-seccion">⚠️ V. PROTOCOLO DE CONTACTO</div>
+            <div class="columnas">
+                <p>
+                    Inspirados por la invasión ficticia de Wells, hemos desarrollado protocolos para el contacto con inteligencias extraterrestres. El <b>Protocolo de Respuesta a Señales</b> establece que cualquier señal confirmada como artificial debe ser analizada por un comité internacional antes de cualquier respuesta.
+                </p>
+                <p>
+                    La <b>Paradoja de Fermi</b> ("¿Dónde están todos?") contrasta con la visión de Wells de un universo lleno de vida hostil. Si los marcianos existieran, sus biofirmas tecnológicas (calor, radiación, construcciones) serían detectables con nuestros telescopios actuales antes de cualquier invasión.
+                </p>
+            </div>
+            
+            <div style="margin-top: 30px; background: rgba(139, 0, 0, 0.1); padding: 20px; border: 1px solid var(--marciano);">
+                <h4 style="color: var(--marciano); margin-bottom: 15px;">LECCIONES DE "LA GUERRA DE LOS MUNDOS"</h4>
+                <ul style="padding-left: 20px;">
+                    <li>Las formas de vida extraterrestre podrían basarse en bioquímicas radicalmente diferentes</li>
+                    <li>La panspermia (dispersión de vida entre planetas) explicaría similitudes biológicas</li>
+                    <li>Las enfermedades terrestres podrían ser letales para extraterrestres y viceversa</li>
+                    <li>La comunicación interestelar sería extremadamente lenta (años luz de distancia)</li>
+                </ul>
+            </div>
+        </section>
+
+        <footer style="margin-top: 100px; text-align: center; font-family: 'Share Tech Mono'; border-top: 1px dashed var(--tecnologia); padding-top: 30px; position: relative; z-index: 2;">
+            <p style="color: var(--pantalla);">PROYECTO DE ASTROBIOLOGÍA - DIVISIÓN DE DETECCIÓN EXOPLANETARIA</p>
+            <p style="margin-top: 10px; color: #ccc;">"La inteligencia es la capacidad de adaptarse al cambio." - Stephen Hawking</p>
+            <p style="margin-top: 20px; color: var(--marciano); font-size: 0.8rem;">INSPIRADO EN "LA GUERRA DE LOS MUNDOS" DE H.G. WELLS (1898)</p>
+            <div style="width: 100px; height: 100px; margin: 20px auto; background: radial-gradient(circle, var(--marciano), transparent); border-radius: 50%; opacity: 0.3;"></div>
+        </footer>
+    </article>
+
+    <script>
+        // --- PANEL DE DETECCIÓN INTERACTIVO ---
+        const canvas = document.getElementById('deteccionCanvas');
+        const ctx = canvas.getContext('2d');
+        const container = document.getElementById('deteccionContainer');
+        
+        let escaneoActivo = false;
+        let puntosDeteccion = [];
+        let tiempoEscaneo = 0;
+        
+        function initDeteccion() {
+            canvas.width = container.clientWidth;
+            canvas.height = container.clientHeight;
+            puntosDeteccion = [];
+            tiempoEscaneo = 0;
+            dibujarFondo();
+        }
+        
+        function dibujarFondo() {
+            // Fondo espacial
+            ctx.fillStyle = '#000';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            // Estrellas
+            for(let i=0; i<200; i++) {
+                const x = Math.random() * canvas.width;
+                const y = Math.random() * canvas.height;
+                const size = Math.random() * 2;
+                const opacity = Math.random() * 0.5 + 0.3;
+                
+                ctx.beginPath();
+                ctx.arc(x, y, size, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(255, 255, 255, ${opacity})`;
+                ctx.fill();
+            }
+            
+            // Planeta
+            const planetaX = canvas.width * 0.7;
+            const planetaY = canvas.height * 0.5;
+            const planetaRadio = 80;
+            
+            const gradiente = ctx.createRadialGradient(
+                planetaX, planetaY, 0,
+                planetaX, planetaY, planetaRadio
+            );
+            gradiente.addColorStop(0, 'rgba(139, 0, 0, 0.8)');
+            gradiente.addColorStop(1, 'rgba(10, 26, 42, 0.9)');
+            
+            ctx.beginPath();
+            ctx.arc(planetaX, planetaY, planetaRadio, 0, Math.PI * 2);
+            ctx.fillStyle = gradiente;
+            ctx.fill();
+            
+            // Anillos del planeta
+            ctx.beginPath();
+            ctx.ellipse(planetaX, planetaY, planetaRadio * 1.8, planetaRadio * 0.3, Math.PI/4, 0, Math.PI * 2);
+            ctx.strokeStyle = 'rgba(0, 180, 216, 0.3)';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+        }
+        
+        function dibujarEscaneo() {
+            if(!escaneoActivo) return;
+            
+            tiempoEscaneo += 0.05;
+            
+            // Limpiar con transparencia para efecto de persistencia
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            dibujarFondo();
+            
+            // Línea de escaneo
+            const scanY = (Math.sin(tiempoEscaneo) * 0.5 + 0.5) * canvas.height;
+            ctx.beginPath();
+            ctx.moveTo(0, scanY);
+            ctx.lineTo(canvas.width, scanY);
+            ctx.strokeStyle = 'rgba(0, 255, 157, 0.5)';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+            
+            // Puntos de detección aleatorios
+            if(Math.random() < 0.1) {
+                const tipoBiofirma = document.getElementById('biofirmaSelect').value;
+                let color;
+                
+                switch(tipoBiofirma) {
+                    case 'oxigeno': color = '#00b4d8'; break;
+                    case 'metano': color = '#8b0000'; break;
+                    case 'clorofila': color = '#00ff9d'; break;
+                    case 'tecnofirma': color = '#ffaa00'; break;
+                }
+                
+                puntosDeteccion.push({
+                    x: Math.random() * canvas.width * 0.6 + 50,
+                    y: Math.random() * canvas.height,
+                    size: Math.random() * 10 + 5,
+                    color: color,
+                    vida: 100
+                });
+            }
+            
+            // Dibujar y actualizar puntos
+            for(let i = puntosDeteccion.length - 1; i >= 0; i--) {
+                const punto = puntosDeteccion[i];
+                
+                // Brillo
+                ctx.beginPath();
+                ctx.arc(punto.x, punto.y, punto.size * 2, 0, Math.PI * 2);
+                const gradiente = ctx.createRadialGradient(
+                    punto.x, punto.y, 0,
+                    punto.x, punto.y, punto.size * 2
+                );
+                gradiente.addColorStop(0, punto.color);
+                gradiente.addColorStop(1, 'transparent');
+                ctx.fillStyle = gradiente;
+                ctx.fill();
+                
+                // Punto central
+                ctx.beginPath();
+                ctx.arc(punto.x, punto.y, punto.size / 2, 0, Math.PI * 2);
+                ctx.fillStyle = punto.color;
+                ctx.fill();
+                
+                // Reducir vida
+                punto.vida -= 1;
+                if(punto.vida <= 0) {
+                    puntosDeteccion.splice(i, 1);
+                }
+            }
+            
+            // Información de escaneo
+            ctx.fillStyle = 'rgba(0, 255, 157, 0.8)';
+            ctx.font = '16px "Share Tech Mono", monospace';
+            ctx.fillText(`ESCANEO EN PROGRESO... ${Math.floor((tiempoEscaneo % 10) * 10)}%`, 20, 30);
+            ctx.fillText(`BIOFIRMAS DETECTADAS: ${puntosDeteccion.length}`, 20, 60);
+            
+            requestAnimationFrame(dibujarEscaneo);
+        }
+        
+        function iniciarEscaneo() {
+            if(escaneoActivo) return;
+            
+            escaneoActivo = true;
+            puntosDeteccion = [];
+            tiempoEscaneo = 0;
+            
+            // Mostrar resultados
+            const tipoBiofirma = document.getElementById('biofirmaSelect').value;
+            const sensibilidad = document.getElementById('sensibilidadSlider').value;
+            
+            let resultadosHTML = '';
+            let nombreBiofirma = '';
+            
+            switch(tipoBiofirma) {
+                case 'oxigeno':
+                    nombreBiofirma = 'Oxígeno Molecular (O₂)';
+                    resultadosHTML = `
+                        <div class="dato-item">
+                            <strong>BIOFIRMA:</strong> ${nombreBiofirma}<br>
+                            <strong>CONCENTRACIÓN:</strong> ${(Math.random() * 5 + 15).toFixed(2)}%<br>
+                            <strong>PROBABILIDAD BIOLÓGICA:</strong> ${(Math.random() * 30 + 60).toFixed(1)}%
+                        </div>
+                    `;
+                    break;
+                case 'metano':
+                    nombreBiofirma = 'Metano (CH₄)';
+                    resultadosHTML = `
+                        <div class="dato-item">
+                            <strong>BIOFIRMA:</strong> ${nombreBiofirma}<br>
+                            <strong>CONCENTRACIÓN:</strong> ${(Math.random() * 10 + 5).toFixed(2)} ppm<br>
+                            <strong>PROBABILIDAD BIOLÓGICA:</strong> ${(Math.random() * 40 + 40).toFixed(1)}%
+                        </div>
+                    `;
+                    break;
+                case 'clorofila':
+                    nombreBiofirma = 'Clorofila (Borde Rojo)';
+                    resultadosHTML = `
+                        <div class="dato-item">
+                            <strong>BIOFIRMA:</strong> ${nombreBiofirma}<br>
+                            <strong>INTENSIDAD DE REFLECTANCIA:</strong> ${(Math.random() * 20 + 5).toFixed(2)}%<br>
+                            <strong>PROBABILIDAD DE VEGETACIÓN:</strong> ${(Math.random() * 30 + 40).toFixed(1)}%
+                        </div>
+                    `;
+                    break;
+                case 'tecnofirma':
+                    nombreBiofirma = 'Tecnofirma (Señal Artificial)';
+                    resultadosHTML = `
+                        <div class="dato-item">
+                            <strong>BIOFIRMA:</strong> ${nombreBiofirma}<br>
+                            <strong>FRECUENCIA DETECTADA:</strong> ${(Math.random() * 900 + 100).toFixed(2)} MHz<br>
+                            <strong>PROBABILIDAD DE INTELIGENCIA:</strong> ${(Math.random() * 20 + 10).toFixed(1)}%
+                        </div>
+                    `;
+                    break;
+            }
+            
+            resultadosHTML += `
+                <div class="dato-item">
+                    <strong>SENSIBILIDAD DEL ESCÁNER:</strong> ${sensibilidad}%<br>
+                    <strong>EXOPLANETA ANALIZADO:</strong> "Marciano B"<br>
+                    <strong>DISTANCIA:</strong> ${(Math.random() * 100 + 50).toFixed(1)} años luz
+                </div>
+                <div class="dato-item">
+                    <strong>RECOMENDACIÓN:</strong> ${parseInt(sensibilidad) > 70 ? 'CONTINUAR ANÁLISIS' : 'AJUSTAR PARÁMETROS'}<br>
+                    <strong>NIVEL DE ALERTA:</strong> ${puntosDeteccion.length > 5 ? 'AMARILLO' : 'VERDE'}<br>
+                    <strong>PRÓXIMO ESCANEO:</strong> En 24 horas
+                </div>
+            `;
+            
+            document.getElementById('resultadosDeteccion').innerHTML = resultadosHTML;
+            
+            dibujarEscaneo();
+        }
+        
+        function resetEscaneo() {
+            escaneoActivo = false;
+            initDeteccion();
+            document.getElementById('resultadosDeteccion').innerHTML = `
+                <div class="dato-item">
+                    <strong>SISTEMA REINICIADO</strong><br>
+                    Esperando parámetros de búsqueda...
+                </div>
+            `;
+        }
+        
+        // Simulaciones para los botones de espectro
+        function simularDeteccion(tipo) {
+            let mensaje = '';
+            
+            switch(tipo) {
+                case 'oxigeno':
+                    mensaje = 'DETECTADO: Oxígeno molecular (O₂) en concentración del 21.3%. Posible biofirma fotosintética.';
+                    break;
+                case 'metano':
+                    mensaje = 'DETECTADO: Metano (CH₄) en concentración de 12.7 ppm. Combinación con O₂ sugiere fuente biológica activa.';
+                    break;
+                case 'tecnofirma':
+                    mensaje = 'ALERTA: Posible tecnofirma detectada. Señal de radio en 1420 MHz. Análisis de inteligencia en progreso.';
+                    break;
+            }
+            
+            alert(`SIMULACIÓN DE DETECCIÓN\n\n${mensaje}`);
+        }
+        
+        // Inicializar
+        window.onload = function() {
+            initDeteccion();
+            // Configurar evento para el slider
+            document.getElementById('sensibilidadSlider').addEventListener('input', function() {
+                document.getElementById('resultadosDeteccion').innerHTML = `
+                    <div class="dato-item">
+                        <strong>SENSIBILIDAD AJUSTADA:</strong> ${this.value}%<br>
+                        Inicie el escaneo para buscar biofirmas...
+                    </div>
+                `;
+            });
+        };
+        
+        window.onresize = initDeteccion;
+    </script>
+
+  <script defer src="/assets/site-shell.js"></script>
+</body>
+</html>

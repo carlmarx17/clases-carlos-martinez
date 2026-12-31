@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro | Nicole Marulanda High Impact English</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    animation: {
+                        'float': 'subtle-float 6s ease-in-out infinite',
+                        'blob': 'blob 10s infinite',
+                        'shimmer': 'shimmer 2s infinite linear',
+                        'pulse-custom': 'pulse-custom 2s infinite',
+                    },
+                    keyframes: {
+                        'subtle-float': {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(40px, -60px) scale(1.1)' },
+                            '66%': { transform: 'translate(-30px, 30px) scale(0.95)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        },
+                        shimmer: {
+                            '0%': { backgroundPosition: '-200% 0' },
+                            '100%': { backgroundPosition: '200% 0' },
+                        },
+                        'pulse-custom': {
+                            '0%': { boxShadow: '0 0 0 0 rgba(16, 185, 129, 0.7)' },
+                            '70%': { boxShadow: '0 0 0 15px rgba(16, 185, 129, 0)' },
+                            '100%': { boxShadow: '0 0 0 0 rgba(16, 185, 129, 0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.05);
+        }
+        .reveal-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .form-input {
+            @apply w-full px-6 py-4 rounded-2xl border border-slate-200 focus:border-sky-500 focus:ring-4 focus:ring-sky-500/10 outline-none transition-all bg-white/60 shadow-inner placeholder:text-slate-300 font-medium text-slate-700;
+        }
+        .form-input:hover {
+            @apply border-sky-300 bg-white/90;
+        }
+        .form-label {
+            @apply text-sm font-extrabold text-slate-500 ml-2 mb-2 block tracking-widest uppercase text-[10px];
+        }
+        .btn-shimmer {
+            background: linear-gradient(90deg, #0f172a 0%, #1e293b 45%, #334155 50%, #1e293b 55%, #0f172a 100%);
+            background-size: 200% 100%;
+        }
+        .btn-shimmer:hover {
+            animation: shimmer 1.5s infinite linear;
+        }
+    </style>
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/assets/site-shell.css">
+  <meta name="site-route" content="/cursos-disponibles/course-english-for-business/register">
+  <meta name="site-category" content="Cursos">
+  <meta name="site-label" content="Registro — English for Business">
+</head>
+<body class="bg-slate-50 text-slate-900 overflow-x-hidden font-sans">
+
+    <!-- BOTÓN FLOTANTE DE WHATSAPP -->
+    <a href="https://wa.me/573103106954" target="_blank" class="fixed bottom-8 right-8 z-[100] w-16 h-16 bg-emerald-500 text-white rounded-full flex items-center justify-center text-3xl shadow-2xl animate-pulse-custom hover:scale-110 hover:bg-emerald-600 transition-all duration-300 group">
+        <i class="fa-brands fa-whatsapp"></i>
+        <span class="absolute right-full mr-4 bg-slate-900 text-white text-[10px] font-black tracking-widest uppercase py-2 px-4 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
+            ¿Dudas? Chatea con Nicole
+        </span>
+    </a>
+
+    <!-- NAVEGACIÓN -->
+    <nav class="fixed w-full z-50 transition-all duration-300 glass-card">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="cursoenglish.html" class="font-extrabold text-2xl tracking-tighter text-slate-900 hover:text-sky-600 transition flex items-center gap-2">
+                <div class="w-8 h-8 bg-slate-900 rounded-lg flex items-center justify-center text-white text-xs">NM</div>
+                NICOLE<span class="text-sky-500">.MARULANDA</span>
+            </a>
+            <div class="hidden md:flex gap-8 text-[11px] font-black uppercase tracking-widest text-slate-500">
+                <a href="/cursos-disponibles/course-english-for-business/methodology" class="hover:text-sky-600 transition">Metodología</a>
+                <a href="/cursos-disponibles/course-english-for-business/schedule" class="hover:text-sky-600 transition">Cronograma</a>
+                <a href="/cursos-disponibles/course-english-for-business/student-dashboard" class="hover:text-sky-600 transition">Dashboard</a>
+            </div>
+            <a href="https://wa.me/573103106954" class="bg-slate-900 text-white px-6 py-2.5 rounded-xl text-[10px] font-black tracking-widest hover:bg-sky-600 transition-all shadow-xl shadow-slate-900/10 active:scale-95">
+                SOPORTE 24/7
+            </a>
+        </div>
+    </nav>
+
+    <!-- HEADER / HERO -->
+    <header class="relative pt-40 pb-12 overflow-hidden">
+        <div class="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 bg-sky-100 rounded-full mix-blend-multiply filter blur-3xl opacity-40 animate-blob"></div>
+        <div class="absolute top-0 left-0 -ml-20 -mt-20 w-96 h-96 bg-indigo-100 rounded-full mix-blend-multiply filter blur-3xl opacity-40 animate-blob animation-delay-2000"></div>
+
+        <div class="max-w-4xl mx-auto px-6 text-center relative z-10 reveal-on-scroll">
+            <h1 class="text-5xl md:text-6xl font-extrabold text-slate-900 leading-tight mb-4 tracking-tighter">
+                Diseña tu <span class="text-sky-500 italic">Futuro Global.</span>
+            </h1>
+            <p class="text-slate-400 font-medium max-w-xl mx-auto text-lg leading-relaxed">Únete a la cohorte 2026. Proceso de selección abierto para profesionales con visión internacional.</p>
+        </div>
+    </header>
+
+    <!-- INFORMACIÓN DE CONTACTO -->
+    <section class="py-10">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 reveal-on-scroll">
+                <!-- Email 1 -->
+                <div class="bg-white/50 backdrop-blur p-5 rounded-3xl border border-white hover:border-sky-300 flex items-center gap-4 transition-all hover:shadow-lg group">
+                    <div class="w-12 h-12 rounded-2xl bg-sky-500 text-white flex items-center justify-center shrink-0 shadow-lg shadow-sky-500/20 group-hover:rotate-6 transition-transform">
+                        <i class="fa-solid fa-envelope-open-text text-xl"></i>
+                    </div>
+                    <div class="overflow-hidden">
+                        <p class="text-[9px] font-black text-slate-400 uppercase tracking-widest">Nicole Directo</p>
+                        <p class="text-[11px] font-bold text-slate-700 truncate">nicolemarulanda@clasescarlosmartinez.site</p>
+                    </div>
+                </div>
+                <!-- Email 2 -->
+                <div class="bg-white/50 backdrop-blur p-5 rounded-3xl border border-white hover:border-indigo-300 flex items-center gap-4 transition-all hover:shadow-lg group">
+                    <div class="w-12 h-12 rounded-2xl bg-indigo-500 text-white flex items-center justify-center shrink-0 shadow-lg shadow-indigo-500/20 group-hover:rotate-6 transition-transform">
+                        <i class="fa-solid fa-at text-xl"></i>
+                    </div>
+                    <div class="overflow-hidden">
+                        <p class="text-[9px] font-black text-slate-400 uppercase tracking-widest">Soporte General</p>
+                        <p class="text-[11px] font-bold text-slate-700 truncate">contacto@clasescarlosmartinez.site</p>
+                    </div>
+                </div>
+                <!-- WhatsApp 1 -->
+                <div class="bg-white/50 backdrop-blur p-5 rounded-3xl border border-white hover:border-emerald-300 flex items-center gap-4 transition-all hover:shadow-lg group">
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-500 text-white flex items-center justify-center shrink-0 shadow-lg shadow-emerald-500/20 group-hover:rotate-6 transition-transform">
+                        <i class="fa-brands fa-whatsapp text-2xl"></i>
+                    </div>
+                    <div>
+                        <p class="text-[9px] font-black text-slate-400 uppercase tracking-widest">Colombia</p>
+                        <p class="text-[12px] font-bold text-slate-800">+57 310 310 6954</p>
+                    </div>
+                </div>
+                <!-- WhatsApp 2 -->
+                <div class="bg-white/50 backdrop-blur p-5 rounded-3xl border border-white hover:border-emerald-300 flex items-center gap-4 transition-all hover:shadow-lg group">
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-600 text-white flex items-center justify-center shrink-0 shadow-lg shadow-emerald-600/20 group-hover:rotate-6 transition-transform">
+                        <i class="fa-solid fa-phone-flip text-xl"></i>
+                    </div>
+                    <div>
+                        <p class="text-[9px] font-black text-slate-400 uppercase tracking-widest">España</p>
+                        <p class="text-[12px] font-bold text-slate-800">+34 612 29 05 73</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FORMULARIO -->
+    <section class="pb-32 relative z-10">
+        <div class="max-w-3xl mx-auto px-6">
+            <div class="glass-card p-10 md:p-16 rounded-[3rem] reveal-on-scroll">
+                <form id="registerForm" class="space-y-8">
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div class="space-y-1 transform transition-all duration-700 hover:scale-[1.02]">
+                            <label class="form-label">Nombre Completo *</label>
+                            <input type="text" id="nombre" name="nombre" class="form-input" placeholder="Tu nombre y apellido" required>
+                        </div>
+                        <div class="space-y-1 transform transition-all duration-700 hover:scale-[1.02]">
+                            <label class="form-label">Email Profesional *</label>
+                            <input type="email" id="email" name="email" class="form-input" placeholder="email@dominio.com" required>
+                        </div>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div class="space-y-1 transform transition-all duration-700 hover:scale-[1.02]">
+                            <label class="form-label">WhatsApp Contacto *</label>
+                            <input type="tel" id="telefono" name="telefono" class="form-input" placeholder="+00 000 000 000" required>
+                        </div>
+                        <div class="space-y-1 transform transition-all duration-700 hover:scale-[1.02]">
+                            <label class="form-label">Nivel Actual *</label>
+                            <select id="nivel" name="nivel" class="form-input" required>
+                                <option value="">Selecciona tu nivel</option>
+                                <option value="A1-A2">Básico (A1-A2)</option>
+                                <option value="B1-B2">Intermedio (B1-B2)</option>
+                                <option value="C1">Avanzado (C1)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="space-y-1 transform transition-all duration-700 hover:scale-[1.01]">
+                        <label class="form-label">¿Qué habilidad deseas priorizar? *</label>
+                        <select id="habilidad" name="habilidad" class="form-input" required>
+                            <option value="">Selecciona la prioridad número 1</option>
+                            <option value="speaking">Speaking & Confidence</option>
+                            <option value="listening">Listening for Meetings</option>
+                            <option value="writing">Technical Business Writing</option>
+                            <option value="vocabulary">Executive Vocabulary</option>
+                        </select>
+                    </div>
+
+                    <div class="space-y-1 transform transition-all duration-700 hover:scale-[1.01]">
+                        <label class="form-label">¿Tu meta profesional? *</label>
+                        <textarea id="objetivo" name="objetivo" rows="4" class="form-input" placeholder="Cuéntanos para qué necesitas el inglés este 2026..." required></textarea>
+                    </div>
+
+                    <div class="pt-10">
+                        <button type="submit" id="submitBtn" class="w-full btn-shimmer text-white py-6 rounded-[2rem] font-black text-xl tracking-widest transition-all shadow-2xl shadow-slate-900/30 flex items-center justify-center gap-4 group active:scale-95">
+                            <span>RESERVAR MI LUGAR</span>
+                            <i class="fa-solid fa-chevron-right group-hover:translate-x-2 transition-transform text-sky-400"></i>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-white py-12 text-slate-400 text-[10px] font-black tracking-[0.2em] uppercase">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <p>© 2026 Nicole Marulanda | High Impact Systems</p>
+        </div>
+    </footer>
+
+    <!-- MODALES -->
+    <div id="modalOverlay" class="fixed inset-0 bg-slate-950/80 backdrop-blur-md z-[100] hidden items-center justify-center p-6">
+        <div id="successModal" class="bg-white rounded-[3rem] p-12 max-w-sm w-full text-center shadow-2xl hidden transform transition-all duration-500 scale-90 opacity-0">
+            <div class="w-24 h-24 bg-sky-500 text-white rounded-full flex items-center justify-center mx-auto mb-8 text-4xl animate-bounce">
+                <i class="fa-solid fa-check"></i>
+            </div>
+            <h3 class="text-3xl font-black text-slate-900 mb-4 tracking-tighter">¡Registrado!</h3>
+            <p class="text-slate-500 mb-10 text-sm leading-relaxed font-medium">Hemos recibido tu perfil. Nicole o un asesor senior te contactará en las próximas 24 horas.</p>
+            <button onclick="closeModals()" class="w-full bg-slate-900 text-white py-4 rounded-2xl font-black tracking-widest">FINALIZAR</button>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            emailjs.init("rpJQgG9n_1cC-TO1U");
+        })();
+
+        const form = document.getElementById('registerForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const overlay = document.getElementById('modalOverlay');
+        const successModal = document.getElementById('successModal');
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const originalBtnContent = submitBtn.innerHTML;
+            submitBtn.innerHTML = `<i class="fa-solid fa-circle-notch fa-spin"></i> <span>PROCESANDO...</span>`;
+            submitBtn.disabled = true;
+
+            const templateParams = {
+                nombre: document.getElementById('nombre').value,
+                email: document.getElementById('email').value,
+                telefono: document.getElementById('telefono').value,
+                nivel: document.getElementById('nivel').value,
+                habilidad: document.getElementById('habilidad').value,
+                objetivo: document.getElementById('objetivo').value,
+                fecha: new Date().toLocaleString()
+            };
+
+            emailjs.send('service_kpy79fu', 'template_7d4bgzv', templateParams)
+                .then(function() {
+                    showSuccess();
+                    form.reset();
+                }, function() {
+                    alert('Error en el envío. Por favor, usa WhatsApp.');
+                })
+                .finally(function() {
+                    submitBtn.innerHTML = originalBtnContent;
+                    submitBtn.disabled = false;
+                });
+        });
+
+        function showSuccess() {
+            overlay.classList.remove('hidden');
+            overlay.classList.add('flex');
+            successModal.classList.remove('hidden');
+            setTimeout(() => {
+                successModal.classList.remove('scale-90', 'opacity-0');
+                successModal.classList.add('scale-100', 'opacity-100');
+            }, 50);
+        }
+
+        function closeModals() {
+            overlay.classList.add('hidden');
+            overlay.classList.remove('flex');
+            successModal.classList.add('hidden');
+            successModal.classList.add('scale-90', 'opacity-0');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry, index) => {
+                    if (entry.isIntersecting) {
+                        setTimeout(() => {
+                            entry.target.classList.add('is-visible');
+                        }, index * 100);
+                    }
+                });
+            }, { threshold: 0.1 });
+            document.querySelectorAll('.reveal-on-scroll').forEach(el => observer.observe(el));
+        });
+    </script>
+
+  <script defer src="/assets/site-shell.js"></script>
+</body>
+</html>

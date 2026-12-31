@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Universo de Saberes - Recursos Educativos del Profesor Carlos Martínez</title>
+    
+    <!-- SEO y Metadatos -->
+    <meta name="description" content="Biblioteca digital de ciencias y literatura del Profesor Carlos Martínez. Guías de estudio gratuitas para secundaria y universidad.">
+    <meta name="keywords" content="Física, Matemáticas, Química, Biología, Literatura, Clases Particulares, Profesor Carlos Martínez">
+    <meta name="author" content="Carlos Martínez">
+    
+    <!-- Configuración Tailwind para Dark Mode -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    animation: {
+                        'pulse-fast': 'pulse 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- Fuentes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        body { transition: background-color 0.3s ease, color 0.3s ease; }
+        
+        .card-transition { transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1); }
+        .card-transition:hover { transform: translateY(-5px); box-shadow: 0 15px 30px -5px rgba(0, 0, 0, 0.1); }
+        
+        .glass-header {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+        }
+        .dark .glass-header {
+            background: rgba(15, 23, 42, 0.9);
+            border-bottom: 1px solid rgba(30, 41, 59, 0.8);
+        }
+
+        .topic-link {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            position: relative;
+            z-index: 10;
+        }
+        .topic-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+        .dark .custom-scrollbar::-webkit-scrollbar-thumb { background: #475569; }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+        @keyframes modalPop {
+            0% { opacity: 0; transform: scale(0.95) translateY(10px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .animate-modal { animation: modalPop 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        
+        .fade-in { animation: fadeIn 0.4s ease-out forwards; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        .overflow-x-auto::-webkit-scrollbar { display: none; }
+        .overflow-x-auto { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        .heart-icon { transition: transform 0.2s; }
+        .heart-icon:active { transform: scale(1.3); }
+        .heart-icon.active { color: #ef4444; }
+    </style>
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/assets/site-shell.css">
+  <meta name="site-route" content="/guias-estudio">
+  <meta name="site-category" content="Guías de Estudio">
+  <meta name="site-label" content="Guias Estudio">
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 overflow-x-hidden selection:bg-indigo-100 selection:text-indigo-700 dark:selection:bg-indigo-900 dark:selection:text-indigo-200">
+
+    <!-- Navegación -->
+    <header class="sticky top-0 z-50 w-full glass-header shadow-sm transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center py-4 gap-4">
+                <!-- Logo -->
+                <div class="flex items-center gap-3 group cursor-pointer" id="logoBtn">
+                    <div class="bg-gradient-to-br from-indigo-600 to-violet-700 p-2.5 rounded-2xl shadow-lg shadow-indigo-200 group-hover:rotate-12 transition-transform">
+                        <i class="fas fa-book-sparkles text-white text-xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 to-violet-800 dark:from-indigo-400 dark:to-violet-400">
+                            Universo de Saberes
+                        </h1>
+                        <p class="text-[10px] uppercase tracking-[0.2em] font-bold text-slate-400 dark:text-slate-500">Ciencia & Humanidades</p>
+                    </div>
+                </div>
+
+                <!-- Controles -->
+                <div class="flex items-center gap-3 w-full md:w-auto">
+                    <div class="relative w-full md:w-[350px]">
+                        <span class="absolute inset-y-0 left-4 flex items-center text-slate-400 pointer-events-none">
+                            <i class="fas fa-search"></i>
+                        </span>
+                        <input type="text" id="searchInput" placeholder="Buscar temas, libros..." 
+                            class="block w-full pl-11 pr-4 py-2.5 border-0 rounded-2xl bg-white/50 ring-1 ring-slate-200 focus:ring-2 focus:ring-indigo-500 transition-all shadow-sm text-sm font-medium text-slate-600 placeholder:text-slate-400 dark:bg-slate-800/50 dark:ring-slate-700 dark:text-slate-200 dark:placeholder:text-slate-500">
+                    </div>
+                    
+                    <button id="themeToggle" class="p-2.5 rounded-xl bg-white/50 ring-1 ring-slate-200 text-slate-600 hover:bg-slate-100 dark:bg-slate-800/50 dark:ring-slate-700 dark:text-slate-300 dark:hover:bg-slate-800 transition-all shadow-sm" aria-label="Cambiar tema">
+                        <i class="fas fa-moon dark:hidden"></i>
+                        <i class="fas fa-sun hidden dark:block text-amber-400"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 py-8">
+        
+        <!-- PANEL DE FILTROS -->
+        <div class="bg-white dark:bg-slate-900 rounded-[2rem] p-5 sm:p-6 shadow-xl shadow-slate-100 dark:shadow-none mb-8 border border-slate-100 dark:border-slate-800 relative overflow-hidden transition-colors duration-300">
+            <div class="absolute top-0 right-0 w-64 h-64 bg-indigo-50 dark:bg-indigo-900/20 rounded-full blur-3xl -mr-16 -mt-16 opacity-50 pointer-events-none"></div>
+            
+            <div class="flex flex-col gap-6 relative z-10">
+                <!-- Fila 1: Materias -->
+                <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-4">
+                    <div class="w-full overflow-hidden">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-xs font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest flex items-center gap-2">
+                                <i class="fas fa-layer-group"></i> Materias
+                            </h3>
+                            <button id="clearFiltersBtn" class="text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:underline hidden">
+                                Limpiar filtros
+                            </button>
+                        </div>
+                        <div class="flex overflow-x-auto pb-2 gap-2" id="typeFilters">
+                            <!-- Inyectado por JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fila 2: Filtros secundarios -->
+                <div class="flex flex-wrap items-center gap-4 pt-2 border-t border-slate-100 dark:border-slate-800">
+                    
+                    <!-- Nivel -->
+                    <div id="levelFilterContainer" class="hidden fade-in flex-shrink-0">
+                        <span class="text-[10px] font-bold text-slate-400 uppercase mr-2">Nivel:</span>
+                        <div class="bg-slate-100/50 dark:bg-slate-800/50 p-1 rounded-lg inline-flex gap-1" id="levelFilters">
+                            <!-- Inyectado por JS -->
+                        </div>
+                    </div>
+
+                    <!-- Estado -->
+                    <div class="flex-shrink-0">
+                        <span class="text-[10px] font-bold text-slate-400 uppercase mr-2">Estado:</span>
+                        <div class="bg-slate-100/50 dark:bg-slate-800/50 p-1 rounded-lg inline-flex gap-1" id="statusFilters">
+                            <button data-status="all" class="status-btn px-3 py-1 rounded-md text-xs font-bold bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 shadow-sm transition-all">Todos</button>
+                            <button data-status="disponible" class="status-btn px-3 py-1 rounded-md text-xs font-bold text-slate-500 dark:text-slate-400 hover:text-indigo-600 transition-colors">Disponibles</button>
+                            <button data-status="pronto" class="status-btn px-3 py-1 rounded-md text-xs font-bold text-slate-500 dark:text-slate-400 hover:text-indigo-600 transition-colors">Próximos</button>
+                        </div>
+                    </div>
+
+                    <!-- Favoritos -->
+                    <div class="ml-auto">
+                        <button id="favFilterBtn" class="flex items-center gap-2 px-4 py-1.5 rounded-full border border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400 text-xs font-bold hover:bg-rose-50 hover:text-rose-600 hover:border-rose-200 dark:hover:bg-rose-900/20 dark:hover:text-rose-400 transition-all">
+                            <i class="far fa-heart"></i>
+                            <span>Solo Favoritos</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Resultados -->
+        <div class="flex items-center justify-between mb-6 px-2">
+            <span class="text-sm font-bold text-slate-400 dark:text-slate-500" id="resultCount">Cargando biblioteca...</span>
+        </div>
+
+        <!-- GRID DE TARJETAS -->
+        <div id="guidesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 min-h-[300px]"></div>
+
+        <!-- Estado Vacío -->
+        <div id="emptyState" class="hidden py-32 text-center">
+            <div class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-slate-100 dark:bg-slate-800 mb-4 animate-bounce">
+                <i class="fas fa-search text-3xl text-slate-300 dark:text-slate-600"></i>
+            </div>
+            <h3 class="text-lg font-bold text-slate-700 dark:text-slate-300">No encontramos resultados</h3>
+            <p class="text-slate-500 dark:text-slate-400 mb-6 text-sm">Prueba ajustando los filtros o la búsqueda.</p>
+            <button id="resetAllBtn" class="px-6 py-2 bg-indigo-600 text-white rounded-lg text-sm font-bold hover:bg-indigo-700 transition-colors shadow-lg shadow-indigo-500/30">
+                Limpiar todo
+            </button>
+        </div>
+    </main>
+
+    <!-- MODAL -->
+    <div id="contentModal" class="fixed inset-0 z-[100] hidden" role="dialog" aria-modal="true">
+        <div class="absolute inset-0 bg-slate-900/60 dark:bg-black/80 backdrop-blur-sm transition-opacity opacity-0" id="modalBackdrop"></div>
+        <div class="absolute inset-0 overflow-y-auto py-6 px-4 flex items-center justify-center">
+            <div class="relative w-full max-w-5xl bg-white dark:bg-slate-900 rounded-[2rem] shadow-2xl overflow-hidden flex flex-col max-h-[90vh] animate-modal opacity-0 transform scale-95" id="modalPanel">
+                <!-- Encabezado Modal -->
+                <div id="modalHeader" class="relative h-48 md:h-56 flex-shrink-0 flex items-center px-8 md:px-12 text-white transition-colors duration-300">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent z-10"></div>
+                    <div class="absolute inset-0 opacity-20 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"></div>
+                    <div class="relative z-20 w-full pr-12">
+                        <div class="flex flex-wrap gap-2 mb-3">
+                            <span id="modalBadge" class="px-3 py-1 rounded-lg text-[10px] font-black uppercase tracking-widest bg-white/20 backdrop-blur-md border border-white/10"></span>
+                            <span id="modalLevelBadge" class="hidden px-3 py-1 rounded-lg text-[10px] font-black uppercase tracking-widest bg-white/20 backdrop-blur-md border border-white/10"></span>
+                        </div>
+                        <h2 id="modalTitle" class="text-3xl md:text-5xl font-extrabold mb-2 leading-tight drop-shadow-lg"></h2>
+                        <div class="flex items-center gap-4 text-sm font-medium opacity-90">
+                            <span id="modalTopicCount" class="flex items-center gap-1"><i class="far fa-list-alt"></i> <span></span></span>
+                        </div>
+                    </div>
+                    <div class="absolute top-6 right-6 z-30 flex gap-2">
+                         <button id="modalShareBtn" class="bg-white/20 hover:bg-white/30 backdrop-blur-md text-white w-10 h-10 rounded-full flex items-center justify-center transition-all shadow-lg border border-white/20" title="Compartir en WhatsApp">
+                            <i class="fab fa-whatsapp text-lg"></i>
+                        </button>
+                        <button id="modalCloseBtn" class="bg-white/20 hover:bg-white/30 backdrop-blur-md text-white w-10 h-10 rounded-full flex items-center justify-center transition-all shadow-lg border border-white/20">
+                            <i class="fas fa-times text-lg"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Cuerpo Modal -->
+                <div class="flex flex-col md:flex-row flex-grow overflow-hidden bg-white dark:bg-slate-900 transition-colors duration-300">
+                    <!-- Info -->
+                    <div class="flex-1 p-8 md:p-10 border-r border-slate-100 dark:border-slate-800 overflow-y-auto custom-scrollbar">
+                        <div class="prose prose-slate dark:prose-invert max-w-none">
+                            <h3 class="text-xs font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-4">Detalles del Tema</h3>
+                            <p id="modalBody" class="text-slate-600 dark:text-slate-300 text-lg leading-relaxed mb-8"></p>
+                        </div>
+                        <a id="mainGuideBtn" href="#" target="_blank" class="hidden group w-full bg-indigo-600 hover:bg-indigo-700 text-white p-4 rounded-xl font-bold text-center shadow-lg shadow-indigo-200 dark:shadow-indigo-900/40 transition-all flex items-center justify-center gap-3 transform active:scale-95 mb-8">
+                            <div class="bg-white/20 p-2 rounded-lg"><i class="fas fa-file-pdf text-lg"></i></div>
+                            <div class="text-left"><span class="block text-xs uppercase opacity-80 tracking-wide">Recurso Principal</span><span class="block text-lg">Abrir Guía Completa</span></div>
+                            <i class="fas fa-external-link-alt ml-auto opacity-50 group-hover:opacity-100 transition-opacity"></i>
+                        </a>
+                        <button id="modalFavBtn" class="w-full flex items-center justify-center gap-2 py-3 rounded-xl border-2 border-slate-200 dark:border-slate-700 font-bold text-slate-500 hover:border-rose-300 hover:text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-900/20 transition-all">
+                            <i class="far fa-heart"></i>
+                            <span>Añadir a Favoritos</span>
+                        </button>
+                    </div>
+                    <!-- Lista -->
+                    <div class="w-full md:w-[450px] bg-slate-50 dark:bg-slate-950/50 flex flex-col border-l border-slate-200 dark:border-slate-800">
+                        <div class="p-6 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex justify-between items-center shadow-sm z-10 transition-colors duration-300">
+                            <div>
+                                <h3 class="text-xs font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest">Contenido</h3>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Índice de subtemas</p>
+                            </div>
+                        </div>
+                        <div id="topicsList" class="flex-grow overflow-y-auto custom-scrollbar p-4 space-y-3 relative"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const App = {
+            state: {
+                filterType: 'all',
+                filterLevel: 'all',
+                filterStatus: 'all',
+                showFavorites: false,
+                searchQuery: '',
+                favorites: new Set()
+            },
+            
+            db: [], 
+            
+            init() {
+                this.loadFavorites();
+                this.setupDB();
+                this.cacheDOM();
+                this.renderTypeFilters();
+                this.bindEvents();
+                this.setupTheme(); // Asegura que el tema se configura al inicio
+                this.render();
+            },
+
+            setupTheme() {
+                if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                    document.documentElement.classList.add('dark');
+                } else {
+                    document.documentElement.classList.remove('dark');
+                }
+            },
+
+            toggleTheme() {
+                document.documentElement.classList.toggle('dark');
+                if (document.documentElement.classList.contains('dark')) {
+                    localStorage.theme = 'dark';
+                } else {
+                    localStorage.theme = 'light';
+                }
+            },
+
+            cacheDOM() {
+                this.dom = {
+                    grid: document.getElementById('guidesGrid'),
+                    emptyState: document.getElementById('emptyState'),
+                    resultCount: document.getElementById('resultCount'),
+                    searchInput: document.getElementById('searchInput'),
+                    themeToggle: document.getElementById('themeToggle'),
+                    logoBtn: document.getElementById('logoBtn'),
+                    modal: {
+                        el: document.getElementById('contentModal'),
+                        backdrop: document.getElementById('modalBackdrop'),
+                        panel: document.getElementById('modalPanel'),
+                        title: document.getElementById('modalTitle'),
+                        header: document.getElementById('modalHeader'),
+                        body: document.getElementById('modalBody'),
+                        badge: document.getElementById('modalBadge'),
+                        levelBadge: document.getElementById('modalLevelBadge'),
+                        topicCount: document.getElementById('modalTopicCount'),
+                        list: document.getElementById('topicsList'),
+                        mainBtn: document.getElementById('mainGuideBtn'),
+                        shareBtn: document.getElementById('modalShareBtn'),
+                        favBtn: document.getElementById('modalFavBtn'),
+                        closeBtns: [document.getElementById('modalCloseBtn')]
+                    },
+                    filters: {
+                        types: document.getElementById('typeFilters'),
+                        levels: document.getElementById('levelFilters'),
+                        status: document.getElementById('statusFilters'),
+                        favBtn: document.getElementById('favFilterBtn'),
+                        clearBtn: document.getElementById('clearFiltersBtn'),
+                        resetAllBtn: document.getElementById('resetAllBtn'),
+                        levelContainer: document.getElementById('levelFilterContainer')
+                    }
+                };
+            },
+
+            renderTypeFilters() {
+                const types = [
+                    { key: 'all', label: 'Todo' },
+                    { key: 'literatura', label: 'Mundos Literarios', icon: 'fa-book-open', color: 'text-emerald-600', darkColor: 'dark:text-emerald-400' },
+                    { key: 'matematicas', label: 'Matemáticas', icon: 'fa-calculator', color: 'text-rose-500', darkColor: 'dark:text-rose-400' },
+                    { key: 'fisica', label: 'Física', icon: 'fa-atom', color: 'text-cyan-500', darkColor: 'dark:text-cyan-400' },
+                    { key: 'quimica', label: 'Química', icon: 'fa-flask', color: 'text-teal-500', darkColor: 'dark:text-teal-400' },
+                    { key: 'biologia', label: 'Biología', icon: 'fa-dna', color: 'text-green-500', darkColor: 'dark:text-green-400' }
+                ];
+
+                this.dom.filters.types.innerHTML = types.map(t => {
+                    const iconHTML = t.icon ? `<i class="fas ${t.icon} mr-2 opacity-50 ${t.color} ${t.darkColor}"></i>` : '';
+                    return `<button data-filter="${t.key}" class="filter-btn whitespace-nowrap px-5 py-2.5 rounded-xl text-sm font-bold transition-all">${iconHTML}${t.label}</button>`;
+                }).join('');
+
+                const levels = [
+                    { key: 'all', label: 'Todos' },
+                    { key: 'secundaria', label: 'Secundaria' },
+                    { key: 'universitario', label: 'Universitario' }
+                ];
+                this.dom.filters.levels.innerHTML = levels.map(l => 
+                    `<button data-level="${l.key}" class="level-btn px-4 py-1.5 rounded-lg text-sm font-bold transition-all">${l.label}</button>`
+                ).join('');
+                
+                this.renderFiltersUI();
+            },
+
+            setupDB() {
+                const baseUrl = "/guias-estudio";
+                const baseExclusive = "/mundos-literarios-excusive";
+                const suffix = ""; 
+                
+                this.db = [
+                   // === MATEMÁTICAS ===
+                   {
+                        id: "m-s-1", title: "Aritmética", type: "matematicas", level: "secundaria",
+                        color: "text-rose-600 dark:text-rose-400", bg: "bg-rose-500", icon: "fa-calculator", status: "disponible",
+                        mainUrl: `${baseUrl}/matematicas-segundaria/aritmetica${suffix}`,
+                        desc: "Números, fracciones, porcentajes y operaciones básicas.",
+                        subtopics: [
+                            { name: "Números enteros y racionales", url: `${baseUrl}/matematicas-segundaria/aritmetica/numeros-enteros-y-racionales${suffix}` },
+                            { name: "Fracciones", url: `${baseUrl}/matematicas-segundaria/aritmetica/fracciones${suffix}` },
+                            { name: "Porcentajes", url: `${baseUrl}/matematicas-segundaria/aritmetica/porcentajes${suffix}` },
+                            { name: "Operaciones Básicas", url: `${baseUrl}/matematicas-segundaria/aritmetica/operaciones${suffix}` },
+                            { name: "Proporciones y razones", url: `${baseUrl}/matematicas-segundaria/aritmetica/proporciones-y-razones${suffix}` }
+                        ]
+                    },
+                    {
+                        id: "m-s-2", title: "Álgebra Básica", type: "matematicas", level: "secundaria",
+                        color: "text-rose-600 dark:text-rose-400", bg: "bg-rose-500", icon: "fa-superscript", status: "disponible",
+                        mainUrl: `${baseUrl}/matematicas-segundaria/algebra-basica${suffix}`,
+                        desc: "Ecuaciones, sistemas y factorización.",
+                        subtopics: [
+                            { name: "Ecuaciones de primer grado", url: `${baseUrl}/matematicas-segundaria/algebra-basica/ecuaciones-de-primer-grado${suffix}` },
+                            { name: "Sistemas de ecuaciones", url: `${baseUrl}/matematicas-segundaria/algebra-basica/sistemas-de-ecuaciones${suffix}` },
+                            { name: "Factorización", url: `${baseUrl}/matematicas-segundaria/algebra-basica/factorizacion${suffix}` },
+                            { name: "Productos Notables", url: "#" }
+                        ]
+                    },
+                    {
+                        id: "m-s-3", title: "Geometría", type: "matematicas", level: "secundaria",
+                        color: "text-rose-600 dark:text-rose-400", bg: "bg-rose-500", icon: "fa-shapes", status: "disponible",
+                        mainUrl: `${baseUrl}/matematicas-segundaria/geometria${suffix}`,
+                        desc: "Figuras, perímetros, áreas y teoremas.",
+                        subtopics: [
+                           { name: "Perímetros y Áreas", url: `${baseUrl}/matematicas-segundaria/geometria/perimetros-y-areas${suffix}` },
+                           { name: "Teorema de Pitágoras", url: `${baseUrl}/matematicas-segundaria/geometria/pitagoras${suffix}` },
+                           { name: "Teorema de Tales", url: `${baseUrl}/matematicas-segundaria/geometria/teorema-de-tales${suffix}` }
+                        ]
+                    },
+                    {
+                        id: "m-s-4", title: "Trigonometría", type: "matematicas", level: "secundaria",
+                        color: "text-rose-600 dark:text-rose-400", bg: "bg-rose-500", icon: "fa-draw-polygon", status: "disponible",
+                        mainUrl: `${baseUrl}/matematicas-segundaria/trigonometria${suffix}`,
+                        desc: "Relaciones triangulares y funciones.",
+                        subtopics: [
+                            { name: "Aplicaciones Trigonometría", url: `${baseUrl}/matematicas-segundaria/trigonometria/aplicaicones-trigonometria${suffix}` }
+                        ]
+                    },
+                    { id: "m-s-5", title: "Estadística", type: "matematicas", level: "secundaria", color: "text-rose-600", bg: "bg-rose-500", icon: "fa-chart-bar", status: "pronto", mainUrl: "#", desc: "Análisis de datos.", subtopics: [] },
+                    
+                    // MATH UNIV
+                    {
+                        id: "m-u-1", title: "Cálculo Diferencial", type: "matematicas", level: "universitario",
+                        color: "text-rose-800 dark:text-rose-300", bg: "bg-rose-800", icon: "fa-chart-line", status: "disponible",
+                        mainUrl: `${baseUrl}/matematicas-universitarias/calculo-diferencial${suffix}`,
+                        desc: "Límites, derivadas y optimización.",
+                        subtopics: [
+                            { name: "Funciones Exponenciales", url: `${baseUrl}/matematicas-universitarias/calculo-diferencial/funciones/funciones-exponenciales${suffix}` },
+                            { name: "Límites y continuidad", url: `${baseUrl}/matematicas-universitarias/calculo-diferencial/limites-y-continuidad${suffix}` },
+                            { name: "Derivadas", url: `${baseUrl}/matematicas-universitarias/calculo-diferencial/derivadas${suffix}` },
+                            { name: "Regla de la Cadena", url: `${baseUrl}/matematicas-universitarias/calculo-diferencial/regla-de-la-cadena${suffix}` },
+                            { name: "Optimización", url: `${baseUrl}/matematicas-universitarias/calculo-diferencial/optimizacion${suffix}` }
+                        ]
+                    },
+                    {
+                        id: "m-u-2", title: "Cálculo Integral", type: "matematicas", level: "universitario",
+                        color: "text-rose-800 dark:text-rose-300", bg: "bg-rose-800", icon: "fa-infinity", status: "disponible",
+                        mainUrl: `${baseUrl}/matematicas-universitarias/calculo-integral${suffix}`,
+                        desc: "Integrales definidas, técnicas y aplicaciones.",
+                        subtopics: [
+                            { name: "Sumas de Riemann", url: `${baseUrl}/matematicas-universitarias/calculo-integral/sumas-de-riemann${suffix}` },
+                            { name: "Integral Definida e Indefinida", url: `${baseUrl}/matematicas-universitarias/calculo-integral/integral-definida-e-indefinida${suffix}` },
+                            { name: "Técnicas de Integración", url: `${baseUrl}/matematicas-universitarias/calculo-integral/tecnicas-de-integracion${suffix}` },
+                            { name: "Teorema Fundamental", url: `${baseUrl}/matematicas-universitarias/calculo-integral/teorema-fundamental-del-calculo${suffix}` },
+                            { name: "Aplicaciones", url: `${baseUrl}/matematicas-universitarias/calculo-integral/aplicaciones${suffix}` }
+                        ]
+                    },
+                    {
+                        id: "m-u-3", title: "Álgebra Lineal", type: "matematicas", level: "universitario",
+                        color: "text-rose-800 dark:text-rose-300", bg: "bg-rose-800", icon: "fa-vector-square", status: "disponible",
+                        mainUrl: `${baseUrl}/matematicas-universitarias/algebra-lineal${suffix}`,
+                        desc: "Espacios vectoriales y matrices.",
+                        subtopics: [
+                            { name: "Matrices y Determinantes", url: `${baseUrl}/matematicas-universitarias/algebra-lineal/matrices-y-determinantes${suffix}` },
+                            { name: "Sistemas Lineales", url: `${baseUrl}/matematicas-universitarias/algebra-lineal/sistemas-de-ecuaciones-lineales${suffix}` },
+                            { name: "Transformaciones Lineales", url: `${baseUrl}/matematicas-universitarias/algebra-lineal/transformaciones-lineales${suffix}` }
+                        ]
+                    },
+                    {
+                        id: "m-u-4", title: "Ecuaciones Dif.", type: "matematicas", level: "universitario",
+                        color: "text-rose-800 dark:text-rose-300", bg: "bg-rose-800", icon: "fa-wave-square", status: "disponible",
+                        mainUrl: `${baseUrl}/matematicas-universitarias/ecuaciones-diferenciales${suffix}`,
+                        desc: "Modelado y ecuaciones dinámicas.",
+                        subtopics: [
+                            { name: "EDO Primer Orden", url: `${baseUrl}/matematicas-universitarias/ecuaciones-diferenciales/edo-primer-orden${suffix}` },
+                            { name: "Ecuación de Bernoulli", url: `${baseUrl}/matematicas-universitarias/ecuacion-diferencial-de-bernoulli${suffix}` },
+                            { name: "EDO Lineales", url: `${baseUrl}/matematicas-universitarias/ecuaciones-diferenciales/edo-lineales${suffix}` }
+                        ]
+                    },
+                    {
+                        id: "m-u-5", title: "Probabilidad Univ.", type: "matematicas", level: "universitario",
+                        color: "text-rose-800 dark:text-rose-300", bg: "bg-rose-800", icon: "fa-dice", status: "disponible",
+                        mainUrl: `${baseUrl}/matematicas-universitarias/probabilidad-y-estadistica${suffix}`, 
+                        desc: "Estadística inferencial y distribuciones.", 
+                        subtopics: [
+                            { name: "Inferencia Estadística", url: `${baseUrl}/matematicas-universitarias/probabilidad-y-estadistica/inferencia-estadistica${suffix}` },
+                            { name: "Deducción", url: `${baseUrl}/matematicas-universitarias/probabilidad-y-estadistica/deduccion${suffix}` }
+                        ] 
+                    },
+                    { id: "m-u-6", title: "Análisis Numérico", type: "matematicas", level: "universitario", color: "text-rose-800", bg: "bg-rose-800", icon: "fa-laptop-code", status: "pronto", mainUrl: "#", desc: "Algoritmos.", subtopics: [] },
+
+                    // === FÍSICA ===
+                    {
+                        id: "f-s-1", title: "Mecánica", type: "fisica", level: "secundaria",
+                        color: "text-cyan-600 dark:text-cyan-400", bg: "bg-cyan-500", icon: "fa-cogs", status: "disponible",
+                        mainUrl: `${baseUrl}/fisica-segundaria/mecanica${suffix}`,
+                        desc: "Movimiento, fuerzas y energía.",
+                        subtopics: [
+                            { name: "Magnitudes", url: `${baseUrl}/fisica-segundaria/mecanica/magnitudes${suffix}` },
+                            { name: "Conversión de Unidades", url: `${baseUrl}/fisica-segundaria/mecanica/conversion-de-unidades${suffix}` },
+                            { name: "Vectores", url: `${baseUrl}/fisica-segundaria/mecanica/vectores${suffix}` },
+                            { name: "Movimiento Circular", url: `${baseUrl}/fisica-segundaria/mecanica/cinematica/movimiento-circular${suffix}` },
+                            { name: "Leyes de Newton", url: `${baseUrl}/fisica-segundaria/mecanica/leyes-de-newton${suffix}` },
+                            { name: "Conservación Momento", url: `${baseUrl}/fisica-segundaria/mecanica/conservacion-momento${suffix}` },
+                            { name: "Trabajo y Energía", url: `${baseUrl}/fisica-segundaria/mecanica/trabajo-y-energia${suffix}` }
+                        ]
+                    },
+                    {
+                        id: "f-s-2", title: "Calor y Temp.", type: "fisica", level: "secundaria",
+                        color: "text-cyan-600 dark:text-cyan-400", bg: "bg-cyan-500", icon: "fa-thermometer-half", status: "disponible",
+                        mainUrl: `${baseUrl}/fisica-segundaria/calor-y-temperatura${suffix}`,
+                        desc: "Termodinámica básica.",
+                        subtopics: [
+                            { name: "Dilatación Térmica", url: `${baseUrl}/fisica-segundaria/calor-y-temperatura/dilatacion-termica${suffix}` }
+                        ]
+                    },
+                    {
+                        id: "f-s-3", title: "Óptica", type: "fisica", level: "secundaria",
+                        color: "text-cyan-600 dark:text-cyan-400", bg: "bg-cyan-500", icon: "fa-eye", status: "disponible",
+                        mainUrl: `${baseUrl}/fisica-segundaria/optica${suffix}`,
+                        desc: "Luz, reflexión y refracción.",
+                        subtopics: [
+                            { name: "Espejos", url: `${baseUrl}/fisica-segundaria/optica/espejos${suffix}` },
+                            { name: "Lentes", url: `${baseUrl}/fisica-segundaria/optica/lentes${suffix}` }
+                        ]
+                    },
+                    {
+                        id: "f-s-4", title: "Electricidad", type: "fisica", level: "secundaria",
+                        color: "text-cyan-600 dark:text-cyan-400", bg: "bg-cyan-500", icon: "fa-bolt", status: "disponible",
+                        mainUrl: `${baseUrl}/fisica-segundaria/electricidad${suffix}`,
+                        desc: "Circuitos y carga eléctrica.",
+                        subtopics: [
+                            { name: "Ley de Ohm", url: `${baseUrl}/fisica-segundaria/electricidad/ley-de-ohm${suffix}` }
+                        ]
+                    },
+                    {
+                        id: "f-s-6", title: "Astronomía", type: "fisica", level: "secundaria",
+                        color: "text-cyan-600 dark:text-cyan-400", bg: "bg-cyan-500", icon: "fa-star", status: "disponible",
+                        mainUrl: `${baseUrl}/fisica-segundaria/astronomia${suffix}`,
+                        desc: "El cosmos y la vida en el universo.",
+                        subtopics: [
+                            { name: "Astrobiología", url: `${baseUrl}/fisica-segundaria/astronomia/astrobiologia${suffix}` },
+                            { name: "Coordenadas Astronómicas", url: `${baseUrl}/fisica-segundaria/astronomia/coordenadas-astornomicas${suffix}` }
+                        ]
+                    },
+                    // FÍSICA UNIV
+                    {
+                        id: "f-u-1", title: "Mecánica Univ.", type: "fisica", level: "universitario",
+                        color: "text-cyan-800 dark:text-cyan-300", bg: "bg-cyan-700", icon: "fa-atom", status: "disponible",
+                        mainUrl: `${baseUrl}/fisica-universitaria/mecanica${suffix}`,
+                        desc: "Física clásica avanzada.",
+                        subtopics: [
+                            { name: "Cinemática Vectorial", url: `${baseUrl}/fisica-universitaria/mecanica/cinematica-vectorial${suffix}` },
+                            { name: "Dinámica", url: `${baseUrl}/fisica-universitaria/mecanica/dinamica${suffix}` },
+                            { name: "Cuerpo Rígido", url: `${baseUrl}/fisica-universitaria/mecanica/cuerpo-rigidio${suffix}` },
+                            { name: "Sistema de referencia", url: `${baseUrl}/fisica-universitaria/mecanica/sistema-de-referencia${suffix}` },
+                            { name: "Neurociencia del Soma", url: `${baseUrl}/fisica-universitaria/mecanica/neurociencia-del-soma${suffix}` }
+                        ]
+                    },
+                    {
+                        id: "f-u-2", title: "Electromagnetismo", type: "fisica", level: "universitario",
+                        color: "text-cyan-800 dark:text-cyan-300", bg: "bg-cyan-700", icon: "fa-magnet", status: "disponible",
+                        mainUrl: `${baseUrl}/fisica-universitaria/electromagnetismo${suffix}`,
+                        desc: "Campos y ondas.",
+                        subtopics: [
+                            { name: "Ley de Coulomb", url: `${baseUrl}/fisica-universitaria/electromagnetismo/ley-de-columb${suffix}` },
+                            { name: "Leyes de Kirchhoff", url: `${baseUrl}/fisica-universitaria/electromagnetismo/leyes-de-kirchoff${suffix}` }
+                        ]
+                    },
+                    { id: "f-u-3", title: "Termodinámica", type: "fisica", level: "universitario", color: "text-cyan-800", bg: "bg-cyan-700", icon: "fa-temperature-high", status: "pronto", mainUrl: "#", desc: "Energía.", subtopics: [] },
+                    { id: "f-u-4", title: "Física Moderna", type: "fisica", level: "universitario", color: "text-cyan-800", bg: "bg-cyan-700", icon: "fa-radiation", status: "pronto", mainUrl: "#", desc: "Cuántica.", subtopics: [] },
+
+                    // === QUÍMICA ===
+                    {
+                        id: "q-s-1", title: "Modelos Atómicos", type: "quimica", level: "secundaria",
+                        color: "text-teal-600 dark:text-teal-400", bg: "bg-teal-500", icon: "fa-atom", status: "disponible",
+                        mainUrl: `${baseUrl}/quimica-segundaria/modelos-atomicos${suffix}`,
+                        desc: "Estructura de la materia.",
+                        subtopics: [
+                            { name: "Distribuciones Electrónicas", url: `${baseUrl}/quimica-segundaria/modelos-atomicos/distribuciones-electronicas${suffix}` }
+                        ]
+                    },
+                    {
+                        id: "q-s-5", title: "Soluciones", type: "quimica", level: "secundaria",
+                        color: "text-teal-600 dark:text-teal-400", bg: "bg-teal-500", icon: "fa-vial", status: "disponible",
+                        mainUrl: `${baseUrl}/quimica-segundaria/soluciones${suffix}`,
+                        desc: "Mezclas y pH.",
+                        subtopics: [
+                            { name: "Ácidos y Bases", url: `${baseUrl}/quimica-segundaria/soluciones/acidos-y-bases${suffix}` }
+                        ]
+                    },
+                    {
+                        id: "q-s-4", title: "Reacciones", type: "quimica", level: "secundaria",
+                        color: "text-teal-600 dark:text-teal-400", bg: "bg-teal-500", icon: "fa-flask", status: "disponible",
+                        mainUrl: `${baseUrl}/quimica-segundaria/reacciones-quimicas${suffix}`,
+                        desc: "Cambios químicos.",
+                        subtopics: [
+                            { name: "Estequiometría", url: `${baseUrl}/quimica-segundaria/reacciones-quimicas/estecquiometria${suffix}` }
+                        ]
+                    },
+                    {
+                        id: "q-s-2", title: "Tabla Periódica", type: "quimica", level: "secundaria",
+                        color: "text-teal-600 dark:text-teal-400", bg: "bg-teal-500", icon: "fa-table", status: "disponible",
+                        mainUrl: `${baseUrl}/quimica-segundaria/tabla-periodica${suffix}`, 
+                        desc: "Elementos y propiedades.", subtopics: []
+                    },
+                    {
+                        id: "q-s-6", title: "Química Orgánica", type: "quimica", level: "secundaria",
+                        color: "text-teal-600 dark:text-teal-400", bg: "bg-teal-500", icon: "fa-leaf", status: "disponible",
+                        mainUrl: `${baseUrl}/quimica-segundaria/quimca-organica${suffix}`, 
+                        desc: "El carbono.", subtopics: []
+                    },
+                    {
+                        id: "q-s-7", title: "Nomenclatura", type: "quimica", level: "secundaria",
+                        color: "text-teal-600 dark:text-teal-400", bg: "bg-teal-500", icon: "fa-tag", status: "disponible",
+                        mainUrl: "#", 
+                        desc: "Reglas de nombramiento.", 
+                        subtopics: [
+                            { name: "Estados de Oxidación", url: `${baseUrl}/quimica-segundaria/nomenclatura/estados-de-oxidacion${suffix}` }
+                        ]
+                    },
+                    {
+                        id: "q-s-8", title: "Gases", type: "quimica", level: "secundaria",
+                        color: "text-teal-600 dark:text-teal-400", bg: "bg-teal-500", icon: "fa-cloud", status: "disponible",
+                        mainUrl: `${baseUrl}/quimica-segundaria/gases${suffix}`, 
+                        desc: "Leyes de gases.", subtopics: []
+                    },
+                    // QUÍMICA UNIV
+                    {
+                        id: "q-u-3", title: "Bioquímica", type: "quimica", level: "universitario",
+                        color: "text-teal-800 dark:text-teal-300", bg: "bg-teal-700", icon: "fa-dna", status: "disponible",
+                        mainUrl: `${baseUrl}/bioquimica${suffix}`,
+                        desc: "Moléculas de la vida.",
+                        subtopics: [
+                            { name: "Lípidos", url: `${baseUrl}/bioquimica/lipidos${suffix}` },
+                            { name: "Proteínas", url: `${baseUrl}/bioquimica/proteinas${suffix}` }
+                        ]
+                    },
+                    { id: "q-u-1", title: "Química Orgánica", type: "quimica", level: "universitario", color: "text-teal-800", bg: "bg-teal-700", icon: "fa-leaf", status: "pronto", mainUrl: "#", desc: "Reacciones avanzadas.", subtopics: [] },
+
+                    // === BIOLOGÍA ===
+                    {
+                        id: "b-s-1", title: "Teoría Celular", type: "biologia", level: "secundaria",
+                        color: "text-green-600 dark:text-green-400", bg: "bg-green-500", icon: "fa-circle", status: "disponible",
+                        mainUrl: `${baseUrl}/biologia-segundaria/teoria-celular${suffix}`,
+                        desc: "La unidad de la vida.",
+                        subtopics: [
+                            { name: "Mitosis y Meiosis", url: `${baseUrl}/biologia-segundaria/teoria-celular/mitosis-y-meiosis${suffix}` }
+                        ]
+                    },
+                    {
+                        id: "b-s-4", title: "Ecología", type: "biologia", level: "secundaria",
+                        color: "text-green-600 dark:text-green-400", bg: "bg-green-500", icon: "fa-tree", status: "disponible",
+                        mainUrl: `${baseUrl}/biologia-segundaria/ecologia${suffix}`,
+                        desc: "Interacciones biológicas.",
+                        subtopics: [
+                            { name: "Metrología Macondo", url: `${baseUrl}/biologia-segundaria/ecologia/metrologia-macondo${suffix}` },
+                            { name: "Ecosistemas y Biomas", url: `${baseUrl}/biologia-segundaria/ecologia/ecosistemas-y-biomas${suffix}` }
+                        ]
+                    },
+                    {
+                        id: "b-s-3", title: "Cuerpo Humano", type: "biologia", level: "secundaria",
+                        color: "text-green-600 dark:text-green-400", bg: "bg-green-500", icon: "fa-walking", status: "disponible",
+                        mainUrl: `${baseUrl}/biologia-segundaria/cuerpo-humano${suffix}`,
+                        desc: "Anatomía y fisiología.",
+                        subtopics: [
+                            { name: "Aparato Digestivo", url: `${baseUrl}/biologia-segundaria/cuerpo-humano/aparato-digestivo${suffix}` },
+                            { name: "El Soma", url: `${baseUrl}/biologia-segundaria/cuerpo-humano/soma${suffix}` }
+                        ]
+                    },
+                    {
+                        id: "b-s-2", title: "Genética", type: "biologia", level: "secundaria",
+                        color: "text-green-600 dark:text-green-400", bg: "bg-green-500", icon: "fa-dna", status: "disponible",
+                        mainUrl: `${baseUrl}/biologia-segundaria/genetica${suffix}`, 
+                        desc: "Herencia y ADN.", 
+                        subtopics: [
+                            { name: "Leyes de Mendel", url: `${baseUrl}/biologia-segundaria/genetica/leyes-de-mendel${suffix}` },
+                            { name: "ADN y ARN", url: `${baseUrl}/biologia-segundaria/genetica/adn-y-arn${suffix}` }
+                        ]
+                    },
+                    {
+                        id: "b-u-10", title: "Biología Univ.", type: "biologia", level: "universitario",
+                        color: "text-green-800 dark:text-green-300", bg: "bg-green-700", icon: "fa-microscope", status: "disponible",
+                        mainUrl: "#", 
+                        desc: "Biología avanzada.", 
+                        subtopics: [
+                            { name: "Neurociencia del Soma", url: `${baseUrl}/biologia-universitaria/neurociencia-del-soma${suffix}` }
+                        ]
+                    },
+
+                    // === MUNDOS LITERARIOS EXCLUSIVE ===
+                    { 
+                        id: "l-1", title: "Macondo", type: "literatura", level: null,
+                        color: "text-emerald-700 dark:text-emerald-400", bg: "bg-emerald-600", icon: "fa-leaf", status: "disponible", 
+                        mainUrl: `${baseExclusive}/macondo${suffix}`,
+                        desc: "Cien años de soledad. Ecología y genética.",
+                        subtopics: [
+                            { name: "Peligros de la endogamia", url: `${baseExclusive}/macondo/peligros-de-la-endogamia${suffix}` },
+                            { name: "Descubrimientos científicos", url: `${baseExclusive}/macondo/descubrimientos-cientificos${suffix}` }
+                        ]
+                    },
+                    { 
+                        id: "l-3", title: "La Odisea", type: "literatura", level: null,
+                        color: "text-orange-700 dark:text-orange-400", bg: "bg-orange-500", icon: "fa-ship", status: "disponible", 
+                        mainUrl: `${baseExclusive}/odisea${suffix}`,
+                        desc: "Homero. Ciencia antigua y navegación.",
+                        subtopics: []
+                    },
+                    { 
+                        id: "l-12", title: "Sherlock Holmes", type: "literatura", level: null,
+                        color: "text-red-900 dark:text-red-400", bg: "bg-red-800", icon: "fa-search", status: "disponible", 
+                        mainUrl: `${baseExclusive}/sherlock${suffix}`,
+                        desc: "A. Conan Doyle. Deducción y forense.",
+                        subtopics: [
+                            { name: "Venenos", url: `${baseExclusive}/sherlock/venenos${suffix}` },
+                            { name: "Lógica", url: `${baseExclusive}/sherlock/logica${suffix}` }
+                        ]
+                    },
+                    { 
+                        id: "l-14", title: "Jurassic Park", type: "literatura", level: null,
+                        color: "text-emerald-800 dark:text-emerald-400", bg: "bg-emerald-700", icon: "fa-dragon", status: "disponible", 
+                        mainUrl: `${baseExclusive}/jurasic${suffix}`,
+                        desc: "Genética y Teoría del Caos.",
+                        subtopics: []
+                    },
+                    { 
+                        id: "l-20", title: "El Principito", type: "literatura", level: null,
+                        color: "text-yellow-600 dark:text-yellow-400", bg: "bg-yellow-500", icon: "fa-star", status: "disponible", 
+                        mainUrl: `${baseExclusive}/principito${suffix}`,
+                        desc: "Saint-Exupéry. Astrobiología poética.",
+                        subtopics: [
+                            { name: "Bao Baos", url: `${baseExclusive}/principito/bao-baos${suffix}` },
+                            { name: "Astrobiología", url: `${baseExclusive}/principito/astobiologia-en-el-asteroide${suffix}` }
+                        ]
+                    },
+                    { 
+                        id: "l-10", title: "Frankenstein", type: "literatura", level: null,
+                        color: "text-green-800 dark:text-green-400", bg: "bg-green-700", icon: "fa-bolt", status: "disponible", 
+                        mainUrl: `${baseExclusive}/frankestein${suffix}`,
+                        desc: "Mary Shelley. Bioética y electricidad.",
+                        subtopics: []
+                    },
+                    { 
+                        id: "l-7", title: "Viaje al Centro", type: "literatura", level: null,
+                        color: "text-amber-800 dark:text-amber-400", bg: "bg-amber-700", icon: "fa-mountain", status: "disponible", 
+                        mainUrl: `${baseExclusive}/vaije-al-centro-de-la-tierra${suffix}`,
+                        desc: "Geología profunda.",
+                        subtopics: []
+                    },
+                    
+                    // --- RESTAURACIÓN DE LIBROS PENDIENTES ---
+                    { id: "l-13", title: "Dune", type: "literatura", level: null, color: "text-amber-600 dark:text-amber-500", bg: "bg-amber-500", icon: "fa-wind", status: "pronto", mainUrl: "#", desc: "Ecología.", subtopics: [] },
+                    { id: "l-5", title: "1984", type: "literatura", level: null, color: "text-slate-700 dark:text-slate-400", bg: "bg-slate-600", icon: "fa-eye", status: "pronto", mainUrl: "#", desc: "Vigilancia.", subtopics: [] },
+                    { id: "l-15", title: "Un Mundo Feliz", type: "literatura", level: null, color: "text-pink-700 dark:text-pink-400", bg: "bg-pink-600", icon: "fa-vial", status: "pronto", mainUrl: "#", desc: "Genética.", subtopics: [] },
+                    { id: "l-17", title: "El Marciano", type: "literatura", level: null, color: "text-orange-600 dark:text-orange-500", bg: "bg-orange-500", icon: "fa-space-shuttle", status: "pronto", mainUrl: "#", desc: "Supervivencia.", subtopics: [] },
+                    { id: "l-16", title: "Solaris", type: "literatura", level: null, color: "text-indigo-600 dark:text-indigo-400", bg: "bg-indigo-500", icon: "fa-brain", status: "pronto", mainUrl: "#", desc: "Consciencia.", subtopics: [] },
+                    { id: "l-2", title: "Utopía", type: "literatura", level: null, color: "text-blue-700 dark:text-blue-400", bg: "bg-blue-600", icon: "fa-city", status: "pronto", mainUrl: "#", desc: "Sociedad.", subtopics: [] },
+                    { id: "l-4", title: "Dante", type: "literatura", level: null, color: "text-purple-700 dark:text-purple-400", bg: "bg-purple-600", icon: "fa-fire", status: "pronto", mainUrl: "#", desc: "Cosmología.", subtopics: [] },
+                    { id: "l-6", title: "Fahrenheit 451", type: "literatura", level: null, color: "text-red-700 dark:text-red-400", bg: "bg-red-600", icon: "fa-fire-extinguisher", status: "pronto", mainUrl: "#", desc: "Censura.", subtopics: [] },
+                    { id: "l-8", title: "Guerra Mundos", type: "literatura", level: null, color: "text-lime-700 dark:text-lime-400", bg: "bg-lime-600", icon: "fa-rocket", status: "pronto", mainUrl: "#", desc: "Invasión.", subtopics: [] },
+                    { id: "l-9", title: "Yo, Robot", type: "literatura", level: null, color: "text-cyan-700 dark:text-cyan-400", bg: "bg-cyan-600", icon: "fa-robot", status: "pronto", mainUrl: "#", desc: "Robótica.", subtopics: [] },
+                    { id: "l-11", title: "Drácula", type: "literatura", level: null, color: "text-rose-900 dark:text-rose-400", bg: "bg-rose-900", icon: "fa-wine-glass", status: "pronto", mainUrl: "#", desc: "Hematología.", subtopics: [] }
+                ];
+            },
+
+            loadFavorites() {
+                try {
+                    const saved = localStorage.getItem('favorites');
+                    if (saved) {
+                        this.state.favorites = new Set(JSON.parse(saved));
+                    }
+                } catch (e) { console.error("Error cargando favoritos", e); }
+            },
+
+            saveFavorites() {
+                try {
+                    localStorage.setItem('favorites', JSON.stringify([...this.state.favorites]));
+                } catch (e) { console.error("Error guardando favoritos", e); }
+            },
+
+            bindEvents() {
+                // Filtros Tipo (Tabs)
+                this.dom.filters.types.addEventListener('click', (e) => {
+                    const btn = e.target.closest('button');
+                    if(btn) {
+                        this.setFilterType(btn.dataset.filter);
+                    }
+                });
+
+                // Filtros Nivel
+                this.dom.filters.levels.addEventListener('click', (e) => {
+                    const btn = e.target.closest('button');
+                    if(btn) {
+                        this.setFilterLevel(btn.dataset.level);
+                    }
+                });
+
+                // Filtros Estado
+                this.dom.filters.status.querySelectorAll('button').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        this.setFilterStatus(e.currentTarget.dataset.status);
+                    });
+                });
+
+                // Buscador (Debounce)
+                let timeout;
+                this.dom.searchInput.addEventListener('input', (e) => {
+                    clearTimeout(timeout);
+                    timeout = setTimeout(() => {
+                        this.state.searchQuery = e.target.value.toLowerCase();
+                        this.render();
+                    }, 300);
+                });
+
+                // Reset
+                this.dom.filters.clearBtn.addEventListener('click', () => this.resetFilters());
+                this.dom.filters.resetAllBtn.addEventListener('click', () => this.resetFilters());
+
+                // Logo Reset
+                document.getElementById('logoBtn').addEventListener('click', () => this.resetFilters());
+
+                // Favoritos Toggle
+                this.dom.filters.favBtn.addEventListener('click', () => {
+                    this.state.showFavorites = !this.state.showFavorites;
+                    this.renderFiltersUI();
+                    this.render();
+                });
+
+                // Botón Dark Mode
+                this.dom.themeToggle.addEventListener('click', () => {
+                    this.toggleTheme();
+                });
+
+                // Modal
+                this.dom.modal.backdrop.addEventListener('click', () => this.closeModal());
+                this.dom.modal.closeBtns.forEach(btn => btn.addEventListener('click', () => this.closeModal()));
+                
+                // Favorito en Modal
+                this.dom.modal.favBtn.addEventListener('click', () => {
+                    if (this.currentModalId) {
+                        this.toggleFavorite(this.currentModalId);
+                        this.updateModalFavBtn(this.currentModalId);
+                        this.render(); 
+                    }
+                });
+
+                // Compartir en Modal
+                this.dom.modal.shareBtn.addEventListener('click', () => {
+                    if (this.currentModalItem) {
+                        this.shareItem(this.currentModalItem);
+                    }
+                });
+            },
+
+            // --- LÓGICA DE FILTRADO ---
+            setFilterType(type) {
+                this.state.filterType = type;
+                const academicTypes = ['matematicas', 'fisica', 'quimica', 'biologia'];
+                if (!academicTypes.includes(type) && type !== 'all') {
+                    this.state.filterLevel = 'all';
+                }
+                this.renderFiltersUI();
+                this.render();
+            },
+
+            setFilterLevel(level) {
+                this.state.filterLevel = level;
+                this.renderFiltersUI();
+                this.render();
+            },
+
+            setFilterStatus(status) {
+                this.state.filterStatus = status;
+                this.renderFiltersUI();
+                this.render();
+            },
+
+            resetFilters() {
+                this.state.filterType = 'all';
+                this.state.filterLevel = 'all';
+                this.state.filterStatus = 'all';
+                this.state.searchQuery = '';
+                this.state.showFavorites = false;
+                this.dom.searchInput.value = '';
+                this.renderFiltersUI();
+                this.render();
+            },
+
+            toggleFavorite(id) {
+                if (this.state.favorites.has(id)) {
+                    this.state.favorites.delete(id);
+                } else {
+                    this.state.favorites.add(id);
+                }
+                this.saveFavorites();
+            },
+
+            shareItem(item) {
+                const text = `Mira esta guía de estudio sobre ${item.title}: ${item.mainUrl !== '#' ? item.mainUrl : 'Disponible en Universo de Saberes'}`;
+                const url = `https://wa.me/?text=${encodeURIComponent(text)}`;
+                window.open(url, '_blank');
+            },
+
+            // --- RENDERIZADO UI ---
+            renderFiltersUI() {
+                // Tipos
+                this.dom.filters.types.querySelectorAll('button').forEach(btn => {
+                    const isActive = btn.dataset.filter === this.state.filterType;
+                    btn.className = isActive 
+                        ? 'filter-btn whitespace-nowrap px-5 py-2.5 rounded-xl text-sm font-bold bg-indigo-600 text-white shadow-lg shadow-indigo-200/50 ring-2 ring-offset-2 ring-indigo-600 dark:ring-offset-slate-900 transition-all'
+                        : 'filter-btn whitespace-nowrap px-5 py-2.5 rounded-xl text-sm font-bold bg-white text-slate-600 hover:bg-slate-50 ring-1 ring-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:ring-slate-700 dark:hover:bg-slate-700 transition-all';
+                });
+
+                // Niveles (Visibilidad)
+                const academicTypes = ['matematicas', 'fisica', 'quimica', 'biologia'];
+                if (academicTypes.includes(this.state.filterType)) {
+                    this.dom.filters.levelContainer.classList.remove('hidden');
+                } else {
+                    this.dom.filters.levelContainer.classList.add('hidden');
+                }
+
+                // Niveles (Estado)
+                this.dom.filters.levels.querySelectorAll('button').forEach(btn => {
+                    const isActive = btn.dataset.level === this.state.filterLevel;
+                    btn.className = isActive
+                        ? 'level-btn px-4 py-1.5 rounded-lg text-sm font-bold bg-white text-indigo-600 shadow-sm transition-all dark:bg-slate-700 dark:text-indigo-300'
+                        : 'level-btn px-4 py-1.5 rounded-lg text-sm font-bold text-slate-500 hover:text-indigo-600 transition-colors dark:text-slate-400 dark:hover:text-indigo-300';
+                });
+
+                // Estado
+                this.dom.filters.status.querySelectorAll('button').forEach(btn => {
+                    const isActive = btn.dataset.status === this.state.filterStatus;
+                    btn.className = isActive
+                        ? 'status-btn px-3 py-1 rounded-md text-sm font-bold bg-white text-indigo-600 shadow-sm transition-all dark:bg-slate-700 dark:text-indigo-300'
+                        : 'status-btn px-3 py-1 rounded-md text-sm font-bold text-slate-500 hover:text-indigo-600 transition-colors dark:text-slate-400 dark:hover:text-indigo-300';
+                });
+
+                // Botón Fav
+                const favBtn = this.dom.filters.favBtn;
+                if (this.state.showFavorites) {
+                    favBtn.classList.add('bg-rose-50', 'text-rose-600', 'border-rose-200', 'dark:bg-rose-900/30', 'dark:text-rose-300');
+                    favBtn.innerHTML = '<i class="fas fa-heart"></i><span>Viendo Favoritos</span>';
+                } else {
+                    favBtn.classList.remove('bg-rose-50', 'text-rose-600', 'border-rose-200', 'dark:bg-rose-900/30', 'dark:text-rose-300');
+                    favBtn.innerHTML = '<i class="far fa-heart"></i><span>Solo Favoritos</span>';
+                }
+
+                // Botón Limpiar
+                const hasFilters = this.state.filterType !== 'all' || this.state.filterLevel !== 'all' || this.state.filterStatus !== 'all' || this.state.searchQuery !== '' || this.state.showFavorites;
+                if (hasFilters) {
+                    this.dom.filters.clearBtn.classList.remove('hidden');
+                } else {
+                    this.dom.filters.clearBtn.classList.add('hidden');
+                }
+            },
+
+            render() {
+                const fragment = document.createDocumentFragment();
+                
+                const filtered = this.db.filter(item => {
+                    if (this.state.filterType !== 'all') {
+                        if (this.state.filterType === 'literatura') {
+                            if (item.type !== 'literatura') return false;
+                        } else {
+                            if (item.type !== this.state.filterType) return false;
+                        }
+                    }
+                    if (this.state.filterLevel !== 'all' && item.level !== this.state.filterLevel && item.level !== null) return false;
+                    if (this.state.filterStatus !== 'all') {
+                        if (this.state.filterStatus === 'disponible' && item.status !== 'disponible') return false;
+                        if (this.state.filterStatus === 'pronto' && item.status !== 'pronto') return false;
+                    }
+                    if (this.state.showFavorites && !this.state.favorites.has(item.id)) return false;
+                    if (this.state.searchQuery) {
+                        const q = this.state.searchQuery;
+                        const matchTitle = item.title.toLowerCase().includes(q);
+                        const matchDesc = item.desc.toLowerCase().includes(q);
+                        const matchSub = item.subtopics.some(sub => sub.name.toLowerCase().includes(q));
+                        if (!matchTitle && !matchDesc && !matchSub) return false;
+                    }
+                    return true;
+                });
+
+                this.dom.resultCount.textContent = `${filtered.length} resultados`;
+
+                if (filtered.length === 0) {
+                    this.dom.grid.innerHTML = '';
+                    this.dom.emptyState.classList.remove('hidden');
+                    return;
+                }
+
+                this.dom.emptyState.classList.add('hidden');
+                
+                filtered.forEach(item => {
+                    const card = this.createCard(item);
+                    fragment.appendChild(card);
+                });
+
+                this.dom.grid.innerHTML = '';
+                this.dom.grid.appendChild(fragment);
+            },
+
+            createCard(item) {
+                const div = document.createElement('div');
+                div.className = 'card-transition bg-white dark:bg-slate-900 rounded-[2rem] overflow-hidden border border-slate-100 dark:border-slate-800 cursor-pointer flex flex-col h-full relative group transition-colors duration-300';
+                
+                let levelBadge = '';
+                if (item.level === 'secundaria') {
+                    levelBadge = `<span class="bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-400 text-[10px] font-bold px-2 py-1 rounded-md uppercase tracking-wide shadow-sm flex items-center gap-1 border border-transparent dark:border-amber-700/30"><i class="fas fa-school"></i>Sec</span>`;
+                } else if (item.level === 'universitario') {
+                    levelBadge = `<span class="bg-indigo-100 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-400 text-[10px] font-bold px-2 py-1 rounded-md uppercase tracking-wide shadow-sm flex items-center gap-1 border border-transparent dark:border-indigo-700/30"><i class="fas fa-university"></i>Univ</span>`;
+                } else {
+                    levelBadge = `<span class="bg-white/30 backdrop-blur-md text-white text-[10px] font-bold px-2 py-1 rounded-md uppercase tracking-wide shadow-sm border border-white/20 flex items-center gap-1"><i class="fas fa-book-open"></i>Lit.</span>`;
+                }
+
+                const isSoon = item.status === 'pronto';
+                const opacityClass = isSoon ? 'opacity-80 grayscale-[0.3]' : '';
+                const statusIcon = isSoon ? '<span class="absolute top-4 left-4 bg-slate-800/80 backdrop-blur-sm text-white px-2 py-0.5 rounded text-[9px] font-bold uppercase">Próximamente</span>' : '';
+                const isFav = this.state.favorites.has(item.id);
+                const heartClass = isFav ? 'fas fa-heart text-rose-500' : 'far fa-heart text-white';
+
+                const sortedTopics = [...item.subtopics].sort((a,b) => (b.url !== '#' ? 1 : 0) - (a.url !== '#' ? 1 : 0));
+                const previewTopics = sortedTopics.slice(0, 3).map(t => 
+                    `<div class="flex items-center gap-2 text-[11px] text-slate-500 dark:text-slate-400 mb-1">
+                        <i class="fas ${t.url !== '#' ? 'fa-check text-emerald-400' : 'fa-lock text-slate-300 dark:text-slate-600'} text-[9px]"></i> 
+                        <span class="truncate ${t.url === '#' ? 'opacity-60' : ''}">${t.name}</span>
+                    </div>`
+                ).join('');
+                
+                const extraCount = Math.max(0, item.subtopics.length - 3);
+                const footerText = extraCount > 0 ? `+ ${extraCount} temas` : 'Ver detalles';
+
+                div.innerHTML = `
+                    <div class="h-44 ${item.bg} flex items-center justify-center relative overflow-hidden flex-shrink-0 ${opacityClass}">
+                        <i class="fas ${item.icon} text-white text-7xl opacity-20 absolute group-hover:scale-110 group-hover:rotate-6 transition-transform duration-500"></i>
+                        <div class="absolute top-4 right-4 z-10">${levelBadge}</div>
+                        ${statusIcon}
+                        <button class="absolute bottom-3 right-4 z-20 hover:scale-110 transition-transform fav-btn-card" data-id="${item.id}">
+                            <i class="${heartClass} text-lg drop-shadow-md"></i>
+                        </button>
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col">
+                        <h3 class="text-xl font-extrabold text-slate-800 dark:text-slate-100 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors mb-2 leading-tight">${item.title}</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 line-clamp-2 leading-relaxed mb-4 pb-3 border-b border-slate-100 dark:border-slate-800">${item.desc}</p>
+                        <div class="mb-4">${previewTopics}</div>
+                        <div class="mt-auto pt-2 flex items-center justify-between text-xs font-bold text-slate-400 dark:text-slate-500 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+                            <span>${footerText}</span>
+                            <span class="bg-slate-50 dark:bg-slate-800 group-hover:bg-indigo-50 dark:group-hover:bg-indigo-900/40 p-2 rounded-full transition-colors"><i class="fas fa-arrow-right"></i></span>
+                        </div>
+                    </div>
+                `;
+
+                div.addEventListener('click', () => this.openModal(item));
+                
+                const favBtn = div.querySelector('.fav-btn-card');
+                favBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    this.toggleFavorite(item.id);
+                    this.render(); 
+                });
+
+                return div;
+            },
+
+            // --- MODAL ---
+            openModal(item) {
+                this.currentModalId = item.id;
+                this.currentModalItem = item;
+
+                this.dom.modal.title.textContent = item.title;
+                this.dom.modal.header.className = `relative h-48 md:h-56 flex-shrink-0 flex items-center px-8 md:px-12 text-white ${item.bg}`;
+                this.dom.modal.body.textContent = item.desc;
+                this.dom.modal.topicCount.querySelector('span').textContent = `${item.subtopics.length} recursos`;
+                this.dom.modal.badge.textContent = item.type === 'literatura' ? 'Literatura' : 'Académico';
+                
+                if (item.level) {
+                    this.dom.modal.levelBadge.classList.remove('hidden');
+                    this.dom.modal.levelBadge.textContent = item.level;
+                } else {
+                    this.dom.modal.levelBadge.classList.add('hidden');
+                }
+
+                if (item.mainUrl && item.mainUrl !== '#') {
+                    this.dom.modal.mainBtn.href = item.mainUrl;
+                    this.dom.modal.mainBtn.classList.remove('hidden');
+                    this.dom.modal.mainBtn.classList.add('flex');
+                    this.dom.modal.mainBtn.target = "_blank"; // Restaurado
+                    this.dom.modal.mainBtn.rel = "noopener noreferrer";
+                } else {
+                    this.dom.modal.mainBtn.classList.add('hidden');
+                    this.dom.modal.mainBtn.classList.remove('flex');
+                }
+
+                this.dom.modal.list.innerHTML = '';
+                if (item.subtopics.length === 0) {
+                    this.dom.modal.list.innerHTML = `<div class="text-center py-10 text-slate-400 text-sm"><i class="fas fa-hard-hat mb-2"></i><br>En desarrollo</div>`;
+                } else {
+                    item.subtopics.forEach((sub, idx) => {
+                        const isLink = sub.url !== '#';
+                        const el = document.createElement(isLink ? 'a' : 'div');
+                        if (isLink) {
+                            el.href = sub.url;
+                            el.target = "_blank"; // Restaurado
+                            el.rel = "noopener noreferrer";
+                        }
+                        
+                        // Diseño de "Caja Delimitada" restaurado
+                        el.className = `topic-link p-4 rounded-xl border-2 border-slate-100 dark:border-slate-700 bg-white dark:bg-slate-800 mb-3 group cursor-pointer ${!isLink ? 'opacity-60 cursor-not-allowed' : 'hover:border-indigo-500 dark:hover:border-indigo-400 hover:shadow-md'} transition-all duration-200`;
+                        
+                        // Color dinámico según materia
+                        const colorClass = item.color.split(' ')[0]; // toma el primer color base (ej: text-rose-600)
+                        
+                        el.innerHTML = `
+                            <div class="flex items-center w-full">
+                                <span class="w-8 h-8 rounded-lg bg-slate-50 dark:bg-slate-700 ${isLink ? colorClass : 'text-slate-400'} text-xs font-bold flex items-center justify-center mr-3 flex-shrink-0 border border-slate-200 dark:border-slate-600">${idx + 1}</span>
+                                <span class="text-sm font-bold text-slate-700 dark:text-slate-200 flex-grow group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">${sub.name}</span>
+                                <i class="fas ${isLink ? 'fa-external-link-alt text-slate-400 group-hover:text-indigo-500' : 'fa-lock text-slate-300'} text-xs ml-3"></i>
+                            </div>
+                        `;
+                        this.dom.modal.list.appendChild(el);
+                    });
+                }
+
+                this.updateModalFavBtn(item.id);
+
+                this.dom.modal.el.classList.remove('hidden');
+                requestAnimationFrame(() => {
+                    this.dom.modal.backdrop.classList.remove('opacity-0');
+                    this.dom.modal.panel.classList.remove('opacity-0', 'scale-95');
+                });
+                document.body.style.overflow = 'hidden';
+            },
+
+            updateModalFavBtn(id) {
+                const isFav = this.state.favorites.has(id);
+                const btn = this.dom.modal.favBtn;
+                if (isFav) {
+                    btn.innerHTML = '<i class="fas fa-heart text-rose-500"></i><span class="text-rose-600">Quitar de Favoritos</span>';
+                    btn.className = "w-full flex items-center justify-center gap-2 py-3 rounded-xl border-2 border-rose-200 bg-rose-50 dark:bg-rose-900/20 font-bold transition-all";
+                } else {
+                    btn.innerHTML = '<i class="far fa-heart"></i><span>Añadir a Favoritos</span>';
+                    btn.className = "w-full flex items-center justify-center gap-2 py-3 rounded-xl border-2 border-slate-200 dark:border-slate-700 font-bold text-slate-500 hover:border-indigo-300 hover:text-indigo-600 transition-all";
+                }
+            },
+
+            closeModal() {
+                this.dom.modal.backdrop.classList.add('opacity-0');
+                this.dom.modal.panel.classList.add('opacity-0', 'scale-95');
+                setTimeout(() => {
+                    this.dom.modal.el.classList.add('hidden');
+                    document.body.style.overflow = '';
+                }, 300);
+            },
+
+            toggleTheme() {
+                document.documentElement.classList.toggle('dark');
+                if (document.documentElement.classList.contains('dark')) {
+                    localStorage.theme = 'dark';
+                } else {
+                    localStorage.theme = 'light';
+                }
+            }
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            App.init();
+        });
+
+        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        } else {
+            document.documentElement.classList.remove('dark');
+        }
+    </script>
+
+  <script defer src="/assets/site-shell.js"></script>
+</body>
+</html>

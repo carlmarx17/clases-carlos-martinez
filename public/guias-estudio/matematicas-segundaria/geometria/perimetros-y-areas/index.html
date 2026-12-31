@@ -1,0 +1,1843 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Geometría y Teoremas en la Guerra de Troya</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            /* Paleta de colores matemática-épica */
+            --color-teorema: #4361ee;
+            --color-teorema-claro: #4cc9f0;
+            --color-teorema-oscuro: #3a0ca3;
+            --color-geometria: #7209b7;
+            --color-geometria-claro: #9d4edd;
+            --color-aurea: #f72585;
+            --color-pitagoras: #ff9e00;
+            --color-arquimedes: #ff5400;
+            --color-euclides: #2a9d8f;
+            --color-fondo: #0a0f1e;
+            --color-fondo-card: #141a2d;
+            --color-texto: #e6eaf0;
+            --color-texto-secundario: #94a3b8;
+            --color-acento: var(--color-teorema);
+            
+            /* Gradientes matemáticos */
+            --gradiente-teorema: linear-gradient(135deg, var(--color-teorema), var(--color-geometria));
+            --gradiente-geometria: linear-gradient(135deg, var(--color-geometria), var(--color-aurea));
+            --gradiente-aurea: linear-gradient(135deg, var(--color-aurea), #ff006e);
+            --gradiente-pitagoras: linear-gradient(135deg, var(--color-pitagoras), #ffd166);
+            
+            /* Sombras */
+            --sombra-suave: 0 4px 6px rgba(67, 97, 238, 0.15);
+            --sombra-media: 0 8px 15px rgba(67, 97, 238, 0.2);
+            --sombra-fuerte: 0 12px 25px rgba(67, 97, 238, 0.25);
+            --sombra-neon: 0 0 20px rgba(67, 97, 238, 0.4);
+            
+            /* Bordes */
+            --radio-xl: 24px;
+            --radio-lg: 16px;
+            --radio-md: 12px;
+            --radio-sm: 8px;
+            
+            /* Transiciones */
+            --transicion-rapida: all 0.2s ease;
+            --transicion-media: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --transicion-lenta: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .modo-oscuro {
+            --color-fondo: #0a0a0f;
+            --color-fondo-card: #1a1a2e;
+            --color-texto: #f0f0f0;
+            --color-texto-secundario: #a0a0b0;
+            --sombra-suave: 0 4px 6px rgba(0, 0, 0, 0.3);
+            --sombra-media: 0 8px 15px rgba(0, 0, 0, 0.4);
+            --sombra-fuerte: 0 12px 25px rgba(0, 0, 0, 0.5);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+            background-color: var(--color-fondo);
+            color: var(--color-texto);
+            line-height: 1.7;
+            transition: var(--transicion-lenta);
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(67, 97, 238, 0.05) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(114, 9, 183, 0.05) 0%, transparent 20%);
+        }
+
+        .contenedor {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Animaciones matemáticas */
+        @keyframes rotar-infinito {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes flotar {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes aparecer {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes latido {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .animacion-rotar { animation: rotar-infinito 20s linear infinite; }
+        .animacion-flotar { animation: flotar 4s ease-in-out infinite; }
+        .animacion-aparecer { 
+            animation: aparecer 0.8s ease-out forwards;
+            opacity: 0;
+        }
+        .animacion-latido { animation: latido 3s ease-in-out infinite; }
+
+        /* Header y Navegación */
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background-color: rgba(20, 26, 45, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid var(--color-teorema);
+            box-shadow: var(--sombra-media);
+            transition: var(--transicion-media);
+        }
+
+        .nav-contenedor {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .logo-icono {
+            width: 50px;
+            height: 50px;
+            background: var(--gradiente-teorema);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            border: 2px solid var(--color-teorema-claro);
+        }
+
+        .logo-texto {
+            font-size: 28px;
+            font-weight: 800;
+            background: var(--gradiente-teorema);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 1px;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--color-texto);
+            font-weight: 600;
+            font-size: 16px;
+            padding: 8px 0;
+            position: relative;
+            transition: var(--transicion-rapida);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradiente-teorema);
+            transition: var(--transicion-media);
+        }
+
+        .nav-link:hover {
+            color: var(--color-teorema-claro);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .nav-acciones {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .btn-modo {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: none;
+            background: var(--gradiente-teorema);
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transicion-media);
+            font-size: 20px;
+            border: 2px solid var(--color-teorema-claro);
+        }
+
+        .btn-modo:hover {
+            transform: rotate(15deg);
+            box-shadow: var(--sombra-neon);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 140px 0 100px;
+            position: relative;
+            overflow: hidden;
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-fondo {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(67, 97, 238, 0.1) 0%, transparent 40%),
+                radial-gradient(circle at 80% 70%, rgba(114, 9, 183, 0.1) 0%, transparent 40%),
+                url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%234361ee" fill-opacity="0.1" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,138.7C960,139,1056,117,1152,106.7C1248,96,1344,96,1392,96L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') no-repeat bottom;
+            background-size: cover;
+            z-index: -1;
+            opacity: 0.5;
+        }
+
+        .hero-contenido {
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-titulo {
+            font-size: 72px;
+            font-weight: 800;
+            margin-bottom: 24px;
+            line-height: 1.1;
+            background: var(--gradiente-teorema);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero-subtitulo {
+            font-size: 28px;
+            color: var(--color-teorema-claro);
+            margin-bottom: 40px;
+            font-style: italic;
+        }
+
+        .hero-descripcion {
+            font-size: 20px;
+            color: var(--color-texto-secundario);
+            margin-bottom: 60px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.8;
+        }
+
+        .hero-estadisticas {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            margin-top: 80px;
+            max-width: 1000px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .estadistica {
+            text-align: center;
+            padding: 30px;
+            background: rgba(20, 26, 45, 0.7);
+            border-radius: var(--radio-lg);
+            border: 1px solid var(--color-teorema);
+            backdrop-filter: blur(10px);
+            transition: var(--transicion-media);
+        }
+
+        .estadistica:hover {
+            transform: translateY(-10px);
+            background: rgba(67, 97, 238, 0.1);
+            border-color: var(--color-teorema-claro);
+        }
+
+        .estadistica-valor {
+            font-size: 48px;
+            font-weight: 800;
+            color: var(--color-teorema-claro);
+            margin-bottom: 12px;
+            font-family: 'Cambria', serif;
+        }
+
+        .estadistica-etiqueta {
+            font-size: 16px;
+            color: var(--color-texto-secundario);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        /* Secciones */
+        .seccion {
+            padding: 100px 0;
+            position: relative;
+        }
+
+        .seccion-titulo {
+            font-size: 48px;
+            font-weight: 800;
+            margin-bottom: 60px;
+            text-align: center;
+            position: relative;
+            color: var(--color-teorema-claro);
+            letter-spacing: 1px;
+        }
+
+        .seccion-titulo::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 4px;
+            background: var(--gradiente-teorema);
+            border-radius: 2px;
+        }
+
+        .seccion-subtitulo {
+            font-size: 24px;
+            color: var(--color-geometria-claro);
+            text-align: center;
+            margin-bottom: 60px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            font-style: italic;
+        }
+
+        /* Grids */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 40px;
+            margin-bottom: 80px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            margin-bottom: 80px;
+        }
+
+        /* Tarjetas matemáticas */
+        .tarjeta-matematica {
+            background-color: var(--color-fondo-card);
+            border-radius: var(--radio-lg);
+            padding: 40px;
+            box-shadow: var(--sombra-media);
+            transition: var(--transicion-media);
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+            height: 100%;
+        }
+
+        .tarjeta-matematica::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: var(--gradiente-teorema);
+        }
+
+        .tarjeta-matematica:hover {
+            transform: translateY(-15px);
+            box-shadow: var(--sombra-fuerte);
+            border-color: var(--color-teorema);
+        }
+
+        .tarjeta-matematica.perimetro { border-left: 6px solid var(--color-teorema); }
+        .tarjeta-matematica.area { border-left: 6px solid var(--color-geometria); }
+        .tarjeta-matematica.volumen { border-left: 6px solid var(--color-aurea); }
+        .tarjeta-matematica.teorema { border-left: 6px solid var(--color-pitagoras); }
+
+        .tarjeta-header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .tarjeta-icono {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .perimetro .tarjeta-icono { background: var(--gradiente-teorema); }
+        .area .tarjeta-icono { background: var(--gradiente-geometria); }
+        .volumen .tarjeta-icono { background: var(--gradiente-aurea); }
+        .teorema .tarjeta-icono { background: var(--gradiente-pitagoras); }
+
+        .tarjeta-titulo {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--color-teorema-claro);
+        }
+
+        .tarjeta-descripcion {
+            color: var(--color-texto-secundario);
+            margin-bottom: 30px;
+            line-height: 1.8;
+            font-size: 18px;
+        }
+
+        /* Contenedores de fórmulas */
+        .contenedor-formula {
+            background: rgba(20, 26, 45, 0.8);
+            border-radius: var(--radio-md);
+            padding: 30px;
+            margin: 30px 0;
+            text-align: center;
+            border: 1px solid var(--color-teorema);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contenedor-formula::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, transparent, rgba(76, 201, 240, 0.1), transparent);
+            z-index: 1;
+        }
+
+        .formula {
+            font-size: 2.2rem;
+            color: var(--color-teorema-claro);
+            font-family: 'Cambria Math', 'Latin Modern Math', serif;
+            position: relative;
+            z-index: 2;
+        }
+
+        .formula-descripcion {
+            margin-top: 20px;
+            color: var(--color-texto-secundario);
+            font-size: 16px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Visualización de teoremas */
+        .visualizador-teorema {
+            background-color: var(--color-fondo-card);
+            border-radius: var(--radio-xl);
+            padding: 60px;
+            margin: 80px 0;
+            border: 3px solid var(--color-teorema);
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--sombra-fuerte);
+        }
+
+        .visualizador-teorema::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(67, 97, 238, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(114, 9, 183, 0.05) 0%, transparent 50%);
+        }
+
+        .teorema-selector {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+            justify-content: center;
+        }
+
+        .teorema-btn {
+            padding: 15px 30px;
+            border: 2px solid var(--color-teorema);
+            border-radius: var(--radio-md);
+            background-color: rgba(20, 26, 45, 0.8);
+            color: var(--color-texto);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transicion-rapida);
+        }
+
+        .teorema-btn.active {
+            background: var(--gradiente-teorema);
+            color: white;
+            border-color: var(--color-teorema-claro);
+            box-shadow: var(--sombra-suave);
+        }
+
+        .teorema-canvas {
+            width: 100%;
+            height: 400px;
+            background-color: rgba(10, 15, 30, 0.8);
+            border-radius: var(--radio-md);
+            border: 2px solid var(--color-teorema);
+            margin-bottom: 40px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Proporción áurea */
+        .rectangulo-aureo {
+            width: 300px;
+            height: 185px;
+            background: var(--gradiente-aurea);
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .rectangulo-aureo::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 115px;
+            height: 185px;
+            background: var(--gradiente-pitagoras);
+            border-radius: 0 10px 10px 0;
+        }
+
+        .rectangulo-aureo::before {
+            content: 'φ ≈ 1.618';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+            z-index: 2;
+        }
+
+        /* Triángulo de Pitágoras */
+        .triangulo-pitagoras {
+            width: 250px;
+            height: 250px;
+            position: relative;
+        }
+
+        .cuadrado-a {
+            width: 100px;
+            height: 100px;
+            background: rgba(67, 97, 238, 0.7);
+            position: absolute;
+            top: 0;
+            left: 0;
+            border: 2px solid var(--color-teorema-claro);
+        }
+
+        .cuadrado-b {
+            width: 150px;
+            height: 150px;
+            background: rgba(114, 9, 183, 0.7);
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            border: 2px solid var(--color-geometria-claro);
+        }
+
+        .cuadrado-c {
+            width: 180px;
+            height: 180px;
+            background: rgba(255, 158, 0, 0.7);
+            position: absolute;
+            top: 70px;
+            left: 70px;
+            border: 2px solid var(--color-pitagoras);
+        }
+
+        .triangulo {
+            width: 0;
+            height: 0;
+            border-left: 100px solid transparent;
+            border-right: 150px solid transparent;
+            border-bottom: 120px solid rgba(255, 255, 255, 0.3);
+            position: absolute;
+            top: 5px;
+            left: 0;
+        }
+
+        /* Calculadoras */
+        .calculadora-matematica {
+            background-color: var(--color-fondo-card);
+            border-radius: var(--radio-lg);
+            padding: 50px;
+            box-shadow: var(--sombra-media);
+            margin: 80px 0;
+            border: 2px solid var(--color-teorema);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .calculadora-header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 40px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .calculadora-icono {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            color: white;
+            background: var(--gradiente-teorema);
+            border: 3px solid var(--color-teorema-claro);
+        }
+
+        .calculadora-titulo {
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--color-teorema-claro);
+        }
+
+        .calculadora-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .campo-entrada {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .campo-label {
+            font-weight: 600;
+            color: var(--color-teorema-claro);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 18px;
+        }
+
+        .campo-input {
+            padding: 16px 20px;
+            border: 2px solid var(--color-teorema);
+            border-radius: var(--radio-sm);
+            font-size: 18px;
+            background-color: rgba(20, 26, 45, 0.8);
+            color: var(--color-teorema-claro);
+            transition: var(--transicion-rapida);
+            font-family: 'Cambria', serif;
+        }
+
+        .campo-input:focus {
+            outline: none;
+            border-color: var(--color-teorema-claro);
+            box-shadow: 0 0 0 3px rgba(76, 201, 240, 0.2);
+        }
+
+        /* Botones */
+        .btn-matematico {
+            padding: 18px 36px;
+            border-radius: var(--radio-md);
+            font-weight: 700;
+            font-size: 18px;
+            cursor: pointer;
+            transition: var(--transicion-media);
+            border: 2px solid transparent;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .btn-matematico::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: 0.5s;
+            z-index: -1;
+        }
+
+        .btn-matematico:hover::before {
+            left: 100%;
+        }
+
+        .btn-matematico.primario {
+            background: var(--gradiente-teorema);
+            color: white;
+            border-color: var(--color-teorema-claro);
+        }
+
+        .btn-matematico.primario:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: var(--sombra-neon);
+        }
+
+        /* Resultados */
+        .resultados-matematicos {
+            background: rgba(20, 26, 45, 0.9);
+            border-radius: var(--radio-md);
+            padding: 40px;
+            margin-top: 40px;
+            border: 2px solid var(--color-teorema);
+            position: relative;
+            z-index: 2;
+            display: none;
+        }
+
+        .resultados-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+        }
+
+        .resultado-item {
+            text-align: center;
+            padding: 25px;
+            background: rgba(67, 97, 238, 0.1);
+            border-radius: var(--radio-sm);
+            border: 1px solid var(--color-teorema);
+            transition: var(--transicion-media);
+        }
+
+        .resultado-item:hover {
+            background: rgba(67, 97, 238, 0.2);
+            transform: translateY(-5px);
+        }
+
+        .resultado-valor {
+            font-size: 36px;
+            font-weight: 800;
+            margin-bottom: 8px;
+            color: var(--color-teorema-claro);
+            font-family: 'Cambria', serif;
+        }
+
+        .resultado-etiqueta {
+            font-size: 16px;
+            color: var(--color-texto-secundario);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        /* Tabla de fórmulas */
+        .tabla-contenedor {
+            overflow-x: auto;
+            margin: 60px 0;
+            border-radius: var(--radio-lg);
+            border: 2px solid var(--color-teorema);
+            box-shadow: var(--sombra-media);
+        }
+
+        .tabla-formulas {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 800px;
+        }
+
+        .tabla-formulas th {
+            background: var(--gradiente-teorema);
+            color: white;
+            padding: 25px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 18px;
+        }
+
+        .tabla-formulas td {
+            padding: 25px;
+            border-bottom: 1px solid rgba(67, 97, 238, 0.2);
+            background-color: var(--color-fondo-card);
+            color: var(--color-texto);
+        }
+
+        .tabla-formulas tr:last-child td {
+            border-bottom: none;
+        }
+
+        .tabla-formulas tr:hover td {
+            background-color: rgba(67, 97, 238, 0.05);
+        }
+
+        .formula-tabla {
+            font-family: 'Cambria Math', serif;
+            color: var(--color-teorema-claro);
+            font-size: 1.2rem;
+        }
+
+        /* Footer */
+        .footer-matematico {
+            background-color: #0a0a14;
+            padding: 100px 0 50px;
+            margin-top: 100px;
+            border-top: 3px solid var(--color-teorema);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .footer-matematico::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: var(--gradiente-teorema);
+        }
+
+        .footer-contenido {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 60px;
+            margin-bottom: 60px;
+        }
+
+        .footer-columna h3 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 30px;
+            color: var(--color-teorema-claro);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 15px;
+        }
+
+        .footer-links a {
+            color: var(--color-texto-secundario);
+            text-decoration: none;
+            transition: var(--transicion-rapida);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-links a:hover {
+            color: var(--color-teorema-claro);
+            padding-left: 10px;
+        }
+
+        .footer-derechos {
+            text-align: center;
+            padding-top: 50px;
+            border-top: 1px solid rgba(67, 97, 238, 0.3);
+            color: var(--color-texto-secundario);
+            font-size: 16px;
+            position: relative;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .grid-2 { grid-template-columns: 1fr; }
+            .grid-3 { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+            .hero-titulo { font-size: 56px; }
+            .seccion-titulo { font-size: 36px; }
+            .hero-estadisticas { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 768px) {
+            .hero-titulo { font-size: 42px; }
+            .hero-subtitulo { font-size: 22px; }
+            .nav-menu { display: none; }
+            .hero-estadisticas { grid-template-columns: 1fr; }
+            .calculadora-matematica { padding: 30px; }
+            .visualizador-teorema { padding: 30px; }
+            .seccion { padding: 60px 0; }
+            .tarjeta-matematica { padding: 30px; }
+        }
+    </style>
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/assets/site-shell.css">
+  <meta name="site-route" content="/guias-estudio/matematicas-segundaria/geometria/perimetros-y-areas">
+  <meta name="site-category" content="Matemáticas">
+  <meta name="site-label" content="Perimetros Y Areas">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="contenedor nav-contenedor">
+            <a href="#" class="logo">
+                <div class="logo-icono">π</div>
+                <div class="logo-texto">GEOMETRÍA ILÍADA</div>
+            </a>
+            
+            <ul class="nav-menu">
+                <li><a href="#perimetros" class="nav-link">Perímetros</a></li>
+                <li><a href="#areas" class="nav-link">Áreas</a></li>
+                <li><a href="#volumenes" class="nav-link">Volúmenes</a></li>
+                <li><a href="#teoremas" class="nav-link">Teoremas</a></li>
+                <li><a href="#calculadoras" class="nav-link">Calculadoras</a></li>
+                <li><a href="#formulas" class="nav-link">Fórmulas</a></li>
+            </ul>
+            
+            <div class="nav-acciones">
+                <button class="btn-modo" id="botonModo">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-fondo"></div>
+        <div class="contenedor">
+            <div class="hero-contenido animacion-aparecer">
+                <h1 class="hero-titulo animacion-latido">GEOMETRÍA ÉPICA</h1>
+                <h2 class="hero-subtitulo">Matemáticas en la Guerra de Troya</h2>
+                
+                <p class="hero-descripcion">
+                    Descubre cómo los principios geométricos y teoremas matemáticos estaban presentes 
+                    en la estrategia, arquitectura y arte de la guerra en la antigua Troya. 
+                    Desde la proporción áurea en las esculturas hasta el teorema de Pitágoras en las formaciones de batalla.
+                </p>
+                
+                <div class="hero-estadisticas">
+                    <div class="estadistica animacion-aparecer">
+                        <div class="estadistica-valor">φ</div>
+                        <div class="estadistica-etiqueta">Proporción Áurea</div>
+                    </div>
+                    <div class="estadistica animacion-aparecer" style="animation-delay: 0.2s;">
+                        <div class="estadistica-valor">π</div>
+                        <div class="estadistica-etiqueta">Número Pi</div>
+                    </div>
+                    <div class="estadistica animacion-aparecer" style="animation-delay: 0.4s;">
+                        <div class="estadistica-valor">a²+b²=c²</div>
+                        <div class="estadistica-etiqueta">Teorema de Pitágoras</div>
+                    </div>
+                    <div class="estadistica animacion-aparecer" style="animation-delay: 0.6s;">
+                        <div class="estadistica-valor">V=⅓πr²h</div>
+                        <div class="estadistica-etiqueta">Volumen del Cono</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Perímetros -->
+    <section id="perimetros" class="seccion">
+        <div class="contenedor">
+            <h2 class="seccion-titulo">Perímetros en la Antigua Grecia</h2>
+            <p class="seccion-subtitulo">La medida del contorno en arquitectura y estrategia militar</p>
+            
+            <div class="grid-3">
+                <div class="tarjeta-matematica perimetro animacion-aparecer">
+                    <div class="tarjeta-header">
+                        <div class="tarjeta-icono">⭕</div>
+                        <h3 class="tarjeta-titulo">Circunferencia de Ruedas</h3>
+                    </div>
+                    <p class="tarjeta-descripcion">
+                        Los carros de guerra troyanos y griegos tenían ruedas cuya circunferencia 
+                        determinaba la distancia recorrida por cada rotación.
+                    </p>
+                    
+                    <div class="contenedor-formula">
+                        <div class="formula">C = 2πr = πd</div>
+                        <div class="formula-descripcion">
+                            Donde: r = radio, d = diámetro, π ≈ 3.1416
+                        </div>
+                    </div>
+                    
+                    <p><strong>Ejemplo:</strong> Una rueda de carro con diámetro de 1 metro tenía 
+                    una circunferencia de aproximadamente 3.14 metros. Esto significaba que 
+                    por cada rotación completa, el carro avanzaba 3.14 metros.</p>
+                </div>
+                
+                <div class="tarjeta-matematica perimetro animacion-aparecer" style="animation-delay: 0.1s;">
+                    <div class="tarjeta-header">
+                        <div class="tarjeta-icono">🏰</div>
+                        <h3 class="tarjeta-titulo">Perímetro de Murallas</h3>
+                    </div>
+                    <p class="tarjeta-descripcion">
+                        El perímetro de las murallas de Troya determinaba cuántos soldados se 
+                        necesitaban para defender cada sección.
+                    </p>
+                    
+                    <div class="contenedor-formula">
+                        <div class="formula">P = 2 × (largo + ancho)</div>
+                        <div class="formula-descripcion">
+                            Para murallas rectangulares
+                        </div>
+                    </div>
+                    
+                    <p><strong>Cálculo defensivo:</strong> Si un soldado podía defender 3 metros 
+                    de muralla, para un perímetro de 5,000 metros se necesitaban aproximadamente 
+                    1,667 soldados para la defensa completa.</p>
+                </div>
+                
+                <div class="tarjeta-matematica perimetro animacion-aparecer" style="animation-delay: 0.2s;">
+                    <div class="tarjeta-header">
+                        <div class="tarjeta-icono">🛡</div>
+                        <h3 class="tarjeta-titulo">Escudos Circulares</h3>
+                    </div>
+                    <p class="tarjeta-descripcion">
+                        El perímetro de los escudos determinaba la cantidad de bronce necesario 
+                        para su fabricación y su peso.
+                    </p>
+                    
+                    <div class="contenedor-formula">
+                        <div class="formula">P_escudo = 2πr</div>
+                        <div class="formula-descripcion">
+                            Perímetro del escudo circular hoplita
+                        </div>
+                    </div>
+                    
+                    <p><strong>Optimización:</strong> Un escudo de 0.8 metros de diámetro tenía 
+                    un perímetro de 2.51 metros. Los herreros calculaban exactamente la cantidad 
+                    de bronce para el borde reforzado.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Áreas -->
+    <section id="areas" class="seccion" style="background: rgba(20, 26, 45, 0.5);">
+        <div class="contenedor">
+            <h2 class="seccion-titulo">Áreas: Geometría de Superficies</h2>
+            <p class="seccion-subtitulo">Cálculo de superficies en arquitectura, agricultura y estrategia</p>
+            
+            <div class="grid-2">
+                <div class="tarjeta-matematica area animacion-aparecer">
+                    <div class="tarjeta-header">
+                        <div class="tarjeta-icono">🏛</div>
+                        <h3 class="tarjeta-titulo">Área del Templo</h3>
+                    </div>
+                    <p class="tarjeta-descripcion">
+                        Los templos griegos seguían proporciones geométricas específicas. 
+                        El Partenón, por ejemplo, sigue la proporción áurea en sus dimensiones.
+                    </p>
+                    
+                    <div class="contenedor-formula">
+                        <div class="formula">A_templo = largo × ancho</div>
+                        <div class="formula-descripcion">
+                            Área rectangular básica
+                        </div>
+                    </div>
+                    
+                    <div class="contenedor-formula">
+                        <div class="formula">largo/ancho ≈ φ ≈ 1.618</div>
+                        <div class="formula-descripcion">
+                            Proporción áurea en arquitectura griega
+                        </div>
+                    </div>
+                    
+                    <p><strong>Ejemplo:</strong> Un templo con ancho de 20 metros tendría un 
+                    largo de aproximadamente 32.36 metros para seguir la proporción áurea, 
+                    resultando en un área de 647.2 m².</p>
+                </div>
+                
+                <div class="tarjeta-matematica area animacion-aparecer" style="animation-delay: 0.2s;">
+                    <div class="tarjeta-header">
+                        <div class="tarjeta-icono">⚔</div>
+                        <h3 class="tarjeta-titulo">Área de Formaciones</h3>
+                    </div>
+                    <p class="tarjeta-descripcion">
+                        El área ocupada por una formación militar determinaba la densidad 
+                        de tropas y la efectividad táctica.
+                    </p>
+                    
+                    <div class="contenedor-formula">
+                        <div class="formula">A_falange = n × a × m × p</div>
+                        <div class="formula-descripcion">
+                            n = número de filas, a = ancho por hombre<br>
+                            m = número de columnas, p = profundidad por hombre
+                        </div>
+                    </div>
+                    
+                    <p><strong>Cálculo táctico:</strong> Una falange de 100 hoplitas (10×10) 
+                    con 0.8m de ancho y 1m de profundidad por hombre ocupaba 80 m². 
+                    Esto permitía calcular la capacidad de diferentes terrenos.</p>
+                    
+                    <p><strong>Densidad:</strong> 100 hombres / 80 m² = 1.25 hombres/m², 
+                    la densidad óptima para mantener cohesión sin sacrificar movilidad.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Volúmenes -->
+    <section id="volumenes" class="seccion">
+        <div class="contenedor">
+            <h2 class="seccion-titulo">Volúmenes en la Antigüedad</h2>
+            <p class="seccion-subtitulo">Cálculo de capacidades para almacenamiento y construcción</p>
+            
+            <div class="grid-3">
+                <div class="tarjeta-matematica volumen animacion-aparecer">
+                    <div class="tarjeta-header">
+                        <div class="tarjeta-icono">🐎</div>
+                        <h3 class="tarjeta-titulo">Volumen del Caballo de Troya</h3>
+                    </div>
+                    <p class="tarjeta-descripcion">
+                        Según la Ilíada y la Eneida, el caballo debía tener volumen suficiente 
+                        para albergar guerreros pero no tan grande como para no caber por las puertas.
+                    </p>
+                    
+                    <div class="contenedor-formula">
+                        <div class="formula">V_prisma = largo × ancho × alto</div>
+                        <div class="formula-descripcion">
+                            Aproximación del caballo como prisma rectangular
+                        </div>
+                    </div>
+                    
+                    <p><strong>Estimación:</strong> Con dimensiones de 12m × 4m × 4m, 
+                    el volumen sería de 192 m³. Considerando que solo el 30% era espacio útil, 
+                    quedaban 57.6 m³ para los guerreros.</p>
+                    
+                    <p><strong>Capacidad:</strong> Con 1.5 m³ por guerrero (incluyendo equipo), 
+                    cabían aproximadamente 38 guerreros, suficiente para tomar la ciudad.</p>
+                </div>
+                
+                <div class="tarjeta-matematica volumen animacion-aparecer" style="animation-delay: 0.1s;">
+                    <div class="tarjeta-header">
+                        <div class="tarjeta-icono">🏺</div>
+                        <h3 class="tarjeta-titulo">Volumen de Ánforas</h3>
+                    </div>
+                    <p class="tarjeta-descripcion">
+                        Las ánforas griegas para almacenar vino, aceite y grano tenían 
+                        formas estandarizadas cuyo volumen se calculaba geométricamente.
+                    </p>
+                    
+                    <div class="contenedor-formula">
+                        <div class="formula">V_ánfora ≈ ½ × π × r² × h</div>
+                        <div class="formula-descripcion">
+                            Aproximación como medio cilindro<br>
+                            r = radio medio, h = altura
+                        </div>
+                    </div>
+                    
+                    <p><strong>Capacidad estándar:</strong> Una ánfora ateniense típica tenía 
+                    capacidad para aproximadamente 39 litros (0.039 m³). Esto permitía 
+                    cálculo preciso de cargamentos en barcos.</p>
+                    
+                    <p><strong>Cálculo comercial:</strong> Un barco mercante podía transportar 
+                    400 ánforas × 39 L = 15,600 litros de vino o aceite.</p>
+                </div>
+                
+                <div class="tarjeta-matematica volumen animacion-aparecer" style="animation-delay: 0.2s;">
+                    <div class="tarjeta-header">
+                        <div class="tarjeta-icono">🏰</div>
+                        <h3 class="tarjeta-titulo">Volumen de Murallas</h3>
+                    </div>
+                    <p class="tarjeta-descripcion">
+                        El volumen de piedra necesario para construir murallas determinaba 
+                        el tiempo y recursos necesarios para la construcción.
+                    </p>
+                    
+                    <div class="contenedor-formula">
+                        <div class="formula">V_muralla = P × h × e</div>
+                        <div class="formula-descripcion">
+                            P = perímetro, h = altura, e = espesor
+                        </div>
+                    </div>
+                    
+                    <p><strong>Para Troya:</strong> Con P=5,000m, h=15m, e=5m:<br>
+                    V = 5,000 × 15 × 5 = 375,000 m³ de piedra.</p>
+                    
+                    <p><strong>Tiempo de construcción:</strong> Si un trabajador podía extraer 
+                    y colocar 1 m³ de piedra por día, se necesitarían 375,000 días-hombre, 
+                    o 1,250 trabajadores por 300 días (≈1 año).</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Teoremas -->
+    <section id="teoremas" class="seccion" style="background: rgba(20, 26, 45, 0.5);">
+        <div class="contenedor">
+            <h2 class="seccion-titulo">Teoremas Curiosos de la Antigua Grecia</h2>
+            <p class="seccion-subtitulo">Principios matemáticos que revolucionaron el pensamiento</p>
+            
+            <div class="visualizador-teorema animacion-aparecer">
+                <h3 style="color: var(--color-teorema-claro); text-align: center; margin-bottom: 40px; font-size: 32px;">
+                    Visualización de Teoremas Fundamentales
+                </h3>
+                
+                <div class="teorema-selector">
+                    <button class="teorema-btn active" data-teorema="pitagoras">Teorema de Pitágoras</button>
+                    <button class="teorema-btn" data-teorema="aurea">Proporción Áurea</button>
+                    <button class="teorema-btn" data-teorema="thales">Teorema de Tales</button>
+                    <button class="teorema-btn" data-teorema="arquimedes">Principio de Arquímedes</button>
+                </div>
+                
+                <div class="teorema-canvas">
+                    <div id="visualizacion-teorema">
+                        <div class="triangulo-pitagoras">
+                            <div class="cuadrado-a"></div>
+                            <div class="cuadrado-b"></div>
+                            <div class="cuadrado-c"></div>
+                            <div class="triangulo"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="resultados-matematicos" id="info-teorema" style="display: block;">
+                    <h4 style="color: var(--color-pitagoras); margin-bottom: 30px; text-align: center; font-size: 24px;">
+                        Teorema de Pitágoras
+                    </h4>
+                    <div class="resultados-grid">
+                        <div class="resultado-item">
+                            <div class="resultado-valor">a² + b² = c²</div>
+                            <div class="resultado-etiqueta">Fórmula General</div>
+                        </div>
+                        <div class="resultado-item">
+                            <div class="resultado-valor">~570 a.C.</div>
+                            <div class="resultado-etiqueta">Fecha Aproximada</div>
+                        </div>
+                        <div class="resultado-item">
+                            <div class="resultado-valor">Pitágoras</div>
+                            <div class="resultado-etiqueta">Matemático</div>
+                        </div>
+                        <div class="resultado-item">
+                            <div class="resultado-valor">Triángulos</div>
+                            <div class="resultado-etiqueta">Aplicación</div>
+                        </div>
+                    </div>
+                    <div style="margin-top: 30px; padding: 20px; background: rgba(255, 158, 0, 0.1); border-radius: var(--radio-sm);">
+                        <p style="color: var(--color-texto-secundario); text-align: center;">
+                            <strong>Aplicación en la Ilíada:</strong> Los ingenieros griegos usaban el teorema de Pitágoras 
+                            para calcular la longitud de escaleras de asedio. Para una muralla de 15m de altura con 
+                            base a 5m de distancia: escalera = √(15² + 5²) = √(225 + 25) = √250 ≈ 15.81m.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="grid-2">
+                <div class="tarjeta-matematica teorema animacion-aparecer">
+                    <div class="tarjeta-header">
+                        <div class="tarjeta-icono">φ</div>
+                        <h3 class="tarjeta-titulo">Proporción Áurea (φ)</h3>
+                    </div>
+                    <p class="tarjeta-descripcion">
+                        La proporción áurea (≈1.618) aparece en la naturaleza, arte y arquitectura griega. 
+                        Se encuentra cuando una línea se divide en dos partes de manera que la relación 
+                        entre la parte larga y la corta es igual a la relación entre el total y la parte larga.
+                    </p>
+                    
+                    <div class="contenedor-formula">
+                        <div class="formula">φ = (1 + √5) / 2 ≈ 1.6180339887...</div>
+                        <div class="formula-descripcion">
+                            Definición matemática de la proporción áurea
+                        </div>
+                    </div>
+                    
+                    <p><strong>En el Partenón:</strong> La fachada sigue aproximadamente la proporción áurea. 
+                    Si el ancho es 1, el alto es aproximadamente φ.</p>
+                    
+                    <p><strong>En escultura:</strong> Las proporciones del cuerpo humano en la escultura griega 
+                    siguen la proporción áurea. Por ejemplo, la relación entre la altura total y la altura 
+                    hasta el ombligo es aproximadamente φ.</p>
+                </div>
+                
+                <div class="tarjeta-matematica teorema animacion-aparecer" style="animation-delay: 0.2s;">
+                    <div class="tarjeta-header">
+                        <div class="tarjeta-icono">⚖</div>
+                        <h3 class="tarjeta-titulo">Principio de Arquímedes</h3>
+                    </div>
+                    <p class="tarjeta-descripcion">
+                        "Todo cuerpo sumergido en un fluido experimenta un empuje vertical y hacia arriba 
+                        igual al peso del fluido desalojado." Aunque posterior a la Ilíada, este principio 
+                        explica cómo flotaban los barcos griegos y troyanos.
+                    </p>
+                    
+                    <div class="contenedor-formula">
+                        <div class="formula">E = ρ × g × V</div>
+                        <div class="formula-descripcion">
+                            E = empuje, ρ = densidad del fluido<br>
+                            g = gravedad, V = volumen desplazado
+                        </div>
+                    </div>
+                    
+                    <p><strong>Aplicación naval:</strong> Un trirreme griego con desplazamiento de 50 toneladas 
+                    necesitaba desplazar 50 m³ de agua de mar (ρ ≈ 1025 kg/m³) para flotar.</p>
+                    
+                    <p><strong>¡Eureka!</strong> La anécdota de Arquímedes en la bañera, aunque posterior, 
+                    ilustra el pensamiento científico griego aplicado a problemas prácticos como 
+                    determinar la pureza del oro en coronas reales.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Calculadoras -->
+    <section id="calculadoras" class="seccion">
+        <div class="contenedor">
+            <h2 class="seccion-titulo">Calculadoras Geométricas</h2>
+            
+            <div class="calculadora-matematica animacion-aparecer">
+                <div class="calculadora-header">
+                    <div class="calculadora-icono">📐</div>
+                    <h3 class="calculadora-titulo">Calculadora de Geometría</h3>
+                </div>
+                
+                <div class="calculadora-grid">
+                    <div class="campo-entrada">
+                        <label class="campo-label">
+                            <i class="fas fa-shapes"></i>
+                            Figura Geométrica
+                        </label>
+                        <select id="figuraCalculadora" class="campo-input">
+                            <option value="circulo">Círculo</option>
+                            <option value="rectangulo">Rectángulo</option>
+                            <option value="triangulo">Triángulo</option>
+                            <option value="esfera">Esfera</option>
+                            <option value="cilindro">Cilindro</option>
+                        </select>
+                    </div>
+                    
+                    <div class="campo-entrada">
+                        <label class="campo-label" id="label-param1">
+                            <i class="fas fa-ruler"></i>
+                            Radio (r)
+                        </label>
+                        <input type="number" id="param1" class="campo-input" placeholder="Ingresa el valor" value="5" min="0" step="0.1">
+                    </div>
+                    
+                    <div class="campo-entrada">
+                        <label class="campo-label" id="label-param2" style="display: none;">
+                            <i class="fas fa-ruler-vertical"></i>
+                            Altura (h)
+                        </label>
+                        <input type="number" id="param2" class="campo-input" placeholder="Ingresa el valor" value="10" min="0" step="0.1" style="display: none;">
+                    </div>
+                </div>
+                
+                <button class="btn-matematico primario" onclick="calcularGeometria()" style="width: 100%; padding: 20px; font-size: 20px;">
+                    <i class="fas fa-calculator"></i> CALCULAR PROPIEDADES
+                </button>
+                
+                <div id="resultadosCalculadora" class="resultados-matematicos">
+                    <h4 style="color: var(--color-teorema-claro); margin-bottom: 30px; text-align: center; font-size: 24px;">
+                        Resultados Geométricos
+                    </h4>
+                    <div class="resultados-grid" id="grid-resultados">
+                        <!-- Los resultados se insertarán aquí -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tabla de Fórmulas -->
+    <section id="formulas" class="seccion" style="background: rgba(20, 26, 45, 0.5);">
+        <div class="contenedor">
+            <h2 class="seccion-titulo">Tabla de Fórmulas Geométricas</h2>
+            
+            <div class="tabla-contenedor animacion-aparecer">
+                <table class="tabla-formulas">
+                    <thead>
+                        <tr>
+                            <th>Figura</th>
+                            <th>Perímetro / Circunferencia</th>
+                            <th>Área</th>
+                            <th>Volumen</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Círculo</strong></td>
+                            <td class="formula-tabla">C = 2πr = πd</td>
+                            <td class="formula-tabla">A = πr²</td>
+                            <td>N/A</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Esfera</strong></td>
+                            <td class="formula-tabla">C = 2πr (circunferencia máxima)</td>
+                            <td class="formula-tabla">A = 4πr²</td>
+                            <td class="formula-tabla">V = ⁴⁄₃πr³</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Cuadrado</strong></td>
+                            <td class="formula-tabla">P = 4l</td>
+                            <td class="formula-tabla">A = l²</td>
+                            <td>N/A</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Rectángulo</strong></td>
+                            <td class="formula-tabla">P = 2(l + a)</td>
+                            <td class="formula-tabla">A = l × a</td>
+                            <td>N/A</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Triángulo</strong></td>
+                            <td class="formula-tabla">P = a + b + c</td>
+                            <td class="formula-tabla">A = ½ × b × h</td>
+                            <td>N/A</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Cilindro</strong></td>
+                            <td class="formula-tabla">P_base = 2πr</td>
+                            <td class="formula-tabla">A_total = 2πr(r + h)</td>
+                            <td class="formula-tabla">V = πr²h</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Cono</strong></td>
+                            <td class="formula-tabla">P_base = 2πr</td>
+                            <td class="formula-tabla">A_lateral = πr√(r² + h²)</td>
+                            <td class="formula-tabla">V = ⅓πr²h</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Pirámide cuadrada</strong></td>
+                            <td class="formula-tabla">P_base = 4l</td>
+                            <td class="formula-tabla">A_total = l² + 2l√(l²/4 + h²)</td>
+                            <td class="formula-tabla">V = ⅓l²h</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer-matematico">
+        <div class="contenedor">
+            <div class="footer-contenido">
+                <div class="footer-columna">
+                    <a href="#" class="logo">
+                        <div class="logo-icono" style="width: 40px; height: 40px; font-size: 20px;">π</div>
+                        <div class="logo-texto" style="font-size: 24px;">GEOMETRÍA ILÍADA</div>
+                    </a>
+                    <p style="margin-top: 20px; color: var(--color-texto-secundario);">
+                        Un proyecto educativo que explora las conexiones entre las matemáticas griegas 
+                        y la épica homérica, mostrando cómo la geometría estaba presente en la vida cotidiana, 
+                        la guerra y el arte de la antigua Grecia.
+                    </p>
+                </div>
+                
+                <div class="footer-columna">
+                    <h3>Conceptos Geométricos</h3>
+                    <ul class="footer-links">
+                        <li><a href="#perimetros"><i class="fas fa-ruler-combined"></i> Perímetros</a></li>
+                        <li><a href="#areas"><i class="fas fa-square"></i> Áreas</a></li>
+                        <li><a href="#volumenes"><i class="fas fa-cube"></i> Volúmenes</a></li>
+                        <li><a href="#teoremas"><i class="fas fa-theta"></i> Teoremas</a></li>
+                        <li><a href="#calculadoras"><i class="fas fa-calculator"></i> Calculadoras</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-columna">
+                    <h3>Matemáticos Griegos</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-user-graduate"></i> Pitágoras</a></li>
+                        <li><a href="#"><i class="fas fa-user-graduate"></i> Euclides</a></li>
+                        <li><a href="#"><i class="fas fa-user-graduate"></i> Arquímedes</a></li>
+                        <li><a href="#"><i class="fas fa-user-graduate"></i> Tales de Mileto</a></li>
+                        <li><a href="#"><i class="fas fa-user-graduate"></i> Hipatia</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-columna">
+                    <h3>Recursos Educativos</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-book"></i> La Ilíada - Homero</a></li>
+                        <li><a href="#"><i class="fas fa-book"></i> Elementos - Euclides</a></li>
+                        <li><a href="#"><i class="fas fa-video"></i> Documentales</a></li>
+                        <li><a href="#"><i class="fas fa-download"></i> Material Descargable</a></li>
+                        <li><a href="#"><i class="fas fa-graduation-cap"></i> Cursos Online</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-derechos">
+                <p>© 2025 Geometría en la Ilíada | Matemáticas y Épica Homérica</p>
+                <p style="margin-top: 10px; font-size: 14px; opacity: 0.7;">
+                    Proyecto educativo | Todos los personajes y eventos históricos son de dominio público
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Modo oscuro/claro
+        const botonModo = document.getElementById('botonModo');
+        const body = document.body;
+        
+        botonModo.addEventListener('click', () => {
+            body.classList.toggle('modo-oscuro');
+            const icono = botonModo.querySelector('i');
+            
+            if (body.classList.contains('modo-oscuro')) {
+                icono.className = 'fas fa-sun';
+                localStorage.setItem('modo-geometria', 'oscuro');
+            } else {
+                icono.className = 'fas fa-moon';
+                localStorage.setItem('modo-geometria', 'claro');
+            }
+        });
+        
+        // Cargar preferencia de modo
+        if (localStorage.getItem('modo-geometria') === 'oscuro') {
+            body.classList.add('modo-oscuro');
+            botonModo.querySelector('i').className = 'fas fa-sun';
+        }
+        
+        // Selector de figura para calculadora
+        const figuraSelect = document.getElementById('figuraCalculadora');
+        const param1Label = document.getElementById('label-param1');
+        const param2Label = document.getElementById('label-param2');
+        const param2Input = document.getElementById('param2');
+        
+        figuraSelect.addEventListener('change', function() {
+            const figura = this.value;
+            
+            switch(figura) {
+                case 'circulo':
+                    param1Label.innerHTML = '<i class="fas fa-ruler"></i> Radio (r)';
+                    param2Label.style.display = 'none';
+                    param2Input.style.display = 'none';
+                    break;
+                    
+                case 'rectangulo':
+                    param1Label.innerHTML = '<i class="fas fa-ruler"></i> Largo (l)';
+                    param2Label.innerHTML = '<i class="fas fa-ruler-vertical"></i> Ancho (a)';
+                    param2Label.style.display = 'flex';
+                    param2Input.style.display = 'block';
+                    break;
+                    
+                case 'triangulo':
+                    param1Label.innerHTML = '<i class="fas fa-ruler"></i> Base (b)';
+                    param2Label.innerHTML = '<i class="fas fa-ruler-vertical"></i> Altura (h)';
+                    param2Label.style.display = 'flex';
+                    param2Input.style.display = 'block';
+                    break;
+                    
+                case 'esfera':
+                    param1Label.innerHTML = '<i class="fas fa-ruler"></i> Radio (r)';
+                    param2Label.style.display = 'none';
+                    param2Input.style.display = 'none';
+                    break;
+                    
+                case 'cilindro':
+                    param1Label.innerHTML = '<i class="fas fa-ruler"></i> Radio (r)';
+                    param2Label.innerHTML = '<i class="fas fa-ruler-vertical"></i> Altura (h)';
+                    param2Label.style.display = 'flex';
+                    param2Input.style.display = 'block';
+                    break;
+            }
+        });
+        
+        // Calculadora de geometría
+        function calcularGeometria() {
+            const figura = document.getElementById('figuraCalculadora').value;
+            const param1 = parseFloat(document.getElementById('param1').value);
+            const param2 = parseFloat(document.getElementById('param2').value) || 0;
+            const pi = Math.PI;
+            
+            let resultados = [];
+            
+            switch(figura) {
+                case 'circulo':
+                    const perimetroCirculo = 2 * pi * param1;
+                    const areaCirculo = pi * param1 * param1;
+                    resultados = [
+                        { valor: perimetroCirculo.toFixed(2) + ' u', etiqueta: 'Perímetro' },
+                        { valor: areaCirculo.toFixed(2) + ' u²', etiqueta: 'Área' },
+                        { valor: (2 * param1).toFixed(2) + ' u', etiqueta: 'Diámetro' },
+                        { valor: param1.toFixed(2) + ' u', etiqueta: 'Radio' }
+                    ];
+                    break;
+                    
+                case 'rectangulo':
+                    const perimetroRect = 2 * (param1 + param2);
+                    const areaRect = param1 * param2;
+                    const diagonalRect = Math.sqrt(param1*param1 + param2*param2);
+                    resultados = [
+                        { valor: perimetroRect.toFixed(2) + ' u', etiqueta: 'Perímetro' },
+                        { valor: areaRect.toFixed(2) + ' u²', etiqueta: 'Área' },
+                        { valor: diagonalRect.toFixed(2) + ' u', etiqueta: 'Diagonal' },
+                        { valor: (param1/param2).toFixed(2), etiqueta: 'Relación l/a' }
+                    ];
+                    break;
+                    
+                case 'triangulo':
+                    const areaTri = 0.5 * param1 * param2;
+                    // Suponemos triángulo rectángulo para hipotenusa
+                    const hipotenusa = Math.sqrt(param1*param1 + param2*param2);
+                    const perimetroTri = param1 + param2 + hipotenusa;
+                    resultados = [
+                        { valor: areaTri.toFixed(2) + ' u²', etiqueta: 'Área' },
+                        { valor: perimetroTri.toFixed(2) + ' u', etiqueta: 'Perímetro' },
+                        { valor: hipotenusa.toFixed(2) + ' u', etiqueta: 'Hipotenusa' },
+                        { valor: (param2/param1).toFixed(2), etiqueta: 'Relación h/b' }
+                    ];
+                    break;
+                    
+                case 'esfera':
+                    const areaEsfera = 4 * pi * param1 * param1;
+                    const volumenEsfera = (4/3) * pi * param1 * param1 * param1;
+                    resultados = [
+                        { valor: areaEsfera.toFixed(2) + ' u²', etiqueta: 'Área Superficie' },
+                        { valor: volumenEsfera.toFixed(2) + ' u³', etiqueta: 'Volumen' },
+                        { valor: (2 * pi * param1).toFixed(2) + ' u', etiqueta: 'Circunferencia' },
+                        { valor: param1.toFixed(2) + ' u', etiqueta: 'Radio' }
+                    ];
+                    break;
+                    
+                case 'cilindro':
+                    const areaBaseCil = pi * param1 * param1;
+                    const areaLateralCil = 2 * pi * param1 * param2;
+                    const areaTotalCil = 2 * areaBaseCil + areaLateralCil;
+                    const volumenCil = areaBaseCil * param2;
+                    resultados = [
+                        { valor: areaTotalCil.toFixed(2) + ' u²', etiqueta: 'Área Total' },
+                        { valor: volumenCil.toFixed(2) + ' u³', etiqueta: 'Volumen' },
+                        { valor: areaBaseCil.toFixed(2) + ' u²', etiqueta: 'Área Base' },
+                        { valor: (param2/param1).toFixed(2), etiqueta: 'Relación h/r' }
+                    ];
+                    break;
+            }
+            
+            // Actualizar la cuadrícula de resultados
+            const gridResultados = document.getElementById('grid-resultados');
+            gridResultados.innerHTML = '';
+            
+            resultados.forEach(resultado => {
+                gridResultados.innerHTML += `
+                    <div class="resultado-item">
+                        <div class="resultado-valor">${resultado.valor}</div>
+                        <div class="resultado-etiqueta">${resultado.etiqueta}</div>
+                    </div>
+                `;
+            });
+            
+            // Mostrar resultados
+            document.getElementById('resultadosCalculadora').style.display = 'block';
+            
+            // Efecto visual
+            const resultadosDiv = document.getElementById('resultadosCalculadora');
+            resultadosDiv.style.animation = 'none';
+            setTimeout(() => {
+                resultadosDiv.style.animation = 'aparecer 0.5s ease-out';
+            }, 10);
+        }
+        
+        // Selector de teoremas
+        const teoremaBtns = document.querySelectorAll('.teorema-btn');
+        const visualizacionTeorema = document.getElementById('visualizacion-teorema');
+        const infoTeorema = document.getElementById('info-teorema');
+        
+        teoremaBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Remover clase activa de todos los botones
+                teoremaBtns.forEach(b => b.classList.remove('active'));
+                // Agregar clase activa al botón clickeado
+                btn.classList.add('active');
+                
+                const teorema = btn.getAttribute('data-teorema');
+                
+                // Actualizar visualización
+                visualizacionTeorema.innerHTML = '';
+                
+                if (teorema === 'pitagoras') {
+                    visualizacionTeorema.innerHTML = `
+                        <div class="triangulo-pitagoras">
+                            <div class="cuadrado-a"></div>
+                            <div class="cuadrado-b"></div>
+                            <div class="cuadrado-c"></div>
+                            <div class="triangulo"></div>
+                        </div>
+                    `;
+                    
+                    infoTeorema.innerHTML = `
+                        <h4 style="color: var(--color-pitagoras); margin-bottom: 30px; text-align: center; font-size: 24px;">
+                            Teorema de Pitágoras
+                        </h4>
+                        <div class="resultados-grid">
+                            <div class="resultado-item">
+                                <div class="resultado-valor">a² + b² = c²</div>
+                                <div class="resultado-etiqueta">Fórmula General</div>
+                            </div>
+                            <div class="resultado-item">
+                                <div class="resultado-valor">~570 a.C.</div>
+                                <div class="resultado-etiqueta">Fecha Aproximada</div>
+                            </div>
+                            <div class="resultado-item">
+                                <div class="resultado-valor">Pitágoras</div>
+                                <div class="resultado-etiqueta">Matemático</div>
+                            </div>
+                            <div class="resultado-item">
+                                <div class="resultado-valor">Triángulos</div>
+                                <div class="resultado-etiqueta">Aplicación</div>
+                            </div>
+                        </div>
+                        <div style="margin-top: 30px; padding: 20px; background: rgba(255, 158, 0, 0.1); border-radius: var(--radio-sm);">
+                            <p style="color: var(--color-texto-secundario); text-align: center;">
+                                <strong>Aplicación en la Ilíada:</strong> Los ingenieros griegos usaban el teorema de Pitágoras 
+                                para calcular la longitud de escaleras de asedio. Para una muralla de 15m de altura con 
+                                base a 5m de distancia: escalera = √(15² + 5²) = √(225 + 25) = √250 ≈ 15.81m.
+                            </p>
+                        </div>
+                    `;
+                    
+                } else if (teorema === 'aurea') {
+                    visualizacionTeorema.innerHTML = `
+                        <div class="rectangulo-aureo animacion-flotar"></div>
+                    `;
+                    
+                    infoTeorema.innerHTML = `
+                        <h4 style="color: var(--color-aurea); margin-bottom: 30px; text-align: center; font-size: 24px;">
+                            Proporción Áurea (φ)
+                        </h4>
+                        <div class="resultados-grid">
+                            <div class="resultado-item">
+                                <div class="resultado-valor">φ ≈ 1.618</div>
+                                <div class="resultado-etiqueta">Valor Aproximado</div>
+                            </div>
+                            <div class="resultado-item">
+                                <div class="resultado-valor">(1+√5)/2</div>
+                                <div class="resultado-etiqueta">Fórmula Exacta</div>
+                            </div>
+                            <div class="resultado-item">
+                                <div class="resultado-valor">Arte Griego</div>
+                                <div class="resultado-etiqueta">Aplicación</div>
+                            </div>
+                            <div class="resultado-item">
+                                <div class="resultado-valor">Partenón</div>
+                                <div class="resultado-etiqueta">Ejemplo Famoso</div>
+                            </div>
+                        </div>
+                        <div style="margin-top: 30px; padding: 20px; background: rgba(247, 37, 133, 0.1); border-radius: var(--radio-sm);">
+                            <p style="color: var(--color-texto-secundario); text-align: center;">
+                                <strong>Aplicación en la Ilíada:</strong> Los escultores griegos usaban la proporción áurea 
+                                en las estatuas de héroes. La relación entre la altura total y la altura hasta el ombligo, 
+                                o entre diferentes segmentos del cuerpo, seguía aproximadamente φ = 1.618.
+                            </p>
+                        </div>
+                    `;
+                }
+                
+                // Mostrar información del teorema
+                infoTeorema.style.display = 'block';
+            });
+        });
+        
+        // Animaciones de entrada
+        const elementosAnimados = document.querySelectorAll('.animacion-aparecer');
+        
+        const observador = new IntersectionObserver((entradas) => {
+            entradas.forEach(entrada => {
+                if (entrada.isIntersecting) {
+                    entrada.target.style.opacity = '1';
+                    entrada.target.style.animation = 'aparecer 0.8s ease-out forwards';
+                }
+            });
+        }, { threshold: 0.1 });
+        
+        elementosAnimados.forEach(elemento => {
+            observador.observe(elemento);
+        });
+        
+        // Navegación suave
+        document.querySelectorAll('a[href^="#"]').forEach(enlace => {
+            enlace.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const objetivo = document.querySelector(this.getAttribute('href'));
+                if (objetivo) {
+                    window.scrollTo({
+                        top: objetivo.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Inicializar calculadora
+        calcularGeometria();
+    </script>
+
+  <script defer src="/assets/site-shell.js"></script>
+</body>
+</html>

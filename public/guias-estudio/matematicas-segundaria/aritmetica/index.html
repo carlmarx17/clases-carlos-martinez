@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aritmética: La Base de Todo</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --color-primario: #27ae60;
+            --color-secundario: #2ecc71;
+            --color-terciario: #1abc9c;
+            --color-fondo: #f4fbf7;
+            --color-texto: #2c3e50;
+            --color-blanco: #ffffff;
+            --color-gris-claro: #ecf0f1;
+            --color-rojo: #e74c3c;
+            --sombra: 0 10px 30px rgba(0,0,0,0.1);
+            --transition: all 0.3s ease;
+        }
+
+        .dark-mode {
+            --color-fondo: #111827;
+            --color-texto: #f3f4f6;
+            --color-blanco: #1f2937;
+            --color-gris-claro: #374151;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--color-fondo);
+            color: var(--color-texto);
+            line-height: 1.6;
+            transition: var(--transition);
+        }
+
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+        /* --- NAVBAR --- */
+        .navbar {
+            background-color: var(--color-blanco);
+            padding: 1rem 0;
+            position: sticky; top: 0; z-index: 1000;
+            box-shadow: var(--sombra);
+        }
+
+        .navbar .container { display: flex; justify-content: space-between; align-items: center; }
+
+        .logo { font-weight: bold; font-size: 1.5rem; color: var(--color-primario); text-decoration: none; }
+
+        .dark-mode-toggle { background: none; border: none; cursor: pointer; font-size: 1.5rem; }
+
+        /* --- HERO --- */
+        .hero {
+            background: linear-gradient(135deg, var(--color-primario), var(--color-terciario));
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+            clip-path: polygon(0 0, 100% 0, 100% 85%, 0% 100%);
+            margin-bottom: 50px;
+        }
+
+        .hero h1 { font-size: 3.5rem; margin-bottom: 10px; }
+
+        /* --- SECCIONES --- */
+        .section {
+            background: var(--color-blanco);
+            padding: 40px;
+            border-radius: 24px;
+            margin-bottom: 40px;
+            box-shadow: var(--sombra);
+        }
+
+        .section-title {
+            color: var(--color-primario);
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+            border-bottom: 2px solid var(--color-gris-claro);
+            padding-bottom: 10px;
+        }
+
+        /* --- NÚMEROS ZOO --- */
+        .number-types {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .type-card {
+            background: var(--color-gris-claro);
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .type-card:hover { transform: translateY(-5px); border: 1px solid var(--color-primario); }
+
+        .type-symbol { font-size: 2rem; font-weight: bold; color: var(--color-primario); display: block; }
+
+        /* --- OPERACIONES --- */
+        .op-grid {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .op-item {
+            font-size: 1.2rem;
+            padding: 10px 20px;
+            background: var(--color-primario);
+            color: white;
+            border-radius: 50px;
+        }
+
+        /* --- HUMOR --- */
+        .humor-quote {
+            background: rgba(39, 174, 96, 0.1);
+            border-left: 5px solid var(--color-primario);
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 10px;
+            font-style: italic;
+        }
+
+        /* --- INTERACTIVO --- */
+        .modulo-tool {
+            background: var(--color-blanco);
+            padding: 30px;
+            border-radius: 20px;
+            border: 2px solid var(--color-primario);
+            text-align: center;
+        }
+
+        input {
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid #ccc;
+            width: 100px;
+            margin: 5px;
+        }
+
+        .btn {
+            background: var(--color-primario);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        footer { text-align: center; padding: 50px 0; opacity: 0.6; }
+    </style>
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/assets/site-shell.css">
+  <meta name="site-route" content="/guias-estudio/matematicas-segundaria/aritmetica">
+  <meta name="site-category" content="Matemáticas">
+  <meta name="site-label" content="Aritmetica">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="container">
+            <a href="#" class="logo">🧮 Aritmética Pro</a>
+            <button class="dark-mode-toggle" id="darkModeToggle">🌙</button>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="container">
+            <h1>Aritmética</h1>
+            <p>Donde 1 + 1 es 2 (a menos que seas una computadora, entonces es 10).</p>
+        </div>
+    </header>
+
+    <div class="container">
+        
+        <section class="section">
+            <h2 class="section-title"><i class="fas fa-layer-group"></i> Los Conjuntos Numéricos</h2>
+            <p>Antes de operar, hay que saber con quién estamos tratando. No todos los números son iguales.</p>
+            
+            
+
+            <div class="number-types">
+                <div class="type-card">
+                    <span class="type-symbol">ℕ</span>
+                    <h4>Naturales</h4>
+                    <p>Para contar ovejas.</p>
+                </div>
+                <div class="type-card">
+                    <span class="type-symbol">ℤ</span>
+                    <h4>Enteros</h4>
+                    <p>Cuando debes dinero.</p>
+                </div>
+                <div class="type-card">
+                    <span class="type-symbol">ℚ</span>
+                    <h4>Racionales</h4>
+                    <p>Para partir el pastel.</p>
+                </div>
+                <div class="type-card">
+                    <span class="type-symbol">ℝ</span>
+                    <h4>Reales</h4>
+                    <p>Todo lo que existe en la recta.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title"><i class="fas fa-sort-amount-down"></i> La Jerarquía Sagrada</h2>
+            <p>Si resuelves <code>2 + 3 × 4</code> y dices que es 20, tenemos un problema. El orden importa más que tus sentimientos.</p>
+            
+            <div style="text-align: center; margin: 30px 0;">
+                
+            </div>
+
+            <div class="humor-quote">
+                "PEMDAS: Paréntesis, Exponentes, Multiplicación/División, Adición/Sustracción. Ignóralo y verás cómo tu puente se cae en la simulación." 🏗️
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title"><i class="fas fa-shield-alt"></i> Números Primos</h2>
+            <p>Son los números que solo se dividen por sí mismos y por 1. Son los bloques de construcción de todos los demás números.</p>
+            
+            <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: center;">
+                <div style="flex: 1; min-width: 300px;">
+                    <p>¿Por qué le importan a un físico/programador? Porque toda la criptografía de internet (RSA) se basa en que es fácil multiplicar dos primos grandes, pero casi imposible factorizarlos de vuelta.</p>
+                </div>
+                <div style="flex: 1; min-width: 300px;">
+                    
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title"><i class="fas fa-clock"></i> Aritmética de Residuos</h2>
+            <p>También llamada aritmética de reloj. ¿Qué hora será dentro de 15 horas si ahora son las 10? No son las 25, son las 1 (25 mod 12).</p>
+            
+            <div class="modulo-tool">
+                <h3>Calculadora de Módulo (Remanente)</h3>
+                <input type="number" id="numA" placeholder="Número">
+                <span> mod </span>
+                <input type="number" id="numB" placeholder="Divisor">
+                <button class="btn" onclick="calcMod()">Calcular</button>
+                <div id="modResult" style="margin-top: 15px; font-weight: bold; font-size: 1.5rem; color: var(--color-primario);"></div>
+            </div>
+        </section>
+
+        <section class="section" style="border: 2px solid var(--color-rojo);">
+            <h2 class="section-title" style="color: var(--color-rojo);"><i class="fas fa-exclamation-triangle"></i> El Terror del Físico</h2>
+            <p>En aritmética pura, 1/3 es 0.333... infinito. En tu PC, es un número truncado. Si sumas ese error un millón de veces en un bucle de simulación...</p>
+            <div class="humor-quote" style="border-left-color: var(--color-rojo);">
+                "Dato real: En 1991, un error de redondeo en un misil Patriot causó que fallara por 0.34 segundos. A 1,600 m/s, eso es mucha distancia. La aritmética salva vidas." 🚀
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2025 - Aritmética Pro | "En matemáticas no entiendes las cosas, te acostumbras a ellas."</p>
+    </footer>
+
+    <script>
+        // DARK MODE
+        const toggleBtn = document.getElementById('darkModeToggle');
+        toggleBtn.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            toggleBtn.textContent = document.body.classList.contains('dark-mode') ? '☀️' : '🌙';
+        });
+
+        // MODULO
+        function calcMod() {
+            const a = document.getElementById('numA').value;
+            const b = document.getElementById('numB').value;
+            if(a && b) {
+                const res = a % b;
+                document.getElementById('modResult').innerText = `Resultado: ${res}`;
+            }
+        }
+    </script>
+
+  <script defer src="/assets/site-shell.js"></script>
+</body>
+</html>

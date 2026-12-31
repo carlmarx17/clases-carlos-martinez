@@ -1,0 +1,1418 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biología | Nivel Secundaria</title>
+    <style>
+        :root {
+            --color-primario: #10b981;
+            --color-secundario: #059669;
+            --color-acento: #34d399;
+            --color-fondo: #f8fafc;
+            --color-texto: #1e293b;
+            --color-blanco: #ffffff;
+            --color-gris-oscuro: #0f172a;
+            --color-gris-medio: #64748b;
+            --color-celula: #3b82f6;
+            --color-genetica: #8b5cf6;
+            --color-cuerpo: #ef4444;
+            --color-ecologia: #10b981;
+            --color-evolucion: #f59e0b;
+            --sombra-suave: 0 2px 4px rgba(0,0,0,0.05);
+            --sombra-media: 0 4px 12px rgba(0,0,0,0.08);
+            --sombra-intensa: 0 10px 25px rgba(0,0,0,0.1);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --border-radius: 12px;
+        }
+
+        .dark-mode {
+            --color-primario: #34d399;
+            --color-secundario: #10b981;
+            --color-acento: #6ee7b7;
+            --color-fondo: #0f172a;
+            --color-texto: #e2e8f0;
+            --color-blanco: #1e293b;
+            --color-gris-oscuro: #f8fafc;
+            --color-gris-medio: #94a3b8;
+            --color-celula: #60a5fa;
+            --color-genetica: #a78bfa;
+            --color-cuerpo: #f87171;
+            --color-ecologia: #34d399;
+            --color-evolucion: #fbbf24;
+            --sombra-suave: 0 2px 4px rgba(0,0,0,0.2);
+            --sombra-media: 0 4px 12px rgba(0,0,0,0.25);
+            --sombra-intensa: 0 10px 25px rgba(0,0,0,0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--color-fondo);
+            color: var(--color-texto);
+            line-height: 1.6;
+            transition: var(--transition);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .page-header {
+            background: linear-gradient(135deg, var(--color-primario) 0%, var(--color-secundario) 100%);
+            color: white;
+            padding: 80px 0 60px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 40px;
+            transition: var(--transition);
+        }
+
+        .page-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(255,255,255,0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255,255,255,0.1) 0%, transparent 50%);
+        }
+
+        .biology-decoration {
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white" opacity="0.1"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8z"/><circle cx="12" cy="12" r="3"/></svg>');
+            background-size: contain;
+            background-repeat: no-repeat;
+        }
+
+        .decoration-1 {
+            top: 20px;
+            left: 5%;
+            transform: rotate(-15deg);
+        }
+
+        .decoration-2 {
+            bottom: 30px;
+            right: 10%;
+            transform: rotate(25deg);
+        }
+
+        .decoration-3 {
+            top: 50%;
+            left: 15%;
+            transform: rotate(10deg);
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .page-header h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 16px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            letter-spacing: -0.02em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .page-header h1 .biology-icon {
+            font-size: 4rem;
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.3));
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .page-header .subtitle {
+            font-size: 1.5rem;
+            opacity: 0.95;
+            margin-bottom: 8px;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+        }
+
+        .page-header p {
+            font-size: 1.25rem;
+            opacity: 0.95;
+            margin-bottom: 32px;
+            font-weight: 400;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .theme-toggle {
+            position: fixed;
+            top: 24px;
+            right: 24px;
+            z-index: 1000;
+            background: var(--color-blanco);
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: var(--sombra-media);
+            transition: var(--transition);
+            color: var(--color-primario);
+            font-size: 1.4rem;
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.1) rotate(15deg);
+            box-shadow: var(--sombra-intensa);
+        }
+
+        .dark-mode .theme-toggle {
+            background: var(--color-gris-oscuro);
+            color: var(--color-acento);
+        }
+
+        .main-content {
+            padding: 40px 0 80px;
+        }
+
+        .welcome-section {
+            background: var(--color-blanco);
+            border-radius: var(--border-radius);
+            padding: 48px;
+            margin-bottom: 60px;
+            box-shadow: var(--sombra-suave);
+            border: 1px solid rgba(0,0,0,0.05);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dark-mode .welcome-section {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .welcome-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 200px;
+            height: 200px;
+            background: linear-gradient(135deg, transparent 50%, var(--color-acento) 100%);
+            opacity: 0.1;
+            border-radius: 0 0 0 100%;
+        }
+
+        .welcome-header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 24px;
+        }
+
+        .welcome-icon {
+            font-size: 3.5rem;
+            color: var(--color-primario);
+        }
+
+        .welcome-header h2 {
+            font-size: 2.2rem;
+            color: var(--color-primario);
+            letter-spacing: -0.01em;
+        }
+
+        .dark-mode .welcome-header h2 {
+            color: var(--color-acento);
+        }
+
+        .welcome-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 24px;
+            max-width: 800px;
+        }
+
+        .welcome-text p {
+            margin-bottom: 16px;
+        }
+
+        .biology-quote {
+            margin: 40px 0;
+            padding: 32px;
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(59, 130, 246, 0.1) 100%);
+            border-radius: var(--border-radius);
+            border-left: 4px solid var(--color-primario);
+            font-style: italic;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            position: relative;
+        }
+
+        .dark-mode .biology-quote {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.2) 0%, rgba(59, 130, 246, 0.2) 100%);
+        }
+
+        .biology-quote::before {
+            content: '"';
+            position: absolute;
+            top: -20px;
+            left: 20px;
+            font-size: 4rem;
+            color: var(--color-primario);
+            opacity: 0.3;
+            font-family: Georgia, serif;
+        }
+
+        .quote-author {
+            display: block;
+            text-align: right;
+            margin-top: 16px;
+            font-weight: 600;
+            color: var(--color-secundario);
+            font-style: normal;
+        }
+
+        .dark-mode .quote-author {
+            color: var(--color-acento);
+        }
+
+        .topics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 32px;
+            margin-top: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .topics-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .topic-card {
+            background: var(--color-blanco);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--sombra-suave);
+            transition: var(--transition);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid rgba(0,0,0,0.05);
+            position: relative;
+        }
+
+        .topic-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--sombra-intensa);
+        }
+
+        .dark-mode .topic-card {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .topic-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            opacity: 0.8;
+        }
+
+        .celula-card::before {
+            background: linear-gradient(90deg, var(--color-celula), #60a5fa);
+        }
+
+        .genetica-card::before {
+            background: linear-gradient(90deg, var(--color-genetica), #a78bfa);
+        }
+
+        .cuerpo-card::before {
+            background: linear-gradient(90deg, var(--color-cuerpo), #f87171);
+        }
+
+        .ecologia-card::before {
+            background: linear-gradient(90deg, var(--color-ecologia), #34d399);
+        }
+
+        .evolucion-card::before {
+            background: linear-gradient(90deg, var(--color-evolucion), #fbbf24);
+        }
+
+        .topic-header {
+            padding: 28px;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .celula-card .topic-header {
+            background: linear-gradient(135deg, var(--color-celula) 0%, #1d4ed8 100%);
+        }
+
+        .genetica-card .topic-header {
+            background: linear-gradient(135deg, var(--color-genetica) 0%, #7c3aed 100%);
+        }
+
+        .cuerpo-card .topic-header {
+            background: linear-gradient(135deg, var(--color-cuerpo) 0%, #dc2626 100%);
+        }
+
+        .ecologia-card .topic-header {
+            background: linear-gradient(135deg, var(--color-ecologia) 0%, #059669 100%);
+        }
+
+        .evolucion-card .topic-header {
+            background: linear-gradient(135deg, var(--color-evolucion) 0%, #d97706 100%);
+        }
+
+        .topic-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.1) 100%);
+        }
+
+        .topic-icon {
+            font-size: 2.8rem;
+            z-index: 2;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+        }
+
+        .topic-title {
+            z-index: 2;
+            flex-grow: 1;
+        }
+
+        .topic-title h3 {
+            color: white;
+            margin-bottom: 6px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+        }
+
+        .topic-status {
+            opacity: 0.95;
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        .topic-body {
+            padding: 28px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .topic-description {
+            font-size: 1rem;
+            line-height: 1.7;
+            margin-bottom: 24px;
+            flex-grow: 1;
+        }
+
+        .topic-features {
+            list-style: none;
+            margin-bottom: 24px;
+        }
+
+        .topic-feature {
+            padding: 8px 0;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            opacity: 0.9;
+        }
+
+        .celula-card .topic-feature::before {
+            content: '🔬';
+            color: var(--color-celula);
+            font-size: 1rem;
+        }
+
+        .genetica-card .topic-feature::before {
+            content: '🧬';
+            color: var(--color-genetica);
+            font-size: 1rem;
+        }
+
+        .cuerpo-card .topic-feature::before {
+            content: '👤';
+            color: var(--color-cuerpo);
+            font-size: 1rem;
+        }
+
+        .ecologia-card .topic-feature::before {
+            content: '🌿';
+            color: var(--color-ecologia);
+            font-size: 1rem;
+        }
+
+        .evolucion-card .topic-feature::before {
+            content: '🦖';
+            color: var(--color-evolucion);
+            font-size: 1rem;
+        }
+
+        .topic-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 14px 28px;
+            color: white;
+            text-decoration: none;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            transition: var(--transition);
+            border: 2px solid transparent;
+            text-align: center;
+        }
+
+        .celula-card .topic-link {
+            background: linear-gradient(135deg, var(--color-celula) 0%, #1d4ed8 100%);
+        }
+
+        .genetica-card .topic-link {
+            background: linear-gradient(135deg, var(--color-genetica) 0%, #7c3aed 100%);
+        }
+
+        .cuerpo-card .topic-link {
+            background: linear-gradient(135deg, var(--color-cuerpo) 0%, #dc2626 100%);
+        }
+
+        .ecologia-card .topic-link {
+            background: linear-gradient(135deg, var(--color-ecologia) 0%, #059669 100%);
+        }
+
+        .evolucion-card .topic-link {
+            background: linear-gradient(135deg, var(--color-evolucion) 0%, #d97706 100%);
+        }
+
+        .topic-link:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--sombra-media);
+            border-color: rgba(255,255,255,0.3);
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-left: 8px;
+        }
+
+        .badge-completo {
+            background-color: var(--color-primario);
+            color: white;
+        }
+
+        .badge-nuevo {
+            background-color: #f59e0b;
+            color: white;
+        }
+
+        .footer {
+            background: linear-gradient(135deg, var(--color-primario) 0%, var(--color-secundario) 100%);
+            color: white;
+            padding: 60px 0 40px;
+            text-align: center;
+            margin-top: 80px;
+            transition: var(--transition);
+        }
+
+        .dark-mode .footer {
+            background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+        }
+
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .footer p {
+            margin-bottom: 16px;
+            opacity: 0.95;
+            font-size: 1.1rem;
+        }
+
+        .footer-info {
+            margin-top: 24px;
+            font-size: 0.95rem;
+            opacity: 0.85;
+            line-height: 1.8;
+        }
+
+        .progress-section {
+            background: var(--color-blanco);
+            border-radius: var(--border-radius);
+            padding: 48px;
+            margin: 60px 0;
+            box-shadow: var(--sombra-suave);
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .dark-mode .progress-section {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .progress-header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 32px;
+        }
+
+        .progress-icon {
+            font-size: 3rem;
+            color: var(--color-primario);
+        }
+
+        .progress-header h2 {
+            font-size: 2rem;
+            color: var(--color-primario);
+            letter-spacing: -0.01em;
+        }
+
+        .dark-mode .progress-header h2 {
+            color: var(--color-acento);
+        }
+
+        .progress-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 24px;
+            margin-top: 32px;
+        }
+
+        .progress-item {
+            text-align: center;
+            padding: 24px;
+            background: var(--color-fondo);
+            border-radius: var(--border-radius);
+            transition: var(--transition);
+        }
+
+        .dark-mode .progress-item {
+            background: rgba(255,255,255,0.03);
+        }
+
+        .progress-item:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--sombra-media);
+        }
+
+        .progress-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--color-primario);
+            margin-bottom: 8px;
+            line-height: 1;
+        }
+
+        .progress-label {
+            font-size: 1rem;
+            color: var(--color-texto);
+            font-weight: 600;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: #e2e8f0;
+            border-radius: 4px;
+            margin-top: 12px;
+            overflow: hidden;
+        }
+
+        .dark-mode .progress-bar {
+            background: #334155;
+        }
+
+        .progress-fill {
+            height: 100%;
+            border-radius: 4px;
+            transition: width 1s ease-in-out;
+        }
+
+        .celula-progress {
+            background: linear-gradient(90deg, var(--color-celula), #60a5fa);
+            width: 100%;
+        }
+
+        .genetica-progress {
+            background: linear-gradient(90deg, var(--color-genetica), #a78bfa);
+            width: 100%;
+        }
+
+        .cuerpo-progress {
+            background: linear-gradient(90deg, var(--color-cuerpo), #f87171);
+            width: 100%;
+        }
+
+        .ecologia-progress {
+            background: linear-gradient(90deg, var(--color-ecologia), #34d399);
+            width: 30%;
+        }
+
+        .evolucion-progress {
+            background: linear-gradient(90deg, var(--color-evolucion), #fbbf24);
+            width: 30%;
+        }
+
+        @media (max-width: 768px) {
+            .page-header {
+                padding: 60px 0 40px;
+            }
+
+            .page-header h1 {
+                font-size: 2.5rem;
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .page-header h1 .biology-icon {
+                font-size: 3rem;
+            }
+
+            .page-header .subtitle {
+                font-size: 1.3rem;
+            }
+
+            .page-header p {
+                font-size: 1.1rem;
+            }
+
+            .theme-toggle {
+                top: 16px;
+                right: 16px;
+                width: 44px;
+                height: 44px;
+                font-size: 1.2rem;
+            }
+
+            .container {
+                padding: 0 16px;
+            }
+
+            .welcome-section, .progress-section {
+                padding: 32px 24px;
+            }
+
+            .welcome-header, .progress-header {
+                flex-direction: column;
+                text-align: center;
+                gap: 16px;
+            }
+
+            .welcome-icon, .progress-icon {
+                font-size: 2.8rem;
+            }
+
+            .welcome-header h2, .progress-header h2 {
+                font-size: 1.8rem;
+            }
+
+            .progress-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .page-header h1 {
+                font-size: 2rem;
+            }
+
+            .topic-header {
+                padding: 20px;
+            }
+
+            .topic-icon {
+                font-size: 2.2rem;
+            }
+
+            .topic-body {
+                padding: 20px;
+            }
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            margin-bottom: 40px;
+            color: var(--color-primario);
+            text-align: center;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--color-primario), var(--color-acento));
+            border-radius: 2px;
+        }
+
+        .resources-section {
+            background: var(--color-blanco);
+            border-radius: var(--border-radius);
+            padding: 48px;
+            margin: 60px 0;
+            box-shadow: var(--sombra-suave);
+        }
+
+        .dark-mode .resources-section {
+            background: rgba(255,255,255,0.05);
+        }
+
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            margin-top: 32px;
+        }
+
+        .resource-card {
+            background: var(--color-fondo);
+            border-radius: var(--border-radius);
+            padding: 24px;
+            text-align: center;
+            transition: var(--transition);
+            border: 2px solid transparent;
+        }
+
+        .dark-mode .resource-card {
+            background: rgba(255,255,255,0.03);
+        }
+
+        .resource-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--sombra-media);
+            border-color: var(--color-primario);
+        }
+
+        .resource-icon {
+            font-size: 2.5rem;
+            margin-bottom: 16px;
+            color: var(--color-primario);
+        }
+
+        .resource-title {
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--color-primario);
+            font-size: 1.2rem;
+        }
+
+        .resource-description {
+            font-size: 0.95rem;
+            opacity: 0.9;
+            margin-bottom: 16px;
+            line-height: 1.6;
+        }
+
+        .resource-link {
+            color: var(--color-primario);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            transition: var(--transition);
+        }
+
+        .resource-link:hover {
+            gap: 8px;
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: var(--color-primario);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            box-shadow: var(--sombra-media);
+            transition: var(--transition);
+            z-index: 999;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .back-to-top:hover {
+            background: var(--color-secundario);
+            transform: translateY(-5px);
+        }
+    </style>
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/assets/site-shell.css">
+  <meta name="site-route" content="/guias-estudio/biologia-universitaria">
+  <meta name="site-category" content="Biología">
+  <meta name="site-label" content="Biologia Universitaria">
+</head>
+<body>
+    <button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema">
+        🌙
+    </button>
+
+    <a href="#" class="back-to-top" id="backToTop" aria-label="Volver al inicio">
+        ↑
+    </a>
+
+    <header class="page-header">
+        <div class="biology-decoration decoration-1"></div>
+        <div class="biology-decoration decoration-2"></div>
+        <div class="biology-decoration decoration-3"></div>
+        
+        <div class="header-content">
+            <h1>
+                <span class="biology-icon">🧬</span>
+                Biología
+                <span class="biology-icon">🔬</span>
+            </h1>
+            <div class="subtitle">Nivel Secundaria</div>
+            <p>Explora los misterios de la vida desde la célula hasta los ecosistemas completos</p>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            <section class="welcome-section">
+                <div class="welcome-header">
+                    <div class="welcome-icon">🌱</div>
+                    <h2>Bienvenido al Estudio de la Vida</h2>
+                </div>
+                
+                <div class="welcome-text">
+                    <p>La biología es la ciencia que estudia la vida en todas sus formas y complejidades. Desde los organismos más pequeños hasta los ecosistemas más grandes, la biología nos ayuda a comprender cómo funcionamos, cómo interactuamos con nuestro entorno y cómo ha evolucionado la diversidad de la vida en nuestro planeta.</p>
+                    
+                    <p>En esta plataforma encontrarás recursos completos y actualizados para el estudio de la biología a nivel secundaria, organizados en cinco áreas fundamentales que cubren desde lo microscópico hasta lo macroscópico.</p>
+                </div>
+
+                <div class="biology-quote">
+                    "Nada en la biología tiene sentido excepto a la luz de la evolución."
+                    <span class="quote-author">— Theodosius Dobzhansky</span>
+                </div>
+            </section>
+
+            <h2 class="section-title">Temas Principales de Biología</h2>
+
+            <div class="topics-grid">
+                <!-- Célula -->
+                <div class="topic-card celula-card">
+                    <div class="topic-header">
+                        <div class="topic-icon">🔬</div>
+                        <div class="topic-title">
+                            <h3>Célula
+                                <span class="badge badge-completo">Completo</span>
+                            </h3>
+                            <div class="topic-status">Unidad básica de la vida</div>
+                        </div>
+                    </div>
+                    <div class="topic-body">
+                        <div class="topic-description">
+                            Estudio de la estructura, función y organización de la célula, la unidad fundamental de todos los seres vivos. Incluye células procariotas y eucariotas, organelos celulares y procesos metabólicos.
+                        </div>
+                        <ul class="topic-features">
+                            <li class="topic-feature">Estructura celular y organelos</li>
+                            <li class="topic-feature">Membrana celular y transporte</li>
+                            <li class="topic-feature">Metabolismo celular</li>
+                            <li class="topic-feature">División celular (mitosis y meiosis)</li>
+                        </ul>
+                        <a href="/guias-estudio/biologia-segundaria/teoria-celular/" class="topic-link">
+                            <span>🔬 Explorar Célula</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Genética -->
+                <div class="topic-card genetica-card">
+                    <div class="topic-header">
+                        <div class="topic-icon">🧬</div>
+                        <div class="topic-title">
+                            <h3>Genética
+                                <span class="badge badge-completo">Completo</span>
+                            </h3>
+                            <div class="topic-status">Código de la vida</div>
+                        </div>
+                    </div>
+                    <div class="topic-body">
+                        <div class="topic-description">
+                            Estudio de la herencia y variación de los caracteres biológicos. Desde las leyes de Mendel hasta la ingeniería genética moderna, descubriendo cómo se transmite y expresa la información genética.
+                        </div>
+                        <ul class="topic-features">
+                            <li class="topic-feature">Leyes de Mendel y herencia</li>
+                            <li class="topic-feature">ADN, ARN y síntesis de proteínas</li>
+                            <li class="topic-feature">Mutaciones y variación genética</li>
+                            <li class="topic-feature">Biotecnología y aplicaciones</li>
+                        </ul>
+                        <a href="/guias-estudio/biologia-segundaria/genetica/" class="topic-link">
+                            <span>🧬 Explorar Genética</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Cuerpo Humano -->
+                <div class="topic-card cuerpo-card">
+                    <div class="topic-header">
+                        <div class="topic-icon">👤</div>
+                        <div class="topic-title">
+                            <h3>Cuerpo Humano
+                                <span class="badge badge-completo">Completo</span>
+                            </h3>
+                            <div class="topic-status">Anatomía y fisiología</div>
+                        </div>
+                    </div>
+                    <div class="topic-body">
+                        <div class="topic-description">
+                            Estudio de la estructura y función del cuerpo humano. Sistemas, órganos y tejidos que trabajan en armonía para mantener la vida y la salud del organismo.
+                        </div>
+                        <ul class="topic-features">
+                            <li class="topic-feature">Sistemas del cuerpo humano</li>
+                            <li class="topic-feature">Anatomía y fisiología</li>
+                            <li class="topic-feature">Homeostasis y regulación</li>
+                            <li class="topic-feature">Salud y enfermedad</li>
+                        </ul>
+                        <a href="/guias-estudio/biologia-segundaria/cuerpo-humano/" class="topic-link">
+                            <span>👤 Explorar Cuerpo Humano</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Ecología -->
+                <div class="topic-card ecologia-card">
+                    <div class="topic-header">
+                        <div class="topic-icon">🌿</div>
+                        <div class="topic-title">
+                            <h3>Ecología
+                                <span class="badge badge-nuevo">Nuevo</span>
+                            </h3>
+                            <div class="topic-status">Relaciones en la naturaleza</div>
+                        </div>
+                    </div>
+                    <div class="topic-body">
+                        <div class="topic-description">
+                            Estudio de las interacciones entre los organismos y su entorno. Desde las relaciones entre especies hasta el funcionamiento de los ecosistemas completos y la conservación de la biodiversidad.
+                        </div>
+                        <ul class="topic-features">
+                            <li class="topic-feature">Ecosistemas y biomas</li>
+                            <li class="topic-feature">Flujo de energía y ciclos biogeoquímicos</li>
+                            <li class="topic-feature">Relaciones interespecíficas</li>
+                            <li class="topic-feature">Conservación y sostenibilidad</li>
+                        </ul>
+                        <a href="/guias-estudio/biologia-segundaria/ecologia/" class="topic-link">
+                            <span>🌿 Explorar Ecología</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Evolución -->
+                <div class="topic-card evolucion-card">
+                    <div class="topic-header">
+                        <div class="topic-icon">🦖</div>
+                        <div class="topic-title">
+                            <h3>Evolución
+                                <span class="badge badge-nuevo">Nuevo</span>
+                            </h3>
+                            <div class="topic-status">Origen y diversidad de la vida</div>
+                        </div>
+                    </div>
+                    <div class="topic-body">
+                        <div class="topic-description">
+                            Estudio de los procesos que han dado lugar a la diversidad de la vida en la Tierra. Teorías, evidencias y mecanismos que explican cómo las especies cambian a lo largo del tiempo.
+                        </div>
+                        <ul class="topic-features">
+                            <li class="topic-feature">Teoría de la evolución</li>
+                            <li class="topic-feature">Selección natural y adaptación</li>
+                            <li class="topic-feature">Evidencias de la evolución</li>
+                            <li class="topic-feature">Filogenia y árboles evolutivos</li>
+                        </ul>
+                        <a href="evolucion.html" class="topic-link">
+                            <span>🦖 Explorar Evolución</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <section class="progress-section">
+                <div class="progress-header">
+                    <div class="progress-icon">📊</div>
+                    <h2>Progreso del Curso</h2>
+                </div>
+                
+                <div class="welcome-text">
+                    <p>Monitorea tu avance en el estudio de la biología. Los temas marcados como "Completo" tienen todo el material disponible, mientras que los "Nuevo" están en desarrollo activo con contenido que se actualiza regularmente.</p>
+                </div>
+                
+                <div class="progress-grid">
+                    <div class="progress-item">
+                        <div class="progress-number">100%</div>
+                        <div class="progress-label">Célula</div>
+                        <div class="progress-bar">
+                            <div class="progress-fill celula-progress"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="progress-item">
+                        <div class="progress-number">100%</div>
+                        <div class="progress-label">Genética</div>
+                        <div class="progress-bar">
+                            <div class="progress-fill genetica-progress"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="progress-item">
+                        <div class="progress-number">100%</div>
+                        <div class="progress-label">Cuerpo Humano</div>
+                        <div class="progress-bar">
+                            <div class="progress-fill cuerpo-progress"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="progress-item">
+                        <div class="progress-number">30%</div>
+                        <div class="progress-label">Ecología</div>
+                        <div class="progress-bar">
+                            <div class="progress-fill ecologia-progress"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="progress-item">
+                        <div class="progress-number">30%</div>
+                        <div class="progress-label">Evolución</div>
+                        <div class="progress-bar">
+                            <div class="progress-fill evolucion-progress"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="biology-quote" style="margin-top: 40px;">
+                    "La educación es el arma más poderosa que puedes usar para cambiar el mundo. En biología, cada descubrimiento nos acerca a comprender mejor nuestro lugar en el universo."
+                    <span class="quote-author">— Nelson Mandela (adaptado)</span>
+                </div>
+            </section>
+
+            <h2 class="section-title" style="margin-top: 60px;">Recursos Adicionales</h2>
+
+            <section class="resources-section">
+                <div class="resources-grid">
+                    <div class="resource-card">
+                        <div class="resource-icon">📚</div>
+                        <div class="resource-title">Guías de Estudio</div>
+                        <div class="resource-description">
+                            Resúmenes, diagramas y fichas de estudio para cada tema. Material diseñado para facilitar el aprendizaje y la memorización de conceptos clave.
+                        </div>
+                        <a href="/guias-estudio/" class="resource-link">
+                            <span>Acceder a guías</span> →
+                        </a>
+                    </div>
+                    
+                    <div class="resource-card">
+                        <div class="resource-icon">🧪</div>
+                        <div class="resource-title">Laboratorio Virtual</div>
+                        <div class="resource-description">
+                            Experimentos y simulaciones interactivas para practicar técnicas de laboratorio y observar fenómenos biológicos en acción.
+                        </div>
+                        <a href="laboratorio.html" class="resource-link">
+                            <span>Ir al laboratorio</span> →
+                        </a>
+                    </div>
+                    
+                    <div class="resource-card">
+                        <div class="resource-icon">📝</div>
+                        <div class="resource-title">Evaluaciones</div>
+                        <div class="resource-description">
+                            Cuestionarios, exámenes y ejercicios prácticos para evaluar tu comprensión de los conceptos y prepararte para evaluaciones formales.
+                        </div>
+                        <a href="evaluaciones.html" class="resource-link">
+                            <span>Realizar evaluaciones</span> →
+                        </a>
+                    </div>
+                    
+                    <div class="resource-card">
+                        <div class="resource-icon">🎥</div>
+                        <div class="resource-title">Videos Educativos</div>
+                        <div class="resource-description">
+                            Colección de videos explicativos, animaciones 3D y documentales que complementan el material de estudio con contenido visual.
+                        </div>
+                        <a href="videos.html" class="resource-link">
+                            <span>Ver videos</span> →
+                        </a>
+                    </div>
+                    
+                    <div class="resource-card">
+                        <div class="resource-icon">🔍</div>
+                        <div class="resource-title">Investigaciones Actuales</div>
+                        <div class="resource-description">
+                            Artículos y noticias sobre los últimos descubrimientos en biología, conectando lo que aprendes con la ciencia de vanguardia.
+                        </div>
+                        <a href="investigaciones.html" class="resource-link">
+                            <span>Explorar investigaciones</span> →
+                        </a>
+                    </div>
+                    
+                    <div class="resource-card">
+                        <div class="resource-icon">🤝</div>
+                        <div class="resource-title">Foro de Discusión</div>
+                        <div class="resource-description">
+                            Espacio para preguntas, debates y colaboración con otros estudiantes. Resuelve dudas y comparte conocimientos.
+                        </div>
+                        <a href="foro.html" class="resource-link">
+                            <span>Participar en el foro</span> →
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <div class="biology-quote" style="margin-top: 60px;">
+                "La biología es la ciencia de la vida. Estudiar biología no es solo aprender hechos; es desarrollar una forma de pensar sobre el mundo vivo que nos rodea."
+                <span class="quote-author">— Adaptado de Ernst Mayr</span>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <p>🧬 Biología - Nivel Secundaria</p>
+            <div class="footer-info">
+                <p>carlossibaja644@gmail.com | +57 310 310 6954</p>
+                <p>© 2025 Tutorías de Ciencias - Todos los derechos reservados</p>
+                <p style="margin-top: 16px; font-size: 0.85rem; opacity: 0.7;">
+                    <span class="badge badge-completo">Completo</span> Contenido disponible |
+                    <span class="badge badge-nuevo" style="margin-left: 8px;">Nuevo</span> Contenido en desarrollo
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Sistema de cambio de tema
+        const themeToggle = document.getElementById('themeToggle');
+        const prefersDarkScheme = window.matchMedia('(prefers-color-scheme: dark)');
+        
+        function loadTheme() {
+            const savedTheme = localStorage.getItem('theme');
+            const systemPrefersDark = prefersDarkScheme.matches;
+            
+            if (savedTheme === 'dark' || (!savedTheme && systemPrefersDark)) {
+                enableDarkMode();
+            } else {
+                disableDarkMode();
+            }
+        }
+        
+        themeToggle.addEventListener('click', () => {
+            if (document.body.classList.contains('dark-mode')) {
+                disableDarkMode();
+            } else {
+                enableDarkMode();
+            }
+        });
+        
+        function enableDarkMode() {
+            document.body.classList.add('dark-mode');
+            themeToggle.textContent = '☀️';
+            themeToggle.style.transform = 'rotate(360deg)';
+            localStorage.setItem('theme', 'dark');
+            
+            setTimeout(() => {
+                themeToggle.style.transform = 'rotate(0deg)';
+            }, 300);
+        }
+        
+        function disableDarkMode() {
+            document.body.classList.remove('dark-mode');
+            themeToggle.textContent = '🌙';
+            themeToggle.style.transform = 'rotate(-360deg)';
+            localStorage.setItem('theme', 'light');
+            
+            setTimeout(() => {
+                themeToggle.style.transform = 'rotate(0deg)';
+            }, 300);
+        }
+
+        document.addEventListener('DOMContentLoaded', loadTheme);
+
+        // Botón para volver arriba
+        const backToTopButton = document.getElementById('backToTop');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTopButton.classList.add('visible');
+            } else {
+                backToTopButton.classList.remove('visible');
+            }
+        });
+        
+        backToTopButton.addEventListener('click', (e) => {
+            e.preventDefault();
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Animación para las tarjetas al hacer scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Aplicar animación a todos los elementos
+        document.querySelectorAll('.topic-card, .progress-item, .resource-card').forEach((element, index) => {
+            element.style.opacity = '0';
+            element.style.transform = 'translateY(20px)';
+            element.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            element.style.transitionDelay = `${index * 0.1}s`;
+            
+            observer.observe(element);
+        });
+
+        // Efectos de hover mejorados
+        document.querySelectorAll('.topic-link').forEach(link => {
+            link.addEventListener('mouseenter', function() {
+                const card = this.closest('.topic-card');
+                let color;
+                
+                if (card.classList.contains('celula-card')) color = '59, 130, 246';
+                else if (card.classList.contains('genetica-card')) color = '139, 92, 246';
+                else if (card.classList.contains('cuerpo-card')) color = '239, 68, 68';
+                else if (card.classList.contains('ecologia-card')) color = '16, 185, 129';
+                else color = '245, 158, 11';
+                
+                card.style.boxShadow = `0 15px 30px rgba(${color}, 0.2)`;
+            });
+            
+            link.addEventListener('mouseleave', function() {
+                const card = this.closest('.topic-card');
+                card.style.boxShadow = 'var(--sombra-intensa)';
+            });
+        });
+
+        // Simular progreso de carga para las barras
+        document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(() => {
+                document.querySelectorAll('.progress-fill').forEach(fill => {
+                    const currentWidth = fill.style.width;
+                    fill.style.width = '0';
+                    
+                    setTimeout(() => {
+                        fill.style.width = currentWidth;
+                    }, 300);
+                });
+            }, 500);
+        });
+
+        // Efecto de sonido opcional (comentado por defecto)
+        /*
+        document.querySelectorAll('.topic-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                if (!this.getAttribute('href').includes('#')) {
+                    // Reproducir sonido de clic suave
+                    const audio = new Audio('data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEAQB8AAEAfAAABAAgAZGF0YQ');
+                    audio.volume = 0.3;
+                    audio.play().catch(() => {});
+                }
+            });
+        });
+        */
+
+        // Mostrar notificación de bienvenida
+        document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(() => {
+                const welcomeMessage = document.createElement('div');
+                welcomeMessage.innerHTML = `
+                    <div style="position: fixed; top: 20px; right: 20px; background: var(--color-primario); color: white; padding: 16px 24px; border-radius: var(--border-radius); box-shadow: var(--sombra-intensa); z-index: 1000; max-width: 300px; animation: slideIn 0.5s ease;">
+                        <div style="font-weight: 600; margin-bottom: 8px;">¡Bienvenido a Biología!</div>
+                        <div style="font-size: 0.9rem;">Explora los 5 temas principales para comenzar tu viaje científico.</div>
+                    </div>
+                `;
+                
+                document.body.appendChild(welcomeMessage);
+                
+                // Eliminar después de 5 segundos
+                setTimeout(() => {
+                    welcomeMessage.style.opacity = '0';
+                    welcomeMessage.style.transition = 'opacity 0.5s';
+                    setTimeout(() => {
+                        document.body.removeChild(welcomeMessage);
+                    }, 500);
+                }, 5000);
+            }, 1000);
+        });
+    </script>
+
+  <script defer src="/assets/site-shell.js"></script>
+</body>
+</html>

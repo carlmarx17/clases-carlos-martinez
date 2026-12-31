@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matemáticas Universitarias | Carlos Martínez</title>
+    <style>
+        /* --- VARIABLES MATEMÁTICAS --- */
+        :root {
+            --math-primary: #6a0dad; /* Púrpura Universitario */
+            --math-secondary: #9d4edd; /* Lila vibrante */
+            --math-accent: #ff9e00; /* Naranja para contraste (Acción) */
+            --math-bg: #f3f0f8; /* Fondo lavanda muy suave */
+            --math-text: #240046; /* Texto oscuro casi negro */
+            --white: #ffffff;
+            --radius: 12px;
+            --shadow: 0 10px 30px rgba(106, 13, 173, 0.1);
+        }
+
+        .dark-mode {
+            --math-primary: #b084cc;
+            --math-secondary: #e0aaff;
+            --math-bg: #10002b;
+            --math-text: #e0e0e0;
+            --white: #240046;
+            --shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        /* --- ESTILOS GENERALES --- */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, sans-serif;
+            background-color: var(--math-bg);
+            color: var(--math-text);
+            line-height: 1.6;
+            transition: all 0.3s ease;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* --- HERO HEADER --- */
+        .math-hero {
+            text-align: center;
+            padding: 60px 20px;
+            background: linear-gradient(135deg, #3c096c, #7b2cbf);
+            color: white;
+            border-radius: var(--radius);
+            margin-bottom: 50px;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .math-hero::before {
+            content: "∫";
+            position: absolute;
+            font-size: 15rem;
+            opacity: 0.1;
+            top: -50px;
+            left: -20px;
+            font-family: serif;
+        }
+        
+        .math-hero::after {
+            content: "∑";
+            position: absolute;
+            font-size: 15rem;
+            opacity: 0.1;
+            bottom: -50px;
+            right: -20px;
+            font-family: serif;
+        }
+
+        .math-hero h1 { font-size: 2.8rem; margin-bottom: 15px; position: relative; }
+        .math-hero p { font-size: 1.2rem; max-width: 700px; margin: 0 auto; opacity: 0.9; position: relative; }
+
+        /* --- GRID DE TARJETAS --- */
+        .math-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .math-card {
+            background-color: var(--white);
+            border-radius: var(--radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            border-top: 4px solid var(--math-primary);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .math-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(106, 13, 173, 0.2);
+        }
+
+        .card-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            background-color: rgba(157, 78, 221, 0.1);
+            width: 70px;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+        .math-card h3 {
+            font-size: 1.5rem;
+            color: var(--math-primary);
+            margin-bottom: 10px;
+        }
+
+        .math-card p {
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+            opacity: 0.8;
+            flex-grow: 1;
+        }
+
+        /* --- DETALLES DESPLEGABLES (SYLLABUS) --- */
+        details {
+            background-color: rgba(0,0,0,0.03);
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        summary {
+            padding: 10px 15px;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--math-secondary);
+            font-size: 0.9rem;
+            outline: none;
+        }
+        
+        details[open] summary { border-bottom: 1px solid rgba(0,0,0,0.05); }
+
+        .syllabus-list {
+            list-style: none;
+            padding: 15px;
+            font-size: 0.85rem;
+        }
+        
+        .syllabus-list li {
+            margin-bottom: 5px;
+            padding-left: 15px;
+            position: relative;
+        }
+        
+        .syllabus-list li::before {
+            content: "•";
+            color: var(--math-accent);
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+
+        /* --- BOTONES --- */
+        .btn-course {
+            display: block;
+            text-align: center;
+            background-color: var(--math-primary);
+            color: white;
+            padding: 12px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background 0.2s;
+        }
+
+        .btn-course:hover {
+            background-color: var(--math-secondary);
+        }
+
+        /* --- FOOTER SIMPLE --- */
+        .footer-math {
+            text-align: center;
+            margin-top: 50px;
+            color: var(--math-primary);
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+        
+        /* RESPONSIVE */
+        @media (max-width: 600px) {
+            .math-hero h1 { font-size: 2rem; }
+        }
+    </style>
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/assets/site-shell.css">
+  <meta name="site-route" content="/guias-estudio/matematicas-universitarias">
+  <meta name="site-category" content="Matemáticas">
+  <meta name="site-label" content="Matematicas Universitarias">
+</head>
+<body>
+
+    <div class="container">
+        
+        <header class="math-hero">
+            <h1>📐 Matemáticas Universitarias</h1>
+            <p>El lenguaje universal con el que describimos la realidad. Desde el cambio infinitesimal hasta el análisis de datos complejos.</p>
+        </header>
+
+        <div class="math-grid">
+
+            <div class="math-card">
+                <div class="card-icon">📉</div>
+                <h3>Cálculo Diferencial</h3>
+                <p><strong>El estudio del cambio.</strong> Aprende a analizar cómo las cosas cambian en un instante exacto. La base para entender el movimiento y la optimización.</p>
+                
+                <details>
+                    <summary>Ver Temario</summary>
+                    <ul class="syllabus-list">
+                        <li>Límites y Continuidad</li>
+                        <li>La Derivada (Definición geométrica)</li>
+                        <li>Reglas de Derivación</li>
+                        <li>Aplicaciones: Máximos y Mínimos</li>
+                    </ul>
+                </details>
+
+                <a href="#" class="btn-course">Entrar al Curso</a>
+            </div>
+
+            <div class="math-card">
+                <div class="card-icon">∫</div>
+                <h3>Cálculo Integral</h3>
+                <p><strong>El estudio de la acumulación.</strong> Descubre cómo sumar infinitas partes pequeñas para encontrar áreas, volúmenes y totales acumulados.</p>
+                
+                <details>
+                    <summary>Ver Temario</summary>
+                    <ul class="syllabus-list">
+                        <li>Antiderivadas e Integrales Indefinidas</li>
+                        <li>Integral Definida (Área bajo la curva)</li>
+                        <li>Métodos de Integración</li>
+                        <li>Sólidos de Revolución</li>
+                    </ul>
+                </details>
+
+                <a href="#" class="btn-course">Entrar al Curso</a>
+            </div>
+
+            <div class="math-card">
+                <div class="card-icon">🧊</div>
+                <h3>Álgebra Lineal</h3>
+                <p><strong>El motor del espacio y los datos.</strong> Entiende los vectores y matrices que hacen posible desde los gráficos 3D hasta la inteligencia artificial.</p>
+                
+                <details>
+                    <summary>Ver Temario</summary>
+                    <ul class="syllabus-list">
+                        <li>Sistemas de Ecuaciones Lineales</li>
+                        <li>Matrices y Determinantes</li>
+                        <li>Espacios Vectoriales</li>
+                        <li>Transformaciones Lineales</li>
+                    </ul>
+                </details>
+
+                <a href="#" class="btn-course">Entrar al Curso</a>
+            </div>
+
+            <div class="math-card">
+                <div class="card-icon">⚙️</div>
+                <h3>Ecuaciones Diferenciales</h3>
+                <p><strong>Predecir el futuro.</strong> Modela cómo evolucionan los sistemas físicos, biológicos y económicos basándote en sus tasas de cambio.</p>
+                
+                <details>
+                    <summary>Ver Temario</summary>
+                    <ul class="syllabus-list">
+                        <li>Ecuaciones de Primer Orden</li>
+                        <li>Modelado (Crecimiento, Enfriamiento)</li>
+                        <li>Ecuaciones Lineales de Orden Superior</li>
+                        <li>Transformada de Laplace</li>
+                    </ul>
+                </details>
+
+                <a href="#" class="btn-course">Entrar al Curso</a>
+            </div>
+
+            <div class="math-card">
+                <div class="card-icon">🎲</div>
+                <h3>Estadística y Probabilidad</h3>
+                <p><strong>La ciencia de la incertidumbre.</strong> Aprende a tomar decisiones racionales en situaciones de azar y a encontrar la verdad en los datos.</p>
+                
+                <details>
+                    <summary>Ver Temario</summary>
+                    <ul class="syllabus-list">
+                        <li>Análisis de Datos y Gráficos</li>
+                        <li>Probabilidad Condicional</li>
+                        <li>Distribuciones (Normal, Binomial)</li>
+                        <li>Inferencia Estadística</li>
+                    </ul>
+                </details>
+
+                <a href="#" class="btn-course">Entrar al Curso</a>
+            </div>
+
+        </div>
+
+        <div class="footer-math">
+            <p>🎓 Facultad de Ciencias Exactas | Prof. Carlos Martínez</p>
+        </div>
+
+    </div>
+
+
+  <script defer src="/assets/site-shell.js"></script>
+</body>
+</html>

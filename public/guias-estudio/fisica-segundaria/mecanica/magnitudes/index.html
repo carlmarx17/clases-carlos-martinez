@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Magnitudes: Conceptos y Aplicaciones Reales</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: #f8fafc;
+            scroll-behavior: smooth;
+        }
+        .card-shadow {
+            box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+        .card-shadow:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px -5px rgba(0, 0, 0, 0.1);
+        }
+        .gradient-text {
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            background-image: linear-gradient(to right, #2563eb, #7c3aed);
+        }
+        .video-placeholder {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+        }
+        .tab-active {
+            border-bottom: 2px solid #2563eb;
+            color: #2563eb;
+            background-color: white;
+        }
+        .quiz-option {
+            transition: all 0.2s;
+        }
+        .quiz-option:hover {
+            transform: translateX(5px);
+        }
+        .correct-answer {
+            background-color: #d1fae5 !important;
+            border-color: #10b981 !important;
+        }
+        .wrong-answer {
+            background-color: #fee2e2 !important;
+            border-color: #ef4444 !important;
+        }
+    </style>
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/assets/site-shell.css">
+  <meta name="site-route" content="/guias-estudio/fisica-segundaria/mecanica/magnitudes">
+  <meta name="site-category" content="Física">
+  <meta name="site-label" content="Magnitudes">
+</head>
+<body class="text-slate-700">
+
+    <!-- Navbar -->
+    <nav class="bg-white/80 backdrop-blur-md border-b border-slate-200 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <div class="bg-gradient-to-tr from-blue-600 to-violet-600 p-2 rounded-lg text-white">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                    </svg>
+                </div>
+                <span class="font-bold text-xl tracking-tight text-slate-800">Física<span class="text-blue-600">Pro</span></span>
+            </div>
+            <div class="hidden md:flex gap-6 text-sm font-semibold">
+                <a href="#proporcionalidad" class="hover:text-blue-600 transition">Proporcionalidad</a>
+                <a href="#energia" class="hover:text-blue-600 transition">Energía</a>
+                <a href="#vectores" class="hover:text-blue-600 transition">Escalar vs Vector</a>
+                <a href="#video-clase" class="hover:text-blue-600 transition">Video</a>
+                <a href="#ejercicios-resueltos" class="hover:text-blue-600 transition">Ejercicios</a>
+                <a href="#contacto" class="px-4 py-2 bg-blue-600 text-white rounded-full hover:bg-blue-700 transition">Contacto</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-4 py-10">
+
+        <!-- Header -->
+        <header class="text-center mb-16 max-w-3xl mx-auto">
+            <h1 class="text-4xl md:text-6xl font-bold mb-6 text-slate-900 leading-tight">
+                Entendiendo las <br>
+                <span class="gradient-text">Relaciones del Universo</span>
+            </h1>
+            <p class="text-lg text-slate-500 mb-8">
+                Guía completa sobre magnitudes, proporciones y vectores. Explicaciones directas para estudiantes con el <strong>Profesor Carlos Martínez</strong>.
+            </p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="/guias-estudio/fisica-segundaria/mecanica/leyes-de-newton" target="_blank" class="px-6 py-3 bg-blue-600 text-white rounded-xl font-bold hover:bg-blue-700 transition shadow-lg shadow-blue-200 flex items-center gap-2">
+                    <span>Ver Leyes de Newton</span>
+                </a>
+                <a href="#video-clase" class="px-6 py-3 bg-slate-800 text-white rounded-xl font-bold hover:bg-slate-700 transition shadow-lg flex items-center gap-2">
+                    <span>Ir al Video Tutorial</span>
+                </a>
+            </div>
+        </header>
+
+        <!-- Sección de Video -->
+        <section id="video-clase" class="mb-20">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center mb-6">
+                    <h2 class="text-3xl font-bold text-slate-800">Clase en Video: ¡Aprendiendo de forma divertida!</h2>
+                    <p class="text-slate-500 text-sm">Mira esta excelente explicación sobre proporciones directas e inversas.</p>
+                </div>
+                <!-- CONTENEDOR DE VIDEO -->
+                <div class="video-placeholder aspect-video rounded-3xl overflow-hidden shadow-2xl border-8 border-white relative group">
+                    <!-- IFRAME DE VIDEO -->
+                    <iframe class="absolute inset-0 w-full h-full z-10" 
+                            src="https://www.youtube.com/embed/9QjVXWqS8Q4" 
+                            title="Video sobre proporcionalidad directa e inversa" 
+                            frameborder="0" 
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                            allowfullscreen>
+                    </iframe>
+                </div>
+                <div class="text-center mt-4">
+                    <p class="text-sm text-slate-500">Video educativo sobre proporcionalidad directa e inversa - Muy divertido y didáctico</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección 1: Proporcionalidad y Gráficas EXTENDIDA -->
+        <section id="proporcionalidad" class="mb-20">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-slate-800">1. Proporcionalidad Directa e Inversa</h2>
+                <p class="text-slate-500 max-w-2xl mx-auto">La comprensión de las relaciones entre variables es fundamental en física. Estas relaciones determinan cómo interactúan las magnitudes en leyes como Newton, Ohm y los gases.</p>
+            </div>
+            
+            <!-- Explicación de importancia -->
+            <div class="bg-gradient-to-r from-blue-50 to-purple-50 rounded-3xl p-8 mb-12 border border-blue-100">
+                <h3 class="text-2xl font-bold text-slate-800 mb-4">¿Por qué son tan importantes estas relaciones?</h3>
+                <p class="text-slate-600 mb-6">
+                    En física, no basta con saber que dos variables están relacionadas; debemos entender <strong>cómo</strong> se relacionan. 
+                    Las proporcionalidades directas e inversas nos permiten predecir comportamientos, diseñar experimentos y comprender 
+                    fenómenos desde la mecánica hasta la electricidad.
+                </p>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <a href="/guias-estudio/fisica-segundaria/mecanica/leyes-de-newton" 
+                       target="_blank"
+                       class="bg-white p-5 rounded-2xl card-shadow hover:shadow-xl transition-all duration-300">
+                        <div class="text-blue-600 mb-3">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                            </svg>
+                        </div>
+                        <h4 class="font-bold text-slate-800 mb-2">Leyes de Newton</h4>
+                        <p class="text-sm text-slate-500">Fuerza y aceleración: proporción directa. Masa e inercia: relaciones fundamentales.</p>
+                    </a>
+                    
+                    <a href="/guias-estudio/fisica-segundaria/electricidad/ley-de-ohm" 
+                       target="_blank"
+                       class="bg-white p-5 rounded-2xl card-shadow hover:shadow-xl transition-all duration-300">
+                        <div class="text-purple-600 mb-3">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                        </div>
+                        <h4 class="font-bold text-slate-800 mb-2">Ley de Ohm</h4>
+                        <p class="text-sm text-slate-500">Voltaje y corriente: proporción directa cuando la resistencia es constante.</p>
+                    </a>
+                    
+                    <a href="/guias-estudio/fisica-segundaria/mecanica/trabajo-y-energia" 
+                       target="_blank"
+                       class="bg-white p-5 rounded-2xl card-shadow hover:shadow-xl transition-all duration-300">
+                        <div class="text-green-600 mb-3">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                            </svg>
+                        </div>
+                        <h4 class="font-bold text-slate-800 mb-2">Trabajo y Energía</h4>
+                        <p class="text-sm text-slate-500">Energía cinética proporcional al cuadrado de la velocidad. Relaciones cuadráticas.</p>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="grid lg:grid-cols-2 gap-10">
+                
+                <!-- Directa -->
+                <div class="bg-white p-8 rounded-3xl card-shadow border border-slate-100 relative overflow-hidden group">
+                    <div class="absolute top-4 right-4 bg-blue-100 text-blue-800 text-xs font-bold px-3 py-1 rounded-full">
+                        Cociente Constante
+                    </div>
+                    <h3 class="text-2xl font-bold text-slate-800 mb-2">Magnitudes Directamente Proporcionales</h3>
+                    <p class="text-slate-500 text-sm mb-6">Si una variable aumenta, la otra aumenta en la misma proporción.</p>
+                    
+                    <div class="flex flex-col md:flex-row gap-6 items-center">
+                        <div class="w-full md:w-1/2">
+                            <svg viewBox="0 0 200 150" class="w-full bg-slate-50 rounded-lg p-2 border border-slate-100">
+                                <line x1="20" y1="130" x2="180" y2="130" stroke="#cbd5e1" stroke-width="2" />
+                                <line x1="20" y1="130" x2="20" y2="20" stroke="#cbd5e1" stroke-width="2" />
+                                <line x1="20" y1="130" x2="160" y2="30" stroke="#2563eb" stroke-width="3" />
+                                <circle cx="60" cy="105" r="4" fill="#2563eb" />
+                                <circle cx="90" cy="80" r="4" fill="#2563eb" />
+                                <circle cx="120" cy="55" r="4" fill="#2563eb" />
+                            </svg>
+                        </div>
+                        <div class="w-full md:w-1/2 space-y-3">
+                            <div class="p-3 bg-blue-50 rounded-lg border-l-4 border-blue-500">
+                                <h4 class="font-bold text-blue-900 text-sm">Relación Matemática</h4>
+                                <p class="text-sm text-slate-600">\( \frac{y}{x} = k \) ó \( y = kx \)</p>
+                            </div>
+                            <div class="p-3 bg-blue-50/50 rounded-lg">
+                                <h4 class="font-bold text-blue-800 text-xs mb-1">Ejemplo: Ley de Ohm</h4>
+                                <p class="text-xs text-slate-600">\( V = I \cdot R \)</p>
+                                <p class="text-xs text-slate-500 mt-1">Si la resistencia es constante, a más voltaje hay más corriente.</p>
+                            </div>
+                            <div class="p-3 bg-blue-50/50 rounded-lg">
+                                <h4 class="font-bold text-blue-800 text-xs mb-1">Ejemplo: 2da Ley de Newton</h4>
+                                <p class="text-xs text-slate-600">\( F = m \cdot a \)</p>
+                                <p class="text-xs text-slate-500 mt-1">Para una masa fija, más fuerza produce más aceleración.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-6 pt-6 border-t border-slate-100">
+                        <a href="/guias-estudio/fisica-segundaria/electricidad/ley-de-ohm" 
+                           target="_blank"
+                           class="inline-flex items-center text-sm font-bold text-blue-600 hover:text-blue-800">
+                            Ver más sobre Ley de Ohm →
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Inversa CORREGIDA -->
+                <div class="bg-white p-8 rounded-3xl card-shadow border border-slate-100 relative overflow-hidden group">
+                    <div class="absolute top-4 right-4 bg-orange-100 text-orange-800 text-xs font-bold px-3 py-1 rounded-full">
+                        Producto Constante
+                    </div>
+                    <h3 class="text-2xl font-bold text-slate-800 mb-2">Magnitudes Inversamente Proporcionales</h3>
+                    <p class="text-slate-500 text-sm mb-6">Si una variable aumenta, la otra disminuye (el producto se mantiene constante).</p>
+                    
+                    <div class="flex flex-col md:flex-row gap-6 items-center">
+                        <div class="w-full md:w-1/2">
+                            <svg viewBox="0 0 200 150" class="w-full bg-slate-50 rounded-lg p-2 border border-slate-100">
+                                <!-- Ejes -->
+                                <line x1="20" y1="130" x2="180" y2="130" stroke="#cbd5e1" stroke-width="2" />
+                                <line x1="20" y1="130" x2="20" y2="20" stroke="#cbd5e1" stroke-width="2" />
+                                
+                                <!-- Curva de proporcionalidad inversa (hipérbola) -->
+                                <path d="M 40 40 C 60 60, 80 80, 100 100" fill="none" stroke="#f97316" stroke-width="3" />
+                                <path d="M 100 100 C 120 120, 140 125, 160 128" fill="none" stroke="#f97316" stroke-width="3" />
+                                
+                                <!-- Puntos que sí corresponden a una relación inversa (y = 12000/x aproximadamente) -->
+                                <circle cx="40" cy="40" r="4" fill="#f97316" />
+                                <circle cx="60" cy="60" r="4" fill="#f97316" />
+                                <circle cx="80" cy="80" r="4" fill="#f97316" />
+                                <circle cx="100" cy="100" r="4" fill="#f97316" />
+                                <circle cx="120" cy="115" r="4" fill="#f97316" />
+                                <circle cx="140" cy="123" r="4" fill="#f97316" />
+                                <circle cx="160" cy="128" r="4" fill="#f97316" />
+                            </svg>
+                        </div>
+                        <div class="w-full md:w-1/2 space-y-3">
+                            <div class="p-3 bg-orange-50 rounded-lg border-l-4 border-orange-500">
+                                <h4 class="font-bold text-orange-900 text-sm">Relación Matemática</h4>
+                                <p class="text-sm text-slate-600">\( y \cdot x = k \) ó \( y = \frac{k}{x} \)</p>
+                            </div>
+                            <div class="p-3 bg-orange-50/50 rounded-lg">
+                                <h4 class="font-bold text-orange-800 text-xs mb-1">Ejemplo: Ley de Boyle (Gases)</h4>
+                                <p class="text-xs text-slate-600">\( P \cdot V = k \)</p>
+                                <p class="text-xs text-slate-500 mt-1">A menos volumen, mayor presión (temperatura constante).</p>
+                            </div>
+                            <div class="p-3 bg-orange-50/50 rounded-lg">
+                                <h4 class="font-bold text-orange-800 text-xs mb-1">Ejemplo: Ley de Gravitación</h4>
+                                <p class="text-xs text-slate-600">\( F = G \frac{m_1 m_2}{r^2} \)</p>
+                                <p class="text-xs text-slate-500 mt-1">La fuerza es inversamente proporcional al cuadrado de la distancia.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-6 pt-6 border-t border-slate-100">
+                        <a href="/guias-estudio/fisica-segundaria/mecanica/leyes-de-newton" 
+                           target="_blank"
+                           class="inline-flex items-center text-sm font-bold text-orange-600 hover:text-orange-800">
+                            Ver más sobre Leyes de Newton →
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Energía -->
+        <section id="energia" class="mb-20">
+            <div class="bg-slate-900 rounded-[2.5rem] p-8 md:p-12 text-white relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-96 h-96 bg-purple-600/30 rounded-full blur-3xl -mr-20 -mt-20"></div>
+                <div class="absolute bottom-0 left-0 w-96 h-96 bg-blue-600/30 rounded-full blur-3xl -ml-20 -mb-20"></div>
+                <div class="relative z-10 flex flex-col md:flex-row gap-12 items-center">
+                    <div class="md:w-2/5">
+                        <h2 class="text-3xl font-bold mb-4">La Importancia del Cuadrado</h2>
+                        <p class="text-slate-300 mb-6">
+                            ¿Por qué un accidente a <strong>100km/h</strong> es mucho más mortal que a <strong>50km/h</strong>? 
+                            <br><br>
+                            Porque la energía cinética no aumenta linealmente con la velocidad. Aumenta con el <strong>CUADRADO</strong> de la velocidad.
+                            <br><br>
+                            Esto explica por qué:
+                            <ul class="mt-4 space-y-2">
+                                <li class="flex items-start">
+                                    <div class="w-2 h-2 bg-yellow-400 rounded-full mt-2 mr-3"></div>
+                                    <span>Un camión (doble de masa) tiene el doble de energía</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <div class="w-2 h-2 bg-red-400 rounded-full mt-2 mr-3"></div>
+                                    <span>Un carro al doble de velocidad tiene CUATRO VECES más energía</span>
+                                </li>
+                            </ul>
+                        </p>
+                        <div class="p-4 bg-slate-800/50 rounded-xl border border-slate-700 text-center mt-6">
+                            <p class="text-2xl md:text-3xl font-mono font-bold text-yellow-400">\( E_c = \frac{1}{2}mv^2 \)</p>
+                            <p class="text-sm text-slate-400 mt-2">La energía depende del cuadrado de la velocidad</p>
+                        </div>
+                    </div>
+                    <div class="md:w-3/5 w-full space-y-8">
+                        <div class="bg-slate-800/50 p-6 rounded-2xl border border-slate-700">
+                            <h4 class="font-bold mb-4 text-blue-400 flex items-center">
+                                <div class="w-3 h-3 bg-blue-500 rounded-full mr-3"></div>
+                                Situación 1: Doble de Masa (Un camión vs un carro)
+                            </h4>
+                            <p class="text-sm text-slate-400 mb-2">Si el vehículo pesa el doble, el impacto tiene aproximadamente el <strong>doble</strong> de energía.</p>
+                            <div class="space-y-3">
+                                <div class="flex justify-between text-xs">
+                                    <span>Carro: masa = m</span>
+                                    <span class="text-blue-400">Energía = \( \frac{1}{2}mv^2 \)</span>
+                                </div>
+                                <div class="h-3 bg-slate-700 rounded-full overflow-hidden">
+                                    <div class="h-full bg-blue-500 w-1/2"></div>
+                                </div>
+                                <div class="flex justify-between text-xs">
+                                    <span>Camion: masa = 2m</span>
+                                    <span class="text-blue-400">Energía = \( \frac{1}{2}(2m)v^2 = mv^2 \)</span>
+                                </div>
+                                <div class="h-3 bg-slate-700 rounded-full overflow-hidden">
+                                    <div class="h-full bg-blue-600 w-full"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-slate-800/50 p-6 rounded-2xl border border-red-900/50">
+                            <h4 class="font-bold mb-4 text-red-400 flex items-center">
+                                <div class="w-3 h-3 bg-red-500 rounded-full mr-3"></div>
+                                Situación 2: Doble de Velocidad (¡CUIDADO!)
+                            </h4>
+                            <p class="text-sm text-slate-400 mb-2">Si vas al doble de velocidad (\(2^2=4\)), el impacto es <strong>4 VECES</strong> más fuerte.</p>
+                            <div class="space-y-3">
+                                <div class="flex justify-between text-xs">
+                                    <span>Velocidad normal: v</span>
+                                    <span class="text-red-400">Energía = \( \frac{1}{2}mv^2 \)</span>
+                                </div>
+                                <div class="h-3 bg-slate-700 rounded-full overflow-hidden">
+                                    <div class="h-full bg-red-500 w-1/4"></div>
+                                </div>
+                                <div class="flex justify-between text-xs">
+                                    <span>Doble velocidad: 2v</span>
+                                    <span class="text-red-400">Energía = \( \frac{1}{2}m(2v)^2 = 2mv^2 \)</span>
+                                </div>
+                                <div class="h-3 bg-slate-700 rounded-full overflow-hidden">
+                                    <div class="h-full bg-red-600 w-full animate-pulse"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="text-center mt-6">
+                            <a href="/guias-estudio/fisica-segundaria/mecanica/trabajo-y-energia" 
+                               target="_blank"
+                               class="inline-flex items-center px-5 py-3 bg-gradient-to-r from-yellow-600 to-orange-600 text-white rounded-xl font-bold hover:opacity-90 transition">
+                                <span>Profundizar en Trabajo y Energía</span>
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 ml-2" viewBox="0 0 20 20" fill="currentColor">
+                                    <path fill-rule="evenodd" d="M12.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-2.293-2.293a1 1 0 010-1.414z" clip-rule="evenodd" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Escalares y Vectoriales (EXTENDIDO) -->
+        <section id="vectores" class="mb-20">
+            <div class="text-center mb-10">
+                <h2 class="text-3xl font-bold mb-2 text-slate-800">2. Magnitudes Escalares vs Vectoriales</h2>
+                <p class="text-slate-500 max-w-2xl mx-auto">Comprendiendo la diferencia fundamental entre cantidades que solo tienen magnitud y aquellas que también tienen dirección.</p>
+                <div class="mt-4">
+                    <a href="/guias-estudio/fisica-segundaria/mecanica/vectores" 
+                       target="_blank"
+                       class="inline-flex items-center text-sm font-bold text-blue-600 hover:text-blue-800">
+                        Ver guía completa sobre Vectores →
+                    </a>
+                </div>
+            </div>
+
+            <!-- Explicación Intuitiva -->
+            <div class="grid md:grid-cols-2 gap-8 mb-16">
+                <div class="bg-white p-8 rounded-3xl card-shadow border-t-8 border-purple-500">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="p-3 bg-purple-100 rounded-2xl text-purple-600 text-xl">🌡️</div>
+                        <h3 class="text-2xl font-bold text-slate-800">Magnitud Escalar: "El Reloj"</h3>
+                    </div>
+                    <p class="text-slate-600 leading-relaxed mb-6 italic border-l-4 border-purple-200 pl-4">
+                        "¿Qué hora es? Son las 3:00 PM."
+                    </p>
+                    <p class="text-sm text-slate-500 mb-4">
+                        Tú no dices "Son las 3:00 PM hacia la derecha". No tiene sentido. Las magnitudes escalares <strong>solo necesitan un número</strong> para estar completas. Si el dato te basta con el número, es escalar.
+                    </p>
+                    <div class="grid grid-cols-2 gap-4 mb-6">
+                        <div class="bg-purple-50 p-3 rounded-xl text-center border border-purple-100">
+                            <span class="block font-bold text-purple-800">Masa</span>
+                            <span class="text-xs text-slate-500">70 kg</span>
+                        </div>
+                        <div class="bg-purple-50 p-3 rounded-xl text-center border border-purple-100">
+                            <span class="block font-bold text-purple-800">Temperatura</span>
+                            <span class="text-xs text-slate-500">37°C</span>
+                        </div>
+                        <div class="bg-purple-50 p-3 rounded-xl text-center border border-purple-100">
+                            <span class="block font-bold text-purple-800">Tiempo</span>
+                            <span class="text-xs text-slate-500">10 segundos</span>
+                        </div>
+                        <div class="bg-purple-50 p-3 rounded-xl text-center border border-purple-100">
+                            <span class="block font-bold text-purple-800">Energía</span>
+                            <span class="text-xs text-slate-500">500 J</span>
+                        </div>
+                    </div>
+                    <div class="p-3 bg-purple-50/50 rounded-lg border border-purple-100">
+                        <p class="text-xs text-slate-600"><strong>Regla práctica:</strong> Si puedes responder solo con un número y una unidad, es escalar.</p>
+                    </div>
+                </div>
+
+                <div class="bg-white p-8 rounded-3xl card-shadow border-t-8 border-teal-500">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="p-3 bg-teal-100 rounded-2xl text-teal-600 text-xl">🧭</div>
+                        <h3 class="text-2xl font-bold text-slate-800">Magnitud Vectorial: "El GPS"</h3>
+                    </div>
+                    <p class="text-slate-600 leading-relaxed mb-6 italic border-l-4 border-teal-200 pl-4">
+                        "Camina 100 metros." ... "¿Hacia dónde?"
+                    </p>
+                    <p class="text-sm text-slate-500 mb-4">
+                        Si te dan el número (100m) pero quedas con la duda de <strong>"¿hacia dónde?"</strong>, entonces es una magnitud vectorial. Necesitas una flecha (Dirección y Sentido) para que la información sea útil.
+                    </p>
+                    <div class="grid grid-cols-2 gap-4 mb-6">
+                        <div class="bg-teal-50 p-3 rounded-xl text-center border border-teal-100">
+                            <span class="block font-bold text-teal-800">Velocidad</span>
+                            <span class="text-xs text-slate-500">80 km/h al Norte</span>
+                        </div>
+                        <div class="bg-teal-50 p-3 rounded-xl text-center border border-teal-100">
+                            <span class="block font-bold text-teal-800">Fuerza</span>
+                            <span class="text-xs text-slate-500">10 N hacia abajo</span>
+                        </div>
+                        <div class="bg-teal-50 p-3 rounded-xl text-center border border-teal-100">
+                            <span class="block font-bold text-teal-800">Aceleración</span>
+                            <span class="text-xs text-slate-500">9.8 m/s² hacia abajo</span>
+                        </div>
+                        <div class="bg-teal-50 p-3 rounded-xl text-center border border-teal-100">
+                            <span class="block font-bold text-teal-800">Desplazamiento</span>
+                            <span class="text-xs text-slate-500">5 km Este</span>
+                        </div>
+                    </div>
+                    <div class="p-3 bg-teal-50/50 rounded-lg border border-teal-100">
+                        <p class="text-xs text-slate-600"><strong>Regla práctica:</strong> Si necesitas especificar dirección además de magnitud, es vectorial.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Representación Visual de un Vector -->
+            <div class="max-w-4xl mx-auto bg-white rounded-3xl p-8 card-shadow border border-slate-100 mb-12">
+                <h3 class="text-xl font-bold mb-6 text-center text-slate-800">Componentes de un Vector</h3>
+                <div class="flex flex-col md:flex-row items-center justify-between gap-8">
+                    <div class="md:w-1/2">
+                        <svg viewBox="0 0 250 200" class="w-full">
+                            <!-- Ejes -->
+                            <line x1="50" y1="150" x2="200" y2="150" stroke="#cbd5e1" stroke-width="2" />
+                            <line x1="50" y1="150" x2="50" y2="50" stroke="#cbd5e1" stroke-width="2" />
+                            
+                            <!-- Vector -->
+                            <line x1="50" y1="150" x2="180" y2="70" stroke="#3b82f6" stroke-width="4" marker-end="url(#arrowhead)" />
+                            
+                            <!-- Componentes -->
+                            <line x1="50" y1="150" x2="180" y2="150" stroke="#10b981" stroke-width="2" stroke-dasharray="5,5" />
+                            <line x1="180" y1="150" x2="180" y2="70" stroke="#8b5cf6" stroke-width="2" stroke-dasharray="5,5" />
+                            
+                            <!-- Puntos -->
+                            <circle cx="50" cy="150" r="4" fill="#3b82f6" />
+                            <circle cx="180" cy="70" r="4" fill="#3b82f6" />
+                            <circle cx="180" cy="150" r="3" fill="#10b981" />
+                            
+                            <!-- Etiquetas -->
+                            <text x="115" y="165" fill="#10b981" font-size="14" font-weight="bold">Componente X</text>
+                            <text x="190" y="110" fill="#8b5cf6" font-size="14" font-weight="bold">Componente Y</text>
+                            <text x="90" y="100" fill="#3b82f6" font-size="16" font-weight="bold">Vector Resultante</text>
+                            
+                            <defs>
+                                <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+                                    <polygon points="0 0, 10 3.5, 0 7" fill="#3b82f6" />
+                                </marker>
+                            </defs>
+                        </svg>
+                    </div>
+                    <div class="md:w-1/2 space-y-4">
+                        <h4 class="font-bold text-slate-800 text-lg">Un vector tiene:</h4>
+                        <div class="space-y-3">
+                            <div class="flex items-start">
+                                <div class="w-6 h-6 bg-blue-100 rounded-full flex items-center justify-center mr-3 mt-1">
+                                    <span class="text-blue-600 font-bold text-sm">1</span>
+                                </div>
+                                <div>
+                                    <h5 class="font-bold text-slate-700">Módulo o Magnitud</h5>
+                                    <p class="text-sm text-slate-500">Cuánto mide (ej: 100 N)</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="w-6 h-6 bg-green-100 rounded-full flex items-center justify-center mr-3 mt-1">
+                                    <span class="text-green-600 font-bold text-sm">2</span>
+                                </div>
+                                <div>
+                                    <h5 class="font-bold text-slate-700">Dirección</h5>
+                                    <p class="text-sm text-slate-500">Línea sobre la que actúa (ej: horizontal)</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="w-6 h-6 bg-purple-100 rounded-full flex items-center justify-center mr-3 mt-1">
+                                    <span class="text-purple-600 font-bold text-sm">3</span>
+                                </div>
+                                <div>
+                                    <h5 class="font-bold text-slate-700">Sentido</h5>
+                                    <p class="text-sm text-slate-500">Hacia dónde va (ej: hacia la derecha)</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-4 bg-slate-50 rounded-xl">
+                            <p class="text-sm text-slate-600">
+                                <strong>Notación:</strong> \( \vec{F} = 100\text{ N} \) (horizontal, hacia la derecha)
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tabla de Situaciones de la Vida Real -->
+            <div class="max-w-4xl mx-auto bg-white rounded-3xl p-8 card-shadow border border-slate-100 mb-12">
+                <h3 class="text-xl font-bold mb-6 text-center">Cuadro Comparativo de Situaciones</h3>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm text-left">
+                        <thead class="bg-slate-50 text-slate-500 uppercase text-xs">
+                            <tr>
+                                <th class="px-4 py-3 font-bold rounded-l-lg">Situación Real</th>
+                                <th class="px-4 py-3 font-bold">Tipo de Magnitud</th>
+                                <th class="px-4 py-3 font-bold rounded-r-lg">¿Por qué?</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100">
+                            <tr>
+                                <td class="px-4 py-4 font-medium">Llenar el tanque con 5 galones</td>
+                                <td class="px-4 py-4">
+                                    <span class="px-3 py-1 bg-purple-100 text-purple-800 rounded-full text-xs font-bold">Escalar (Volumen)</span>
+                                </td>
+                                <td class="px-4 py-4 text-slate-500">La gasolina no "apunta" a ningún lado.</td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-4 font-medium">Empujar un carro varado</td>
+                                <td class="px-4 py-4">
+                                    <span class="px-3 py-1 bg-teal-100 text-teal-800 rounded-full text-xs font-bold">Vectorial (Fuerza)</span>
+                                </td>
+                                <td class="px-4 py-4 text-slate-500">Si empujas de lado no avanza. La dirección importa.</td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-4 font-medium">Fiebre de 39°C</td>
+                                <td class="px-4 py-4">
+                                    <span class="px-3 py-1 bg-purple-100 text-purple-800 rounded-full text-xs font-bold">Escalar (Temperatura)</span>
+                                </td>
+                                <td class="px-4 py-4 text-slate-500">Solo es un nivel de calor, no tiene dirección.</td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-4 font-medium">Un avión viajando a Miami</td>
+                                <td class="px-4 py-4">
+                                    <span class="px-3 py-1 bg-teal-100 text-teal-800 rounded-full text-xs font-bold">Vectorial (Velocidad)</span>
+                                </td>
+                                <td class="px-4 py-4 text-slate-500">Tiene que seguir un rumbo exacto para no perderse.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Mini Quiz de Vectores mejorado -->
+            <div class="max-w-3xl mx-auto bg-gradient-to-r from-blue-50 to-purple-50 rounded-3xl p-8 border border-blue-100" id="quiz-vectores">
+                <h3 class="text-xl font-bold text-center mb-6 text-slate-800">🎯 Prueba tu Intuición: Selección Múltiple</h3>
+                <p class="text-center text-slate-600 text-sm mb-8">Elige la opción correcta para cada situación:</p>
+                
+                <div class="grid gap-6">
+                    <!-- Pregunta 1 -->
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 quiz-card">
+                        <div class="flex items-start mb-4">
+                            <div class="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center mr-4">
+                                <span class="text-blue-600 font-bold">1</span>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-800">La edad de una persona es:</h4>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 ml-12">
+                            <button onclick="checkQuizAnswer(this, 'escalar', 'p1')" 
+                                    class="quiz-option p-3 text-left rounded-lg border border-slate-200 hover:border-blue-300 hover:bg-blue-50 transition">
+                                <span class="font-medium">Escalar</span>
+                                <p class="text-xs text-slate-500 mt-1">Porque solo necesitas un número (años)</p>
+                            </button>
+                            <button onclick="checkQuizAnswer(this, 'vectorial', 'p1')" 
+                                    class="quiz-option p-3 text-left rounded-lg border border-slate-200 hover:border-teal-300 hover:bg-teal-50 transition">
+                                <span class="font-medium">Vectorial</span>
+                                <p class="text-xs text-slate-500 mt-1">Porque la edad tiene dirección en el tiempo</p>
+                            </button>
+                        </div>
+                        <div id="feedback-p1" class="mt-4 ml-12 hidden">
+                            <div class="p-3 bg-green-50 rounded-lg border border-green-200">
+                                <p class="text-sm text-green-700 font-bold">¡Correcto! La edad es escalar porque solo necesitas el número de años.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Pregunta 2 -->
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 quiz-card">
+                        <div class="flex items-start mb-4">
+                            <div class="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center mr-4">
+                                <span class="text-blue-600 font-bold">2</span>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-800">Patear un balón al arco implica:</h4>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 ml-12">
+                            <button onclick="checkQuizAnswer(this, 'escalar', 'p2')" 
+                                    class="quiz-option p-3 text-left rounded-lg border border-slate-200 hover:border-blue-300 hover:bg-blue-50 transition">
+                                <span class="font-medium">Solo fuerza escalar</span>
+                                <p class="text-xs text-slate-500 mt-1">Porque solo importa qué tan fuerte pateas</p>
+                            </button>
+                            <button onclick="checkQuizAnswer(this, 'vectorial', 'p2')" 
+                                    class="quiz-option p-3 text-left rounded-lg border border-slate-200 hover:border-teal-300 hover:bg-teal-50 transition">
+                                <span class="font-medium">Fuerza vectorial</span>
+                                <p class="text-xs text-slate-500 mt-1">Porque importa la dirección hacia el arco</p>
+                            </button>
+                        </div>
+                        <div id="feedback-p2" class="mt-4 ml-12 hidden">
+                            <div class="p-3 bg-green-50 rounded-lg border border-green-200">
+                                <p class="text-sm text-green-700 font-bold">¡Exacto! La fuerza es vectorial: importa dirección y sentido hacia el arco.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Pregunta 3 -->
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 quiz-card">
+                        <div class="flex items-start mb-4">
+                            <div class="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center mr-4">
+                                <span class="text-blue-600 font-bold">3</span>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-800">La distancia entre dos ciudades es:</h4>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 ml-12">
+                            <button onclick="checkQuizAnswer(this, 'escalar', 'p3')" 
+                                    class="quiz-option p-3 text-left rounded-lg border border-slate-200 hover:border-blue-300 hover:bg-blue-50 transition">
+                                <span class="font-medium">Escalar (distancia)</span>
+                                <p class="text-xs text-slate-500 mt-1">"300 km" es suficiente información</p>
+                            </button>
+                            <button onclick="checkQuizAnswer(this, 'vectorial', 'p3')" 
+                                    class="quiz-option p-3 text-left rounded-lg border border-slate-200 hover:border-teal-300 hover:bg-teal-50 transition">
+                                <span class="font-medium">Vectorial (desplazamiento)</span>
+                                <p class="text-xs text-slate-500 mt-1">Necesitas saber la dirección también</p>
+                            </button>
+                        </div>
+                        <div id="feedback-p3" class="mt-4 ml-12 hidden">
+                            <div class="p-3 bg-green-50 rounded-lg border border-green-200">
+                                <p class="text-sm text-green-700 font-bold">¡Perfecto! La distancia es escalar; el desplazamiento es vectorial.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-8">
+                    <button onclick="resetQuiz()" 
+                            class="px-5 py-2 bg-slate-200 text-slate-700 rounded-lg font-bold hover:bg-slate-300 transition">
+                        Reiniciar Quiz
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ejercicios Resueltos -->
+        <section id="ejercicios-resueltos" class="mb-20">
+            <h2 class="text-3xl font-bold mb-8 text-center text-slate-800">3. Ejercicios Resueltos y de Selección Múltiple</h2>
+            
+            <!-- Tabs para ejercicios resueltos -->
+            <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm mb-12">
+                <!-- Tab Headers -->
+                <div class="flex border-b border-slate-200 bg-slate-50 overflow-x-auto">
+                    <button onclick="switchTab('ex1')" id="tab-ex1" class="flex-1 py-4 px-4 text-sm font-bold whitespace-nowrap tab-active">Ley de Ohm</button>
+                    <button onclick="switchTab('ex2')" id="tab-ex2" class="flex-1 py-4 px-4 text-sm font-bold whitespace-nowrap text-slate-500">Ley de Gases</button>
+                    <button onclick="switchTab('ex3')" id="tab-ex3" class="flex-1 py-4 px-4 text-sm font-bold whitespace-nowrap text-slate-500">2da Ley de Newton</button>
+                </div>
+
+                <!-- Contenido Tabs -->
+                <div id="content-ex1" class="p-8">
+                    <h3 class="text-xl font-bold mb-4">Problema: Voltaje y Corriente</h3>
+                    <p class="text-slate-600 mb-6">Si aplicamos <strong>24V</strong> a un circuito y la corriente es de <strong>3A</strong>, ¿cuál es la resistencia? (Recuerda: Son directamente proporcionales).</p>
+                    <div class="grid md:grid-cols-3 gap-4">
+                        <div class="bg-blue-50 p-4 rounded-xl">
+                            <span class="text-xs font-bold text-blue-500 uppercase">Datos</span>
+                            <p class="text-sm">V = 24V, I = 3A</p>
+                        </div>
+                        <div class="bg-blue-50 p-4 rounded-xl">
+                            <span class="text-xs font-bold text-blue-500 uppercase">Fórmula</span>
+                            <p class="text-sm font-bold">\( R = \frac{V}{I} \)</p>
+                        </div>
+                        <div class="bg-blue-100 p-4 rounded-xl border border-blue-200 font-bold">
+                            <span class="text-xs font-bold text-blue-600 uppercase">Respuesta</span>
+                            <p class="text-xl">\( 8 \Omega \)</p>
+                        </div>
+                    </div>
+                    <div class="mt-6 p-4 bg-slate-50 rounded-lg">
+                        <h4 class="font-bold text-slate-700 mb-2">Explicación:</h4>
+                        <p class="text-sm text-slate-600">
+                            Usamos la ley de Ohm: \( V = I \cdot R \). Despejamos \( R = \frac{V}{I} = \frac{24}{3} = 8\Omega \).
+                            Como voltaje y corriente son directamente proporcionales (cuando R es constante), si duplicamos el voltaje, la corriente también se duplica.
+                        </p>
+                    </div>
+                </div>
+
+                <div id="content-ex2" class="p-8 hidden">
+                    <h3 class="text-xl font-bold mb-4">Relación Inversa en Gases (Ley de Boyle)</h3>
+                    <p class="text-slate-600 mb-6">Un gas a <strong>2 atm</strong> ocupa <strong>10L</strong>. Si lo comprimimos a <strong>5L</strong>, ¿cuánta presión tendrá? (Temperatura constante).</p>
+                    <div class="grid md:grid-cols-3 gap-4">
+                        <div class="bg-orange-50 p-4 rounded-xl">
+                            <span class="text-xs font-bold text-orange-500 uppercase">Datos</span>
+                            <p class="text-sm">P₁ = 2 atm, V₁ = 10L, V₂ = 5L</p>
+                        </div>
+                        <div class="bg-orange-50 p-4 rounded-xl">
+                            <span class="text-xs font-bold text-orange-500 uppercase">Fórmula</span>
+                            <p class="text-sm font-bold">\( P_1 V_1 = P_2 V_2 \)</p>
+                        </div>
+                        <div class="bg-orange-100 p-4 rounded-xl border border-orange-200 font-bold">
+                            <span class="text-xs font-bold text-orange-600 uppercase">Respuesta</span>
+                            <p class="text-xl">\( 4 \text{ atm} \)</p>
+                        </div>
+                    </div>
+                    <div class="mt-6 p-4 bg-slate-50 rounded-lg">
+                        <h4 class="font-bold text-slate-700 mb-2">Explicación:</h4>
+                        <p class="text-sm text-slate-600">
+                            Aplicamos la ley de Boyle: \( P_1 V_1 = P_2 V_2 \). Despejamos \( P_2 = \frac{P_1 V_1}{V_2} = \frac{2 \times 10}{5} = 4 \text{ atm} \).
+                            La presión y el volumen son inversamente proporcionales: al reducir el volumen a la mitad, la presión se duplica.
+                        </p>
+                    </div>
+                </div>
+
+                <div id="content-ex3" class="p-8 hidden">
+                    <h3 class="text-xl font-bold mb-4">Cálculo de Fuerza (2da Ley de Newton)</h3>
+                    <p class="text-slate-600 mb-6">¿Qué fuerza se requiere para mover <strong>50kg</strong> con una aceleración de <strong>2 m/s²</strong>?</p>
+                    <div class="grid md:grid-cols-3 gap-4">
+                        <div class="bg-purple-50 p-4 rounded-xl">
+                            <span class="text-xs font-bold text-purple-500 uppercase">Datos</span>
+                            <p class="text-sm">m = 50kg, a = 2 m/s²</p>
+                        </div>
+                        <div class="bg-purple-50 p-4 rounded-xl">
+                            <span class="text-xs font-bold text-purple-500 uppercase">Fórmula</span>
+                            <p class="text-sm font-bold">\( F = m \cdot a \)</p>
+                        </div>
+                        <div class="bg-purple-100 p-4 rounded-xl border border-purple-200 font-bold">
+                            <span class="text-xs font-bold text-purple-600 uppercase">Respuesta</span>
+                            <p class="text-xl">\( 100 \text{ N} \)</p>
+                        </div>
+                    </div>
+                    <div class="mt-6 p-4 bg-slate-50 rounded-lg">
+                        <h4 class="font-bold text-slate-700 mb-2">Explicación:</h4>
+                        <p class="text-sm text-slate-600">
+                            Aplicamos la segunda ley de Newton: \( F = m \cdot a = 50 \times 2 = 100 \text{ N} \).
+                            La fuerza y la aceleración son directamente proporcionales cuando la masa es constante.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ejercicios de Selección Múltiple -->
+            <div class="max-w-4xl mx-auto">
+                <h3 class="text-2xl font-bold mb-6 text-center text-slate-800">Ejercicios de Selección Múltiple</h3>
+                <div class="grid md:grid-cols-2 gap-6 mb-8">
+                    <!-- Pregunta 1 -->
+                    <div class="bg-white p-6 rounded-2xl card-shadow border border-slate-200">
+                        <div class="flex items-start mb-4">
+                            <div class="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center mr-4">
+                                <span class="text-blue-600 font-bold">A</span>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-800">Según la Ley de Ohm, si duplicamos el voltaje en un circuito y la resistencia se mantiene constante, la corriente:</h4>
+                            </div>
+                        </div>
+                        <div class="space-y-3 ml-12">
+                            <label class="flex items-center p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer">
+                                <input type="radio" name="mcq1" class="mr-3" value="correct">
+                                <span>Se duplica</span>
+                            </label>
+                            <label class="flex items-center p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer">
+                                <input type="radio" name="mcq1" class="mr-3" value="wrong">
+                                <span>Se reduce a la mitad</span>
+                            </label>
+                            <label class="flex items-center p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer">
+                                <input type="radio" name="mcq1" class="mr-3" value="wrong">
+                                <span>Permanece igual</span>
+                            </label>
+                        </div>
+                        <div class="mt-4 ml-12 hidden" id="answer1">
+                            <div class="p-3 bg-green-50 rounded-lg border border-green-200">
+                                <p class="text-sm text-green-700 font-bold">Respuesta correcta: Se duplica (relación directa V = I·R)</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Pregunta 2 -->
+                    <div class="bg-white p-6 rounded-2xl card-shadow border border-slate-200">
+                        <div class="flex items-start mb-4">
+                            <div class="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center mr-4">
+                                <span class="text-blue-600 font-bold">B</span>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-800">En la Ley de Boyle (gases ideales), si el volumen se reduce a la mitad, la presión:</h4>
+                            </div>
+                        </div>
+                        <div class="space-y-3 ml-12">
+                            <label class="flex items-center p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer">
+                                <input type="radio" name="mcq2" class="mr-3" value="wrong">
+                                <span>Se reduce a la mitad</span>
+                            </label>
+                            <label class="flex items-center p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer">
+                                <input type="radio" name="mcq2" class="mr-3" value="correct">
+                                <span>Se duplica</span>
+                            </label>
+                            <label class="flex items-center p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer">
+                                <input type="radio" name="mcq2" class="mr-3" value="wrong">
+                                <span>Permanece igual</span>
+                            </label>
+                        </div>
+                        <div class="mt-4 ml-12 hidden" id="answer2">
+                            <div class="p-3 bg-green-50 rounded-lg border border-green-200">
+                                <p class="text-sm text-green-700 font-bold">Respuesta correcta: Se duplica (relación inversa P·V = constante)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="text-center">
+                    <button onclick="checkMCQAnswers()" 
+                            class="px-6 py-3 bg-blue-600 text-white rounded-xl font-bold hover:bg-blue-700 transition shadow-lg">
+                        Verificar Respuestas
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contacto" class="mb-12">
+            <div class="bg-white rounded-3xl p-8 md:p-12 shadow-xl border border-slate-100 text-center max-w-3xl mx-auto relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500"></div>
+                <h2 class="text-3xl font-bold mb-2 text-slate-800">Contacto con el Profesor</h2>
+                <p class="text-slate-500 mb-8 font-medium">Profesor Carlos Martínez - Resolución de dudas y asesorías.</p>
+                
+                <div class="flex flex-col md:flex-row justify-center gap-6">
+                    <!-- Whatsapp -->
+                    <a href="https://wa.me/573103106954" target="_blank" class="group flex items-center justify-center gap-4 p-5 rounded-2xl bg-green-50 border border-green-100 hover:bg-green-100 transition duration-300 w-full">
+                        <div class="bg-green-500 text-white p-3 rounded-full group-hover:scale-110 transition duration-300">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-8.68-2.031-9.67-.272-.099-.47-.149-.669-.149-.198 0-.42.001-.643.001-.223 0-.583.084-.89.421-.307.337-1.178 1.152-1.178 2.81 0 1.658 1.207 3.26 1.375 3.483.169.223 2.376 3.628 5.757 5.087 2.26 1.054 2.718.844 3.214.794.495-.05 1.583-.647 1.806-1.272.223-.625.223-1.161.156-1.272z"/>
+                            </svg>
+                        </div>
+                        <div class="text-left">
+                            <span class="block text-xs font-bold text-green-600 uppercase tracking-wider">Enviar mensaje</span>
+                            <span class="block text-lg font-bold text-slate-800">310 310 6954</span>
+                        </div>
+                    </a>
+
+                    <!-- Email -->
+                    <a href="mailto:carlossibaja644@gmail.com" class="group flex items-center justify-center gap-4 p-5 rounded-2xl bg-blue-50 border border-blue-100 hover:bg-blue-100 transition duration-300 w-full">
+                        <div class="bg-blue-500 text-white p-3 rounded-full group-hover:scale-110 transition duration-300">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                            </svg>
+                        </div>
+                        <div class="text-left overflow-hidden">
+                            <span class="block text-xs font-bold text-blue-600 uppercase tracking-wider">Escríbeme</span>
+                            <span class="block text-sm font-bold text-slate-800 truncate">carlossibaja644@gmail.com</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-900 py-12 border-t border-slate-800 text-center">
+        <h3 class="text-white font-bold text-xl mb-4">Física Interactiva</h3>
+        <a href="/" class="text-blue-400 hover:text-white transition text-sm">Web del Profesor</a>
+        <p class="mt-8 text-slate-600 text-xs tracking-widest">&copy; 2026 PROF. CARLOS MARTÍNEZ - TODOS LOS DERECHOS RESERVADOS</p>
+    </footer>
+
+    <script>
+        // Tab Logic
+        function switchTab(tabId) {
+            document.getElementById('content-ex1').classList.add('hidden');
+            document.getElementById('content-ex2').classList.add('hidden');
+            document.getElementById('content-ex3').classList.add('hidden');
+            
+            ['tab-ex1', 'tab-ex2', 'tab-ex3'].forEach(id => {
+                const btn = document.getElementById(id);
+                btn.classList.remove('tab-active', 'text-blue-600');
+                btn.classList.add('text-slate-500');
+            });
+
+            document.getElementById('content-' + tabId).classList.remove('hidden');
+            const activeBtn = document.getElementById('tab-' + tabId);
+            activeBtn.classList.add('tab-active', 'text-blue-600');
+            activeBtn.classList.remove('text-slate-500');
+        }
+
+        // Logic for Vector Quiz
+        function checkQuizAnswer(button, correctType, questionId) {
+            const parent = button.parentElement.parentElement;
+            const buttons = parent.querySelectorAll('button');
+            const feedback = document.getElementById('feedback-' + questionId);
+            
+            // Deshabilitar todos los botones en esta pregunta
+            buttons.forEach(btn => {
+                btn.disabled = true;
+                btn.classList.add('cursor-not-allowed');
+                btn.classList.remove('hover:border-blue-300', 'hover:border-teal-300', 'hover:bg-blue-50', 'hover:bg-teal-50');
+            });
+            
+            // Verificar si la respuesta es correcta
+            const userAnswer = button.textContent.includes(correctType === 'escalar' ? 'Escalar' : 'Vectorial');
+            
+            if (userAnswer) {
+                button.classList.add('correct-answer');
+                feedback.classList.remove('hidden');
+            } else {
+                button.classList.add('wrong-answer');
+                // Encontrar y resaltar la respuesta correcta
+                buttons.forEach(btn => {
+                    if (btn.textContent.includes(correctType === 'escalar' ? 'Escalar' : 'Vectorial')) {
+                        btn.classList.add('correct-answer');
+                    }
+                });
+                feedback.classList.remove('hidden');
+            }
+        }
+        
+        function resetQuiz() {
+            const buttons = document.querySelectorAll('#quiz-vectores button');
+            const feedbacks = document.querySelectorAll('[id^="feedback-"]');
+            
+            buttons.forEach(btn => {
+                btn.disabled = false;
+                btn.classList.remove('correct-answer', 'wrong-answer', 'cursor-not-allowed');
+                btn.classList.add('quiz-option');
+                // Restaurar clases hover
+                if (btn.textContent.includes('Escalar')) {
+                    btn.classList.add('hover:border-blue-300', 'hover:bg-blue-50');
+                } else {
+                    btn.classList.add('hover:border-teal-300', 'hover:bg-teal-50');
+                }
+            });
+            
+            feedbacks.forEach(feedback => {
+                feedback.classList.add('hidden');
+            });
+        }
+
+        // Logic for Multiple Choice Questions
+        function checkMCQAnswers() {
+            // Pregunta 1
+            const answer1 = document.querySelector('input[name="mcq1"]:checked');
+            if (answer1) {
+                const answerDiv1 = document.getElementById('answer1');
+                answerDiv1.classList.remove('hidden');
+                answerDiv1.querySelector('.bg-green-50').className = answer1.value === 'correct' ? 
+                    'p-3 bg-green-50 rounded-lg border border-green-200' : 
+                    'p-3 bg-red-50 rounded-lg border border-red-200';
+                answerDiv1.querySelector('p').textContent = answer1.value === 'correct' ? 
+                    '¡Correcto! Se duplica (relación directa V = I·R)' : 
+                    'Incorrecto. La respuesta correcta es: Se duplica (relación directa V = I·R)';
+            }
+            
+            // Pregunta 2
+            const answer2 = document.querySelector('input[name="mcq2"]:checked');
+            if (answer2) {
+                const answerDiv2 = document.getElementById('answer2');
+                answerDiv2.classList.remove('hidden');
+                answerDiv2.querySelector('.bg-green-50').className = answer2.value === 'correct' ? 
+                    'p-3 bg-green-50 rounded-lg border border-green-200' : 
+                    'p-3 bg-red-50 rounded-lg border border-red-200';
+                answerDiv2.querySelector('p').textContent = answer2.value === 'correct' ? 
+                    '¡Correcto! Se duplica (relación inversa P·V = constante)' : 
+                    'Incorrecto. La respuesta correcta es: Se duplica (relación inversa P·V = constante)';
+            }
+        }
+    </script>
+
+  <script defer src="/assets/site-shell.js"></script>
+</body>
+</html>

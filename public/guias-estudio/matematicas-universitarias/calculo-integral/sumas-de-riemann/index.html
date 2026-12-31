@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Divina Comedia del Cálculo: El Infierno de Riemann</title>
+    <style>
+        :root {
+            /* Paleta Divina - Infierno */
+            --color-infierno-1: #2c0703;
+            --color-infierno-2: #5c1407;
+            --color-infierno-3: #9d1f0d;
+            --color-infierno-4: #c93a1f;
+            --color-infierno-5: #e65c36;
+            --color-llamas: linear-gradient(45deg, var(--color-infierno-3), var(--color-infierno-5));
+            
+            /* Elementos de diseño */
+            --color-texto-infierno: #f5e6d3;
+            --color-fuego: #ff6b35;
+            --color-sombras: rgba(0, 0, 0, 0.7);
+            
+            /* Tipografía clásica */
+            --font-serif: 'Playfair Display', Georgia, serif;
+            --font-body: 'Crimson Text', 'Times New Roman', serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background: var(--color-infierno-1);
+            color: var(--color-texto-infierno);
+            line-height: 1.6;
+            overflow-x: hidden;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 80%, var(--color-infierno-3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, var(--color-infierno-2) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, var(--color-infierno-4) 0%, transparent 50%);
+            opacity: 0.4;
+            z-index: -2;
+        }
+
+        /* Fondo animado de llamas sutiles */
+        @keyframes fuego-bajo {
+            0%, 100% { opacity: 0.1; }
+            50% { opacity: 0.2; }
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%239d1f0d' fill-opacity='0.1' fill-rule='evenodd'/%3E%3C/svg%3E");
+            animation: fuego-bajo 3s infinite alternate;
+            z-index: -1;
+        }
+
+        .contenedor {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+        }
+
+        /* --- Header Épico --- */
+        .header-divina {
+            text-align: center;
+            padding: 40px 20px;
+            margin-bottom: 40px;
+            position: relative;
+            border-bottom: 3px solid var(--color-infierno-3);
+        }
+
+        .titulo-principal {
+            font-family: var(--font-serif);
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            color: var(--color-texto-infierno);
+            text-shadow: 3px 3px 0 var(--color-infierno-2);
+            position: relative;
+            display: inline-block;
+        }
+
+        .titulo-principal::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 10%;
+            width: 80%;
+            height: 3px;
+            background: var(--color-llamas);
+            border-radius: 2px;
+        }
+
+        .subtitulo {
+            font-size: 1.5rem;
+            color: var(--color-infierno-5);
+            font-style: italic;
+            margin-top: 20px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* --- Círculos del Infierno --- */
+        .circulos-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 40px;
+            margin: 60px 0;
+        }
+
+        .circulo-infierno {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 30px;
+            border: 5px solid;
+            transition: all 0.5s ease;
+            cursor: pointer;
+            background: var(--color-infierno-2);
+            box-shadow: 
+                0 0 40px rgba(201, 58, 31, 0.5),
+                inset 0 0 30px rgba(0, 0, 0, 0.8);
+        }
+
+        .circulo-infierno:hover {
+            transform: scale(1.05);
+            box-shadow: 
+                0 0 60px rgba(230, 92, 54, 0.7),
+                inset 0 0 40px rgba(0, 0, 0, 0.6);
+        }
+
+        .circulo-1 { border-color: var(--color-infierno-3); }
+        .circulo-2 { border-color: var(--color-infierno-4); }
+        .circulo-3 { border-color: var(--color-infierno-5); }
+
+        .numero-circulo {
+            font-family: var(--font-serif);
+            font-size: 4rem;
+            font-weight: bold;
+            color: var(--color-infierno-5);
+            text-shadow: 2px 2px 0 var(--color-infierno-1);
+        }
+
+        .titulo-circulo {
+            font-family: var(--font-serif);
+            font-size: 1.8rem;
+            margin: 15px 0;
+            color: var(--color-texto-infierno);
+        }
+
+        /* --- Sección Conceptual --- */
+        .seccion-conceptual {
+            background: rgba(44, 7, 3, 0.8);
+            border-radius: 20px;
+            padding: 40px;
+            margin: 60px 0;
+            border-left: 10px solid var(--color-infierno-4);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .seccion-conceptual::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--color-llamas);
+        }
+
+        .cita-dante {
+            font-family: var(--font-serif);
+            font-size: 1.8rem;
+            color: var(--color-infierno-5);
+            text-align: center;
+            margin: 30px 0;
+            padding: 20px;
+            border-left: 5px solid var(--color-infierno-4);
+            background: rgba(92, 20, 7, 0.3);
+            border-radius: 10px;
+        }
+
+        /* --- Visualización de Sumas de Riemann --- */
+        .visualizacion-riemann {
+            background: rgba(28, 6, 3, 0.9);
+            border-radius: 20px;
+            padding: 40px;
+            margin: 60px 0;
+            border: 2px solid var(--color-infierno-3);
+            box-shadow: 0 0 50px rgba(157, 31, 13, 0.3);
+        }
+
+        .canvas-container {
+            width: 100%;
+            height: 400px;
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 10px;
+            margin: 30px 0;
+            position: relative;
+            overflow: hidden;
+            border: 2px solid var(--color-infierno-4);
+        }
+
+        .canvas-container canvas {
+            display: block;
+        }
+
+        .controles-riemann {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 30px;
+            padding: 20px;
+            background: rgba(92, 20, 7, 0.4);
+            border-radius: 10px;
+        }
+
+        .control-grupo {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            min-width: 200px;
+        }
+
+        .control-grupo label {
+            color: var(--color-infierno-5);
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .slider-riemann {
+            width: 100%;
+            height: 10px;
+            -webkit-appearance: none;
+            appearance: none;
+            background: var(--color-infierno-2);
+            border-radius: 5px;
+            outline: none;
+        }
+
+        .slider-riemann::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            background: var(--color-infierno-5);
+            cursor: pointer;
+            border: 2px solid var(--color-texto-infierno);
+            box-shadow: 0 0 10px rgba(230, 92, 54, 0.8);
+        }
+
+        .selector-funcion {
+            padding: 12px 20px;
+            border-radius: 10px;
+            background: var(--color-infierno-2);
+            color: var(--color-texto-infierno);
+            border: 2px solid var(--color-infierno-4);
+            font-family: var(--font-body);
+            font-size: 1.1rem;
+            cursor: pointer;
+            outline: none;
+        }
+
+        .selector-funcion option {
+            background: var(--color-infierno-1);
+            color: var(--color-texto-infierno);
+        }
+
+        .btn-infierno {
+            padding: 15px 30px;
+            background: var(--color-llamas);
+            color: var(--color-texto-infierno);
+            border: none;
+            border-radius: 10px;
+            font-family: var(--font-serif);
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(157, 31, 13, 0.5);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-infierno:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(230, 92, 54, 0.7);
+        }
+
+        /* --- Explicación Matemática --- */
+        .explicacion-matematica {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 60px 0;
+        }
+
+        .tarjeta-matematica {
+            background: rgba(44, 7, 3, 0.8);
+            border-radius: 15px;
+            padding: 30px;
+            border-top: 5px solid var(--color-infierno-4);
+            transition: transform 0.3s ease;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        .tarjeta-matematica:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(157, 31, 13, 0.3);
+        }
+
+        .tarjeta-matematica h3 {
+            color: var(--color-infierno-5);
+            font-family: var(--font-serif);
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .formula-riemann {
+            font-family: 'Courier New', monospace;
+            font-size: 1.5rem;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 5px solid var(--color-infierno-4);
+            color: var(--color-infierno-5);
+            text-align: center;
+        }
+
+        /* --- Pasos del Viaje --- */
+        .pasos-viaje {
+            counter-reset: paso;
+            margin: 60px 0;
+        }
+
+        .paso-viaje {
+            background: rgba(44, 7, 3, 0.7);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            border-left: 5px solid var(--color-infierno-5);
+            position: relative;
+            padding-left: 80px;
+        }
+
+        .paso-viaje::before {
+            counter-increment: paso;
+            content: counter(paso);
+            position: absolute;
+            left: 20px;
+            top: 30px;
+            width: 40px;
+            height: 40px;
+            background: var(--color-llamas);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-serif);
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--color-texto-infierno);
+        }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 768px) {
+            .titulo-principal {
+                font-size: 2.5rem;
+            }
+            
+            .circulo-infierno {
+                width: 250px;
+                height: 250px;
+            }
+            
+            .seccion-conceptual,
+            .visualizacion-riemann {
+                padding: 20px;
+            }
+            
+            .controles-riemann {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .control-grupo {
+                min-width: 100%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .titulo-principal {
+                font-size: 2rem;
+            }
+            
+            .circulo-infierno {
+                width: 200px;
+                height: 200px;
+            }
+            
+            .numero-circulo {
+                font-size: 3rem;
+            }
+            
+            .titulo-circulo {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Crimson+Text:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/assets/site-shell.css">
+  <meta name="site-route" content="/guias-estudio/matematicas-universitarias/calculo-integral/sumas-de-riemann">
+  <meta name="site-category" content="Matemáticas">
+  <meta name="site-label" content="Sumas de Riemann">
+</head>
+<body>
+    <div class="contenedor">
+        
+        <!-- Header Épico -->
+        <header class="header-divina">
+            <h1 class="titulo-principal">La Divina Comedia del Cálculo</h1>
+            <div class="subtitulo">
+                <p>"En medio del camino de nuestra vida, me encontré en una selva oscura..."</p>
+                <p style="margin-top: 10px; font-size: 1.2rem;">— Dante Alighieri, adaptado al Infinito Matemático</p>
+            </div>
+        </header>
+
+        <!-- Introducción -->
+        <div class="seccion-conceptual">
+            <h2 style="color: var(--color-infierno-5); font-family: var(--font-serif); font-size: 2.5rem; margin-bottom: 20px;">
+                <i class="fas fa-fire"></i> El Infierno de las Sumas de Riemann
+            </h2>
+            <p style="font-size: 1.2rem; line-height: 1.8;">
+                Así como Dante descendió a los nueve círculos del Infierno, tú, estudiante del cálculo, 
+                deberás descender al abismo de las sumas infinitas. Aquí en el primer círculo, 
+                enfrentarás el concepto que fundó el cálculo integral: <strong>las Sumas de Riemann</strong>.
+            </p>
+            
+            <div class="cita-dante">
+                "¡Oh, vosotros los que entráis, abandonad toda esperanza de áreas exactas sin el límite!"
+            </div>
+            
+            <p style="font-size: 1.2rem; line-height: 1.8;">
+                En este infierno matemático, dividiremos el área bajo una curva en rectángulos infinitamente 
+                delgados, sumaremos sus áreas, y mediante el poder del límite, ascenderemos hacia 
+                la verdadera integral. Es un viaje de aproximación y perfección.
+            </p>
+        </div>
+
+        <!-- Los Tres Círculos del Infinito -->
+        <div class="circulos-container">
+            <div class="circulo-infierno circulo-1" onclick="mostrarExplicacion('circulo1')">
+                <div class="numero-circulo">1</div>
+                <h3 class="titulo-circulo">El Círculo de los Límites</h3>
+                <p>Donde lo finito se encuentra con lo infinito</p>
+            </div>
+            
+            <div class="circulo-infierno circulo-2" onclick="mostrarExplicacion('circulo2')">
+                <div class="numero-circulo">2</div>
+                <h3 class="titulo-circulo">El Círculo de las Particiones</h3>
+                <p>Dividir el área en fragmentos de verdad</p>
+            </div>
+            
+            <div class="circulo-infierno circulo-3" onclick="mostrarExplicacion('circulo3')">
+                <div class="numero-circulo">3</div>
+                <h3 class="titulo-circulo">El Círculo de la Suma</h3>
+                <p>Acumular lo infinitamente pequeño</p>
+            </div>
+        </div>
+
+        <!-- Visualización Interactiva de Riemann -->
+        <div class="visualizacion-riemann">
+            <h2 style="color: var(--color-infierno-5); font-family: var(--font-serif); font-size: 2.2rem; margin-bottom: 20px;">
+                <i class="fas fa-chart-area"></i> El Abismo Visual: Sumas de Riemann en Acción
+            </h2>
+            <p style="margin-bottom: 20px;">
+                Manipula los controles para ver cómo las sumas de Riemann se acercan al área verdadera 
+                bajo la curva. A medida que aumentas el número de rectángulos, el cálculo se vuelve más 
+                preciso, pero el viaje más tortuoso.
+            </p>
+            
+            <div class="canvas-container">
+                <canvas id="canvasRiemann"></canvas>
+            </div>
+            
+            <div class="controles-riemann">
+                <div class="control-grupo">
+                    <label for="sliderRectangulos">
+                        <i class="fas fa-th"></i> Número de Rectángulos: 
+                        <span id="valorRectangulos">5</span>
+                    </label>
+                    <input type="range" id="sliderRectangulos" class="slider-riemann" 
+                           min="1" max="100" value="5" step="1">
+                </div>
+                
+                <div class="control-grupo">
+                    <label for="selectorFuncion">
+                        <i class="fas fa-function"></i> Función a Integrar:
+                    </label>
+                    <select id="selectorFuncion" class="selector-funcion">
+                        <option value="x2">f(x) = x² (Parábola)</option>
+                        <option value="sin">f(x) = sin(x) (Seno)</option>
+                        <option value="exp">f(x) = eˣ (Exponencial)</option>
+                        <option value="sqrt">f(x) = √x (Raíz cuadrada)</option>
+                    </select>
+                </div>
+                
+                <button class="btn-infierno" onclick="alternarTipoSuma()">
+                    <i class="fas fa-exchange-alt"></i> Cambiar Tipo de Suma
+                    <span id="tipoSumaActual">(Izquierda)</span>
+                </button>
+            </div>
+            
+            <div style="margin-top: 20px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 20px;">
+                <div style="background: rgba(92, 20, 7, 0.4); padding: 15px; border-radius: 10px; flex: 1;">
+                    <h4 style="color: var(--color-infierno-5); margin-bottom: 10px;">
+                        <i class="fas fa-calculator"></i> Aproximación Actual:
+                    </h4>
+                    <div id="aproximacionArea" style="font-size: 1.5rem; font-weight: bold; color: var(--color-infierno-5);">
+                        Área ≈ 0.00
+                    </div>
+                </div>
+                
+                <div style="background: rgba(92, 20, 7, 0.4); padding: 15px; border-radius: 10px; flex: 1;">
+                    <h4 style="color: var(--color-infierno-5); margin-bottom: 10px;">
+                        <i class="fas fa-bullseye"></i> Valor Exacto:
+                    </h4>
+                    <div id="valorExacto" style="font-size: 1.5rem; font-weight: bold; color: var(--color-infierno-5);">
+                        Área real = 2.67
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Explicación Matemática -->
+        <div class="explicacion-matematica">
+            <div class="tarjeta-matematica">
+                <h3><i class="fas fa-infinity"></i> El Concepto del Límite</h3>
+                <p>En el infierno de Riemann, el límite es tu único salvador. A medida que el número de rectángulos (n) tiende a infinito, el ancho de cada rectángulo (Δx) tiende a cero.</p>
+                <div class="formula-riemann">
+                    lim<sub>n→∞</sub> Σ f(xᵢ)Δx
+                </div>
+                <p>Este proceso transforma la suma discreta en una integral continua, elevándote del infierno de la aproximación al paraíso de la exactitud.</p>
+            </div>
+            
+            <div class="tarjeta-matematica">
+                <h3><i class="fas fa-cut"></i> La Partición del Intervalo</h3>
+                <p>Así como Dante dividió el Infierno en círculos, Riemann dividió el intervalo [a, b] en n subintervalos:</p>
+                <div class="formula-riemann">
+                    a = x₀ < x₁ < x₂ < ... < xₙ = b
+                </div>
+                <p>Cada subintervalo [xᵢ₋₁, xᵢ] tiene ancho Δx = (b - a)/n. Esta división es la esencia del método: descomponer lo complejo en partes manejables.</p>
+            </div>
+            
+            <div class="tarjeta-matematica">
+                <h3><i class="fas fa-layer-group"></i> Los Puntos de Muestra</h3>
+                <p>En cada subintervalo, elegimos un punto de muestra xᵢ*. Aquí enfrentas tres caminos:</p>
+                <ul style="margin-left: 20px; margin-top: 15px;">
+                    <li><strong>Suma por la izquierda:</strong> xᵢ* = xᵢ₋₁</li>
+                    <li><strong>Suma por la derecha:</strong> xᵢ* = xᵢ</li>
+                    <li><strong>Suma por el punto medio:</strong> xᵢ* = (xᵢ₋₁ + xᵢ)/2</li>
+                </ul>
+                <p>Cada elección te lleva a una aproximación diferente, pero todas convergen al mismo límite.</p>
+            </div>
+        </div>
+
+        <!-- Pasos del Viaje -->
+        <div class="pasos-viaje">
+            <h2 style="color: var(--color-infierno-5); font-family: var(--font-serif); font-size: 2.2rem; margin-bottom: 30px;">
+                <i class="fas fa-road"></i> El Viaje a Través del Infinito: 5 Pasos
+            </h2>
+            
+            <div class="paso-viaje">
+                <h3 style="color: var(--color-infierno-5); margin-bottom: 10px;">Paso 1: Encontrarse en la Selva Oscura</h3>
+                <p>Te enfrentas a una función continua f(x) en un intervalo [a, b]. Tu misión: encontrar el área bajo la curva. Sin herramientas, esta tarea parece imposible, como la selva oscura donde Dante se perdió.</p>
+            </div>
+            
+            <div class="paso-viaje">
+                <h3 style="color: var(--color-infierno-5); margin-bottom: 10px;">Paso 2: La Partición del Intervalo</h3>
+                <p>Divide el intervalo [a, b] en n subintervalos iguales. Cada división es como un círculo del infierno: cuanto más dividas, más cerca estarás de la verdad, pero más arduo será el cálculo.</p>
+            </div>
+            
+            <div class="paso-viaje">
+                <h3 style="color: var(--color-infierno-5); margin-bottom: 10px;">Paso 3: Construir los Rectángulos</h3>
+                <p>Para cada subintervalo, construye un rectángulo cuya altura sea f(xᵢ*). Estos rectángulos son tus guías a través del infierno, imperfectos pero necesarios.</p>
+            </div>
+            
+            <div class="paso-viaje">
+                <h3 style="color: var(--color-infierno-5); margin-bottom: 10px;">Paso 4: La Suma de las Áreas</h3>
+                <p>Calcula el área de cada rectángulo y súmalas todas. Esta suma de Riemann es una aproximación del área verdadera. Es el momento en que vislumbras la salida del infierno.</p>
+            </div>
+            
+            <div class="paso-viaje">
+                <h3 style="color: var(--color-infierno-5); margin-bottom: 10px;">Paso 5: El Límite hacia la Salvación</h3>
+                <p>Toma el límite cuando n → ∞. En este momento, los rectángulos se vuelven infinitamente delgados, la suma se transforma en integral, y asciendes del infierno de la aproximación al paraíso de la exactitud:</p>
+                <div class="formula-riemann" style="margin-top: 15px;">
+                    ∫<sub>a</sub><sup>b</sup> f(x) dx = lim<sub>n→∞</sub> Σ f(xᵢ*)Δx
+                </div>
+            </div>
+        </div>
+
+        <!-- Fórmula Final -->
+        <div class="seccion-conceptual" style="text-align: center;">
+            <h2 style="color: var(--color-infierno-5); font-family: var(--font-serif); font-size: 2.5rem; margin-bottom: 20px;">
+                <i class="fas fa-scroll"></i> La Fórmula Sagrada
+            </h2>
+            <div class="formula-riemann" style="font-size: 2rem; padding: 30px; margin: 20px 0;">
+                ∫<sub>a</sub><sup>b</sup> f(x) dx = lim<sub>‖P‖→0</sub> Σ<sub>i=1</sub><sup>n</sup> f(xᵢ*) Δxᵢ
+            </div>
+            <p style="font-size: 1.2rem;">
+                Esta es la puerta que separa el Infierno de las aproximaciones del Paraíso de las integrales exactas. 
+                Domínala, y estarás listo para ascender al Purgatorio de las Técnicas de Integración.
+            </p>
+            <button class="btn-infierno" style="margin-top: 30px; font-size: 1.3rem; padding: 20px 40px;" 
+                    onclick="avanzarAlPurgatorio()">
+                <i class="fas fa-mountain"></i> Ascender al Purgatorio de las Técnicas de Integración
+            </button>
+        </div>
+
+    </div>
+
+    <script>
+        // Variables globales
+        let canvas, ctx;
+        let nRectangulos = 5;
+        let tipoSuma = 'izquierda'; // 'izquierda', 'derecha', 'medio'
+        let funcionActual = 'x2';
+        let a = 0; // Límite inferior
+        let b = 2; // Límite superior
+        
+        // Funciones matemáticas
+        const funciones = {
+            x2: x => x * x,
+            sin: x => Math.sin(x),
+            exp: x => Math.exp(x/2) / 3, // Escalada para visualización
+            sqrt: x => Math.sqrt(x)
+        };
+        
+        // Valores exactos de las integrales (para comparación)
+        const integralesExactas = {
+            x2: 8/3, // ∫₀² x² dx = 8/3 ≈ 2.6667
+            sin: 1 - Math.cos(2), // ∫₀² sin(x) dx = 1 - cos(2) ≈ 1.4161
+            exp: (Math.exp(1) - 1) * 2/3, // Aproximación para e^(x/2)/3
+            sqrt: (2 * Math.sqrt(2) * 2) / 3 // ∫₀² √x dx = (2√2 * 2)/3 ≈ 1.8856
+        };
+        
+        // Nombres formales de las funciones
+        const nombresFunciones = {
+            x2: "x²",
+            sin: "sin(x)",
+            exp: "eˣ/³",
+            sqrt: "√x"
+        };
+        
+        // Inicialización
+        window.addEventListener('DOMContentLoaded', () => {
+            canvas = document.getElementById('canvasRiemann');
+            ctx = canvas.getContext('2d');
+            
+            // Configurar canvas
+            ajustarCanvas();
+            
+            // Configurar eventos
+            document.getElementById('sliderRectangulos').addEventListener('input', function() {
+                nRectangulos = parseInt(this.value);
+                document.getElementById('valorRectangulos').textContent = nRectangulos;
+                dibujarRiemann();
+                calcularAproximacion();
+            });
+            
+            document.getElementById('selectorFuncion').addEventListener('change', function() {
+                funcionActual = this.value;
+                dibujarRiemann();
+                calcularAproximacion();
+                actualizarValorExacto();
+            });
+            
+            // Dibujar inicial
+            dibujarRiemann();
+            calcularAproximacion();
+            actualizarValorExacto();
+        });
+        
+        window.addEventListener('resize', () => {
+            ajustarCanvas();
+            dibujarRiemann();
+        });
+        
+        function ajustarCanvas() {
+            const container = canvas.parentElement;
+            canvas.width = container.clientWidth;
+            canvas.height = container.clientHeight;
+        }
+        
+        function dibujarRiemann() {
+            if (!ctx) return;
+            
+            const w = canvas.width;
+            const h = canvas.height;
+            const padding = 40;
+            const graphWidth = w - 2 * padding;
+            const graphHeight = h - 2 * padding;
+            
+            // Limpiar canvas
+            ctx.clearRect(0, 0, w, h);
+            
+            // Dibujar ejes
+            ctx.strokeStyle = '#8B4513';
+            ctx.lineWidth = 2;
+            
+            // Eje X
+            ctx.beginPath();
+            ctx.moveTo(padding, h - padding);
+            ctx.lineTo(w - padding, h - padding);
+            ctx.stroke();
+            
+            // Eje Y
+            ctx.beginPath();
+            ctx.moveTo(padding, padding);
+            ctx.lineTo(padding, h - padding);
+            ctx.stroke();
+            
+            // Escalas
+            const scaleX = x => padding + (x - a) / (b - a) * graphWidth;
+            const scaleY = y => h - padding - y * graphHeight / getMaxY();
+            
+            // Calcular máximos para escalar
+            function getMaxY() {
+                let max = 0;
+                const f = funciones[funcionActual];
+                for (let x = a; x <= b; x += 0.01) {
+                    max = Math.max(max, f(x));
+                }
+                return max * 1.1; // Un poco más para margen
+            }
+            
+            const maxY = getMaxY();
+            
+            // Dibujar cuadrícula
+            ctx.strokeStyle = 'rgba(139, 69, 19, 0.3)';
+            ctx.lineWidth = 1;
+            
+            // Cuadrícula vertical
+            for (let i = 0; i <= 10; i++) {
+                const x = a + (b - a) * i / 10;
+                ctx.beginPath();
+                ctx.moveTo(scaleX(x), padding);
+                ctx.lineTo(scaleX(x), h - padding);
+                ctx.stroke();
+            }
+            
+            // Cuadrícula horizontal
+            for (let i = 0; i <= 10; i++) {
+                const y = maxY * i / 10;
+                ctx.beginPath();
+                ctx.moveTo(padding, scaleY(y));
+                ctx.lineTo(w - padding, scaleY(y));
+                ctx.stroke();
+            }
+            
+            // Dibujar función
+            ctx.strokeStyle = '#FF6B35';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            
+            const f = funciones[funcionActual];
+            let firstPoint = true;
+            
+            for (let x = a; x <= b; x += 0.01) {
+                const y = f(x);
+                if (firstPoint) {
+                    ctx.moveTo(scaleX(x), scaleY(y));
+                    firstPoint = false;
+                } else {
+                    ctx.lineTo(scaleX(x), scaleY(y));
+                }
+            }
+            ctx.stroke();
+            
+            // Calcular Δx
+            const deltaX = (b - a) / nRectangulos;
+            
+            // Dibujar rectángulos
+            ctx.fillStyle = 'rgba(230, 92, 54, 0.5)';
+            ctx.strokeStyle = '#C93A1F';
+            ctx.lineWidth = 1;
+            
+            for (let i = 0; i < nRectangulos; i++) {
+                const xInicio = a + i * deltaX;
+                const xFin = xInicio + deltaX;
+                
+                // Determinar x* según el tipo de suma
+                let xEstrella;
+                switch(tipoSuma) {
+                    case 'izquierda':
+                        xEstrella = xInicio;
+                        break;
+                    case 'derecha':
+                        xEstrella = xFin;
+                        break;
+                    case 'medio':
+                        xEstrella = (xInicio + xFin) / 2;
+                        break;
+                }
+                
+                const altura = f(xEstrella);
+                
+                // Dibujar rectángulo
+                ctx.beginPath();
+                ctx.rect(
+                    scaleX(xInicio),
+                    scaleY(altura),
+                    scaleX(xFin) - scaleX(xInicio),
+                    scaleY(0) - scaleY(altura)
+                );
+                ctx.fill();
+                ctx.stroke();
+            }
+            
+            // Etiquetas de ejes
+            ctx.fillStyle = '#F5E6D3';
+            ctx.font = '16px "Crimson Text"';
+            ctx.textAlign = 'center';
+            ctx.fillText('x', w - padding + 10, h - padding);
+            ctx.textAlign = 'right';
+            ctx.fillText('y', padding - 10, padding - 10);
+            
+            // Título del gráfico
+            ctx.font = '20px "Playfair Display"';
+            ctx.fillStyle = '#FF6B35';
+            ctx.textAlign = 'center';
+            ctx.fillText(`Suma de Riemann: f(x) = ${nombresFunciones[funcionActual]}`, w/2, padding - 10);
+            
+            // Leyenda
+            ctx.font = '14px "Crimson Text"';
+            ctx.fillStyle = '#F5E6D3';
+            ctx.textAlign = 'left';
+            ctx.fillText(`Rectángulos: ${nRectangulos}`, padding, padding - 10);
+            ctx.fillText(`Tipo: ${tipoSuma.charAt(0).toUpperCase() + tipoSuma.slice(1)}`, padding, padding + 15);
+        }
+        
+        function calcularAproximacion() {
+            const deltaX = (b - a) / nRectangulos;
+            const f = funciones[funcionActual];
+            let suma = 0;
+            
+            for (let i = 0; i < nRectangulos; i++) {
+                const xInicio = a + i * deltaX;
+                const xFin = xInicio + deltaX;
+                
+                let xEstrella;
+                switch(tipoSuma) {
+                    case 'izquierda':
+                        xEstrella = xInicio;
+                        break;
+                    case 'derecha':
+                        xEstrella = xFin;
+                        break;
+                    case 'medio':
+                        xEstrella = (xInicio + xFin) / 2;
+                        break;
+                }
+                
+                suma += f(xEstrella) * deltaX;
+            }
+            
+            document.getElementById('aproximacionArea').textContent = 
+                `Área ≈ ${suma.toFixed(4)}`;
+            
+            // Calcular error
+            const exacto = integralesExactas[funcionActual];
+            const error = Math.abs(exacto - suma);
+            const errorPorcentaje = (error / exacto * 100).toFixed(1);
+            
+            // Actualizar valor exacto con comparación
+            document.getElementById('valorExacto').innerHTML = 
+                `Área real = ${exacto.toFixed(4)}<br>
+                 <span style="font-size: 0.9rem; color: ${error < 0.1 ? '#4CAF50' : '#FF6B35'}">
+                   Error: ${errorPorcentaje}%
+                 </span>`;
+        }
+        
+        function actualizarValorExacto() {
+            const exacto = integralesExactas[funcionActual];
+            document.getElementById('valorExacto').innerHTML = 
+                `Área real = ${exacto.toFixed(4)}`;
+        }
+        
+        function alternarTipoSuma() {
+            const tipos = ['izquierda', 'derecha', 'medio'];
+            const indiceActual = tipos.indexOf(tipoSuma);
+            tipoSuma = tipos[(indiceActual + 1) % tipos.length];
+            
+            document.getElementById('tipoSumaActual').textContent = 
+                `(${tipoSuma.charAt(0).toUpperCase() + tipoSuma.slice(1)})`;
+            
+            dibujarRiemann();
+            calcularAproximacion();
+        }
+        
+        function mostrarExplicacion(circulo) {
+            const explicaciones = {
+                circulo1: "El límite es el concepto fundamental que transforma sumas finitas en integrales infinitas. Es el puente entre lo discreto y lo continuo.",
+                circulo2: "La partición divide el intervalo en fragmentos manejables. Cada partición es un paso más cerca de la verdad, pero también aumenta la complejidad.",
+                circulo3: "La suma acumula las contribuciones infinitesimales. Es el momento donde muchos fragmentos se unen para formar un todo coherente."
+            };
+            
+            alert(explicaciones[circulo]);
+        }
+        
+        function avanzarAlPurgatorio() {
+            alert("¡Excelente! Has dominado las Sumas de Riemann.\n\nAhora estás listo para ascender al Purgatorio de las Técnicas de Integración, donde aprenderás métodos como sustitución, integración por partes y fracciones parciales.\n\n¡Continúa tu viaje matemático!");
+            // En una implementación real, esto redirigiría a la siguiente sección
+        }
+    </script>
+
+  <script defer src="/assets/site-shell.js"></script>
+</body>
+</html>

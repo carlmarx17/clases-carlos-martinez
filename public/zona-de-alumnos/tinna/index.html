@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab Report: Conservation of Mass</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f0fdfa; /* Light teal background */
+            background-image: radial-gradient(#e0f2fe 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            transition: all 0.4s ease;
+        }
+        .glass-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-12px) rotate(3deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+        .animate-float {
+            animation: float 4s ease-in-out infinite;
+        }
+        .animate-float-delayed {
+            animation: float 5s ease-in-out infinite;
+            animation-delay: 2s;
+        }
+        @keyframes bubbles {
+            0% { transform: translateY(0) scale(1); opacity: 0; }
+            20% { opacity: 0.8; }
+            100% { transform: translateY(-30px) scale(1.5); opacity: 0; }
+        }
+        .bubble {
+            animation: bubbles 2s infinite;
+        }
+        .bubble-1 { animation-delay: 0.2s; }
+        .bubble-2 { animation-delay: 0.8s; }
+        .bubble-3 { animation-delay: 1.5s; }
+    </style>
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/assets/site-shell.css">
+  <meta name="site-route" content="/zona-de-alumnos/tinna">
+  <meta name="site-category" content="Zona de Alumnos">
+  <meta name="site-label" content="Lab Report: Conservation of Mass">
+</head>
+<body class="text-gray-800 antialiased p-4 md:p-8">
+
+    <div class="max-w-4xl mx-auto">
+        
+        <!-- Main Header -->
+        <header class="text-center mb-10 relative">
+            <!-- Animated Background Beaker -->
+            <div class="absolute top-0 left-0 md:left-12 animate-float hidden sm:block text-teal-400 opacity-40">
+                <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 3v12.2l-5.7 7.1c-.3.4-.4.9-.1 1.4.2.3.6.5 1 .5h15.6c.4 0 .8-.2 1-.5.3-.5.2-1-.1-1.4L15 15.2V3"/>
+                    <path d="M8 3h8"/><path d="M6 18h12"/>
+                    <circle cx="10" cy="18" r="1.5" fill="currentColor" class="bubble bubble-1"/>
+                    <circle cx="14" cy="19" r="1.5" fill="currentColor" class="bubble bubble-2"/>
+                    <circle cx="12" cy="17" r="1.5" fill="currentColor" class="bubble bubble-3"/>
+                </svg>
+            </div>
+            <!-- Animated Background Molecules -->
+            <div class="absolute top-10 right-0 md:right-12 animate-float-delayed hidden sm:block text-blue-400 opacity-40">
+                <svg width="70" height="70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="3"/><path d="M15 9.5 18 8"/><path d="M18 16l-3-1.5"/><path d="M9 9.5 6 8"/><path d="M6 16l3-1.5"/><path d="M12 4v5"/><path d="M12 15v5"/>
+                </svg>
+            </div>
+
+            <h1 class="text-4xl md:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-teal-600 to-blue-600 mb-3 relative inline-block">
+                Lab Report
+                <span class="absolute -top-6 -right-10 text-3xl animate-bounce">✨</span>
+            </h1>
+            <h2 class="text-xl md:text-2xl text-gray-600 font-semibold mb-2">G6 U2 LE5: Criteria B - Summative</h2>
+            <p class="text-gray-500 bg-white inline-block px-4 py-2 rounded-full shadow-sm hover:scale-105 transition-transform duration-300 cursor-default">
+                Effect of the mass of sodium bicarbonate on the volume of gas produced
+            </p>
+        </header>
+
+        <div class="mb-6 bg-blue-50 border-l-4 border-blue-400 p-4 rounded-r-lg shadow-sm text-blue-800 hover:bg-blue-100 transition-colors">
+            <strong>💡 Instruction:</strong> Below is a step-by-step guide on how to fill out each section of your format.
+        </div>
+
+        <!-- NEW SECTION: Scientific Context -->
+        <section class="glass-card rounded-2xl shadow-lg p-6 md:p-8 mb-8 border-t-8 border-amber-500">
+            <h3 class="text-2xl font-bold text-amber-600 mb-4 flex items-center">
+                <span class="text-3xl mr-2">📖</span> Scientific Context of the Experiment
+            </h3>
+            
+            <div class="space-y-4 text-gray-700">
+                <p>
+                    <strong>The Law of Conservation of Mass</strong> states that matter cannot be created or destroyed in a chemical reaction; it can only be rearranged into new substances. This means that the total mass of the reactants must always be exactly equal to the total mass of the products, even if one of the products is a gas and appears to "disappear" into the air.
+                </p>
+                
+                <div class="bg-amber-50 p-5 rounded-xl border border-amber-100 my-4 shadow-inner relative overflow-hidden group">
+                    <div class="absolute right-[-10px] top-[-10px] opacity-10 group-hover:opacity-20 transition-opacity duration-500 animate-float-delayed">
+                        <svg width="120" height="120" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                        </svg>
+                    </div>
+                    <h4 class="font-bold text-amber-800 mb-3 relative z-10">The Chemical Reaction</h4>
+                    <p class="mb-3 relative z-10">In this experiment, <strong>sodium bicarbonate</strong> (a solid powder) reacts with <strong>vinegar</strong> (which contains acetic acid diluted in water) to produce three things: carbon dioxide (a gas), water (a liquid), and sodium acetate (a salt that remains dissolved).</p>
+                    
+                    <div class="bg-white p-3 rounded-lg text-center font-mono text-sm md:text-base shadow-sm mb-3 overflow-x-auto whitespace-nowrap hover:bg-amber-100 transition-colors relative z-10">
+                        <span class="text-gray-500 text-xs uppercase block mb-1">Word equation:</span>
+                        Sodium bicarbonate + Acetic acid &rarr; Sodium acetate + Water + Carbon dioxide
+                    </div>
+                    <div class="bg-white p-3 rounded-lg text-center font-mono text-sm md:text-base shadow-sm font-bold text-indigo-700 overflow-x-auto whitespace-nowrap">
+                        <span class="text-gray-500 text-xs uppercase block mb-1 font-normal">Balanced chemical equation:</span>
+                        NaHCO<sub>3</sub> (s) + CH<sub>3</sub>COOH (aq) &rarr; CH<sub>3</sub>COONa (aq) + H<sub>2</sub>O (l) + CO<sub>2</sub> (g)
+                    </div>
+                </div>
+
+                <p>
+                    <strong>Why are we doing this?</strong> Carbon dioxide (CO<sub>2</sub>) is released as a gas, and its <em>volume</em> can be captured and measured (for example, using a gas syringe). By intentionally changing the mass of the sodium bicarbonate (our independent variable) while keeping the volume and concentration of the vinegar exactly the same (our controlled variables), we can investigate how the initial amount of reactant affects the amount of gas produced. 
+                </p>
+                <p>
+                    Based on <strong>particle theory</strong> and <strong>mole ratios</strong>, if we introduce a greater mass of reactant (more grams of baking soda), we are introducing a greater number of particles to react. This logically should result in a greater amount of product particles formed (more gas volume), thus connecting the conservation of mass with what we observe visually.
+                </p>
+            </div>
+        </section>
+
+        <!-- Section 1: Variables -->
+        <section class="glass-card rounded-2xl shadow-lg p-6 md:p-8 mb-8 border-t-8 border-pink-500">
+            <h3 class="text-2xl font-bold text-pink-600 mb-4 flex items-center">
+                <span class="text-3xl mr-2">🎛️</span> Criteria Biii: Variable Manipulation
+            </h3>
+            <p class="mb-6 text-gray-600">In this section, you must define what you will change, what you will measure, and what you will keep the same so the experiment is fair.</p>
+
+            <div class="space-y-6">
+                <div class="bg-pink-50 p-4 rounded-xl">
+                    <h4 class="font-bold text-pink-700 text-lg mb-2">1. Independent Variable (What you change)</h4>
+                    <ul class="list-disc list-inside space-y-1 text-gray-700">
+                        <li><strong>Name and units:</strong> Mass of sodium bicarbonate (NaHCO<sub>3</sub>) measured in grams (g).</li>
+                        <li><strong>Range of values:</strong> 3g, 6g, and 9g. <br><em class="text-sm text-pink-600 ml-5">(Note: It is highly recommended to do the experiment at least 3 times for each mass to get an average).</em></li>
+                    </ul>
+                </div>
+
+                <div class="bg-purple-50 p-4 rounded-xl">
+                    <h4 class="font-bold text-purple-700 text-lg mb-2">2. Dependent Variable (What you measure)</h4>
+                    <ul class="list-disc list-inside space-y-1 text-gray-700">
+                        <li><strong>Name and units:</strong> Volume of carbon dioxide (CO<sub>2</sub>) gas produced, measured in milliliters (mL) or cubic centimeters (cm<sup>3</sup>).</li>
+                    </ul>
+                </div>
+
+                <div class="bg-indigo-50 p-4 rounded-xl">
+                    <h4 class="font-bold text-indigo-700 text-lg mb-2">3. Controlled Variables (What you keep the same)</h4>
+                    <ul class="list-disc list-inside space-y-2 text-gray-700">
+                        <li><strong>Control 1:</strong> Volume of vinegar (acetic acid). <em>Value:</em> 50 mL in each trial. (If you change the vinegar volume, you won't know if the extra gas was from the vinegar or the baking soda).</li>
+                        <li><strong>Control 2:</strong> Concentration of the vinegar. <em>Value:</em> Use the same commercial vinegar bottle (usually 5% acidity) for the entire experiment.</li>
+                        <li><strong>Control 3:</strong> Size and capacity of the equipment. <em>Value:</em> Always use the same size flask (e.g., 250 mL).</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Hypothesis -->
+        <section class="glass-card rounded-2xl shadow-lg p-6 md:p-8 mb-8 border-t-8 border-green-500">
+            <h3 class="text-2xl font-bold text-green-600 mb-4 flex items-center">
+                <span class="text-3xl mr-2">🧠</span> Criteria Bii: Hypothesis and Reasoning
+            </h3>
+            <p class="mb-4 text-gray-600">Here you must predict what will happen and explain "why" using scientific theory.</p>
+            
+            <div class="bg-green-50 border-l-4 border-green-500 italic p-6 rounded-r-xl text-gray-700 shadow-inner">
+                <p class="mb-4">"If the mass of the sodium bicarbonate is increased (from 3g to 6g and to 9g), then the volume of carbon dioxide (CO<sub>2</sub>) gas produced will increase proportionally."</p>
+                
+                <p><strong>Scientific explanation:</strong> According to particle theory, by increasing the mass of sodium bicarbonate, we are introducing a greater number of reacting particles into the system. According to the Law of Conservation of Mass, matter is neither created nor destroyed; therefore, a greater amount of mass in the reactants will result in a greater mass (and therefore, volume) in the products (in this case, the CO<sub>2</sub> gas). This will happen as long as there is enough vinegar to react with all the baking soda particles.</p>
+            </div>
+        </section>
+
+        <!-- Section 3: Design -->
+        <section class="glass-card rounded-2xl shadow-lg p-6 md:p-8 mb-8 border-t-8 border-blue-500">
+            <h3 class="text-2xl font-bold text-blue-600 mb-6 flex items-center">
+                <span class="text-3xl mr-2">🔬</span> Criteria Biv: Design of the investigation
+            </h3>
+            
+            <div class="grid md:grid-cols-2 gap-6 mb-6">
+                <!-- Apparatus -->
+                <div class="bg-white border border-blue-100 p-5 rounded-xl shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group">
+                    <div class="absolute bottom-[-10px] right-[-10px] opacity-5 group-hover:opacity-10 transition-opacity duration-300">
+                        <svg width="100" height="100" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M3 21h18"/><path d="M2 9l10-6 10 6"/><path d="M6 9v6a6 6 0 0 0 12 0V9"/></svg>
+                    </div>
+                    <h4 class="font-bold text-blue-700 text-lg mb-3 border-b pb-2 relative z-10">Apparatus (Physical equipment)</h4>
+                    <ul class="list-disc list-inside space-y-1 text-sm text-gray-700 relative z-10">
+                        <li>1 x Digital balance (&plusmn; 0.01g).</li>
+                        <li>1 x Erlenmeyer flask (250 mL).</li>
+                        <li>1 x Measuring cylinder / graduated cylinder (50 mL).</li>
+                        <li>1 x Gas syringe (100 mL) or balloon.</li>
+                        <li>1 x Rubber stopper with connection tube.</li>
+                        <li>1 x Spatula and watch glass.</li>
+                    </ul>
+                </div>
+                <!-- Chemicals -->
+                <div class="bg-white border border-blue-100 p-5 rounded-xl shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group">
+                    <div class="absolute bottom-[-10px] right-[-10px] opacity-5 group-hover:opacity-10 transition-opacity duration-300">
+                         <svg width="100" height="100" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v7.31"/><path d="M14 9.3V1.99"/><path d="M8.5 2h7"/><path d="M14 9.3a6.5 6.5 0 1 1-4 0"/><path d="M5.52 16h12.96"/></svg>
+                    </div>
+                    <h4 class="font-bold text-blue-700 text-lg mb-3 border-b pb-2 relative z-10">Chemical Substances</h4>
+                    <ul class="list-disc list-inside space-y-1 text-sm text-gray-700 relative z-10">
+                        <li><strong>Sodium bicarbonate (NaHCO<sub>3</sub>):</strong> 18g in total (3+6+9).</li>
+                        <li><strong>Vinegar (5% Acetic acid CH<sub>3</sub>COOH):</strong> 150 mL in total (50 mL x 3 trials).</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Method -->
+            <div class="bg-blue-50 p-6 rounded-xl">
+                <h4 class="font-bold text-blue-800 text-xl mb-4">Method (Chronological step-by-step):</h4>
+                <ol class="list-decimal list-inside space-y-3 text-gray-700 font-medium">
+                    <li>Weigh exactly 3g of sodium bicarbonate using the watch glass and the balance.</li>
+                    <li>Measure exactly 50 mL of vinegar using the measuring cylinder and pour it into the Erlenmeyer flask <span class="text-sm font-normal text-blue-600">(Controlled variable)</span>.</li>
+                    <li>Ensure the gas syringe is at 0 mL and connect it to the rubber stopper.</li>
+                    <li>Add the 3g of baking soda to the flask and <strong class="text-blue-600">immediately</strong> place the rubber stopper to prevent gas from escaping.</li>
+                    <li>Observe the reaction and wait until it stops bubbling (end of the reaction).</li>
+                    <li>Read the volume of gas (CO<sub>2</sub>) captured in the syringe <span class="text-sm font-normal text-blue-600">(Dependent variable)</span>.</li>
+                    <li>Record the exact volume in a data collection table.</li>
+                    <li>Wash the Erlenmeyer flask and rinse it with water.</li>
+                    <li>Repeat steps 1 to 8, changing only the mass of the baking soda to 6g and later to 9g <span class="text-sm font-normal text-blue-600">(Independent variable)</span>.</li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- Section 4: Safety -->
+        <section class="glass-card rounded-2xl shadow-lg p-6 md:p-8 mb-8 border-t-8 border-orange-500">
+            <h3 class="text-2xl font-bold text-orange-600 mb-4 flex items-center">
+                <span class="text-3xl mr-2">⚠️</span> Safety Considerations
+            </h3>
+            
+            <div class="overflow-x-auto rounded-xl shadow-sm">
+                <table class="min-w-full text-left text-sm whitespace-nowrap border-collapse">
+                    <thead class="uppercase tracking-wider border-b border-orange-200 bg-orange-100 text-orange-800 font-bold">
+                        <tr>
+                            <th scope="col" class="px-6 py-4 rounded-tl-xl">Hazard</th>
+                            <th scope="col" class="px-6 py-4">Risk</th>
+                            <th scope="col" class="px-6 py-4 rounded-tr-xl">Precaution</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-white">
+                        <tr class="border-b border-orange-50 hover:bg-orange-50 transition-colors">
+                            <td class="px-6 py-4 font-semibold text-gray-800">Glassware<br><span class="font-normal text-xs text-gray-500">(Flask, measuring cylinder)</span></td>
+                            <td class="px-6 py-4 text-gray-600 whitespace-normal">Glass breakage that can cause cuts on the skin.</td>
+                            <td class="px-6 py-4 text-gray-600 whitespace-normal">Handle with care, keep away from the edges of the table. If it breaks, use a broom, not hands.</td>
+                        </tr>
+                        <tr class="border-b border-orange-50 hover:bg-orange-50 transition-colors">
+                            <td class="px-6 py-4 font-semibold text-gray-800">Vinegar<br><span class="font-normal text-xs text-gray-500">(Acetic acid)</span></td>
+                            <td class="px-6 py-4 text-gray-600 whitespace-normal">May cause eye irritation if it splashes during the reaction.</td>
+                            <td class="px-6 py-4 text-gray-600 whitespace-normal">Wear safety goggles at all times during the experiment.</td>
+                        </tr>
+                        <tr class="hover:bg-orange-50 transition-colors">
+                            <td class="px-6 py-4 font-semibold text-gray-800">Gas pressure</td>
+                            <td class="px-6 py-4 text-gray-600 whitespace-normal">The rubber stopper could fly off and hit someone if the pressure rises too much.</td>
+                            <td class="px-6 py-4 text-gray-600 whitespace-normal">Do not hold your face right above the flask and secure the connections well.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Section 5: References -->
+        <section class="glass-card rounded-2xl shadow-lg p-6 md:p-8 mb-8 border-t-8 border-gray-600">
+            <h3 class="text-xl font-bold text-gray-700 mb-3 flex items-center">
+                <span class="text-2xl mr-2">📚</span> Criteria Div: References
+            </h3>
+            <p class="text-gray-600 mb-3 text-sm">If you used any book, teacher's presentation, or website in your scientific explanation of the hypothesis to define the "Law of Conservation of Mass" or "Particle theory", you must cite it in APA format.</p>
+            <div class="bg-gray-100 p-4 rounded-lg font-mono text-sm text-gray-800 break-all">
+                Author, A. A. (Year). <em>Title of the web page or book</em>. Website Name. URL
+            </div>
+            <p class="text-xs text-gray-500 mt-3 italic">*If you search Google for "Law of conservation of mass" and read an article, you must copy the link and use the "Citations" tool in Google Docs as instructed.</p>
+        </section>
+
+    </div>
+
+
+  <script defer src="/assets/site-shell.js"></script>
+</body>
+</html>

@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jurassic Park: Clonación y ADN | Universo de Saberes</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .font-mono { font-family: 'Space Mono', monospace; }
+        
+        .dna-bg {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23064e3b' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .amber-glow {
+            box-shadow: 0 0 40px -10px rgba(245, 158, 11, 0.5);
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        .animate-float { animation: float 4s ease-in-out infinite; }
+        
+        .timeline-line {
+            position: relative;
+        }
+        .timeline-line:before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, transparent, #10b981, transparent);
+            transform: translateX(-50%);
+        }
+        .process-step {
+            border-left: 3px solid #10b981;
+        }
+        .process-step.fiction {
+            border-left-color: #f59e0b;
+        }
+    </style>
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/assets/site-shell.css">
+  <meta name="site-route" content="/mundos-literarios-excusive/jurasic">
+  <meta name="site-category" content="Mundos Literarios">
+  <meta name="site-label" content="Jurasic">
+</head>
+<body class="bg-slate-50 text-slate-800 selection:bg-emerald-200 selection:text-emerald-900">
+
+    <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+            <a href="/" class="flex items-center gap-3 group text-slate-600 hover:text-emerald-700 transition-colors">
+                <i class="fas fa-arrow-left"></i>
+                <span class="font-bold text-sm tracking-wide">Volver a la Biblioteca</span>
+            </a>
+            <div class="flex items-center gap-2">
+                <span class="px-3 py-1 bg-emerald-100 text-emerald-800 text-xs font-black uppercase tracking-widest rounded-lg">Módulo: Genética</span>
+            </div>
+        </div>
+    </nav>
+
+    <header class="relative bg-emerald-900 overflow-hidden py-20 lg:py-32">
+        <div class="absolute inset-0 dna-bg opacity-30"></div>
+        <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-emerald-500 rounded-full blur-[128px] opacity-20 pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 w-[400px] h-[400px] bg-amber-500 rounded-full blur-[100px] opacity-10 pointer-events-none"></div>
+
+        <div class="max-w-5xl mx-auto px-6 relative z-10 text-center">
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 backdrop-blur border border-white/20 text-emerald-200 text-xs font-mono mb-6">
+                <i class="fas fa-code-branch"></i> PROYECTO INGEN
+            </div>
+            <h1 class="text-4xl md:text-6xl lg:text-7xl font-extrabold text-white mb-6 tracking-tight leading-tight">
+                De la <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-yellow-200">Ficción</span> a la <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-teal-200">Realidad</span>
+            </h1>
+            <p class="text-lg md:text-xl text-emerald-100/80 max-w-2xl mx-auto leading-relaxed">
+                Analizando la ciencia detrás de <em class="font-serif italic">Jurassic Park</em>. ¿Es posible recuperar el ADN de dinosaurio de un mosquito fosilizado?
+            </p>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-6 -mt-10 relative z-20 pb-20">
+        
+        <!-- LÍNEA DE TIEMPO: FICCIÓN VS REALIDAD -->
+        <section class="bg-white rounded-[2.5rem] p-8 md:p-12 shadow-xl shadow-slate-200/50 mb-12 border border-slate-100">
+            <div class="text-center mb-10">
+                <h2 class="text-2xl font-bold text-slate-900">Línea del Tiempo Científica</h2>
+                <p class="text-slate-600 mt-2">Comparando la narrativa de Jurassic Park con la evidencia científica real</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- COLUMNA FICCIÓN -->
+                <div class="space-y-8">
+                    <div class="text-center mb-6">
+                        <div class="inline-flex items-center gap-2 px-4 py-2 bg-amber-100 text-amber-800 rounded-full font-bold">
+                            <i class="fas fa-film"></i> LA FICCIÓN (1993)
+                        </div>
+                    </div>
+                    
+                    <div class="relative pl-10 process-step fiction">
+                        <div class="absolute -left-3 top-0 w-6 h-6 bg-amber-500 rounded-full border-4 border-white shadow"></div>
+                        <div class="bg-amber-50 p-5 rounded-xl">
+                            <h4 class="font-bold text-amber-900 mb-2">Paso 1: ADN intacto en ámbar</h4>
+                            <p class="text-sm text-amber-800">Un mosquito de hace 65 millones de años conserva ADN de dinosaurio completo en su interior[citation:6].</p>
+                        </div>
+                    </div>
+                    
+                    <div class="relative pl-10 process-step fiction">
+                        <div class="absolute -left-3 top-0 w-6 h-6 bg-amber-500 rounded-full border-4 border-white shadow"></div>
+                        <div class="bg-amber-50 p-5 rounded-xl">
+                            <h4 class="font-bold text-amber-900 mb-2">Paso 2: Relleno con ADN de rana</h4>
+                            <p class="text-sm text-amber-800">Las secuencias faltantes se completan con ADN de rana moderna, permitiendo la clonación completa.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="relative pl-10 process-step fiction">
+                        <div class="absolute -left-3 top-0 w-6 h-6 bg-amber-500 rounded-full border-4 border-white shadow"></div>
+                        <div class="bg-amber-50 p-5 rounded-xl">
+                            <h4 class="font-bold text-amber-900 mb-2">Paso 3: Clonación exitosa</h4>
+                            <p class="text-sm text-amber-800">Los embriones se desarrollan en huevos y nacen dinosaurios vivos y saludables.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- COLUMNA REALIDAD -->
+                <div class="space-y-8">
+                    <div class="text-center mb-6">
+                        <div class="inline-flex items-center gap-2 px-4 py-2 bg-emerald-100 text-emerald-800 rounded-full font-bold">
+                            <i class="fas fa-microscope"></i> LA REALIDAD (2025)
+                        </div>
+                    </div>
+                    
+                    <div class="relative pl-10 process-step">
+                        <div class="absolute -left-3 top-0 w-6 h-6 bg-emerald-500 rounded-full border-4 border-white shadow"></div>
+                        <div class="bg-emerald-50 p-5 rounded-xl">
+                            <h4 class="font-bold text-emerald-900 mb-2">Paso 1: Degradación del ADN</h4>
+                            <p class="text-sm text-emerald-800">El ADN tiene una vida media de ~521 años. A los 65 millones de años, está completamente desintegrado[citation:1][citation:6].</p>
+                            <div class="mt-3 text-xs bg-white p-2 rounded-lg font-mono">
+                                <span class="text-emerald-600">T<sub>1/2</sub> ADN ≈ 521 años → 65M años = 125,000 vidas medias</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="relative pl-10 process-step">
+                        <div class="absolute -left-3 top-0 w-6 h-6 bg-emerald-500 rounded-full border-4 border-white shadow"></div>
+                        <div class="bg-emerald-50 p-5 rounded-xl">
+                            <h4 class="font-bold text-emerald-900 mb-2">Paso 2: Proteínas, no ADN</h4>
+                            <p class="text-sm text-emerald-800">Solo sobreviven proteínas como el colágeno (hasta 195M años)[citation:9]. No hay información genética completa.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="relative pl-10 process-step">
+                        <div class="absolute -left-3 top-0 w-6 h-6 bg-emerald-500 rounded-full border-4 border-white shadow"></div>
+                        <div class="bg-emerald-50 p-5 rounded-xl">
+                            <h4 class="font-bold text-emerald-900 mb-2">Paso 3: Enfoques alternativos</h4>
+                            <p class="text-sm text-emerald-800">La ciencia explora ingeniería inversa en aves y desextinción de especies recientes (mamuts)[citation:4][citation:8].</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- DIAGRAMA DE PROCESOS -->
+        <section class="mb-12">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Proceso de Clonación Real (Mamut) -->
+                <div class="bg-gradient-to-br from-slate-900 to-slate-800 rounded-[2rem] p-8 text-white">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-10 h-10 bg-cyan-500 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-snowflake"></i>
+                        </div>
+                        <h3 class="text-xl font-bold">Proceso Real: Desextinción del Mamut[citation:4][citation:8]</h3>
+                    </div>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4">
+                            <div class="w-8 h-8 bg-cyan-500 rounded-full flex items-center justify-center text-sm font-bold shrink-0">1</div>
+                            <div>
+                                <h4 class="font-bold mb-1">Genoma parcial</h4>
+                                <p class="text-sm text-slate-300">Secuenciación del 99.6% del genoma a partir de restos congelados en permafrost.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start gap-4">
+                            <div class="w-8 h-8 bg-cyan-500 rounded-full flex items-center justify-center text-sm font-bold shrink-0">2</div>
+                            <div>
+                                <h4 class="font-bold mb-1">Células iPS de elefante</h4>
+                                <p class="text-sm text-slate-300">Creación de células madre pluripotentes inducidas (iPS) de elefante asiático.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start gap-4">
+                            <div class="w-8 h-8 bg-cyan-500 rounded-full flex items-center justify-center text-sm font-bold shrink-0">3</div>
+                            <div>
+                                <h4 class="font-bold mb-1">Edición CRISPR-Cas9</h4>
+                                <p class="text-sm text-slate-300">Modificación de ~500,000 bases para incorporar genes de mamut (pelaje, grasa, hemoglobina).</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start gap-4">
+                            <div class="w-8 h-8 bg-cyan-500 rounded-full flex items-center justify-center text-sm font-bold shrink-0">4</div>
+                            <div>
+                                <h4 class="font-bold mb-1">Gestación artificial</h4>
+                                <p class="text-sm text-slate-300">Desarrollo en útero artificial (tecnología en desarrollo) o elefanta sustituta.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8 p-4 bg-black/20 rounded-lg border border-cyan-500/20">
+                        <div class="text-xs text-cyan-300 font-mono">
+                            <i class="fas fa-info-circle mr-2"></i>
+                            Proyecto Colossal Biosciences: Objetivo 2028
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Comparativa Técnica -->
+                <div class="bg-white rounded-[2rem] p-8 border border-slate-200 shadow-lg">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-10 h-10 bg-rose-500 rounded-lg flex items-center justify-center text-white">
+                            <i class="fas fa-balance-scale"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900">Comparativa Técnica</h3>
+                    </div>
+                    
+                    <div class="space-y-6">
+                        <div>
+                            <h4 class="font-bold text-slate-800 mb-2">Ventana Temporal Posible</h4>
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-sm text-slate-600">Máxima edad del ADN recuperable</span>
+                                <span class="font-bold text-emerald-600">~1.2M años[citation:9]</span>
+                            </div>
+                            <div class="w-full bg-slate-200 rounded-full h-2">
+                                <div class="bg-emerald-500 h-2 rounded-full" style="width: 2%"></div>
+                            </div>
+                            <div class="text-xs text-slate-500 mt-1">Los dinosaurios se extinguieron hace 66M años → imposible recuperar ADN</div>
+                        </div>
+                        
+                        <div>
+                            <h4 class="font-bold text-slate-800 mb-2">Proteínas vs ADN</h4>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="bg-amber-50 p-3 rounded-lg">
+                                    <div class="text-xs text-amber-700 font-bold mb-1">COLÁGENO</div>
+                                    <div class="text-sm">Hasta 195M años[citation:9]</div>
+                                </div>
+                                <div class="bg-rose-50 p-3 rounded-lg">
+                                    <div class="text-xs text-rose-700 font-bold mb-1">ADN</div>
+                                    <div class="text-sm">Máx. 1.2M años[citation:9]</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="p-4 bg-slate-50 rounded-lg">
+                            <h4 class="font-bold text-slate-800 mb-2">Conclusión Científica Actual</h4>
+                            <p class="text-sm text-slate-600">
+                                La clonación de dinosaurios como en Jurassic Park es <span class="font-bold text-rose-600">científicamente imposible</span> debido a la degradación total del ADN. Los esfuerzos reales se centran en especies recientemente extintas (mamuts) o ingeniería inversa en aves[citation:1][citation:6].
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- NUEVAS TECNOLOGÍAS Y ENFOQUES -->
+        <section class="bg-gradient-to-r from-indigo-50 to-purple-50 rounded-[2.5rem] p-8 md:p-12 border border-indigo-100 mb-12">
+            <div class="text-center mb-10">
+                <h2 class="text-2xl font-bold text-slate-900">Enfoques Científicos Actuales</h2>
+                <p class="text-slate-600 mt-2">Alternativas reales a la ficción de Jurassic Park</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white p-6 rounded-2xl shadow-sm hover:shadow-lg transition-shadow">
+                    <div class="w-12 h-12 bg-indigo-100 rounded-xl flex items-center justify-center mb-4 text-indigo-600">
+                        <i class="fas fa-dna text-xl"></i>
+                    </div>
+                    <h5 class="font-bold text-indigo-900 mb-2">Paleoproteómica[citation:9]</h5>
+                    <p class="text-sm text-slate-600 mb-4">Estudio de proteínas antiguas como el colágeno, que pueden sobrevivir hasta 195 millones de años. Proporciona información evolutiva sin necesidad de ADN.</p>
+                    <div class="text-xs text-indigo-700 font-semibold">APLICACIÓN: Filogenia y relaciones evolutivas</div>
+                </div>
+                
+                <div class="bg-white p-6 rounded-2xl shadow-sm hover:shadow-lg transition-shadow">
+                    <div class="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center mb-4 text-green-600">
+                        <i class="fas fa-dove text-xl"></i>
+                    </div>
+                    <h5 class="font-bold text-green-900 mb-2">"Chickenosaurus"</h5>
+                    <p class="text-sm text-slate-600 mb-4">Activación de genes ancestrales en pollos para desarrollar rasgos dinosaurianos (dientes, cola, garras). Enfoque de ingeniería inversa.</p>
+                    <div class="text-xs text-green-700 font-semibold">ESTADO: Experimentos en desarrollo</div>
+                </div>
+                
+                <div class="bg-white p-6 rounded-2xl shadow-sm hover:shadow-lg transition-shadow">
+                    <div class="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center mb-4 text-purple-600">
+                        <i class="fas fa-brain text-xl"></i>
+                    </div>
+                    <h5 class="font-bold text-purple-900 mb-2">IA Predictiva[citation:5]</h5>
+                    <p class="text-sm text-slate-600 mb-4">Uso de inteligencia artificial para predecir genomas dinosaurios basándose en aves y reptiles modernos. Especulativo pero en desarrollo.</p>
+                    <div class="text-xs text-purple-700 font-semibold">TECNOLOGÍA: Transformers genómicos (AlphaGenome)</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TABLA COMPARATIVA DETALLADA -->
+        <section class="bg-white rounded-[2.5rem] p-8 md:p-12 shadow-xl shadow-slate-200/50 mb-12 border border-slate-100">
+            <h2 class="text-2xl font-bold text-slate-900 mb-8 text-center">Tabla Comparativa: Métodos de "Resurrección"</h2>
+            
+            <div class="overflow-x-auto rounded-xl border border-slate-200">
+                <table class="min-w-full divide-y divide-slate-200">
+                    <thead class="bg-slate-50">
+                        <tr>
+                            <th class="px-6 py-4 text-left text-xs font-bold text-slate-700 uppercase tracking-wider">Método</th>
+                            <th class="px-6 py-4 text-left text-xs font-bold text-slate-700 uppercase tracking-wider">Especie Objetivo</th>
+                            <th class="px-6 py-4 text-left text-xs font-bold text-slate-700 uppercase tracking-wider">Viabilidad Actual</th>
+                            <th class="px6 py-4 text-left text-xs font-bold text-slate-700 uppercase tracking-wider">Tiempo desde Extinción</th>
+                            <th class="px-6 py-4 text-left text-xs font-bold text-slate-700 uppercase tracking-wider">Principales Desafíos</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-200">
+                        <tr class="hover:bg-amber-50/30">
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <div class="font-medium text-slate-900">Jurassic Park (ficción)</div>
+                                <div class="text-sm text-slate-500">Clonación con ADN de ámbar</div>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">Dinosaurios</td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <span class="px-2 py-1 text-xs font-bold bg-rose-100 text-rose-800 rounded-full">IMPOSIBLE</span>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">66 millones de años</td>
+                            <td class="px-6 py-4">
+                                <div class="text-sm text-slate-600">ADN completamente degradado, falta de material genético intacto[citation:1][citation:6]</div>
+                            </td>
+                        </tr>
+                        <tr class="hover:bg-emerald-50/30">
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <div class="font-medium text-slate-900">Proyecto Mamut[citation:4][citation:8]</div>
+                                <div class="text-sm text-slate-500">CRISPR + células iPS</div>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">Mamut lanudo</td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <span class="px-2 py-1 text-xs font-bold bg-emerald-100 text-emerald-800 rounded-full">EN DESARROLLO</span>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">4,000 años</td>
+                            <td class="px-6 py-4">
+                                <div class="text-sm text-slate-600">Gestación artificial, comportamiento aprendido, ecosistema adecuado</div>
+                            </td>
+                        </tr>
+                        <tr class="hover:bg-blue-50/30">
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <div class="font-medium text-slate-900">Ingeniería inversa</div>
+                                <div class="text-sm text-slate-500">Activación genes atávicos</div>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">Rasgos dinosaurianos en aves</td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <span class="px-2 py-1 text-xs font-bold bg-blue-100 text-blue-800 rounded-full">EXPERIMENTAL</span>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">N/A (animales vivos)</td>
+                            <td class="px-6 py-4">
+                                <div class="text-sm text-slate-600">Complejidad del desarrollo embrionario, viabilidad del organismo resultante</div>
+                            </td>
+                        </tr>
+                        <tr class="hover:bg-purple-50/30">
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <div class="font-medium text-slate-900">IA predictiva[citation:5]</div>
+                                <div class="text-sm text-slate-500">Reconstrucción genómica</div>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">Dinosaurios teóricos</td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <span class="px-2 py-1 text-xs font-bold bg-purple-100 text-purple-800 rounded-full">ESPECULATIVO</span>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">66 millones de años</td>
+                            <td class="px-6 py-4">
+                                <div class="text-sm text-slate-600">Exactitud de predicciones, síntesis de genomas completos, desarrollo biológico</div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- VIDEO Y RECURSOS -->
+        <section class="bg-white rounded-[2.5rem] p-8 md:p-12 shadow-xl shadow-slate-200/50 mb-12 border border-slate-100">
+            <div class="flex flex-col md:flex-row gap-12 items-center">
+                <div class="flex-1">
+                    <h2 class="text-2xl font-bold text-slate-900 mb-6">Recursos Pedagógicos</h2>
+                    
+                    <div class="space-y-6">
+                        <div class="p-4 bg-slate-50 rounded-lg">
+                            <div class="flex items-center gap-3 mb-2">
+                                <i class="fas fa-video text-rose-500"></i>
+                                <h3 class="font-bold text-slate-800">Video Explicativo</h3>
+                            </div>
+                            <p class="text-sm text-slate-600 mb-3">El canal <strong>Ciencia de Sofá</strong> analiza los obstáculos científicos de Jurassic Park con rigor y claridad.</p>
+                            <a href="https://www.youtube.com/watch?v=fNjJhyjEZ38" target="_blank" class="inline-flex items-center gap-2 text-sm font-semibold text-rose-600 hover:text-rose-700">
+                                <i class="fab fa-youtube"></i> Ver en YouTube: "¿Es posible un Jurassic Park real?"
+                            </a>
+                        </div>
+                        
+                        <div class="p-4 bg-emerald-50 rounded-lg">
+                            <div class="flex items-center gap-3 mb-2">
+                                <i class="fas fa-book-open text-emerald-500"></i>
+                                <h3 class="font-bold text-slate-800">Referencias Científicas Clave</h3>
+                            </div>
+                            <ul class="text-sm text-slate-600 space-y-2">
+                                <li class="flex items-start gap-2">
+                                    <i class="fas fa-file-alt text-emerald-500 mt-1"></i>
+                                    <span><strong>Allentoft et al. (2012)</strong>: Vida media del ADN (~521 años). <em>Proc. R. Soc. B</em></span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i class="fas fa-file-alt text-emerald-500 mt-1"></i>
+                                    <span><strong>Yang et al. (2024)</strong>: Estabilidad del colágeno por interacciones n→π*. <em>ACS Cent. Sci.</em>[citation:9]</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i class="fas fa-file-alt text-emerald-500 mt-1"></i>
+                                    <span><strong>Slater & McNamara (2025)</strong>: 30 años después de Jurassic Park. <em>Nature Ecol. Evol.</em>[citation:6]</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="w-full md:w-96">
+                    <div class="bg-gradient-to-br from-slate-900 to-slate-800 rounded-2xl p-6 text-white">
+                        <h3 class="text-xl font-bold mb-4">Resumen Visual</h3>
+                        <div class="space-y-4">
+                            <div>
+                                <div class="flex justify-between mb-1">
+                                    <span class="text-sm">Recuperación ADN dinosaurio</span>
+                                    <span class="text-sm font-bold text-rose-400">0%</span>
+                                </div>
+                                <div class="w-full bg-slate-700 rounded-full h-2">
+                                    <div class="bg-rose-500 h-2 rounded-full" style="width: 0%"></div>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <div class="flex justify-between mb-1">
+                                    <span class="text-sm">Recuperación proteínas dinosaurio</span>
+                                    <span class="text-sm font-bold text-amber-400">~100%</span>
+                                </div>
+                                <div class="w-full bg-slate-700 rounded-full h-2">
+                                    <div class="bg-amber-500 h-2 rounded-full" style="width: 100%"></div>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <div class="flex justify-between mb-1">
+                                    <span class="text-sm">Desextinción mamut (2028)</span>
+                                    <span class="text-sm font-bold text-emerald-400">~60%</span>
+                                </div>
+                                <div class="w-full bg-slate-700 rounded-full h-2">
+                                    <div class="bg-emerald-500 h-2 rounded-full" style="width: 60%"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-6 p-4 bg-white/10 rounded-lg">
+                            <p class="text-sm">
+                                <i class="fas fa-lightbulb mr-2 text-yellow-400"></i>
+                                <strong>Conclusión pedagógica:</strong> Jurassic Park fue excelente ciencia ficción que popularizó la genética, pero la realidad científica actual muestra caminos diferentes y más complejos hacia la desextinción.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ENLACE SIGUIENTE LECCIÓN -->
+        <a href="#" class="group block bg-gradient-to-r from-slate-900 to-slate-800 hover:from-slate-800 hover:to-slate-900 rounded-[2rem] p-1 text-white transition-all transform hover:-translate-y-1">
+            <div class="flex items-center justify-between p-8">
+                <div>
+                    <span class="text-slate-400 text-xs font-bold uppercase tracking-widest mb-1 block">Siguiente Lección</span>
+                    <h3 class="text-2xl md:text-3xl font-bold group-hover:text-emerald-400 transition-colors">La Teoría del Caos en Sistemas Complejos</h3>
+                    <p class="text-slate-400 text-sm mt-2">Dr. Ian Malcolm, matemática de la imprevisibilidad y por qué "la vida se abre camino".</p>
+                </div>
+                <div class="w-16 h-16 bg-white/10 rounded-full flex items-center justify-center group-hover:bg-emerald-500 group-hover:text-white transition-all">
+                    <i class="fas fa-arrow-right text-xl"></i>
+                </div>
+            </div>
+        </a>
+
+    </main>
+
+    <footer class="bg-white border-t border-slate-200 py-12 mt-12">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <p class="text-slate-400 text-sm">
+                Universo de Saberes &copy; 2026. Creado por Carlos Martínez.
+                <br>Recurso educativo sin fines de lucro.
+            </p>
+        </div>
+    </footer>
+
+
+  <script defer src="/assets/site-shell.js"></script>
+</body>
+</html>

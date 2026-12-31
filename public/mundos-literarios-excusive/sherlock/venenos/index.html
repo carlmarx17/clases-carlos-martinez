@@ -1,0 +1,1446 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toxicología Holmesiana | Análisis Completo de Venenos en Sherlock Holmes</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fefaf6;
+            scroll-behavior: smooth;
+        }
+        .victorian-font {
+            font-family: 'Crimson Text', serif;
+        }
+        .card-shadow {
+            box-shadow: 0 10px 30px rgba(139, 69, 19, 0.1);
+        }
+        .toxic-gradient {
+            background: linear-gradient(135deg, #8B4513 0%, #D2691E 100%);
+        }
+        .arsenic-gradient {
+            background: linear-gradient(135deg, #3A5F0B 0%, #6B8E23 100%);
+        }
+        .cyanide-gradient {
+            background: linear-gradient(135deg, #1E3A8A 0%, #3B82F6 100%);
+        }
+        .strychnine-gradient {
+            background: linear-gradient(135deg, #7C2D12 0%, #C2410C 100%);
+        }
+        .botanical-gradient {
+            background: linear-gradient(135deg, #064E3B 0%, #10B981 100%);
+        }
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+        .fade-in {
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .toxic-border {
+            border: 2px solid transparent;
+            border-image: linear-gradient(45deg, #8B4513, #D2691E, #8B4513) 1;
+        }
+        .page-turn {
+            transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        .page-turn:hover {
+            transform: translateY(-8px) rotate(1deg);
+            box-shadow: 0 20px 40px rgba(139, 69, 19, 0.15);
+        }
+        .chemical-formula {
+            font-family: 'Cambria Math', serif;
+            background: rgba(139, 69, 19, 0.08);
+            border-left: 4px solid #8B4513;
+        }
+        .toxin-card {
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .toxin-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.7s;
+        }
+        .toxin-card:hover::before {
+            left: 100%;
+        }
+        .test-tube {
+            width: 40px;
+            height: 80px;
+            background: linear-gradient(to bottom, #f0f0f0, #e0e0e0);
+            border-radius: 0 0 20px 20px;
+            position: relative;
+            border: 2px solid #8B4513;
+        }
+        .test-tube::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 30%;
+            border-radius: 0 0 18px 18px;
+        }
+        .test-tube.arsenic::after { background: #3A5F0B; }
+        .test-tube.strychnine::after { background: #7C2D12; }
+        .test-tube.cyanide::after { background: #1E3A8A; }
+        .test-tube.belladonna::after { background: #064E3B; }
+        .poison-icon {
+            transition: transform 0.5s ease;
+        }
+        .poison-icon:hover {
+            transform: scale(1.2) rotate(10deg);
+        }
+        .periodic-cell {
+            background: white;
+            border: 2px solid #8B4513;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+        .periodic-cell:hover {
+            transform: scale(1.1);
+            box-shadow: 0 5px 15px rgba(139, 69, 19, 0.2);
+        }
+        .timeline-dot {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            position: absolute;
+            left: -8px;
+            top: 0;
+        }
+        .victorian-pattern {
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%238B4513' fill-opacity='0.1' fill-rule='evenodd'/%3E%3C/svg%3E");
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1e9e0;
+            border-radius: 10px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #8B4513;
+            border-radius: 10px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #D2691E;
+        }
+        .detail-box {
+            background: linear-gradient(135deg, rgba(139, 69, 19, 0.05) 0%, rgba(210, 105, 30, 0.05) 100%);
+            border-left: 4px solid #8B4513;
+            border-radius: 8px;
+        }
+    </style>
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/assets/site-shell.css">
+  <meta name="site-route" content="/mundos-literarios-excusive/sherlock/venenos">
+  <meta name="site-category" content="Mundos Literarios">
+  <meta name="site-label" content="Venenos">
+</head>
+<body class="text-slate-800">
+    <!-- Navegación -->
+    <nav class="bg-amber-900 text-amber-100 sticky top-0 z-50 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center gap-3">
+                    <div class="bg-amber-700 p-2 rounded-lg">
+                        <i class="fas fa-skull-crossbones text-lg"></i>
+                    </div>
+                    <span class="victorian-font font-bold text-xl tracking-wider">Toxicología <span class="text-amber-300">Holmesiana</span></span>
+                </div>
+                <div class="hidden md:flex gap-6 text-sm font-semibold">
+                    <a href="#introduccion" class="hover:text-amber-300 transition flex items-center gap-1"><i class="fas fa-flask"></i> Introducción</a>
+                    <a href="#arsenico" class="hover:text-amber-300 transition flex items-center gap-1"><i class="fas fa-atom"></i> Arsénico</a>
+                    <a href="#estricnina" class="hover:text-amber-300 transition flex items-center gap-1"><i class="fas fa-brain"></i> Estricnina</a>
+                    <a href="#cianuro" class="hover:text-amber-300 transition flex items-center gap-1"><i class="fas fa-wind"></i> Cianuro</a>
+                    <a href="#botanicos" class="hover:text-amber-300 transition flex items-center gap-1"><i class="fas fa-leaf"></i> Botánicos</a>
+                    <a href="#tabla" class="hover:text-amber-300 transition flex items-center gap-1"><i class="fas fa-table"></i> Tabla</a>
+                    <a href="#conclusion" class="hover:text-amber-300 transition flex items-center gap-1"><i class="fas fa-scroll"></i> Conclusión</a>
+                </div>
+                <button id="mobileMenuBtn" class="md:hidden text-2xl">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+        <!-- Menú móvil -->
+        <div id="mobileMenu" class="md:hidden hidden bg-amber-800 px-4 py-3">
+            <div class="flex flex-col gap-3">
+                <a href="#introduccion" class="hover:text-amber-300 transition flex items-center gap-2"><i class="fas fa-flask"></i> Introducción</a>
+                <a href="#arsenico" class="hover:text-amber-300 transition flex items-center gap-2"><i class="fas fa-atom"></i> Arsénico</a>
+                <a href="#estricnina" class="hover:text-amber-300 transition flex items-center gap-2"><i class="fas fa-brain"></i> Estricnina</a>
+                <a href="#cianuro" class="hover:text-amber-300 transition flex items-center gap-2"><i class="fas fa-wind"></i> Cianuro</a>
+                <a href="#botanicos" class="hover:text-amber-300 transition flex items-center gap-2"><i class="fas fa-leaf"></i> Botánicos</a>
+                <a href="#tabla" class="hover:text-amber-300 transition flex items-center gap-2"><i class="fas fa-table"></i> Tabla</a>
+                <a href="#conclusion" class="hover:text-amber-300 transition flex items-center gap-2"><i class="fas fa-scroll"></i> Conclusión</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-4 py-8">
+        <!-- Hero Section -->
+        <section class="mb-16 rounded-3xl overflow-hidden card-shadow relative">
+            <div class="toxic-gradient h-64 md:h-80 flex items-center justify-center relative">
+                <div class="absolute inset-0 bg-black/30"></div>
+                <div class="absolute top-0 right-0 w-64 h-64 bg-amber-700/20 rounded-full -mr-32 -mt-32"></div>
+                <div class="absolute bottom-0 left-0 w-64 h-64 bg-amber-900/20 rounded-full -ml-32 -mb-32"></div>
+                
+                <div class="relative z-10 text-center text-white px-4">
+                    <span class="inline-block px-4 py-1 bg-white/20 backdrop-blur-sm rounded-full text-sm font-semibold mb-4 border border-white/30">Química Forense Victoriana</span>
+                    <h1 class="victorian-font text-4xl md:text-6xl font-bold mb-4 leading-tight">El <span class="text-amber-300">Arte y Ciencia</span> de los Venenos</h1>
+                    <p class="text-xl md:text-2xl max-w-3xl mx-auto">Un análisis exhaustivo de los mecanismos letales en el canon de Sherlock Holmes</p>
+                </div>
+            </div>
+            
+            <div class="bg-white p-6 md:p-10">
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="text-center p-4">
+                        <div class="test-tube arsenic mx-auto mb-3"></div>
+                        <h3 class="font-bold text-slate-800 mb-1">Arsénico</h3>
+                        <p class="text-sm text-slate-600">El "Rey de los Venenos" victoriano</p>
+                    </div>
+                    <div class="text-center p-4">
+                        <div class="test-tube strychnine mx-auto mb-3"></div>
+                        <h3 class="font-bold text-slate-800 mb-1">Estricnina</h3>
+                        <p class="text-sm text-slate-600">El convulsivo mortal</p>
+                    </div>
+                    <div class="text-center p-4">
+                        <div class="test-tube cyanide mx-auto mb-3"></div>
+                        <h3 class="font-bold text-slate-800 mb-1">Cianuro</h3>
+                        <p class="text-sm text-slate-600">El asfixiante rápido</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Introducción -->
+        <section id="introduccion" class="mb-16 fade-in">
+            <div class="flex items-center gap-3 mb-8">
+                <div class="w-12 h-12 rounded-xl toxic-gradient flex items-center justify-center text-white">
+                    <i class="fas fa-flask text-xl"></i>
+                </div>
+                <div>
+                    <h2 class="victorian-font text-3xl font-bold text-slate-900">La Era Dorada del Envenenamiento</h2>
+                    <p class="text-slate-600">Contexto histórico y científico del Londres victoriano</p>
+                </div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-white p-6 rounded-3xl card-shadow toxic-border">
+                    <h3 class="victorian-font text-xl font-bold text-amber-800 mb-4">El "Siglo del Arsénico"</h3>
+                    <p class="text-slate-700 mb-4">El Londres de Holmes y Watson estaba inundado de toxicidad no regulada. El trióxido de arsénico, o "arsénico blanco", no era solo el arma del asesino sigiloso; era un elemento básico en la despensa y el tocador.</p>
+                    <div class="bg-amber-50 p-4 rounded-2xl border border-amber-200">
+                        <p class="text-sm font-bold text-amber-800 mb-2">El Pánico al Veneno (Poison Panic)</p>
+                        <p class="text-sm text-slate-600">La imaginación pública fue capturada por el miedo al envenenador doméstico, a menudo una esposa o sirviente que podía introducir un polvo insípido e inodoro en el té o las gachas.</p>
+                    </div>
+                </div>
+                
+                <div class="bg-white p-6 rounded-3xl card-shadow toxic-border">
+                    <h3 class="victorian-font text-xl font-bold text-amber-800 mb-4">Holmes: El Químico Detective</h3>
+                    <p class="text-slate-700 mb-4">En <em>Estudio en Escarlata</em>, Holmes se define inmediatamente por su competencia en el laboratorio: es un "químico de primera clase", un hombre que ve la escena del crimen como un sustrato químico esperando ser analizado.</p>
+                    <div class="flex items-center gap-4 mt-6">
+                        <div class="periodic-cell">
+                            <div class="font-bold text-lg">As</div>
+                            <div class="text-xs">Arsénico</div>
+                            <div class="text-xs font-bold text-slate-500">74.92</div>
+                        </div>
+                        <div class="periodic-cell">
+                            <div class="font-bold text-lg">Sb</div>
+                            <div class="text-xs">Antimonio</div>
+                            <div class="text-xs font-bold text-slate-500">121.76</div>
+                        </div>
+                        <div class="periodic-cell">
+                            <div class="font-bold text-lg">Hg</div>
+                            <div class="text-xs">Mercurio</div>
+                            <div class="text-xs font-bold text-slate-500">200.59</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-8 bg-white p-6 rounded-3xl card-shadow toxic-border">
+                <h3 class="victorian-font text-xl font-bold text-amber-800 mb-4">Contexto Histórico de la Toxicología Forense</h3>
+                <p class="text-slate-700 mb-4">La literatura de Arthur Conan Doyle no es simplemente una colección de narrativas de misterio; representa un archivo histórico de la transición crucial en la ciencia forense y la toxicología durante la era victoriana y eduardiana.</p>
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div class="detail-box p-4">
+                        <h4 class="font-bold text-amber-800 mb-2">Regulación Inexistente</h4>
+                        <p class="text-sm text-slate-700">A diferencia del entorno farmacéutico altamente regulado del siglo XXI, el Londres victoriano tenía una regulación sanitaria casi inexistente.</p>
+                    </div>
+                    <div class="detail-box p-4">
+                        <h4 class="font-bold text-amber-800 mb-2">Accesibilidad de Venenos</h4>
+                        <p class="text-sm text-slate-700">El trióxido de arsénico se vendía abiertamente en las tiendas de comestibles por unos pocos peniques, supuestamente como veneno para ratas o como "mejorador" cosmético.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Arsénico -->
+        <section id="arsenico" class="mb-16 fade-in">
+            <div class="flex items-center gap-3 mb-8">
+                <div class="w-12 h-12 rounded-xl arsenic-gradient flex items-center justify-center text-white">
+                    <i class="fas fa-skull text-xl"></i>
+                </div>
+                <div>
+                    <h2 class="victorian-font text-3xl font-bold text-slate-900">Parte I: El "Rey de los Venenos"</h2>
+                    <p class="text-slate-600">Trióxido de Arsénico (As₂O₃) - El Mimo del Cólera</p>
+                </div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-8 mb-8">
+                <div class="bg-white p-6 rounded-3xl card-shadow toxic-border">
+                    <h3 class="victorian-font text-xl font-bold text-green-800 mb-4">Química y Biodisponibilidad</h3>
+                    <p class="text-slate-700 mb-4">Químicamente, el arsénico se sitúa en el Grupo 15 de la tabla periódica, compartiendo propiedades con el fósforo, un hecho crucial para su toxicidad. En los sistemas biológicos, existe principalmente en dos estados de oxidación: arsenito trivalente (As³⁺) y arsenito pentavalente (As⁵⁺).</p>
+                    
+                    <div class="chemical-formula p-4 rounded-xl mb-4">
+                        <p class="font-mono text-center">$$ \text{Enzima-(SH)}_2 + \text{AsO}_2^- \rightarrow \text{Enzima-S}_2\text{(-As-OH)} + \text{OH}^- $$</p>
+                    </div>
+                    
+                    <div class="space-y-3">
+                        <div class="flex items-start gap-2">
+                            <div class="w-6 h-6 rounded-full bg-green-100 text-green-800 flex items-center justify-center text-xs font-bold mt-0.5">1</div>
+                            <p class="text-sm text-slate-700"><strong>Absorción rápida:</strong> Tras la ingestión, la absorción es rápida y casi completa.</p>
+                        </div>
+                        <div class="flex items-start gap-2">
+                            <div class="w-6 h-6 rounded-full bg-green-100 text-green-800 flex items-center justify-center text-xs font-bold mt-0.5">2</div>
+                            <p class="text-sm text-slate-700"><strong>Distribución tisular:</strong> Se distribuye rápidamente a tejidos ricos en proteínas, acumulándose en hígado, riñones y corazón.</p>
+                        </div>
+                        <div class="flex items-start gap-2">
+                            <div class="w-6 h-6 rounded-full bg-green-100 text-green-800 flex items-center justify-center text-xs font-bold mt-0.5">3</div>
+                            <p class="text-sm text-slate-700"><strong>Acumulación en queratina:</strong> Se acumula en cabello y uñas, permitiendo su detección décadas después.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white p-6 rounded-3xl card-shadow toxic-border">
+                    <h3 class="victorian-font text-xl font-bold text-green-800 mb-4">Mecanismo de Acción: El Sabotaje Metabólico Celular</h3>
+                    <p class="text-slate-700 mb-4">El arsénico no mata por trauma físico, sino por inanición metabólica a nivel molecular. Desmantela la capacidad del cuerpo para producir energía, actuando como un asfixiante celular.</p>
+                    
+                    <div class="space-y-4">
+                        <div class="p-3 bg-red-50 rounded-xl border border-red-200">
+                            <div class="flex items-center gap-2 mb-1">
+                                <i class="fas fa-biohazard text-red-600"></i>
+                                <span class="font-bold text-red-700">Inhibición del Complejo PDH</span>
+                            </div>
+                            <p class="text-sm text-slate-700">El arsenito trivalente reacciona con grupos tiol del ácido lipoico, "esposando" al cofactor e impidiendo la transferencia del grupo acetilo a la Coenzima A.</p>
+                        </div>
+                        
+                        <div class="p-3 bg-blue-50 rounded-xl border border-blue-200">
+                            <div class="flex items-center gap-2 mb-1">
+                                <i class="fas fa-bolt text-blue-600"></i>
+                                <span class="font-bold text-blue-700">Fallo Energético</span>
+                            </div>
+                            <p class="text-sm text-slate-700">La célula no puede convertir piruvato en acetil-CoA. El Ciclo de Krebs se detiene y la producción de ATP cesa.</p>
+                        </div>
+                        
+                        <div class="p-3 bg-purple-50 rounded-xl border border-purple-200">
+                            <div class="flex items-center gap-2 mb-1">
+                                <i class="fas fa-temperature-high text-purple-600"></i>
+                                <span class="font-bold text-purple-700">Arsenólisis (Efecto de Desacoplamiento)</span>
+                            </div>
+                            <p class="text-sm text-slate-700">El arseniato pentavalente sustituye al fosfato en la glucólisis, "desacoplando" la glucólisis de la producción de ATP.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-8 mb-8">
+                <div class="bg-white p-6 rounded-3xl card-shadow toxic-border">
+                    <h3 class="victorian-font text-xl font-bold text-green-800 mb-4">Presentación Clínica: El Mimo del Cólera</h3>
+                    <p class="text-slate-700 mb-4">Los síntomas de la intoxicación aguda eran virtualmente indistinguibles del Cólera Asiático, una enfermedad endémica y terrorífica en el Londres del siglo XIX.</p>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-start gap-3">
+                            <div class="w-8 h-8 rounded-full bg-red-100 text-red-800 flex items-center justify-center text-sm font-bold mt-0.5">1</div>
+                            <div>
+                                <h4 class="font-bold text-red-800">Gastroenteritis Violenta</h4>
+                                <p class="text-sm text-slate-700">Vómitos proyectivos y diarrea acuosa profusa, descrita clínicamente como "heces de agua de arroz", idéntica a la del cólera.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start gap-3">
+                            <div class="w-8 h-8 rounded-full bg-blue-100 text-blue-800 flex items-center justify-center text-sm font-bold mt-0.5">2</div>
+                            <div>
+                                <h4 class="font-bold text-blue-800">Deshidratación y Shock</h4>
+                                <p class="text-sm text-slate-700">La pérdida rápida de fluidos conduce a un shock hipovolémico, hipotensión severa y fallo renal oligúrico.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start gap-3">
+                            <div class="w-8 h-8 rounded-full bg-purple-100 text-purple-800 flex items-center justify-center text-sm font-bold mt-0.5">3</div>
+                            <div>
+                                <h4 class="font-bold text-purple-800">Cardiotoxicidad</h4>
+                                <p class="text-sm text-slate-700">El arsénico prolonga el intervalo QT del corazón, llevando a arritmias fatales como Torsades de Pointes.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-4 detail-box p-3">
+                        <p class="text-sm text-slate-700 italic">Esta ambigüedad diagnóstica permitía al asesino disfrazar el crimen como una "muerte natural" o "fiebre gástrica". Es aquí donde entra la necesidad de la agudeza forense de Holmes.</p>
+                    </div>
+                </div>
+                
+                <div class="bg-white p-6 rounded-3xl card-shadow toxic-border">
+                    <h3 class="victorian-font text-xl font-bold text-green-800 mb-4">Datos Toxicológicos</h3>
+                    
+                    <div class="space-y-4">
+                        <div class="p-4 bg-green-50 rounded-xl">
+                            <h4 class="font-bold text-green-800 mb-2">Vías de Administración</h4>
+                            <div class="grid grid-cols-2 gap-2">
+                                <div class="text-center p-2 bg-white rounded">
+                                    <i class="fas fa-mug-hot text-green-600 mb-1"></i>
+                                    <p class="text-xs font-bold">Oral</p>
+                                    <p class="text-xs text-slate-600">Té, alimentos</p>
+                                </div>
+                                <div class="text-center p-2 bg-white rounded">
+                                    <i class="fas fa-syringe text-green-600 mb-1"></i>
+                                    <p class="text-xs font-bold">Inyección</p>
+                                    <p class="text-xs text-slate-600">Casos raros</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="p-4 bg-amber-50 rounded-xl">
+                            <h4 class="font-bold text-amber-800 mb-2">Dosis Letales</h4>
+                            <div class="space-y-2">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm">Muerte en 24 horas</span>
+                                    <span class="font-bold text-amber-700">100-300 mg</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm">Muerte en 1-2 horas</span>
+                                    <span class="font-bold text-amber-700">>500 mg</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="p-4 bg-blue-50 rounded-xl">
+                            <h4 class="font-bold text-blue-800 mb-2">Tiempos de Aparición</h4>
+                            <div class="space-y-2">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm">Absorción</span>
+                                    <span class="font-bold text-blue-700">30-90 min</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm">Acumulación en cabello</span>
+                                    <span class="font-bold text-blue-700">2-3 semanas</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Pruebas Forenses -->
+            <div class="bg-white p-6 rounded-3xl card-shadow toxic-border mb-8">
+                <h3 class="victorian-font text-xl font-bold text-green-800 mb-6 text-center">Detección Forense en la Era Victoriana</h3>
+                
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="p-4 bg-green-50 rounded-2xl border border-green-200">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-10 h-10 rounded-lg bg-green-600 text-white flex items-center justify-center">
+                                <i class="fas fa-vial"></i>
+                            </div>
+                            <h4 class="victorian-font font-bold text-green-800 text-lg">Prueba de Marsh (1836)</h4>
+                        </div>
+                        <p class="text-sm text-slate-700 mb-3">Desarrollada por el químico británico James Marsh. Primera prueba capaz de detectar cantidades minúsculas de arsénico y presentarlas como evidencia visual irrefutable ante un jurado.</p>
+                        
+                        <div class="chemical-formula p-3 rounded-lg mb-3">
+                            <p class="font-mono text-sm text-center">$$ \text{Zn} + \text{H}_2\text{SO}_4 \rightarrow \text{ZnSO}_4 + 2\text{H} $$</p>
+                            <p class="font-mono text-sm text-center mt-1">$$ \text{As}_2\text{O}_3 + 12\text{H} \rightarrow 2\text{AsH}_3 + 3\text{H}_2\text{O} $$</p>
+                            <p class="font-mono text-sm text-center mt-1">$$ 2\text{AsH}_3 \xrightarrow{\Delta} 2\text{As}_{(s)} + 3\text{H}_2 $$</p>
+                        </div>
+                        
+                        <div class="space-y-2">
+                            <div class="flex items-center gap-2">
+                                <div class="w-3 h-3 rounded-full bg-green-600"></div>
+                                <span class="text-xs font-medium">Sensibilidad:</span>
+                                <span class="text-xs text-slate-600">0.02 mg de arsénico</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <div class="w-3 h-3 rounded-full bg-green-600"></div>
+                                <span class="text-xs font-medium">Resultado:</span>
+                                <span class="text-xs text-slate-600">Espejo de arsénico negro-metálico sellable para tribunal</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="p-4 bg-amber-50 rounded-2xl border border-amber-200">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-10 h-10 rounded-lg bg-amber-600 text-white flex items-center justify-center">
+                                <i class="fas fa-copper"></i>
+                            </div>
+                            <h4 class="victorian-font font-bold text-amber-800 text-lg">Prueba de Reinsch (1841)</h4>
+                        </div>
+                        <p class="text-sm text-slate-700 mb-3">Desarrollada por Hugo Reinsch. Prueba de cribado más simple y rápida, probablemente parte del kit de campo de Holmes en Baker Street debido a su simplicidad.</p>
+                        
+                        <div class="chemical-formula p-3 rounded-lg mb-3">
+                            <p class="font-mono text-sm text-center">$$ 3\text{Cu}_{(s)} + 2\text{As}^{3+}_{(aq)} \rightarrow \text{Cu}_3\text{As}_{(s)} $$</p>
+                        </div>
+                        
+                        <div class="space-y-2">
+                            <div class="flex items-center gap-2">
+                                <div class="w-4 h-4 rounded bg-gray-800"></div>
+                                <span class="text-xs font-medium">Negro Opaco / Gris Oscuro:</span>
+                                <span class="text-xs text-slate-600">Arsénico (Cu₃As)</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <div class="w-4 h-4 rounded bg-purple-600"></div>
+                                <span class="text-xs font-medium">Púrpura / Violeta:</span>
+                                <span class="text-xs text-slate-600">Antimonio (Cu₂Sb)</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <div class="w-4 h-4 rounded bg-gray-300"></div>
+                                <span class="text-xs font-medium">Plateado Brillante:</span>
+                                <span class="text-xs text-slate-600">Mercurio (amalgama de cobre)</span>
+                            </div>
+                        </div>
+                        
+                        <p class="text-xs text-slate-600 mt-3">Esta prueba permitía a un investigador como Holmes descartar rápidamente causas naturales antes de proceder a análisis más complejos como el de Marsh.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Video Section Added Here -->
+            <div class="mt-8 bg-white p-6 rounded-3xl card-shadow toxic-border">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-10 h-10 rounded-lg bg-red-600 text-white flex items-center justify-center">
+                        <i class="fab fa-youtube text-xl"></i>
+                    </div>
+                    <h3 class="victorian-font text-xl font-bold text-slate-900">Análisis Visual: Derrotando al Rey de los Venenos</h3>
+                </div>
+                <div class="aspect-w-16 aspect-h-9 relative pb-[56.25%] h-0 overflow-hidden rounded-xl shadow-lg border-4 border-amber-900/10">
+                    <iframe 
+                        src="https://www.youtube.com/embed/npQMHQL-bz8" 
+                        title="Arsénico y el Test de Marsh"
+                        class="absolute top-0 left-0 w-full h-full" 
+                        frameborder="0" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                        allowfullscreen>
+                    </iframe>
+                </div>
+                <p class="mt-4 text-sm text-slate-600 text-center italic">Video cortesía de Reacciona Explota: Una mirada profunda a la historia del arsénico y la creación del Test de Marsh.</p>
+            </div>
+        </section>
+
+        <!-- Estricnina -->
+        <section id="estricnina" class="mb-16 fade-in">
+            <div class="flex items-center gap-3 mb-8">
+                <div class="w-12 h-12 rounded-xl strychnine-gradient flex items-center justify-center text-white">
+                    <i class="fas fa-brain text-xl"></i>
+                </div>
+                <div>
+                    <h2 class="victorian-font text-3xl font-bold text-slate-900">Parte II: El Convulsivo Alcaloide</h2>
+                    <p class="text-slate-600">Estricnina - La Tormenta Espinal</p>
+                </div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-8 mb-8">
+                <div class="bg-white p-6 rounded-3xl card-shadow toxic-border">
+                    <h3 class="victorian-font text-xl font-bold text-orange-800 mb-4">Origen y Química</h3>
+                    <p class="text-slate-700 mb-4">La estricnina es un alcaloide indol extremadamente amargo derivado de las semillas del árbol <em>Strychnos nux-vomica</em>, nativo de la India y el sudeste asiático. Este origen geográfico refuerza los temas "imperiales" en las historias de Holmes.</p>
+                    
+                    <div class="p-4 bg-orange-50 rounded-2xl mb-4">
+                        <div class="flex items-center gap-3 mb-3">
+                            <div class="poison-icon text-3xl text-orange-700">
+                                <i class="fas fa-seedling"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-orange-800">Uso Paradójico en el Siglo XIX</h4>
+                                <p class="text-sm text-slate-600">Paradójicamente, la estricnina se utilizaba en dosis bajas como tónico medicinal para estimular la digestión y la "energía nerviosa", una práctica peligrosa que condujo a numerosos envenenamientos accidentales.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="detail-box p-4">
+                        <h4 class="font-bold text-orange-800 mb-2">Aparece en el Canon de Holmes</h4>
+                        <p class="text-sm text-slate-700">La estricnina aparece prominentemente en el canon de Holmes, notablemente en <em>El Signo de los Cuatro</em> (donde Bartholomew Sholto es encontrado muerto con una mueca rictus).</p>
+                    </div>
+                </div>
+                
+                <div class="bg-white p-6 rounded-3xl card-shadow toxic-border">
+                    <h3 class="victorian-font text-xl font-bold text-orange-800 mb-4">Mecanismo de Acción: La Tormenta Espinal</h3>
+                    <p class="text-slate-700 mb-4">La estricnina es una neurotoxina potente que afecta el sistema nervioso central, específicamente la médula espinal. A diferencia del arsénico que ataca el metabolismo, la estricnina causa la muerte por excitotoxicidad descontrolada.</p>
+                    
+                    <div class="p-4 bg-orange-50 rounded-2xl">
+                        <h4 class="font-bold text-orange-800 mb-3">Antagonismo del Receptor de Glicina</h4>
+                        
+                        <div class="space-y-3">
+                            <div class="flex items-start gap-2">
+                                <div class="w-6 h-6 rounded-full bg-orange-100 text-orange-800 flex items-center justify-center text-xs font-bold mt-0.5">1</div>
+                                <p class="text-sm text-slate-700">La molécula de estricnina se une al sitio de unión de la glicina en el receptor post-sináptico (GlyR).</p>
+                            </div>
+                            <div class="flex items-start gap-2">
+                                <div class="w-6 h-6 rounded-full bg-orange-100 text-orange-800 flex items-center justify-center text-xs font-bold mt-0.5">2</div>
+                                <p class="text-sm text-slate-700">Bloquea físicamente la entrada de la glicina, impidiendo la apertura del canal de cloruro (Cl⁻) que normalmente hiperpolarizaría (inhibiría) la neurona.</p>
+                            </div>
+                            <div class="flex items-start gap-2">
+                                <div class="w-6 h-6 rounded-full bg-orange-100 text-orange-800 flex items-center justify-center text-xs font-bold mt-0.5">3</div>
+                                <p class="text-sm text-slate-700">Sin esta inhibición ("frenos"), los arcos reflejos espinales se vuelven hiperexcitables.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-4 p-3 bg-red-50 rounded-xl">
+                        <p class="text-sm text-slate-700"><strong>Resultado Fisiológico:</strong> Cualquier estímulo sensorial normal—un ruido fuerte, una luz brillante, o un toque suave—desencadena una descarga masiva y desorganizada de las neuronas motoras.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-8 mb-8">
+                <div class="bg-white p-6 rounded-3xl card-shadow toxic-border">
+                    <h3 class="victorian-font text-xl font-bold text-orange-800 mb-4">Presentación Clínica: La Muerte Viviente</h3>
+                    <p class="text-slate-700 mb-4">La intoxicación por estricnina es una de las muertes más agonizantes descritas en la literatura médica, un hecho que Doyle utiliza para lograr un efecto dramático máximo.</p>
+                    
+                    <div class="space-y-4">
+                        <div class="p-3 bg-red-50 rounded-xl">
+                            <div class="flex items-center gap-2 mb-1">
+                                <i class="fas fa-user-injured text-red-600"></i>
+                                <span class="font-bold text-red-700">Prodromo (15-30 min)</span>
+                            </div>
+                            <p class="text-sm text-slate-700">Sensación de aprensión, rigidez en los músculos de la mandíbula y una agudeza sensorial aumentada (hiperestesia).</p>
+                        </div>
+                        
+                        <div class="p-3 bg-yellow-50 rounded-xl">
+                            <div class="flex items-center gap-2 mb-1">
+                                <i class="fas fa-archway text-yellow-600"></i>
+                                <span class="font-bold text-yellow-700">Opistótonos (1-2 horas)</span>
+                            </div>
+                            <p class="text-sm text-slate-700">El cuerpo se arquea hacia atrás en una posición rígida conocida como opistótonos. La víctima descansa solo sobre los talones y la parte posterior de la cabeza, formando un puente humano grotesco.</p>
+                        </div>
+                        
+                        <div class="p-3 bg-purple-50 rounded-xl">
+                            <div class="flex items-center gap-2 mb-1">
+                                <i class="fas fa-grin-tears text-purple-600"></i>
+                                <span class="font-bold text-purple-700">Rísus Sardonicus</span>
+                            </div>
+                            <p class="text-sm text-slate-700">Los músculos faciales sufren espasmos sostenidos, tirando de las comisuras de la boca hacia atrás y exponiendo los dientes en una sonrisa fija y aterradora.</p>
+                        </div>
+                        
+                        <div class="p-3 bg-blue-50 rounded-xl">
+                            <div class="flex items-center gap-2 mb-1">
+                                <i class="fas fa-eye text-blue-600"></i>
+                                <span class="font-bold text-blue-700">Consciencia Preservada</span>
+                            </div>
+                            <p class="text-sm text-slate-700">Crucialmente, y a diferencia de una crisis epiléptica, la víctima permanece completamente consciente y lúcida durante todo el proceso. Experimenta un dolor insoportable y terror absoluto.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white p-6 rounded-3xl card-shadow toxic-border">
+                    <h3 class="victorian-font text-xl font-bold text-orange-800 mb-4">Datos Toxicológicos y Detección</h3>
+                    
+                    <div class="space-y-4">
+                        <div class="p-4 bg-orange-50 rounded-xl">
+                            <h4 class="font-bold text-orange-800 mb-2">Vías de Administración</h4>
+                            <div class="grid grid-cols-3 gap-2">
+                                <div class="text-center p-2 bg-white rounded">
+                                    <i class="fas fa-pills text-orange-600 mb-1"></i>
+                                    <p class="text-xs font-bold">Oral</p>
+                                </div>
+                                <div class="text-center p-2 bg-white rounded">
+                                    <i class="fas fa-syringe text-orange-600 mb-1"></i>
+                                    <p class="text-xs font-bold">IM</p>
+                                </div>
+                                <div class="text-center p-2 bg-white rounded">
+                                    <i class="fas fa-tint text-orange-600 mb-1"></i>
+                                    <p class="text-xs font-bold">SC</p>
+                                </div>
+                            </div>
+                            <p class="text-xs text-slate-600 mt-2">Absorción rápida (15-30 minutos). Distribuye a SNC rápidamente.</p>
+                        </div>
+                        
+                        <div class="p-4 bg-red-50 rounded-xl">
+                            <h4 class="font-bold text-red-800 mb-2">Dosis Letales</h4>
+                            <div class="space-y-2">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm">Muerte por asfixia</span>
+                                    <span class="font-bold text-red-700">5-15 mg</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm">Muerte en</span>
+                                    <span class="font-bold text-red-700">1-2 horas</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="p-4 bg-purple-50 rounded-xl">
+                            <h4 class="font-bold text-purple-800 mb-2">Mecanismo de Muerte</h4>
+                            <p class="text-sm text-slate-700">Asfixia debido a la parálisis y contracción sostenida del diafragma y los músculos intercostales, o por agotamiento metabólico.</p>
+                        </div>
+                        
+                        <div class="p-4 bg-blue-50 rounded-xl">
+                            <h4 class="font-bold text-blue-800 mb-2">Detección Forense</h4>
+                            <p class="text-sm text-slate-700">Pruebas de color (púrpura que se desvanece con dicromato/ácido sulfúrico).</p>
+                            <div class="mt-2 detail-box p-2">
+                                <p class="text-xs text-slate-700 italic">"Holmes, con su conocimiento enciclopédico, puede diagnosticar la causa de la muerte instantáneamente al observar la rigidez cadavérica inusual o la expresión facial contorsionada."</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Cianuro -->
+        <section id="cianuro" class="mb-16 fade-in">
+            <div class="flex items-center gap-3 mb-8">
+                <div class="w-12 h-12 rounded-xl cyanide-gradient flex items-center justify-center text-white">
+                    <i class="fas fa-wind text-xl"></i>
+                </div>
+                <div>
+                    <h2 class="victorian-font text-3xl font-bold text-slate-900">Parte III: El Asfixiante Rápido</h2>
+                    <p class="text-slate-600">Cianuro - Sofocación Mitocondrial</p>
+                </div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-8 mb-8">
+                <div class="bg-white p-6 rounded-3xl card-shadow toxic-border">
+                    <h3 class="victorian-font text-xl font-bold text-blue-800 mb-4">Química y Fuentes Naturales</h3>
+                    <p class="text-slate-700 mb-4">El cianuro (CN⁻) se encuentra naturalmente en forma de glucósidos cianogénicos (como la amigdalina) dentro de plantas como las almendras amargas (Prunus dulcis var. amara), el laurel cerezo y las semillas de manzana y albaricoque.</p>
+                    
+                    <div class="p-4 bg-blue-50 rounded-2xl mb-4">
+                        <div class="flex items-center gap-3 mb-3">
+                            <div class="poison-icon text-3xl text-blue-700">
+                                <i class="fas fa-seedling"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-blue-800">El Olor a "Almendras Amargas"</h4>
+                                <p class="text-sm text-slate-600">Un tropo famoso en la ficción de detectives es la identificación del cianuro por su olor característico. Sin embargo, la investigación moderna indica que la capacidad de oler el cianuro es un rasgo genético ligado al cromosoma X.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center justify-center gap-6 mt-4">
+                            <div class="text-center">
+                                <div class="w-16 h-16 rounded-full bg-blue-100 flex items-center justify-center mx-auto mb-2">
+                                    <i class="fas fa-check text-blue-600 text-2xl"></i>
+                                </div>
+                                <p class="text-xs font-bold text-blue-800">Puede olerlo</p>
+                                <p class="text-xs text-slate-600">40-60%</p>
+                            </div>
+                            <div class="text-center">
+                                <div class="w-16 h-16 rounded-full bg-gray-100 flex items-center justify-center mx-auto mb-2">
+                                    <i class="fas fa-times text-gray-600 text-2xl"></i>
+                                </div>
+                                <p class="text-xs font-bold text-gray-800">No puede olerlo</p>
+                                <p class="text-xs text-slate-600">40-60%</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="detail-box p-4">
+                        <h4 class="font-bold text-blue-800 mb-2">En el Canon de Holmes</h4>
+                        <p class="text-sm text-slate-700">En el canon, se asume que Holmes posee esta facultad sensorial superior, permitiéndole detectar el veneno olfativamente en casos como <em>Estudio en Escarlata</em>.</p>
+                    </div>
+                </div>
+                
+                <div class="bg-white p-6 rounded-3xl card-shadow toxic-border">
+                    <h3 class="victorian-font text-xl font-bold text-blue-800 mb-4">Mecanismo de Acción: Sofocación Mitocondrial</h3>
+                    <p class="text-slate-700 mb-4">El cianuro es un hipoxiante histotóxico. No impide que el oxígeno entre en la sangre (como lo haría el estrangulamiento); impide que las células utilicen el oxígeno que se les entrega.</p>
+                    
+                    <div class="p-4 bg-blue-50 rounded-2xl">
+                        <h4 class="font-bold text-blue-800 mb-3">Inhibición de la Citocromo c Oxidasa</h4>
+                        
+                        <div class="space-y-3">
+                            <div class="flex items-start gap-2">
+                                <div class="w-6 h-6 rounded-full bg-blue-100 text-blue-800 flex items-center justify-center text-xs font-bold mt-0.5">1</div>
+                                <p class="text-sm text-slate-700">El Complejo IV (Citocromo c Oxidasa) contiene un centro de hierro hemo (hemo a₃).</p>
+                            </div>
+                            <div class="flex items-start gap-2">
+                                <div class="w-6 h-6 rounded-full bg-blue-100 text-blue-800 flex items-center justify-center text-xs font-bold mt-0.5">2</div>
+                                <p class="text-sm text-slate-700">El ion cianuro (CN⁻) tiene una afinidad extremadamente alta por el estado férrico (Fe³⁺) de este hierro hemo.</p>
+                            </div>
+                            <div class="flex items-start gap-2">
+                                <div class="w-6 h-6 rounded-full bg-blue-100 text-blue-800 flex items-center justify-center text-xs font-bold mt-0.5">3</div>
+                                <p class="text-sm text-slate-700">El cianuro se une irreversiblemente al Fe³⁺ en la Citocromo c Oxidasa.</p>
+                            </div>
+                            <div class="flex items-start gap-2">
+                                <div class="w-6 h-6 rounded-full bg-blue-100 text-blue-800 flex items-center justify-center text-xs font-bold mt-0.5">4</div>
+                                <p class="text-sm text-slate-700">Esto bloquea la transferencia de electrones al oxígeno. La cadena de transporte de electrones se detiene ("atasco de tráfico molecular").</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-4 p-3 bg-red-50 rounded-xl">
+                        <p class="text-sm text-slate-700"><strong>Resultado:</strong> Las células se asfixian químicamente a pesar de estar bañadas en sangre rica en oxígeno. La muerte resulta del fallo rápido del sistema nervioso central y del corazón.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-8 mb-8">
+                <div class="bg-white p-6 rounded-3xl card-shadow toxic-border">
+                    <h3 class="victorian-font text-xl font-bold text-blue-800 mb-4">Presentación Clínica</h3>
+                    
+                    <div class="space-y-4">
+                        <div class="p-3 bg-red-50 rounded-xl">
+                            <div class="flex items-center gap-2 mb-1">
+                                <i class="fas fa-skull text-red-600"></i>
+                                <span class="font-bold text-red-700">Muerte Rápida</span>
+                            </div>
+                            <p class="text-sm text-slate-700">Mientras que el arsénico tarda horas o días, el cianuro mata en minutos. Es el veneno del espía, del suicida desesperado y del asesino calculador.</p>
+                        </div>
+                        
+                        <div class="p-3 bg-blue-50 rounded-xl">
+                            <div class="flex items-center gap-2 mb-1">
+                                <i class="fas fa-tint text-blue-600"></i>
+                                <span class="font-bold text-blue-700">Coloración Sanguínea</span>
+                            </div>
+                            <p class="text-sm text-slate-700">La sangre venosa permanece de color rojo brillante (oxigenada) porque los tejidos no pueden extraer el O₂, lo que a veces conduce a una coloración "rojo cereza" de la piel en el examen post-mortem.</p>
+                        </div>
+                        
+                        <div class="p-3 bg-purple-50 rounded-xl">
+                            <div class="flex items-center gap-2 mb-1">
+                                <i class="fas fa-lungs text-purple-600"></i>
+                                <span class="font-bold text-purple-700">Signos Respiratorios</span>
+                            </div>
+                            <p class="text-sm text-slate-700">Hiperpnea inicial seguida de apnea. A menudo la cianosis (color azul) es lo que prevalece debido al fallo cardíaco.</p>
+                        </div>
+                        
+                        <div class="p-3 bg-green-50 rounded-xl">
+                            <div class="flex items-center gap-2 mb-1">
+                                <i class="fas fa-brain text-green-600"></i>
+                                <span class="font-bold text-green-700">Síntomas Neurológicos</span>
+                            </div>
+                            <p class="text-sm text-slate-700">Dolor de cabeza, vértigo, confusión, convulsiones, coma y muerte.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white p-6 rounded-3xl card-shadow toxic-border">
+                    <h3 class="victorian-font text-xl font-bold text-blue-800 mb-4">Datos Toxicológicos</h3>
+                    
+                    <div class="space-y-4">
+                        <div class="p-4 bg-blue-50 rounded-xl">
+                            <h4 class="font-bold text-blue-800 mb-2">Vías de Administración</h4>
+                            <div class="grid grid-cols-3 gap-2">
+                                <div class="text-center p-2 bg-white rounded">
+                                    <i class="fas fa-pills text-blue-600 mb-1"></i>
+                                    <p class="text-xs font-bold">Oral</p>
+                                </div>
+                                <div class="text-center p-2 bg-white rounded">
+                                    <i class="fas fa-wind text-blue-600 mb-1"></i>
+                                    <p class="text-xs font-bold">Inhalación</p>
+                                </div>
+                                <div class="text-center p-2 bg-white rounded">
+                                    <i class="fas fa-tint text-blue-600 mb-1"></i>
+                                    <p class="text-xs font-bold">Percutánea</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="p-4 bg-red-50 rounded-xl">
+                            <h4 class="font-bold text-red-800 mb-2">Dosis Letales</h4>
+                            <div class="space-y-2">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm">Cianuro de hidrógeno (HCN)</span>
+                                    <span class="font-bold text-red-700">50-100 mg</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm">Cianuro de potasio (KCN)</span>
+                                    <span class="font-bold text-red-700">200-300 mg</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm">Tiempo hasta la muerte</span>
+                                    <span class="font-bold text-red-700">2-10 min</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="p-4 bg-purple-50 rounded-xl">
+                            <h4 class="font-bold text-purple-800 mb-2">Tiempos de Aparición</h4>
+                            <div class="space-y-2">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm">Inhalación</span>
+                                    <span class="font-bold text-purple-700">Segundos</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm">Ingestión</span>
+                                    <span class="font-bold text-purple-700">15-30 min</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Prueba del Azul de Prusia -->
+            <div class="bg-white p-6 rounded-3xl card-shadow toxic-border">
+                <h3 class="victorian-font text-xl font-bold text-blue-800 mb-6 text-center">Detección Forense: La Prueba del Azul de Prusia</h3>
+                
+                <p class="text-slate-700 mb-6 text-center">La detección del cianuro en la época victoriana se basaba en la formación de Azul de Prusia (hexacianoferrato(II) de hierro(III)), un pigmento azul intenso descubierto accidentalmente en el siglo XVIII.</p>
+                
+                <div class="grid md:grid-cols-3 gap-6 mb-6">
+                    <div class="p-4 bg-blue-50 rounded-2xl border border-blue-200">
+                        <div class="text-center mb-3">
+                            <div class="w-16 h-16 rounded-full bg-blue-600 text-white flex items-center justify-center mx-auto text-2xl">
+                                1
+                            </div>
+                        </div>
+                        <h4 class="font-bold text-blue-800 text-center mb-2">Destilación</h4>
+                        <p class="text-sm text-slate-700 text-center">El tejido o contenido estomacal se destila para aislar el HCN volátil.</p>
+                    </div>
+                    
+                    <div class="p-4 bg-blue-50 rounded-2xl border border-blue-200">
+                        <div class="text-center mb-3">
+                            <div class="w-16 h-16 rounded-full bg-blue-600 text-white flex items-center justify-center mx-auto text-2xl">
+                                2
+                            </div>
+                        </div>
+                        <h4 class="font-bold text-blue-800 text-center mb-2">Formación de Cianuro de Sodio</h4>
+                        <p class="text-sm text-slate-700 text-center">El destilado se trata con hidróxido de sodio (NaOH) para formar cianuro de sodio.</p>
+                    </div>
+                    
+                    <div class="p-4 bg-blue-50 rounded-2xl border border-blue-200">
+                        <div class="text-center mb-3">
+                            <div class="w-16 h-16 rounded-full bg-blue-600 text-white flex items-center justify-center mx-auto text-2xl">
+                                3
+                            </div>
+                        </div>
+                        <h4 class="font-bold text-blue-800 text-center mb-2">Adición de Reactivos</h4>
+                        <p class="text-sm text-slate-700 text-center">Se añade sulfato ferroso (FeSO₄) y se calienta. Luego se acidifica con HCl y se añade cloruro férrico (FeCl₃).</p>
+                    </div>
+                </div>
+                
+                <div class="chemical-formula p-4 rounded-xl mb-6">
+                    <h4 class="font-bold text-blue-800 text-center mb-3">Ecuaciones Químicas</h4>
+                    <div class="space-y-3">
+                        <p class="font-mono text-center">$$ \text{Fe}^{2+} + 6\text{CN}^- \rightarrow [\text{Fe(CN)}_6]^{4-} $$</p>
+                        <p class="font-mono text-center">$$ 4\text{Fe}^{3+} + 3[\text{Fe(CN)}_6]^{4-} \rightarrow \text{Fe}_4[\text{Fe(CN)}_6]_3 $$</p>
+                    </div>
+                </div>
+                
+                <div class="mt-6 p-4 bg-blue-100 rounded-2xl border border-blue-300">
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 rounded-lg bg-blue-800 flex items-center justify-center">
+                            <i class="fas fa-palette text-white text-xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-blue-900">Azul de Prusia (Prussian Blue)</h4>
+                            <p class="text-sm text-blue-800">La aparición de este precipitado azul intenso era una confirmación definitiva de envenenamiento por cianuro. La estructura de red cúbica del Azul de Prusia atrapa el cianuro en una jaula de hierro estable, proporcionando una evidencia visual duradera.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Venenos Botánicos -->
+        <section id="botanicos" class="mb-16 fade-in">
+            <div class="flex items-center gap-3 mb-8">
+                <div class="w-12 h-12 rounded-xl botanical-gradient flex items-center justify-center text-white">
+                    <i class="fas fa-leaf text-xl"></i>
+                </div>
+                <div>
+                    <h2 class="victorian-font text-3xl font-bold text-slate-900">Parte IV: El Laboratorio Colonial</h2>
+                    <p class="text-slate-600">Venenos Botánicos en el Imperio Británico</p>
+                </div>
+            </div>
+            
+            <div class="bg-white p-6 rounded-3xl card-shadow toxic-border mb-8">
+                <h3 class="victorian-font text-xl font-bold text-emerald-800 mb-4">Contexto Imperial</h3>
+                <p class="text-slate-700 mb-4">El canon de Holmes es rico en venenos de origen vegetal, reflejando la expansión imperial británica y la introducción de floras exóticas en la metrópolis. Holmes mismo es descrito como "bien versado en belladona, opio y venenos en general".</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-6 mb-8">
+                <!-- Belladona -->
+                <div class="toxin-card bg-white p-5 rounded-3xl card-shadow toxic-border">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h3 class="victorian-font font-bold text-emerald-800 text-lg">Belladona</h3>
+                            <p class="text-sm text-slate-600"><em>Atropa belladonna</em> - Sombra de la Noche Mortal</p>
+                        </div>
+                        <div class="test-tube belladonna"></div>
+                    </div>
+                    
+                    <p class="text-sm text-slate-700 mb-4">Contiene alcaloides tropanos como la atropina (hiosciamina) y la escopolamina.</p>
+                    
+                    <div class="p-3 bg-emerald-50 rounded-xl mb-4">
+                        <h4 class="font-bold text-emerald-800 mb-2">Mecanismo: Síndrome Anticolinérgico</h4>
+                        <p class="text-xs text-slate-700">La atropina es un antagonista competitivo de los receptores muscarínicos de acetilcolina (mAChRs) en el sistema nervioso parasimpático. Al bloquear estos receptores, inhibe las funciones de "descanso y digestión".</p>
+                    </div>
+                    
+                    <div class="space-y-2">
+                        <div class="flex items-center gap-2">
+                            <i class="fas fa-eye text-emerald-600"></i>
+                            <span class="text-sm font-medium text-slate-700">Pupilas dilatadas (midriasis) y cicloplejia</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i class="fas fa-tint text-emerald-600"></i>
+                            <span class="text-sm font-medium text-slate-700">Boca seca, anhidrosis (bloqueo de glándulas)</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i class="fas fa-thermometer-full text-emerald-600"></i>
+                            <span class="text-sm font-medium text-slate-700">Hipertermia severa por falta de sudoración</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i class="fas fa-brain text-emerald-600"></i>
+                            <span class="text-sm font-medium text-slate-700">Delirio, alucinaciones vívidas, agitación</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i class="fas fa-vial text-emerald-600"></i>
+                            <span class="text-sm font-medium text-slate-700">Retención urinaria</span>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-4 detail-box p-3">
+                        <p class="text-xs text-slate-700 italic">En <em>La Aventura del Detective Moribundo</em>, Holmes simula una enfermedad debilitante. Su conocimiento de estos alcaloides sugiere que sabía cómo manipular signos fisiológicos (por ejemplo, usar belladona para dilatar sus pupilas y parecer enfermo/febril) para engañar a Watson y al criminal.</p>
+                    </div>
+                </div>
+                
+                <!-- Acónito -->
+                <div class="toxin-card bg-white p-5 rounded-3xl card-shadow toxic-border">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h3 class="victorian-font font-bold text-purple-800 text-lg">Acónito</h3>
+                            <p class="text-sm text-slate-600"><em>Aconitum napellus</em> - La Reina de los Venenos</p>
+                        </div>
+                        <div class="text-purple-700 text-2xl">
+                            <i class="fas fa-snowflake"></i>
+                        </div>
+                    </div>
+                    
+                    <p class="text-sm text-slate-700 mb-4">Derivado de la planta Aconitum napellus (matalobos) o Aconitum ferox (acónito indio), la aconitina es una de las toxinas vegetales más potentes conocidas.</p>
+                    
+                    <div class="p-3 bg-purple-50 rounded-xl mb-4">
+                        <h4 class="font-bold text-purple-800 mb-2">Mecanismo: Activación de Canales de Sodio</h4>
+                        <p class="text-xs text-slate-700">A diferencia de la tetrodotoxina (que bloquea los canales), la aconitina fuerza a los canales de sodio dependientes de voltaje (Naᵥ) a permanecer abiertos, causando una despolarización persistente.</p>
+                    </div>
+                    
+                    <div class="space-y-2">
+                        <div class="flex items-center gap-2">
+                            <i class="fas fa-ice-cream text-purple-600"></i>
+                            <span class="text-sm font-medium text-slate-700">Parestesia intensa (hormigueo y entumecimiento)</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i class="fas fa-heart text-purple-600"></i>
+                            <span class="text-sm font-medium text-slate-700">Arritmias cardíacas refractarias (fibrilación ventricular)</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i class="fas fa-wind text-purple-600"></i>
+                            <span class="text-sm font-medium text-slate-700">Parálisis respiratoria</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i class="fas fa-water text-purple-600"></i>
+                            <span class="text-sm font-medium text-slate-700">Sensación de "agua helada corriendo por las venas"</span>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-4 detail-box p-3">
+                        <p class="text-xs text-slate-700 italic">La parestesia comienza en la boca y la lengua y se extiende a las extremidades. La muerte sobreviene por arritmias cardíacas refractarias y parálisis respiratoria.</p>
+                    </div>
+                </div>
+                
+                <!-- Pie del Diablo -->
+                <div class="toxin-card bg-white p-5 rounded-3xl card-shadow toxic-border">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h3 class="victorian-font font-bold text-rose-800 text-lg">Pie del Diablo</h3>
+                            <p class="text-sm text-slate-600"><em>Radix pedis diaboli</em> (ficticio) - El Misterio Literario</p>
+                        </div>
+                        <div class="text-rose-700 text-2xl">
+                            <i class="fas fa-fire"></i>
+                        </div>
+                    </div>
+                    
+                    <p class="text-sm text-slate-700 mb-4">Presentado en <em>La Aventura del Pie del Diablo</em>, este veneno ficticio representa quizás el caso toxicológico más intrigante del canon holmesiano.</p>
+                    
+                    <div class="p-3 bg-rose-50 rounded-xl mb-4">
+                        <h4 class="font-bold text-rose-800 mb-2">Descripción en el Caso</h4>
+                        <p class="text-xs text-slate-700">Un polvo marrón rojizo de África Occidental. Al quemarse, emite un humo espeso y almizclado que induce alucinaciones terroríficas, manía y muerte por miedo puro.</p>
+                    </div>
+                    
+                    <div class="space-y-2">
+                        <div class="flex items-center gap-2">
+                            <i class="fas fa-smoke text-rose-600"></i>
+                            <span class="text-sm font-medium text-slate-700">Humo espeso almizclado al quemarse</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i class="fas fa-ghost text-rose-600"></i>
+                            <span class="text-sm font-medium text-slate-700">Alucinaciones terroríficas</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i class="fas fa-running text-rose-600"></i>
+                            <span class="text-sm font-medium text-slate-700">Mania aguda</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i class="fas fa-skull text-rose-600"></i>
+                            <span class="text-sm font-medium text-slate-700">Muerte por miedo puro/agotamiento</span>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-4 p-3 bg-rose-100 rounded-xl">
+                        <h4 class="font-bold text-rose-800 mb-2 text-sm">La Inspiración Real (Hipótesis Compuesta)</h4>
+                        <div class="space-y-2">
+                            <div class="flex items-start gap-2">
+                                <div class="w-2 h-2 rounded-full bg-rose-600 mt-1.5"></div>
+                                <p class="text-xs text-slate-700"><strong>Haba de Calabar (Physostigma venenosum):</strong> Originaria de África Occidental. Contiene fisostigmina, un inhibidor de la colinesterasa.</p>
+                            </div>
+                            <div class="flex items-start gap-2">
+                                <div class="w-2 h-2 rounded-full bg-rose-600 mt-1.5"></div>
+                                <p class="text-xs text-slate-700"><strong>Acónito Indio:</strong> Descrito en farmacopeas victorianas como un polvo "marrón rojizo", coincidiendo con la descripción de Doyle.</p>
+                            </div>
+                            <div class="flex items-start gap-2">
+                                <div class="w-2 h-2 rounded-full bg-rose-600 mt-1.5"></div>
+                                <p class="text-xs text-slate-700"><strong>Alucinógenos Tropanos:</strong> Los efectos de "terror" y "locura" son clásicos de la intoxicación por Datura o Beleño (escopolamina).</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-white p-6 rounded-3xl card-shadow toxic-border">
+                <h3 class="victorian-font text-xl font-bold text-emerald-800 mb-4">Conocimiento Toxicológico de Holmes</h3>
+                <p class="text-slate-700 mb-4">Los estudiantes de medicina de la época victoriana memorizaban los síntomas de intoxicación por belladona con una mnemotecnia clásica, que Holmes sin duda conocería:</p>
+                
+                <div class="grid md:grid-cols-3 gap-4">
+                    <div class="p-3 bg-red-50 rounded-xl text-center">
+                        <i class="fas fa-carrot text-red-600 text-xl mb-2"></i>
+                        <p class="font-bold text-red-800">Rojo como una remolacha</p>
+                        <p class="text-xs text-slate-600">Vasodilatación cutánea/rubor</p>
+                    </div>
+                    <div class="p-3 bg-amber-50 rounded-xl text-center">
+                        <i class="fas fa-bone text-amber-600 text-xl mb-2"></i>
+                        <p class="font-bold text-amber-800">Seco como un hueso</p>
+                        <p class="text-xs text-slate-600">Anhidrosis/boca seca</p>
+                    </div>
+                    <div class="p-3 bg-orange-50 rounded-xl text-center">
+                        <i class="fas fa-temperature-high text-orange-600 text-xl mb-2"></i>
+                        <p class="font-bold text-orange-800">Caliente como una liebre</p>
+                        <p class="text-xs text-slate-600">Hipertermia severa</p>
+                    </div>
+                    <div class="p-3 bg-purple-50 rounded-xl text-center">
+                        <i class="fas fa-blind text-purple-600 text-xl mb-2"></i>
+                        <p class="font-bold text-purple-800">Ciego como un murciélago</p>
+                        <p class="text-xs text-slate-600">Midriasis/pupilas dilatadas</p>
+                    </div>
+                    <div class="p-3 bg-blue-50 rounded-xl text-center">
+                        <i class="fas fa-hat-wizard text-blue-600 text-xl mb-2"></i>
+                        <p class="font-bold text-blue-800">Loco como un sombrerero</p>
+                        <p class="text-xs text-slate-600">Delirio, alucinaciones</p>
+                    </div>
+                    <div class="p-3 bg-emerald-50 rounded-xl text-center">
+                        <i class="fas fa-flask text-emerald-600 text-xl mb-2"></i>
+                        <p class="font-bold text-emerald-800">Lleno como un frasco</p>
+                        <p class="text-xs text-slate-600">Retención urinaria</p>
+                    </div>
+                </div>
+                
+                <div class="mt-6 detail-box p-4">
+                    <p class="text-sm text-slate-700 italic">"Doyle, bajo una 'mirada orientalista', combinó la geografía exótica de África, la apariencia física del acónito y la letalidad psicotrópica de la Datura para crear el arma definitiva en <em>La Aventura del Pie del Diablo</em>."</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tabla Comparativa -->
+        <section id="tabla" class="mb-16 fade-in">
+            <div class="flex items-center gap-3 mb-8">
+                <div class="w-12 h-12 rounded-xl toxic-gradient flex items-center justify-center text-white">
+                    <i class="fas fa-table text-xl"></i>
+                </div>
+                <div>
+                    <h2 class="victorian-font text-3xl font-bold text-slate-900">Parte V: Tabla Comparativa</h2>
+                    <p class="text-slate-600">Perfil Toxicológico de los Venenos en el Canon de Holmes</p>
+                </div>
+            </div>
+            
+            <div class="bg-white rounded-3xl card-shadow toxic-border overflow-hidden">
+                <div class="overflow-x-auto custom-scrollbar">
+                    <table class="w-full min-w-max">
+                        <thead class="bg-amber-900 text-amber-100">
+                            <tr>
+                                <th class="p-4 text-left victorian-font">Venenos</th>
+                                <th class="p-4 text-left victorian-font">Fuente Principal</th>
+                                <th class="p-4 text-left victorian-font">Mecanismo de Acción Molecular</th>
+                                <th class="p-4 text-left victorian-font">Síntomas Clave (La Deducción)</th>
+                                <th class="p-4 text-left victorian-font">Prueba Forense Histórica</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-amber-100">
+                            <!-- Arsénico -->
+                            <tr class="hover:bg-amber-50 transition">
+                                <td class="p-4 font-bold text-green-800">Arsénico (As₂O₃)</td>
+                                <td class="p-4 text-sm">Subproducto industrial, papeles pintados, veneno para ratas</td>
+                                <td class="p-4 text-sm">Inhibe el Complejo Piruvato Deshidrogenasa (bloquea el Ciclo de Krebs); Desacopla la fosforilación oxidativa</td>
+                                <td class="p-4 text-sm">Vómitos violentos, diarrea "agua de arroz" (imita al Cólera), pigmentación de la piel ("gotas de lluvia")</td>
+                                <td class="p-4 text-sm">Prueba de Marsh (Espejo de arsénico); Prueba de Reinsch (Depósito negro en cobre)</td>
+                            </tr>
+                            <!-- Estricnina -->
+                            <tr class="hover:bg-amber-50 transition">
+                                <td class="p-4 font-bold text-orange-800">Estricnina</td>
+                                <td class="p-4 text-sm">Semillas de <em>Strychnos nux-vomica</em></td>
+                                <td class="p-4 text-sm">Antagonista competitivo de receptores de Glicina en la médula espinal (bloquea la inhibición neural)</td>
+                                <td class="p-4 text-sm">Opistótonos (cuerpo arqueado), Risus sardonicus (mueca fija), convulsiones conscientes ante estímulos mínimos</td>
+                                <td class="p-4 text-sm">Pruebas de color (púrpura que se desvanece con dicromato/ácido sulfúrico)</td>
+                            </tr>
+                            <!-- Cianuro -->
+                            <tr class="hover:bg-amber-50 transition">
+                                <td class="p-4 font-bold text-blue-800">Cianuro (HCN)</td>
+                                <td class="p-4 text-sm">Almendras amargas, laurel cerezo, glucósidos cianogénicos</td>
+                                <td class="p-4 text-sm">Inhibe la Citocromo c Oxidasa (Complejo IV) en mitocondrias; detiene el transporte de electrones</td>
+                                <td class="p-4 text-sm">Colapso rápido, olor a "almendras amargas" (detectable por el 40%), piel roja cereza (raro) o cianosis</td>
+                                <td class="p-4 text-sm">Prueba de Azul de Prusia (Formación de ferrocianuro férrico)</td>
+                            </tr>
+                            <!-- Belladona -->
+                            <tr class="hover:bg-amber-50 transition">
+                                <td class="p-4 font-bold text-emerald-800">Belladona</td>
+                                <td class="p-4 text-sm"><em>Atropa belladonna</em></td>
+                                <td class="p-4 text-sm">Antagonista de receptores muscarínicos de Acetilcolina (Parasimpaticolítico)</td>
+                                <td class="p-4 text-sm">Pupilas dilatadas (midriasis), boca seca, hipertermia, alucinaciones, delirio</td>
+                                <td class="p-4 text-sm">Pruebas fisiológicas (instilación en ojo de gato)</td>
+                            </tr>
+                            <!-- Acónito -->
+                            <tr class="hover:bg-amber-50 transition">
+                                <td class="p-4 font-bold text-purple-800">Acónito</td>
+                                <td class="p-4 text-sm"><em>Aconitum napellus</em> (Matalobos)</td>
+                                <td class="p-4 text-sm">Activa canales de Na⁺ dependientes de voltaje (mantiene la despolarización)</td>
+                                <td class="p-4 text-sm">Parestesia (hormigueo) en boca/extremidades, arritmia cardíaca, sensación de frío intenso</td>
+                                <td class="p-4 text-sm">Prueba del sabor (hormigueo en lengua - peligroso); Cromatografía (moderna)</td>
+                            </tr>
+                            <!-- Pie del Diablo -->
+                            <tr class="hover:bg-amber-50 transition">
+                                <td class="p-4 font-bold text-rose-800">Pie del Diablo</td>
+                                <td class="p-4 text-sm"><em>Radix pedis diaboli</em> (Ficticio/Compuesto)</td>
+                                <td class="p-4 text-sm">Probable mezcla de Fisotigmina (Haba de Calabar) y alcaloides alucinógenos</td>
+                                <td class="p-4 text-sm">Mania aguda, alucinaciones terroríficas, muerte por agotamiento/miedo</td>
+                                <td class="p-4 text-sm">N/A (Ficticio)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="p-4 bg-amber-50 border-t border-amber-200">
+                    <p class="text-sm text-slate-700 text-center">Tabla síntesis de la información toxicológica y forense relevante para la resolución de crímenes en el contexto Holmesiano.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Conclusión -->
+        <section id="conclusion" class="mb-16 fade-in">
+            <div class="bg-slate-900 text-white rounded-3xl p-8 md:p-12 overflow-hidden relative">
+                <div class="absolute top-0 right-0 w-64 h-64 bg-amber-700/20 rounded-full -mr-32 -mt-32"></div>
+                <div class="absolute bottom-0 left-0 w-64 h-64 bg-amber-900/20 rounded-full -ml-32 -mb-32"></div>
+                
+                <div class="relative z-10">
+                    <h2 class="victorian-font text-3xl font-bold mb-6 text-amber-300">Conclusión: La Firma Química del Crimen</h2>
+                    
+                    <div class="grid md:grid-cols-2 gap-8 mb-8">
+                        <div>
+                            <p class="text-slate-300 mb-4">La toxicología en las historias de Sherlock Holmes no es un mero adorno narrativo; es el eje sobre el cual gira la victoria de la razón sobre el caos.</p>
+                            <p class="text-slate-300 mb-4">Doyle, a través de Holmes, popularizó la noción de que el veneno deja una huella indeleble, una firma química que puede ser leída por aquellos equipados con el conocimiento ("Química Analítica") y la lógica ("Deducción").</p>
+                            <p class="text-slate-300">La transición del diagnóstico sintomático (confundir arsénico con cólera) a la prueba analítica (el espejo de Marsh) marca el nacimiento de la ciencia forense moderna.</p>
+                        </div>
+                        <div>
+                            <p class="text-slate-300 mb-4">Al estudiar estos venenos, no solo aprendemos sobre mecanismos de muerte celular, sino sobre la historia de cómo la ciencia comenzó a iluminar los rincones más oscuros de la intención criminal.</p>
+                            <p class="text-slate-300 mb-4">Esta investigación proporciona la base teórica y técnica necesaria para comprender la profundidad científica incrustada en el objeto de estudio "Sherlock Holmes".</p>
+                            <p class="text-slate-300">Holmes opera en un contexto donde la química industrial chocaba violentamente con una regulación sanitaria casi inexistente, transformando la "magia" de la muerte súbita en una ciencia observable.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8 p-4 bg-amber-900/50 rounded-2xl border border-amber-700/50">
+                        <div class="flex items-center gap-3">
+                            <div class="text-3xl text-amber-300">
+                                <i class="fas fa-quote-left"></i>
+                            </div>
+                            <div>
+                                <p class="victorian-font italic text-amber-100">"Es un error capital teorizar antes de poseer datos. Sin darse cuenta, uno comienza a torcer los hechos para que se ajusten a las teorías, en lugar de ajustar las teorías a los hechos."</p>
+                                <p class="text-sm text-amber-300 mt-2 text-right">— Sherlock Holmes, <em>Estudio en Escarlata</em></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Referencias -->
+        <section class="mb-16 fade-in">
+            <div class="bg-white p-6 rounded-3xl card-shadow toxic-border">
+                <h3 class="victorian-font text-xl font-bold text-amber-800 mb-4">Referencias y Obras Citadas</h3>
+                
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <h4 class="font-bold text-slate-800 mb-2">Fuentes Principales del Documento</h4>
+                        <ol class="list-decimal list-inside space-y-2 text-sm text-slate-700 marker:text-amber-700 marker:font-bold">
+                            <li class="pl-1 hover:text-amber-800 transition-colors cursor-default">Sherlock Holmes knew chemistry | OUPblog</li>
+                            <li class="pl-1 hover:text-amber-800 transition-colors cursor-default">Poisons and the development of Toxicology in the 19th century - Royal College of Surgeons</li>
+                            <li class="pl-1 hover:text-amber-800 transition-colors cursor-default">An Everyday Poison | Science History Institute</li>
+                            <li class="pl-1 hover:text-amber-800 transition-colors cursor-default">Poison Panic & the History of Arsenic - Historic UK</li>
+                            <li class="pl-1 hover:text-amber-800 transition-colors cursor-default">The Victorian "Poison Panic": Was Poison Really the Problem? | The York Historian</li>
+                            <li class="pl-1 hover:text-amber-800 transition-colors cursor-default">Poisoning Crimes and Forensic Toxicology Since the 18th Century - PMC - PubMed Central</li>
+                            <li class="pl-1 hover:text-amber-800 transition-colors cursor-default">Reinsch Analysis | PDF | Arsenic | Distillation - Scribd</li>
+                            <li class="pl-1 hover:text-amber-800 transition-colors cursor-default">REINSCH ANALYSIS FOR ARSENIC, ANTIMONY, BISMUTH AND MERCURY IN FOODSTUFFS</li>
+                            <li class="pl-1 hover:text-amber-800 transition-colors cursor-default">Arsenic biochemistry - Wikipedia</li>
+                            <li class="pl-1 hover:text-amber-800 transition-colors cursor-default">Arsenic poisoning - Wikipedia</li>
+                        </ol>
+                    </div>
+                    
+                    <div>
+                        <h4 class="font-bold text-slate-800 mb-2">Fuentes Adicionales</h4>
+                        <ol start="11" class="list-decimal list-inside space-y-2 text-sm text-slate-700 marker:text-amber-700 marker:font-bold">
+                            <li class="pl-1 hover:text-amber-800 transition-colors cursor-default">Reactive Oxygen Species Are Involved in Arsenic Trioxide Inhibition of Pyruvate Dehydrogenase Activity | Chemical Research in Toxicology - ACS Publications</li>
+                            <li class="pl-1 hover:text-amber-800 transition-colors cursor-default">Can you smell the bitter almond odor in your ER? - UMEM Educational Pearls</li>
+                            <li class="pl-1 hover:text-amber-800 transition-colors cursor-default">Cholera in Victorian London | Science Museum</li>
+                            <li class="pl-1 hover:text-amber-800 transition-colors cursor-default">Marsh test | Research Starters - EBSCO</li>
+                            <li class="pl-1 hover:text-amber-800 transition-colors cursor-default">Marsh test - Wikipedia</li>
+                            <li class="pl-1 hover:text-amber-800 transition-colors cursor-default">Visible Proofs: Forensic Views of the Body: Galleries: Technologies: The Marsh test - National Library of Medicine</li>
+                            <li class="pl-1 hover:text-amber-800 transition-colors cursor-default">FORENSIC TOXICOLOGY LABORATORY - NYC.gov</li>
+                            <li class="pl-1 hover:text-amber-800 transition-colors cursor-default">Reinsch test - Wikipedia</li>
+                            <li class="pl-1 hover:text-amber-800 transition-colors cursor-default">Sherlock Holmes and the Case of the Poisonous Plants - Google Arts & Culture</li>
+                            <li class="pl-1 hover:text-amber-800 transition-colors cursor-default">A Brief History of Strychnine, the Poison of Choice for Agatha Christie, Arthur Conan Doyle, and Scores More—But Why? - CrimeReads</li>
+                        </ol>
+                    </div>
+                </div>
+                
+                <div class="mt-6 detail-box p-4">
+                    <p class="text-sm text-slate-700"><strong>Nota:</strong> Todas las referencias fueron accedidas el 13 de enero de 2026 según el documento original.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-amber-900 text-amber-100 py-12">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid md:grid-cols-3 gap-8">
+                <div>
+                    <h3 class="victorian-font text-xl font-bold mb-4">Toxicología Holmesiana</h3>
+                    <p class="text-sm text-amber-300">Análisis exhaustivo de los mecanismos letales, detección forense y casos del canon de Sherlock Holmes.</p>
+                </div>
+                <div>
+                    <h3 class="victorian-font text-xl font-bold mb-4">Investigación Original</h3>
+                    <p class="text-sm text-amber-300">Basado en el documento "Química Forense y Toxicología en el Canon de Sherlock Holmes: Un Análisis Exhaustivo de los Mecanismos Letales y su Detección".</p>
+                </div>
+                <div>
+                    <h3 class="victorian-font text-xl font-bold mb-4">Para Aprender Más</h3>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-amber-800 flex items-center justify-center hover:bg-amber-700 transition">
+                            <i class="fab fa-github"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-amber-800 flex items-center justify-center hover:bg-amber-700 transition">
+                            <i class="fas fa-book"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-amber-800 flex items-center justify-center hover:bg-amber-700 transition">
+                            <i class="fas fa-flask"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-8 pt-8 border-t border-amber-800 text-center text-sm text-amber-400">
+                <p>&copy; 2024 Toxicología Holmesiana - Material Educativo Interactivo</p>
+                <p class="mt-1">Basado en "Química Forense y Toxicología en el Canon de Sherlock Holmes" | Adaptación HTML completa con toda la información del documento original</p>
+                <div class="mt-4 flex flex-col md:flex-row items-center justify-center gap-4 text-amber-200/80">
+                    <span class="flex items-center gap-2"><i class="fas fa-phone"></i> 310 310 6954</span>
+                    <span class="hidden md:inline">•</span>
+                    <span class="flex items-center gap-2"><i class="fas fa-envelope"></i> carlossibaja644@gmail.com</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Inicializar MathJax
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            }
+        };
+
+        // Menú móvil
+        document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        });
+
+        // Cerrar menú al hacer clic en enlace
+        document.querySelectorAll('#mobileMenu a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('mobileMenu').classList.add('hidden');
+            });
+        });
+
+        // Animación de scroll suave
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Efecto de aparición al hacer scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in');
+                }
+            });
+        }, observerOptions);
+
+        // Observar todas las secciones
+        document.querySelectorAll('section').forEach(section => {
+            observer.observe(section);
+        });
+
+        // Efecto de cambio de color en la navegación al hacer scroll
+        window.addEventListener('scroll', function() {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 100) {
+                nav.classList.add('shadow-xl');
+            } else {
+                nav.classList.remove('shadow-xl');
+            }
+        });
+
+        // Efecto hover en tarjetas de venenos
+        document.querySelectorAll('.toxin-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-5px)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+    </script>
+
+  <script defer src="/assets/site-shell.js"></script>
+</body>
+</html>

@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Syllabus 2026 | Nicole Marulanda</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    animation: {
+                        'float': 'subtle-float 6s ease-in-out infinite',
+                        'blob': 'blob 7s infinite',
+                    },
+                    keyframes: {
+                        'subtle-float': {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+        }
+        .reveal-on-scroll {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+        .is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        /* Custom timeline line */
+        .timeline-line::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 24px;
+            width: 2px;
+            background: linear-gradient(to bottom, #bae6fd, #e2e8f0);
+            z-index: 0;
+        }
+        @media (min-width: 768px) {
+            .timeline-line::before {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+        }
+    </style>
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/assets/site-shell.css">
+  <meta name="site-route" content="/cursos-disponibles/course-english-for-business/schedule">
+  <meta name="site-category" content="Cursos">
+  <meta name="site-label" content="Horarios y Syllabus — English for Business">
+</head>
+<body class="bg-slate-50 text-slate-900 overflow-x-hidden">
+
+    <!-- NAVIGATION -->
+    <nav class="fixed w-full z-50 transition-all duration-300 glass-card">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="font-extrabold text-2xl tracking-tighter text-slate-900">
+                NICOLE<span class="text-sky-500">.MARULANDA</span>
+            </div>
+            <div class="hidden md:flex gap-8 text-sm font-semibold text-slate-600">
+                <a href="#syllabus" class="hover:text-sky-600 transition">Syllabus Semanal</a>
+                <a href="#assessment" class="hover:text-sky-600 transition">Evaluación (No-Cheating)</a>
+                <a href="#skills" class="hover:text-sky-600 transition">Competencias</a>
+            </div>
+            <a href="https://wa.me/573103106954" class="bg-slate-900 text-white px-5 py-2.5 rounded-lg text-sm font-bold hover:bg-sky-600 transition shadow-lg shadow-sky-500/20">
+                Inscribirse al Curso
+            </a>
+        </div>
+    </nav>
+
+    <!-- HEADER: SYLLABUS OVERVIEW -->
+    <header class="relative pt-32 pb-16 lg:pt-40 lg:pb-24 overflow-hidden">
+        <div class="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 bg-sky-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob"></div>
+        <div class="absolute bottom-0 left-0 -ml-20 -mt-20 w-96 h-96 bg-indigo-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob animation-delay-2000"></div>
+
+        <div class="max-w-4xl mx-auto px-6 text-center relative z-10">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-900 text-white text-xs font-bold uppercase tracking-wide mb-6 animate-float shadow-lg shadow-slate-900/20">
+                <i class="fa-solid fa-layer-group text-sky-400"></i>
+                Strategic Roadmap 2026
+            </div>
+            <h1 class="text-5xl md:text-6xl font-extrabold text-slate-900 leading-tight mb-6">
+                Cronograma de <br>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-500 to-indigo-600">Alto Rendimiento.</span>
+            </h1>
+            <p class="text-lg text-slate-600 leading-relaxed">
+                6 Semanas de inmersión técnica. Hemos eliminado la "gramática de libro" para enfocarnos exclusivamente en las competencias que generan ROI (Retorno de Inversión) en tu carrera.
+            </p>
+        </div>
+    </header>
+
+    <!-- CRONOGRAMA SEMANAL (TIMELINE) -->
+    <section id="syllabus" class="relative py-20 bg-white">
+        <div class="max-w-6xl mx-auto px-6 relative timeline-line">
+            
+            <!-- WEEK 1 -->
+            <div class="relative z-10 mb-16 md:flex justify-between items-center group reveal-on-scroll">
+                <!-- Icon/Marker -->
+                <div class="absolute left-6 md:left-1/2 md:-translate-x-1/2 -translate-y-1/2 md:translate-y-0 top-0 md:top-auto w-12 h-12 bg-sky-500 rounded-full border-4 border-white shadow-xl flex items-center justify-center text-white z-20">
+                    <span class="font-bold text-sm">W1</span>
+                </div>
+                
+                <div class="pl-20 md:pl-0 md:w-[45%] md:text-right">
+                    <h3 class="text-2xl font-bold text-slate-900">The Architecture of First Impressions</h3>
+                    <span class="text-sky-500 font-bold text-xs uppercase tracking-wider">Semana 1: Autoridad</span>
+                </div>
+                
+                <div class="hidden md:block md:w-[10%]"></div> <!-- Spacer -->
+
+                <div class="pl-20 md:pl-0 md:w-[45%] mt-4 md:mt-0">
+                    <div class="glass-card p-6 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1 bg-sky-50/50 border-sky-100">
+                        <p class="text-slate-600 text-sm mb-4">
+                            Olvídate del "My name is". Diseñamos tu presentación profesional usando anclajes psicológicos para dominar la sala desde el segundo cero.
+                        </p>
+                        <div class="space-y-2">
+                            <div class="flex items-center gap-2 text-sm font-semibold text-slate-700">
+                                <i class="fa-solid fa-crosshairs text-sky-500"></i>
+                                <span>Tópico: Professional Identity & Roles</span>
+                            </div>
+                            <div class="flex items-center gap-2 text-sm font-semibold text-slate-700">
+                                <i class="fa-solid fa-video text-indigo-500"></i>
+                                <span>Evaluación: 60-Second Video Pitch</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- WEEK 2 -->
+            <div class="relative z-10 mb-16 md:flex justify-between items-center flex-row-reverse group reveal-on-scroll delay-100">
+                <!-- Icon/Marker -->
+                <div class="absolute left-6 md:left-1/2 md:-translate-x-1/2 -translate-y-1/2 md:translate-y-0 top-0 md:top-auto w-12 h-12 bg-indigo-500 rounded-full border-4 border-white shadow-xl flex items-center justify-center text-white z-20">
+                    <span class="font-bold text-sm">W2</span>
+                </div>
+                
+                <div class="pl-20 md:pl-0 md:w-[45%] md:text-left">
+                    <h3 class="text-2xl font-bold text-slate-900">Tactical Small Talk</h3>
+                    <span class="text-indigo-500 font-bold text-xs uppercase tracking-wider">Semana 2: Networking</span>
+                </div>
+                
+                <div class="hidden md:block md:w-[10%]"></div> <!-- Spacer -->
+
+                <div class="pl-20 md:pl-0 md:w-[45%] mt-4 md:mt-0">
+                    <div class="glass-card p-6 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1 bg-indigo-50/50 border-indigo-100">
+                        <p class="text-slate-600 text-sm mb-4">
+                            Transforma el silencio incómodo en oportunidades. Técnicas para iniciar y cerrar conversaciones en entornos virtuales sin parecer forzado.
+                        </p>
+                        <div class="space-y-2">
+                            <div class="flex items-center gap-2 text-sm font-semibold text-slate-700">
+                                <i class="fa-solid fa-crosshairs text-indigo-500"></i>
+                                <span>Tópico: Breaking the Ice & Transitions</span>
+                            </div>
+                            <div class="flex items-center gap-2 text-sm font-semibold text-slate-700">
+                                <i class="fa-solid fa-microphone text-sky-500"></i>
+                                <span>Evaluación: Simulation "The Networking Event"</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- WEEK 3 -->
+            <div class="relative z-10 mb-16 md:flex justify-between items-center group reveal-on-scroll delay-100">
+                <div class="absolute left-6 md:left-1/2 md:-translate-x-1/2 -translate-y-1/2 md:translate-y-0 top-0 md:top-auto w-12 h-12 bg-emerald-500 rounded-full border-4 border-white shadow-xl flex items-center justify-center text-white z-20">
+                    <span class="font-bold text-sm">W3</span>
+                </div>
+                
+                <div class="pl-20 md:pl-0 md:w-[45%] md:text-right">
+                    <h3 class="text-2xl font-bold text-slate-900">Strategic Persuasion</h3>
+                    <span class="text-emerald-500 font-bold text-xs uppercase tracking-wider">Semana 3: Ventas & Propuestas</span>
+                </div>
+                
+                <div class="hidden md:block md:w-[10%]"></div>
+
+                <div class="pl-20 md:pl-0 md:w-[45%] mt-4 md:mt-0">
+                    <div class="glass-card p-6 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1 bg-emerald-50/50 border-emerald-100">
+                        <p class="text-slate-600 text-sm mb-4">
+                            Aprende a vender tus ideas. Estructuras gramaticales para describir beneficios sobre características (Features vs. Benefits).
+                        </p>
+                        <div class="space-y-2">
+                            <div class="flex items-center gap-2 text-sm font-semibold text-slate-700">
+                                <i class="fa-solid fa-crosshairs text-emerald-500"></i>
+                                <span>Tópico: Persuasive Language & Adjectives</span>
+                            </div>
+                            <div class="flex items-center gap-2 text-sm font-semibold text-slate-700">
+                                <i class="fa-solid fa-briefcase text-slate-800"></i>
+                                <span>Evaluación: Product/Service Pitch Deck</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- WEEK 4 -->
+            <div class="relative z-10 mb-16 md:flex justify-between items-center flex-row-reverse group reveal-on-scroll delay-100">
+                <div class="absolute left-6 md:left-1/2 md:-translate-x-1/2 -translate-y-1/2 md:translate-y-0 top-0 md:top-auto w-12 h-12 bg-orange-500 rounded-full border-4 border-white shadow-xl flex items-center justify-center text-white z-20">
+                    <span class="font-bold text-sm">W4</span>
+                </div>
+                
+                <div class="pl-20 md:pl-0 md:w-[45%] md:text-left">
+                    <h3 class="text-2xl font-bold text-slate-900">Negotiation & Conflict</h3>
+                    <span class="text-orange-500 font-bold text-xs uppercase tracking-wider">Semana 4: Resolución</span>
+                </div>
+                
+                <div class="hidden md:block md:w-[10%]"></div>
+
+                <div class="pl-20 md:pl-0 md:w-[45%] mt-4 md:mt-0">
+                    <div class="glass-card p-6 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1 bg-orange-50/50 border-orange-100">
+                        <p class="text-slate-600 text-sm mb-4">
+                            Uso de condicionales (If/Then) para negociar términos. Diplomacia táctica para decir "No" o manejar quejas sin dañar la relación.
+                        </p>
+                        <div class="space-y-2">
+                            <div class="flex items-center gap-2 text-sm font-semibold text-slate-700">
+                                <i class="fa-solid fa-crosshairs text-orange-500"></i>
+                                <span>Tópico: Conditionals & Polite Refusals</span>
+                            </div>
+                            <div class="flex items-center gap-2 text-sm font-semibold text-slate-700">
+                                <i class="fa-solid fa-fire-extinguisher text-red-500"></i>
+                                <span>Evaluación: Crisis Management Simulation</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- WEEK 5 -->
+            <div class="relative z-10 mb-16 md:flex justify-between items-center group reveal-on-scroll delay-100">
+                <div class="absolute left-6 md:left-1/2 md:-translate-x-1/2 -translate-y-1/2 md:translate-y-0 top-0 md:top-auto w-12 h-12 bg-purple-500 rounded-full border-4 border-white shadow-xl flex items-center justify-center text-white z-20">
+                    <span class="font-bold text-sm">W5</span>
+                </div>
+                
+                <div class="pl-20 md:pl-0 md:w-[45%] md:text-right">
+                    <h3 class="text-2xl font-bold text-slate-900">Tech & Metrics</h3>
+                    <span class="text-purple-500 font-bold text-xs uppercase tracking-wider">Semana 5: Data Storytelling</span>
+                </div>
+                
+                <div class="hidden md:block md:w-[10%]"></div>
+
+                <div class="pl-20 md:pl-0 md:w-[45%] mt-4 md:mt-0">
+                    <div class="glass-card p-6 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1 bg-purple-50/50 border-purple-100">
+                        <p class="text-slate-600 text-sm mb-4">
+                            Presentar gráficos, tendencias y números. Vocabulario técnico para liderar reuniones en Zoom/Teams y compartir pantalla con fluidez.
+                        </p>
+                        <div class="space-y-2">
+                            <div class="flex items-center gap-2 text-sm font-semibold text-slate-700">
+                                <i class="fa-solid fa-crosshairs text-purple-500"></i>
+                                <span>Tópico: Trends, Graphs & Meeting Etiquette</span>
+                            </div>
+                            <div class="flex items-center gap-2 text-sm font-semibold text-slate-700">
+                                <i class="fa-solid fa-chart-line text-slate-800"></i>
+                                <span>Evaluación: Q3/Q4 Results Presentation</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- WEEK 6 (FINAL) -->
+            <div class="relative z-10 md:flex justify-center mt-20 reveal-on-scroll">
+                <div class="relative w-full max-w-3xl bg-slate-900 text-white rounded-2xl p-1 overflow-hidden shadow-2xl">
+                    <div class="absolute inset-0 bg-gradient-to-r from-sky-500 via-indigo-500 to-purple-500 opacity-20 animate-pulse"></div>
+                    <div class="relative bg-slate-900 rounded-xl p-8 md:p-12 text-center border border-slate-700">
+                        <div class="inline-flex items-center justify-center w-16 h-16 bg-white rounded-full text-slate-900 text-2xl mb-6 shadow-lg shadow-white/20">
+                            <i class="fa-solid fa-flag-checkered"></i>
+                        </div>
+                        <h2 class="text-3xl md:text-4xl font-extrabold mb-4">The Final Boardroom</h2>
+                        <p class="text-slate-400 mb-8 max-w-xl mx-auto">
+                            Semana 6: Evaluación Final. No hay examen escrito. Es una simulación en vivo de 20 minutos donde aplicarás negociación, persuasión y métricas ante un panel.
+                        </p>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-left mb-8">
+                            <div class="bg-slate-800 p-4 rounded-lg border border-slate-700">
+                                <h4 class="font-bold text-sky-400 mb-1">Authentic</h4>
+                                <p class="text-xs text-slate-400">Escenarios reales, no preguntas de libro.</p>
+                            </div>
+                            <div class="bg-slate-800 p-4 rounded-lg border border-slate-700">
+                                <h4 class="font-bold text-indigo-400 mb-1">Dynamic</h4>
+                                <p class="text-xs text-slate-400">Debes reaccionar a cambios inesperados.</p>
+                            </div>
+                            <div class="bg-slate-800 p-4 rounded-lg border border-slate-700">
+                                <h4 class="font-bold text-purple-400 mb-1">Feedback</h4>
+                                <p class="text-xs text-slate-400">Auditoría completa de tu desempeño.</p>
+                            </div>
+                        </div>
+                        <a href="https://wa.me/573103106954" class="inline-flex items-center gap-2 bg-white text-slate-900 px-8 py-3 rounded-lg font-bold hover:bg-sky-50 transition transform hover:scale-105">
+                            Reservar Cupo
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SECTION: EVALUATION METHODOLOGY (RESEARCH BACKED) -->
+    <section id="assessment" class="py-24 bg-slate-50 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                
+                <div class="reveal-on-scroll">
+                    <span class="text-emerald-600 font-extrabold tracking-wider uppercase text-sm">Integridad Académica</span>
+                    <h2 class="text-4xl font-extrabold text-slate-900 mt-2 mb-6">
+                        Adiós a los Tests <br>
+                        <span class="animated-gradient-text">Memorísticos.</span>
+                    </h2>
+                    <p class="text-slate-600 mb-6 leading-relaxed">
+                        Basado en nuestra investigación sobre <em>"No Room For Cheating"</em> en entornos virtuales. Los exámenes tradicionales de selección múltiple (A, B, C) son obsoletos y vulnerables.
+                    </p>
+                    <p class="text-slate-600 mb-8 leading-relaxed">
+                        Nuestro protocolo de evaluación utiliza <strong>Evaluación Dinámica</strong>. Al igual que en una reunión real de negocios, no puedes "googlear" la respuesta porque la respuesta depende del contexto inmediato y la interacción humana.
+                    </p>
+                    
+                    <ul class="space-y-4">
+                        <li class="flex items-center gap-3 bg-white p-3 rounded-lg shadow-sm border border-slate-100">
+                            <div class="w-8 h-8 rounded bg-red-100 flex items-center justify-center text-red-500"><i class="fa-solid fa-xmark"></i></div>
+                            <span class="text-slate-500 line-through decoration-slate-400">Fill in the blanks (Complete la frase)</span>
+                        </li>
+                        <li class="flex items-center gap-3 bg-white p-3 rounded-lg shadow-sm border border-slate-100">
+                            <div class="w-8 h-8 rounded bg-emerald-100 flex items-center justify-center text-emerald-600"><i class="fa-solid fa-check"></i></div>
+                            <span class="text-slate-800 font-semibold">Resolución de Problemas en Vivo</span>
+                        </li>
+                        <li class="flex items-center gap-3 bg-white p-3 rounded-lg shadow-sm border border-slate-100">
+                            <div class="w-8 h-8 rounded bg-emerald-100 flex items-center justify-center text-emerald-600"><i class="fa-solid fa-check"></i></div>
+                            <span class="text-slate-800 font-semibold">Creación de Proyectos (Pitch Deck, Emails)</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="relative reveal-on-scroll delay-200">
+                    <div class="absolute -inset-4 bg-gradient-to-r from-emerald-400 to-sky-400 rounded-2xl blur-lg opacity-30"></div>
+                    <div class="relative bg-white rounded-2xl shadow-2xl p-8 border border-slate-100">
+                        <h3 class="text-lg font-bold text-slate-800 mb-6 border-b border-slate-100 pb-4">Performance Metrics</h3>
+                        <canvas id="evaluationChart"></canvas>
+                        <div class="mt-6 text-center">
+                            <p class="text-xs text-slate-400 uppercase tracking-widest font-bold">Datos basados en SLA Research 2025</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-900 py-12 text-slate-400 text-sm border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="text-white font-bold text-lg">NICOLE.MARULANDA</div>
+            <p>© 2026 High Impact Syllabus. Designed for Professional Mastery.</p>
+            <div class="flex gap-4 text-lg">
+                <a href="#" class="hover:text-white transition"><i class="fa-brands fa-whatsapp"></i></a>
+                <a href="#" class="hover:text-white transition"><i class="fa-brands fa-linkedin"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JS Logic -->
+    <script>
+        // --- 1. Chart.js Config ---
+        const ctx = document.getElementById('evaluationChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'radar',
+            data: {
+                labels: ['Fluidez', 'Vocabulario Técnico', 'Estrategia', 'Confianza', 'Pronunciación'],
+                datasets: [{
+                    label: 'Estudiante Promedio (Inicio)',
+                    data: [40, 30, 20, 35, 45],
+                    backgroundColor: 'rgba(148, 163, 184, 0.2)',
+                    borderColor: '#94a3b8',
+                    pointBackgroundColor: '#94a3b8',
+                    borderWidth: 1
+                }, {
+                    label: 'High Impact Graduado',
+                    data: [85, 95, 90, 95, 80],
+                    backgroundColor: 'rgba(14, 165, 233, 0.2)',
+                    borderColor: '#0ea5e9',
+                    pointBackgroundColor: '#0ea5e9',
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    r: {
+                        angleLines: { color: '#e2e8f0' },
+                        grid: { color: '#f1f5f9' },
+                        pointLabels: {
+                            font: { family: "'Plus Jakarta Sans'", size: 12, weight: 'bold' },
+                            color: '#475569'
+                        },
+                        ticks: { display: false, backdropColor: 'transparent' }
+                    }
+                },
+                plugins: {
+                    legend: { position: 'bottom', labels: { font: { family: "'Plus Jakarta Sans'" } } }
+                }
+            }
+        });
+
+        // --- 2. Scroll Reveal Logic ---
+        document.addEventListener('DOMContentLoaded', () => {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.reveal-on-scroll').forEach(el => observer.observe(el));
+        });
+    </script>
+
+  <script defer src="/assets/site-shell.js"></script>
+</body>
+</html>

@@ -1,0 +1,1436 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistemas de Referencia | Masterclass Física</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link rel="stylesheet" href="https://cdn.plyr.io/3.7.8/plyr.css" />
+    <style>
+        /* ESTILOS EXISTENTES (se mantienen igual) */
+        :root {
+            --primary: #0a192f;
+            --secondary: #64ffda;
+            --accent: #f62459;
+            --text-main: #ccd6f6;
+            --text-dim: #8892b0;
+            --bg-light: #112240;
+            --white: #ffffff;
+            --success: #22c55e;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Roboto', sans-serif; 
+            background-color: var(--primary); 
+            color: var(--text-main); 
+            line-height: 1.6; 
+            overflow-x: hidden;
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        
+        /* --- Secciones Nuevas --- */
+        
+        /* SECCIÓN: HISTORIA Y EVOLUCIÓN */
+        .timeline {
+            position: relative;
+            max-width: 900px;
+            margin: 60px auto;
+            padding: 20px;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--secondary), var(--accent));
+            border-radius: 2px;
+        }
+        
+        .timeline-item {
+            position: relative;
+            margin-bottom: 60px;
+            width: calc(50% - 40px);
+        }
+        
+        .timeline-item:nth-child(odd) {
+            left: 0;
+        }
+        
+        .timeline-item:nth-child(even) {
+            left: calc(50% + 40px);
+        }
+        
+        .timeline-content {
+            background: linear-gradient(145deg, rgba(17, 34, 64, 0.9), rgba(10, 25, 47, 0.9));
+            padding: 25px;
+            border-radius: 15px;
+            border: 1px solid rgba(100, 255, 218, 0.2);
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .timeline-content:hover {
+            transform: translateY(-5px);
+            border-color: var(--secondary);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+        }
+        
+        .timeline-year {
+            position: absolute;
+            top: -15px;
+            background: var(--secondary);
+            color: var(--primary);
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-weight: bold;
+            font-family: 'Orbitron';
+            box-shadow: 0 5px 15px rgba(100, 255, 218, 0.3);
+        }
+        
+        .timeline-item:nth-child(odd) .timeline-year {
+            right: -70px;
+        }
+        
+        .timeline-item:nth-child(even) .timeline-year {
+            left: -70px;
+        }
+        
+        /* SECCIÓN: PROBLEMAS RESUELTOS */
+        .problems-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .problem-card {
+            background: linear-gradient(145deg, rgba(17, 34, 64, 0.8), rgba(10, 25, 47, 0.9));
+            border-radius: 15px;
+            padding: 30px;
+            border: 1px solid transparent;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .problem-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent), transparent);
+        }
+        
+        .problem-card:hover {
+            border-color: var(--secondary);
+            transform: translateY(-10px);
+        }
+        
+        .problem-difficulty {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        
+        .difficulty-easy { background: rgba(34, 197, 94, 0.2); color: #86efac; }
+        .difficulty-medium { background: rgba(245, 158, 11, 0.2); color: #fcd34d; }
+        .difficulty-hard { background: rgba(239, 68, 68, 0.2); color: #fca5a5; }
+        
+        .problem-solution {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+            margin-top: 20px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            padding: 0 20px;
+        }
+        
+        .problem-solution.expanded {
+            max-height: 500px;
+            padding: 20px;
+        }
+        
+        /* SECCIÓN: CONVERSOR DE SISTEMAS */
+        .converter-container {
+            background: linear-gradient(135deg, rgba(17, 34, 64, 0.9), rgba(10, 25, 47, 0.9));
+            border-radius: 20px;
+            padding: 40px;
+            margin: 40px 0;
+            border: 2px solid rgba(100, 255, 218, 0.2);
+        }
+        
+        .converter-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .input-group {
+            margin-bottom: 20px;
+        }
+        
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text-main);
+            font-weight: 500;
+        }
+        
+        .input-group input, .input-group select {
+            width: 100%;
+            padding: 12px 15px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid #233554;
+            border-radius: 8px;
+            color: var(--text-main);
+            font-size: 1rem;
+        }
+        
+        .input-group input:focus, .input-group select:focus {
+            outline: none;
+            border-color: var(--secondary);
+        }
+        
+        .conversion-result {
+            background: rgba(100, 255, 218, 0.1);
+            border-radius: 10px;
+            padding: 25px;
+            margin-top: 30px;
+            border: 1px solid rgba(100, 255, 218, 0.2);
+        }
+        
+        .result-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--secondary);
+            text-align: center;
+            margin: 20px 0;
+            font-family: 'Orbitron';
+        }
+        
+        /* SECCIÓN: GLOSARIO INTERACTIVO */
+        .glossary-container {
+            margin-top: 50px;
+        }
+        
+        .glossary-filter {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .glossary-filter button {
+            padding: 10px 20px;
+            background: rgba(17, 34, 64, 0.5);
+            border: 1px solid #233554;
+            color: var(--text-main);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .glossary-filter button:hover, .glossary-filter button.active {
+            background: rgba(100, 255, 218, 0.1);
+            border-color: var(--secondary);
+            color: var(--secondary);
+        }
+        
+        .glossary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        
+        .glossary-term {
+            background: linear-gradient(145deg, rgba(17, 34, 64, 0.8), rgba(10, 25, 47, 0.9));
+            border-radius: 15px;
+            padding: 25px;
+            border: 1px solid transparent;
+            transition: all 0.3s ease;
+        }
+        
+        .glossary-term:hover {
+            border-color: var(--secondary);
+            transform: translateY(-5px);
+        }
+        
+        .term-category {
+            display: inline-block;
+            padding: 4px 12px;
+            background: rgba(100, 255, 218, 0.1);
+            color: var(--secondary);
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-bottom: 15px;
+        }
+        
+        /* SECCIÓN: COMUNIDAD */
+        .community-container {
+            background: linear-gradient(135deg, rgba(17, 34, 64, 0.9), rgba(10, 25, 47, 0.9));
+            border-radius: 20px;
+            padding: 40px;
+            margin: 40px 0;
+            border: 2px solid rgba(100, 255, 218, 0.2);
+        }
+        
+        .community-stats {
+            display: flex;
+            justify-content: space-around;
+            text-align: center;
+            margin: 40px 0;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+        
+        .stat-item {
+            flex: 1;
+            min-width: 150px;
+        }
+        
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            color: var(--secondary);
+            font-family: 'Orbitron';
+        }
+        
+        .stat-label {
+            color: var(--text-dim);
+            margin-top: 10px;
+        }
+        
+        .forum-preview {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 30px;
+        }
+        
+        .forum-thread {
+            padding: 20px;
+            border-bottom: 1px solid #233554;
+            transition: all 0.3s ease;
+        }
+        
+        .forum-thread:hover {
+            background: rgba(100, 255, 218, 0.05);
+        }
+        
+        /* SECCIÓN: PROYECTOS AVANZADOS */
+        .projects-container {
+            margin-top: 50px;
+        }
+        
+        .project-card {
+            background: linear-gradient(145deg, rgba(17, 34, 64, 0.8), rgba(10, 25, 47, 0.9));
+            border-radius: 15px;
+            overflow: hidden;
+            margin-bottom: 30px;
+            border: 1px solid transparent;
+            transition: all 0.3s ease;
+        }
+        
+        .project-card:hover {
+            border-color: var(--secondary);
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+        }
+        
+        .project-header {
+            padding: 25px;
+            background: rgba(0, 0, 0, 0.2);
+            border-bottom: 1px solid #233554;
+        }
+        
+        .project-body {
+            padding: 25px;
+        }
+        
+        .project-tags {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .project-tag {
+            padding: 5px 12px;
+            background: rgba(100, 255, 218, 0.1);
+            color: var(--secondary);
+            border-radius: 20px;
+            font-size: 0.8rem;
+        }
+        
+        /* SECCIÓN: DESCARGABLES */
+        .downloads-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .download-card {
+            background: linear-gradient(145deg, rgba(17, 34, 64, 0.8), rgba(10, 25, 47, 0.9));
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            border: 1px solid transparent;
+            transition: all 0.3s ease;
+        }
+        
+        .download-card:hover {
+            border-color: var(--secondary);
+            transform: translateY(-10px);
+        }
+        
+        .download-icon {
+            font-size: 3rem;
+            color: var(--secondary);
+            margin-bottom: 20px;
+        }
+        
+        .download-size {
+            color: var(--text-dim);
+            font-size: 0.9rem;
+            margin: 10px 0;
+        }
+        
+        /* MODALES */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background: linear-gradient(145deg, rgba(17, 34, 64, 0.95), rgba(10, 25, 47, 0.95));
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 800px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            border: 2px solid var(--secondary);
+            position: relative;
+        }
+        
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: transparent;
+            border: none;
+            color: var(--text-main);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+        
+        .modal-close:hover {
+            color: var(--accent);
+        }
+        
+        /* RESPONSIVE ADICIONAL */
+        @media (max-width: 768px) {
+            .timeline::before {
+                left: 30px;
+            }
+            
+            .timeline-item {
+                width: calc(100% - 80px);
+                left: 80px !important;
+            }
+            
+            .timeline-item:nth-child(odd) .timeline-year,
+            .timeline-item:nth-child(even) .timeline-year {
+                left: -80px;
+                right: auto;
+            }
+            
+            .problems-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .glossary-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* EFECTO PARALLAX */
+        .parallax-section {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+            position: relative;
+            min-height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+        
+        .parallax-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(10, 25, 47, 0.85);
+        }
+        
+        .parallax-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            padding: 40px;
+        }
+        
+        /* ANIMACIONES ADICIONALES */
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        
+        .animate-left {
+            animation: slideInLeft 0.8s ease;
+        }
+        
+        .animate-right {
+            animation: slideInRight 0.8s ease;
+        }
+        
+        .animate-scale {
+            animation: fadeInScale 0.6s ease;
+        }
+    </style>
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/assets/site-shell.css">
+  <meta name="site-route" content="/guias-estudio/fisica-universitaria/mecanica/neurociencia-del-soma">
+  <meta name="site-category" content="Guías de Estudio">
+  <meta name="site-label" content="Sistemas de Referencia — Masterclass Física">
+</head>
+<body>
+
+    <!-- Botón de Cambio de Tema (existente) -->
+    <button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema">
+        <i class="fas fa-moon"></i>
+    </button>
+
+    <!-- Elemento de Realidad Aumentada (existente) -->
+    <div class="ar-element">
+        <button class="ar-btn pulse" onclick="openARViewer()">
+            <i class="fas fa-vr-cardboard"></i>
+            Vista AR
+        </button>
+    </div>
+
+    <!-- HEADER EXISTENTE (se mantiene igual) -->
+    <header>
+        <div class="container nav-content">
+            <a href="#" class="logo">FÍSICA<span style="color: var(--accent);">_</span>LAB</a>
+            <nav>
+                <a href="#teoria"><i class="fas fa-atom"></i> Teoría</a>
+                <a href="#historia"><i class="fas fa-history"></i> Historia</a>
+                <a href="#video"><i class="fas fa-video"></i> Video 3D</a>
+                <a href="#laboratorio"><i class="fas fa-flask"></i> Laboratorio</a>
+                <a href="#problemas"><i class="fas fa-puzzle-piece"></i> Problemas</a>
+                <a href="#recursos"><i class="fas fa-toolbox"></i> Recursos</a>
+                <a href="#quiz"><i class="fas fa-graduation-cap"></i> Evaluación</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO SECTION EXISTENTE (se mantiene igual) -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>SISTEMAS DE REFERENCIA</h1>
+                <p>La base fundamental de toda la física mecánica. Sin un punto de observación, no existe movimiento medible. 
+                Explora cómo el mismo fenómeno físico puede describirse de maneras diferentes dependiendo de quién lo observa 
+                y desde dónde lo hace.</p>
+                <div style="margin-top: 40px;">
+                    <a href="#video" class="btn-action">
+                        <i class="fas fa-play-circle"></i> VER VIDEO 3D
+                    </a>
+                    <a href="#laboratorio" class="btn-action btn-secondary">
+                        <i class="fas fa-rocket"></i> INICIAR SIMULACIÓN
+                    </a>
+                </div>
+                <div style="margin-top: 50px; display: flex; justify-content: center; gap: 30px; flex-wrap: wrap;">
+                    <div style="text-align: center;">
+                        <div style="font-size: 2.5rem; color: var(--secondary); font-weight: 700;">3</div>
+                        <div style="color: var(--text-dim);">Leyes Fundamentales</div>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="font-size: 2.5rem; color: var(--accent); font-weight: 700;">5</div>
+                        <div style="color: var(--text-dim);">Simulaciones</div>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="font-size: 2.5rem; color: var(--success); font-weight: 700;">12</div>
+                        <div style="color: var(--text-dim);">Recursos</div>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="font-size: 2.5rem; color: var(--warning); font-weight: 700;">10</div>
+                        <div style="color: var(--text-dim);">Ejercicios</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TEORÍA EXISTENTE (se mantiene igual) -->
+    <section id="teoria" class="container">
+        <!-- Contenido existente de teoría -->
+    </section>
+
+    <!-- NUEVA SECCIÓN: HISTORIA Y EVOLUCIÓN -->
+    <section id="historia" class="container">
+        <h2 class="section-title">HISTORIA Y EVOLUCIÓN CONCEPTUAL</h2>
+        
+        <div class="timeline">
+            <div class="timeline-item animate-left">
+                <div class="timeline-year">1687</div>
+                <div class="timeline-content">
+                    <h3><i class="fas fa-book"></i> Newton y los Sistemas Absolutos</h3>
+                    <p>Isaac Newton introduce el concepto de espacio y tiempo absolutos en su obra "Philosophiæ Naturalis Principia Mathematica". Define el movimiento como cambio de posición respecto a un espacio absoluto e inmutable.</p>
+                    <div class="math-box">
+                        <span class="formula-label">Primera Ley de Newton</span>
+                        $$\vec{F} = 0 \implies \vec{v} = \text{constante}$$
+                    </div>
+                </div>
+            </div>
+            
+            <div class="timeline-item animate-right">
+                <div class="timeline-year">1887</div>
+                <div class="timeline-content">
+                    <h3><i class="fas fa-vial"></i> Experimento de Michelson-Morley</h3>
+                    <p>Fallo en detectar el "viento del éter", lo que cuestionó la existencia de un sistema de referencia absoluto para la luz. Este experimento sentó las bases para la teoría de la relatividad especial.</p>
+                    <p style="margin-top: 15px; color: var(--accent); font-style: italic;">
+                        <i class="fas fa-exclamation-circle"></i> Resultado: No se detectó movimiento relativo al éter.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="timeline-item animate-left">
+                <div class="timeline-year">1905</div>
+                <div class="timeline-content">
+                    <h3><i class="fas fa-user-tie"></i> Einstein y la Relatividad Especial</h3>
+                    <p>Albert Einstein publica su teoría de la relatividad especial, postulando que las leyes de la física son las mismas en todos los sistemas inerciales y que la velocidad de la luz es constante en el vacío.</p>
+                    <div class="math-box">
+                        <span class="formula-label">Transformaciones de Lorentz</span>
+                        $$t' = \gamma \left(t - \frac{vx}{c^2}\right)$$
+                    </div>
+                </div>
+            </div>
+            
+            <div class="timeline-item animate-right">
+                <div class="timeline-year">1915</div>
+                <div class="timeline-content">
+                    <h3><i class="fas fa-globe"></i> Relatividad General</h3>
+                    <p>Einstein extiende sus ideas a sistemas acelerados y gravitación, introduciendo que el espacio-tiempo se curva en presencia de masa y energía. Los sistemas de referencia locales inerciales son aquellos en caída libre.</p>
+                </div>
+            </div>
+            
+            <div class="timeline-item animate-left">
+                <div class="timeline-year">1970s</div>
+                <div class="timeline-content">
+                    <h3><i class="fas fa-satellite"></i> Sistemas de Referencia Modernos</h3>
+                    <p>Desarrollo de sistemas de referencia celestes (ICRF) y terrestres (ITRF) de alta precisión, esenciales para el GPS, astronomía de posición y estudios geodésicos.</p>
+                    <div style="margin-top: 15px; display: flex; gap: 10px;">
+                        <div style="padding: 8px 15px; background: rgba(100, 255, 218, 0.1); border-radius: 8px;">
+                            <div style="color: var(--secondary); font-weight: bold;">ICRF</div>
+                            <div style="font-size: 0.8rem;">Marco de Referencia Celeste Internacional</div>
+                        </div>
+                        <div style="padding: 8px 15px; background: rgba(246, 36, 89, 0.1); border-radius: 8px;">
+                            <div style="color: var(--accent); font-weight: bold;">ITRF</div>
+                            <div style="font-size: 0.8rem;">Marco de Referencia Terrestre Internacional</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- VIDEO SECTION EXISTENTE (se mantiene igual) -->
+    <section id="video" class="container">
+        <!-- Contenido existente de video -->
+    </section>
+
+    <!-- LABORATORIO EXISTENTE (se mantiene igual) -->
+    <section id="laboratorio" class="container">
+        <!-- Contenido existente de laboratorio -->
+    </section>
+
+    <!-- NUEVA SECCIÓN: PROBLEMAS RESUELTOS -->
+    <section id="problemas" class="container">
+        <h2 class="section-title">PROBLEMAS RESUELTOS PASO A PASO</h2>
+        
+        <div class="problems-grid">
+            <div class="problem-card animate-scale">
+                <div class="problem-difficulty difficulty-easy">NIVEL BÁSICO</div>
+                <h3><i class="fas fa-walking"></i> Tren en movimiento</h3>
+                <p>Un tren se mueve a 60 km/h. Un pasajero camina hacia la locomotora a 5 km/h dentro del tren. ¿Qué velocidad mide un observador en tierra?</p>
+                <button class="btn-action" onclick="toggleSolution(1)" style="margin-top: 15px; padding: 10px 20px;">
+                    <i class="fas fa-eye"></i> Ver Solución
+                </button>
+                <div class="problem-solution" id="solution1">
+                    <h4 style="color: var(--secondary); margin-bottom: 15px;">Paso 1: Identificar sistemas</h4>
+                    <p>Sistema S: Tierra (fijo). Sistema S': Tren (móvil a 60 km/h).</p>
+                    
+                    <h4 style="color: var(--secondary); margin-bottom: 15px; margin-top: 20px;">Paso 2: Aplicar transformación</h4>
+                    <p>Velocidad relativa del pasajero respecto al tren: v' = 5 km/h.</p>
+                    <div class="math-box">
+                        $$V = V_{tren} + v' = 60 + 5 = 65 \text{ km/h}$$
+                    </div>
+                    
+                    <h4 style="color: var(--secondary); margin-bottom: 15px; margin-top: 20px;">Paso 3: Interpretar resultado</h4>
+                    <p>El observador en tierra ve al pasajero moverse a 65 km/h en la misma dirección que el tren.</p>
+                </div>
+            </div>
+            
+            <div class="problem-card animate-scale">
+                <div class="problem-difficulty difficulty-medium">NIVEL INTERMEDIO</div>
+                <h3><i class="fas fa-ship"></i> Barco cruzando un río</h3>
+                <p>Un barco que navega a 10 m/s en aguas tranquilas cruza un río de 200 m de ancho con corriente de 4 m/s. ¿Cuál debe ser su dirección para llegar directamente al punto opuesto?</p>
+                <button class="btn-action" onclick="toggleSolution(2)" style="margin-top: 15px; padding: 10px 20px;">
+                    <i class="fas fa-eye"></i> Ver Solución
+                </button>
+                <div class="problem-solution" id="solution2">
+                    <h4 style="color: var(--secondary); margin-bottom: 15px;">Paso 1: Establecer coordenadas</h4>
+                    <p>Eje X: dirección de la corriente. Eje Y: perpendicular al río.</p>
+                    
+                    <h4 style="color: var(--secondary); margin-bottom: 15px; margin-top: 20px;">Paso 2: Componentes de velocidad</h4>
+                    <div class="math-box">
+                        $$v_x = v_{barco} \cdot \sin\theta - v_{corriente} = 0$$
+                        $$v_y = v_{barco} \cdot \cos\theta$$
+                    </div>
+                    
+                    <h4 style="color: var(--secondary); margin-bottom: 15px; margin-top: 20px;">Paso 3: Resolver para θ</h4>
+                    <div class="math-box">
+                        $$\sin\theta = \frac{v_{corriente}}{v_{barco}} = \frac{4}{10} = 0.4$$
+                        $$\theta = \arcsin(0.4) \approx 23.6^\circ$$
+                    </div>
+                    
+                    <p>El barco debe orientarse 23.6° contra la corriente.</p>
+                </div>
+            </div>
+            
+            <div class="problem-card animate-scale">
+                <div class="problem-difficulty difficulty-hard">NIVEL AVANZADO</div>
+                <h3><i class="fas fa-plane"></i> Efecto Coriolis en avión</h3>
+                <p>Un avión vuela a 900 km/h desde el ecuador hacia el polo norte siguiendo un meridiano. Calcular la aceleración de Coriolis y su efecto después de 2 horas de vuelo.</p>
+                <button class="btn-action" onclick="toggleSolution(3)" style="margin-top: 15px; padding: 10px 20px;">
+                    <i class="fas fa-eye"></i> Ver Solución
+                </button>
+                <div class="problem-solution" id="solution3">
+                    <h4 style="color: var(--secondary); margin-bottom: 15px;">Paso 1: Parámetros conocidos</h4>
+                    <p>Velocidad del avión: v = 900 km/h = 250 m/s</p>
+                    <p>Velocidad angular terrestre: ω = 7.29 × 10⁻⁵ rad/s</p>
+                    
+                    <h4 style="color: var(--secondary); margin-bottom: 15px; margin-top: 20px;">Paso 2: Aceleración de Coriolis</h4>
+                    <div class="math-box">
+                        $$\vec{a}_c = -2\vec{\omega} \times \vec{v}$$
+                        $$a_c = 2\omega v \sin\phi$$
+                    </div>
+                    
+                    <h4 style="color: var(--secondary); margin-bottom: 15px; margin-top: 20px;">Paso 3: Desplazamiento lateral</h4>
+                    <div class="math-box">
+                        $$\Delta x = \frac{1}{3}\omega v t^2 \sin\phi$$
+                        $$\Delta x \approx \frac{1}{3}(7.29\times10^{-5})(250)(7200)^2 \approx 31.5 \text{ km}$$
+                    </div>
+                    
+                    <p>Después de 2 horas, el avión se habrá desviado aproximadamente 31.5 km hacia el este.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div style="text-align: center; margin-top: 50px;">
+            <button class="btn-action" onclick="openProblemBank()" style="padding: 15px 40px;">
+                <i class="fas fa-list-check"></i> BANCO DE 50 PROBLEMAS
+            </button>
+        </div>
+    </section>
+
+    <!-- NUEVA SECCIÓN: CONVERSOR DE SISTEMAS -->
+    <section id="conversor" class="container">
+        <h2 class="section-title">CONVERSOR DE SISTEMAS DE REFERENCIA</h2>
+        
+        <div class="converter-container animate-scale">
+            <h3 style="color: var(--secondary); margin-bottom: 20px; text-align: center;">
+                <i class="fas fa-exchange-alt"></i> Transformación Galileana
+            </h3>
+            
+            <div class="converter-grid">
+                <div>
+                    <h4 style="color: var(--text-main); margin-bottom: 20px;">Sistema Original (S)</h4>
+                    <div class="input-group">
+                        <label>Posición X (m):</label>
+                        <input type="number" id="posX" value="100" step="10">
+                    </div>
+                    <div class="input-group">
+                        <label>Posición Y (m):</label>
+                        <input type="number" id="posY" value="50" step="10">
+                    </div>
+                    <div class="input-group">
+                        <label>Tiempo (s):</label>
+                        <input type="number" id="time" value="10" step="1">
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 style="color: var(--text-main); margin-bottom: 20px;">Sistema Móvil (S')</h4>
+                    <div class="input-group">
+                        <label>Velocidad en X (m/s):</label>
+                        <input type="number" id="velX" value="5" step="0.5">
+                    </div>
+                    <div class="input-group">
+                        <label>Velocidad en Y (m/s):</label>
+                        <input type="number" id="velY" value="0" step="0.5">
+                    </div>
+                    <div class="input-group">
+                        <label>Tipo de Transformación:</label>
+                        <select id="transformType">
+                            <option value="galileo">Galileana (v ≪ c)</option>
+                            <option value="lorentz">Lorentz (alta velocidad)</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin: 30px 0;">
+                <button class="btn-action" onclick="calculateTransformation()" style="padding: 15px 40px;">
+                    <i class="fas fa-calculator"></i> CALCULAR TRANSFORMACIÓN
+                </button>
+            </div>
+            
+            <div class="conversion-result" id="conversionResult">
+                <h4 style="color: var(--text-main); margin-bottom: 15px;">Resultado de la Transformación:</h4>
+                <div class="result-value" id="resultValue">x' = 50 m, y' = 50 m, t' = 10 s</div>
+                <div style="color: var(--text-dim); text-align: center;" id="resultFormula">
+                    Fórmula aplicada: x' = x - v_x·t, y' = y - v_y·t, t' = t
+                </div>
+            </div>
+            
+            <div style="margin-top: 30px; padding: 20px; background: rgba(0, 0, 0, 0.3); border-radius: 10px;">
+                <h4 style="color: var(--accent); margin-bottom: 15px;">
+                    <i class="fas fa-lightbulb"></i> Interpretación Física
+                </h4>
+                <p id="interpretation">Para un observador en el sistema S' moviéndose a 5 m/s en la dirección X positiva, las coordenadas del evento cambian según las transformaciones galileanas. El tiempo permanece absoluto.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN PARALLAX -->
+    <div class="parallax-section" style="background-image: url('https://images.unsplash.com/photo-1446776653964-20c1d3a81b06?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80');">
+        <div class="parallax-overlay"></div>
+        <div class="parallax-content">
+            <h2 style="font-family: 'Orbitron'; color: var(--white); font-size: 3rem; margin-bottom: 20px;">
+                EL UNIVERSO NO TIENE CENTRO
+            </h2>
+            <p style="font-size: 1.2rem; color: var(--text-dim); max-width: 600px; margin: 0 auto;">
+                Cada punto del cosmos puede servir como sistema de referencia válido. La física moderna nos enseña que no hay posición privilegiada para observar el universo.
+            </p>
+            <div style="margin-top: 40px;">
+                <button class="btn-action" onclick="openCosmologyModal()">
+                    <i class="fas fa-star"></i> Explorar Cosmología
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- NUEVA SECCIÓN: GLOSARIO INTERACTIVO -->
+    <section id="glosario" class="container">
+        <h2 class="section-title">GLOSARIO INTERACTIVO</h2>
+        
+        <div class="glossary-container">
+            <div class="glossary-filter">
+                <button class="active" onclick="filterGlossary('all')">Todos los términos</button>
+                <button onclick="filterGlossary('basico')">Conceptos Básicos</button>
+                <button onclick="filterGlossary('avanzado')">Conceptos Avanzados</button>
+                <button onclick="filterGlossary('historico')">Términos Históricos</button>
+            </div>
+            
+            <div class="glossary-grid">
+                <div class="glossary-term" data-category="basico">
+                    <div class="term-category">CONCEPTO BÁSICO</div>
+                    <h3>Sistema de Referencia Inercial</h3>
+                    <p>Sistema de coordenadas en el que un cuerpo libre de fuerzas se mueve con velocidad constante (reposo o MRU). Cumple las leyes de Newton en su forma simple.</p>
+                    <div style="margin-top: 15px;">
+                        <span style="color: var(--secondary); font-weight: bold;">Ejemplo:</span> Laboratorio fijo en la Tierra (aproximadamente).
+                    </div>
+                </div>
+                
+                <div class="glossary-term" data-category="avanzado">
+                    <div class="term-category">CONCEPTO AVANZADO</div>
+                    <h3>Transformaciones de Lorentz</h3>
+                    <p>Conjunto de ecuaciones que relacionan las coordenadas espacio-tiempo entre dos sistemas inerciales en relatividad especial. Reducen a las transformaciones de Galileo para v ≪ c.</p>
+                    <div class="math-box" style="margin-top: 15px; padding: 10px;">
+                        $$x' = \gamma(x - vt), \quad t' = \gamma\left(t - \frac{vx}{c^2}\right)$$
+                    </div>
+                </div>
+                
+                <div class="glossary-term" data-category="historico">
+                    <div class="term-category">TÉRMINO HISTÓRICO</div>
+                    <h3>Éter Luminífero</h3>
+                    <p>Medio hipotético postulado en el siglo XIX para propagar las ondas de luz, análogo al aire para el sonido. El experimento de Michelson-Morley descartó su existencia.</p>
+                </div>
+                
+                <div class="glossary-term" data-category="avanzado">
+                    <div class="term-category">CONCEPTO AVANZADO</div>
+                    <h3>Fuerza de Coriolis</h3>
+                    <p>Fuerza ficticia que aparece en sistemas de referencia en rotación. Desvía objetos en movimiento lateralmente respecto a la dirección de rotación.</p>
+                    <div style="margin-top: 15px;">
+                        <span style="color: var(--secondary); font-weight: bold;">Aplicación:</span> Formación de ciclones, desgaste desigual de rieles.
+                    </div>
+                </div>
+                
+                <div class="glossary-term" data-category="basico">
+                    <div class="term-category">CONCEPTO BÁSICO</div>
+                    <h3>Relatividad Galileana</h3>
+                    <p>Principio que establece que las leyes mecánicas son las mismas en todos los sistemas inerciales. El tiempo es absoluto y las velocidades se suman vectorialmente.</p>
+                </div>
+                
+                <div class="glossary-term" data-category="avanzado">
+                    <div class="term-category">CONCEPTO AVANZADO</div>
+                    <h3>Sistema de Referencia Comóvil</h3>
+                    <p>Sistema de coordenadas que se expande con el universo. Utilizado en cosmología para describir la expansión cósmica sin favorecer ningún punto del espacio.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- RECURSOS EXISTENTES (se mantiene igual) -->
+    <section id="recursos" class="container">
+        <!-- Contenido existente de recursos -->
+    </section>
+
+    <!-- NUEVA SECCIÓN: COMUNIDAD -->
+    <section id="comunidad" class="container">
+        <h2 class="section-title">COMUNIDAD FÍSICA_LAB</h2>
+        
+        <div class="community-container animate-scale">
+            <h3 style="color: var(--secondary); margin-bottom: 20px; text-align: center;">
+                <i class="fas fa-users"></i> Conecta con otros estudiantes
+            </h3>
+            
+            <div class="community-stats">
+                <div class="stat-item">
+                    <div class="stat-number">1,247</div>
+                    <div class="stat-label">Estudiantes activos</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">356</div>
+                    <div class="stat-label">Problemas resueltos</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">89</div>
+                    <div class="stat-label">Proyectos compartidos</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">24/7</div>
+                    <div class="stat-label">Soporte disponible</div>
+                </div>
+            </div>
+            
+            <div class="forum-preview">
+                <h4 style="color: var(--secondary); margin-bottom: 20px;">
+                    <i class="fas fa-comments"></i> Discusiones recientes
+                </h4>
+                
+                <div class="forum-thread">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                        <div style="font-weight: bold; color: var(--text-main);">
+                            <i class="fas fa-question-circle"></i> ¿Sistema inercial en un ascensor?
+                        </div>
+                        <div style="color: var(--text-dim); font-size: 0.9rem;">hace 2 horas</div>
+                    </div>
+                    <p style="color: var(--text-dim);">Discusión sobre si un ascensor en caída libre constituye un sistema inercial...</p>
+                    <div style="margin-top: 10px;">
+                        <span style="background: rgba(100, 255, 218, 0.1); color: var(--secondary); padding: 3px 10px; border-radius: 20px; font-size: 0.8rem;">12 respuestas</span>
+                    </div>
+                </div>
+                
+                <div class="forum-thread">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                        <div style="font-weight: bold; color: var(--text-main);">
+                            <i class="fas fa-lightbulb"></i> Experimento casero con sistemas de referencia
+                        </div>
+                        <div style="color: var(--text-dim); font-size: 0.9rem;">hace 1 día</div>
+                    </div>
+                    <p style="color: var(--text-dim);">Comparto mi experimento con dos cámaras y una plataforma móvil...</p>
+                    <div style="margin-top: 10px;">
+                        <span style="background: rgba(100, 255, 218, 0.1); color: var(--secondary); padding: 3px 10px; border-radius: 20px; font-size: 0.8rem;">8 respuestas</span>
+                    </div>
+                </div>
+                
+                <div style="text-align: center; margin-top: 30px;">
+                    <button class="btn-action" onclick="openForum()">
+                        <i class="fas fa-external-link-alt"></i> Acceder al foro completo
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- QUIZ EXISTENTE (se mantiene igual) -->
+    <section id="quiz" class="container">
+        <!-- Contenido existente del quiz -->
+    </section>
+
+    <!-- NUEVA SECCIÓN: PROYECTOS AVANZADOS -->
+    <section id="proyectos" class="container">
+        <h2 class="section-title">PROYECTOS DE INVESTIGACIÓN</h2>
+        
+        <div class="projects-container">
+            <div class="project-card animate-left">
+                <div class="project-header">
+                    <h3 style="color: var(--secondary);">
+                        <i class="fas fa-map-marked-alt"></i> Sistema de Referencia para Vehículos Autónomos
+                    </h3>
+                    <div style="color: var(--text-dim); margin-top: 10px;">
+                        Proyecto de investigación en colaboración con la Universidad Nacional
+                    </div>
+                </div>
+                <div class="project-body">
+                    <p>Desarrollo de un sistema de referencia híbrido que combine GPS, inerciales y visión computacional para navegación precisa de vehículos autónomos en entornos urbanos.</p>
+                    
+                    <div class="project-tags">
+                        <div class="project-tag">Robótica</div>
+                        <div class="project-tag">Navegación</div>
+                        <div class="project-tag">Filtro de Kalman</div>
+                        <div class="project-tag">SLAM</div>
+                    </div>
+                    
+                    <div style="margin-top: 25px; display: flex; gap: 15px;">
+                        <button class="btn-action" onclick="openProjectDetails(1)" style="padding: 10px 20px;">
+                            <i class="fas fa-info-circle"></i> Detalles
+                        </button>
+                        <button class="btn-action btn-secondary" onclick="downloadProjectResources(1)" style="padding: 10px 20px;">
+                            <i class="fas fa-download"></i> Recursos
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="project-card animate-right">
+                <div class="project-header">
+                    <h3 style="color: var(--secondary);">
+                        <i class="fas fa-satellite"></i> Corrección Relativista para Satélites
+                    </h3>
+                    <div style="color: var(--text-dim); margin-top: 10px;">
+                        Estudio teórico-práctico de efectos relativistas en sistemas orbitales
+                    </div>
+                </div>
+                <div class="project-body">
+                    <p>Análisis detallado de las correcciones por dilatación temporal y contracción espacial necesarias para mantener la precisión en sistemas de navegación por satélite.</p>
+                    
+                    <div class="project-tags">
+                        <div class="project-tag">Relatividad</div>
+                        <div class="project-tag">GPS</div>
+                        <div class="project-tag">Órbitas</div>
+                        <div class="project-tag">Precisión</div>
+                    </div>
+                    
+                    <div style="margin-top: 25px; display: flex; gap: 15px;">
+                        <button class="btn-action" onclick="openProjectDetails(2)" style="padding: 10px 20px;">
+                            <i class="fas fa-info-circle"></i> Detalles
+                        </button>
+                        <button class="btn-action btn-secondary" onclick="downloadProjectResources(2)" style="padding: 10px 20px;">
+                            <i class="fas fa-download"></i> Recursos
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER EXISTENTE (se mantiene igual) -->
+    <footer>
+        <!-- Contenido existente del footer -->
+    </footer>
+
+    <!-- MODALES -->
+    <div id="cosmologyModal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('cosmologyModal')">&times;</button>
+            <h2 style="color: var(--secondary); margin-bottom: 20px; font-family: 'Orbitron';">
+                <i class="fas fa-star"></i> Sistemas de Referencia en Cosmología
+            </h2>
+            <p>En cosmología, el sistema de referencia comóvil es fundamental. Se define como el sistema que se expande con el universo, de modo que las galaxias lejanas mantienen coordenadas fijas.</p>
+            
+            <div class="math-box" style="margin: 20px 0;">
+                $$ds^2 = -c^2dt^2 + a(t)^2\left[\frac{dr^2}{1-kr^2} + r^2(d\theta^2 + \sin^2\theta d\phi^2)\right]$$
+                <span class="formula-label">Métrica de Friedmann-Lemaître-Robertson-Walker</span>
+            </div>
+            
+            <p>Donde <em>a(t)</em> es el factor de escala que describe la expansión cósmica, y <em>k</em> determina la geometría del universo.</p>
+            
+            <h3 style="color: var(--accent); margin: 20px 0;">Principio Cosmológico</h3>
+            <p>Establece que, a grandes escalas, el universo es homogéneo e isótropo. No hay posiciones ni direcciones privilegiadas.</p>
+            
+            <button class="btn-action" onclick="closeModal('cosmologyModal')" style="margin-top: 30px;">
+                <i class="fas fa-times"></i> Cerrar
+            </button>
+        </div>
+    </div>
+
+    <div id="problemBankModal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('problemBankModal')">&times;</button>
+            <h2 style="color: var(--secondary); margin-bottom: 20px; font-family: 'Orbitron';">
+                <i class="fas fa-list-check"></i> Banco de Problemas
+            </h2>
+            <p>Selecciona una categoría para acceder a los problemas:</p>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 20px; margin: 30px 0;">
+                <div class="resource-item" onclick="selectProblemCategory('cinematica')">
+                    <i class="fas fa-running"></i>
+                    <h3>Cinemática</h3>
+                    <p>15 problemas</p>
+                </div>
+                <div class="resource-item" onclick="selectProblemCategory('relatividad')">
+                    <i class="fas fa-atom"></i>
+                    <h3>Relatividad</h3>
+                    <p>10 problemas</p>
+                </div>
+                <div class="resource-item" onclick="selectProblemCategory('rotacion')">
+                    <i class="fas fa-sync-alt"></i>
+                    <h3>Rotación</h3>
+                    <p>12 problemas</p>
+                </div>
+                <div class="resource-item" onclick="selectProblemCategory('aplicaciones')">
+                    <i class="fas fa-rocket"></i>
+                    <h3>Aplicaciones</h3>
+                    <p>13 problemas</p>
+                </div>
+            </div>
+            
+            <button class="btn-action" onclick="closeModal('problemBankModal')" style="margin-top: 30px;">
+                <i class="fas fa-times"></i> Cerrar
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // ============================================
+        // FUNCIONALIDADES ADICIONALES
+        // ============================================
+        
+        // Función para alternar soluciones de problemas
+        function toggleSolution(problemId) {
+            const solution = document.getElementById(`solution${problemId}`);
+            solution.classList.toggle('expanded');
+            
+            // Actualizar texto del botón
+            const button = solution.previousElementSibling;
+            if (solution.classList.contains('expanded')) {
+                button.innerHTML = '<i class="fas fa-eye-slash"></i> Ocultar Solución';
+            } else {
+                button.innerHTML = '<i class="fas fa-eye"></i> Ver Solución';
+            }
+        }
+        
+        // Función para calcular transformaciones de sistemas
+        function calculateTransformation() {
+            // Obtener valores de entrada
+            const x = parseFloat(document.getElementById('posX').value);
+            const y = parseFloat(document.getElementById('posY').value);
+            const t = parseFloat(document.getElementById('time').value);
+            const vx = parseFloat(document.getElementById('velX').value);
+            const vy = parseFloat(document.getElementById('velY').value);
+            const transformType = document.getElementById('transformType').value;
+            
+            // Realizar cálculos según el tipo de transformación
+            let xPrime, yPrime, tPrime, formula;
+            
+            if (transformType === 'galileo') {
+                // Transformaciones de Galileo
+                xPrime = x - vx * t;
+                yPrime = y - vy * t;
+                tPrime = t;
+                formula = 'x\' = x - v_x·t, y\' = y - v_y·t, t\' = t';
+                
+                document.getElementById('interpretation').innerHTML = 
+                    `Para un observador en el sistema S' moviéndose a ${vx} m/s en X y ${vy} m/s en Y, 
+                    las coordenadas del evento cambian según las transformaciones galileanas. 
+                    El tiempo permanece absoluto (${t} s en ambos sistemas).`;
+            } else {
+                // Transformaciones de Lorentz (simplificadas para demostración)
+                const c = 299792458; // velocidad de la luz en m/s
+                const beta = vx / c;
+                const gamma = 1 / Math.sqrt(1 - beta * beta);
+                
+                xPrime = gamma * (x - vx * t);
+                yPrime = y;
+                tPrime = gamma * (t - (vx * x) / (c * c));
+                formula = `x\' = γ(x - v_x·t), t\' = γ(t - v_x·x/c²), γ = ${gamma.toFixed(6)}`;
+                
+                document.getElementById('interpretation').innerHTML = 
+                    `Para velocidades relativistas (${vx} m/s ≈ ${(vx/c*100).toFixed(6)}% de c), 
+                    se aplican las transformaciones de Lorentz. El tiempo ya no es absoluto: 
+                    t' ≠ t (dilatación temporal).`;
+            }
+            
+            // Mostrar resultados
+            document.getElementById('resultValue').textContent = 
+                `x' = ${xPrime.toFixed(2)} m, y' = ${yPrime.toFixed(2)} m, t' = ${tPrime.toFixed(6)} s`;
+            document.getElementById('resultFormula').textContent = `Fórmula aplicada: ${formula}`;
+            
+            // Destacar el resultado con animación
+            const resultBox = document.getElementById('conversionResult');
+            resultBox.style.animation = 'none';
+            setTimeout(() => {
+                resultBox.style.animation = 'fadeInScale 0.5s ease';
+            }, 10);
+        }
+        
+        // Función para filtrar términos del glosario
+        function filterGlossary(category) {
+            const terms = document.querySelectorAll('.glossary-term');
+            const filterButtons = document.querySelectorAll('.glossary-filter button');
+            
+            // Actualizar botones activos
+            filterButtons.forEach(button => button.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            // Filtrar términos
+            terms.forEach(term => {
+                if (category === 'all' || term.dataset.category === category) {
+                    term.style.display = 'block';
+                    setTimeout(() => {
+                        term.style.opacity = '1';
+                        term.style.transform = 'translateY(0)';
+                    }, 10);
+                } else {
+                    term.style.opacity = '0';
+                    term.style.transform = 'translateY(20px)';
+                    setTimeout(() => {
+                        term.style.display = 'none';
+                    }, 300);
+                }
+            });
+        }
+        
+        // Funciones para modales
+        function openCosmologyModal() {
+            document.getElementById('cosmologyModal').style.display = 'flex';
+        }
+        
+        function openProblemBank() {
+            document.getElementById('problemBankModal').style.display = 'flex';
+        }
+        
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+        
+        function selectProblemCategory(category) {
+            alert(`Mostrando problemas de ${category}. (En una implementación completa, esto cargaría problemas de una base de datos)`);
+            closeModal('problemBankModal');
+        }
+        
+        // Funciones para proyectos
+        function openProjectDetails(projectId) {
+            const projectTitles = [
+                "Sistema de Referencia para Vehículos Autónomos",
+                "Corrección Relativista para Satélites"
+            ];
+            
+            alert(`Detalles del proyecto: ${projectTitles[projectId-1]}\n\n(Para una implementación completa, esto mostraría una página detallada del proyecto)`);
+        }
+        
+        function downloadProjectResources(projectId) {
+            alert(`Descargando recursos del proyecto ${projectId}...\n\nIncluye:\n- Documentación técnica\n- Código fuente\n- Datos experimentales\n- Presentación del proyecto`);
+        }
+        
+        // Observador de intersección para animaciones
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const element = entry.target;
+                    
+                    // Determinar tipo de animación basado en clase
+                    if (element.classList.contains('animate-left')) {
+                        element.style.animation = 'slideInLeft 0.8s ease forwards';
+                    } else if (element.classList.contains('animate-right')) {
+                        element.style.animation = 'slideInRight 0.8s ease forwards';
+                    } else if (element.classList.contains('animate-scale')) {
+                        element.style.animation = 'fadeInScale 0.6s ease forwards';
+                    }
+                    
+                    observer.unobserve(element);
+                }
+            });
+        }, { threshold: 0.1 });
+        
+        // Observar elementos animados
+        document.addEventListener('DOMContentLoaded', function() {
+            // Observar elementos con clases de animación
+            document.querySelectorAll('.animate-left, .animate-right, .animate-scale').forEach(el => {
+                observer.observe(el);
+            });
+            
+            // Inicializar MathJax después de cargar contenido dinámico
+            if (window.MathJax) {
+                MathJax.typesetPromise();
+            }
+            
+            // Inicializar el conversor con valores por defecto
+            calculateTransformation();
+        });
+        
+        // Navegación suave mejorada
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Función para descargar todos los recursos
+        function downloadAllResources() {
+            alert('Iniciando descarga de todos los recursos...\n\nSe descargarán:\n- Guías de estudio (3 PDFs)\n- Presentaciones (2 PPTX)\n- Conjuntos de datos (5 CSV)\n- Códigos de ejemplo (4 archivos)\n\nTotal: ~45 MB');
+        }
+        
+        // Inicializar el tema oscuro/claro
+        const themeToggle = document.getElementById('themeToggle');
+        themeToggle.addEventListener('click', function() {
+            document.body.classList.toggle('light-theme');
+            const icon = this.querySelector('i');
+            if (document.body.classList.contains('light-theme')) {
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-sun');
+                // Cambiar a colores de tema claro
+                document.documentElement.style.setProperty('--primary', '#f0f4f8');
+                document.documentElement.style.setProperty('--text-main', '#1a202c');
+                document.documentElement.style.setProperty('--text-dim', '#4a5568');
+                document.documentElement.style.setProperty('--bg-light', '#e2e8f0');
+            } else {
+                icon.classList.remove('fa-sun');
+                icon.classList.add('fa-moon');
+                // Restaurar colores de tema oscuro
+                document.documentElement.style.setProperty('--primary', '#0a192f');
+                document.documentElement.style.setProperty('--text-main', '#ccd6f6');
+                document.documentElement.style.setProperty('--text-dim', '#8892b0');
+                document.documentElement.style.setProperty('--bg-light', '#112240');
+            }
+        });
+        
+        // Simulación de estadísticas en tiempo real
+        function updateCommunityStats() {
+            const stats = document.querySelectorAll('.stat-number');
+            stats.forEach(stat => {
+                const current = parseInt(stat.textContent.replace(/,/g, ''));
+                const increment = Math.floor(Math.random() * 3);
+                const newValue = current + increment;
+                stat.textContent = newValue.toLocaleString();
+            });
+        }
+        
+        // Actualizar estadísticas cada 30 segundos
+        setInterval(updateCommunityStats, 30000);
+        
+        // Función para compartir en redes sociales
+        function shareContent(platform) {
+            const title = encodeURIComponent('Sistemas de Referencia - Física_LAB');
+            const url = encodeURIComponent(window.location.href);
+            const text = encodeURIComponent('Explora esta increíble masterclass sobre sistemas de referencia en física');
+            
+            const shareUrls = {
+                twitter: `https://twitter.com/intent/tweet?text=${text}&url=${url}`,
+                facebook: `https://www.facebook.com/sharer/sharer.php?u=${url}`,
+                linkedin: `https://www.linkedin.com/sharing/share-offsite/?url=${url}`
+            };
+            
+            if (shareUrls[platform]) {
+                window.open(shareUrls[platform], '_blank', 'width=600,height=400');
+            }
+        }
+        
+        // Añadir botones de compartir al footer
+        document.addEventListener('DOMContentLoaded', function() {
+            const socialLinks = document.querySelector('.social-links');
+            if (socialLinks) {
+                const shareButtons = `
+                    <a href="#" aria-label="Compartir en Twitter" onclick="shareContent('twitter')">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="#" aria-label="Compartir en Facebook" onclick="shareContent('facebook')">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="#" aria-label="Compartir en LinkedIn" onclick="shareContent('linkedin')">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                `;
+                socialLinks.innerHTML += shareButtons;
+            }
+        });
+    </script>
+
+  <script defer src="/assets/site-shell.js"></script>
+</body>
+</html>

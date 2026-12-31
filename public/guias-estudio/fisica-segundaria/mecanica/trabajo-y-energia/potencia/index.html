@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Potencia en Física · Mundo Mecánica</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- MathJax para ecuaciones elegantes -->
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true
+            },
+            svg: { fontCache: 'global' }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <!-- Fuentes -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        body { font-family: 'Outfit', sans-serif; background-color: #f9fafb; }
+        .font-mono-custom { font-family: 'Fira Code', monospace; }
+        
+        .card-elegante {
+            background: white;
+            border-radius: 1.5rem;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.02);
+            border: 1px solid #f1f5f9;
+            transition: all 0.2s;
+        }
+        .card-elegante:hover {
+            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.1);
+            border-color: #cbd5e1;
+        }
+        
+        /* Sliders personalizados */
+        input[type=range] {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 6px;
+            background: #e2e8f0;
+            border-radius: 3px;
+            outline: none;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 20px;
+            height: 20px;
+            background: #3b82f6;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 0 8px #3b82f680;
+            border: 2px solid white;
+            margin-top: -7px;
+            transition: transform 0.1s;
+        }
+        input[type=range]::-webkit-slider-thumb:hover { transform: scale(1.2); }
+        
+        /* Scrollbar fina */
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #64748b; }
+        
+        /* Animaciones */
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+        .animate-fade-in { animation: fadeIn 0.3s ease-out; }
+    </style>
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/assets/site-shell.css">
+  <meta name="site-route" content="/guias-estudio/fisica-segundaria/mecanica/trabajo-y-energia/potencia">
+  <meta name="site-category" content="Física">
+  <meta name="site-label" content="Potencia">
+</head>
+<body class="text-slate-800 antialiased">
+
+    <!-- Navegación simple -->
+    <nav class="bg-white/80 backdrop-blur-md border-b border-slate-200 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <div class="bg-blue-600 p-2 rounded-lg text-white shadow-md shadow-blue-200">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                    </svg>
+                </div>
+                <span class="font-bold text-xl tracking-tight">Mundo <span class="text-blue-600">Mecánica</span></span>
+            </div>
+            <div class="text-sm text-slate-500">Potencia · Concepto y ejercicios</div>
+        </div>
+    </nav>
+
+    <main class="max-w-5xl mx-auto px-4 py-8">
+        
+        <!-- Encabezado -->
+        <div class="mb-10 text-center">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-slate-900 mb-4 tracking-tight">¿Qué es la <span class="text-blue-600">potencia</span>?</h1>
+            <p class="text-lg text-slate-500 max-w-2xl mx-auto">La rapidez con la que se realiza un trabajo o se transfiere energía. Aquí lo entenderás con ejemplos claros y cálculos interactivos.</p>
+        </div>
+
+        <!-- Definición y fórmulas -->
+        <div class="grid md:grid-cols-2 gap-8 mb-16">
+            <div class="card-elegante p-8">
+                <h2 class="text-2xl font-bold text-slate-800 mb-4 flex items-center gap-2">
+                    <span class="text-3xl">⚡</span> Definición
+                </h2>
+                <p class="text-slate-600 leading-relaxed mb-4">
+                    La <strong>potencia media</strong> se define como el trabajo realizado dividido entre el tiempo empleado:
+                </p>
+                <div class="bg-blue-50 p-4 rounded-xl text-center mb-4">
+                    <span class="text-xl math-font">$$P = \frac{W}{\Delta t}$$</span>
+                </div>
+                <p class="text-slate-600 leading-relaxed">
+                    Si la fuerza es constante y la velocidad también, podemos expresarla como:
+                </p>
+                <div class="bg-blue-50 p-4 rounded-xl text-center">
+                    <span class="text-xl math-font">$$P = \vec{F} \cdot \vec{v}$$</span>
+                </div>
+            </div>
+            <div class="card-elegante p-8">
+                <h2 class="text-2xl font-bold text-slate-800 mb-4 flex items-center gap-2">
+                    <span class="text-3xl">📏</span> Unidades
+                </h2>
+                <ul class="space-y-3 text-slate-600">
+                    <li class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-blue-500"></span> <strong>Sistema Internacional:</strong> Watt (W) = J/s</li>
+                    <li class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-blue-500"></span> <strong>Otras unidades:</strong> Caballo de vapor (CV) ≈ 735.5 W, Horsepower (HP) ≈ 746 W</li>
+                    <li class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-blue-500"></span> <strong>Relación con energía:</strong> $1\ \text{kWh} = 3.6 \times 10^6\ \text{J}$</li>
+                </ul>
+                <div class="mt-6 p-4 bg-amber-50 rounded-xl border border-amber-200 text-sm text-amber-800">
+                    <span class="font-bold">Nota:</span> La potencia no es lo mismo que trabajo; un motor potente realiza el mismo trabajo en menos tiempo.
+                </div>
+            </div>
+        </div>
+
+        <!-- Ejemplo interactivo 1: Potencia media -->
+        <section class="mb-16">
+            <h2 class="text-3xl font-bold text-slate-800 mb-6">Ejemplo 1 · Potencia media</h2>
+            <div class="card-elegante p-8">
+                <p class="text-slate-600 mb-4 italic border-l-4 border-blue-300 pl-4">
+                    Una grúa eleva una masa de <strong><span id="mass1-val">500</span> kg</strong> a una altura de <strong><span id="height1-val">12</span> m</strong> en <strong><span id="time1-val">20</span> s</strong>. Calcula la potencia media desarrollada.
+                </p>
+                
+                <!-- Sliders interactivos -->
+                <div class="grid md:grid-cols-3 gap-6 mb-8">
+                    <div>
+                        <div class="flex justify-between text-sm text-slate-600 mb-1">Masa (kg)</div>
+                        <input type="range" id="mass1" min="10" max="1000" value="500" step="10" class="w-full">
+                        <div class="text-right text-sm text-blue-600 font-mono-custom" id="mass1-display">500 kg</div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-sm text-slate-600 mb-1">Altura (m)</div>
+                        <input type="range" id="height1" min="1" max="50" value="12" step="0.5" class="w-full">
+                        <div class="text-right text-sm text-blue-600 font-mono-custom" id="height1-display">12.0 m</div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-sm text-slate-600 mb-1">Tiempo (s)</div>
+                        <input type="range" id="time1" min="1" max="60" value="20" step="1" class="w-full">
+                        <div class="text-right text-sm text-blue-600 font-mono-custom" id="time1-display">20 s</div>
+                    </div>
+                </div>
+
+                <!-- Solución paso a paso (se actualiza con JS) -->
+                <div class="bg-slate-50 rounded-xl p-6 border border-slate-200">
+                    <h3 class="font-bold text-blue-700 mb-4 flex items-center gap-2">
+                        <span class="text-lg">📘</span> Solución
+                    </h3>
+                    <div id="solucion1" class="font-mono-custom text-sm space-y-2 text-slate-700"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ejemplo interactivo 2: Potencia y velocidad -->
+        <section class="mb-16">
+            <h2 class="text-3xl font-bold text-slate-800 mb-6">Ejemplo 2 · Potencia con fuerza y velocidad</h2>
+            <div class="card-elegante p-8">
+                <p class="text-slate-600 mb-4 italic border-l-4 border-blue-300 pl-4">
+                    Un automóvil experimenta una fuerza de rozamiento total de <strong><span id="force2-val">800</span> N</strong> y se mueve a velocidad constante de <strong><span id="vel2-val">25</span> m/s</strong>. ¿Qué potencia debe desarrollar el motor?
+                </p>
+
+                <div class="grid md:grid-cols-2 gap-6 mb-8">
+                    <div>
+                        <div class="flex justify-between text-sm text-slate-600 mb-1">Fuerza (N)</div>
+                        <input type="range" id="force2" min="100" max="2000" value="800" step="10" class="w-full">
+                        <div class="text-right text-sm text-blue-600 font-mono-custom" id="force2-display">800 N</div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-sm text-slate-600 mb-1">Velocidad (m/s)</div>
+                        <input type="range" id="vel2" min="1" max="50" value="25" step="0.5" class="w-full">
+                        <div class="text-right text-sm text-blue-600 font-mono-custom" id="vel2-display">25.0 m/s</div>
+                    </div>
+                </div>
+
+                <div class="bg-slate-50 rounded-xl p-6 border border-slate-200">
+                    <h3 class="font-bold text-blue-700 mb-4 flex items-center gap-2">
+                        <span class="text-lg">📘</span> Solución
+                    </h3>
+                    <div id="solucion2" class="font-mono-custom text-sm space-y-2 text-slate-700"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Problemas resueltos adicionales (estáticos) -->
+        <section class="mb-16">
+            <h2 class="text-3xl font-bold text-slate-800 mb-6">Más ejemplos resueltos</h2>
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="card-elegante p-6">
+                    <div class="flex items-center gap-2 mb-3">
+                        <span class="bg-blue-100 text-blue-700 px-2 py-0.5 rounded text-xs font-bold">PROBLEMA 3</span>
+                    </div>
+                    <p class="text-slate-600 mb-4">Una bomba de agua eleva 2 m³ de agua por minuto hasta un depósito situado a 15 m de altura. ¿Qué potencia debe tener la bomba? (densidad agua = 1000 kg/m³, g=9.8 m/s²).</p>
+                    <details class="text-sm">
+                        <summary class="cursor-pointer text-blue-600 font-medium">Ver solución</summary>
+                        <div class="mt-3 p-3 bg-slate-50 rounded border border-slate-200">
+                            <p><strong>Masa:</strong> $m = \rho V = 1000 \cdot 2 = 2000\ \text{kg}$</p>
+                            <p><strong>Trabajo por minuto:</strong> $W = m g h = 2000 \cdot 9.8 \cdot 15 = 294000\ \text{J}$</p>
+                            <p><strong>Tiempo:</strong> $\Delta t = 60\ \text{s}$</p>
+                            <p><strong>Potencia:</strong> $P = \frac{W}{\Delta t} = \frac{294000}{60} = 4900\ \text{W} = 4.9\ \text{kW}$</p>
+                        </div>
+                    </details>
+                </div>
+                <div class="card-elegante p-6">
+                    <div class="flex items-center gap-2 mb-3">
+                        <span class="bg-blue-100 text-blue-700 px-2 py-0.5 rounded text-xs font-bold">PROBLEMA 4</span>
+                    </div>
+                    <p class="text-slate-600 mb-4">Un motor de 120 HP se utiliza para subir un ascensor de 800 kg a velocidad constante de 2 m/s. ¿Cuál es la eficiencia del sistema? (1 HP = 746 W).</p>
+                    <details class="text-sm">
+                        <summary class="cursor-pointer text-blue-600 font-medium">Ver solución</summary>
+                        <div class="mt-3 p-3 bg-slate-50 rounded border border-slate-200">
+                            <p><strong>Potencia útil:</strong> $P_u = F v = m g v = 800 \cdot 9.8 \cdot 2 = 15680\ \text{W}$</p>
+                            <p><strong>Potencia consumida:</strong> $P_c = 120 \cdot 746 = 89520\ \text{W}$</p>
+                            <p><strong>Eficiencia:</strong> $\eta = \frac{P_u}{P_c} = \frac{15680}{89520} \approx 0.175 = 17.5\%$</p>
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- Resumen de fórmulas -->
+        <section class="bg-blue-600 text-white rounded-3xl p-8 text-center">
+            <h3 class="text-2xl font-bold mb-4">Fórmulas clave</h3>
+            <div class="flex flex-wrap justify-center gap-6 text-lg">
+                <div class="bg-white/10 p-4 rounded-xl">$P = \frac{W}{\Delta t}$</div>
+                <div class="bg-white/10 p-4 rounded-xl">$P = F \cdot v$</div>
+                <div class="bg-white/10 p-4 rounded-xl">$1\ \text{HP} = 746\ \text{W}$</div>
+                <div class="bg-white/10 p-4 rounded-xl">$1\ \text{kWh} = 3.6 \times 10^6\ \text{J}$</div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="border-t border-slate-200 mt-16 py-8 text-center text-sm text-slate-400 bg-white">
+        <p>© 2025 Mundo Mecánica · Potencia · Desarrollado por Prof. Carlos Alberto Martinez Sibaja</p>
+        <p class="mt-1">Todas las ecuaciones con $\LaTeX$ · Interactividad con sliders</p>
+    </footer>
+
+    <script>
+        (function() {
+            const g = 9.8;
+
+            // Elementos del ejemplo 1
+            const mass1 = document.getElementById('mass1');
+            const height1 = document.getElementById('height1');
+            const time1 = document.getElementById('time1');
+            const mass1disp = document.getElementById('mass1-display');
+            const height1disp = document.getElementById('height1-display');
+            const time1disp = document.getElementById('time1-display');
+            const sol1 = document.getElementById('solucion1');
+
+            // Elementos del ejemplo 2
+            const force2 = document.getElementById('force2');
+            const vel2 = document.getElementById('vel2');
+            const force2disp = document.getElementById('force2-display');
+            const vel2disp = document.getElementById('vel2-display');
+            const sol2 = document.getElementById('solucion2');
+
+            function formatNumber(n) {
+                return n.toLocaleString('es-ES', { maximumFractionDigits: 1 });
+            }
+
+            function actualizarEjemplo1() {
+                const m = parseFloat(mass1.value);
+                const h = parseFloat(height1.value);
+                const t = parseFloat(time1.value);
+                mass1disp.innerText = m + ' kg';
+                height1disp.innerText = h.toFixed(1) + ' m';
+                time1disp.innerText = t + ' s';
+
+                const trabajo = m * g * h;
+                const potencia = trabajo / t;
+
+                const html = `
+                    <div><strong>1. Trabajo realizado:</strong> $W = m g h = ${m} \\cdot 9.8 \\cdot ${h.toFixed(1)} = ${formatNumber(trabajo)}\\ \\text{J}$</div>
+                    <div><strong>2. Potencia media:</strong> $P = \\frac{W}{\\Delta t} = \\frac{${formatNumber(trabajo)}}{${t}} = ${formatNumber(potencia)}\\ \\text{W}$</div>
+                    <div class="mt-2 text-blue-700 font-bold">Resultado: $P = ${formatNumber(potencia)}\\ \\text{W}$</div>
+                `;
+                sol1.innerHTML = html;
+                if (window.MathJax) MathJax.typesetPromise?.();
+            }
+
+            function actualizarEjemplo2() {
+                const f = parseFloat(force2.value);
+                const v = parseFloat(vel2.value);
+                force2disp.innerText = f + ' N';
+                vel2disp.innerText = v.toFixed(1) + ' m/s';
+
+                const potencia = f * v;
+
+                const html = `
+                    <div><strong>Potencia:</strong> $P = F \\cdot v = ${f} \\cdot ${v.toFixed(1)} = ${formatNumber(potencia)}\\ \\text{W}$</div>
+                    <div class="mt-2 text-blue-700 font-bold">Resultado: $P = ${formatNumber(potencia)}\\ \\text{W}$</div>
+                `;
+                sol2.innerHTML = html;
+                if (window.MathJax) MathJax.typesetPromise?.();
+            }
+
+            // Eventos
+            mass1.addEventListener('input', actualizarEjemplo1);
+            height1.addEventListener('input', actualizarEjemplo1);
+            time1.addEventListener('input', actualizarEjemplo1);
+            force2.addEventListener('input', actualizarEjemplo2);
+            vel2.addEventListener('input', actualizarEjemplo2);
+
+            // Inicializar
+            actualizarEjemplo1();
+            actualizarEjemplo2();
+        })();
+    </script>
+
+  <script defer src="/assets/site-shell.js"></script>
+</body>
+</html>

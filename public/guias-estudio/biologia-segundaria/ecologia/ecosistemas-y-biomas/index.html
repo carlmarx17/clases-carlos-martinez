@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Ciénaga: Ecosistemas y Barreras - Guías de Estudio Interactivas</title>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-selva: #2d5a27;
+            --color-selva-claro: #4a7c42;
+            --color-pergamino: #f4eccf;
+            --color-pergamino-oscuro: #e6d8b5;
+            --color-texto: #3a291a;
+            --color-acento: #d4af37;
+            --color-acento-claro: #e8c96c;
+            --color-agua: #1a5f7a;
+            --sombra: 0 4px 20px rgba(0,0,0,0.15);
+            --sombra-suave: 0 2px 10px rgba(0,0,0,0.08);
+            --border-radius: 12px;
+            --border-radius-pequeño: 8px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0e6d6;
+            color: var(--color-texto);
+            line-height: 1.8;
+            margin: 0;
+            padding: 0;
+            background-image: 
+                linear-gradient(to bottom, rgba(234, 221, 202, 0.8), rgba(240, 230, 214, 0.9)),
+                url('https://www.transparenttextures.com/patterns/paper-fibers.png');
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: 
+                linear-gradient(rgba(26, 95, 122, 0.85), rgba(45, 90, 39, 0.9)),
+                url('https://images.unsplash.com/photo-1518837695005-2083093ee35b?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center 30%;
+            color: white;
+            padding: 100px 0 80px;
+            text-align: center;
+            border-bottom: 8px solid var(--color-acento);
+            position: relative;
+            clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%);
+            margin-bottom: 50px;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        h1 {
+            font-family: 'Crimson Text', serif;
+            font-size: 3.8rem;
+            margin: 0 0 15px;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+            line-height: 1.1;
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            opacity: 0.95;
+            font-weight: 300;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        h2, h3, h4 {
+            font-family: 'Crimson Text', serif;
+            color: var(--color-selva);
+        }
+
+        h2 {
+            font-size: 2.2rem;
+            border-bottom: 3px solid var(--color-acento);
+            padding-bottom: 10px;
+            margin-top: 50px;
+            margin-bottom: 25px;
+        }
+
+        h3 {
+            font-size: 1.7rem;
+            color: var(--color-selva-claro);
+            margin-top: 35px;
+        }
+
+        h4 {
+            font-size: 1.3rem;
+            color: var(--color-texto);
+            margin-top: 25px;
+        }
+
+        .main-card {
+            background: var(--color-pergamino);
+            padding: 50px 40px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--sombra);
+            position: relative;
+            z-index: 2;
+            margin-bottom: 50px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .back-nav {
+            margin-bottom: 30px;
+        }
+
+        .back-nav a {
+            color: var(--color-selva);
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 20px;
+            border-radius: 50px;
+            transition: all 0.3s;
+            background-color: rgba(45, 90, 39, 0.08);
+            border: 1px solid rgba(45, 90, 39, 0.2);
+        }
+
+        .back-nav a:hover {
+            background-color: rgba(45, 90, 39, 0.15);
+            transform: translateX(-5px);
+        }
+
+        .quote {
+            font-style: italic;
+            font-family: 'Crimson Text', serif;
+            font-size: 1.3rem;
+            border-left: 5px solid var(--color-selva);
+            padding: 25px 30px;
+            margin: 40px 0;
+            color: #5d4037;
+            background: rgba(255, 255, 255, 0.4);
+            border-radius: 0 var(--border-radius) var(--border-radius) 0;
+            box-shadow: var(--sombra-suave);
+        }
+
+        .quote-author {
+            text-align: right;
+            margin-top: 15px;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--color-selva);
+        }
+
+        /* Galería de imágenes mejorada */
+        .image-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+
+        .image-card {
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--sombra);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            background: #000;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .image-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.2);
+        }
+
+        .image-container {
+            height: 220px;
+            overflow: hidden;
+        }
+
+        .image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .image-card:hover .image-container img {
+            transform: scale(1.05);
+        }
+
+        .image-info {
+            padding: 20px;
+            background: rgba(45, 90, 39, 0.9);
+            color: white;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .image-title {
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+        }
+
+        .image-desc {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            flex-grow: 1;
+        }
+
+        /* Tablas de información */
+        .info-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 30px 0;
+            box-shadow: var(--sombra-suave);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+        }
+
+        .info-table th {
+            background-color: var(--color-selva);
+            color: white;
+            font-weight: 600;
+            text-align: left;
+            padding: 18px 15px;
+        }
+
+        .info-table td {
+            padding: 15px;
+            border-bottom: 1px solid rgba(0,0,0,0.08);
+        }
+
+        .info-table tr:nth-child(even) {
+            background-color: rgba(45, 90, 39, 0.05);
+        }
+
+        .info-table tr:hover {
+            background-color: rgba(212, 175, 55, 0.1);
+        }
+
+        /* Sistema de gamificación extendido */
+        .game-section {
+            background: linear-gradient(135deg, #dfd3b6 0%, #e8e0c9 100%);
+            padding: 35px;
+            border-radius: var(--border-radius);
+            border: 3px solid var(--color-selva);
+            margin: 50px 0;
+            position: relative;
+            box-shadow: var(--sombra);
+        }
+
+        .game-section::before {
+            content: "🎮 Expedición Científica";
+            position: absolute;
+            top: -18px;
+            left: 30px;
+            background: var(--color-pergamino);
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border: 3px solid var(--color-selva);
+            color: var(--color-selva);
+            box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+        }
+
+        .game-progress {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 25px;
+            padding: 15px;
+            background: rgba(255,255,255,0.7);
+            border-radius: var(--border-radius-pequeño);
+        }
+
+        .progress-step {
+            text-align: center;
+            flex: 1;
+            position: relative;
+        }
+
+        .step-number {
+            display: inline-block;
+            width: 30px;
+            height: 30px;
+            background: var(--color-selva);
+            color: white;
+            border-radius: 50%;
+            line-height: 30px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .step-number.active {
+            background: var(--color-acento);
+            color: var(--color-texto);
+        }
+
+        .step-name {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--color-selva);
+        }
+
+        .btn-choice {
+            background: var(--color-selva);
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            margin: 10px 8px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: inline-block;
+            font-size: 1rem;
+            min-width: 200px;
+            text-align: left;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-choice::before {
+            content: "→";
+            position: absolute;
+            right: 20px;
+            opacity: 0;
+            transition: opacity 0.3s, transform 0.3s;
+            transform: translateX(-10px);
+        }
+
+        .btn-choice:hover {
+            background: #1e3d1a;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            padding-right: 40px;
+        }
+
+        .btn-choice:hover::before {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .feedback {
+            margin-top: 25px;
+            font-weight: 600;
+            padding: 20px;
+            border-radius: var(--border-radius);
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .correct {
+            background-color: rgba(45, 90, 39, 0.1);
+            color: var(--color-selva);
+            border: 2px solid var(--color-selva);
+        }
+
+        .incorrect {
+            background-color: rgba(170, 0, 0, 0.08);
+            color: #a00;
+            border: 2px solid #a00;
+        }
+
+        .score-display {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--color-selva);
+        }
+
+        /* Elementos de contenido */
+        .info-box {
+            background: rgba(212, 175, 55, 0.1);
+            border-left: 5px solid var(--color-acento);
+            padding: 25px;
+            margin: 30px 0;
+            border-radius: 0 var(--border-radius) var(--border-radius) 0;
+            box-shadow: var(--sombra-suave);
+        }
+
+        .info-box-title {
+            font-weight: 700;
+            color: var(--color-texto);
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .info-box-title::before {
+            content: "💡";
+        }
+
+        .math-block {
+            background: rgba(212, 175, 55, 0.08);
+            padding: 25px;
+            border-radius: var(--border-radius);
+            text-align: center;
+            font-size: 1.3rem;
+            margin: 30px 0;
+            border: 2px dashed var(--color-acento);
+            box-shadow: var(--sombra-suave);
+        }
+
+        .literature-connection {
+            background: rgba(26, 95, 122, 0.08);
+            padding: 25px;
+            border-radius: var(--border-radius);
+            margin: 30px 0;
+            border-left: 5px solid var(--color-agua);
+        }
+
+        .literature-connection h4 {
+            color: var(--color-agua);
+            margin-top: 0;
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            margin: 40px 0;
+            padding-left: 30px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 10px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: var(--color-selva);
+            border-radius: 3px;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 30px;
+            padding-left: 30px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 3px;
+            top: 5px;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: var(--color-acento);
+            border: 3px solid var(--color-selva);
+        }
+
+        .timeline-year {
+            font-weight: 700;
+            color: var(--color-selva);
+            font-size: 1.1rem;
+        }
+
+        /* Footer mejorado */
+        footer {
+            text-align: center;
+            padding: 60px 20px 40px;
+            color: #666;
+            font-size: 0.95rem;
+            border-top: 1px solid #ddd;
+            margin-top: 60px;
+            background-color: rgba(255, 255, 255, 0.8);
+            clip-path: polygon(0 10%, 100% 0, 100% 100%, 0 100%);
+            padding-top: 80px;
+        }
+
+        .footer-quote {
+            font-style: italic;
+            color: var(--color-selva);
+            max-width: 600px;
+            margin: 0 auto 40px;
+            font-size: 1.1rem;
+        }
+
+        .contact-info {
+            background: rgba(212, 175, 55, 0.1);
+            padding: 30px;
+            border-radius: var(--border-radius);
+            max-width: 800px;
+            margin: 0 auto 30px;
+            text-align: center;
+        }
+
+        .contact-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--color-selva);
+            margin-bottom: 25px;
+            font-family: 'Crimson Text', serif;
+        }
+
+        .contact-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 25px;
+        }
+
+        .contact-item {
+            text-align: center;
+            padding: 20px;
+            background: white;
+            border-radius: var(--border-radius-pequeño);
+            box-shadow: var(--sombra-suave);
+        }
+
+        .contact-icon {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .contact-text {
+            font-size: 1.1rem;
+            color: var(--color-texto);
+            font-weight: 600;
+        }
+
+        .contact-subtext {
+            font-size: 0.9rem;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        .schedule {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .schedule-item {
+            background: rgba(255, 255, 255, 0.7);
+            padding: 15px;
+            border-radius: var(--border-radius-pequeño);
+            border-left: 4px solid var(--color-selva);
+        }
+
+        .schedule-days {
+            font-weight: 700;
+            color: var(--color-selva);
+            margin-bottom: 5px;
+        }
+
+        .copyright {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .main-card {
+                padding: 30px 20px;
+            }
+            
+            .image-gallery {
+                grid-template-columns: 1fr;
+            }
+            
+            .btn-choice {
+                min-width: 100%;
+                margin: 8px 0;
+            }
+            
+            .game-progress {
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+            
+            .progress-step {
+                flex: 0 0 calc(50% - 10px);
+            }
+            
+            .contact-details {
+                grid-template-columns: 1fr;
+            }
+            
+            .schedule {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/assets/site-shell.css">
+  <meta name="site-route" content="/guias-estudio/biologia-segundaria/ecologia/ecosistemas-y-biomas">
+  <meta name="site-category" content="Biología">
+  <meta name="site-label" content="Ecosistemas y Biomas">
+</head>
+<body>
+
+<header>
+    <div class="header-content">
+        <h1>La Ciénaga: Barrera Ecológica de Macondo</h1>
+        <p class="subtitle">Un estudio interdisciplinario sobre ecosistemas de humedal, biogeografía y su representación en <em>Cien Años de Soledad</em></p>
+    </div>
+</header>
+
+<div class="container">
+    <div class="back-nav">
+        <a href="/guias-estudio/">← Volver a las Guías de Ecología y Literatura</a>
+    </div>
+
+    <main class="main-card">
+        <div class="quote">
+            "Macondo estaba rodeado por las aguas diáfanas de un río que se precipitaba por un lecho de piedras pulidas, blancas y enormes como huevos prehistóricos. El mundo era tan reciente, que muchas cosas carecían de nombre, y para mencionarlas había que señalarlas con el dedo."
+            <div class="quote-author">— Gabriel García Márquez, <em>Cien Años de Soledad</em></div>
+        </div>
+
+        <h2>1. La Ciénaga como Ecosistema de Transición</h2>
+        <p>En ecología, los humedales como la ciénaga representan ecosistemas liminares entre el agua y la tierra. Para los fundadores de Macondo, esta barrera pantanosa no era solo física, sino también ecológica y simbólica. La ciénaga actuaba como un <strong>factor abiótico limitante</strong> que regulaba el flujo de energía, organismos e ideas hacia y desde la aldea.</p>
+        
+        <div class="info-box">
+            <div class="info-box-title">Perspectiva Científica</div>
+            <p>Las ciénagas son ecosistemas de alta productividad biológica pero con condiciones extremas que limitan la biodiversidad general. Funcionan como "riñones del paisaje" filtrando contaminantes, pero también como barreras biogeográficas que promueven especiación y endemismo.</p>
+        </div>
+
+        <h3>Características Abióticas de la Ciénaga Macondiana</h3>
+        
+        <table class="info-table">
+            <thead>
+                <tr>
+                    <th>Factor Abiótico</th>
+                    <th>Características</th>
+                    <th>Efecto en Macondo</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Humedad</strong></td>
+                    <td>Saturación constante del aire y suelo (≈90% humedad relativa)</td>
+                    <td>Acelera descomposición, promueve hongos y moho, afecta materiales y salud</td>
+                </tr>
+                <tr>
+                    <td><strong>Suelos Anóxicos</strong></td>
+                    <td>Falta de oxígeno en sustrato debido a saturación hídrica</td>
+                    <td>Limita vegetación a especies adaptadas (manglares), dificulta agricultura</td>
+                </tr>
+                <tr>
+                    <td><strong>Salinidad Variable</strong></td>
+                    <td>Mezcla de agua dulce y marina en estuarios</td>
+                    <td>Exige tolerancia osmótica especializada, limita especies no adaptadas</td>
+                </tr>
+                <tr>
+                    <td><strong>Luz Limitada</strong></td>
+                    <td>Densa cubierta vegetal reduce penetración lumínica</td>
+                    <td>Disminuye fotosíntesis en estratos bajos, crea microclimas específicos</td>
+                </tr>
+                <tr>
+                    <td><strong>Nutrientes</strong></td>
+                    <td>Alta disponibilidad pero ciclados rápidamente</td>
+                    <td>Promueve crecimiento acelerado pero competencia intensa</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>Adaptaciones Biológicas en Humedales</h3>
+        <p>Los organismos de la ciénaga presentan adaptaciones extraordinarias para sobrevivir en condiciones límite:</p>
+        <ul>
+            <li><strong>Neumatóforos:</strong> Estructuras respiratorias de manglares que emergen del agua para captar oxígeno.</li>
+            <li><strong>Propagulación vivípara:</strong> Semillas que germinan aún adheridas al árbol parental (como en el mangle rojo).</li>
+            <li><strong>Tolerancia a la hipoxia:</strong> Sistemas de transporte de oxígeno especializados en raíces.</li>
+            <li><strong>Exclusión salina:</strong> Mecanismos para filtrar o excretar el exceso de sal.</li>
+        </ul>
+
+        <!-- Galería de Imágenes -->
+        <h3>Galería Visual: El Ecosistema de la Ciénaga</h3>
+        <p>Estas imágenes ilustran los conceptos clave de la ciénaga macondiana. Puedes reemplazarlas con imágenes generadas por IA usando los prompts que se proporcionan al final de esta guía.</p>
+        
+        <div class="image-gallery">
+            <div class="image-card">
+                <div class="image-container">
+                    <img src="https://drive.google.com/file/d/1R2BYGeyg-zLqmKzblBjAMpGQM7_dJ9B4/view?usp=sharing">
+                </div>
+                <div class="image-info">
+                    <div class="image-title">Paisaje de Ciénaga Tropical</div>
+                    <div class="image-desc">Vista panorámica de una ciénaga con espejos de agua entre la vegetación densa, mostrando la transición entre ecosistemas acuáticos y terrestres.</div>
+                </div>
+            </div>
+            
+            <div class="image-card">
+                <div class="image-container">
+                    <img src="https://images.unsplash.com/photo-1551632811-561732d1e306?q=80&w=2069&auto=format&fit=crop" alt="Raíces de mangle en agua">
+                </div>
+                <div class="image-info">
+                    <div class="image-title">Adaptaciones del Manglar</div>
+                    <div class="image-desc">Raíces aéreas (neumatóforos) de mangle emergiendo del agua pantanosa, mostrando adaptaciones para respirar en suelos anóxicos.</div>
+                </div>
+            </div>
+            
+            <div class="image-card">
+                <div class="image-container">
+                    <img src="https://images.unsplash.com/photo-1511497584788-876760111969?q=80&w=2070&auto=format&fit=crop" alt="Aislamiento geográfico">
+                </div>
+                <div class="image-info">
+                    <div class="image-title">Aislamiento Biogeográfico</div>
+                    <div class="image-desc">Pequeña isla de vegetación rodeada por aguas pantanosas, representando el concepto de "isla ecológica" aplicado a Macondo.</div>
+                </div>
+            </div>
+            
+            <div class="image-card">
+                <div class="image-container">
+                    <img src="https://images.unsplash.com/photo-1589652043056-ba1a2c4830a4?q=80&w=2070&auto=format&fit=crop" alt="Fauna especializada de humedal">
+                </div>
+                <div class="image-info">
+                    <div class="image-title">Fauna Especializada</div>
+                    <div class="image-desc">Garza real pescando en aguas someras de la ciénaga, mostrando la especialización de especies para este ecosistema específico.</div>
+                </div>
+            </div>
+        </div>
+
+        <h2>2. Biogeografía de Islas Aplicada a Macondo</h2>
+        <p>Aunque Macondo no es una isla oceánica, la ciénaga funciona como barrera que la convierte en una <strong>isla ecológica</strong>. La teoría de biogeografía de islas de MacArthur y Wilson (1967) explica cómo el aislamiento afecta la biodiversidad:</p>
+        
+        <div class="math-block">
+            $$S = cA^z$$
+            <div style="margin-top: 15px; font-size: 1rem;">
+                Donde <strong>S</strong> = número de especies, <strong>A</strong> = área, <strong>c</strong> = constante de colonización, <strong>z</strong> = pendiente de la relación (usualmente entre 0.2 y 0.35)
+            </div>
+        </div>
+        
+        <p>En Macondo, el área efectiva era reducida y el aislamiento causado por la ciénaga era tan fuerte que:</p>
+        <ol>
+            <li><strong>Disminuyó la tasa de inmigración</strong> de nuevas especies (y nuevas ideas)</li>
+            <li><strong>Aumentó la tasa de extinción</strong> de especies no adaptadas</li>
+            <li><strong>Promovió el endemismo</strong> y especialización local</li>
+            <li><strong>Redujo el flujo genético</strong>, similar a la endogamia de los Buendía</li>
+        </ol>
+        
+        <div class="literature-connection">
+            <h4>Conexión Literaria: El Aislamiento como Tema</h4>
+            <p>García Márquez utiliza la ciénaga no solo como escenario, sino como metáfora del aislamiento cultural e histórico de América Latina. Macondo repite errores por su desconexión del mundo, igual que especies aisladas desarrollan adaptaciones que pueden ser desventajosas si cambian las condiciones.</p>
+        </div>
+
+        <!-- Timeline de eventos -->
+        <h3>Evolución del Aislamiento Macondiano</h3>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-year">Fundación (≈1800)</div>
+                <p>José Arcadio Buendía y Úrsula Iguarán cruzan la ciénaga buscando el mar, pero encuentran solo más pantano. Establecen Macondo como "isla" en medio del humedal.</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">Primer Contacto (≈1820)</div>
+                <p>Los gitanos (Melquíades) logran cruzar la ciénaga periódicamente, introduciendo tecnología y conocimientos externos que alteran el equilibrio aislado.</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">Conquista del Pantano (≈1850)</div>
+                <p>La compañía bananera drena partes de la ciénaga para cultivo, rompiendo la barrera ecológica y permitiendo flujos masivos de personas y capital.</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">Colapso (≈1900)</div>
+                <p>La alteración del ecosistema coincide con la decadencia familiar y el diluvio que restablece parcialmente la barrera original.</p>
+            </div>
+        </div>
+
+        <!-- Sección de gamificación extendida -->
+        <section class="game-section">
+            <div class="game-progress">
+                <div class="progress-step">
+                    <div class="step-number active">1</div>
+                    <div class="step-name">Identificación</div>
+                </div>
+                <div class="progress-step">
+                    <div class="step-number">2</div>
+                    <div class="step-name">Análisis</div>
+                </div>
+                <div class="progress-step">
+                    <div class="step-number">3</div>
+                    <div class="step-name">Síntesis</div>
+                </div>
+                <div class="progress-step">
+                    <div class="step-number">4</div>
+                    <div class="step-name">Conclusión</div>
+                </div>
+            </div>
+            
+            <h3>Expedición Científica: Cruzando la Ciénaga</h3>
+            <p>Eres parte del equipo de José Arcadio Buendía buscando una ruta hacia el mar. Tu conocimiento ecológico es crucial para el éxito. Responde correctamente para avanzar en la expedición.</p>
+            
+            <div id="game-content">
+                <p id="question"><strong>Pregunta 1:</strong> Al adentrarte en la ciénaga, encuentras árboles con raíces que emergen del agua como dedos fantasmales. ¿Qué función tienen estas estructuras y qué adaptación representan?</p>
+                <button class="btn-choice" onclick="checkAnswer(1, true, 'a')">Neumatóforos - Respiración en suelos anóxicos</button>
+                <button class="btn-choice" onclick="checkAnswer(1, false, 'b')">Zancos - Soporte en suelos inestables</button>
+                <button class="btn-choice" onclick="checkAnswer(1, false, 'c')">Contrafuertes - Estabilización contra vientos</button>
+                <button class="btn-choice" onclick="checkAnswer(1, false, 'd')">Raíces aéreas - Absorción de humedad atmosférica</button>
+            </div>
+            <div id="feedback1" class="feedback"></div>
+            
+            <div id="question2" style="display: none; margin-top: 30px;">
+                <p><strong>Pregunta 2:</strong> Mides parámetros del agua y encuentras variaciones extremas de salinidad entre la superficie y el fondo. ¿Qué fenómeno estás observando y cómo afecta a los organismos?</p>
+                <button class="btn-choice" onclick="checkAnswer(2, true, 'a')">Estratificación halina - Exige eurihalinidad</button>
+                <button class="btn-choice" onclick="checkAnswer(2, false, 'b')">Eutrofización - Promueve algas tóxicas</button>
+                <button class="btn-choice" onclick="checkAnswer(2, false, 'c')">Acidificación - Disuelve conchas calcáreas</button>
+                <button class="btn-choice" onclick="checkAnswer(2, false, 'd')">Desoxigenación - Mata fauna bentónica</button>
+            </div>
+            <div id="feedback2" class="feedback"></div>
+            
+            <div id="question3" style="display: none; margin-top: 30px;">
+                <p><strong>Pregunta 3:</strong> Calculas que Macondo tiene un área efectiva de 5 km². Según la teoría de biogeografía de islas, si la constante c=1.5 y z=0.25, ¿cuántas especies de aves esperarías encontrar?</p>
+                <button class="btn-choice" onclick="checkAnswer(3, true, 'a')">Aproximadamente 2 especies (S = 1.5 × 5^0.25)</button>
+                <button class="btn-choice" onclick="checkAnswer(3, false, 'b')">Aproximadamente 8 especies (S = 1.5 × 5)</button>
+                <button class="btn-choice" onclick="checkAnswer(3, false, 'c')">Aproximadamente 15 especies (S = 5^1.5)</button>
+                <button class="btn-choice" onclick="checkAnswer(3, false, 'd')">No se puede calcular sin más datos</button>
+            </div>
+            <div id="feedback3" class="feedback"></div>
+            
+            <div id="question4" style="display: none; margin-top: 30px;">
+                <p><strong>Pregunta 4 (Final):</strong> Para establecer un corredor ecológico que conecte Macondo sin destruir la ciénaga, ¿cuál sería la estrategia más sostenible?</p>
+                <button class="btn-choice" onclick="checkAnswer(4, true, 'a')">Pasarelas elevadas y puentes que minimicen impacto</button>
+                <button class="btn-choice" onclick="checkAnswer(4, false, 'b')">Drenaje parcial de los sectores menos profundos</button>
+                <button class="btn-choice" onclick="checkAnswer(4, false, 'c')">Relleno con material terrestre para crear un camino</button>
+                <button class="btn-choice" onclick="checkAnswer(4, false, 'd')">Túnel subterráneo bajo la ciénaga</button>
+            </div>
+            <div id="feedback4" class="feedback"></div>
+            
+            <div id="final-score" class="score-display" style="display: none;"></div>
+            
+            <button id="restart-btn" onclick="restartGame()" style="display: none; margin: 20px auto; padding: 12px 30px; background: var(--color-acento); color: var(--color-texto); border: none; border-radius: 50px; font-weight: 700; cursor: pointer;">Reiniciar Expedición</button>
+        </section>
+
+        <h2>3. Guía para Generar Imágenes con IA</h2>
+        <p>Para personalizar esta guía con imágenes generadas por IA, puedes usar estos prompts en herramientas como DALL-E, Midjourney o Stable Diffusion:</p>
+        
+        <div class="info-box">
+            <div class="info-box-title">Prompts para Imágenes de IA</div>
+            <p><strong>1. Paisaje de ciénaga:</strong> "Paisaje de ciénaga tropical al atardecer, con espejos de agua reflejando el cielo, vegetación densa y variada, neblina baja, realismo mágico, tonos verdes y dorados, estilo detallado, 4K"</p>
+            <p><strong>2. Adaptaciones de manglar:</strong> "Primer plano de raíces de mangle (neumatóforos) emergiendo de agua oscura de pantano, textura de corteza, reflejos en el agua, luz filtrada a través del dosel, realismo científico, ilustración detallada"</p>
+            <p><strong>3. Macondo desde la ciénaga:</strong> "Aldea pequeña de casas de barro y cañabrava al borde de un río, vista desde la ciénaga al amanecer, neblina baja sobre el agua, reflejos dorados, estilo realismo mágico, influencia de Gabriel García Márquez"</p>
+            <p><strong>4. Diagrama de biogeografía:</strong> "Diagrama científico de teoría de biogeografía de islas aplicado a una aldea aislada, mostrando la aldea como isla en medio de ciénaga, flechas de inmigración y extinción, gráfico de especie-área, estilo infografía académica"</p>
+        </div>
+
+        <h2>4. Conexión con las Matemáticas: El Cálculo de la Biodiversidad</h2>
+        <p>La relación especie-área no es lineal sino potencial, lo que requiere entender funciones exponenciales y logarítmicas para su análisis:</p>
+        
+        <div class="math-block">
+            $$\log(S) = \log(c) + z \cdot \log(A)$$
+            <div style="margin-top: 15px; font-size: 1rem;">
+                Esta transformación logarítmica convierte la relación potencial en lineal, permitiendo análisis estadísticos más sencillos.
+            </div>
+        </div>
+        
+        <p><strong>Aplicación:</strong> Si Macondo tuviera 5 km² y una reserva natural cercana 50 km², podemos calcular cuántas más especies tendría la reserva:</p>
+        
+        <div class="info-box">
+            <div class="info-box-title">Ejercicio Matemático</div>
+            <p>Dados: S₁ = 2 especies en A₁ = 5 km², y z = 0.25<br>
+            Calcular S₂ para A₂ = 50 km²<br>
+            Solución: S₂/S₁ = (A₂/A₁)^z = (50/5)^0.25 = 10^0.25 ≈ 1.778<br>
+            Entonces: S₂ ≈ 2 × 1.778 ≈ 3.56 especies<br>
+            <strong>Interpretación:</strong> Aunque el área es 10 veces mayor, la biodiversidad solo aumenta en aproximadamente 78%.</p>
+        </div>
+
+    </main>
+</div>
+
+<footer>
+    <div class="footer-quote">
+        "El conocimiento, como los ríos que atraviesan las ciénagas, encuentra su camino conectando lo aparentemente inconexo."
+    </div>
+    
+    <div class="contact-info">
+        <div class="contact-title">📚 Especialista en Cálculo Diferencial e Integral</div>
+        <p style="margin-bottom: 25px; color: var(--color-texto);">Clases online y presenciales personalizadas para todos los niveles</p>
+        
+        <div class="contact-details">
+            <div class="contact-item">
+                <span class="contact-icon">💬</span>
+                <div class="contact-text">WhatsApp</div>
+                <div class="contact-subtext">+57 310 310 6954</div>
+            </div>
+            
+            <div class="contact-item">
+                <span class="contact-icon">📧</span>
+                <div class="contact-text">Email</div>
+                <div class="contact-subtext">carlossibaja644@gmail.com</div>
+            </div>
+            
+            <div class="contact-item">
+                <span class="contact-icon">📍</span>
+                <div class="contact-text">Ubicación</div>
+                <div class="contact-subtext">Bogotá, Colombia</div>
+            </div>
+        </div>
+        
+        <h4 style="margin-top: 30px; margin-bottom: 20px; color: var(--color-selva);">Horarios de Atención</h4>
+        
+        <div class="schedule">
+            <div class="schedule-item">
+                <div class="schedule-days">Lunes - Viernes</div>
+                <div>8:00 am - 8:00 pm</div>
+            </div>
+            
+            <div class="schedule-item">
+                <div class="schedule-days">Sábados</div>
+                <div>9:00 am - 2:00 pm</div>
+            </div>
+        </div>
+        
+        <p style="margin-top: 25px; font-style: italic; color: var(--color-selva);">
+            "Las ecuaciones, como las palabras de los manuscritos de Melquíades, revelan verdades ocultas cuando sabemos interpretarlas."
+        </p>
+    </div>
+    
+    <div class="copyright">
+        <p>© 2025 Tutorías Interdisciplinarias - Ecología, Literatura y Matemáticas</p>
+        <p style="font-size: 0.85rem; margin-top: 5px; opacity: 0.8;">Desarrollo de materiales educativos integrados para comprensión profunda</p>
+    </div>
+</footer>
+
+
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+<script>
+    let score = 0;
+    let currentQuestion = 1;
+    
+    function checkAnswer(questionNum, isCorrect, answerLetter) {
+        const feedback = document.getElementById(`feedback${questionNum}`);
+        feedback.style.display = 'block';
+        
+        // Actualizar progreso visual
+        const steps = document.querySelectorAll('.step-number');
+        steps[questionNum-1].classList.remove('active');
+        if (questionNum < 4) {
+            steps[questionNum].classList.add('active');
+        }
+        
+        if (isCorrect) {
+            score += 25;
+            feedback.innerHTML = `✅ <strong>¡Correcto! (Opción ${answerLetter.toUpperCase()})</strong> `;
+            
+            switch(questionNum) {
+                case 1:
+                    feedback.innerHTML += "Los neumatóforos son adaptaciones especializadas de manglares para obtener oxígeno en suelos anóxicos. ¡La expedición avanza!";
+                    break;
+                case 2:
+                    feedback.innerHTML += "La estratificación halina crea gradientes de salinidad que exigen eurihalinidad (tolerancia a amplio rango salino) en los organismos.";
+                    break;
+                case 3:
+                    feedback.innerHTML += "Exacto: S = 1.5 × 5^0.25 ≈ 1.5 × 1.495 ≈ 2.24 especies. El aislamiento severamente limita la biodiversidad.";
+                    break;
+                case 4:
+                    feedback.innerHTML += "¡Solución sostenible! Las pasarelas elevadas minimizan el impacto ecológico mientras permiten el movimiento. Has completado la expedición.";
+                    break;
+            }
+            
+            feedback.className = "feedback correct";
+            
+            // Mostrar siguiente pregunta después de 1.5 segundos
+            setTimeout(() => {
+                if (questionNum < 4) {
+                    document.getElementById(`question${questionNum+1}`).style.display = 'block';
+                } else {
+                    // Mostrar puntuación final
+                    const finalScore = document.getElementById('final-score');
+                    finalScore.style.display = 'block';
+                    finalScore.innerHTML = `🏆 Expedición Completada: ${score}/100 puntos<br>`;
+                    
+                    if (score === 100) {
+                        finalScore.innerHTML += "¡Eres un verdadero ecólogo macondiano! Has demostrado dominio completo de los conceptos.";
+                    } else if (score >= 75) {
+                        finalScore.innerHTML += "Excelente comprensión de la ecología de humedales y su relación con la literatura.";
+                    } else if (score >= 50) {
+                        finalScore.innerHTML += "Buen conocimiento, pero revisa algunos conceptos sobre adaptaciones y biogeografía.";
+                    } else {
+                        finalScore.innerHTML += "Recomendamos revisar la guía antes de intentar otra expedición.";
+                    }
+                    
+                    document.getElementById('restart-btn').style.display = 'block';
+                }
+            }, 1500);
+            
+        } else {
+            feedback.innerHTML = `❌ <strong>Incorrecto (Opción ${answerLetter.toUpperCase()})</strong> `;
+            
+            switch(questionNum) {
+                case 1:
+                    feedback.innerHTML += "Aunque algunas raíces aéreas pueden tener múltiples funciones, en manglares las que emergen específicamente para respirar son neumatóforos.";
+                    break;
+                case 2:
+                    feedback.innerHTML += "La variación vertical de salinidad se llama estratificación halina, común en estuarios donde se mezclan aguas dulces y saladas.";
+                    break;
+                case 3:
+                    feedback.innerHTML += "Recuerda: S = cA^z, donde A está elevado a z (no multiplicado). Para A=5 y z=0.25: 5^0.25 ≈ 1.495.";
+                    break;
+                case 4:
+                    feedback.innerHTML += "El drenaje, relleno o túneles alterarían irreversiblemente el ecosistema. Las pasarelas son la opción de menor impacto.";
+                    break;
+            }
+            
+            feedback.className = "feedback incorrect";
+        }
+        
+        // Deshabilitar botones de esta pregunta
+        const buttons = document.querySelectorAll(`#question${questionNum} .btn-choice, #game-content .btn-choice`);
+        buttons.forEach(btn => {
+            btn.disabled = true;
+            btn.style.opacity = "0.7";
+            btn.style.cursor = "not-allowed";
+        });
+    }
+    
+    function restartGame() {
+        score = 0;
+        currentQuestion = 1;
+        
+        // Resetear preguntas
+        for (let i = 2; i <= 4; i++) {
+            document.getElementById(`question${i}`).style.display = 'none';
+            document.getElementById(`feedback${i}`).style.display = 'none';
+        }
+        
+        // Resetear primera pregunta
+        document.getElementById('feedback1').style.display = 'none';
+        
+        // Resetear botones
+        const buttons = document.querySelectorAll('.btn-choice');
+        buttons.forEach(btn => {
+            btn.disabled = false;
+            btn.style.opacity = "1";
+            btn.style.cursor = "pointer";
+        });
+        
+        // Resetear progreso visual
+        const steps = document.querySelectorAll('.step-number');
+        steps.forEach((step, index) => {
+            if (index === 0) {
+                step.classList.add('active');
+            } else {
+                step.classList.remove('active');
+            }
+        });
+        
+        // Ocultar resultados finales
+        document.getElementById('final-score').style.display = 'none';
+        document.getElementById('restart-btn').style.display = 'none';
+    }
+</script>
+
+
+  <script defer src="/assets/site-shell.js"></script>
+</body>
+</html>

@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inferencia Estadística: El Método Sherlock Holmes Pro | Carlos Sibaja</title>
+    <style>
+        :root {
+            --color-holmes: #1a0f0a;
+            --color-oro: #d4af37;
+            --color-oro-soft: #b8860b;
+            --color-pergamino: #f4ecd8;
+            --color-evidencia: #2d5a27;
+            --color-sangre: #8b0000;
+            --color-fondo: #0a0b0d;
+            --color-card: #15191d;
+            --color-texto: #eaddca;
+            --color-texto-muted: #94a3b8;
+            --transicion: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --fuente-serif: 'Constantia', 'Georgia', serif;
+        }
+
+        .light-mode {
+            --color-fondo: #f4ecd8;
+            --color-card: #ffffff;
+            --color-texto: #2c1810;
+            --color-texto-muted: #5a4634;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--color-fondo);
+            color: var(--color-texto);
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            line-height: 1.7;
+            transition: var(--transicion);
+        }
+
+        .contenedor { max-width: 1200px; margin: 0 auto; padding: 0 25px; }
+
+        /* --- NAVIGATION --- */
+        nav {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 1.2rem 2.5rem; background: var(--color-card);
+            border-bottom: 3px solid var(--color-oro);
+            position: sticky; top: 0; z-index: 1000;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.6);
+        }
+
+        .logo { font-family: var(--fuente-serif); font-size: 1.6rem; font-weight: bold; color: var(--color-oro); letter-spacing: 1px; }
+
+        .btn-toggle {
+            background: var(--color-oro); border: none; padding: 0.7rem 1.4rem;
+            border-radius: 4px; cursor: pointer; font-weight: 800; color: #000;
+            text-transform: uppercase; font-size: 0.8rem;
+        }
+
+        /* --- HERO --- */
+        .hero {
+            text-align: center; padding: 8rem 2rem;
+            background: linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.75)), url('https://images.unsplash.com/photo-1585076641399-5c06d1b3365f?auto=format&fit=crop&q=80&w=1400');
+            background-size: cover; background-position: center;
+            border-radius: 12px; margin: 2rem 0 4rem 0; border: 1px solid var(--color-oro);
+        }
+
+        .hero h1 { font-family: var(--fuente-serif); font-size: 4rem; color: var(--color-oro); margin-bottom: 1.5rem; }
+        .hero p { font-style: italic; max-width: 800px; margin: 0 auto; font-size: 1.2rem; color: #d1d5db; }
+
+        /* --- ACADEMIC THEORY SECTIONS --- */
+        .seccion-biblioteca { margin-bottom: 5rem; }
+        
+        .capitulo-academico { 
+            background: var(--color-card); padding: 4rem; border-radius: 15px; 
+            margin-bottom: 3rem; border-left: 8px solid var(--color-oro);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+            position: relative;
+        }
+
+        .capitulo-academico::after {
+            content: '§'; position: absolute; top: 20px; right: 40px; 
+            font-size: 4rem; opacity: 0.05; color: var(--color-oro);
+        }
+
+        h2.titulo-seccion { font-family: var(--fuente-serif); font-size: 2.2rem; color: var(--color-oro); margin-bottom: 2rem; border-bottom: 1px solid rgba(212, 175, 55, 0.2); padding-bottom: 10px; }
+        
+        h3.subtitulo { color: var(--color-oro-soft); margin: 2rem 0 1rem 0; font-size: 1.5rem; }
+
+        .cita-bibliografica {
+            background: rgba(0,0,0,0.2); padding: 1.5rem; border-radius: 8px;
+            font-style: italic; font-size: 0.95rem; color: var(--color-texto-muted);
+            margin: 2rem 0; border-left: 3px solid var(--color-oro-soft);
+        }
+
+        .grid-estudio { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem; margin: 2.5rem 0; }
+        
+        .teoria-card {
+            background: rgba(255,255,255,0.03); padding: 2rem; border-radius: 12px;
+            border: 1px solid rgba(212, 175, 55, 0.1); transition: var(--transicion);
+        }
+        .teoria-card:hover { border-color: var(--color-oro); background: rgba(255,255,255,0.05); }
+
+        .bloque-formula {
+            background: #000; padding: 2.5rem; border-radius: 12px;
+            text-align: center; margin: 2.5rem 0; border: 1px solid var(--color-oro-soft);
+            box-shadow: inset 0 0 20px rgba(212, 175, 55, 0.1);
+        }
+        .formula-img { filter: invert(1); max-width: 100%; height: auto; }
+        .light-mode .formula-img { filter: none; }
+
+        /* --- SIMULADOR --- */
+        .lab-deduccion { background: var(--color-card); padding: 4rem; border-radius: 15px; margin-bottom: 5rem; border: 1px solid var(--color-oro); }
+        .lab-grid { display: grid; grid-template-columns: 1fr 380px; gap: 3rem; }
+        @media (max-width: 950px) { .lab-grid { grid-template-columns: 1fr; } }
+        
+        .canvas-wrapper { background: #000; border-radius: 12px; height: 400px; position: relative; border: 2px solid #2d3748; }
+        canvas { width: 100%; height: 100%; }
+
+        .controles-lab { display: flex; flex-direction: column; gap: 1.5rem; }
+        .input-box { display: flex; flex-direction: column; gap: 10px; }
+        input[type="range"] { accent-color: var(--color-oro); }
+
+        /* --- QUIZ --- */
+        .seccion-examen { background: var(--color-holmes); padding: 5rem 2rem; border-radius: 15px; margin-bottom: 5rem; border: 2px solid var(--color-oro); }
+        .quiz-wrapper { max-width: 850px; margin: 0 auto; }
+        .pregunta-card { background: rgba(255,255,255,0.08); padding: 2.5rem; border-radius: 12px; margin-bottom: 25px; display: none; }
+        .pregunta-card.active { display: block; animation: slideIn 0.4s ease; }
+        
+        .opciones-list { display: grid; gap: 12px; margin-top: 25px; }
+        .opcion-btn { 
+            background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); 
+            color: #fff; padding: 1.2rem; text-align: left; border-radius: 8px; cursor: pointer; 
+            transition: var(--transicion); font-size: 1rem;
+        }
+        .opcion-btn:hover { background: rgba(212, 175, 55, 0.15); border-color: var(--color-oro); }
+        .opcion-btn.correct { background: var(--color-evidencia) !important; border-color: transparent; }
+        .opcion-btn.wrong { background: var(--color-sangre) !important; border-color: transparent; }
+
+        /* --- CONTACTO --- */
+        .footer-contacto {
+            background: linear-gradient(135deg, var(--color-oro) 0%, #8b6d05 100%);
+            color: #000; padding: 5rem 2rem; border-radius: 15px; text-align: center;
+        }
+        .btns-redes { display: flex; justify-content: center; gap: 2rem; margin-top: 2.5rem; flex-wrap: wrap; }
+        .btn-social { 
+            background: #000; color: #fff; padding: 1.2rem 2.5rem; border-radius: 50px; 
+            text-decoration: none; font-weight: 900; transition: var(--transicion);
+            text-transform: uppercase; letter-spacing: 1px;
+        }
+        .btn-social:hover { transform: translateY(-8px); box-shadow: 0 15px 30px rgba(0,0,0,0.4); }
+
+        @keyframes slideIn { from { opacity: 0; transform: translateX(20px); } to { opacity: 1; transform: translateX(0); } }
+        .reveal { opacity: 0; transform: translateY(40px); transition: 1s ease-out; }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+    </style>
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/assets/site-shell.css">
+  <meta name="site-route" content="/guias-estudio/matematicas-universitarias/probabilidad-y-estadistica/deduccion">
+  <meta name="site-category" content="Matemáticas">
+  <meta name="site-label" content="Deduccion">
+</head>
+<body>
+
+    <div class="contenedor">
+        <nav>
+            <div class="logo">⚖️ Holmes Analytical</div>
+            <button class="btn-toggle" onclick="toggleTheme()" id="themeBtn">🕯️ Modo Nocturno</button>
+        </nav>
+
+        <header class="hero reveal">
+            <h1>La Ciencia de la Deducción Pro</h1>
+            <p>"Usted ve, pero no observa. La distinción es clara. La inferencia estadística es el arte de observar lo invisible a través de lo probable."</p>
+        </header>
+
+        <main class="seccion-biblioteca">
+            
+            <!-- CAPÍTULO I: ESTIMACIÓN -->
+            <section class="capitulo-academico reveal">
+                <h2 class="titulo-seccion">Cap. I: Estimación Puntual e Intervalos</h2>
+                <p>La inferencia comienza con la <b>estimación</b>. Buscamos valores numéricos que representen parámetros poblacionales desconocidos $\theta$.</p>
+                
+                <h3 class="subtitulo">Propiedades de los Estimadores</h3>
+                <div class="grid-estudio">
+                    <div class="teoria-card">
+                        <h4>Insesgadez</h4>
+                        <p>Un estimador es insesgado si su valor esperado es igual al parámetro: $E[\hat{\theta}] = \theta$.</p>
+                    </div>
+                    <div class="teoria-card">
+                        <h4>Eficiencia</h4>
+                        <p>Entre varios estimadores insesgados, el más eficiente es aquel con la <b>varianza mínima</b> (Cota de Cramér-Rao).</p>
+                    </div>
+                </div>
+
+                <div class="cita-bibliografica">
+                    "La inferencia estadística consiste en aquellos métodos mediante los cuales se hacen inferencias o generalizaciones acerca de una población." <br>
+                    — <b>Walpole, Myers & Myers</b>, <i>Probabilidad y Estadística para Ingeniería y Ciencias</i>.
+                </div>
+
+                <h3 class="subtitulo">Intervalos de Confianza</h3>
+                <p>No basta con un punto; necesitamos un rango. Para una media poblacional con varianza conocida:</p>
+                <div class="bloque-formula">
+                    <img src="https://latex.codecogs.com/svg.latex?\huge&space;IC&space;=&space;\bar{x}&space;\pm&space;Z_{\alpha/2}&space;\left(&space;\frac{\sigma}{\sqrt{n}}&space;\right)" class="formula-img" alt="Intervalo Z">
+                </div>
+            </section>
+
+            <!-- CAPÍTULO II: PRUEBAS DE HIPÓTESIS -->
+            <section class="capitulo-academico reveal">
+                <h2 class="titulo-seccion">Cap. II: Teoría de Pruebas de Hipótesis</h2>
+                <p>Sherlock no juzga sin pruebas. Una prueba de hipótesis es un procedimiento para tomar decisiones basado en datos muestrales.</p>
+                
+                <div class="grid-estudio">
+                    <div class="teoria-card">
+                        <h4 style="color:var(--color-sangre)">Error Tipo I ($\alpha$)</h4>
+                        <p>Rechazar $H_0$ siendo verdadera. Es el "Falso Positivo" o condenar a un inocente.</p>
+                    </div>
+                    <div class="teoria-card" style="border-color: var(--color-evidencia)">
+                        <h4 style="color:var(--color-evidencia)">Potencia de la Prueba ($1-\beta$)</h4>
+                        <p>Probabilidad de rechazar correctamente $H_0$ cuando es falsa. Es la capacidad deductiva real del test.</p>
+                    </div>
+                </div>
+
+                <h3 class="subtitulo">Distribución t de Student</h3>
+                <p>Cuando el tamaño de muestra es pequeño ($n < 30$) y la varianza poblacional es desconocida, recurrimos a Gosset:</p>
+                <div class="bloque-formula">
+                    <img src="https://latex.codecogs.com/svg.latex?\huge&space;t&space;=&space;\frac{\bar{x}&space;-&space;\mu}{s&space;/&space;\sqrt{n}}" class="formula-img" alt="t-Student">
+                </div>
+
+                <div class="cita-bibliografica">
+                    "El valor p es el nivel de significancia más pequeño que conduce al rechazo de la hipótesis nula con los datos dados." <br>
+                    — <b>Douglas Montgomery</b>, <i>Probabilidad y Estadística Aplicada a la Ingeniería</i>.
+                </div>
+            </section>
+
+            <!-- LABORATORIO INTERACTIVO -->
+            <section class="lab-deduccion reveal">
+                <h2 class="titulo-seccion">🔍 Laboratorio Forense: Análisis de Curva Normal</h2>
+                <div class="lab-grid">
+                    <div class="canvas-wrapper">
+                        <canvas id="statCanvas"></canvas>
+                    </div>
+                    <div class="controles-lab">
+                        <div class="input-box">
+                            <label>Significancia Académica ($\alpha$): <b id="valAlpha">0.05</b></label>
+                            <input type="range" id="alphaRange" min="0.001" max="0.15" step="0.001" value="0.05" oninput="updateLab()">
+                        </div>
+                        <div class="input-box">
+                            <label>Z-Score Observado (La Pista): <b id="valZ">1.50</b></label>
+                            <input type="range" id="zRange" min="-4" max="4" step="0.05" value="1.5" oninput="updateLab()">
+                        </div>
+                        
+                        <div id="panelResultado" style="padding: 2rem; border-radius: 12px; background: rgba(0,0,0,0.4); border: 1px solid var(--color-oro);">
+                            <h4 style="color: var(--color-oro)">Veredicto de Holmes:</h4>
+                            <p id="txtVeredicto" style="font-size: 0.95rem; margin-top: 10px; color: #cbd5e1;">Analizando evidencia...</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- EXAMEN SCOTLAND YARD -->
+            <section class="seccion-examen reveal">
+                <div class="quiz-wrapper">
+                    <h2 style="font-family: var(--fuente-serif); text-align: center; margin-bottom: 3rem; color: var(--color-oro);">📜 Examen de Egreso: Scotland Yard</h2>
+                    <div id="quizContainer">
+                        <!-- Carga dinámica -->
+                    </div>
+                    <div id="resultadoExamen" style="text-align: center; display: none;">
+                        <h2 id="msgPuntaje"></h2>
+                        <button onclick="resetQuiz()" class="btn-toggle" style="margin-top: 2rem;">Reiniciar Investigación</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- CONTACTO -->
+        <section class="footer-contacto reveal">
+            <h2>¿Desea profundizar en el Método?</h2>
+            <p>Carlos Sibaja — Consultor en Estadística Aplicada, Tutoría Académica y Análisis de Datos.</p>
+            <div class="btns-redes">
+                <a href="https://wa.me/573103106954" target="_blank" class="btn-social">📱 WhatsApp Pro</a>
+                <a href="mailto:carlossibaja644@gmail.com" class="btn-social">✉️ Baker Street Mail</a>
+            </div>
+            <p style="margin-top: 2.5rem; font-weight: 800; font-size: 0.9rem; letter-spacing: 2px; color: #000;">Carlos Sibaja - Developer & Analyst</p>
+        </section>
+
+        <footer style="text-align: center; padding: 5rem 0; opacity: 0.6; font-size: 0.85rem;">
+            Baker Street Analytics • Basado en Walpole & Montgomery • © 2026
+        </footer>
+    </div>
+
+    <script>
+        // --- TEMA ---
+        function toggleTheme() {
+            document.body.classList.toggle('light-mode');
+            const btn = document.getElementById('themeBtn');
+            btn.innerText = document.body.classList.contains('light-mode') ? '🌙 Modo Oscuro' : '🕯️ Modo Nocturno';
+            updateLab();
+        }
+
+        // --- SIMULADOR ---
+        const canvas = document.getElementById('statCanvas');
+        const ctx = canvas.getContext('2d');
+
+        function normalPDF(x) { return (1 / Math.sqrt(2 * Math.PI)) * Math.exp(-0.5 * x * x); }
+
+        function updateLab() {
+            const alpha = parseFloat(document.getElementById('alphaRange').value);
+            const zObs = parseFloat(document.getElementById('zRange').value);
+            document.getElementById('valAlpha').innerText = alpha;
+            document.getElementById('valZ').innerText = zObs.toFixed(3);
+
+            // Z critico aproximado (cola derecha)
+            let zCrit = 1.645;
+            if (alpha <= 0.01) zCrit = 2.33;
+            else if (alpha <= 0.025) zCrit = 1.96;
+            else if (alpha >= 0.1) zCrit = 1.28;
+            else zCrit = 1.645 + (0.05 - alpha) * 12;
+
+            const txt = document.getElementById('txtVeredicto');
+            if (zObs >= zCrit) {
+                txt.innerHTML = "<span style='color:var(--color-oro)'><b>RECHAZO H₀:</b></span> La evidencia es estadísticamente significativa. El culpable ha cometido un error detectable.";
+            } else {
+                txt.innerHTML = "<b>NO RECHAZO H₀:</b> Duda razonable. La pista es insuficiente para descartar el azar.";
+            }
+
+            drawPlot(alpha, zObs, zCrit);
+        }
+
+        function drawPlot(alpha, zObs, zCrit) {
+            const w = canvas.width; const h = canvas.height;
+            ctx.clearRect(0, 0, w, h);
+            const mX = w/2; const mY = h - 60; const sX = w/10; const sY = h * 2;
+
+            // Curva Normal
+            ctx.beginPath(); ctx.strokeStyle = "#fff"; ctx.lineWidth = 2;
+            for(let x=-4; x<=4; x+=0.05) {
+                const px = mX + x*sX; const py = mY - normalPDF(x)*sY;
+                if(x===-4) ctx.moveTo(px,py); else ctx.lineTo(px,py);
+            }
+            ctx.stroke();
+
+            // Región Crítica
+            ctx.fillStyle = "rgba(139, 0, 0, 0.5)";
+            ctx.beginPath(); 
+            ctx.moveTo(mX + zCrit*sX, mY);
+            // CORRECCIÓN: Se cambió el punto por punto y coma en el bucle for
+            for(let x=zCrit; x<=4; x+=0.05) { 
+                ctx.lineTo(mX + x*sX, mY - normalPDF(x)*sY); 
+            }
+            ctx.lineTo(mX + 4*sX, mY); ctx.fill();
+
+            // Pista (Z)
+            const obsX = mX + zObs*sX;
+            ctx.strokeStyle = "#d4af37"; ctx.setLineDash([6,4]);
+            ctx.beginPath(); ctx.moveTo(obsX, 40); ctx.lineTo(obsX, mY); ctx.stroke();
+            ctx.setLineDash([]);
+            ctx.fillStyle = "#d4af37"; ctx.fillText("EVIDENCIA", obsX-25, 30);
+        }
+
+        // --- QUIZ DATA & ENGINE ---
+        const preguntas = [
+            { q: "¿Qué propiedad garantiza que un estimador no tiene sesgo sistemático?", a: ["Consistencia", "Insesgadez", "Eficiencia", "Suficiencia"], c: 1 },
+            { q: "Si el valor p (0.004) es menor que alpha (0.01), ¿cuál es la deducción?", a: ["No rechazar H0", "Rechazar H0", "Cambiar de muestra", "Aceptar H0"], c: 1 },
+            { q: "¿Qué sucede con el ancho del Intervalo de Confianza si n aumenta?", a: ["Aumenta", "Se mantiene", "Disminuye", "Desaparece"], c: 2 },
+            { q: "En un juicio, declarar culpable a un inocente es un error de tipo...", a: ["Tipo I (Alpha)", "Tipo II (Beta)", "Tipo III", "Error Estándar"], c: 0 },
+            { q: "El Teorema del Límite Central dice que las medias muestrales tienden a la distribución...", a: ["Binomial", "Poisson", "Normal", "Exponencial"], c: 2 }
+        ];
+
+        let indexQ = 0;
+        let correctas = 0;
+
+        function renderQuiz() {
+            const container = document.getElementById('quizContainer');
+            container.innerHTML = '';
+            preguntas.forEach((p, i) => {
+                const div = document.createElement('div');
+                div.className = `pregunta-card ${i === 0 ? 'active' : ''}`;
+                div.id = `quest-${i}`;
+                div.innerHTML = `
+                    <h3 style="color:var(--color-oro)">Caso #${i+1}: ${p.q}</h3>
+                    <div class="opciones-list">
+                        ${p.a.map((opt, idx) => `<button class="opcion-btn" onclick="verificar(${i}, ${idx}, this)">${opt}</button>`).join('')}
+                    </div>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function verificar(q, r, btn) {
+            const inputs = btn.parentElement.querySelectorAll('.opcion-btn');
+            inputs.forEach(b => b.disabled = true);
+            if(r === preguntas[q].c) {
+                btn.classList.add('correct');
+                correctas++;
+            } else {
+                btn.classList.add('wrong');
+                inputs[preguntas[q].c].classList.add('correct');
+            }
+            setTimeout(() => {
+                document.getElementById(`quest-${q}`).classList.remove('active');
+                if(q + 1 < preguntas.length) {
+                    document.getElementById(`quest-${q+1}`).classList.add('active');
+                } else {
+                    document.getElementById('resultadoExamen').style.display = 'block';
+                    document.getElementById('msgPuntaje').innerText = `Deducciones Correctas: ${correctas} de ${preguntas.length}`;
+                }
+            }, 1200);
+        }
+
+        function resetQuiz() {
+            indexQ = 0; correctas = 0;
+            document.getElementById('resultadoExamen').style.display = 'none';
+            renderQuiz();
+        }
+
+        // --- ANIMACIONES ---
+        const revealObs = new IntersectionObserver((entries) => {
+            entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+        }, { threshold: 0.15 });
+
+        window.onload = () => {
+            canvas.width = canvas.parentElement.clientWidth;
+            canvas.height = canvas.parentElement.clientHeight;
+            updateLab();
+            renderQuiz();
+            document.querySelectorAll('.reveal').forEach(r => revealObs.observe(r));
+        };
+    </script>
+
+  <script defer src="/assets/site-shell.js"></script>
+</body>
+</html>

@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alicia: Óptica a través del Espejo | Prof. Carlos Alberto Martínez</title>
+    
+    <!-- Librerías Externas -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&family=Space+Grotesk:wght@300;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Configuración de MathJax para renderizado Premium -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true,
+                macros: {
+                    thetai: "{\\theta_i}",
+                    thetar: "{\\theta_r}"
+                }
+            },
+            options: {
+                enableMenu: false
+            },
+            svg: {
+                fontCache: 'global'
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+    
+    <style>
+        :root {
+            --alicia-red: #d90429;
+            --alicia-blue: #0077b6;
+            --alicia-gold: #fbc02d;
+            --alicia-purple: #7209b7;
+            --paper: #fdfcf0;
+            --ink: #1a1a1a;
+            --wonder-bg: #f8f9fa;
+        }
+
+        .looking-glass {
+            --wonder-bg: #020617;
+            --paper: #1e293b;
+            --ink: #f8fafc;
+            --alicia-blue: #38bdf8;
+            --alicia-red: #ef233c;
+        }
+
+        body { 
+            font-family: 'Gentium Book Plus', serif; 
+            background-color: var(--wonder-bg);
+            color: var(--ink);
+            transition: background-color 0.5s ease, color 0.5s ease;
+        }
+
+        .font-cinzel { font-family: 'Cinzel', serif; }
+        .font-space { font-family: 'Space Grotesk', sans-serif; }
+
+        .optica-highlight {
+            color: var(--alicia-gold);
+            text-shadow: 0 0 15px rgba(251, 192, 45, 0.4);
+            font-weight: 900;
+        }
+
+        .hero-glass {
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(2, 6, 23, 0.8)), 
+                        url('https://images.unsplash.com/photo-1533038595261-0066f108e1ec?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .parchment {
+            background-color: var(--paper);
+            background-image: url("https://www.transparenttextures.com/patterns/paper-fibers.png");
+            border: 1px solid rgba(193, 154, 40, 0.15);
+            box-shadow: 0 10px 30px -10px rgba(0,0,0,0.1);
+            border-radius: 20px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .parchment:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px -15px rgba(0,0,0,0.2);
+            border-color: var(--alicia-gold);
+        }
+
+        /* Estilo especial para cajas de ecuaciones */
+        .equation-card {
+            background: linear-gradient(135deg, rgba(0, 119, 182, 0.08) 0%, rgba(114, 9, 183, 0.05) 100%);
+            border: 1px solid rgba(0, 119, 182, 0.2);
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            position: relative;
+            overflow: hidden;
+            box-shadow: inset 0 0 20px rgba(255,255,255,0.5);
+            transition: all 0.3s ease;
+        }
+
+        .looking-glass .equation-card {
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.1) 0%, rgba(114, 9, 183, 0.1) 100%);
+            border-color: rgba(56, 189, 248, 0.3);
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.2);
+        }
+
+        .equation-card:hover {
+            border-color: var(--alicia-gold);
+            transform: scale(1.02);
+        }
+
+        .math-symbol {
+            font-style: italic;
+            color: var(--alicia-blue);
+            font-weight: bold;
+        }
+
+        .checkerboard {
+            background-image: conic-gradient(rgba(0,0,0,0.05) 90deg, transparent 90deg 180deg, rgba(0,0,0,0.05) 180deg 270deg, transparent 270deg);
+            background-size: 60px 60px;
+        }
+
+        .exp-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(251, 192, 45, 0.1);
+            backdrop-filter: blur(12px);
+            border-radius: 24px;
+            transition: all 0.4s ease;
+        }
+
+        .exp-card:hover {
+            background: rgba(255, 255, 255, 0.07);
+            border-color: var(--alicia-gold);
+            transform: translateY(-5px) scale(1.01);
+        }
+
+        .mode-toggle {
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .mode-toggle:hover {
+            transform: rotate(180deg) scale(1.1);
+        }
+
+        .mirror-canvas {
+            background: #ffffff;
+            border-radius: 16px;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.05);
+            cursor: crosshair;
+        }
+
+        .looking-glass .mirror-canvas {
+            background: #0f172a;
+        }
+
+        .quiz-option {
+            transition: all 0.2s ease;
+            border: 2px solid transparent;
+            background: rgba(0,0,0,0.02);
+        }
+
+        .quiz-option:hover {
+            background: rgba(0, 119, 182, 0.08);
+            border-color: var(--alicia-blue);
+        }
+
+        .quiz-option.correct {
+            background: rgba(34, 197, 94, 0.1) !important;
+            border-color: #22c55e !important;
+            color: #166534;
+        }
+
+        .quiz-option.incorrect {
+            background: rgba(239, 35, 60, 0.1) !important;
+            border-color: #ef233c !important;
+            color: #991b1b;
+        }
+
+        .timeline-dot {
+            width: 16px;
+            height: 16px;
+            background: var(--alicia-gold);
+            border: 4px solid var(--paper);
+            box-shadow: 0 0 0 4px rgba(251, 192, 45, 0.2);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--wonder-bg); }
+        ::-webkit-scrollbar-thumb { background: var(--alicia-gold); border-radius: 10px; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fadeIn { animation: fadeIn 0.4s ease-out forwards; }
+    </style>
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/assets/site-shell.css">
+  <meta name="site-route" content="/guias-estudio/fisica-segundaria/optica/espejos">
+  <meta name="site-category" content="Física">
+  <meta name="site-label" content="Espejos">
+</head>
+<body class="pt-20 overflow-x-hidden">
+
+    <!-- Header -->
+    <header class="fixed top-0 w-full z-50 backdrop-blur-xl bg-slate-900/80 border-b border-alicia-gold/20 py-4 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
+            <div class="flex items-center gap-4 group cursor-pointer">
+                <div class="relative">
+                    <i class="fas fa-chess-queen text-alicia-gold text-3xl group-hover:rotate-12 transition-transform"></i>
+                    <div class="absolute -inset-2 bg-alicia-gold/20 blur-lg rounded-full opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                </div>
+                <a href="#" class="font-cinzel text-xl text-white tracking-[0.2em] font-bold">WONDERLAND <span class="optica-highlight">OPTICS</span></a>
+            </div>
+            
+            <nav class="hidden lg:flex items-center gap-6 font-cinzel text-[11px] uppercase tracking-widest">
+                <a href="#teoria" class="text-slate-300 hover:text-alicia-gold transition-colors">Reflexión</a>
+                <a href="#simulador" class="text-slate-300 hover:text-alicia-gold transition-colors">Simulador</a>
+                <a href="#literatura" class="text-slate-300 hover:text-alicia-gold transition-colors">Literatura</a>
+                <a href="#experimentos" class="text-slate-300 hover:text-alicia-gold transition-colors">Laboratorio</a>
+                <a href="#codice" class="text-slate-300 hover:text-alicia-gold transition-colors">Ejercicios</a>
+                <a href="#examen" class="text-slate-300 hover:text-alicia-gold transition-colors">Examen</a>
+                <div class="h-4 w-[1px] bg-slate-700"></div>
+                <button id="modeBtn" class="mode-toggle w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center text-alicia-gold border border-slate-700">
+                    <i class="fas fa-magic" id="modeIcon"></i>
+                </button>
+            </nav>
+            <button class="lg:hidden text-white text-2xl"><i class="fas fa-bars"></i></button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative h-[80vh] flex items-center justify-center text-center hero-glass overflow-hidden">
+        <div class="absolute inset-0 checkerboard opacity-10"></div>
+        <div class="px-6 max-w-5xl z-10 space-y-8">
+            <div class="inline-block px-4 py-1 border border-alicia-gold/30 rounded-full bg-alicia-gold/10 text-alicia-gold font-space text-sm tracking-widest uppercase animate-pulse">
+                Física & Fantasía
+            </div>
+            <h1 class="font-cinzel text-6xl md:text-9xl text-white font-black tracking-tighter leading-none">
+                Mundo <span class="optica-highlight italic block md:inline">Óptico</span>
+            </h1>
+            <p class="text-xl md:text-3xl text-slate-300 italic font-light max-w-3xl mx-auto leading-relaxed">
+                "Si yo tuviera un mundo propio, todo sería un disparate... <span class="text-alicia-gold font-bold">menos la física.</span>"
+            </p>
+            <div class="flex flex-col md:flex-row gap-4 justify-center items-center pt-8">
+                <a href="#simulador" class="px-8 py-4 bg-alicia-red text-white font-cinzel font-bold rounded-full hover:bg-white hover:text-alicia-red transition-all shadow-xl shadow-red-900/20">
+                    INICIAR SIMULACIÓN
+                </a>
+                <a href="#teoria" class="px-8 py-4 border border-white/20 text-white font-cinzel font-bold rounded-full hover:bg-white/10 transition-all backdrop-blur-sm">
+                    EXPLORAR LEYES
+                </a>
+            </div>
+        </div>
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce text-alicia-gold">
+            <i class="fas fa-chevron-down text-2xl"></i>
+        </div>
+    </section>
+
+    <main class="max-w-7xl mx-auto px-6 py-24 space-y-40">
+
+        <!-- Sección I: Teoría -->
+        <section id="teoria" class="scroll-mt-32">
+            <div class="flex flex-col items-center text-center mb-20">
+                <h2 class="font-cinzel text-5xl text-alicia-red mb-4 font-black uppercase">Leyes del Cristal</h2>
+                <div class="h-1.5 w-24 bg-alicia-gold rounded-full mb-6"></div>
+                <p class="text-slate-500 italic text-xl">"Un reflejo es solo la luz pidiendo permiso para volver."</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="parchment p-12 relative overflow-hidden group">
+                    <h3 class="font-cinzel text-3xl font-bold mb-6 text-alicia-blue flex items-center gap-3">
+                        <span class="text-5xl opacity-20">01</span> El Rebote Perfecto
+                    </h3>
+                    <p class="mb-6 text-lg leading-relaxed opacity-80">
+                        Alicia nota que al mirar el espejo, la luz sigue una trayectoria predecible. La **Ley de Reflexión** establece que el rayo incidente y el reflejado forman el mismo ángulo respecto a la normal.
+                    </p>
+                    <div class="equation-card text-center">
+                        <div class="text-4xl text-alicia-blue">
+                            $$\theta_i = \theta_r$$
+                        </div>
+                    </div>
+                    <div class="mt-8 p-6 bg-slate-50 rounded-2xl border border-slate-100 text-sm italic">
+                        <strong>Nota del Maestro:</strong> Este principio surge del Tiempo Mínimo de Fermat. La naturaleza siempre elige el camino más eficiente, incluso en Wonderland.
+                    </div>
+                </div>
+
+                <div class="parchment p-12 border-b-8 border-alicia-red relative group">
+                    <h3 class="font-cinzel text-3xl font-bold mb-6 text-alicia-purple flex items-center gap-3">
+                        <span class="text-5xl opacity-20">02</span> La Imagen Virtual
+                    </h3>
+                    <p class="mb-6 text-lg leading-relaxed opacity-80">
+                        Al otro lado del cristal, Alicia ve un mundo que parece real pero no lo es. En espejos planos, la imagen es siempre **Virtual**, **Derecha** y de **Tamaño Real**.
+                    </p>
+                    <div class="grid grid-cols-2 gap-4 mb-8">
+                        <div class="p-4 bg-white shadow-sm rounded-xl flex items-center gap-3">
+                            <i class="fas fa-arrows-alt-h text-alicia-red"></i>
+                            <span class="text-sm font-bold">Simetría: $d_o = d_i$</span>
+                        </div>
+                        <div class="p-4 bg-white shadow-sm rounded-xl flex items-center gap-3">
+                            <i class="fas fa-sync text-alicia-red"></i>
+                            <span class="text-sm font-bold">Inversión Lateral</span>
+                        </div>
+                    </div>
+                    <div class="equation-card">
+                        <p class="text-center font-bold mb-4 uppercase text-xs tracking-widest opacity-60">Ecuación Fundamental</p>
+                        <div class="text-3xl">
+                            $$\frac{1}{f} = \frac{1}{d_o} + \frac{1}{d_i}$$
+                        </div>
+                        <p class="text-center text-xs mt-4 text-slate-500">Para espejos planos: $f \rightarrow \infty$, por lo tanto $d_i = -d_o$</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección II: Simulador -->
+        <section id="simulador" class="scroll-mt-32">
+            <div class="bg-slate-900 rounded-[3rem] p-8 md:p-16 shadow-3xl border border-white/5 relative overflow-hidden">
+                <div class="absolute inset-0 checkerboard opacity-5"></div>
+                <div class="relative z-10 grid lg:grid-cols-12 gap-12">
+                    <div class="lg:col-span-4 space-y-8">
+                        <div>
+                            <h2 class="font-cinzel text-4xl text-white font-bold mb-4 italic underline decoration-alicia-gold">El Laboratorio Óptico</h2>
+                            <p class="text-slate-400 font-space">Manipula la realidad de Wonderland ajustando los parámetros físicos del espejo.</p>
+                        </div>
+                        <div class="space-y-6">
+                            <div class="p-6 bg-white/5 rounded-2xl border border-white/10">
+                                <label class="block text-alicia-gold text-xs font-bold uppercase tracking-widest mb-4">Arquitectura del Espejo</label>
+                                <div class="flex flex-wrap gap-2">
+                                    <button onclick="changeMirrorType('plano')" id="btnPlano" class="flex-1 py-3 rounded-xl font-bold transition-all bg-alicia-blue text-white">Plano</button>
+                                    <button onclick="changeMirrorType('concavo')" id="btnConcavo" class="flex-1 py-3 rounded-xl font-bold transition-all bg-slate-800 text-slate-400">Cóncavo</button>
+                                    <button onclick="changeMirrorType('convexo')" id="btnConvexo" class="flex-1 py-3 rounded-xl font-bold transition-all bg-slate-800 text-slate-400">Convexo</button>
+                                </div>
+                            </div>
+                            <div class="p-6 bg-white/5 rounded-2xl border border-white/10 space-y-6">
+                                <div>
+                                    <div class="flex justify-between mb-2">
+                                        <label class="text-white text-xs font-bold uppercase">Posición del Objeto</label>
+                                        <span id="objectPosValue" class="text-alicia-gold font-mono">30 cm</span>
+                                    </div>
+                                    <input type="range" id="objectPos" min="10" max="120" value="30" class="w-full accent-alicia-red" oninput="updateSimulation()">
+                                </div>
+                                <div id="focalControl" class="hidden">
+                                    <div class="flex justify-between mb-2">
+                                        <label class="text-white text-xs font-bold uppercase">Distancia Focal</label>
+                                        <span id="focalLengthValue" class="text-alicia-gold font-mono">20 cm</span>
+                                    </div>
+                                    <input type="range" id="focalLength" min="10" max="60" value="20" class="w-full accent-alicia-gold" oninput="updateSimulation()">
+                                </div>
+                            </div>
+                            <button onclick="resetSimulation()" class="w-full py-4 bg-slate-800 hover:bg-slate-700 text-white rounded-2xl font-bold transition-all border border-white/10 flex items-center justify-center gap-3">
+                                <i class="fas fa-redo-alt"></i> REINICIAR UNIVERSO
+                            </button>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-8 flex flex-col gap-6">
+                        <div class="relative bg-slate-800 rounded-3xl p-4 border border-white/10 shadow-inner">
+                            <canvas id="mirrorCanvas" class="mirror-canvas w-full h-[450px]"></canvas>
+                        </div>
+                        <div class="grid md:grid-cols-3 gap-4">
+                            <div class="p-6 bg-white/5 rounded-2xl border border-white/5">
+                                <p class="text-slate-500 text-[10px] uppercase font-bold mb-1">Imagen en:</p>
+                                <p id="imagePos" class="text-2xl font-mono text-white">--</p>
+                            </div>
+                            <div class="p-6 bg-white/5 rounded-2xl border border-white/5">
+                                <p class="text-slate-500 text-[10px] uppercase font-bold mb-1">Aumento (M):</p>
+                                <p id="magnification" class="text-2xl font-mono text-white">--</p>
+                            </div>
+                            <div class="p-6 bg-white/5 rounded-2xl border border-white/5">
+                                <p class="text-slate-500 text-[10px] uppercase font-bold mb-1">Naturaleza:</p>
+                                <p id="imageCharacteristics" class="text-sm font-bold text-alicia-gold uppercase tracking-tighter">--</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección III: Literatura -->
+        <section id="literatura" class="scroll-mt-32">
+            <div class="text-center mb-20">
+                <h2 class="font-cinzel text-5xl text-alicia-purple mb-4 font-black">Reflejos del Alma</h2>
+                <div class="h-1.5 w-24 bg-alicia-purple/30 rounded-full mx-auto mb-6"></div>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-24">
+                <div class="parchment p-8 flex flex-col justify-between group">
+                    <div>
+                        <div class="w-12 h-12 bg-alicia-purple text-white rounded-xl flex items-center justify-center mb-6 shadow-lg shadow-purple-200">
+                            <i class="fas fa-book-open"></i>
+                        </div>
+                        <h4 class="font-cinzel font-bold text-lg mb-4">A través del Espejo</h4>
+                        <p class="text-sm opacity-70 leading-relaxed italic">"Carroll usa la simetría para explorar la lógica inversa de un mundo donde el tiempo y el espacio se reflejan."</p>
+                    </div>
+                    <p class="text-[10px] font-bold mt-6 text-alicia-purple uppercase tracking-widest">Lewis Carroll (1871)</p>
+                </div>
+                <div class="parchment p-8 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 bg-slate-800 text-white rounded-xl flex items-center justify-center mb-6">
+                            <i class="fas fa-portrait"></i>
+                        </div>
+                        <h4 class="font-cinzel font-bold text-lg mb-4">Dorian Gray</h4>
+                        <p class="text-sm opacity-70 leading-relaxed italic">"El lienzo actúa como un espejo moral, registrando la entropía ética que el rostro oculta."</p>
+                    </div>
+                    <p class="text-[10px] font-bold mt-6 text-slate-500 uppercase tracking-widest">Oscar Wilde (1890)</p>
+                </div>
+                <div class="parchment p-8 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 bg-alicia-red text-white rounded-xl flex items-center justify-center mb-6">
+                            <i class="fas fa-magic"></i>
+                        </div>
+                        <h4 class="font-cinzel font-bold text-lg mb-4">Blancanieves</h4>
+                        <p class="text-sm opacity-70 leading-relaxed italic">"La voz de la verdad objetiva encarnada en un cristal que no sabe mentir ante la vanidad."</p>
+                    </div>
+                    <p class="text-[10px] font-bold mt-6 text-alicia-red uppercase tracking-widest">Hermanos Grimm (1812)</p>
+                </div>
+                <div class="parchment p-8 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 bg-alicia-gold text-white rounded-xl flex items-center justify-center mb-6">
+                            <i class="fas fa-hat-wizard"></i>
+                        </div>
+                        <h4 class="font-cinzel font-bold text-lg mb-4">Espejo de Oesed</h4>
+                        <p class="text-sm opacity-70 leading-relaxed italic">"No muestra la realidad, sino el deseo más desesperado de quien lo mira."</p>
+                    </div>
+                    <p class="text-[10px] font-bold mt-6 text-alicia-gold uppercase tracking-widest">J.K. Rowling (1997)</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección IV: Experimentos -->
+        <section id="experimentos" class="scroll-mt-32">
+            <div class="bg-slate-900 text-white rounded-[4rem] p-12 md:p-24 shadow-3xl relative overflow-hidden">
+                <div class="absolute inset-0 checkerboard opacity-5"></div>
+                <div class="relative z-10">
+                    <div class="text-center mb-20 space-y-4">
+                        <h2 class="font-cinzel text-5xl text-alicia-gold font-black uppercase tracking-widest">Laboratorio del Sombrerero</h2>
+                    </div>
+                    <div class="grid md:grid-cols-3 gap-8">
+                        <div class="exp-card p-10 flex flex-col group">
+                            <div class="text-alicia-gold text-4xl mb-6 group-hover:scale-110 transition-transform"><i class="fas fa-eye"></i></div>
+                            <h4 class="font-cinzel text-xl font-bold mb-4">El Caleidoscopio Infinito</h4>
+                            <p class="text-sm text-slate-400 mb-6 leading-relaxed italic">Crea patrones fractales simétricos uniendo tres espejos en triángulo (60°).</p>
+                            <div class="mt-auto pt-6 border-t border-white/10">
+                                <span class="text-xs font-bold text-alicia-gold uppercase tracking-widest leading-loose">
+                                    Física: $N = \frac{360^\circ}{\theta} - 1$
+                                </span>
+                                <button onclick="showExperimentDetail('caleidoscopio')" class="block mt-4 text-xs font-bold text-alicia-blue hover:underline">VER PROCEDIMIENTO</button>
+                            </div>
+                        </div>
+                        <div class="exp-card p-10 flex flex-col group">
+                            <div class="text-alicia-gold text-4xl mb-6 group-hover:scale-110 transition-transform"><i class="fas fa-utensils"></i></div>
+                            <h4 class="font-cinzel text-xl font-bold mb-4">La Cuchara de la Reina</h4>
+                            <p class="text-sm text-slate-400 mb-6 leading-relaxed italic">Usa una cuchara pulida para entender focos reales y virtuales en segundos.</p>
+                            <div class="mt-auto pt-6 border-t border-white/10">
+                                <span class="text-xs font-bold text-alicia-gold uppercase tracking-widest leading-loose">
+                                    Deducción: $R = 2f$
+                                </span>
+                                <button onclick="showExperimentDetail('cuchara')" class="block mt-4 text-xs font-bold text-alicia-blue hover:underline">VER PROCEDIMIENTO</button>
+                            </div>
+                        </div>
+                        <div class="exp-card p-10 flex flex-col group">
+                            <div class="text-alicia-gold text-4xl mb-6 group-hover:scale-110 transition-transform"><i class="fas fa-bolt"></i></div>
+                            <h4 class="font-cinzel text-xl font-bold mb-4">El Rayo Desviado</h4>
+                            <p class="text-sm text-slate-400 mb-6 leading-relaxed italic">Usa un láser y un espejo para iluminar objetos ocultos tras las esquinas.</p>
+                            <div class="mt-auto pt-6 border-t border-white/10">
+                                <span class="text-xs font-bold text-alicia-gold uppercase tracking-widest leading-loose">
+                                    $\theta_i = \theta_r$
+                                </span>
+                                <button onclick="showExperimentDetail('rayo')" class="block mt-4 text-xs font-bold text-alicia-blue hover:underline">VER PROCEDIMIENTO</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección V: Ejercicios -->
+        <section id="codice" class="scroll-mt-32">
+            <div class="max-w-4xl mx-auto space-y-24">
+                <div class="text-center">
+                    <h2 class="font-cinzel text-5xl text-alicia-red mb-4 font-black">Códice de Problemas</h2>
+                </div>
+                <div class="space-y-12">
+                    <!-- Problema 1 -->
+                    <div class="parchment p-10 border-l-8 border-alicia-blue">
+                        <div class="flex flex-col md:flex-row gap-8">
+                            <div class="md:w-1/3">
+                                <div class="w-full aspect-square bg-blue-50 rounded-2xl flex items-center justify-center border border-blue-100">
+                                    <i class="fas fa-cat text-7xl text-alicia-blue/20"></i>
+                                </div>
+                            </div>
+                            <div class="md:w-2/3 space-y-6">
+                                <h3 class="font-cinzel text-2xl font-bold">Caso I: El Gato de Cheshire</h3>
+                                <p class="text-lg opacity-80 italic leading-relaxed">La sonrisa del gato está a $20 \text{ cm}$ de un espejo cóncavo ($f=10 \text{ cm}$). ¿Dónde aparecerá la imagen?</p>
+                                <div class="flex gap-4">
+                                    <button onclick="toggleSolve('sol1')" class="px-6 py-3 bg-alicia-blue text-white rounded-xl text-xs font-bold uppercase tracking-widest hover:shadow-lg transition-all">Revelar Solución</button>
+                                    <button onclick="simulateProblem(1)" class="px-6 py-3 border border-alicia-blue text-alicia-blue rounded-xl text-xs font-bold uppercase tracking-widest">Ejecutar Simulación</button>
+                                </div>
+                                <div id="sol1" class="hidden animate-fadeIn p-8 bg-white/50 rounded-2xl border-2 border-dashed border-alicia-blue/30 space-y-6">
+                                    <div class="text-xl">
+                                        $$\frac{1}{10} = \frac{1}{20} + \frac{1}{d_i}$$
+                                    </div>
+                                    <div class="text-xl">
+                                        $$\frac{1}{d_i} = \frac{1}{10} - \frac{1}{20} = \frac{1}{20} \implies d_i = 20 \text{ cm}$$
+                                    </div>
+                                    <p class="font-bold text-alicia-red bg-red-50 p-4 rounded-xl italic">Imagen Real, Invertida y del mismo tamaño ($M=-1$).</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quiz -->
+                <div class="bg-white rounded-[3rem] p-12 border-4 border-alicia-blue/20 shadow-2xl space-y-12">
+                    <div class="text-center">
+                        <span class="text-[10px] font-black tracking-[0.3em] text-alicia-blue uppercase">Desafío Rápido</span>
+                        <h3 class="font-cinzel text-3xl font-bold mt-2">Prueba de Óptica Real</h3>
+                    </div>
+                    <div class="space-y-10">
+                        <div class="quiz-question" data-correct="1">
+                            <p class="font-bold text-xl mb-6">1. ¿Qué tipo de imagen produce siempre un espejo convexo?</p>
+                            <div class="grid gap-3">
+                                <button onclick="checkQuiz(this, 0)" class="quiz-option p-5 rounded-2xl text-left font-space font-medium">Real e invertida</button>
+                                <button onclick="checkQuiz(this, 1)" class="quiz-option p-5 rounded-2xl text-left font-space font-medium">Virtual y derecha</button>
+                                <button onclick="checkQuiz(this, 2)" class="quiz-option p-5 rounded-2xl text-left font-space font-medium">Real y ampliada</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección VI: Guía Examen -->
+        <section id="examen" class="scroll-mt-32">
+            <div class="bg-gradient-to-br from-red-900 via-red-950 to-black text-white p-16 md:p-24 rounded-[4rem] border-2 border-alicia-gold shadow-3xl relative overflow-hidden">
+                <div class="absolute inset-0 checkerboard opacity-5"></div>
+                <h3 class="font-cinzel text-4xl text-center text-alicia-gold mb-16 font-black uppercase tracking-[0.2em]">Protocolo de Supervivencia</h3>
+                <div class="grid md:grid-cols-2 gap-16 relative z-10">
+                    <div class="space-y-10">
+                        <h4 class="font-bold text-alicia-gold uppercase text-sm tracking-widest border-b border-white/10 pb-4 flex items-center gap-3">
+                            Reglas de Signos Críticas
+                        </h4>
+                        <ul class="space-y-8">
+                            <li class="flex gap-5">
+                                <div class="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center shrink-0 text-alicia-gold"><i class="fas fa-plus"></i></div>
+                                <div>
+                                    <strong class="text-lg block mb-1">$d_o$ (Objeto)</strong>
+                                    <p class="text-slate-400 text-sm">Siempre Positivo. El objeto siempre es real ante el espejo.</p>
+                                </div>
+                            </li>
+                            <li class="flex gap-5">
+                                <div class="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center shrink-0 text-alicia-gold"><i class="fas fa-exchange-alt"></i></div>
+                                <div>
+                                    <strong class="text-lg block mb-1">$d_i$ (Imagen)</strong>
+                                    <p class="text-slate-400 text-sm">Positivo = Real (Frente). Negativo = Virtual (Detrás).</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contacto -->
+        <section id="maestro" class="scroll-mt-32">
+            <div class="relative bg-slate-900 text-white rounded-[4rem] p-12 md:p-24 overflow-hidden border-t-8 border-alicia-red text-center">
+                <div class="absolute inset-0 checkerboard opacity-5"></div>
+                <div class="relative z-10 max-w-4xl mx-auto space-y-12">
+                    <h2 class="font-cinzel text-5xl text-alicia-gold font-black uppercase">Audiencia Real</h2>
+                    <div class="grid md:grid-cols-2 gap-8 text-left pt-10">
+                        <div class="bg-white/5 p-10 rounded-[2.5rem] border border-white/10 hover:border-alicia-gold/50 transition-all">
+                            <i class="fas fa-quill text-3xl text-alicia-gold mb-6"></i>
+                            <a href="mailto:carlossibaja644@gmail.com" class="text-xl md:text-2xl font-bold hover:text-alicia-gold underline decoration-dashed transition-all">carlossibaja644@gmail.com</a>
+                        </div>
+                        <div class="bg-white/5 p-10 rounded-[2.5rem] border border-white/10 hover:border-alicia-gold/50 transition-all">
+                            <i class="fas fa-chess-knight text-3xl text-white mb-6"></i>
+                            <p class="text-3xl font-bold">+57 310 310 6954</p>
+                        </div>
+                    </div>
+                    <div class="pt-10">
+                        <a href="https://wa.me/573103106954" target="_blank" class="inline-flex items-center gap-6 bg-alicia-red px-12 py-6 rounded-full font-cinzel text-xl font-bold hover:scale-105 transition-all shadow-xl">
+                            <i class="fab fa-whatsapp text-3xl"></i> SOLICITAR REFUERZO
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="py-20 bg-black text-slate-500 text-center text-sm border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-6 space-y-6">
+            <p class="font-cinzel tracking-[1em] text-alicia-gold/50 uppercase">Curiosidad & Reflexión</p>
+            <p class="font-space tracking-widest">&copy; 2026 - Maestro Carlos Alberto Martínez S. | Crónicas del Espejo</p>
+        </div>
+    </footer>
+
+    <script>
+        // --- MODO LOOKING GLASS ---
+        const modeBtn = document.getElementById('modeBtn');
+        const modeIcon = document.getElementById('modeIcon');
+        const body = document.body;
+
+        modeBtn.addEventListener('click', () => {
+            body.classList.toggle('looking-glass');
+            const isDark = body.classList.contains('looking-glass');
+            modeIcon.classList.replace(isDark ? 'fa-magic' : 'fa-sun', isDark ? 'fa-sun' : 'fa-magic');
+            updateSimulation(); 
+        });
+
+        function toggleSolve(id) {
+            const el = document.getElementById(id);
+            el.classList.toggle('hidden');
+        }
+
+        // --- SIMULADOR ---
+        let mirrorType = 'plano';
+        let objectDistance = 30; 
+        let focalLength = 20; 
+        const canvas = document.getElementById('mirrorCanvas');
+        const ctx = canvas.getContext('2d');
+        
+        function setupCanvas() {
+            const container = canvas.parentElement;
+            canvas.width = container.clientWidth;
+            canvas.height = 450;
+        }
+
+        function changeMirrorType(type) {
+            mirrorType = type;
+            const btns = {
+                plano: document.getElementById('btnPlano'),
+                concavo: document.getElementById('btnConcavo'),
+                convexo: document.getElementById('btnConvexo')
+            };
+            Object.keys(btns).forEach(key => {
+                btns[key].className = key === type ? 
+                    'flex-1 py-3 rounded-xl font-bold transition-all bg-alicia-blue text-white shadow-lg' : 
+                    'flex-1 py-3 rounded-xl font-bold transition-all bg-slate-800 text-slate-400';
+            });
+            document.getElementById('focalControl').classList.toggle('hidden', type === 'plano');
+            updateSimulation();
+        }
+
+        function updateSimulation() {
+            objectDistance = parseInt(document.getElementById('objectPos').value);
+            document.getElementById('objectPosValue').textContent = objectDistance + ' cm';
+            if (mirrorType !== 'plano') {
+                focalLength = parseInt(document.getElementById('focalLength').value);
+                document.getElementById('focalLengthValue').textContent = focalLength + ' cm';
+            }
+            let di, M, chars;
+            const f = mirrorType === 'convexo' ? -Math.abs(focalLength) : focalLength;
+            if (mirrorType === 'plano') {
+                di = -objectDistance; M = 1; chars = "Virtual, Derecha, Mismo Tamaño";
+            } else {
+                di = 1 / (1/f - 1/objectDistance);
+                M = -di / objectDistance;
+                if (mirrorType === 'concavo') {
+                    if (objectDistance > f) chars = "Real, Invertida, " + (Math.abs(M) > 1 ? "Ampliada" : "Reducida");
+                    else chars = "Virtual, Derecha, Ampliada";
+                } else {
+                    chars = "Virtual, Derecha, Reducida";
+                }
+            }
+            document.getElementById('imagePos').textContent = di.toFixed(1) + ' cm';
+            document.getElementById('magnification').textContent = M.toFixed(2);
+            document.getElementById('imageCharacteristics').textContent = chars;
+            drawMirrorDiagram(di, M);
+        }
+
+        function drawMirrorDiagram(di, M) {
+            setupCanvas();
+            const w = canvas.width, h = canvas.height;
+            const midX = w / 2, midY = h / 2;
+            const scale = 3;
+            const isDark = body.classList.contains('looking-glass');
+            ctx.clearRect(0, 0, w, h);
+
+            // Eje
+            ctx.setLineDash([5, 5]);
+            ctx.strokeStyle = isDark ? '#334155' : '#e2e8f0';
+            ctx.beginPath(); ctx.moveTo(0, midY); ctx.lineTo(w, midY); ctx.stroke();
+            ctx.setLineDash([]);
+
+            // Espejo
+            ctx.lineWidth = 6;
+            ctx.strokeStyle = mirrorType === 'plano' ? '#38bdf8' : (mirrorType === 'concavo' ? '#ef233c' : '#7209b7');
+            ctx.beginPath();
+            if(mirrorType === 'plano') {
+                ctx.moveTo(midX, midY-150); ctx.lineTo(midX, midY+150);
+            } else {
+                ctx.arc(midX + (mirrorType === 'concavo' ? 100 : -100), midY, 100, Math.PI-0.8, Math.PI+0.8, mirrorType === 'convexo');
+            }
+            ctx.stroke();
+
+            // Dibujar Objetos e Imagenes
+            drawArrow(midX - objectDistance * scale, midY, 60, '#ef233c', 'Objeto');
+            let imgX = (mirrorType === 'plano') ? midX + objectDistance * scale : midX - di * scale;
+            if(imgX > 0 && imgX < w) drawArrow(imgX, midY, 60 * M, '#38bdf8', 'Imagen');
+
+            // Foco
+            if(mirrorType !== 'plano') {
+                const f = mirrorType === 'convexo' ? -Math.abs(focalLength) : focalLength;
+                const fx = midX - f * scale;
+                ctx.fillStyle = '#fbc02d';
+                ctx.beginPath(); ctx.arc(fx, midY, 5, 0, Math.PI*2); ctx.fill();
+            }
+        }
+
+        function drawArrow(x, y, length, color, label) {
+            ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = 4;
+            ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x, y - length); ctx.stroke();
+            const headSize = 10; const dir = length > 0 ? -1 : 1;
+            ctx.beginPath();
+            ctx.moveTo(x, y + (dir * Math.abs(length)));
+            ctx.lineTo(x - 8, y + (dir * Math.abs(length)) - (dir * headSize));
+            ctx.lineTo(x + 8, y + (dir * Math.abs(length)) - (dir * headSize));
+            ctx.fill();
+            ctx.font = "bold 10px Space Grotesk";
+            ctx.fillText(label, x - 20, y - length - (length > 0 ? 15 : -25));
+        }
+
+        function checkQuiz(btn, idx) {
+            const correct = parseInt(btn.closest('.quiz-question').dataset.correct);
+            const options = btn.closest('.quiz-question').querySelectorAll('.quiz-option');
+            options.forEach(opt => opt.classList.remove('correct', 'incorrect'));
+            if(idx === correct) btn.classList.add('correct');
+            else { btn.classList.add('incorrect'); options[correct].classList.add('correct'); }
+        }
+
+        function showExperimentDetail(id) {
+            const data = {
+                caleidoscopio: "Une 3 espejos. La simetría $\\theta = 60^\\circ$ crea un patrón infinito.",
+                cuchara: "Interior (cóncavo) vs Exterior (convexo). Observa cómo cambia la imagen.",
+                rayo: "Verifica que $\\theta_i = \\theta_r$ usando un láser."
+            };
+            alert(data[id]);
+        }
+
+        function simulateProblem(num) {
+            if(num === 1) {
+                document.getElementById('objectPos').value = 20;
+                document.getElementById('focalLength').value = 10;
+                changeMirrorType('concavo');
+            }
+            updateSimulation();
+            window.location.hash = "simulador";
+        }
+
+        function resetSimulation() {
+            document.getElementById('objectPos').value = 30;
+            document.getElementById('focalLength').value = 20;
+            changeMirrorType('plano');
+        }
+
+        window.onload = () => { setupCanvas(); updateSimulation(); };
+        window.onresize = setupCanvas;
+    </script>
+
+  <script defer src="/assets/site-shell.js"></script>
+</body>
+</html>

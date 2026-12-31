@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Plataforma educativa interactiva para aprender Dinámica y Leyes de Newton. Ejercicios resueltos, simuladores y flashcards.">
+    <meta name="keywords" content="Física, Newton, Dinámica, Ejercicios Resueltos, Educación, Simulador">
+    <meta name="author" content="Prof. Carlos Alberto Martinez Sibaja">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Mundo Físico | Domina las Leyes de Newton">
+    <meta property="og:description" content="Aprende física con simuladores, ejercicios paso a paso y flashcards interactivas.">
+    
+    <title>Mundo Físico | Dinámica y Leyes de Newton</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Configuración MathJax para renderizar ecuaciones -->
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
+            svg: {
+                fontCache: 'global'
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: #f8fafc;
+            scroll-behavior: smooth;
+        }
+        .card-shadow {
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+        }
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        .math-font {
+            font-family: 'Times New Roman', Times, serif;
+            font-style: italic;
+        }
+        .tab-content {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.3s ease-in;
+        }
+        .tab-content.active {
+            display: block;
+            opacity: 1;
+        }
+        .formula-box {
+            background: linear-gradient(135deg, #3b82f6 0%, #06b6d4 100%);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 1rem;
+            margin: 1.5rem 0;
+        }
+        .exercise-card {
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .exercise-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.15);
+        }
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 */
+            height: 0;
+            overflow: hidden;
+            border-radius: 1rem;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        /* Flashcard Styles */
+        .perspective-1000 { perspective: 1000px; }
+        .transform-style-3d { transform-style: preserve-3d; }
+        .backface-hidden { backface-visibility: hidden; }
+        .rotate-y-180 { transform: rotateY(180deg); }
+        .flashcard-inner { transition: transform 0.6s; }
+        .flashcard:hover .flashcard-inner, .flashcard.flipped .flashcard-inner { transform: rotateY(180deg); }
+    </style>
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/assets/site-shell.css">
+  <meta name="site-route" content="/guias-estudio/fisica-segundaria/mecanica/leyes-de-newton/ejersiios-resuletos">
+  <meta name="site-category" content="Física">
+  <meta name="site-label" content="Ejersiios Resuletos">
+</head>
+<body class="text-slate-800 antialiased selection:bg-blue-200 selection:text-blue-900">
+
+    <!-- Navegación -->
+    <nav class="bg-white/90 backdrop-blur-md border-b border-slate-200 sticky top-0 z-50 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <div class="bg-blue-600 p-2 rounded-lg text-white shadow-lg shadow-blue-200">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.384-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+                    </svg>
+                </div>
+                <a href="#" class="font-bold text-xl tracking-tight hover:opacity-80 transition">Mundo <span class="text-blue-600">Físico</span></a>
+            </div>
+            
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex gap-1 bg-slate-100 p-1 rounded-full text-sm font-semibold">
+                <a href="#teoria" class="px-4 py-1.5 rounded-full hover:bg-white hover:text-blue-600 hover:shadow-sm transition">Teoría</a>
+                <a href="#ejercicios" class="px-4 py-1.5 rounded-full hover:bg-white hover:text-blue-600 hover:shadow-sm transition">Ejercicios</a>
+                <a href="#friccion" class="px-4 py-1.5 rounded-full hover:bg-white hover:text-blue-600 hover:shadow-sm transition">Fricción</a>
+                <a href="#simulador" class="px-4 py-1.5 rounded-full hover:bg-white hover:text-blue-600 hover:shadow-sm transition">Simulador</a>
+                <a href="#quiz" class="px-4 py-1.5 rounded-full hover:bg-white hover:text-blue-600 hover:shadow-sm transition">Quiz</a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" class="md:hidden p-2 text-slate-600 hover:bg-slate-100 rounded-lg" aria-label="Abrir menú">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                </svg>
+            </button>
+        </div>
+        
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-slate-100 bg-white">
+            <div class="flex flex-col p-4 gap-2 font-semibold text-slate-600">
+                <a href="#teoria" class="p-2 hover:bg-blue-50 hover:text-blue-600 rounded-lg">Teoría</a>
+                <a href="#ejercicios" class="p-2 hover:bg-blue-50 hover:text-blue-600 rounded-lg">Ejercicios PDF</a>
+                <a href="#friccion" class="p-2 hover:bg-blue-50 hover:text-blue-600 rounded-lg">Fricción</a>
+                <a href="#simulador" class="p-2 hover:bg-blue-50 hover:text-blue-600 rounded-lg">Simulador</a>
+                <a href="#quiz" class="p-2 hover:bg-blue-50 hover:text-blue-600 rounded-lg">Quiz</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-4 py-8">
+        
+        <!-- Hero Section -->
+        <section class="mb-20 text-center md:text-left flex flex-col md:flex-row items-center gap-12">
+            <div class="flex-1 space-y-6">
+                <div class="inline-flex items-center gap-2 px-4 py-2 bg-blue-50 border border-blue-100 text-blue-700 rounded-full text-sm font-bold">
+                    <span class="flex h-2 w-2 rounded-full bg-blue-600"></span>
+                    Física Mecánica - Nivel Universitario
+                </div>
+                <h1 class="text-4xl md:text-6xl font-extrabold text-slate-900 leading-tight tracking-tight">
+                    Domina las <br><span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-cyan-500">Leyes de Newton</span>
+                </h1>
+                <p class="text-lg text-slate-600 max-w-xl leading-relaxed">
+                    Plataforma interactiva con ejercicios resueltos paso a paso, simuladores de física en tiempo real y herramientas de repaso.
+                </p>
+                <div class="flex flex-wrap justify-center md:justify-start gap-4 pt-2">
+                    <a href="#ejercicios" class="px-8 py-4 bg-blue-600 text-white rounded-2xl font-bold hover:bg-blue-700 transition shadow-xl shadow-blue-200 flex items-center gap-2">
+                        <span>Practicar Ahora</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" /></svg>
+                    </a>
+                    <a href="#flashcards" class="px-8 py-4 bg-white border border-slate-200 text-slate-700 rounded-2xl font-bold hover:bg-slate-50 hover:border-slate-300 transition flex items-center gap-2">
+                        <span>Repasar Conceptos</span>
+                    </a>
+                </div>
+            </div>
+            <div class="flex-1 w-full max-w-md animate-float">
+                <div class="bg-white p-6 rounded-[2rem] card-shadow border border-slate-100 relative overflow-hidden group">
+                    <div class="absolute inset-0 bg-gradient-to-br from-blue-50 to-transparent opacity-50"></div>
+                    <div class="relative z-10">
+                        <div class="flex justify-between items-center mb-6">
+                            <span class="font-bold text-slate-400 uppercase text-xs tracking-wider">Análisis Dinámico</span>
+                            <div class="w-10 h-10 bg-blue-100 rounded-xl flex items-center justify-center text-blue-600 font-bold group-hover:scale-110 transition-transform">ΣF</div>
+                        </div>
+                        <div class="canvas-container relative" style="height: 220px;">
+                            <canvas id="heroChart"></canvas>
+                        </div>
+                        <div class="mt-4 flex justify-between items-end">
+                            <div>
+                                <div class="text-3xl font-bold text-slate-800">a ∝ F</div>
+                                <div class="text-sm text-slate-500 font-medium">Relación lineal</div>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-xs text-slate-400 mb-1">Pendiente</div>
+                                <div class="font-mono text-sm bg-slate-100 px-2 py-1 rounded">1/m</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Teoría Expandida -->
+        <section id="teoria" class="mb-20">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold mb-4">Las 3 Leyes Fundamentales</h2>
+                <p class="text-slate-500 text-lg max-w-2xl mx-auto">La base para entender el movimiento de los cuerpos</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Ley 1 -->
+                <div class="bg-white p-8 rounded-[2rem] card-shadow border border-slate-100 hover:border-blue-200 transition group">
+                    <div class="w-12 h-12 bg-indigo-50 text-indigo-600 rounded-2xl flex items-center justify-center text-xl font-bold mb-6 group-hover:bg-indigo-600 group-hover:text-white transition-colors">1</div>
+                    <h3 class="font-bold text-xl mb-3">Ley de Inercia</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                        Todo cuerpo persevera en su estado de reposo o movimiento uniforme y rectilíneo a no ser que sea obligado a cambiar su estado por fuerzas impresas sobre él.
+                    </p>
+                    <div class="bg-slate-50 p-3 rounded-lg text-xs font-mono text-slate-500 border border-slate-200">
+                        Si $\sum F = 0 \to a = 0$
+                    </div>
+                </div>
+
+                <!-- Ley 2 -->
+                <div class="bg-white p-8 rounded-[2rem] card-shadow border-2 border-blue-100 relative transform md:-translate-y-4">
+                    <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-blue-600 text-white text-xs font-bold px-3 py-1 rounded-full">Más Usada</div>
+                    <div class="w-12 h-12 bg-blue-50 text-blue-600 rounded-2xl flex items-center justify-center text-xl font-bold mb-6">2</div>
+                    <h3 class="font-bold text-xl mb-3">Ley de Fuerza</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                        El cambio de movimiento es directamente proporcional a la fuerza motriz impresa y ocurre según la línea recta a lo largo de la cual aquella fuerza se imprime.
+                    </p>
+                    <div class="formula-box !m-0 !py-3 !px-4 text-center">
+                        <span class="text-lg math-font">$\sum F = m \cdot a$</span>
+                    </div>
+                </div>
+
+                <!-- Ley 3 -->
+                <div class="bg-white p-8 rounded-[2rem] card-shadow border border-slate-100 hover:border-blue-200 transition group">
+                    <div class="w-12 h-12 bg-cyan-50 text-cyan-600 rounded-2xl flex items-center justify-center text-xl font-bold mb-6 group-hover:bg-cyan-600 group-hover:text-white transition-colors">3</div>
+                    <h3 class="font-bold text-xl mb-3">Acción y Reacción</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                        Con toda acción ocurre siempre una reacción igual y contraria: quiere decir que las acciones mutuas de dos cuerpos siempre son iguales y dirigidas en sentido opuesto.
+                    </p>
+                    <div class="bg-slate-50 p-3 rounded-lg text-xs font-mono text-slate-500 border border-slate-200">
+                        $F_{12} = -F_{21}$
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Video Section -->
+        <section id="video" class="mb-20">
+            <div class="bg-slate-900 rounded-[2.5rem] p-8 md:p-12 text-white relative overflow-hidden shadow-2xl shadow-slate-200">
+                <div class="relative z-10 grid md:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <div class="inline-flex items-center gap-2 px-3 py-1 bg-white/10 rounded-full text-xs font-bold text-cyan-300 mb-6 backdrop-blur-sm border border-white/10">
+                            <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+                            Recurso Multimedia
+                        </div>
+                        <h2 class="text-3xl md:text-4xl font-bold mb-6 leading-tight">Conceptos en Movimiento</h2>
+                        <p class="text-slate-300 mb-8 leading-relaxed">
+                            A veces, una imagen vale más que mil ecuaciones. Mira este video seleccionado para visualizar cómo interactúan las fuerzas en situaciones reales antes de pasar a los cálculos.
+                        </p>
+                        <ul class="space-y-4 text-sm text-slate-300">
+                            <li class="flex items-center gap-3">
+                                <div class="w-6 h-6 rounded-full bg-blue-600 flex items-center justify-center text-xs">✓</div>
+                                Diagramas de cuerpo libre explicados
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <div class="w-6 h-6 rounded-full bg-blue-600 flex items-center justify-center text-xs">✓</div>
+                                Errores comunes en exámenes
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="video-container bg-black rounded-2xl border-4 border-slate-800 shadow-xl">
+                        <iframe width="560" height="315" src="https://www.youtube.com/embed/9ZwmXP7syPo" title="Video explicativo Leyes de Newton" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen aria-label="Video explicativo de Leyes de Newton"></iframe>
+                    </div>
+                </div>
+                <!-- Decorative Circle -->
+                <div class="absolute -top-40 -right-40 w-96 h-96 bg-blue-600 rounded-full opacity-20 blur-[100px]"></div>
+                <div class="absolute -bottom-40 -left-40 w-96 h-96 bg-cyan-600 rounded-full opacity-10 blur-[100px]"></div>
+            </div>
+        </section>
+
+        <!-- Ejercicios y Soluciones -->
+        <section id="ejercicios" class="mb-20">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-10 gap-4">
+                <div>
+                    <h2 class="text-3xl font-bold mb-2">Ejercicios Resueltos</h2>
+                    <p class="text-slate-500 text-lg">De la teoría a la práctica: guía paso a paso</p>
+                </div>
+                <div class="flex gap-2">
+                    <span class="px-3 py-1 bg-green-100 text-green-700 rounded-lg text-xs font-bold">5 Problemas</span>
+                    <span class="px-3 py-1 bg-orange-100 text-orange-700 rounded-lg text-xs font-bold">Nivel Medio</span>
+                </div>
+            </div>
+
+            <!-- Tabs Navigation -->
+            <div class="flex overflow-x-auto gap-2 mb-6 pb-2" role="tablist">
+                <button class="tab-btn px-6 py-3 bg-white border border-slate-200 rounded-xl font-semibold text-slate-600 whitespace-nowrap hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-all active-tab" data-tab="ej1" aria-selected="true" role="tab">1. Bloques</button>
+                <button class="tab-btn px-6 py-3 bg-white border border-slate-200 rounded-xl font-semibold text-slate-600 whitespace-nowrap hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-all" data-tab="ej2" aria-selected="false" role="tab">2. Ascensor</button>
+                <button class="tab-btn px-6 py-3 bg-white border border-slate-200 rounded-xl font-semibold text-slate-600 whitespace-nowrap hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-all" data-tab="ej3" aria-selected="false" role="tab">3. Plano Inclinado</button>
+                <button class="tab-btn px-6 py-3 bg-white border border-slate-200 rounded-xl font-semibold text-slate-600 whitespace-nowrap hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-all" data-tab="ej4" aria-selected="false" role="tab">4. Polea (Atwood)</button>
+                <button class="tab-btn px-6 py-3 bg-white border border-slate-200 rounded-xl font-semibold text-slate-600 whitespace-nowrap hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-all" data-tab="ej5" aria-selected="false" role="tab">5. Frenado</button>
+            </div>
+            
+            <div class="bg-white rounded-[2rem] card-shadow border border-slate-100 p-8 min-h-[500px]">
+                
+                <!-- Ejercicio 1: Bloques -->
+                <div id="ej1" class="tab-content active" role="tabpanel">
+                    <div class="grid lg:grid-cols-2 gap-12">
+                        <div class="space-y-6">
+                            <div class="flex items-center gap-3 mb-2">
+                                <span class="bg-blue-100 text-blue-700 px-3 py-1 rounded-lg text-xs font-bold tracking-wide">PROBLEMA 1</span>
+                                <span class="text-slate-400 text-sm font-medium">Tensión y Sistemas Conectados</span>
+                            </div>
+                            <h3 class="text-2xl font-bold text-slate-800">Dos Bloques en Serie</h3>
+                            <p class="text-slate-600 leading-relaxed bg-slate-50 p-4 rounded-xl border border-slate-200 italic">
+                                "Dos bloques idénticos, X e Y, cada uno de masa 2.0 kg están conectados por una cuerda. Se mueven sobre la misma superficie. Una fuerza F acelera los bloques a 1.5 m/s². La fuerza de fricción en el bloque X es 4.0 N. ¿Cuál es la tensión en la cuerda?"
+                            </p>
+                            
+                            <div class="bg-blue-50 rounded-2xl p-6 border border-blue-100">
+                                <h4 class="font-bold text-blue-900 mb-4 flex items-center gap-2">
+                                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+                                    Solución Paso a Paso
+                                </h4>
+                                <ol class="space-y-4 text-sm text-blue-800">
+                                    <li class="pl-4 border-l-2 border-blue-200">
+                                        <strong>1. Identificar el sistema:</strong> Analizamos el bloque trasero (Y) porque solo tiene la Tensión tirando de él hacia adelante y la fricción hacia atrás.
+                                    </li>
+                                    <li class="pl-4 border-l-2 border-blue-200">
+                                        <strong>2. Aplicar 2da Ley:</strong> <br>
+                                        $\sum F_x = m \cdot a \implies T - f_k = m \cdot a$
+                                    </li>
+                                    <li class="pl-4 border-l-2 border-blue-200">
+                                        <strong>3. Sustituir datos:</strong> <br>
+                                        $m = 2.0\,kg, \quad a = 1.5\,m/s^2, \quad f_k = 4.0\,N$ <br>
+                                        $T - 4.0 = 2.0(1.5)$
+                                    </li>
+                                    <li class="pl-4 border-l-2 border-blue-200 bg-white rounded-lg p-3 shadow-sm">
+                                        <strong>4. Resultado:</strong> <br>
+                                        $T = 3.0 + 4.0 = \mathbf{7.0\,N}$
+                                    </li>
+                                </ol>
+                            </div>
+                        </div>
+                        <div class="flex flex-col items-center justify-center bg-slate-50 rounded-[1.5rem] border border-slate-200 p-8">
+                            <!-- SVG Diagram: Blocks -->
+                            <svg width="100%" height="300" viewBox="0 0 400 200" class="w-full h-auto">
+                                <defs>
+                                    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+                                        <path d="M0,0 L0,6 L9,3 z" fill="#64748b" />
+                                    </marker>
+                                    <marker id="arrow-red" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+                                        <path d="M0,0 L0,6 L9,3 z" fill="#ef4444" />
+                                    </marker>
+                                </defs>
+                                <!-- Ground -->
+                                <line x1="20" y1="150" x2="380" y2="150" stroke="#cbd5e1" stroke-width="2" />
+                                <!-- Block Y -->
+                                <rect x="50" y="90" width="60" height="60" fill="#3b82f6" rx="4" />
+                                <text x="80" y="125" text-anchor="middle" fill="white" font-weight="bold" font-family="sans-serif">Y</text>
+                                <!-- Block X -->
+                                <rect x="180" y="90" width="60" height="60" fill="#3b82f6" rx="4" />
+                                <text x="210" y="125" text-anchor="middle" fill="white" font-weight="bold" font-family="sans-serif">X</text>
+                                <!-- String -->
+                                <line x1="110" y1="120" x2="180" y2="120" stroke="#64748b" stroke-width="2" />
+                                <text x="145" y="110" text-anchor="middle" fill="#64748b" font-size="12">Tensión</text>
+                                <!-- Force F -->
+                                <line x1="240" y1="120" x2="320" y2="120" stroke="#ef4444" stroke-width="3" marker-end="url(#arrow-red)" />
+                                <text x="335" y="125" fill="#ef4444" font-weight="bold">F</text>
+                                <!-- Friction Y -->
+                                <line x1="50" y1="150" x2="20" y2="150" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)" />
+                                <text x="35" y="170" fill="#94a3b8" font-size="12">fricción</text>
+                            </svg>
+                            <p class="mt-4 text-xs text-slate-400 text-center w-full max-w-xs">Diagrama de cuerpo libre del sistema</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ejercicio 2: Ascensor -->
+                <div id="ej2" class="tab-content" role="tabpanel">
+                    <div class="grid lg:grid-cols-2 gap-12">
+                        <div class="space-y-6">
+                            <div class="flex items-center gap-3 mb-2">
+                                <span class="bg-purple-100 text-purple-700 px-3 py-1 rounded-lg text-xs font-bold tracking-wide">PROBLEMA 2</span>
+                                <span class="text-slate-400 text-sm font-medium">Fuerzas Verticales</span>
+                            </div>
+                            <h3 class="text-2xl font-bold text-slate-800">El Ascensor</h3>
+                            <p class="text-slate-600 leading-relaxed bg-slate-50 p-4 rounded-xl border border-slate-200 italic">
+                                "Una persona y un ascensor suben. La masa total es 800 kg. El ascensor acelera hacia arriba a 2.0 m/s². ¿Cuál es la tensión en el cable?"
+                            </p>
+                             <div class="bg-purple-50 rounded-2xl p-6 border border-purple-100">
+                                <h4 class="font-bold text-purple-900 mb-4 flex items-center gap-2">Solución</h4>
+                                <ol class="space-y-4 text-sm text-purple-800">
+                                    <li class="pl-4 border-l-2 border-purple-200">
+                                        <strong>1. DCL:</strong> Tensión (T) hacia arriba, Peso (mg) hacia abajo.
+                                    </li>
+                                    <li class="pl-4 border-l-2 border-purple-200">
+                                        <strong>2. Ley de Newton (Eje Y):</strong><br>
+                                        $\sum F_y = m \cdot a \implies T - mg = m \cdot a$
+                                    </li>
+                                    <li class="pl-4 border-l-2 border-purple-200">
+                                        <strong>3. Despejar T:</strong> <br>
+                                        $T = m(a + g)$
+                                    </li>
+                                    <li class="pl-4 border-l-2 border-purple-200 bg-white rounded-lg p-3 shadow-sm">
+                                        <strong>4. Cálculo:</strong> <br>
+                                        $T = 800(2.0 + 10) = 800(12) = \mathbf{9600\,N}$
+                                    </li>
+                                </ol>
+                            </div>
+                        </div>
+                        <div class="flex flex-col items-center justify-center bg-slate-50 rounded-[1.5rem] border border-slate-200 p-8">
+                            <!-- SVG Ascensor -->
+                            <svg width="200" height="300" viewBox="0 0 200 300">
+                                <rect x="60" y="100" width="80" height="120" fill="white" stroke="#334155" stroke-width="3" />
+                                <text x="100" y="170" text-anchor="middle" font-size="24">📦</text>
+                                <!-- Tensión -->
+                                <line x1="100" y1="100" x2="100" y2="40" stroke="#ef4444" stroke-width="3" marker-end="url(#arrow-red)" />
+                                <text x="110" y="60" fill="#ef4444" font-weight="bold">T</text>
+                                <!-- Peso -->
+                                <line x1="100" y1="220" x2="100" y2="280" stroke="#3b82f6" stroke-width="3" marker-end="url(#arrow)" />
+                                <text x="110" y="270" fill="#3b82f6" font-weight="bold">mg</text>
+                                <!-- Aceleración -->
+                                <text x="160" y="140" fill="#10b981" font-size="12">a = 2 m/s²</text>
+                                <line x1="150" y1="160" x2="150" y2="120" stroke="#10b981" stroke-width="2" marker-end="url(#arrow)" />
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ejercicio 3: Plano Inclinado -->
+                <div id="ej3" class="tab-content" role="tabpanel">
+                    <div class="grid lg:grid-cols-2 gap-12">
+                        <div class="space-y-6">
+                            <div class="flex items-center gap-3 mb-2">
+                                <span class="bg-orange-100 text-orange-700 px-3 py-1 rounded-lg text-xs font-bold tracking-wide">PROBLEMA 3</span>
+                                <span class="text-slate-400 text-sm font-medium">Planos Inclinados</span>
+                            </div>
+                            <h3 class="text-2xl font-bold text-slate-800">Deslizamiento sin Fricción</h3>
+                            <p class="text-slate-600 leading-relaxed bg-slate-50 p-4 rounded-xl border border-slate-200 italic">
+                                "Un bloque de 5.0 kg se desliza por un plano inclinado liso (sin fricción) que forma un ángulo de 30° con la horizontal. Calcula su aceleración."
+                            </p>
+                             <div class="bg-orange-50 rounded-2xl p-6 border border-orange-100">
+                                <h4 class="font-bold text-orange-900 mb-4">Solución</h4>
+                                <ol class="space-y-4 text-sm text-orange-800">
+                                    <li class="pl-4 border-l-2 border-orange-200">
+                                        <strong>1. Descomponer el Peso:</strong> <br>
+                                        $P_x = mg \cdot \sin(\theta)$ (Componente que jala) <br>
+                                        $P_y = mg \cdot \cos(\theta)$ (Se cancela con la Normal)
+                                    </li>
+                                    <li class="pl-4 border-l-2 border-orange-200">
+                                        <strong>2. Ley de Newton (Eje inclinado):</strong> <br>
+                                        $\sum F_x = m \cdot a \Rightarrow P_x = m \cdot a$
+                                    </li>
+                                    <li class="pl-4 border-l-2 border-orange-200 bg-white rounded-lg p-3 shadow-sm">
+                                        <strong>3. Resultado:</strong> <br>
+                                        $mg \cdot \sin(30^\circ) = m \cdot a$ (las masas se cancelan)<br>
+                                        $a = g \cdot \sin(30^\circ) = 9.8 \cdot 0.5 = \mathbf{4.9\,m/s^2}$
+                                    </li>
+                                </ol>
+                            </div>
+                        </div>
+                        <div class="flex flex-col items-center justify-center bg-slate-50 rounded-[1.5rem] border border-slate-200 p-8">
+                            <!-- SVG Plano Inclinado -->
+                            <svg width="300" height="200" viewBox="0 0 300 200">
+                                <!-- Triángulo -->
+                                <path d="M20,180 L280,180 L280,50 Z" fill="#e2e8f0" /> <!-- Angulo aprox -->
+                                <path d="M20,180 L280,50" stroke="#64748b" stroke-width="2" />
+                                <text x="60" y="170" font-size="12">30°</text>
+                                <!-- Bloque (rotado) -->
+                                <g transform="translate(150, 115) rotate(-26.5)">
+                                    <rect x="-20" y="-20" width="40" height="40" fill="#f97316" />
+                                    <!-- Normal -->
+                                    <line x1="0" y1="-20" x2="0" y2="-50" stroke="#10b981" stroke-width="2" marker-end="url(#arrow)" />
+                                    <!-- Px -->
+                                    <line x1="0" y1="0" x2="40" y2="0" stroke="#ef4444" stroke-width="2" marker-end="url(#arrow-red)" />
+                                </g>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ejercicio 4: Atwood -->
+                <div id="ej4" class="tab-content" role="tabpanel">
+                    <div class="grid lg:grid-cols-2 gap-12">
+                        <div class="space-y-6">
+                            <div class="flex items-center gap-3 mb-2">
+                                <span class="bg-cyan-100 text-cyan-700 px-3 py-1 rounded-lg text-xs font-bold tracking-wide">PROBLEMA 4</span>
+                                <span class="text-slate-400 text-sm font-medium">Máquina de Atwood</span>
+                            </div>
+                            <h3 class="text-2xl font-bold text-slate-800">Dos Masas y una Polea</h3>
+                            <p class="text-slate-600 leading-relaxed bg-slate-50 p-4 rounded-xl border border-slate-200 italic">
+                                "Dos masas, m1 = 3.0 kg y m2 = 5.0 kg, cuelgan de una polea ideal sin fricción. Calcula la aceleración del sistema."
+                            </p>
+                             <div class="bg-cyan-50 rounded-2xl p-6 border border-cyan-100">
+                                <h4 class="font-bold text-cyan-900 mb-4">Solución</h4>
+                                <ol class="space-y-4 text-sm text-cyan-800">
+                                    <li class="pl-4 border-l-2 border-cyan-200">
+                                        <strong>1. Análisis:</strong> m2 es más pesada, bajará. m1 subirá. La tensión es interna.
+                                    </li>
+                                    <li class="pl-4 border-l-2 border-cyan-200">
+                                        <strong>2. Sistema completo:</strong> <br>
+                                        $F_{neta} = P_2 - P_1 = (m_2 - m_1)g$ <br>
+                                        $m_{total} = m_1 + m_2$
+                                    </li>
+                                    <li class="pl-4 border-l-2 border-cyan-200 bg-white rounded-lg p-3 shadow-sm">
+                                        <strong>3. Cálculo:</strong> <br>
+                                        $a = \frac{(5 - 3)g}{5 + 3} = \frac{2g}{8} = \frac{1}{4}g$ <br>
+                                        $a = 0.25 \cdot 9.8 = \mathbf{2.45\,m/s^2}$
+                                    </li>
+                                </ol>
+                            </div>
+                        </div>
+                        <div class="flex flex-col items-center justify-center bg-slate-50 rounded-[1.5rem] border border-slate-200 p-8">
+                            <!-- SVG Atwood -->
+                            <svg width="200" height="300" viewBox="0 0 200 300">
+                                <!-- Techo -->
+                                <line x1="50" y1="20" x2="150" y2="20" stroke="#334155" stroke-width="4" />
+                                <!-- Cuerda polea -->
+                                <line x1="100" y1="20" x2="100" y2="50" stroke="#64748b" stroke-width="2" />
+                                <!-- Polea -->
+                                <circle cx="100" cy="70" r="20" stroke="#334155" stroke-width="3" fill="white" />
+                                <!-- Cuerda m1 -->
+                                <line x1="80" y1="70" x2="80" y2="150" stroke="#64748b" stroke-width="2" />
+                                <rect x="65" y="150" width="30" height="30" fill="#06b6d4" />
+                                <text x="80" y="170" text-anchor="middle" fill="white" font-size="10">m1</text>
+                                <!-- Cuerda m2 -->
+                                <line x1="120" y1="70" x2="120" y2="200" stroke="#64748b" stroke-width="2" />
+                                <rect x="105" y="200" width="30" height="50" fill="#06b6d4" />
+                                <text x="120" y="230" text-anchor="middle" fill="white" font-size="10">m2</text>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ejercicio 5: Frenado -->
+                <div id="ej5" class="tab-content" role="tabpanel">
+                    <div class="grid lg:grid-cols-2 gap-12">
+                        <div class="space-y-6">
+                            <div class="flex items-center gap-3 mb-2">
+                                <span class="bg-red-100 text-red-700 px-3 py-1 rounded-lg text-xs font-bold tracking-wide">PROBLEMA 5</span>
+                                <span class="text-slate-400 text-sm font-medium">Fuerza de Fricción</span>
+                            </div>
+                            <h3 class="text-2xl font-bold text-slate-800">Distancia de Frenado</h3>
+                            <p class="text-slate-600 leading-relaxed bg-slate-50 p-4 rounded-xl border border-slate-200 italic">
+                                "Un coche frena a fondo. Si el coeficiente de fricción cinético $\mu_k = 0.8$, ¿cuál es su desaceleración?"
+                            </p>
+                             <div class="bg-red-50 rounded-2xl p-6 border border-red-100">
+                                <h4 class="font-bold text-red-900 mb-4">Solución</h4>
+                                <ol class="space-y-4 text-sm text-red-800">
+                                    <li class="pl-4 border-l-2 border-red-200">
+                                        <strong>1. Fuerzas Horizontales:</strong> La única fuerza es la fricción en contra del movimiento. <br>
+                                        $f_k = m \cdot a$
+                                    </li>
+                                    <li class="pl-4 border-l-2 border-red-200">
+                                        <strong>2. Definición de Fricción:</strong> <br>
+                                        $f_k = \mu_k \cdot N = \mu_k \cdot mg$ (en plano horizontal)
+                                    </li>
+                                    <li class="pl-4 border-l-2 border-red-200 bg-white rounded-lg p-3 shadow-sm">
+                                        <strong>3. Igualar y Despejar:</strong> <br>
+                                        $\mu_k \cdot mg = m \cdot a$ (masa se cancela) <br>
+                                        $a = \mu_k \cdot g = 0.8 \cdot 9.8 = \mathbf{7.84\,m/s^2}$
+                                    </li>
+                                </ol>
+                            </div>
+                        </div>
+                         <div class="flex flex-col items-center justify-center bg-slate-50 rounded-[1.5rem] border border-slate-200 p-8">
+                            <!-- SVG Coche -->
+                            <svg width="300" height="150" viewBox="0 0 300 150">
+                                <line x1="0" y1="130" x2="300" y2="130" stroke="#cbd5e1" stroke-width="2" />
+                                <rect x="100" y="80" width="80" height="40" rx="5" fill="#ef4444" />
+                                <circle cx="120" cy="120" r="10" fill="#334155" />
+                                <circle cx="160" cy="120" r="10" fill="#334155" />
+                                <!-- Velocidad -->
+                                <line x1="180" y1="100" x2="220" y2="100" stroke="#10b981" stroke-width="2" marker-end="url(#arrow)" />
+                                <text x="190" y="90" fill="#10b981" font-size="12">v</text>
+                                <!-- Fricción -->
+                                <line x1="100" y1="130" x2="60" y2="130" stroke="#ef4444" stroke-width="2" marker-end="url(#arrow-red)" />
+                                <text x="60" y="120" fill="#ef4444" font-size="12">fk</text>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Nueva Sección: Fricción Explicada -->
+        <section id="friccion" class="mb-20">
+            <div class="text-center mb-12">
+                <span class="text-sm font-bold text-amber-500 tracking-wider uppercase">Concepto Avanzado</span>
+                <h2 class="text-3xl font-bold mb-4">La Verdad sobre la Fricción</h2>
+                <p class="text-slate-500 max-w-2xl mx-auto">No siempre es un número constante y no siempre se opone a que te muevas.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="bg-white p-8 rounded-[2rem] card-shadow border border-slate-100">
+                    <h3 class="font-bold text-xl mb-4 text-slate-800">Estática vs. Cinética</h3>
+                    <p class="text-slate-600 mb-6 text-sm leading-relaxed">
+                        Cuando empujas un objeto, la fricción <strong>aumenta</strong> para igualar tu fuerza (fricción estática) hasta llegar a un límite máximo. Si superas ese límite, el objeto se mueve y la fricción <strong>disminuye</strong> a un valor constante (fricción cinética).
+                    </p>
+                    <div class="h-64">
+                        <canvas id="frictionChart"></canvas>
+                    </div>
+                    <div class="mt-4 text-xs text-center text-slate-400">
+                        Gráfica: Fuerza de Fricción vs. Fuerza Aplicada
+                    </div>
+                </div>
+
+                <div class="space-y-6">
+                    <!-- Card Nuance 1 -->
+                    <div class="bg-amber-50 border border-amber-100 p-6 rounded-2xl">
+                        <div class="flex items-start gap-4">
+                            <div class="text-3xl">🚶</div>
+                            <div>
+                                <h4 class="font-bold text-amber-900 mb-2">¿La fricción siempre frena?</h4>
+                                <p class="text-sm text-amber-800 leading-relaxed">
+                                    ¡No! Cuando caminas, empujas el suelo hacia atrás. La <strong>fricción estática</strong> empuja tu pie hacia adelante, permitiéndote avanzar. Sin fricción (como en hielo), no podrías caminar.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card Nuance 2 -->
+                    <div class="bg-slate-50 border border-slate-100 p-6 rounded-2xl">
+                        <div class="flex items-start gap-4">
+                            <div class="text-3xl">🛑</div>
+                            <div>
+                                <h4 class="font-bold text-slate-900 mb-2">Punto de Ruptura</h4>
+                                <p class="text-sm text-slate-600 leading-relaxed">
+                                    Es más difícil <em>empezar</em> a mover algo que mantenerlo en movimiento. Esto es porque $\mu_s > \mu_k$ (el coeficiente estático suele ser mayor al cinético).
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Flashcards de Repaso -->
+        <section id="flashcards" class="mb-20">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold mb-4">Tarjetas de Repaso</h2>
+                <p class="text-slate-500">Haz clic en las tarjetas para girarlas y evaluar tu memoria</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- Card 1 -->
+                <div class="flashcard h-64 w-full cursor-pointer perspective-1000 group">
+                    <div class="flashcard-inner relative w-full h-full text-center transition-all duration-500 transform-style-3d group-hover:shadow-2xl">
+                        <!-- Front -->
+                        <div class="absolute w-full h-full backface-hidden bg-white rounded-2xl shadow-lg border border-slate-200 flex flex-col items-center justify-center p-6">
+                            <span class="text-4xl mb-4">⚖️</span>
+                            <h3 class="text-xl font-bold text-slate-800">Primera Ley de Newton</h3>
+                            <p class="text-sm text-slate-400 mt-2">(Clic para ver definición)</p>
+                        </div>
+                        <!-- Back -->
+                        <div class="absolute w-full h-full backface-hidden bg-blue-600 rounded-2xl shadow-lg rotate-y-180 flex items-center justify-center p-6 text-white">
+                            <p class="font-medium leading-relaxed">Un cuerpo permanece en reposo o velocidad constante a menos que una fuerza externa actúe sobre él. (Inercia)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="flashcard h-64 w-full cursor-pointer perspective-1000 group">
+                    <div class="flashcard-inner relative w-full h-full text-center transition-all duration-500 transform-style-3d">
+                        <div class="absolute w-full h-full backface-hidden bg-white rounded-2xl shadow-lg border border-slate-200 flex flex-col items-center justify-center p-6">
+                            <span class="text-4xl mb-4">🧱</span>
+                            <h3 class="text-xl font-bold text-slate-800">Fuerza Normal</h3>
+                        </div>
+                        <div class="absolute w-full h-full backface-hidden bg-cyan-600 rounded-2xl shadow-lg rotate-y-180 flex items-center justify-center p-6 text-white">
+                            <p class="font-medium leading-relaxed">Fuerza de contacto perpendicular a la superficie que evita que los objetos la atraviesen.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="flashcard h-64 w-full cursor-pointer perspective-1000 group">
+                    <div class="flashcard-inner relative w-full h-full text-center transition-all duration-500 transform-style-3d">
+                        <div class="absolute w-full h-full backface-hidden bg-white rounded-2xl shadow-lg border border-slate-200 flex flex-col items-center justify-center p-6">
+                            <span class="text-4xl mb-4">⛸️</span>
+                            <h3 class="text-xl font-bold text-slate-800">Fricción Cinética</h3>
+                        </div>
+                        <div class="absolute w-full h-full backface-hidden bg-indigo-600 rounded-2xl shadow-lg rotate-y-180 flex items-center justify-center p-6 text-white">
+                            <p class="font-medium leading-relaxed">Fuerza opuesta al movimiento cuando hay deslizamiento. Formula: $f_k = \mu_k N$</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Simulador Visual -->
+        <section id="simulador" class="max-w-5xl mx-auto mb-20">
+            <div class="bg-white p-8 md:p-12 rounded-[2.5rem] card-shadow border border-blue-100">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
+                    <div>
+                        <h3 class="text-2xl font-bold text-slate-900 flex items-center gap-2">
+                            <span class="w-10 h-10 bg-blue-100 text-blue-600 rounded-xl flex items-center justify-center text-lg">⚙️</span>
+                            Simulador F = m · a
+                        </h3>
+                        <p class="text-slate-500 mt-1">Ajusta los valores y observa cómo cambia la fuerza y el movimiento.</p>
+                    </div>
+                    <div class="bg-blue-50 px-4 py-2 rounded-lg border border-blue-100 text-sm font-mono text-blue-700">
+                        Fuerza Neta = <span id="result-force" class="font-bold text-lg">1600</span> N
+                    </div>
+                </div>
+
+                <div class="grid lg:grid-cols-3 gap-12">
+                    <div class="lg:col-span-1 space-y-8">
+                        <!-- Controls -->
+                        <div class="space-y-4">
+                            <div class="flex justify-between items-center">
+                                <label class="text-sm font-bold text-slate-700">Masa (kg)</label>
+                                <span id="val-mass" class="text-blue-600 font-bold bg-blue-50 px-2 py-1 rounded">800 kg</span>
+                            </div>
+                            <input type="range" id="input-mass" min="10" max="1000" value="800" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-blue-600">
+                        </div>
+
+                        <div class="space-y-4">
+                            <div class="flex justify-between items-center">
+                                <label class="text-sm font-bold text-slate-700">Aceleración (m/s²)</label>
+                                <span id="val-accel" class="text-cyan-600 font-bold bg-cyan-50 px-2 py-1 rounded">2.0 m/s²</span>
+                            </div>
+                            <input type="range" id="input-accel" min="0" max="20" step="0.5" value="2" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-cyan-500">
+                        </div>
+                        
+                        <div class="pt-4">
+                            <button id="btn-animate" class="w-full py-3 bg-slate-900 text-white rounded-xl font-bold hover:bg-slate-800 transition active:scale-95">
+                                ▶ Simular Movimiento
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="lg:col-span-2 bg-slate-50 rounded-2xl border border-slate-200 p-6 relative overflow-hidden flex flex-col justify-between min-h-[300px]">
+                        <!-- Visual Animation Track -->
+                        <div class="absolute top-0 left-0 w-full h-full grid grid-cols-10 opacity-10 pointer-events-none">
+                            <div class="border-r border-slate-300 h-full"></div>
+                            <div class="border-r border-slate-300 h-full"></div>
+                            <div class="border-r border-slate-300 h-full"></div>
+                            <div class="border-r border-slate-300 h-full"></div>
+                            <div class="border-r border-slate-300 h-full"></div>
+                            <div class="border-r border-slate-300 h-full"></div>
+                            <div class="border-r border-slate-300 h-full"></div>
+                            <div class="border-r border-slate-300 h-full"></div>
+                            <div class="border-r border-slate-300 h-full"></div>
+                        </div>
+
+                        <!-- Moving Block -->
+                        <div class="relative w-full h-32 mt-10 border-b-4 border-slate-300">
+                            <div id="sim-block" class="absolute bottom-0 left-0 w-20 h-20 bg-blue-600 rounded-lg shadow-lg flex items-center justify-center text-white font-bold transition-all duration-75 text-xl z-20">
+                                m
+                                <!-- Force Arrow Inside Block -->
+                                <div id="force-arrow" class="absolute top-1/2 left-1/2 h-2 bg-red-500 origin-left transition-all duration-300 flex items-center -translate-y-1/2 z-10" style="width: 50px;">
+                                    <div class="absolute -right-3 w-0 h-0 border-t-6 border-t-transparent border-b-6 border-b-transparent border-l-[12px] border-l-red-500"></div>
+                                    <span class="absolute -top-6 left-1/2 text-red-600 font-bold text-xs whitespace-nowrap">Fuerza</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-4 h-32">
+                            <canvas id="forceChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quiz Section (Nuevo) -->
+        <section id="quiz" class="mb-20 max-w-3xl mx-auto">
+            <div class="bg-white rounded-[2rem] card-shadow border border-slate-100 p-8">
+                <div class="text-center mb-8">
+                    <span class="uppercase tracking-widest text-xs font-bold text-slate-400">Autoevaluación</span>
+                    <h2 class="text-2xl font-bold mt-2">Pon a prueba tu conocimiento</h2>
+                </div>
+
+                <div class="space-y-6">
+                    <!-- Q1 -->
+                    <div class="quiz-item border-b border-slate-100 pb-6">
+                        <p class="font-semibold text-lg mb-4">1. Si la fuerza neta sobre un objeto es cero, ¿cuál es su aceleración?</p>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                            <button class="quiz-opt p-3 rounded-lg border border-slate-200 hover:bg-slate-50 text-left transition" data-correct="true">Cero</button>
+                            <button class="quiz-opt p-3 rounded-lg border border-slate-200 hover:bg-slate-50 text-left transition" data-correct="false">9.8 m/s²</button>
+                            <button class="quiz-opt p-3 rounded-lg border border-slate-200 hover:bg-slate-50 text-left transition" data-correct="false">Infinita</button>
+                        </div>
+                        <div class="quiz-feedback hidden mt-2 text-sm font-medium"></div>
+                    </div>
+
+                    <!-- Q2 -->
+                    <div class="quiz-item border-b border-slate-100 pb-6">
+                        <p class="font-semibold text-lg mb-4">2. ¿En qué dirección actúa siempre la fuerza de fricción cinética?</p>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                            <button class="quiz-opt p-3 rounded-lg border border-slate-200 hover:bg-slate-50 text-left transition" data-correct="false">A favor del movimiento</button>
+                            <button class="quiz-opt p-3 rounded-lg border border-slate-200 hover:bg-slate-50 text-left transition" data-correct="true">Opuesta al movimiento relativo</button>
+                            <button class="quiz-opt p-3 rounded-lg border border-slate-200 hover:bg-slate-50 text-left transition" data-correct="false">Perpendicular al suelo</button>
+                        </div>
+                        <div class="quiz-feedback hidden mt-2 text-sm font-medium"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contacto -->
+        <section class="bg-slate-900 text-white rounded-[3rem] p-8 md:p-16 overflow-hidden relative text-center">
+            <div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMSIgY3k9IjEiIHI9IjEiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsMC4xKSIvPjwvc3ZnPg==')] opacity-20"></div>
+            <div class="relative z-10">
+                <h2 class="text-3xl md:text-5xl font-bold mb-4">¿Dudas con algún problema?</h2>
+                <p class="text-slate-400 mb-8 max-w-xl mx-auto">Prof. Carlos Alberto Martinez Sibaja está disponible para tutorías personalizadas.</p>
+                <div class="flex flex-col md:flex-row justify-center gap-4">
+                    <a href="mailto:carlossibaja644@gmail.com" class="inline-flex items-center justify-center gap-2 px-6 py-3 bg-blue-600 rounded-xl font-bold hover:bg-blue-700 transition">
+                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
+                        Email
+                    </a>
+                    <a href="https://wa.me/3103106954" class="inline-flex items-center justify-center gap-2 px-6 py-3 bg-green-600 rounded-xl font-bold hover:bg-green-700 transition">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.592 2.654-.698c1.005.572 1.903.887 2.816.887 3.182 0 5.772-2.587 5.772-5.766.001-3.181-2.59-5.768-5.783-5.768zm0 0z"/></svg>
+                        WhatsApp: 3103106954
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="py-12 text-center text-slate-400 text-sm border-t border-slate-200 mt-12 bg-white">
+        <p>&copy; <span id="year"></span> Mundo Físico Interactivo. Todos los derechos reservados.</p>
+    </footer>
+
+    <script>
+        // --- AÑO DINÁMICO ---
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // --- MENU MOVIL ---
+        const btnMenu = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        btnMenu.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // --- FLASHCARDS ---
+        document.querySelectorAll('.flashcard').forEach(card => {
+            card.addEventListener('click', () => {
+                card.classList.toggle('flipped');
+            });
+        });
+
+        // --- QUIZ LOGIC ---
+        document.querySelectorAll('.quiz-opt').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const parent = this.closest('.quiz-item');
+                const feedback = parent.querySelector('.quiz-feedback');
+                const isCorrect = this.dataset.correct === "true";
+                
+                // Reset styles in group
+                parent.querySelectorAll('.quiz-opt').forEach(b => {
+                    b.classList.remove('bg-green-100', 'border-green-500', 'text-green-800', 'bg-red-100', 'border-red-500', 'text-red-800');
+                    b.classList.add('border-slate-200');
+                });
+
+                if (isCorrect) {
+                    this.classList.remove('border-slate-200');
+                    this.classList.add('bg-green-100', 'border-green-500', 'text-green-800');
+                    feedback.textContent = "¡Correcto! Muy bien.";
+                    feedback.className = "quiz-feedback mt-2 text-sm font-bold text-green-600 block animate-bounce";
+                } else {
+                    this.classList.remove('border-slate-200');
+                    this.classList.add('bg-red-100', 'border-red-500', 'text-red-800');
+                    feedback.textContent = "Incorrecto. Inténtalo de nuevo.";
+                    feedback.className = "quiz-feedback mt-2 text-sm font-bold text-red-600 block";
+                }
+            });
+        });
+
+        // --- GRÁFICO HERO ---
+        const ctxHero = document.getElementById('heroChart').getContext('2d');
+        new Chart(ctxHero, {
+            type: 'line',
+            data: {
+                labels: [0, 10, 20, 30, 40, 50],
+                datasets: [{
+                    label: 'Aceleración (a)',
+                    data: [0, 1, 2, 3, 4, 5],
+                    borderColor: '#2563eb',
+                    backgroundColor: 'rgba(37, 99, 235, 0.1)',
+                    tension: 0.4,
+                    fill: true,
+                    pointRadius: 4,
+                    pointHoverRadius: 6
+                }]
+            },
+            options: { 
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: { 
+                    x: { grid: { display: false }, title: { display: true, text: 'Fuerza (N)' } }, 
+                    y: { grid: { borderDash: [5, 5] }, title: { display: true, text: 'a (m/s²)' } } 
+                }
+            }
+        });
+
+        // --- GRÁFICO FRICCIÓN ---
+        const ctxFriction = document.getElementById('frictionChart').getContext('2d');
+        new Chart(ctxFriction, {
+            type: 'line',
+            data: {
+                labels: ['0', '1', '2', '3', '4 (Max)', '4.1', '5', '6', '7', '8'],
+                datasets: [{
+                    label: 'Fuerza de Fricción',
+                    data: [0, 1, 2, 3, 4, 3, 3, 3, 3, 3], // Sube y luego baja
+                    borderColor: '#f59e0b',
+                    backgroundColor: 'rgba(245, 158, 11, 0.2)',
+                    fill: true,
+                    tension: 0.1,
+                    segment: {
+                        borderColor: ctx => ctx.p0.parsed.x >= 4 ? '#10b981' : '#f59e0b', // Cambia de color al pasar a cinético
+                        borderDash: ctx => ctx.p0.parsed.x >= 4 ? [5, 5] : undefined
+                    }
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                if (context.parsed.x <= 4) return `Estática (Quieto): ${context.parsed.y}N`;
+                                return `Cinética (Moviéndose): ${context.parsed.y}N`;
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    y: { title: { display: true, text: 'Fricción (f)' } },
+                    x: { title: { display: true, text: 'Fuerza Aplicada (F)' } }
+                }
+            }
+        });
+
+        // --- SIMULADOR ---
+        let forceChart;
+        const ctxForce = document.getElementById('forceChart').getContext('2d');
+        const inputMass = document.getElementById('input-mass');
+        const inputAccel = document.getElementById('input-accel');
+        const valMass = document.getElementById('val-mass');
+        const valAccel = document.getElementById('val-accel');
+        const resultForce = document.getElementById('result-force');
+        const block = document.getElementById('sim-block');
+        const arrow = document.getElementById('force-arrow');
+        const btnAnimate = document.getElementById('btn-animate');
+
+        function initForceChart(force) {
+            forceChart = new Chart(ctxForce, {
+                type: 'bar',
+                data: {
+                    labels: ['Fuerza Neta'],
+                    datasets: [{
+                        label: 'Newtons',
+                        data: [force],
+                        backgroundColor: '#3b82f6',
+                        borderRadius: 8,
+                        barThickness: 40
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    indexAxis: 'y',
+                    scales: {
+                        x: { beginAtZero: true, max: 20000, grid: { display: false } },
+                        y: { display: false }
+                    },
+                    plugins: { legend: { display: false } }
+                }
+            });
+        }
+
+        function updateSim() {
+            const m = parseFloat(inputMass.value);
+            const a = parseFloat(inputAccel.value);
+            const f = m * a;
+
+            valMass.textContent = m + ' kg';
+            valAccel.textContent = a + ' m/s²';
+            resultForce.textContent = f.toFixed(0);
+
+            // Update Chart
+            if(forceChart) {
+                forceChart.data.datasets[0].data = [f];
+                if(f > forceChart.options.scales.x.max) forceChart.options.scales.x.max = f * 1.2;
+                forceChart.update();
+            }
+
+            // Visual Updates - Arrow
+            // Arrow size based on Force relative to max
+            const arrowWidth = Math.min(Math.max((f / 10000) * 100, 30), 150); 
+            arrow.style.width = arrowWidth + 'px';
+            
+            // Block size could slightly change with mass (visual effect)
+            const scale = 0.8 + (m / 2000);
+            block.style.transform = `scale(${scale})`;
+        }
+
+        function runAnimation() {
+            const a = parseFloat(inputAccel.value);
+            if(a === 0) return;
+            
+            // Simple animation: move block right
+            // Duration is inverse to acceleration (faster accel = less time)
+            // Base duration 2s for a=10.
+            const duration = a > 0 ? (10 / a) : 0; 
+            
+            block.style.transition = `left ${duration}s ease-in`;
+            block.style.left = 'calc(100% - 100px)'; // Move to end
+
+            setTimeout(() => {
+                block.style.transition = 'none';
+                block.style.left = '0';
+            }, duration * 1000 + 500);
+        }
+
+        inputMass.addEventListener('input', updateSim);
+        inputAccel.addEventListener('input', updateSim);
+        btnAnimate.addEventListener('click', runAnimation);
+
+        // --- TABS LOGIC ---
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const tabId = this.dataset.tab;
+                
+                // Remove active classes
+                document.querySelectorAll('.tab-btn').forEach(b => {
+                    b.classList.remove('bg-blue-600', 'text-white', 'shadow-lg', 'shadow-blue-200', 'border-transparent');
+                    b.classList.add('bg-white', 'text-slate-600', 'border-slate-200');
+                    b.setAttribute('aria-selected', 'false');
+                });
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+
+                // Add active classes
+                this.classList.remove('bg-white', 'text-slate-600', 'border-slate-200');
+                this.classList.add('bg-blue-600', 'text-white', 'shadow-lg', 'shadow-blue-200', 'border-transparent');
+                this.setAttribute('aria-selected', 'true');
+                document.getElementById(tabId).classList.add('active');
+            });
+        });
+
+        // Init
+        window.onload = () => {
+            initForceChart(1600);
+            updateSim();
+            // Activate first tab style manually
+            document.querySelector('.tab-btn[data-tab="ej1"]').click();
+        };
+    </script>
+
+  <script defer src="/assets/site-shell.js"></script>
+</body>
+</html>

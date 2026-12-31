@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+    <title>Mundo Química · Leyes de los Gases</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700&family=Space+Grotesk:wght@300;500;700&display=swap" rel="stylesheet">
+
+    <!-- MathJax -->
+    
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
+
+    <style>
+        /* ===== VARIABLES Y RESET ===== */
+        :root {
+            /* Paleta de Colores Moderna */
+            --primary: #4f46e5;       /* Indigo vibrante */
+            --primary-glow: rgba(79, 70, 229, 0.5);
+            --secondary: #f59e0b;     /* Ambar energético */
+            --accent: #ef4444;        /* Rojo suave */
+            --success: #10b981;       /* Esmeralda */
+            
+            /* Fondos y Superficies (Modo Claro) */
+            --bg-body: #f8fafc;
+            --bg-card: rgba(255, 255, 255, 0.7);
+            --bg-glass: rgba(255, 255, 255, 0.4);
+            --border-color: rgba(255, 255, 255, 0.6);
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --shadow-card: 0 10px 40px -10px rgba(0,0,0,0.08);
+            
+            /* Grid Pattern Color */
+            --grid-color: rgba(99, 102, 241, 0.05);
+
+            /* Dimensiones */
+            --radius-xl: 32px;
+            --radius-lg: 24px;
+            --radius-md: 16px;
+            --container-width: 1200px;
+        }
+
+        body.dark-mode {
+            /* Paleta Modo Oscuro (Slate profundo) */
+            --primary: #6366f1;
+            --primary-glow: rgba(99, 102, 241, 0.4);
+            --bg-body: #0f172a;
+            --bg-card: rgba(30, 41, 59, 0.6);
+            --bg-glass: rgba(15, 23, 42, 0.6);
+            --border-color: rgba(255, 255, 255, 0.08);
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --shadow-card: 0 10px 40px -10px rgba(0,0,0,0.5);
+            --grid-color: rgba(255, 255, 255, 0.03);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.6;
+            transition: background-color 0.4s ease, color 0.4s ease;
+            /* Patrón de fondo técnico */
+            background-image: 
+                linear-gradient(var(--grid-color) 1px, transparent 1px),
+                linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+            background-size: 40px 40px;
+            background-attachment: fixed;
+            overflow-x: hidden;
+        }
+
+        /* ===== UTILIDADES UI ===== */
+        .glass-panel {
+            background: var(--bg-card);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-card);
+            border-radius: var(--radius-lg);
+        }
+
+        .container {
+            max-width: var(--container-width);
+            margin: 0 auto;
+            padding: 0 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ===== NAVBAR FLOTANTE ===== */
+        .header {
+            padding-top: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .nav-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 1.5rem;
+            border-radius: 100px;
+            margin-bottom: 3rem;
+            background: var(--bg-card);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border-color);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 1rem;
+            z-index: 100;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 1.4rem;
+            color: var(--text-main);
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary), #818cf8);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 800;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 12px var(--primary-glow);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .nav-btn {
+            padding: 0.6rem 1.2rem;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn:hover {
+            color: var(--primary);
+            background: rgba(79, 70, 229, 0.08);
+        }
+
+        .theme-toggle {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            cursor: pointer;
+            color: var(--text-main);
+            transition: all 0.3s ease;
+        }
+        .theme-toggle:hover { background: var(--bg-glass); transform: rotate(15deg); }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            text-align: center;
+            padding: 2rem 0 4rem;
+            position: relative;
+        }
+        
+        /* Círculo decorativo de fondo */
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, var(--primary-glow) 0%, transparent 70%);
+            opacity: 0.3;
+            z-index: -1;
+            filter: blur(60px);
+        }
+
+        .hero-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(245, 158, 11, 0.15);
+            color: var(--secondary);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(245, 158, 11, 0.2);
+        }
+
+        .hero h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(2.5rem, 8vw, 4.5rem);
+            line-height: 1.1;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--text-main) 30%, var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* ===== TARJETAS Y SECCIONES ===== */
+        .section-wrapper {
+            margin-bottom: 4rem;
+        }
+
+        .card {
+            padding: 3rem;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .section-number {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 3rem;
+            font-weight: 700;
+            color: transparent;
+            -webkit-text-stroke: 2px var(--primary);
+            opacity: 0.5;
+            line-height: 1;
+        }
+
+        .section-title h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        /* ===== ANALOGÍA (Tarjetas Grid) ===== */
+        .analogy-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .analogy-item {
+            background: var(--bg-glass);
+            border: 1px solid var(--border-color);
+            padding: 2rem;
+            border-radius: var(--radius-md);
+            transition: all 0.3s;
+        }
+        .analogy-item:hover {
+            transform: translateY(-5px);
+            background: rgba(255,255,255,0.05);
+            border-color: var(--primary);
+        }
+        .analogy-icon { font-size: 3rem; margin-bottom: 1rem; }
+        .analogy-item h3 { margin-bottom: 0.5rem; color: var(--primary); }
+
+        .video-wrapper {
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: 0 20px 50px -10px rgba(0,0,0,0.3);
+            border: 1px solid var(--border-color);
+            margin-bottom: 3rem;
+        }
+
+        /* ===== SIMULACIÓN (Lab Style) ===== */
+        .sim-container {
+            background: #0f172a; /* Siempre oscuro para contraste del canvas */
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            color: white;
+            box-shadow: inset 0 0 60px rgba(0,0,0,0.5);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .sim-grid {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 2rem;
+            align-items: start;
+        }
+
+        .sim-controls {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            background: rgba(255,255,255,0.05);
+            padding: 1.5rem;
+            border-radius: var(--radius-md);
+            backdrop-filter: blur(10px);
+        }
+
+        .control-group label {
+            display: block;
+            margin-bottom: 0.8rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #94a3b8;
+        }
+
+        /* Custom Range Slider */
+        input[type="range"] {
+            -webkit-appearance: none;
+            width: 100%;
+            background: transparent;
+        }
+        input[type="range"]::-webkit-slider-track {
+            width: 100%;
+            height: 6px;
+            cursor: pointer;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 24px;
+            width: 24px;
+            border-radius: 50%;
+            background: var(--primary);
+            cursor: pointer;
+            margin-top: -9px;
+            box-shadow: 0 0 15px var(--primary);
+            border: 3px solid white;
+            transition: transform 0.2s;
+        }
+        input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.1); }
+
+        .value-badge {
+            background: rgba(0,0,0,0.3);
+            padding: 4px 12px;
+            border-radius: 20px;
+            color: var(--secondary);
+            font-family: 'Space Grotesk', monospace;
+        }
+
+        .canvas-frame {
+            position: relative;
+            background: radial-gradient(circle at center, #1e293b 0%, #020617 100%);
+            border-radius: var(--radius-md);
+            border: 2px solid rgba(255,255,255,0.1);
+            overflow: hidden;
+            box-shadow: 0 0 30px rgba(79, 70, 229, 0.1);
+        }
+
+        .canvas-stats-overlay {
+            position: absolute;
+            bottom: 15px;
+            left: 15px;
+            right: 15px;
+            display: flex;
+            justify-content: space-around;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(8px);
+            padding: 10px;
+            border-radius: 50px;
+            border: 1px solid rgba(255,255,255,0.1);
+            font-family: 'Space Grotesk', monospace;
+            font-size: 0.9rem;
+        }
+
+        .btn-modern {
+            background: linear-gradient(135deg, var(--primary), #4338ca);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(79, 70, 229, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+        .btn-modern:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(79, 70, 229, 0.4); }
+        .btn-modern.secondary { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); }
+        .btn-modern.secondary:hover { background: rgba(255,255,255,0.2); }
+
+        /* ===== GRÁFICOS ===== */
+        .chart-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+        .chart-card {
+            background: white; /* Gráficos se ven mejor en blanco limpio */
+            border-radius: var(--radius-md);
+            padding: 1.5rem;
+            box-shadow: var(--shadow-card);
+        }
+        body.dark-mode .chart-card {
+            background: rgba(30, 41, 59, 0.5);
+            border: 1px solid var(--border-color);
+        }
+
+        /* ===== LEYES (Grid Cards) ===== */
+        .laws-wrapper {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.5rem;
+        }
+        .law-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 2rem 1.5rem;
+            text-align: center;
+            transition: 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        .law-box::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 4px;
+            background: var(--primary);
+        }
+        .law-box:nth-child(2)::before { background: var(--secondary); }
+        .law-box:nth-child(3)::before { background: var(--accent); }
+        
+        .law-box:hover { transform: translateY(-8px); box-shadow: var(--shadow-card); }
+        
+        .formula-tag {
+            background: rgba(79, 70, 229, 0.1);
+            color: var(--primary);
+            padding: 0.5rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            font-family: 'Space Grotesk', monospace;
+            font-weight: 700;
+        }
+
+        /* ===== QUIZ ===== */
+        .quiz-option {
+            background: var(--bg-body);
+            border: 2px solid transparent;
+            padding: 1rem 1.5rem;
+            margin-bottom: 1rem;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        .quiz-option:hover {
+            border-color: var(--primary);
+            background: rgba(79, 70, 229, 0.05);
+        }
+        .quiz-option.correct { background: rgba(16, 185, 129, 0.1); border-color: var(--success); color: var(--success); }
+        .quiz-option.incorrect { background: rgba(239, 68, 68, 0.1); border-color: var(--accent); color: var(--accent); }
+
+        .letter-badge {
+            width: 32px; height: 32px;
+            border-radius: 50%;
+            background: #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: #475569;
+        }
+        .quiz-option:hover .letter-badge { background: var(--primary); color: white; }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            margin-top: 5rem;
+            padding: 4rem 2rem;
+            background: #0f172a;
+            color: #94a3b8;
+            border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+            text-align: center;
+        }
+        .footer a { color: white; text-decoration: none; border-bottom: 1px dotted rgba(255,255,255,0.3); }
+
+        /* RESPONSIVE */
+        @media (max-width: 900px) {
+            .sim-grid { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 2.8rem; }
+            .nav-links { display: none; } /* Podrías añadir un menú hamburguesa aquí */
+        }
+    </style>
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/assets/site-shell.css">
+  <meta name="site-route" content="/guias-estudio/quimica-segundaria/gases">
+  <meta name="site-category" content="Química">
+  <meta name="site-label" content="Gases">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header class="container header">
+        <nav class="nav-bar">
+            <div class="logo">
+                <div class="logo-icon">Q</div>
+                <span>Mundo Química</span>
+            </div>
+            <div class="nav-links">
+                <a href="#analogia" class="nav-btn">Analogía</a>
+                <a href="#simulacion" class="nav-btn">Simulación</a>
+                <a href="#graficos" class="nav-btn">Gráficos</a>
+                <a href="#quiz" class="nav-btn">Quiz ICFES</a>
+            </div>
+            <button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema">
+                <span id="themeIcon">🌙</span>
+            </button>
+        </nav>
+
+        <div class="hero">
+            <span class="hero-tag">✨ Versión 3.0 · Pedagogía Visual</span>
+            <h1>Las Leyes de los Gases</h1>
+            <p>Entiende la química a través de analogías inolvidables. Del salón de clases a las moléculas, explicado de forma simple.</p>
+        </div>
+    </header>
+
+    <main class="container">
+        
+        <!-- SECCIÓN 1: ANALOGÍA -->
+        <section class="section-wrapper glass-panel card" id="analogia">
+            <div class="section-header">
+                <span class="section-number">01</span>
+                <div class="section-title">
+                    <h2>La Analogía del Salón</h2>
+                    <p style="color:var(--text-muted);">¿Qué pasa si le das chocolate a un grupo de niños en un salón cerrado?</p>
+                </div>
+            </div>
+
+            <div class="video-wrapper">
+                 <iframe src="https://drive.google.com/file/d/1jgiQZK8KwChHnWim4enJp5MVtV-TvDJ-/preview" style="width:100%; aspect-ratio:16/9; border:none;" allow="autoplay"></iframe>
+            </div>
+
+            <div class="analogy-grid">
+                <div class="analogy-item">
+                    <div class="analogy-icon">🍫</div>
+                    <h3>Temperatura = Energía</h3>
+                    <p>El chocolate es la energía calorífica. A más chocolate, los niños (partículas) corren más rápido.</p>
+                </div>
+                <div class="analogy-item">
+                    <div class="analogy-icon">🧱</div>
+                    <h3>Presión = Choques</h3>
+                    <p>La presión no es más que los niños chocando contra las paredes del salón.</p>
+                </div>
+                <div class="analogy-item">
+                    <div class="analogy-icon">📏</div>
+                    <h3>Volumen = Espacio</h3>
+                    <p>El tamaño del salón. Si es pequeño, habrá más choques (presión).</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 2: SIMULACIÓN -->
+        <section class="section-wrapper" id="simulacion">
+            <div class="glass-panel card" style="background: linear-gradient(135deg, var(--bg-card), rgba(79, 70, 229, 0.05));">
+                <div class="section-header">
+                    <span class="section-number">02</span>
+                    <div class="section-title">
+                        <h2>Laboratorio Virtual</h2>
+                        <p style="color:var(--text-muted);">Experimenta con las variables en tiempo real. Arrastra las paredes del contenedor.</p>
+                    </div>
+                </div>
+
+                <div class="sim-container">
+                    <div class="sim-grid">
+                        <!-- Controls -->
+                        <div class="sim-controls">
+                            <div class="control-group">
+                                <label>🌡️ Temperatura (K)</label>
+                                <div style="display:flex; justify-content:space-between; margin-bottom:5px;">
+                                    <span style="font-size:0.8rem; opacity:0.7;">Frio</span>
+                                    <span class="value-badge" id="tempValue">300 K</span>
+                                    <span style="font-size:0.8rem; opacity:0.7;">Calor</span>
+                                </div>
+                                <input type="range" id="tempSlider" min="200" max="600" value="300" step="1">
+                            </div>
+
+                            <div class="control-group">
+                                <label>⚛️ Partículas (n)</label>
+                                <div style="display:flex; justify-content:space-between; margin-bottom:5px;">
+                                    <span style="font-size:0.8rem; opacity:0.7;">Pocas</span>
+                                    <span class="value-badge" id="particlesValue">20</span>
+                                    <span style="font-size:0.8rem; opacity:0.7;">Muchas</span>
+                                </div>
+                                <input type="range" id="particlesSlider" min="5" max="40" value="20" step="1">
+                            </div>
+
+                            <div style="margin-top:auto; display:flex; gap:10px; flex-direction:column;">
+                                <button id="resetSimBtn" class="btn-modern secondary">🔄 Reiniciar Sistema</button>
+                                <button id="pauseSimBtn" class="btn-modern">⏸️ Pausar / Play</button>
+                            </div>
+                        </div>
+
+                        <!-- Canvas -->
+                        <div class="canvas-frame">
+                            <canvas id="gasCanvas" width="800" height="450" style="width:100%; height:auto; display:block; cursor: col-resize;"></canvas>
+                            <div class="canvas-stats-overlay">
+                                <span>📦 Vol: <strong id="volumenDisplay">100%</strong></span>
+                                <span>💥 Presión: <strong id="pressureDisplay">1.00</strong> atm</span>
+                                <span>⚡ Vel: <strong id="speedDisplay">2.0</strong> m/s</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p style="margin-top:1rem; text-align:center; font-size:0.9rem; opacity:0.7;">💡 Tip: Haz clic y arrastra las paredes azules punteadas para cambiar el volumen.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 3: GRÁFICOS -->
+        <section class="section-wrapper glass-panel card" id="graficos">
+            <div class="section-header">
+                <span class="section-number">03</span>
+                <div class="section-title">
+                    <h2>Relaciones Matemáticas</h2>
+                    <p>Cómo se comportan las variables gráficamente.</p>
+                </div>
+            </div>
+            
+            <div class="chart-grid">
+                <div class="chart-card">
+                    <h4 style="color:var(--primary); margin-bottom:1rem;">Ley de Boyle (P vs V)</h4>
+                    <canvas id="boyleChart"></canvas>
+                </div>
+                <div class="chart-card">
+                    <h4 style="color:var(--secondary); margin-bottom:1rem;">Ley de Charles (V vs T)</h4>
+                    <canvas id="charlesChart"></canvas>
+                </div>
+                <div class="chart-card">
+                    <h4 style="color:var(--accent); margin-bottom:1rem;">Gay-Lussac (P vs T)</h4>
+                    <canvas id="gayLussacChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 4: FORMULARIO -->
+        <section class="section-wrapper">
+             <div class="section-header">
+                <span class="section-number">04</span>
+                <div class="section-title">
+                    <h2>Compendio de Leyes</h2>
+                </div>
+            </div>
+            <div class="laws-wrapper">
+                <div class="law-box">
+                    <h3>Boyle</h3>
+                    <div class="formula-tag">\( P_1 V_1 = P_2 V_2 \)</div>
+                    <small>Isotérmica (T constante)</small>
+                </div>
+                <div class="law-box">
+                    <h3>Charles</h3>
+                    <div class="formula-tag">\( \frac{V_1}{T_1} = \frac{V_2}{T_2} \)</div>
+                    <small>Isobárica (P constante)</small>
+                </div>
+                <div class="law-box">
+                    <h3>Gay-Lussac</h3>
+                    <div class="formula-tag">\( \frac{P_1}{T_1} = \frac{P_2}{T_2} \)</div>
+                    <small>Isocórica (V constante)</small>
+                </div>
+                <div class="law-box">
+                    <h3>Ley Ideal</h3>
+                    <div class="formula-tag">\( PV = nRT \)</div>
+                    <small>Ecuación de estado</small>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 5: EJERCICIOS Y QUIZ -->
+        <section class="section-wrapper glass-panel card" id="quiz">
+             <div class="section-header">
+                <span class="section-number">05</span>
+                <div class="section-title">
+                    <h2>Práctica & Quiz ICFES</h2>
+                    <p>Pon a prueba lo aprendido con ejercicios resueltos paso a paso.</p>
+                </div>
+            </div>
+
+            <!-- Grid de Ejercicios Resueltos -->
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-bottom: 4rem;">
+                
+                <!-- Ejercicio 1: Boyle -->
+                <div style="background:var(--bg-body); padding:2rem; border-radius:var(--radius-md); border-left:4px solid var(--primary); display:flex; flex-direction:column;">
+                    <h4 style="margin-bottom:1rem; color:var(--primary);">📐 Ejercicio 1: Ley de Boyle</h4>
+                    <p style="margin-bottom:1.5rem; flex-grow:1;">Un gas ocupa <strong>4L</strong> a una presión de <strong>1 atm</strong>. Si comprimimos el espacio a <strong>2L</strong> manteniendo la temperatura constante, ¿cuál será la nueva presión?</p>
+                    
+                    <button class="btn-modern secondary" style="font-size:0.9rem; padding:0.5rem 1rem; align-self:start;" onclick="toggleSolution('sol1')">👁️ Ver Solución</button>
+                    
+                    <div id="sol1" style="display:none; margin-top:1rem; padding:1rem; background:rgba(16,185,129,0.1); border-radius:8px; color:var(--success); border:1px solid rgba(16,185,129,0.2);">
+                        <strong>Paso a paso:</strong><br>
+                        Como T es constante, usamos \( P_1 V_1 = P_2 V_2 \).<br><br>
+                        Despejamos \( P_2 \):
+                        \[ P_2 = \frac{P_1 \cdot V_1}{V_2} \]
+                        \[ P_2 = \frac{1 \text{ atm} \cdot 4 \text{ L}}{2 \text{ L}} = 2 \text{ atm} \]
+                        <small>¡Al reducir el espacio a la mitad, la presión se duplica!</small>
+                    </div>
+                </div>
+
+                <!-- Ejercicio 2: Charles -->
+                <div style="background:var(--bg-body); padding:2rem; border-radius:var(--radius-md); border-left:4px solid var(--secondary); display:flex; flex-direction:column;">
+                    <h4 style="margin-bottom:1rem; color:var(--secondary);">🔥 Ejercicio 2: Ley de Charles</h4>
+                    <p style="margin-bottom:1.5rem; flex-grow:1;">Un globo tiene un volumen de <strong>3L</strong> a <strong>300 K</strong> (27°C). Si lo calentamos hasta <strong>400 K</strong> (127°C) a presión constante, ¿qué volumen ocupará?</p>
+                    
+                    <button class="btn-modern secondary" style="font-size:0.9rem; padding:0.5rem 1rem; align-self:start;" onclick="toggleSolution('sol2')">👁️ Ver Solución</button>
+                    
+                    <div id="sol2" style="display:none; margin-top:1rem; padding:1rem; background:rgba(16,185,129,0.1); border-radius:8px; color:var(--success); border:1px solid rgba(16,185,129,0.2);">
+                        <strong>Paso a paso:</strong><br>
+                        Como P es constante, usamos \( \frac{V_1}{T_1} = \frac{V_2}{T_2} \).<br><br>
+                        Despejamos \( V_2 \):
+                        \[ V_2 = V_1 \cdot \frac{T_2}{T_1} \]
+                        \[ V_2 = 3 \text{ L} \cdot \frac{400 \text{ K}}{300 \text{ K}} = 4 \text{ L} \]
+                        <small>Más calor = Más volumen (expansión).</small>
+                    </div>
+                </div>
+
+                <!-- Ejercicio 3: Gas Ideal -->
+                <div style="background:var(--bg-body); padding:2rem; border-radius:var(--radius-md); border-left:4px solid var(--accent); display:flex; flex-direction:column;">
+                    <h4 style="margin-bottom:1rem; color:var(--accent);">✨ Ejercicio 3: Ecuación Ideal</h4>
+                    <p style="margin-bottom:1.5rem; flex-grow:1;">¿Cuántos moles (<strong>n</strong>) de gas hay en un tanque de <strong>24.6 L</strong> si está a <strong>1 atm</strong> de presión y <strong>300 K</strong> de temperatura? (Usar R = 0.082).</p>
+                    
+                    <button class="btn-modern secondary" style="font-size:0.9rem; padding:0.5rem 1rem; align-self:start;" onclick="toggleSolution('sol3')">👁️ Ver Solución</button>
+                    
+                    <div id="sol3" style="display:none; margin-top:1rem; padding:1rem; background:rgba(16,185,129,0.1); border-radius:8px; color:var(--success); border:1px solid rgba(16,185,129,0.2);">
+                        <strong>Paso a paso:</strong><br>
+                        Usamos la ecuación maestra: \( PV = nRT \).<br><br>
+                        Despejamos los moles \( n \):
+                        \[ n = \frac{P \cdot V}{R \cdot T} \]
+                        \[ n = \frac{1 \cdot 24.6}{0.082 \cdot 300} = \frac{24.6}{24.6} = 1 \text{ mol} \]
+                    </div>
+                </div>
+
+            </div>
+
+            <div style="border-top: 1px dashed var(--border-color); margin: 2rem 0;"></div>
+
+            <h3 style="text-align:center; margin-bottom:2rem; font-family:'Space Grotesk', sans-serif;">📝 Desafío de Selección Múltiple</h3>
+
+            <!-- Quiz Styles -->
+            <div class="question" style="margin-bottom:2rem;">
+                <p style="font-size:1.1rem; font-weight:600; margin-bottom:1rem;">1. Si aumentas la temperatura de un gas encerrado en un tanque rígido (volumen fijo), ¿qué sucede?</p>
+                
+                <div class="quiz-option" onclick="quiz.check(this, true, 'q1')">
+                    <div class="letter-badge">A</div>
+                    <div>Aumenta la presión debido a choques más fuertes.</div>
+                </div>
+                <div class="quiz-option" onclick="quiz.check(this, false, 'q1')">
+                    <div class="letter-badge">B</div>
+                    <div>El gas se encoge.</div>
+                </div>
+                <div class="quiz-option" onclick="quiz.check(this, false, 'q1')">
+                    <div class="letter-badge">C</div>
+                    <div>Disminuye la energía cinética.</div>
+                </div>
+                <div id="feedback_q1" style="margin-top:0.5rem; font-weight:bold; display:none;"></div>
+            </div>
+
+            <div class="question">
+                <p style="font-size:1.1rem; font-weight:600; margin-bottom:1rem;">2. ¿Qué ley explica que un globo se infle más cuando lo calientas?</p>
+                
+                <div class="quiz-option" onclick="quiz.check(this, false, 'q2')">
+                    <div class="letter-badge">A</div>
+                    <div>Ley de Boyle</div>
+                </div>
+                <div class="quiz-option" onclick="quiz.check(this, true, 'q2')">
+                    <div class="letter-badge">B</div>
+                    <div>Ley de Charles</div>
+                </div>
+                <div class="quiz-option" onclick="quiz.check(this, false, 'q2')">
+                    <div class="letter-badge">C</div>
+                    <div>Ley de la Gravedad</div>
+                </div>
+                <div id="feedback_q2" style="margin-top:0.5rem; font-weight:bold; display:none;"></div>
+            </div>
+            
+            <div style="text-align:center; margin-top:2rem;">
+                 <button class="btn-modern secondary" onclick="quiz.reset()">Reiniciar Quiz</button>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="logo" style="justify-content:center; margin-bottom:1rem; color:white;">
+            <div class="logo-icon">Q</div>
+            <span>Mundo Química</span>
+        </div>
+        <p>Prof. Carlos Sibaja · Pedagogía de Partículas</p>
+        <div style="margin-top:1rem; font-size:0.9rem;">
+            <a href="#">carlossibaja644@gmail.com</a>
+        </div>
+        <p style="margin-top:2rem; opacity:0.5; font-size:0.8rem;">© 2025 Todos los derechos reservados.</p>
+    </footer>
+
+    <!-- LOGICA JAVASCRIPT (Preservada y Optimizada) -->
+    <script>
+        // --------------------------------------------------------------
+        // MÓDULO DE SIMULACIÓN (Lógica Preservada)
+        // --------------------------------------------------------------
+        const GasSim = (function() {
+            const canvas = document.getElementById('gasCanvas');
+            const ctx = canvas.getContext('2d');
+            const CANVAS_WIDTH = 800;
+            const CANVAS_HEIGHT = 450;
+            canvas.width = CANVAS_WIDTH;
+            canvas.height = CANVAS_HEIGHT;
+
+            let particles = [];
+            let numParticles = 20;
+            let temperature = 300;
+            let baseSpeed = 2.0;
+            let walls = { left: 60, right: 740, top: 60, bottom: 390 };
+            let animationFrame = null;
+            let isPaused = false;
+
+            // Elementos DOM
+            const tempSlider = document.getElementById('tempSlider');
+            const particlesSlider = document.getElementById('particlesSlider');
+            const tempValue = document.getElementById('tempValue');
+            const particlesValue = document.getElementById('particlesValue');
+            const pressureDisplay = document.getElementById('pressureDisplay');
+            const volumenDisplay = document.getElementById('volumenDisplay');
+            const speedDisplay = document.getElementById('speedDisplay');
+
+            function initParticles(count) {
+                particles = [];
+                for (let i = 0; i < count; i++) {
+                    const radius = 5 + Math.random() * 4;
+                    const x = walls.left + radius + Math.random() * (walls.right - walls.left - 2 * radius);
+                    const y = walls.top + radius + Math.random() * (walls.bottom - walls.top - 2 * radius);
+                    const sp = baseSpeed * (temperature / 300) * (0.5 + Math.random());
+                    const angle = Math.random() * 2 * Math.PI;
+                    // Color dinámico basado en temperatura (azul -> rojo)
+                    const hue = 240 - ((temperature - 200) / 400) * 240; 
+                    particles.push({
+                        x, y,
+                        vx: Math.cos(angle) * sp,
+                        vy: Math.sin(angle) * sp,
+                        radius,
+                        color: `hsl(${hue}, 80%, 60%)`
+                    });
+                }
+            }
+
+            function updateSpeedFromTemperature() {
+                const factor = temperature / 300;
+                particles.forEach(p => {
+                    const speed = Math.hypot(p.vx, p.vy);
+                    if (speed > 0) {
+                        p.vx = (p.vx / speed) * baseSpeed * factor * (0.9 + Math.random() * 0.2);
+                        p.vy = (p.vy / speed) * baseSpeed * factor * (0.9 + Math.random() * 0.2);
+                        // Update color
+                        const hue = 240 - ((temperature - 200) / 400) * 240;
+                        p.color = `hsl(${hue}, 80%, 60%)`;
+                    }
+                });
+            }
+
+            function draw() {
+                // Clear con efecto trail suave si quisiéramos, pero limpiaremos total
+                ctx.clearRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
+
+                // Dibujar contenedor (paredes)
+                ctx.lineWidth = 3;
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.4)';
+                ctx.setLineDash([8, 8]); // Paredes punteadas
+                ctx.strokeRect(walls.left, walls.top, walls.right - walls.left, walls.bottom - walls.top);
+                ctx.setLineDash([]);
+
+                // Area activa
+                ctx.fillStyle = 'rgba(79, 70, 229, 0.05)';
+                ctx.fillRect(walls.left, walls.top, walls.right - walls.left, walls.bottom - walls.top);
+
+                // Tiradores (Handles)
+                const handles = [
+                    {x: walls.left, y: walls.top + (walls.bottom-walls.top)/2},
+                    {x: walls.right, y: walls.top + (walls.bottom-walls.top)/2},
+                    {x: walls.left + (walls.right-walls.left)/2, y: walls.top},
+                    {x: walls.left + (walls.right-walls.left)/2, y: walls.bottom}
+                ];
+
+                ctx.fillStyle = '#f59e0b';
+                handles.forEach(h => {
+                    ctx.beginPath();
+                    ctx.arc(h.x, h.y, 6, 0, Math.PI*2);
+                    ctx.fill();
+                    ctx.shadowBlur = 10;
+                    ctx.shadowColor = '#f59e0b';
+                    ctx.shadowBlur = 0;
+                });
+
+                // Partículas
+                particles.forEach(p => {
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.radius, 0, 2 * Math.PI);
+                    ctx.fillStyle = p.color;
+                    ctx.shadowColor = p.color;
+                    ctx.shadowBlur = 15; // Glow effect
+                    ctx.fill();
+                    ctx.shadowBlur = 0;
+                });
+
+                // Stats calc
+                const area = (walls.right - walls.left) * (walls.bottom - walls.top);
+                const volumenRel = ((area / (700 * 350)) * 100).toFixed(0);
+                volumenDisplay.textContent = `${volumenRel}%`;
+                
+                let avgSpeed2 = 0;
+                particles.forEach(p => avgSpeed2 += (p.vx * p.vx + p.vy * p.vy));
+                avgSpeed2 /= particles.length || 1;
+                const pressure = (particles.length * avgSpeed2 / (area + 1) * 0.8).toFixed(2); // Factor ajustado
+                pressureDisplay.textContent = pressure;
+                speedDisplay.textContent = baseSpeed.toFixed(1);
+            }
+
+            function update() {
+                if (isPaused) return;
+                particles.forEach(p => {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    // Rebotes
+                    if (p.x - p.radius < walls.left) { p.x = walls.left + p.radius; p.vx *= -1; }
+                    if (p.x + p.radius > walls.right) { p.x = walls.right - p.radius; p.vx *= -1; }
+                    if (p.y - p.radius < walls.top) { p.y = walls.top + p.radius; p.vy *= -1; }
+                    if (p.y + p.radius > walls.bottom) { p.y = walls.bottom - p.radius; p.vy *= -1; }
+                });
+                draw();
+                animationFrame = requestAnimationFrame(update);
+            }
+
+            // Dragging Logic
+            let dragging = false;
+            let dragType = ''; 
+            let dragStartX = 0, dragStartY = 0;
+            let initialWalls = {};
+
+            function handleMouseDown(e) {
+                e.preventDefault();
+                const rect = canvas.getBoundingClientRect();
+                const scaleX = canvas.width / rect.width;
+                const scaleY = canvas.height / rect.height;
+                const clientX = e.clientX || (e.touches ? e.touches[0].clientX : 0);
+                const clientY = e.clientY || (e.touches ? e.touches[0].clientY : 0);
+                const canvasX = (clientX - rect.left) * scaleX;
+                const canvasY = (clientY - rect.top) * scaleY;
+
+                const midY = walls.top + (walls.bottom - walls.top) / 2;
+                const midX = walls.left + (walls.right - walls.left) / 2;
+                const threshold = 20;
+
+                if (Math.hypot(canvasX - walls.left, canvasY - midY) < threshold) { dragging = true; dragType = 'left'; } 
+                else if (Math.hypot(canvasX - walls.right, canvasY - midY) < threshold) { dragging = true; dragType = 'right'; } 
+                else if (Math.hypot(canvasX - midX, canvasY - walls.top) < threshold) { dragging = true; dragType = 'top'; } 
+                else if (Math.hypot(canvasX - midX, canvasY - walls.bottom) < threshold) { dragging = true; dragType = 'bottom'; }
+
+                if (dragging) {
+                    dragStartX = canvasX; dragStartY = canvasY;
+                    initialWalls = { ...walls };
+                    canvas.style.cursor = 'grabbing';
+                }
+            }
+
+            function handleMouseMove(e) {
+                if (!dragging) return;
+                e.preventDefault();
+                const rect = canvas.getBoundingClientRect();
+                const scaleX = canvas.width / rect.width;
+                const scaleY = canvas.height / rect.height;
+                const clientX = e.clientX || (e.touches ? e.touches[0].clientX : 0);
+                const clientY = e.clientY || (e.touches ? e.touches[0].clientY : 0);
+                const canvasX = (clientX - rect.left) * scaleX;
+                const canvasY = (clientY - rect.top) * scaleY;
+                const deltaX = canvasX - dragStartX;
+                const deltaY = canvasY - dragStartY;
+
+                if (dragType === 'left') walls.left = Math.max(20, Math.min(initialWalls.left + deltaX, walls.right - 50));
+                else if (dragType === 'right') walls.right = Math.min(CANVAS_WIDTH - 20, Math.max(initialWalls.right + deltaX, walls.left + 50));
+                else if (dragType === 'top') walls.top = Math.max(20, Math.min(initialWalls.top + deltaY, walls.bottom - 50));
+                else if (dragType === 'bottom') walls.bottom = Math.min(CANVAS_HEIGHT - 20, Math.max(initialWalls.bottom + deltaY, walls.top + 50));
+
+                particles.forEach(p => {
+                    p.x = Math.max(walls.left + p.radius, Math.min(p.x, walls.right - p.radius));
+                    p.y = Math.max(walls.top + p.radius, Math.min(p.y, walls.bottom - p.radius));
+                });
+                draw();
+            }
+
+            function handleMouseUp() { dragging = false; canvas.style.cursor = 'col-resize'; }
+
+            return {
+                start() {
+                    initParticles(numParticles);
+                    canvas.addEventListener('mousedown', handleMouseDown);
+                    window.addEventListener('mousemove', handleMouseMove);
+                    window.addEventListener('mouseup', handleMouseUp);
+                    canvas.addEventListener('touchstart', handleMouseDown, {passive: false});
+                    window.addEventListener('touchmove', handleMouseMove, {passive: false});
+                    window.addEventListener('touchend', handleMouseUp);
+                    
+                    tempSlider.addEventListener('input', function() {
+                        temperature = +this.value;
+                        tempValue.textContent = temperature + ' K';
+                        baseSpeed = 2.0 * (temperature / 300);
+                        updateSpeedFromTemperature();
+                        if(isPaused) draw();
+                    });
+
+                    particlesSlider.addEventListener('input', function() {
+                        numParticles = +this.value;
+                        particlesValue.textContent = numParticles;
+                        initParticles(numParticles);
+                        if(isPaused) draw();
+                    });
+                    
+                    update();
+                },
+                pause() { isPaused = !isPaused; if(!isPaused) update(); },
+                reset() {
+                    temperature = 300; numParticles = 20; baseSpeed = 2.0;
+                    tempSlider.value = 300; particlesSlider.value = 20;
+                    tempValue.textContent = '300 K'; particlesValue.textContent = '20';
+                    walls = { left: 60, right: 740, top: 60, bottom: 390 };
+                    initParticles(numParticles);
+                    draw();
+                    if(isPaused) { isPaused = false; update(); }
+                }
+            };
+        })();
+
+        // --------------------------------------------------------------
+        // MÓDULO GRÁFICOS
+        // --------------------------------------------------------------
+        const ChartsModule = {
+            init() {
+                const commonOptions = {
+                    responsive: true,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        x: { grid: { color: 'rgba(0,0,0,0.05)' } },
+                        y: { grid: { color: 'rgba(0,0,0,0.05)' } }
+                    }
+                };
+
+                // Boyle
+                new Chart(document.getElementById('boyleChart'), {
+                    type: 'line',
+                    data: {
+                        labels: [1,2,3,4,5,6,7,8,9,10],
+                        datasets: [{
+                            data: [10, 5, 3.33, 2.5, 2, 1.66, 1.42, 1.25, 1.11, 1],
+                            borderColor: '#4f46e5',
+                            backgroundColor: 'rgba(79, 70, 229, 0.1)',
+                            fill: true, tension: 0.4
+                        }]
+                    },
+                    options: { ...commonOptions, scales: { x: {title:{display:true, text:'Volumen'}}, y: {title:{display:true, text:'Presión'}}} }
+                });
+
+                // Charles
+                new Chart(document.getElementById('charlesChart'), {
+                    type: 'line',
+                    data: {
+                        labels: [100, 200, 300, 400, 500],
+                        datasets: [{
+                            data: [1, 2, 3, 4, 5],
+                            borderColor: '#f59e0b',
+                            backgroundColor: 'rgba(245, 158, 11, 0.1)',
+                            fill: true
+                        }]
+                    },
+                    options: { ...commonOptions, scales: { x: {title:{display:true, text:'Temperatura'}}, y: {title:{display:true, text:'Volumen'}}} }
+                });
+
+                 // Gay-Lussac
+                 new Chart(document.getElementById('gayLussacChart'), {
+                    type: 'line',
+                    data: {
+                        labels: [100, 200, 300, 400, 500],
+                        datasets: [{
+                            data: [1, 2, 3, 4, 5],
+                            borderColor: '#ef4444',
+                            backgroundColor: 'rgba(239, 68, 68, 0.1)',
+                            fill: true
+                        }]
+                    },
+                    options: { ...commonOptions, scales: { x: {title:{display:true, text:'Temperatura'}}, y: {title:{display:true, text:'Presión'}}} }
+                });
+            }
+        };
+
+        // --------------------------------------------------------------
+        // MÓDULO INTERACCIÓN
+        // --------------------------------------------------------------
+        const Quiz = {
+            check(el, isCorrect, id) {
+                // Reset siblings
+                const parent = el.parentElement;
+                parent.querySelectorAll('.quiz-option').forEach(opt => {
+                    opt.classList.remove('correct', 'incorrect');
+                    opt.style.pointerEvents = 'none';
+                });
+                
+                el.classList.add(isCorrect ? 'correct' : 'incorrect');
+                const feedback = document.getElementById(`feedback_${id}`);
+                feedback.style.display = 'block';
+                feedback.style.color = isCorrect ? 'var(--success)' : 'var(--accent)';
+                feedback.innerHTML = isCorrect ? "🎉 ¡Excelente! Respuesta correcta." : "❌ Incorrecto. Piénsalo de nuevo.";
+                
+                if(!isCorrect) {
+                     // Highlight correct one
+                     const opts = parent.querySelectorAll('.quiz-option');
+                     // Simple logic assuming hardcoded correct ones in HTML onclicks, 
+                     // in a real app check data attributes.
+                }
+            },
+            reset() {
+                document.querySelectorAll('.quiz-option').forEach(opt => {
+                    opt.classList.remove('correct', 'incorrect');
+                    opt.style.pointerEvents = 'auto';
+                });
+                document.querySelectorAll('[id^="feedback_"]').forEach(f => f.style.display='none');
+            }
+        };
+
+        window.toggleSolution = function(id) {
+            const el = document.getElementById(id);
+            el.style.display = el.style.display === 'block' ? 'none' : 'block';
+        };
+        window.quiz = Quiz;
+
+        // Init
+        window.addEventListener('load', () => {
+            GasSim.start();
+            ChartsModule.init();
+            
+            // Buttons
+            document.getElementById('resetSimBtn').addEventListener('click', () => GasSim.reset());
+            document.getElementById('pauseSimBtn').addEventListener('click', () => GasSim.pause());
+
+            // Theme
+            const toggle = document.getElementById('themeToggle');
+            const icon = document.getElementById('themeIcon');
+            toggle.addEventListener('click', () => {
+                document.body.classList.toggle('dark-mode');
+                icon.textContent = document.body.classList.contains('dark-mode') ? '☀️' : '🌙';
+            });
+        });
+
+    </script>
+
+  <script defer src="/assets/site-shell.js"></script>
+</body>
+</html>

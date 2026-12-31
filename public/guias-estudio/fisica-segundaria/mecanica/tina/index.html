@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EcuaHéroe 🦸 Aprende Ecuaciones</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0f0e1a;
+    --surface: #1c1b2e;
+    --card: #252440;
+    --accent1: #ff6b6b;
+    --accent2: #ffd93d;
+    --accent3: #6bcb77;
+    --accent4: #4d96ff;
+    --accent5: #c77dff;
+    --text: #f0eeff;
+    --muted: #8b85c1;
+    --border: rgba(255,255,255,0.08);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Nunito', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Stars background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(1px 1px at 10% 20%, rgba(255,255,255,0.6) 0%, transparent 100%),
+      radial-gradient(1px 1px at 30% 80%, rgba(255,255,255,0.4) 0%, transparent 100%),
+      radial-gradient(1px 1px at 60% 15%, rgba(255,255,255,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 80% 50%, rgba(255,255,255,0.3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 50% 60%, rgba(255,255,255,0.4) 0%, transparent 100%),
+      radial-gradient(1px 1px at 90% 90%, rgba(255,255,255,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 20% 50%, rgba(255,255,255,0.3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 70% 30%, rgba(255,255,255,0.6) 0%, transparent 100%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* HEADER */
+  header {
+    text-align: center;
+    padding: 50px 20px 30px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .logo {
+    font-family: 'Fredoka One', cursive;
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    background: linear-gradient(135deg, var(--accent2) 0%, var(--accent1) 50%, var(--accent5) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: 2px;
+    animation: titlePop 0.8s cubic-bezier(.36,.07,.19,.97) both;
+  }
+
+  @keyframes titlePop {
+    0% { transform: scale(0.5) rotate(-5deg); opacity: 0; }
+    70% { transform: scale(1.05) rotate(1deg); }
+    100% { transform: scale(1) rotate(0deg); opacity: 1; }
+  }
+
+  .subtitle {
+    color: var(--muted);
+    font-size: 1.1rem;
+    margin-top: 8px;
+    font-weight: 600;
+  }
+
+  .stars-row {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 12px;
+    font-size: 1.4rem;
+    animation: float 3s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+
+  /* TABS */
+  .tabs-wrapper {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 20px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .tab-btn {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1rem;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    background: var(--card);
+    color: var(--muted);
+    border: 2px solid transparent;
+    letter-spacing: 0.5px;
+  }
+
+  .tab-btn:hover { transform: translateY(-2px); color: var(--text); }
+
+  .tab-btn.active {
+    color: #fff;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+  }
+
+  .tab-btn[data-tab="lineal"].active { background: var(--accent4); border-color: #90c0ff; }
+  .tab-btn[data-tab="cuadratica"].active { background: var(--accent1); border-color: #ffaaaa; }
+  .tab-btn[data-tab="sistemas"].active { background: var(--accent3); border-color: #a0e8a8; color: #0a2a0d; }
+  .tab-btn[data-tab="exponencial"].active { background: var(--accent5); border-color: #e0aaff; }
+  .tab-btn[data-tab="practica"].active { background: var(--accent2); border-color: #ffe888; color: #2a1a00; }
+
+  /* MAIN CONTENT */
+  .content-area {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 20px 60px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .tab-panel { display: none; animation: fadeSlide 0.4s ease both; }
+  .tab-panel.active { display: block; }
+
+  @keyframes fadeSlide {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* CARDS */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 28px;
+    margin-bottom: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+  }
+
+  .card.blue::before { background: linear-gradient(90deg, var(--accent4), #90c0ff); }
+  .card.red::before { background: linear-gradient(90deg, var(--accent1), #ffaaaa); }
+  .card.green::before { background: linear-gradient(90deg, var(--accent3), #a0e8a8); }
+  .card.purple::before { background: linear-gradient(90deg, var(--accent5), #e0aaff); }
+  .card.yellow::before { background: linear-gradient(90deg, var(--accent2), #ffe888); }
+
+  .card-title {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.4rem;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .card-title .icon {
+    font-size: 1.6rem;
+    animation: wiggle 2s ease-in-out infinite;
+  }
+
+  @keyframes wiggle {
+    0%, 100% { transform: rotate(0); }
+    25% { transform: rotate(-8deg); }
+    75% { transform: rotate(8deg); }
+  }
+
+  p { color: #c5c0e8; line-height: 1.7; margin-bottom: 10px; }
+
+  /* FORMULA BOX */
+  .formula-box {
+    background: rgba(0,0,0,0.35);
+    border-radius: 14px;
+    padding: 18px 22px;
+    margin: 16px 0;
+    text-align: center;
+    font-size: 1.5rem;
+    font-family: 'Fredoka One', cursive;
+    letter-spacing: 1px;
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .formula-box.blue { color: #90c0ff; }
+  .formula-box.red { color: #ffaaaa; }
+  .formula-box.green { color: #a0e8a8; }
+  .formula-box.purple { color: #e0aaff; }
+  .formula-box.yellow { color: var(--accent2); }
+
+  /* STEPS */
+  .steps { display: flex; flex-direction: column; gap: 10px; margin: 14px 0; }
+
+  .step {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 12px 16px;
+    background: rgba(0,0,0,0.25);
+    border-radius: 12px;
+    animation: stepIn 0.4s ease both;
+  }
+
+  @keyframes stepIn {
+    from { opacity: 0; transform: translateX(-14px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  .step-num {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.1rem;
+    min-width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .step-num.blue { background: var(--accent4); color: #fff; }
+  .step-num.red { background: var(--accent1); color: #fff; }
+  .step-num.green { background: var(--accent3); color: #0a2a0d; }
+  .step-num.purple { background: var(--accent5); color: #fff; }
+  .step-num.yellow { background: var(--accent2); color: #2a1a00; }
+
+  .step-text { color: #d0cbf0; font-size: 0.97rem; line-height: 1.6; }
+  .step-text strong { color: #fff; }
+
+  /* INTERACTIVE SOLVER */
+  .solver {
+    background: rgba(0,0,0,0.3);
+    border-radius: 16px;
+    padding: 22px;
+    margin-top: 16px;
+  }
+
+  .solver-title {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.1rem;
+    margin-bottom: 14px;
+    color: var(--accent2);
+    display: flex; align-items: center; gap: 8px;
+  }
+
+  .input-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-bottom: 14px;
+  }
+
+  .eq-input {
+    background: rgba(255,255,255,0.07);
+    border: 2px solid rgba(255,255,255,0.12);
+    border-radius: 10px;
+    padding: 10px 14px;
+    color: var(--text);
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.1rem;
+    width: 80px;
+    text-align: center;
+    transition: border-color 0.2s;
+    outline: none;
+  }
+
+  .eq-input:focus { border-color: var(--accent4); }
+
+  .eq-label {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.2rem;
+    color: var(--muted);
+  }
+
+  .solve-btn {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1rem;
+    padding: 11px 24px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 0.5px;
+  }
+
+  .solve-btn:hover { transform: scale(1.05); }
+  .solve-btn:active { transform: scale(0.97); }
+
+  .solve-btn.blue { background: var(--accent4); color: #fff; }
+  .solve-btn.red { background: var(--accent1); color: #fff; }
+  .solve-btn.green { background: var(--accent3); color: #0a2a0d; }
+  .solve-btn.purple { background: var(--accent5); color: #fff; }
+
+  .result-box {
+    background: rgba(255,255,255,0.04);
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin-top: 10px;
+    min-height: 50px;
+    display: none;
+    animation: popIn 0.3s cubic-bezier(.36,.07,.19,.97) both;
+  }
+
+  @keyframes popIn {
+    0% { transform: scale(0.9); opacity: 0; }
+    70% { transform: scale(1.02); }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  .result-box.show { display: block; }
+
+  .result-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 6px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    font-size: 0.95rem;
+    color: #c5c0e8;
+  }
+
+  .result-step:last-child { border-bottom: none; }
+  .result-step .emoji { font-size: 1rem; flex-shrink: 0; margin-top: 2px; }
+  .result-final {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.3rem;
+    text-align: center;
+    margin-top: 12px;
+    padding: 10px;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.05);
+  }
+
+  /* TIP BOX */
+  .tip {
+    background: linear-gradient(135deg, rgba(255,217,61,0.12), rgba(255,217,61,0.04));
+    border: 1px solid rgba(255,217,61,0.25);
+    border-radius: 14px;
+    padding: 14px 18px;
+    margin-top: 16px;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+
+  .tip .tip-icon { font-size: 1.4rem; flex-shrink: 0; }
+  .tip .tip-text { color: #e8d870; font-size: 0.93rem; line-height: 1.6; }
+  .tip .tip-text strong { color: #ffd93d; }
+
+  /* QUIZ SECTION */
+  .quiz-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 28px;
+    margin-bottom: 20px;
+  }
+
+  .quiz-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .quiz-title {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.4rem;
+  }
+
+  .score-badge {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1rem;
+    padding: 8px 18px;
+    background: rgba(255,217,61,0.15);
+    border: 2px solid var(--accent2);
+    border-radius: 50px;
+    color: var(--accent2);
+  }
+
+  .quiz-equation {
+    font-family: 'Fredoka One', cursive;
+    font-size: 2rem;
+    text-align: center;
+    padding: 20px;
+    background: rgba(0,0,0,0.3);
+    border-radius: 16px;
+    margin-bottom: 20px;
+    color: #fff;
+    min-height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .options-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .option-btn {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.2rem;
+    padding: 16px;
+    border: 2px solid rgba(255,255,255,0.12);
+    border-radius: 14px;
+    background: rgba(255,255,255,0.04);
+    color: var(--text);
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+  }
+
+  .option-btn:hover:not(:disabled) {
+    border-color: var(--accent4);
+    background: rgba(77,150,255,0.12);
+    transform: translateY(-2px);
+  }
+
+  .option-btn.correct {
+    background: rgba(107,203,119,0.25);
+    border-color: var(--accent3);
+    color: #a0e8a8;
+  }
+
+  .option-btn.wrong {
+    background: rgba(255,107,107,0.2);
+    border-color: var(--accent1);
+    color: #ffaaaa;
+  }
+
+  .feedback-msg {
+    text-align: center;
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.3rem;
+    min-height: 40px;
+    margin: 8px 0;
+    transition: all 0.3s;
+  }
+
+  .feedback-msg.good { color: var(--accent3); }
+  .feedback-msg.bad { color: var(--accent1); }
+
+  .next-btn {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.1rem;
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient(135deg, var(--accent4), var(--accent5));
+    color: #fff;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: none;
+  }
+
+  .next-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(77,150,255,0.3); }
+  .next-btn.show { display: block; animation: popIn 0.3s ease both; }
+
+  .progress-bar {
+    height: 8px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 99px;
+    margin-bottom: 20px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent4), var(--accent5));
+    border-radius: 99px;
+    transition: width 0.5s ease;
+  }
+
+  /* EXAMPLE CHIPS */
+  .examples-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 12px 0;
+  }
+
+  .chip {
+    font-family: 'Fredoka One', cursive;
+    font-size: 0.9rem;
+    padding: 6px 14px;
+    border-radius: 50px;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .chip:hover { color: #fff; background: rgba(255,255,255,0.12); transform: scale(1.04); }
+
+  /* SISTEMA INPUTS */
+  .sistema-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+
+  .sistema-eq {
+    background: rgba(0,0,0,0.25);
+    border-radius: 12px;
+    padding: 14px;
+  }
+
+  .sistema-eq-label {
+    font-family: 'Fredoka One', cursive;
+    font-size: 0.85rem;
+    color: var(--accent3);
+    margin-bottom: 8px;
+    display: block;
+  }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    .options-grid { grid-template-columns: 1fr; }
+    .sistema-grid { grid-template-columns: 1fr; }
+    .input-row { justify-content: center; }
+    .formula-box { font-size: 1.1rem; }
+  }
+
+  /* Confetti */
+  .confetti-container {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 999;
+    overflow: hidden;
+  }
+
+  .confetti-piece {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    top: -10px;
+    animation: confettiFall linear both;
+    border-radius: 2px;
+  }
+
+  @keyframes confettiFall {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+  }
+</style>
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/assets/site-shell.css">
+  <meta name="site-route" content="/guias-estudio/fisica-segundaria/mecanica/tina">
+  <meta name="site-category" content="Física">
+  <meta name="site-label" content="Tina">
+</head>
+<body>
+
+<div class="confetti-container" id="confetti"></div>
+
+<header>
+  <div class="logo">🧮 EcuaHéroe</div>
+  <p class="subtitle">¡Domina las ecuaciones y conviértete en un genio matemático!</p>
+  <div class="stars-row">⭐ 🚀 ✨ 🔥 💡</div>
+</header>
+
+<!-- TABS -->
+<div class="tabs-wrapper">
+  <button class="tab-btn active" data-tab="lineal">📏 Lineales</button>
+  <button class="tab-btn" data-tab="cuadratica">🎯 Cuadráticas</button>
+  <button class="tab-btn" data-tab="sistemas">🔗 Sistemas</button>
+  <button class="tab-btn" data-tab="exponencial">🚀 Exponenciales</button>
+  <button class="tab-btn" data-tab="practica">🏆 ¡Practica!</button>
+</div>
+
+<div class="content-area">
+
+  <!-- ===== LINEAL ===== -->
+  <div class="tab-panel active" id="lineal">
+
+    <div class="card blue">
+      <div class="card-title"><span class="icon">📏</span> ¿Qué es una ecuación lineal?</div>
+      <p>Una ecuación lineal tiene la forma <strong>ax + b = c</strong>. La variable <strong>x</strong> aparece sola, sin exponentes raros. ¡Es la más amigable de todas! 🤝</p>
+      <div class="formula-box blue">ax + b = c</div>
+      <div class="examples-row">
+        <span class="chip">2x + 3 = 7</span>
+        <span class="chip">5x - 10 = 0</span>
+        <span class="chip">x/3 + 1 = 4</span>
+        <span class="chip">-3x + 6 = 12</span>
+      </div>
+    </div>
+
+    <div class="card blue">
+      <div class="card-title"><span class="icon">📋</span> Pasos para resolverla</div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num blue">1</div>
+          <div class="step-text"><strong>Elimina los números del lado de x.</strong> Mueve el número independiente al otro lado cambiándole el signo.</div>
+        </div>
+        <div class="step">
+          <div class="step-num blue">2</div>
+          <div class="step-text"><strong>Despeja x.</strong> Divide ambos lados entre el coeficiente de x.</div>
+        </div>
+        <div class="step">
+          <div class="step-num blue">3</div>
+          <div class="step-text"><strong>¡Verifica!</strong> Sustituye el valor en la ecuación original y comprueba que funcione.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card blue">
+      <div class="card-title"><span class="icon">🧪</span> Resuelve tú mismo</div>
+      <div class="solver">
+        <div class="solver-title">⚡ Ingresa los coeficientes de: <span style="color:#90c0ff">ax + b = c</span></div>
+        <div class="input-row">
+          <input class="eq-input" id="la" type="number" placeholder="a" value="2">
+          <span class="eq-label">x + </span>
+          <input class="eq-input" id="lb" type="number" placeholder="b" value="3">
+          <span class="eq-label">=</span>
+          <input class="eq-input" id="lc" type="number" placeholder="c" value="7">
+          <button class="solve-btn blue" onclick="solveLineal()">¡Resolver! 🚀</button>
+        </div>
+        <div class="result-box" id="linealResult"></div>
+      </div>
+      <div class="tip">
+        <span class="tip-icon">💡</span>
+        <div class="tip-text"><strong>Truco mental:</strong> Imagina que la ecuación es una balanza. Lo que hagas de un lado, ¡debes hacerlo del otro para mantener el equilibrio! ⚖️</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ===== CUADRÁTICA ===== -->
+  <div class="tab-panel" id="cuadratica">
+
+    <div class="card red">
+      <div class="card-title"><span class="icon">🎯</span> ¿Qué es una ecuación cuadrática?</div>
+      <p>Tiene la forma <strong>ax² + bx + c = 0</strong>. El truco está en la letra al cuadrado — por eso puede tener <strong>dos soluciones</strong>. ¡Doble diversión! 🎉</p>
+      <div class="formula-box red">ax² + bx + c = 0</div>
+    </div>
+
+    <div class="card red">
+      <div class="card-title"><span class="icon">🔑</span> La Fórmula General (¡tu superpoder!)</div>
+      <div class="formula-box red">x = (-b ± √(b² - 4ac)) / 2a</div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num red">1</div>
+          <div class="step-text"><strong>Identifica a, b y c.</strong> Asegúrate que la ecuación esté en forma estándar = 0.</div>
+        </div>
+        <div class="step">
+          <div class="step-num red">2</div>
+          <div class="step-text"><strong>Calcula el discriminante: Δ = b² - 4ac.</strong> Si Δ > 0 hay dos soluciones, si Δ = 0 hay una, si Δ &lt; 0 no hay soluciones reales.</div>
+        </div>
+        <div class="step">
+          <div class="step-num red">3</div>
+          <div class="step-text"><strong>Aplica la fórmula.</strong> Usa + y - para obtener las dos soluciones x₁ y x₂.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card red">
+      <div class="card-title"><span class="icon">🧪</span> Calculadora cuadrática</div>
+      <div class="solver">
+        <div class="solver-title">⚡ Ingresa: <span style="color:#ffaaaa">ax² + bx + c = 0</span></div>
+        <div class="input-row">
+          <input class="eq-input" id="qa" type="number" placeholder="a" value="1">
+          <span class="eq-label">x² +</span>
+          <input class="eq-input" id="qb" type="number" placeholder="b" value="-5">
+          <span class="eq-label">x +</span>
+          <input class="eq-input" id="qc" type="number" placeholder="c" value="6">
+          <span class="eq-label">= 0</span>
+          <button class="solve-btn red" onclick="solveCuadratica()">¡Resolver! 🎯</button>
+        </div>
+        <div class="result-box" id="cuadResult"></div>
+      </div>
+      <div class="tip">
+        <span class="tip-icon">🔥</span>
+        <div class="tip-text"><strong>¿Memorias la fórmula?</strong> Cántala: <em>"menos b, más menos raíz, de b cuadrado menos cuatro ac, todo entre dos a"</em>. ¡Funciona! 🎵</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ===== SISTEMAS ===== -->
+  <div class="tab-panel" id="sistemas">
+
+    <div class="card green">
+      <div class="card-title"><span class="icon">🔗</span> Sistemas de ecuaciones</div>
+      <p>¡Dos ecuaciones, dos incógnitas! Un sistema busca encontrar los valores de <strong>x</strong> y <strong>y</strong> que satisfagan ambas ecuaciones al mismo tiempo. 🕵️</p>
+      <div class="formula-box green">a₁x + b₁y = c₁ <br/> a₂x + b₂y = c₂</div>
+    </div>
+
+    <div class="card green">
+      <div class="card-title"><span class="icon">📋</span> Método de sustitución</div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num green">1</div>
+          <div class="step-text"><strong>Despeja una variable</strong> (la más fácil) de una de las ecuaciones. Ejemplo: x = (c₁ - b₁y) / a₁</div>
+        </div>
+        <div class="step">
+          <div class="step-num green">2</div>
+          <div class="step-text"><strong>Sustituye</strong> esa expresión en la otra ecuación. Ahora solo tienes una variable.</div>
+        </div>
+        <div class="step">
+          <div class="step-num green">3</div>
+          <div class="step-text"><strong>Resuelve</strong> la ecuación resultante. Obtienes el valor de y.</div>
+        </div>
+        <div class="step">
+          <div class="step-num green">4</div>
+          <div class="step-text"><strong>Sustituye</strong> el valor de y para encontrar x. ¡Y listo!</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card green">
+      <div class="card-title"><span class="icon">🧪</span> Resuelve un sistema 2×2</div>
+      <div class="solver">
+        <div class="solver-title">⚡ Sistema: <span style="color:#a0e8a8">a₁x + b₁y = c₁ &nbsp;|&nbsp; a₂x + b₂y = c₂</span></div>
+        <div class="sistema-grid">
+          <div class="sistema-eq">
+            <span class="sistema-eq-label">Ecuación 1:</span>
+            <div class="input-row" style="margin-bottom:0; justify-content:center; flex-wrap:wrap; gap:6px;">
+              <input class="eq-input" id="s_a1" type="number" placeholder="a₁" value="2" style="width:60px">
+              <span class="eq-label" style="font-size:1rem">x +</span>
+              <input class="eq-input" id="s_b1" type="number" placeholder="b₁" value="3" style="width:60px">
+              <span class="eq-label" style="font-size:1rem">y =</span>
+              <input class="eq-input" id="s_c1" type="number" placeholder="c₁" value="8" style="width:60px">
+            </div>
+          </div>
+          <div class="sistema-eq">
+            <span class="sistema-eq-label">Ecuación 2:</span>
+            <div class="input-row" style="margin-bottom:0; justify-content:center; flex-wrap:wrap; gap:6px;">
+              <input class="eq-input" id="s_a2" type="number" placeholder="a₂" value="1" style="width:60px">
+              <span class="eq-label" style="font-size:1rem">x +</span>
+              <input class="eq-input" id="s_b2" type="number" placeholder="b₂" value="-1" style="width:60px">
+              <span class="eq-label" style="font-size:1rem">y =</span>
+              <input class="eq-input" id="s_c2" type="number" placeholder="c₂" value="1" style="width:60px">
+            </div>
+          </div>
+        </div>
+        <div style="text-align:center">
+          <button class="solve-btn green" onclick="solveSistema()">¡Resolver! 🔗</button>
+        </div>
+        <div class="result-box" id="sistemaResult"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ===== EXPONENCIAL ===== -->
+  <div class="tab-panel" id="exponencial">
+
+    <div class="card purple">
+      <div class="card-title"><span class="icon">🚀</span> Ecuaciones exponenciales</div>
+      <p>Aquí la variable está en el <strong>exponente</strong>. Son del tipo <strong>aˣ = b</strong>. ¡La clave mágica es usar logaritmos! 🔮</p>
+      <div class="formula-box purple">aˣ = b &nbsp;→&nbsp; x = log(b) / log(a)</div>
+    </div>
+
+    <div class="card purple">
+      <div class="card-title"><span class="icon">📋</span> Estrategia de ataque</div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num purple">1</div>
+          <div class="step-text"><strong>Aplica logaritmo</strong> a ambos lados de la ecuación. Da igual si usas log₁₀ o ln, ¡el resultado será el mismo!</div>
+        </div>
+        <div class="step">
+          <div class="step-num purple">2</div>
+          <div class="step-text"><strong>Usa la propiedad:</strong> log(aˣ) = x · log(a). El exponente "baja" como multiplicación. 🎩✨</div>
+        </div>
+        <div class="step">
+          <div class="step-num purple">3</div>
+          <div class="step-text"><strong>Despeja x:</strong> x = log(b) / log(a). ¡Ya está! Usa la calculadora para el valor numérico.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card purple">
+      <div class="card-title"><span class="icon">🧪</span> Resuelve aˣ = b</div>
+      <div class="solver">
+        <div class="solver-title">⚡ Ingresa: <span style="color:#e0aaff">aˣ = b</span></div>
+        <div class="input-row">
+          <input class="eq-input" id="ea" type="number" placeholder="a" value="2" min="0.01">
+          <span class="eq-label">ˣ =</span>
+          <input class="eq-input" id="eb" type="number" placeholder="b" value="32" min="0.01">
+          <button class="solve-btn purple" onclick="solveExponencial()">¡Resolver! 🔮</button>
+        </div>
+        <div class="result-box" id="exponResult"></div>
+      </div>
+      <div class="tip">
+        <span class="tip-icon">💡</span>
+        <div class="tip-text"><strong>¿Sabías?</strong> Si la base es <em>e</em>, usas <strong>ln</strong> directamente. <em>eˣ = b → x = ln(b)</em>. El logaritmo natural es tu mejor amigo. 🌿</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ===== PRÁCTICA ===== -->
+  <div class="tab-panel" id="practica">
+
+    <div class="quiz-card">
+      <div class="quiz-header">
+        <div class="quiz-title">🏆 ¡Pon a prueba tus poderes!</div>
+        <div class="score-badge" id="scoreBadge">⭐ 0 / 0</div>
+      </div>
+
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill" style="width:0%"></div>
+      </div>
+
+      <div class="quiz-equation" id="quizEq">Cargando pregunta... 🎲</div>
+
+      <div class="options-grid" id="optionsGrid">
+        <button class="option-btn" id="opt0"></button>
+        <button class="option-btn" id="opt1"></button>
+        <button class="option-btn" id="opt2"></button>
+        <button class="option-btn" id="opt3"></button>
+      </div>
+
+      <div class="feedback-msg" id="feedbackMsg"></div>
+
+      <button class="next-btn" id="nextBtn" onclick="nextQuestion()">Siguiente pregunta →</button>
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+// ==================== TABS ====================
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(btn.dataset.tab).classList.add('active');
+    if (btn.dataset.tab === 'practica') loadQuestion();
+  });
+});
+
+// ==================== SOLVERS ====================
+
+function fmt(n) {
+  const r = Math.round(n * 10000) / 10000;
+  return Number.isInteger(r) ? r.toString() : r.toFixed(4).replace(/\.?0+$/, '');
+}
+
+function showResult(id, html) {
+  const el = document.getElementById(id);
+  el.innerHTML = html;
+  el.classList.add('show');
+}
+
+// --- LINEAL ---
+function solveLineal() {
+  const a = parseFloat(document.getElementById('la').value);
+  const b = parseFloat(document.getElementById('lb').value);
+  const c = parseFloat(document.getElementById('lc').value);
+  if (isNaN(a) || isNaN(b) || isNaN(c) || a === 0) {
+    showResult('linealResult', '<div class="result-step"><span class="emoji">⚠️</span><span>¡El coeficiente "a" no puede ser 0!</span></div>');
+    return;
+  }
+  const x = (c - b) / a;
+  const eqStr = `${a}x ${b >= 0 ? '+' : '-'} ${Math.abs(b)} = ${c}`;
+  showResult('linealResult', `
+    <div class="result-step"><span class="emoji">📝</span><span>Ecuación: <strong>${eqStr}</strong></span></div>
+    <div class="result-step"><span class="emoji">1️⃣</span><span>Pasamos ${b} al otro lado: ${a}x = ${c} ${b >= 0 ? '-' : '+'} ${Math.abs(b)} = <strong>${c - b}</strong></span></div>
+    <div class="result-step"><span class="emoji">2️⃣</span><span>Dividimos entre ${a}: x = ${c - b} ÷ ${a}</span></div>
+    <div class="result-step"><span class="emoji">✅</span><span>Verificación: ${a}·(${fmt(x)}) + ${b} = ${fmt(a * x + b)} ✓</span></div>
+    <div class="result-final" style="color:#90c0ff">x = ${fmt(x)} 🎉</div>
+  `);
+}
+
+// --- CUADRÁTICA ---
+function solveCuadratica() {
+  const a = parseFloat(document.getElementById('qa').value);
+  const b = parseFloat(document.getElementById('qb').value);
+  const c = parseFloat(document.getElementById('qc').value);
+  if (isNaN(a) || isNaN(b) || isNaN(c) || a === 0) {
+    showResult('cuadResult', '<div class="result-step"><span class="emoji">⚠️</span><span>¡El coeficiente "a" no puede ser 0!</span></div>');
+    return;
+  }
+  const delta = b * b - 4 * a * c;
+  let content = `
+    <div class="result-step"><span class="emoji">📝</span><span>Ecuación: <strong>${a}x² ${b >= 0 ? '+' : ''}${b}x ${c >= 0 ? '+' : ''}${c} = 0</strong></span></div>
+    <div class="result-step"><span class="emoji">🔍</span><span>a = ${a}, b = ${b}, c = ${c}</span></div>
+    <div class="result-step"><span class="emoji">⚡</span><span>Discriminante: Δ = ${b}² - 4·(${a})·(${c}) = ${b*b} - ${4*a*c} = <strong>${fmt(delta)}</strong></span></div>
+  `;
+  if (delta > 0) {
+    const x1 = (-b + Math.sqrt(delta)) / (2 * a);
+    const x2 = (-b - Math.sqrt(delta)) / (2 * a);
+    content += `
+      <div class="result-step"><span class="emoji">✅</span><span>Δ > 0 → ¡Dos soluciones reales!</span></div>
+      <div class="result-final" style="color:#ffaaaa">x₁ = ${fmt(x1)} &nbsp;|&nbsp; x₂ = ${fmt(x2)} 🎉</div>
+    `;
+  } else if (delta === 0) {
+    const x = -b / (2 * a);
+    content += `
+      <div class="result-step"><span class="emoji">⚠️</span><span>Δ = 0 → ¡Una sola solución (doble)!</span></div>
+      <div class="result-final" style="color:#ffaaaa">x = ${fmt(x)} 🎯</div>
+    `;
+  } else {
+    content += `<div class="result-step"><span class="emoji">😮</span><span>Δ < 0 → ¡No hay soluciones reales! (Las soluciones son complejas)</span></div>`;
+  }
+  showResult('cuadResult', content);
+}
+
+// --- SISTEMA ---
+function solveSistema() {
+  const a1 = parseFloat(document.getElementById('s_a1').value);
+  const b1 = parseFloat(document.getElementById('s_b1').value);
+  const c1 = parseFloat(document.getElementById('s_c1').value);
+  const a2 = parseFloat(document.getElementById('s_a2').value);
+  const b2 = parseFloat(document.getElementById('s_b2').value);
+  const c2 = parseFloat(document.getElementById('s_c2').value);
+  const det = a1 * b2 - a2 * b1;
+  if (det === 0) {
+    showResult('sistemaResult', '<div class="result-step"><span class="emoji">😮</span><span>El sistema no tiene solución única (determinante = 0). Las ecuaciones son paralelas o iguales.</span></div>');
+    return;
+  }
+  const x = (c1 * b2 - c2 * b1) / det;
+  const y = (a1 * c2 - a2 * c1) / det;
+  showResult('sistemaResult', `
+    <div class="result-step"><span class="emoji">📐</span><span>Usando la Regla de Cramer con D = ${fmt(det)}</span></div>
+    <div class="result-step"><span class="emoji">1️⃣</span><span>Dx = (${c1}·${b2} - ${c2}·${b1}) = ${fmt(c1*b2 - c2*b1)} → x = ${fmt(c1*b2 - c2*b1)}/${fmt(det)}</span></div>
+    <div class="result-step"><span class="emoji">2️⃣</span><span>Dy = (${a1}·${c2} - ${a2}·${c1}) = ${fmt(a1*c2 - a2*c1)} → y = ${fmt(a1*c2 - a2*c1)}/${fmt(det)}</span></div>
+    <div class="result-step"><span class="emoji">✅</span><span>Verificación ec.1: ${a1}·${fmt(x)} + ${b1}·${fmt(y)} = ${fmt(a1*x + b1*y)} ≈ ${c1} ✓</span></div>
+    <div class="result-final" style="color:#a0e8a8">x = ${fmt(x)}, &nbsp; y = ${fmt(y)} 🎉</div>
+  `);
+}
+
+// --- EXPONENCIAL ---
+function solveExponencial() {
+  const a = parseFloat(document.getElementById('ea').value);
+  const b = parseFloat(document.getElementById('eb').value);
+  if (isNaN(a) || isNaN(b) || a <= 0 || a === 1 || b <= 0) {
+    showResult('exponResult', '<div class="result-step"><span class="emoji">⚠️</span><span>La base debe ser positiva y distinta de 1. El resultado debe ser positivo.</span></div>');
+    return;
+  }
+  const x = Math.log(b) / Math.log(a);
+  showResult('exponResult', `
+    <div class="result-step"><span class="emoji">📝</span><span>Ecuación: <strong>${a}ˣ = ${b}</strong></span></div>
+    <div class="result-step"><span class="emoji">1️⃣</span><span>Aplicamos log a ambos lados: log(${a}ˣ) = log(${b})</span></div>
+    <div class="result-step"><span class="emoji">2️⃣</span><span>La propiedad logarítmica: x · log(${a}) = log(${b})</span></div>
+    <div class="result-step"><span class="emoji">3️⃣</span><span>x = log(${b}) / log(${a}) = ${fmt(Math.log10(b))} / ${fmt(Math.log10(a))}</span></div>
+    <div class="result-step"><span class="emoji">✅</span><span>Verificación: ${a}^${fmt(x)} ≈ ${fmt(Math.pow(a, x))} ≈ ${b} ✓</span></div>
+    <div class="result-final" style="color:#e0aaff">x = ${fmt(x)} 🚀</div>
+  `);
+}
+
+// ==================== QUIZ ====================
+const questions = [
+  { eq: '3x + 6 = 15', type: 'lineal', ans: 3, opts: [3, -3, 5, 7], explain: '3x = 15 - 6 = 9 → x = 9/3 = 3' },
+  { eq: '2x - 8 = 0', type: 'lineal', ans: 4, opts: [4, -4, 8, 2], explain: '2x = 8 → x = 8/2 = 4' },
+  { eq: 'x² - 5x + 6 = 0', type: 'cuad', ans: '2 y 3', opts: ['2 y 3', '1 y 6', '-2 y -3', '2 y -3'], explain: 'Factorizamos: (x-2)(x-3) = 0 → x=2 o x=3' },
+  { eq: 'x² - 9 = 0', type: 'cuad', ans: '3 y -3', opts: ['3 y -3', '9 y -9', '3', '-3'], explain: 'x² = 9 → x = ±√9 = ±3' },
+  { eq: '5x + 2 = 17', type: 'lineal', ans: 3, opts: [3, 4, 2, -3], explain: '5x = 17 - 2 = 15 → x = 15/5 = 3' },
+  { eq: '-4x + 12 = 4', type: 'lineal', ans: 2, opts: [2, -2, 4, 8], explain: '-4x = 4 - 12 = -8 → x = -8/-4 = 2' },
+  { eq: '2ˣ = 8', type: 'exp', ans: 3, opts: [3, 4, 2, 8], explain: '2³ = 8 → x = 3' },
+  { eq: '10ˣ = 1000', type: 'exp', ans: 3, opts: [3, 100, 4, 10], explain: '10³ = 1000 → x = 3' },
+  { eq: 'x/4 - 1 = 3', type: 'lineal', ans: 16, opts: [16, 8, 12, 4], explain: 'x/4 = 4 → x = 4 × 4 = 16' },
+  { eq: 'x² + 4x + 4 = 0', type: 'cuad', ans: -2, opts: [-2, 2, '-2 y 2', '-4'], explain: '(x+2)² = 0 → x = -2 (doble)' },
+];
+
+let current = 0, score = 0, answered = false;
+const shuffled = [...questions].sort(() => Math.random() - 0.5);
+
+function loadQuestion() {
+  answered = false;
+  const q = shuffled[current % shuffled.length];
+  document.getElementById('quizEq').textContent = q.eq;
+  document.getElementById('feedbackMsg').textContent = '';
+  document.getElementById('feedbackMsg').className = 'feedback-msg';
+  document.getElementById('nextBtn').classList.remove('show');
+
+  const opts = [...q.opts].sort(() => Math.random() - 0.5);
+  opts.forEach((o, i) => {
+    const btn = document.getElementById(`opt${i}`);
+    btn.textContent = o.toString();
+    btn.className = 'option-btn';
+    btn.disabled = false;
+    btn.onclick = () => checkAnswer(o, q);
+  });
+  updateScore();
+}
+
+function checkAnswer(selected, q) {
+  if (answered) return;
+  answered = true;
+
+  const correct = selected.toString() === q.ans.toString();
+  if (correct) {
+    score++;
+    document.getElementById('feedbackMsg').textContent = ['¡Correcto! 🎉', '¡Brillante! ⭐', '¡Eso es! 🔥', '¡Increíble! 🚀'][Math.floor(Math.random()*4)];
+    document.getElementById('feedbackMsg').className = 'feedback-msg good';
+    launchConfetti();
+  } else {
+    document.getElementById('feedbackMsg').textContent = `Casi... 😅 ${q.explain}`;
+    document.getElementById('feedbackMsg').className = 'feedback-msg bad';
+  }
+
+  document.querySelectorAll('.option-btn').forEach(btn => {
+    btn.disabled = true;
+    if (btn.textContent === q.ans.toString()) btn.classList.add('correct');
+    else if (btn.textContent === selected.toString() && !correct) btn.classList.add('wrong');
+  });
+
+  current++;
+  updateScore();
+  document.getElementById('nextBtn').classList.add('show');
+  const fill = Math.min((current / shuffled.length) * 100, 100);
+  document.getElementById('progressFill').style.width = fill + '%';
+}
+
+function nextQuestion() {
+  if (current >= shuffled.length) {
+    current = 0;
+    shuffled.sort(() => Math.random() - 0.5);
+    document.getElementById('progressFill').style.width = '0%';
+  }
+  loadQuestion();
+}
+
+function updateScore() {
+  document.getElementById('scoreBadge').textContent = `⭐ ${score} / ${current}`;
+}
+
+// ==================== CONFETTI ====================
+function launchConfetti() {
+  const container = document.getElementById('confetti');
+  const colors = ['#ff6b6b','#ffd93d','#6bcb77','#4d96ff','#c77dff','#fff'];
+  for (let i = 0; i < 30; i++) {
+    const piece = document.createElement('div');
+    piece.className = 'confetti-piece';
+    piece.style.cssText = `
+      left: ${Math.random() * 100}vw;
+      background: ${colors[Math.floor(Math.random() * colors.length)]};
+      width: ${6 + Math.random() * 8}px;
+      height: ${6 + Math.random() * 8}px;
+      border-radius: ${Math.random() > 0.5 ? '50%' : '2px'};
+      animation-duration: ${1.5 + Math.random() * 2}s;
+      animation-delay: ${Math.random() * 0.4}s;
+    `;
+    container.appendChild(piece);
+    piece.addEventListener('animationend', () => piece.remove());
+  }
+}
+
+// Init quiz when page loads
+loadQuestion();
+</script>
+
+  <script defer src="/assets/site-shell.js"></script>
+</body>
+</html>

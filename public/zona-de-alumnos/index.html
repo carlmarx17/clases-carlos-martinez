@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal de Estudiantes | Carlos Martínez</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- React & ReactDOM -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    
+    <!-- Babel for JSX -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <!-- Framer Motion -->
+    <script src="https://unpkg.com/framer-motion@10.16.4/dist/framer-motion.js"></script>
+
+    <!-- Google Fonts: Inter & Space Grotesk -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0f172a;
+            overflow-x: hidden;
+            color: #e2e8f0;
+        }
+        h1, h2, h3, h4 {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #475569;
+        }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .glass-input, .glass-select {
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+        .glass-input:focus, .glass-select:focus {
+            border-color: #818cf8;
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(129, 140, 248, 0.2);
+        }
+        
+        option {
+            background-color: #0f172a;
+            color: white;
+        }
+
+        .glass-card-hover:hover {
+            background: rgba(255, 255, 255, 0.07);
+            border-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px -10px rgba(0,0,0,0.5);
+        }
+    </style>
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/assets/site-shell.css">
+  <meta name="site-route" content="/zona-de-alumnos">
+  <meta name="site-category" content="Zona de Alumnos">
+  <meta name="site-label" content="Zona de Alumnos">
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState } = React;
+        const { motion, AnimatePresence } = window.Motion;
+
+        const PERSONAL_PHONE = "573103106954";
+        const INTERMEDIARY_PHONE = "573108006959";
+        const CALENDAR_LINK = "https://calendar.app.google/essjtMEk9eQXJAWG9"; 
+
+        const INTERMEDIARY_STUDENTS = ['tomas-concha', 'emilia-montenegro', 'martina-parra', 'alicia-arenas', 'emiliaa', 'martina-camelo', 'fernanda', 'salome-torres', 'catalina-torres', 'maria-camila', 'emilia-gil'];
+
+        const STUDENTS_LIST = [
+            { id: 1, name: "Alicia Arenas", slug: "alicia-arenas", color: "from-pink-500 to-rose-500", meetLink: "https://meet.google.com/rzo-ndsa-kgc", username: "alicia", password: "ali2025" },
+            { id: 2, name: "Tomas Concha", slug: "tomas-concha", color: "from-blue-500 to-cyan-500", meetLink: "https://meet.google.com/wsu-bxax-ybs", username: "tomas", password: "tom2025" },
+            { id: 3, name: "Emilia Montenegro", slug: "emilia-montenegro", color: "from-purple-500 to-indigo-500", meetLink: "https://meet.google.com/fxn-undj-ugx", username: "emilia", password: "emi2025" },
+            { id: 4, name: "Nanda", slug: "nanda", color: "from-amber-400 to-orange-500", meetLink: "https://meet.google.com/", username: "nanda", password: "nan2025" },
+            { id: 5, name: "Sabina Cerna", slug: "sabina-cerna", color: "from-emerald-400 to-teal-500", meetLink: "https://meet.google.com/", username: "sabina", password: "sab2025" },
+            { id: 6, name: "Martina Parra", slug: "martina-parra", color: "from-fuchsia-500 to-purple-600", meetLink: "https://meet.google.com/aqc-cpfw-ttc", username: "martina", password: "mar2025" },
+            { id: 7, name: "Martín Kleefeld", slug: "martin-kleefeld", color: "from-cyan-500 to-blue-600", meetLink: "http://meet.google.com/xox-izbu-kbw", username: "martin", password: "tin2025" },
+            { id: 8, name: "Samuel Ruiz", slug: "samuel-ruiz", color: "from-lime-500 to-green-600", meetLink: "https://meet.google.com/", username: "samuel", password: "sam2025" },
+            { id: 9, name: "Mariana Ortiz Morales", slug: "mariana-ortiz", color: "from-rose-400 to-red-500", meetLink: "https://meet.google.com/pgq-hxav-rkg", username: "mariana", password: "mari2025" },
+            { id: 10, name: "Emilia A.", slug: "emiliaa", color: "from-indigo-400 to-purple-500", meetLink: "https://meet.google.com/", username: "emiliaa", password: "emilia2026" },
+            { id: 11, name: "Antonella", slug: "antonella", color: "from-teal-400 to-emerald-500", meetLink: "https://meet.google.com/", username: "antonella", password: "anto2025" },
+            { id: 12, name: "Martina Camelo", slug: "martina-camelo", color: "from-orange-400 to-pink-500", meetLink: "https://meet.google.com/", username: "martina.c", password: "mar2025" },
+            { id: 13, name: "Fernanda", slug: "fernanda", color: "from-yellow-400 to-amber-500", meetLink: "https://meet.google.com/", username: "fernanda", password: "fer2025" },
+            { id: 14, name: "Salomé Torres", slug: "salome-torres", color: "from-indigo-500 to-cyan-500", meetLink: "https://meet.google.com/", username: "salome", password: "saloto2025" },
+            { id: 15, name: "Catalina Torres", slug: "catalina-torres", color: "from-rose-400 to-fuchsia-500", meetLink: "https://meet.google.com/", username: "catalina", password: "catato2025" },
+            { id: 16, name: "María Camila", slug: "maria-camila", color: "from-pink-400 to-rose-500", meetLink: "https://meet.google.com/bon-qdzk-xgn", username: "mariac", password: "mac2026" },
+            { id: 17, name: "Alejandro", slug: "alejandro", color: "from-blue-500 to-indigo-600", meetLink: "https://meet.google.com/", username: "alejandro", password: "ale2026" },
+            { id: 18, name: "Zharick", slug: "zharick", color: "from-teal-500 to-emerald-600", meetLink: "https://meet.google.com/", username: "zharick", password: "zha2025" },
+            { id: 19, name: "Federico Vasquez", slug: "federico-vasquez", color: "from-cyan-600 to-blue-700", meetLink: "https://meet.google.com/", username: "federico", password: "fede2025" },
+            { id: 20, name: "Emilia Gil", slug: "emilia-gil", color: "from-violet-500 to-fuchsia-500", meetLink: "https://meet.google.com/", username: "emiliagil", password: "emilia2026" }
+        ];
+
+        const INITIAL_DASHBOARD_DATA = {
+            'tomas-concha': {
+                meetLink: "https://meet.google.com/wsu-bxax-ybs",
+                classes: [
+                    { id: 2, title: "Regla de la Cadena y Potencias", date: "24 Enero", month: "Enero", status: "completed", desc: "Derivación de funciones polinómicas compuestas.", file: "#" },
+                    { id: 1, title: "Definición de Derivada", date: "17 Enero", month: "Enero", status: "completed", desc: "Concepto de límite y tasa de cambio instantánea.", file: "#" },
+                ],
+                tasks: [
+                    { id: 1, title: "Guía 3: Derivadas de orden superior", status: "pending", dueDate: "30 Enero" },
+                    { id: 2, title: "Ejercicios: Regla de la potencia", status: "completed", dueDate: "22 Enero" }
+                ],
+                recordings: [
+                    { id: 1, title: "Clase: Derivadas de Polinomios", duration: "60:00", thumbnail: "https://img.youtube.com/vi/uK4-s0ojHFg/mqdefault.jpg", url: "https://www.youtube.com/watch?v=uK4-s0ojHFg", type: "Clase" },
+                    { id: 2, title: "Recurso: Interpretación Geométrica", duration: "12:30", thumbnail: "https://img.youtube.com/vi/i7N5k6_gZcE/mqdefault.jpg", url: "https://www.youtube.com/watch?v=i7N5k6_gZcE", type: "Extra" }
+                ]
+            },
+            'emilia-montenegro': {
+                meetLink: "https://meet.google.com/fxn-undj-ugx",
+                classes: [
+                    { id: 6, title: "Guía de Cálculo", date: "Reciente", month: "Marzo", status: "completed", desc: "Guía de cálculo.", file: "https://drive.google.com/file/d/1MWZKzin0Vytffxs21JednYAmtaFglKIG/view?usp=sharing" },
+                    { id: 5, title: "Notas: Clase 8 de Marzo", date: "8 Marzo", month: "Marzo", status: "completed", desc: "Apuntes de clase en Drive.", file: "https://drive.google.com/file/d/1JmyemVqG3FbrBpWrxL2T6edkanSHQpR_/view?usp=drive_link" },
+                    { id: 4, title: "Notas: Clase 4 de Febrero", date: "4 Febrero", month: "Febrero", status: "completed", desc: "Preparación exámenes marzo.", file: "https://drive.google.com/file/d/1NpkyQ1WMGMkos8qgrsfU9HlKcoTHxC-T/view?usp=sharing" },
+                    { id: 3, title: "Notas: Clase 29 de Enero", date: "29 Enero", month: "Enero", status: "completed", desc: "Apuntes de clase en Drive.", file: "https://drive.google.com/file/d/1H_KPnHSVuvGFl-49iWLXM0EWXOC2Ym88/view?usp=drive_link" },
+                ],
+                tasks: [
+                    { id: 2, title: "Hacer ejercicios de las notas (Prep. Exámenes Marzo)", status: "pending", dueDate: "Próxima Clase" },
+                ],
+                recordings: [
+                    { id: 5, title: "Recurso: Derivadas desde Cero", duration: "Recomendado", thumbnail: "https://img.youtube.com/vi/_6-zwdrqD3U/mqdefault.jpg", url: "https://www.youtube.com/watch?v=_6-zwdrqD3U", type: "Extra" },
+                    { id: 4, title: "Grabación: Clase 8 de Marzo", duration: "Ver Video", thumbnail: "https://img.youtube.com/vi/NMCb3UPXKfk/mqdefault.jpg", url: "https://youtu.be/NMCb3UPXKfk", type: "Clase" },
+                    { id: 3, title: "Grabación: Clase 4 Febrero", duration: "Ver Video", thumbnail: "https://img.youtube.com/vi/Wa5aAjoO14U/mqdefault.jpg", url: "https://youtu.be/Wa5aAjoO14U", type: "Clase" },
+                    { id: 2, title: "Grabación: Clase 29 Enero", duration: "Ver Video", thumbnail: "https://img.youtube.com/vi/QxjuRXGfhKE/mqdefault.jpg", url: "https://www.youtube.com/watch?v=QxjuRXGfhKE", type: "Clase" },
+                ]
+            },
+            'martina-parra': {
+                meetLink: "https://meet.google.com/aqc-cpfw-ttc",
+                classes: [
+                    { id: 3, title: "Guía Maestra Despejes", date: "Reciente", month: "Marzo", status: "completed", desc: "Guía maestra de despejes.", file: "https://drive.google.com/file/d/1Rph7hku0qUtlg9Od1cpH76BgJ-bxYXtR/view?usp=drive_link" },
+                    { id: 2, title: "Ecuación de la Recta", date: "24 Enero", month: "Enero", status: "completed", desc: "Pendiente, intercepto y formas de la ecuación.", file: "#" },
+                    { id: 1, title: "El Plano Cartesiano", date: "17 Enero", month: "Enero", status: "completed", desc: "Ubicación de puntos y concepto de función.", file: "#" },
+                ],
+                tasks: [
+                    { id: 1, title: "Actividad: Calcular Pendientes", status: "pending", dueDate: "29 Enero" },
+                    { id: 2, title: "Quiz: Identificar Funciones", status: "completed", dueDate: "21 Enero" }
+                ],
+                recordings: [
+                    { id: 1, title: "Clase: Graficando Rectas", duration: "48:00", thumbnail: "https://img.youtube.com/vi/AoZpzAoC1Qg/mqdefault.jpg", url: "https://www.youtube.com/watch?v=AoZpzAoC1Qg", type: "Clase" }
+                ]
+            },
+            'alicia-arenas': {
+                meetLink: "https://meet.google.com/rzo-ndsa-kgc",
+                classes: [
+                    { id: 12, title: "Notas: Clase 18 de Mayo (Parte 2)", date: "18 Mayo", month: "Mayo", status: "completed", desc: "Material reciente de clase.", file: "https://drive.google.com/file/d/1_CakCg4vt-D-JeNxCXVklNfupxZGes6f/view?usp=sharing" },
+                    { id: 11, title: "Notas: Clase 18 de Mayo (Parte 1)", date: "18 Mayo", month: "Mayo", status: "completed", desc: "Material reciente de clase.", file: "https://drive.google.com/file/d/18GBrjQ6yWb3seupNPienwCQxICNDkUp9/view?usp=sharing" },
+                    { id: 10, title: "Notas: Nueva Clase", date: "3 Mayo", month: "Mayo", status: "completed", desc: "Notas de clase.", file: "https://drive.google.com/file/d/1IBqvyxCp8PI0GeBUT7b8kcWdlt7ehwDg/view?usp=drive_link" },
+                    { id: 9, title: "Notas Bonitas: Termodinámica", date: "11 Abril", month: "Abril", status: "completed", desc: "Apuntes limpios de la clase.", file: "https://drive.google.com/file/d/1vDEWUQ3Txur9kJ5PTje6-x-LEUJGkDSF/view?usp=sharing" },
+                    { id: 8, title: "Notas de Tablero: Termodinámica", date: "11 Abril", month: "Abril", status: "completed", desc: "Apuntes del tablero.", file: "https://drive.google.com/file/d/1ki5TpMjfO_9pftlNVp4UCT1GLEg1TQJz/view?usp=sharing" },
+                    { id: 7, title: "Notas: Clase 8 de Marzo (Parte 2)", date: "8 Marzo", month: "Marzo", status: "completed", desc: "Perdón, pensaba que ya las había subido.", file: "https://drive.google.com/file/d/1qTO0-6G2O8UxraMNAM6dxYYL3bFsVkYc/view?usp=drive_link" },
+                    { id: 6, title: "Notas: Clase 8 de Marzo (Parte 1)", date: "8 Marzo", month: "Marzo", status: "completed", desc: "Perdón, pensaba que ya las había subido.", file: "https://drive.google.com/file/d/1VzG83B3G6W7G21WLM45_hCKTbtg_68k0/view?usp=drive_link" },
+                    { id: 5, title: "Guía de Estudio (Parte 1)", date: "Reciente", month: "Marzo", status: "completed", desc: "Material de práctica y estudio.", file: "https://drive.google.com/file/d/1wf52W56ZCB7wHCHjzdgIODo1o0CbJH-S/view?usp=drive_link" },
+                    { id: 4, title: "Guía de Estudio (Parte 2)", date: "Reciente", month: "Marzo", status: "completed", desc: "Material complementario en Drive.", file: "https://drive.google.com/file/d/1ykafBf6SeCohrvN3iRYBR5FXObFThXDb/view?usp=drive_link" },
+                    { id: 3, title: "Notas: Clase 21 de Febrero", date: "21 Febrero", month: "Febrero", status: "completed", desc: "Notas de clase en Drive.", file: "https://drive.google.com/file/d/176J84LBbAL-RHA8k8WMTWDLmbagqXbsH/view?usp=drive_link" },
+                    { id: 2, title: "Notas: Energía (14 de Febrero)", date: "14 Febrero", month: "Febrero", status: "completed", desc: "Ejercicios resueltos de energía.", file: "https://drive.google.com/file/d/1SN9CmMKn7R8YE3YjLwUo9Frtf_d3EcrP/view?usp=drive_link" },
+                    { id: 1, title: "Notas: Matemáticas (7 de Febrero)", date: "7 Febrero", month: "Febrero", status: "completed", desc: "Notas de clase en Drive.", file: "https://drive.google.com/file/d/176J84LBbAL-RHA8k8WMTWDLmbagqXbsH/view?usp=sharing" },
+                ],
+                tasks: [
+                    { id: 1, title: "Ver videos recomendados de dominio y rango de funciones racionales", status: "pending", dueDate: "Próxima Clase" },
+                ],
+                recordings: [
+                    { id: 13, title: "Grabación: Clase 18 de Mayo", duration: "Ver Video", thumbnail: "https://img.youtube.com/vi/j-QTnUnzSRI/mqdefault.jpg", url: "https://youtu.be/j-QTnUnzSRI", type: "Clase" },
+                    { id: 12, title: "Grabación: Nueva Clase", duration: "Ver Video", thumbnail: "https://img.youtube.com/vi/4DcZYjk_ZZI/mqdefault.jpg", url: "https://youtu.be/4DcZYjk_ZZI", type: "Clase" },
+                    { id: 11, title: "Grabación: Clase Termodinámica", duration: "Ver Video", thumbnail: "https://img.youtube.com/vi/qg17nK7ac2s/mqdefault.jpg", url: "https://youtu.be/qg17nK7ac2s", type: "Clase" },
+                    { id: 10, title: "Grabación: Clase 8 de Marzo", duration: "Ver Video", thumbnail: "https://img.youtube.com/vi/tG30YRgr9CY/mqdefault.jpg", url: "https://youtu.be/tG30YRgr9CY", type: "Clase" },
+                    { id: 9, title: "Recurso: Práctica Adicional", duration: "Recomendado", thumbnail: "https://img.youtube.com/vi/STNcRpcJbm4/mqdefault.jpg", url: "https://youtu.be/STNcRpcJbm4", type: "Extra" },
+                    { id: 8, title: "Grabación: Clase 21 de Febrero", duration: "Ver Video", thumbnail: "https://img.youtube.com/vi/wioe74xpiYc/mqdefault.jpg", url: "https://youtu.be/wioe74xpiYc", type: "Clase" },
+                    { id: 6, title: "Grabación: Ejercicios Resueltos Energía", duration: "Ver Video", thumbnail: "https://img.youtube.com/vi/5V-kfdi1yAc/mqdefault.jpg", url: "https://www.youtube.com/watch?v=5V-kfdi1yAc", type: "Clase" },
+                    { id: 1, title: "Grabación: Clase 7 de Febrero", duration: "Ver Video", thumbnail: "https://img.youtube.com/vi/m103eker0tg/mqdefault.jpg", url: "https://youtu.be/m103eker0tg", type: "Clase" },
+                    { id: 2, title: "Guía: Trabajo y Energía", duration: "Lectura Web", thumbnail: "/favicon.ico", url: "/guias-estudio/fisica-segundaria/mecanica/trabajo-y-energia", type: "Guía" },
+                    { id: 3, title: "Guía: Conservación del Momento", duration: "Lectura Web", thumbnail: "/favicon.ico", url: "/guias-estudio/fisica-segundaria/mecanica/conservacion-momento", type: "Guía" },
+                    { id: 4, title: "Recurso: Función Racional (Gráfico, Dominio, Rango)", duration: "Recomendado", thumbnail: "https://img.youtube.com/vi/4PWf27vLNQs/mqdefault.jpg", url: "https://www.youtube.com/watch?v=4PWf27vLNQs", type: "Extra" },
+                    { id: 5, title: "Recurso: Dominio y Rango (Intro)", duration: "Recomendado", thumbnail: "https://img.youtube.com/vi/umWSSxZNJaQ/mqdefault.jpg", url: "https://www.youtube.com/watch?v=umWSSxZNJaQ", type: "Extra" }
+                ]
+            },
+            'nanda': {
+                meetLink: "https://meet.google.com/",
+                classes: [
+                    { id: 2, title: "Falsos Amigos (Portugués-Español)", date: "22 Enero", month: "Enero", status: "completed", desc: "Palabras que parecen iguales pero no lo son.", file: "#" },
+                    { id: 1, title: "Conversación Básica", date: "15 Enero", month: "Enero", status: "completed", desc: "Saludos, presentaciones y verbos esenciales.", file: "#" },
+                ],
+                tasks: [
+                    { id: 1, title: "Redacción: Mi Rutina", status: "pending", dueDate: "28 Enero" },
+                ],
+                recordings: [
+                    { id: 1, title: "Clase: Pronunciación R y J", duration: "40:00", thumbnail: "https://img.youtube.com/vi/5g2zT5w5x8k/mqdefault.jpg", url: "https://www.youtube.com/watch?v=5g2zT5w5x8k", type: "Clase" }
+                ]
+            },
+            'sabina-cerna': {
+                meetLink: "https://meet.google.com/",
+                classes: [
+                    { id: 2, title: "Notas: Clase 5 de Febrero", date: "5 Febrero", month: "Febrero", status: "completed", desc: "Notas de clase.", file: "https://drive.google.com/file/d/152Y1XDlrtujeXKXInCDqAu7GP8TtvLD-/view?usp=sharing" },
+                    { id: 1, title: "Notas: Jueves 29 de Enero", date: "29 Enero", month: "Enero", status: "completed", desc: "Apuntes de clase en Drive.", file: "https://drive.google.com/file/d/1putu51GYmGCKuXU4h1z0j-rUuE-el9dp/view?usp=drive_link" },
+                ],
+                tasks: [
+                    { id: 2, title: "Ver videos sobre Estructuras de Lewis y Configuración Electrónica", status: "pending", dueDate: "Próxima Clase" },
+                    { id: 1, title: "Resolver los ejercicios en las notas de clase", status: "pending", dueDate: "Próxima Clase" },
+                ],
+                recordings: [
+                    { id: 1, title: "Grabación: Clase 5 Febrero", duration: "Ver Video", thumbnail: "https://img.youtube.com/vi/UAwhRdZi6Yk/mqdefault.jpg", url: "https://youtu.be/UAwhRdZi6Yk", type: "Clase" },
+                    { id: 2, title: "Recurso: Estructuras de Lewis (Explicación)", duration: "Recomendado", thumbnail: "https://img.youtube.com/vi/B-DeKZKIViU/mqdefault.jpg", url: "https://www.youtube.com/watch?v=B-DeKZKIViU", type: "Extra" },
+                    { id: 3, title: "Recurso: Configuración Electrónica Fácil", duration: "Recomendado", thumbnail: "https://img.youtube.com/vi/hnxF41ODvP0/mqdefault.jpg", url: "https://www.youtube.com/watch?v=hnxF41ODvP0", type: "Extra" }
+                ]
+            },
+            'mariana-ortiz': {
+                meetLink: "https://meet.google.com/pgq-hxav-rkg",
+                classes: [
+                    { id: 2, title: "Notas: Clase 5 de Febrero", date: "5 Febrero", month: "Febrero", status: "completed", desc: "Notas de clase.", file: "https://drive.google.com/file/d/1kUfarXNYBN-Cm8PvWNsZkYnQC6Wm8IQV/view?usp=sharing" },
+                    { id: 1, title: "Notas: 4 de Febrero", date: "4 Febrero", month: "Febrero", status: "completed", desc: "Notas de clase inicial.", file: "https://drive.google.com/file/d/1wK0M5RUFk-LZUl9HN14whMuYgLAcrddd/view?usp=sharing" },
+                ],
+                tasks: [],
+                recordings: [
+                    { id: 1, title: "Grabación: Clase 5 Febrero", duration: "Ver Video", thumbnail: "https://img.youtube.com/vi/utcCSoNYN08/mqdefault.jpg", url: "https://youtu.be/utcCSoNYN08", type: "Clase" },
+                    { id: 2, title: "Recurso: Estequiometría con Brownies", duration: "Recomendado", thumbnail: "https://img.youtube.com/vi/gL9JUy97-8A/mqdefault.jpg", url: "https://youtu.be/gL9JUy97-8A", type: "Extra" },
+                    { id: 3, title: "Playlist: Nomenclatura (Quimiayudas)", duration: "Playlist", thumbnail: "https://img.youtube.com/vi/jLElcElc-MU/mqdefault.jpg", url: "https://www.youtube.com/watch?v=jLElcElc-MU&list=PLlRLQaWvQm6YcIdU1jhcp9tEsm7xoMfb_", type: "Extra" },
+                    { id: 4, title: "Playlist: Estequiometría (Quimiayudas)", duration: "Playlist", thumbnail: "https://img.youtube.com/vi/KJL9ldnjpiU/mqdefault.jpg", url: "https://www.youtube.com/watch?v=KJL9ldnjpiU&list=PLlRLQaWvQm6a68cAoIh1rdtfQVo_QhMKv", type: "Extra" },
+                    { id: 5, title: "Guía: Mezclas, Elementos y Compuestos", duration: "Lectura Web", thumbnail: "/favicon.ico", url: "/guias-estudio/quimica-segundaria/modelos-atomicos/mezclas-elementos-y-compuestos", type: "Guía" },
+                    { id: 6, title: "Guía: Estequiometría", duration: "Lectura Web", thumbnail: "/favicon.ico", url: "/guias-estudio/quimica-segundaria/reacciones-quimicas/estecquiometria", type: "Guía" }
+                ]
+            },
+            'emiliaa': {
+                meetLink: "https://meet.google.com/",
+                classes: [
+                    { id: 2, title: "Notas: Clase 11 de Febrero", date: "11 Febrero", month: "Febrero", status: "completed", desc: "Notas de clase.", file: "https://drive.google.com/file/d/16madiOIw857SOGu8au2keIzmelH5if0n/view?usp=sharing" },
+                    { id: 1, title: "Notas: Clase 10 de Febrero", date: "10 Febrero", month: "Febrero", status: "completed", desc: "Notas de clase.", file: "https://drive.google.com/file/d/14XwvSor61UnFLHnuwviO2kJ_AhVcoGK7/view?usp=sharing" },
+                ],
+                tasks: [],
+                recordings: [
+                    { id: 2, title: "Grabación: Clase 11 Febrero", duration: "Ver Video", thumbnail: "https://upload.wikimedia.org/wikipedia/commons/1/12/Google_Drive_icon_%282020%29.svg", url: "https://drive.google.com/file/d/1Tu0Xeu82yI7AzXNdTpMGt4vetSLG8oOw/view?usp=sharing", type: "Clase" },
+                    { id: 1, title: "Grabación: Clase 10 Febrero", duration: "Ver Video", thumbnail: "https://img.youtube.com/vi/9ZwmXP7syPo/mqdefault.jpg", url: "https://youtu.be/9ZwmXP7syPo", type: "Clase" },
+                    { id: 3, title: "Playlist: Estática (Matemóvil)", duration: "Playlist", thumbnail: "https://img.youtube.com/vi/S3QlbbUmszE/mqdefault.jpg", url: "https://www.youtube.com/watch?v=S3QlbbUmszE&list=PL3KGq8pH1bFQKkI41RGmFgsyu8yykYhrf", type: "Extra" },
+                    { id: 4, title: "Playlist: Dinámica (Matemóvil)", duration: "Playlist", thumbnail: "https://img.youtube.com/vi/BjCLaV_Tbqs/mqdefault.jpg", url: "https://www.youtube.com/watch?v=BjCLaV_Tbqs&list=PL3KGq8pH1bFT7lEVh5YKYEsptu8Bcj6OB", type: "Extra" },
+                    { id: 5, title: "Guía: Ejercicios Resueltos (Mecánica)", duration: "Web", thumbnail: "/favicon.ico", url: "/guias-estudio/fisica-segundaria/mecanica/ejersiios-resuletos", type: "Guía" }
+                ]
+            },
+            'antonella': {
+                meetLink: "https://meet.google.com/", 
+                classes: [
+                    { id: 4, title: "Notas: Nomenclatura", date: "Reciente", month: "Marzo", status: "completed", desc: "Documento de nomenclatura.", file: "https://drive.google.com/file/d/1ZuLQ2v_8-qR_wRB5FmYkbvsd0IRqLzkG/view?usp=sharing" },
+                    { id: 3, title: "Notas: Estructuras de Lewis", date: "Reciente", month: "Marzo", status: "completed", desc: "Clase de estructuras de Lewis.", file: "https://drive.google.com/file/d/1JHk6UnMXntiAFg6d7SyMVLIaMQwcsNW8/view?usp=drive_link" },
+                    { id: 2, title: "Ejercicios Resueltos (26 de Febrero)", date: "26 Febrero", month: "Febrero", status: "completed", desc: "Ejercicios resueltos de clase.", file: "https://drive.google.com/file/d/1BCUIR9-dw7QttrTzHUcTnIbD4pteYZGG/view?usp=drive_link" },
+                    { id: 1, title: "Notas: Química (12 de Febrero)", date: "12 Febrero", month: "Febrero", status: "completed", desc: "Notas de clase en Drive.", file: "https://drive.google.com/file/d/1DTaLwldscd_TYa224QYvMa4aRRU1fTCu/view?usp=sharing" },
+                ],
+                tasks: [
+                    { id: 2, title: "Estudiar: Isótopos y carga neta", status: "pending", dueDate: "Próxima sesión" },
+                    { id: 1, title: "Estudiar: Estequiometría", status: "pending", dueDate: "Próxima sesión" }
+                ],
+                recordings: [
+                    { id: 11, title: "Grabación: Nomenclatura Parte 1", duration: "Ver Video", thumbnail: "https://img.youtube.com/vi/1muTN0g0b_U/mqdefault.jpg", url: "https://www.youtube.com/watch?v=1muTN0g0b_U", type: "Clase" },
+                    { id: 10, title: "Grabación: Nomenclatura Parte 2", duration: "Ver Video", thumbnail: "https://img.youtube.com/vi/jzHAX4l8DvI/mqdefault.jpg", url: "https://youtu.be/jzHAX4l8DvI", type: "Clase" },
+                    { id: 9, title: "Grabación: Estructuras de Lewis", duration: "Ver Video", thumbnail: "https://img.youtube.com/vi/6Tdr07_07JU/mqdefault.jpg", url: "https://youtu.be/6Tdr07_07JU", type: "Clase" },
+                    { id: 7, title: "Grabación: Clase 12 Febrero", duration: "Ver Video", thumbnail: "https://img.youtube.com/vi/-QWmxfEgZNc/mqdefault.jpg", url: "https://www.youtube.com/watch?v=-QWmxfEgZNc", type: "Clase" },
+                    { id: 12, title: "Recurso: Reactivo Limitante y en Exceso", duration: "Recomendado", thumbnail: "https://img.youtube.com/vi/n00hOo98pEw/mqdefault.jpg", url: "https://www.youtube.com/watch?v=n00hOo98pEw", type: "Extra" },
+                    { id: 13, title: "Playlist: Nomenclatura (Quimiayudas)", duration: "Playlist", thumbnail: "https://img.youtube.com/vi/jLElcElc-MU/mqdefault.jpg", url: "https://www.youtube.com/watch?v=jLElcElc-MU&list=PLlRLQaWvQm6YcIdU1jhcp9tEsm7xoMfb_", type: "Extra" },
+                    { id: 6, title: "Guía: Ejercicios Resueltos (Leyes de los Gases)", duration: "PDF", thumbnail: "https://upload.wikimedia.org/wikipedia/commons/8/87/PDF_file_icon.svg", url: "https://drive.google.com/file/d/11BG__XpMq8Gu9EQW0wi2Joyc-XKTNKVZ/view?usp=drive_link", type: "Guía" }
+                ]
+            },
+            'martina-camelo': {
+                meetLink: "https://meet.google.com/", 
+                classes: [],
+                tasks: [],
+                recordings: [
+                    { id: 1, title: "Guía: Ejercicios Resueltos (Química)", duration: "Lectura Web", thumbnail: "/favicon.ico", url: "/guias-estudio/quimica-segundaria/ejersicios-resueltos", type: "Guía" },
+                    { id: 2, title: "Recurso: Porcentaje en Volumen (% v/v)", duration: "Recomendado", thumbnail: "https://img.youtube.com/vi/UAtrnIL5ZUY/mqdefault.jpg", url: "https://www.youtube.com/watch?v=UAtrnIL5ZUY&list=PLuCbhtX2y-lPfqRuvLZrlTPfgwaIWttGJ", type: "Extra" }
+                ]
+            },
+            'fernanda': {
+                meetLink: "https://meet.google.com/", 
+                classes: [
+                    { id: 4, title: "Regla de Descartes y División Sintética", date: "Reciente", month: "Marzo", status: "completed", desc: "Notas de clase en Drive.", file: "https://drive.google.com/file/d/1n661BaoMNY2Roa759Kc7zxgn4e3ZGxoI/view?usp=sharing" },
+                    { id: 3, title: "Notas de Clase", date: "Reciente", month: "Marzo", status: "completed", desc: "Nuevas notas de clase en Drive.", file: "https://drive.google.com/file/d/1_ZaDInBjre9vD-GXnVKtdco077ELAo1A/view?usp=drive_link" },
+                    { id: 2, title: "Guía: Termodinámica", date: "Reciente", month: "Marzo", status: "completed", desc: "Guía de estudio de termodinámica.", file: "https://drive.google.com/file/d/1hPZM71K8XoHY_UCwt_Or7j4u7D9O2nBC/view?usp=drive_link" },
+                    { id: 1, title: "Notas: Clase", date: "Reciente", month: "Febrero", status: "completed", desc: "Notas de clase en Drive.", file: "https://drive.google.com/file/d/1J9ipCIONHya3po3hz_xBCOOEKXp9m_pB/view?usp=drive_link" }
+                ],
+                tasks: [],
+                recordings: [
+                    { id: 4, title: "Grabación: Factorización", duration: "Ver Video", thumbnail: "https://img.youtube.com/vi/GwrvrOwaBp8/mqdefault.jpg", url: "https://youtu.be/GwrvrOwaBp8", type: "Clase" },
+                    { id: 3, title: "Grabación: Clase Nueva", duration: "Ver Archivo", thumbnail: "https://upload.wikimedia.org/wikipedia/commons/1/12/Google_Drive_icon_%282020%29.svg", url: "https://drive.google.com/file/d/1_ZaDInBjre9vD-GXnVKtdco077ELAo1A/view?usp=drive_link", type: "Clase" },
+                    { id: 2, title: "Grabación: Clase 14 de Marzo", duration: "Ver Video", thumbnail: "https://img.youtube.com/vi/P4Nz3eCseTc/mqdefault.jpg", url: "https://www.youtube.com/watch?v=P4Nz3eCseTc&t=4s", type: "Clase" },
+                    { id: 1, title: "Grabación: Clase Anterior", duration: "Ver Archivo", thumbnail: "https://upload.wikimedia.org/wikipedia/commons/1/12/Google_Drive_icon_%282020%29.svg", url: "https://drive.google.com/file/d/1KMw3hYihn70Sb2lQrg2ocFKZ-dVb5M9x/view?usp=sharing", type: "Clase" }
+                ]
+            },
+            'salome-torres': {
+                meetLink: "https://meet.google.com/",
+                classes: [
+                    { id: 2, title: "Material ICFES", date: "Reciente", month: "Marzo", status: "completed", desc: "Carpeta con material de estudio ICFES.", file: "https://drive.google.com/drive/folders/1qfW5XKcZBn2INg2qmFwaopxUiYEecAXJ?usp=drive_link" },
+                    { id: 1, title: "Material de Preparación ICFES", date: "Reciente", month: "Preparación", status: "completed", desc: "Material de estudio preparatorio.", file: "https://drive.google.com/file/d/1uZhiu5QLvXEisWffKfAm2s86JHYPaOBq/view?usp=sharing" }
+                ],
+                tasks: [
+                    { id: 2, title: "Resolver ejercicios que quedaron impresos para socializar en clase", status: "pending", dueDate: "Próxima sesión" },
+                    { id: 1, title: "Realizar Simulacro ICFES", status: "pending", dueDate: "Próxima sesión" }
+                ],
+                recordings: [
+                    { id: 2, title: "Ejercicios de clases con Juan de Matemáticas", duration: "Ver Video", thumbnail: "https://img.youtube.com/vi/7OWVA11Qw1w/mqdefault.jpg", url: "https://www.youtube.com/watch?v=7OWVA11Qw1w", type: "Clase" },
+                    { id: 1, title: "Simulacro Tipo ICFES", duration: "Prueba Web", thumbnail: "/favicon.ico", url: "/simulacro-icfes", type: "Prueba" }
+                ]
+            },
+            'catalina-torres': {
+                meetLink: "https://meet.google.com/",
+                classes: [
+                    { id: 1, title: "Notas de Estudio", date: "Reciente", month: "Marzo", status: "completed", desc: "Material de estudio en Drive.", file: "https://drive.google.com/file/d/1pc8rG224EgFTiugT2N_-Wel56u-Jmzvf/view?usp=sharing" }
+                ],
+                tasks: [],
+                recordings: [
+                    { id: 1, title: "Playlist: Factorización DESDE CERO", duration: "Playlist", thumbnail: "https://img.youtube.com/vi/0Du79oIQfv0/mqdefault.jpg", url: "https://www.youtube.com/watch?v=0Du79oIQfv0&list=PL9SnRnlzoyX0YtiW6G1dZEuM20uYS_wNW", type: "Extra" }
+                ]
+            },
+            'maria-camila': {
+                meetLink: "https://meet.google.com/bon-qdzk-xgn",
+                classes: [
+                    { id: 3, title: "Notas: Nomenclatura", date: "Reciente", month: "Marzo", status: "completed", desc: "Documento de nomenclatura.", file: "https://drive.google.com/file/d/1ZuLQ2v_8-qR_wRB5FmYkbvsd0IRqLzkG/view?usp=sharing" },
+                    { id: 2, title: "Notas: Estructuras de Lewis", date: "Reciente", month: "Marzo", status: "completed", desc: "Clase de estructuras de Lewis.", file: "https://drive.google.com/file/d/1JHk6UnMXntiAFg6d7SyMVLIaMQwcsNW8/view?usp=drive_link" },
+                    { id: 1, title: "Notas: Clase 1", date: "Reciente", month: "Marzo", status: "completed", desc: "Notas de la primera clase.", file: "https://drive.google.com/file/d/1st0lm5993iDt58seGAiiLQswf2_MNxPx/view?usp=sharing" }
+                ],
+                tasks: [
+                    { id: 4, title: "Estudiar: Distribuciones electrónicas", status: "pending", dueDate: "Próxima sesión" },
+                    { id: 3, title: "Estudiar: Isótopos y carga neta", status: "pending", dueDate: "Próxima sesión" },
+                    { id: 2, title: "Estudiar: Estequiometría", status: "pending", dueDate: "Próxima sesión" },
+                    { id: 1, title: "Hacer los 2 primeros ejercicios", status: "completed", dueDate: "Clase anterior" }
+                ],
+                recordings: [
+                    { id: 4, title: "Grabación: Nomenclatura Parte 1", duration: "Ver Video", thumbnail: "https://img.youtube.com/vi/1muTN0g0b_U/mqdefault.jpg", url: "https://www.youtube.com/watch?v=1muTN0g0b_U", type: "Clase" },
+                    { id: 3, title: "Grabación: Nomenclatura Parte 2", duration: "Ver Video", thumbnail: "https://img.youtube.com/vi/jzHAX4l8DvI/mqdefault.jpg", url: "https://youtu.be/jzHAX4l8DvI", type: "Clase" },
+                    { id: 2, title: "Grabación: Estructuras de Lewis", duration: "Ver Video", thumbnail: "https://img.youtube.com/vi/6Tdr07_07JU/mqdefault.jpg", url: "https://youtu.be/6Tdr07_07JU", type: "Clase" },
+                    { id: 1, title: "Grabación: Clase 1", duration: "Ver Video", thumbnail: "https://img.youtube.com/vi/InoXNNGLse8/mqdefault.jpg", url: "https://youtu.be/InoXNNGLse8", type: "Clase" },
+                    { id: 5, title: "Recurso: Reactivo Limitante y en Exceso", duration: "Recomendado", thumbnail: "https://img.youtube.com/vi/n00hOo98pEw/mqdefault.jpg", url: "https://www.youtube.com/watch?v=n00hOo98pEw", type: "Extra" },
+                    { id: 6, title: "Playlist: Nomenclatura (Quimiayudas)", duration: "Playlist", thumbnail: "https://img.youtube.com/vi/jLElcElc-MU/mqdefault.jpg", url: "https://www.youtube.com/watch?v=jLElcElc-MU&list=PLlRLQaWvQm6YcIdU1jhcp9tEsm7xoMfb_", type: "Extra" }
+                ]
+            },
+            'emilia-gil': {
+                meetLink: "https://meet.google.com/",
+                classes: [
+                    { id: 7, title: "Antonella - Notas: Nomenclatura", date: "Reciente", month: "Marzo", status: "completed", desc: "Documento de nomenclatura tomado del material de química de Antonella.", file: "https://drive.google.com/file/d/1ZuLQ2v_8-qR_wRB5FmYkbvsd0IRqLzkG/view?usp=sharing" },
+                    { id: 6, title: "Antonella - Notas: Estructuras de Lewis", date: "Reciente", month: "Marzo", status: "completed", desc: "Clase de estructuras de Lewis tomada del material de química de Antonella.", file: "https://drive.google.com/file/d/1JHk6UnMXntiAFg6d7SyMVLIaMQwcsNW8/view?usp=drive_link" },
+                    { id: 5, title: "Antonella - Ejercicios Resueltos", date: "26 Febrero", month: "Febrero", status: "completed", desc: "Ejercicios resueltos de química de Antonella.", file: "https://drive.google.com/file/d/1BCUIR9-dw7QttrTzHUcTnIbD4pteYZGG/view?usp=drive_link" },
+                    { id: 4, title: "Antonella - Notas: Química", date: "12 Febrero", month: "Febrero", status: "completed", desc: "Notas de clase de química de Antonella.", file: "https://drive.google.com/file/d/1DTaLwldscd_TYa224QYvMa4aRRU1fTCu/view?usp=sharing" },
+                    { id: 3, title: "María Camila - Notas: Nomenclatura", date: "Reciente", month: "Marzo", status: "completed", desc: "Documento de nomenclatura tomado del material de química de María Camila.", file: "https://drive.google.com/file/d/1ZuLQ2v_8-qR_wRB5FmYkbvsd0IRqLzkG/view?usp=sharing" },
+                    { id: 2, title: "María Camila - Notas: Estructuras de Lewis", date: "Reciente", month: "Marzo", status: "completed", desc: "Clase de estructuras de Lewis tomada del material de química de María Camila.", file: "https://drive.google.com/file/d/1JHk6UnMXntiAFg6d7SyMVLIaMQwcsNW8/view?usp=drive_link" },
+                    { id: 1, title: "María Camila - Notas: Clase 1", date: "Reciente", month: "Marzo", status: "completed", desc: "Notas de la primera clase de química de María Camila.", file: "https://drive.google.com/file/d/1st0lm5993iDt58seGAiiLQswf2_MNxPx/view?usp=sharing" }
+                ],
+                tasks: [
+                    { id: 5, title: "Estudiar: Distribuciones electrónicas", status: "pending", dueDate: "Próxima sesión" },
+                    { id: 4, title: "Estudiar: Isótopos y carga neta", status: "pending", dueDate: "Próxima sesión" },
+                    { id: 3, title: "Estudiar: Estequiometría", status: "pending", dueDate: "Próxima sesión" },
+                    { id: 2, title: "Revisar ejercicios resueltos de química", status: "pending", dueDate: "Próxima sesión" },
+                    { id: 1, title: "Hacer los 2 primeros ejercicios", status: "completed", dueDate: "Clase anterior" }
+                ],
+                recordings: [
+                    { id: 21, title: "Grabación: Clase compartida por Carlos Martínez", duration: "Ver Video", thumbnail: "https://img.youtube.com/vi/11-6qI4Am80/mqdefault.jpg", url: "https://youtu.be/11-6qI4Am80", type: "Clase" },
+                    { id: 20, title: "Grabación: Esta es tuya", duration: "Ver Archivo", thumbnail: "https://upload.wikimedia.org/wikipedia/commons/1/12/Google_Drive_icon_%282020%29.svg", url: "https://drive.google.com/file/d/1gKtJEWQ1n1eWv1fPy89cpZvfkcrJb81x/view?usp=sharing", type: "Clase" },
+                    { id: 19, title: "Grabación: Emilia Gil", duration: "Ver Archivo", thumbnail: "https://upload.wikimedia.org/wikipedia/commons/1/12/Google_Drive_icon_%282020%29.svg", url: "https://drive.google.com/file/d/1h7SbM_HfWizzMrBnGQjj4MA0mYVZARdJ/view?usp=sharing", type: "Clase" },
+                    { id: 18, title: "Antonella - Grabación: Nomenclatura Parte 1", duration: "Ver Video", thumbnail: "https://img.youtube.com/vi/1muTN0g0b_U/mqdefault.jpg", url: "https://www.youtube.com/watch?v=1muTN0g0b_U", type: "Clase" },
+                    { id: 17, title: "Antonella - Grabación: Nomenclatura Parte 2", duration: "Ver Video", thumbnail: "https://img.youtube.com/vi/jzHAX4l8DvI/mqdefault.jpg", url: "https://youtu.be/jzHAX4l8DvI", type: "Clase" },
+                    { id: 16, title: "Antonella - Grabación: Estructuras de Lewis", duration: "Ver Video", thumbnail: "https://img.youtube.com/vi/6Tdr07_07JU/mqdefault.jpg", url: "https://youtu.be/6Tdr07_07JU", type: "Clase" },
+                    { id: 15, title: "Antonella - Grabación: Clase 12 Febrero", duration: "Ver Video", thumbnail: "https://img.youtube.com/vi/-QWmxfEgZNc/mqdefault.jpg", url: "https://www.youtube.com/watch?v=-QWmxfEgZNc", type: "Clase" },
+                    { id: 14, title: "Antonella - Recurso: Reactivo Limitante y en Exceso", duration: "Recomendado", thumbnail: "https://img.youtube.com/vi/n00hOo98pEw/mqdefault.jpg", url: "https://www.youtube.com/watch?v=n00hOo98pEw", type: "Extra" },
+                    { id: 13, title: "Antonella - Playlist: Nomenclatura (Quimiayudas)", duration: "Playlist", thumbnail: "https://img.youtube.com/vi/jLElcElc-MU/mqdefault.jpg", url: "https://www.youtube.com/watch?v=jLElcElc-MU&list=PLlRLQaWvQm6YcIdU1jhcp9tEsm7xoMfb_", type: "Extra" },
+                    { id: 12, title: "Antonella - Guía: Ejercicios Resueltos (Leyes de los Gases)", duration: "PDF", thumbnail: "https://upload.wikimedia.org/wikipedia/commons/8/87/PDF_file_icon.svg", url: "https://drive.google.com/file/d/11BG__XpMq8Gu9EQW0wi2Joyc-XKTNKVZ/view?usp=drive_link", type: "Guía" },
+                    { id: 11, title: "María Camila - Grabación: Nomenclatura Parte 1", duration: "Ver Video", thumbnail: "https://img.youtube.com/vi/1muTN0g0b_U/mqdefault.jpg", url: "https://www.youtube.com/watch?v=1muTN0g0b_U", type: "Clase" },
+                    { id: 10, title: "María Camila - Grabación: Nomenclatura Parte 2", duration: "Ver Video", thumbnail: "https://img.youtube.com/vi/jzHAX4l8DvI/mqdefault.jpg", url: "https://youtu.be/jzHAX4l8DvI", type: "Clase" },
+                    { id: 9, title: "María Camila - Grabación: Estructuras de Lewis", duration: "Ver Video", thumbnail: "https://img.youtube.com/vi/6Tdr07_07JU/mqdefault.jpg", url: "https://youtu.be/6Tdr07_07JU", type: "Clase" },
+                    { id: 8, title: "María Camila - Grabación: Clase 1", duration: "Ver Video", thumbnail: "https://img.youtube.com/vi/InoXNNGLse8/mqdefault.jpg", url: "https://youtu.be/InoXNNGLse8", type: "Clase" },
+                    { id: 7, title: "María Camila - Recurso: Reactivo Limitante y en Exceso", duration: "Recomendado", thumbnail: "https://img.youtube.com/vi/n00hOo98pEw/mqdefault.jpg", url: "https://www.youtube.com/watch?v=n00hOo98pEw", type: "Extra" },
+                    { id: 6, title: "María Camila - Playlist: Nomenclatura (Quimiayudas)", duration: "Playlist", thumbnail: "https://img.youtube.com/vi/jLElcElc-MU/mqdefault.jpg", url: "https://www.youtube.com/watch?v=jLElcElc-MU&list=PLlRLQaWvQm6YcIdU1jhcp9tEsm7xoMfb_", type: "Extra" }
+                ]
+            },
+            'alejandro': {
+                meetLink: "https://meet.google.com/",
+                classes: [
+                    { id: 3, title: "Coordenadas Polares", date: "Reciente", month: "Marzo", status: "completed", desc: "Notas de coordenadas polares.", file: "https://drive.google.com/file/d/1LJl2Qf_1bvIxAqpB1tkDtYmgZZYCahr0/view?usp=sharing" },
+                    { id: 2, title: "Notas Organizadas con Teoría", date: "Reciente", month: "Marzo", status: "completed", desc: "Documento con teoría y conceptos clave.", file: "https://drive.google.com/file/d/1z1QPnHyCH4j9ibyPakbs6sVmgRLLY6Gc/view?usp=sharing" },
+                    { id: 1, title: "Notas de Clase", date: "Reciente", month: "Marzo", status: "completed", desc: "Apuntes de la clase en Drive.", file: "https://drive.google.com/file/d/1nWvzwA3Vy6qxrFdMuy5i0SesLcctWpGD/view?usp=sharing" }
+                ],
+                tasks: [],
+                recordings: [
+                    { id: 5, title: "Recurso: Área de Curva Polar", duration: "Recomendado", thumbnail: "https://img.youtube.com/vi/AVSEcx68VWc/mqdefault.jpg", url: "https://www.youtube.com/watch?v=AVSEcx68VWc", type: "Extra" },
+                    { id: 4, title: "Recurso: Área Cardioide y Círculo", duration: "Recomendado", thumbnail: "https://img.youtube.com/vi/2_BDL2WfUN0/mqdefault.jpg", url: "https://www.youtube.com/watch?v=2_BDL2WfUN0", type: "Extra" },
+                    { id: 1, title: "Grabación: Clase", duration: "Ver Video", thumbnail: "https://img.youtube.com/vi/4vp239Px5vY/mqdefault.jpg", url: "https://www.youtube.com/watch?v=4vp239Px5vY", type: "Clase" },
+                    { id: 2, title: "Playlist: Repaso", duration: "Playlist", thumbnail: "https://img.youtube.com/vi/8P_7MwTdvuE/mqdefault.jpg", url: "https://www.youtube.com/watch?v=8P_7MwTdvuE&list=PL02Tw6J7s9G5ESc9szCK8oUhjSXWOhb6O", type: "Extra" },
+                    { id: 3, title: "Curso: Integrales (MateFacil)", duration: "Curso", thumbnail: "https://img.youtube.com/vi/msDiFIjvHks/mqdefault.jpg", url: "https://www.youtube.com/watch?v=msDiFIjvHks&list=PL9SnRnlzoyX39hvLuyYgFEIdCXFXI3xaU", type: "Extra" }
+                ]
+            },
+            'zharick': {
+                meetLink: "https://meet.google.com/",
+                classes: [
+                    { id: 2, title: "Notas de Clase", date: "Reciente", month: "Marzo", status: "completed", desc: "Apuntes de clase en Drive.", file: "https://drive.google.com/file/d/1-iRjGVh-r_nMsePlV86iVzGRoLQMY27l/view?usp=drive_link" },
+                    { id: 1, title: "Guía de Estudio", date: "Reciente", month: "Marzo", status: "completed", desc: "Material de estudio en Drive.", file: "https://drive.google.com/file/d/1bbiP3dQEwqSLrVPodyNzpi9Kd_QcC2Kp/view?usp=drive_link" }
+                ],
+                tasks: [],
+                recordings: [
+                    { id: 2, title: "Grabación: Clase 15 de Marzo", duration: "Ver Video", thumbnail: "https://img.youtube.com/vi/h0yD87iQD2c/mqdefault.jpg", url: "https://youtu.be/h0yD87iQD2c", type: "Clase" },
+                    { id: 1, title: "Guía Web: Veterinaria", duration: "Lectura Web", thumbnail: "/favicon.ico", url: "/guias-estudio/biologia-universitaria/veterinaria", type: "Guía" }
+                ]
+            },
+            'federico-vasquez': {
+                meetLink: "https://meet.google.com/",
+                classes: [
+                    { id: 1, title: "Guía de Estudio", date: "Reciente", month: "Abril", status: "completed", desc: "Material de estudio en Drive.", file: "https://drive.google.com/file/d/1UvyeHHWSMw36LpEBJVuGbF6QIfhAuGwB/view?usp=drive_link" }
+                ],
+                tasks: [],
+                recordings: [
+                    { id: 3, title: "Recurso: Operaciones con paréntesis", duration: "Recomendado", thumbnail: "https://img.youtube.com/vi/9xCbQMdQ2S4/mqdefault.jpg", url: "https://www.youtube.com/watch?v=9xCbQMdQ2S4", type: "Extra" },
+                    { id: 2, title: "Recurso: Suma y resta con paréntesis", duration: "Recomendado", thumbnail: "https://img.youtube.com/vi/v4h6KZkQ1Q0/mqdefault.jpg", url: "https://www.youtube.com/watch?v=v4h6KZkQ1Q0", type: "Extra" },
+                    { id: 1, title: "Recurso: Suma y resta de enteros", duration: "Recomendado", thumbnail: "https://img.youtube.com/vi/aGJ00fU5Cik/mqdefault.jpg", url: "https://www.youtube.com/watch?v=aGJ00fU5Cik", type: "Extra" }
+                ]
+            }
+        };
+
+        const getInitialDataFor = (slug) => {
+            if (INITIAL_DASHBOARD_DATA[slug]) return INITIAL_DASHBOARD_DATA[slug];
+            const studentInfo = STUDENTS_LIST.find(s => s.slug === slug);
+            return {
+                meetLink: studentInfo ? studentInfo.meetLink : "#",
+                classes: [],
+                tasks: [],
+                recordings: []
+            };
+        };
+
+        const Icons = {
+            User: () => <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>,
+            ArrowRight: () => <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>,
+            WhatsApp: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.212 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>,
+            Video: () => <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>,
+            File: () => <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>,
+            Check: () => <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg>,
+            Calendar: () => <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>,
+            Lock: () => <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>,
+            Play: () => <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>,
+            LogOut: () => <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>,
+            Mail: () => <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>,
+            Message: () => <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>,
+            Upload: () => <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>,
+            Admin: () => <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+        };
+
+        const AnimatedTitle = ({ text }) => (
+            <div className="flex flex-wrap justify-center overflow-visible p-2">
+                {text.split("").map((char, index) => (
+                    <motion.span
+                        key={index}
+                        whileHover={{ scale: 1.3, y: -10, color: "#818cf8", textShadow: "0px 0px 8px rgb(129, 140, 248)" }}
+                        transition={{ type: "spring", stiffness: 300, damping: 10 }}
+                        className="inline-block cursor-default select-none relative"
+                        style={{ display: "inline-block" }}
+                    >
+                        {char === " " ? "\u00A0" : char}
+                    </motion.span>
+                ))}
+            </div>
+        );
+
+        const WhatsAppButton = () => (
+            <motion.a
+                href={`https://wa.me/${PERSONAL_PHONE}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="fixed bottom-6 right-6 md:bottom-8 md:right-8 z-50 flex items-center gap-3 pl-4 pr-3 py-3 bg-[#25D366] hover:bg-[#20bd5a] text-white rounded-full shadow-lg shadow-green-900/30 transition-all duration-300 group overflow-hidden"
+                whileHover={{ scale: 1.05, y: -2 }}
+                whileTap={{ scale: 0.95 }}
+                initial={{ opacity: 0, y: 50 }}
+                animate={{ opacity: 1, y: 0 }}
+            >
+                <span className="font-semibold text-sm whitespace-nowrap pr-1 hidden sm:block">Soporte Técnico</span>
+                <div className="bg-white/20 rounded-full p-1.5 backdrop-blur-sm">
+                    <Icons.WhatsApp />
+                </div>
+            </motion.a>
+        );
+
+        const BackgroundBlobs = () => (
+            <div className="fixed inset-0 z-0 overflow-hidden pointer-events-none">
+                <motion.div 
+                    animate={{ x: [0, 100, 0], y: [0, -50, 0], scale: [1, 1.2, 1] }}
+                    transition={{ duration: 20, repeat: Infinity, ease: "easeInOut" }}
+                    className="absolute top-[-10%] left-[-10%] w-[500px] h-[500px] bg-purple-600/20 rounded-full blur-[100px]"
+                />
+                <motion.div 
+                    animate={{ x: [0, -100, 0], y: [0, 100, 0], scale: [1, 1.5, 1] }}
+                    transition={{ duration: 25, repeat: Infinity, ease: "easeInOut", delay: 2 }}
+                    className="absolute bottom-[-10%] right-[-10%] w-[600px] h-[600px] bg-blue-600/20 rounded-full blur-[120px]"
+                />
+            </div>
+        );
+
+        const TeacherDashboard = ({ onLogout, onAddResource }) => {
+            const [selectedStudent, setSelectedStudent] = useState("");
+            const [resourceType, setResourceType] = useState("class");
+            const [title, setTitle] = useState("");
+            const [date, setDate] = useState("");
+            const [month, setMonth] = useState("Febrero");
+            const [desc, setDesc] = useState("");
+            const [link, setLink] = useState("");
+            const [duration, setDuration] = useState("");
+
+            const handleSubmit = (e) => {
+                e.preventDefault();
+                if(!selectedStudent) return alert("Por favor selecciona un estudiante");
+
+                const newResource = {
+                    type: resourceType,
+                    data: {
+                        id: Date.now(),
+                        title,
+                        date,
+                        month,
+                        desc,
+                        file: link,
+                        duration,
+                        thumbnail: "https://img.youtube.com/vi/placeholder/mqdefault.jpg",
+                        status: "completed",
+                        url: link,
+                        type: resourceType === 'recording' ? 'Clase' : undefined
+                    }
+                };
+                
+                if(resourceType === 'recording') {
+                    const ytMatch = link.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([^&?/]+)/);
+                    if(ytMatch && ytMatch[1]) {
+                        newResource.data.thumbnail = `https://img.youtube.com/vi/${ytMatch[1]}/mqdefault.jpg`;
+                    }
+                }
+
+                onAddResource(selectedStudent, newResource);
+                alert("¡Recurso publicado con éxito!");
+                setTitle("");
+                setDate("");
+                setDesc("");
+                setLink("");
+                setDuration("");
+            };
+
+            return (
+                <div className="w-full max-w-4xl mx-auto px-4 py-8 relative z-10">
+                    <div className="flex items-center justify-between mb-8">
+                        <div className="flex items-center gap-3">
+                            <div className="p-2 bg-indigo-500/20 rounded-lg text-indigo-300">
+                                <Icons.Admin />
+                            </div>
+                            <h2 className="text-xl font-bold text-white">Panel de Profesor</h2>
+                        </div>
+                        <button onClick={onLogout} className="flex items-center gap-2 text-slate-400 hover:text-red-400 px-3 py-2 rounded-lg hover:bg-white/5">
+                            <Icons.LogOut /> Salir
+                        </button>
+                    </div>
+
+                    <div className="glass-panel p-8 rounded-2xl border border-indigo-500/30">
+                        <h3 className="text-2xl font-bold text-white mb-6">Subir Nuevo Material</h3>
+                        
+                        <form onSubmit={handleSubmit} className="space-y-6">
+                            <div>
+                                <label className="block text-slate-400 mb-2 font-medium">Estudiante</label>
+                                <select 
+                                    className="w-full p-3 rounded-xl glass-select"
+                                    value={selectedStudent}
+                                    onChange={e => setSelectedStudent(e.target.value)}
+                                    required
+                                >
+                                    <option value="">Seleccionar Estudiante...</option>
+                                    {STUDENTS_LIST.map(s => (
+                                        <option key={s.slug} value={s.slug}>{s.name}</option>
+                                    ))}
+                                </select>
+                            </div>
+
+                            <div>
+                                <label className="block text-slate-400 mb-2 font-medium">Tipo de Recurso</label>
+                                <div className="flex gap-4">
+                                    <button 
+                                        type="button"
+                                        onClick={() => setResourceType('class')}
+                                        className={`flex-1 py-3 rounded-xl border flex justify-center items-center gap-2 transition-all ${resourceType === 'class' ? 'bg-indigo-600 border-indigo-500 text-white' : 'border-white/10 hover:bg-white/5 text-slate-400'}`}
+                                    >
+                                        <Icons.File /> Nota de Clase
+                                    </button>
+                                    <button 
+                                        type="button"
+                                        onClick={() => setResourceType('recording')}
+                                        className={`flex-1 py-3 rounded-xl border flex justify-center items-center gap-2 transition-all ${resourceType === 'recording' ? 'bg-red-600 border-red-500 text-white' : 'border-white/10 hover:bg-white/5 text-slate-400'}`}
+                                    >
+                                        <Icons.Video /> Grabación
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <label className="block text-slate-400 mb-2 text-sm">Título del Tema</label>
+                                    <input type="text" value={title} onChange={e => setTitle(e.target.value)} required className="w-full p-3 rounded-xl glass-input" placeholder="Ej: Derivadas Parciales" />
+                                </div>
+                                <div>
+                                    <label className="block text-slate-400 mb-2 text-sm">Fecha</label>
+                                    <input type="text" value={date} onChange={e => setDate(e.target.value)} required className="w-full p-3 rounded-xl glass-input" placeholder="Ej: 29 Enero" />
+                                </div>
+                            </div>
+
+                            {resourceType === 'class' && (
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                    <div>
+                                        <label className="block text-slate-400 mb-2 text-sm">Mes</label>
+                                        <select value={month} onChange={e => setMonth(e.target.value)} className="w-full p-3 rounded-xl glass-select">
+                                            <option value="Enero">Enero</option>
+                                            <option value="Febrero">Febrero</option>
+                                            <option value="Marzo">Marzo</option>
+                                            <option value="Abril">Abril</option>
+                                            <option value="Mayo">Mayo</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label className="block text-slate-400 mb-2 text-sm">Descripción Breve</label>
+                                        <input type="text" value={desc} onChange={e => setDesc(e.target.value)} className="w-full p-3 rounded-xl glass-input" placeholder="Resumen de lo visto" />
+                                    </div>
+                                </div>
+                            )}
+
+                            {resourceType === 'recording' && (
+                                <div>
+                                    <label className="block text-slate-400 mb-2 text-sm">Duración</label>
+                                    <input type="text" value={duration} onChange={e => setDuration(e.target.value)} className="w-full p-3 rounded-xl glass-input" placeholder="Ej: 55:00" />
+                                </div>
+                            )}
+
+                            <div>
+                                <label className="block text-slate-400 mb-2 text-sm">
+                                    {resourceType === 'class' ? 'Enlace al PDF / Drive' : 'Enlace al Video (YouTube)'}
+                                </label>
+                                <input type="text" value={link} onChange={e => setLink(e.target.value)} required className="w-full p-3 rounded-xl glass-input" placeholder="https://..." />
+                            </div>
+
+                            <button type="submit" className="w-full py-4 rounded-xl bg-indigo-600 hover:bg-indigo-500 font-bold text-white shadow-lg shadow-indigo-500/30 transition-all flex justify-center items-center gap-2">
+                                <Icons.Upload /> Publicar Ahora
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            );
+        };
+
+        const LoginPage = ({ onLogin }) => {
+            const [username, setUsername] = useState("");
+            const [password, setPassword] = useState("");
+            const [error, setError] = useState("");
+            const [isLoading, setIsLoading] = useState(false);
+
+            const handleSubmit = (e) => {
+                e.preventDefault();
+                setError("");
+                setIsLoading(true);
+
+                setTimeout(() => {
+                    if (username.toLowerCase() === 'admin' && password === 'profe2025') {
+                         onLogin({ role: 'teacher', name: "Carlos Martínez" });
+                         return;
+                    }
+
+                    const student = STUDENTS_LIST.find(
+                        s => s.username.toLowerCase() === username.toLowerCase() && s.password === password
+                    );
+
+                    if (student) {
+                        onLogin({ ...student, role: 'student' });
+                    } else {
+                        setError("Usuario o contraseña incorrectos.");
+                        setIsLoading(false);
+                    }
+                }, 800);
+            };
+
+            return (
+                <div className="min-h-screen flex items-center justify-center px-4 relative z-10">
+                    <motion.div 
+                        initial={{ opacity: 0, y: 20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        className="w-full max-w-md"
+                    >
+                        <div className="text-center mb-8">
+                            <h1 className="text-3xl md:text-4xl font-bold text-slate-100 mb-2">
+                                <AnimatedTitle text="Clases Carlos Martínez" />
+                            </h1>
+                            <p className="text-slate-400">Plataforma Educativa Privada</p>
+                        </div>
+
+                        <div className="glass-panel p-8 rounded-2xl shadow-2xl relative overflow-hidden">
+                            <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500"></div>
+
+                            <div className="flex justify-center mb-6">
+                                <div className="w-20 h-20 rounded-full bg-slate-800 flex items-center justify-center ring-4 ring-indigo-500/20 shadow-lg">
+                                    <Icons.Lock />
+                                </div>
+                            </div>
+
+                            <form onSubmit={handleSubmit} className="space-y-5">
+                                <div>
+                                    <label className="block text-sm font-medium text-slate-400 mb-1">Usuario</label>
+                                    <div className="relative">
+                                        <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-500">
+                                            <Icons.User />
+                                        </div>
+                                        <input 
+                                            type="text"
+                                            required
+                                            className="w-full pl-10 pr-4 py-3 rounded-xl glass-input placeholder-slate-600 transition-all"
+                                            placeholder="Ingresa tu usuario"
+                                            value={username}
+                                            onChange={(e) => setUsername(e.target.value)}
+                                        />
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label className="block text-sm font-medium text-slate-400 mb-1">Contraseña</label>
+                                    <div className="relative">
+                                        <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-500">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                                        </div>
+                                        <input 
+                                            type="password"
+                                            required
+                                            className="w-full pl-10 pr-4 py-3 rounded-xl glass-input placeholder-slate-600 transition-all"
+                                            placeholder="••••••••"
+                                            value={password}
+                                            onChange={(e) => setPassword(e.target.value)}
+                                        />
+                                    </div>
+                                </div>
+
+                                <AnimatePresence>
+                                    {error && (
+                                        <motion.div 
+                                            initial={{ opacity: 0, height: 0 }}
+                                            animate={{ opacity: 1, height: 'auto' }}
+                                            exit={{ opacity: 0, height: 0 }}
+                                            className="text-red-400 text-sm bg-red-400/10 p-3 rounded-lg flex items-center gap-2 border border-red-400/20"
+                                        >
+                                            <span className="block w-1.5 h-1.5 rounded-full bg-red-400"></span>
+                                            {error}
+                                        </motion.div>
+                                    )}
+                                </AnimatePresence>
+
+                                <button 
+                                    type="submit"
+                                    disabled={isLoading}
+                                    className="w-full py-3.5 rounded-xl font-bold text-white bg-indigo-600 hover:bg-indigo-500 transition-all shadow-lg shadow-indigo-500/25 flex justify-center items-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed group"
+                                >
+                                    {isLoading ? (
+                                        <>
+                                            <svg className="animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                                <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+                                                <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                                            </svg>
+                                            Verificando...
+                                        </>
+                                    ) : (
+                                        <>
+                                            Ingresar al Portal
+                                            <Icons.ArrowRight />
+                                        </>
+                                    )}
+                                </button>
+                            </form>
+                        </div>
+                        
+                        <div className="text-center mt-8 text-slate-500 text-sm">
+                            <p>© {new Date().getFullYear()} Clases Carlos Martínez</p>
+                        </div>
+                    </motion.div>
+                </div>
+            );
+        };
+
+        const StudentDashboard = ({ student, onLogout, allData }) => {
+            const myData = allData[student.slug] || getInitialDataFor(student.slug);
+            const isIntermediaryStudent = INTERMEDIARY_STUDENTS.includes(student.slug);
+            const requestPhone = isIntermediaryStudent ? INTERMEDIARY_PHONE : PERSONAL_PHONE;
+            const whatsappMessage = encodeURIComponent(`Hola, soy ${student.name}. Quisiera solicitar una nueva clase.`);
+
+            return (
+                <motion.div 
+                    initial={{ opacity: 0, scale: 0.95 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0, scale: 0.95 }}
+                    className="w-full max-w-7xl mx-auto px-4 sm:px-6 py-8 relative z-10"
+                >
+                    <div className="flex items-center justify-between mb-8">
+                        <div className="flex items-center gap-3">
+                            <h2 className="text-xl font-bold tracking-tight text-white hidden sm:block">Portal Estudiante</h2>
+                        </div>
+                        
+                        <div className="flex items-center gap-4">
+                            <div className="flex items-center gap-3 px-4 py-2 bg-slate-800/50 rounded-full border border-white/5">
+                                <div className={`w-8 h-8 rounded-full bg-gradient-to-tr ${student.color} p-[1.5px]`}>
+                                    <div className="w-full h-full rounded-full bg-slate-900 flex items-center justify-center">
+                                        <span className="text-white text-xs font-bold">{student.name.charAt(0)}</span>
+                                    </div>
+                                </div>
+                                <span className="text-sm font-medium text-slate-200">{student.name}</span>
+                            </div>
+
+                            <button onClick={onLogout} className="flex items-center gap-2 text-slate-400 hover:text-red-400 transition-colors px-3 py-2 rounded-lg hover:bg-white/5">
+                                <Icons.LogOut /> <span className="hidden sm:inline">Salir</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div className="relative rounded-3xl overflow-hidden glass-panel p-8 md:p-12 mb-8 border border-white/10">
+                        <div className={`absolute top-0 right-0 w-96 h-96 bg-gradient-to-br ${student.color} blur-[100px] opacity-20 pointer-events-none`}></div>
+                        
+                        <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+                            <div>
+                                <h1 className="text-4xl md:text-5xl font-bold mb-2 text-white">Hola, {student.name.split(' ')[0]} 👋</h1>
+                                <p className="text-slate-400 text-lg">Aquí tienes todo listo para tu próxima lección.</p>
+                                <div className="mt-4 flex flex-wrap items-center gap-4">
+                                    <div className="flex items-center gap-2 text-sm text-indigo-300 bg-indigo-500/10 px-3 py-1.5 rounded-lg border border-indigo-500/20">
+                                        <Icons.Mail /> <span>Carlossibaja644@gmail.com</span>
+                                    </div>
+                                    <a href={CALENDAR_LINK} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-sm text-emerald-300 bg-emerald-500/10 px-3 py-1.5 rounded-lg border border-emerald-500/20 hover:bg-emerald-500/20 transition-colors">
+                                        <Icons.Calendar /> <span>Ver Disponibilidad</span>
+                                    </a>
+                                </div>
+                            </div>
+                            
+                            <div className="flex flex-col sm:flex-row gap-4">
+                                <motion.a href={`https://wa.me/${requestPhone}?text=${whatsappMessage}`} target="_blank" rel="noopener noreferrer" whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} className="flex items-center justify-center gap-3 px-6 py-4 rounded-xl bg-white/10 border border-white/10 text-white font-semibold hover:bg-white/20 transition-all">
+                                    <Icons.Message /> Solicitar Clase
+                                </motion.a>
+
+                                <motion.a href={myData.meetLink} target="_blank" rel="noopener noreferrer" whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} className={`flex items-center justify-center gap-3 px-8 py-4 rounded-xl bg-gradient-to-r ${student.color} text-white font-bold shadow-lg shadow-purple-900/20 hover:shadow-purple-500/30 transition-all`}>
+                                    <Icons.Video /> Unirse a Clase en Vivo
+                                </motion.a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                        <div className="lg:col-span-2 space-y-8">
+                            <div className="glass-panel rounded-2xl p-6 border border-white/10">
+                                <h2 className="text-2xl font-bold mb-6 flex items-center gap-3">
+                                    <Icons.File /> Notas de Clase
+                                </h2>
+
+                                <div className="relative border-l border-slate-700 ml-3 space-y-8">
+                                    {myData.classes && myData.classes.length > 0 ? myData.classes.map((cls, idx) => (
+                                        <div key={idx} className="relative pl-8 group">
+                                            <div className="absolute -left-[5px] top-2 w-2.5 h-2.5 rounded-full bg-indigo-500 ring-4 ring-slate-900"></div>
+                                            <div className="glass-panel p-5 rounded-xl border border-white/5 hover:bg-white/5 transition-all glass-card-hover cursor-pointer">
+                                                <div className="flex flex-wrap items-center justify-between gap-4 mb-2">
+                                                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
+                                                        <Icons.Calendar /> {cls.date}
+                                                    </span>
+                                                    <span className="text-xs text-slate-500 uppercase tracking-wider">{cls.month}</span>
+                                                </div>
+                                                <h3 className="text-xl font-semibold text-white mb-2">{cls.title}</h3>
+                                                <p className="text-slate-400 text-sm mb-4">{cls.desc}</p>
+                                                <a href={cls.file} target="_blank" rel="noopener noreferrer" className="text-sm font-medium text-indigo-400 hover:text-indigo-300 flex items-center gap-2">
+                                                    Ver Nota / Archivo <Icons.ArrowRight />
+                                                </a>
+                                            </div>
+                                        </div>
+                                    )) : (
+                                        <p className="pl-8 text-slate-500">No hay notas registradas aún.</p>
+                                    )}
+                                </div>
+                            </div>
+                        </div>
+
+                        <div className="space-y-8">
+                            <div className="glass-panel rounded-2xl p-6 border border-white/10">
+                                <h3 className="text-xl font-bold mb-5 flex items-center gap-2">
+                                    <span className="w-8 h-8 rounded-lg bg-emerald-500/10 flex items-center justify-center text-emerald-400"><Icons.Check /></span>
+                                    Tareas
+                                </h3>
+                                <div className="space-y-3">
+                                    {myData.tasks && myData.tasks.map((task, idx) => (
+                                        <div key={idx} className="p-3 rounded-xl bg-white/5 border border-white/5 flex items-start gap-3">
+                                            <div className={`mt-1 w-5 h-5 rounded-md border-2 flex items-center justify-center ${task.status === 'completed' ? 'bg-emerald-500 border-emerald-500' : 'border-slate-500'}`}>
+                                                {task.status === 'completed' && <svg className="w-3 h-3 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M5 13l4 4L19 7" /></svg>}
+                                            </div>
+                                            <div>
+                                                <p className={`text-sm font-medium ${task.status === 'completed' ? 'text-slate-500 line-through' : 'text-slate-200'}`}>{task.title}</p>
+                                                <p className="text-xs text-slate-500 mt-1">Vence: {task.dueDate}</p>
+                                            </div>
+                                        </div>
+                                    ))}
+                                    {(!myData.tasks || myData.tasks.length === 0) && <p className="text-slate-500 text-sm">¡Todo al día!</p>}
+                                </div>
+                            </div>
+
+                            <div className="glass-panel rounded-2xl p-6 border border-white/10">
+                                <h3 className="text-xl font-bold mb-5 flex items-center gap-2">
+                                    <span className="w-8 h-8 rounded-lg bg-red-500/10 flex items-center justify-center text-red-400"><Icons.Play /></span>
+                                    Clases Grabadas
+                                </h3>
+                                <div className="space-y-4">
+                                    {myData.recordings && myData.recordings.map((video, idx) => (
+                                        <a key={idx} href={video.url || "#"} target="_blank" rel="noopener noreferrer" className="block group">
+                                            <div className="relative rounded-lg overflow-hidden aspect-video mb-2">
+                                                <img src={video.thumbnail} alt={video.title} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110 opacity-80 group-hover:opacity-100" />
+                                                <div className="absolute inset-0 flex items-center justify-center bg-black/30 group-hover:bg-transparent transition-colors">
+                                                    <div className="w-10 h-10 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center">
+                                                        <svg className="w-5 h-5 text-white fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                                                    </div>
+                                                </div>
+                                                <div className="absolute top-2 left-2 px-2 py-0.5 bg-black/60 backdrop-blur-sm rounded text-[10px] font-semibold text-white uppercase tracking-wider">
+                                                    {video.type || 'Clase'}
+                                                </div>
+                                                <span className="absolute bottom-2 right-2 px-1.5 py-0.5 bg-black/80 text-white text-[10px] font-bold rounded">{video.duration}</span>
+                                            </div>
+                                            <p className="text-sm font-medium text-slate-300 group-hover:text-white transition-colors leading-tight">{video.title}</p>
+                                        </a>
+                                    ))}
+                                    {(!myData.recordings || myData.recordings.length === 0) && <p className="text-slate-500 text-sm">No hay clases grabadas.</p>}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </motion.div>
+            );
+        };
+
+        const App = () => {
+            const [view, setView] = useState('login'); 
+            const [currentUser, setCurrentUser] = useState(null);
+            const [allDashboards, setAllDashboards] = useState(INITIAL_DASHBOARD_DATA);
+
+            const handleAddResource = (studentSlug, resource) => {
+                setAllDashboards(prevData => {
+                    const newData = { ...prevData };
+                    if (!newData[studentSlug]) {
+                        newData[studentSlug] = getInitialDataFor(studentSlug);
+                    }
+
+                    if (resource.type === 'class') {
+                        newData[studentSlug].classes = [resource.data, ...newData[studentSlug].classes];
+                    } else if (resource.type === 'recording') {
+                        newData[studentSlug].recordings = [resource.data, ...newData[studentSlug].recordings];
+                    }
+                    return newData;
+                });
+            };
+
+            const handleLogin = (user) => {
+                setCurrentUser(user);
+                if (user.role === 'teacher') {
+                    setView('teacher');
+                } else {
+                    setView('dashboard');
+                }
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            };
+
+            const handleLogout = () => {
+                setCurrentUser(null);
+                setView('login');
+            };
+
+            return (
+                <div className="min-h-screen relative text-slate-200 selection:bg-indigo-500 selection:text-white flex flex-col">
+                    <BackgroundBlobs />
+                    
+                    <main className="flex-grow flex flex-col relative z-10">
+                        <AnimatePresence mode="wait">
+                            {view === 'login' && <LoginPage key="login" onLogin={handleLogin} />}
+                            {view === 'dashboard' && currentUser && (
+                                <StudentDashboard 
+                                    key="dashboard" 
+                                    student={currentUser} 
+                                    onLogout={handleLogout}
+                                    allData={allDashboards}
+                                />
+                            )}
+                            {view === 'teacher' && currentUser && (
+                                <TeacherDashboard 
+                                    key="teacher" 
+                                    onLogout={handleLogout}
+                                    onAddResource={handleAddResource}
+                                />
+                            )}
+                        </AnimatePresence>
+                    </main>
+
+                    <WhatsAppButton />
+                </div>
+            );
+        };
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+
+  <script defer src="/assets/site-shell.js"></script>
+</body>
+</html>

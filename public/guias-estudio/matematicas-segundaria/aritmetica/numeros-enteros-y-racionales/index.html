@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Números Enteros - Aprende Matemáticas Divirtiéndote</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --color-primary: #4361ee;
+            --color-secondary: #3a0ca3;
+            --color-accent: #7209b7;
+            --color-light: #f8f9fa;
+            --color-dark: #212529;
+            --color-success: #4cc9f0;
+            --color-warning: #f72585;
+            --color-positive: #38b000;
+            --color-negative: #e63946;
+            --border-radius: 12px;
+            --box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--color-light);
+            color: var(--color-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,255,255,0.1)"/></svg>');
+            background-size: cover;
+        }
+
+        .header h1 {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            position: relative;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .header p {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .header .math-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        /* Navigation */
+        .nav {
+            background-color: white;
+            box-shadow: var(--box-shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--color-primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--color-dark);
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--color-primary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--color-primary);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 60px 0;
+        }
+
+        .section {
+            margin-bottom: 80px;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            margin-bottom: 30px;
+            color: var(--color-secondary);
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, var(--color-primary), var(--color-accent));
+            border-radius: 2px;
+        }
+
+        .card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 30px;
+            margin-bottom: 30px;
+            transition: var(--transition);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--color-primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card h3 i {
+            color: var(--color-accent);
+        }
+
+        /* Number Line */
+        .number-line-container {
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 30px;
+            margin: 40px 0;
+            overflow-x: auto;
+        }
+
+        .number-line {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 80px;
+            position: relative;
+            margin: 20px 0;
+            min-width: 800px;
+        }
+
+        .number-line::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background-color: var(--color-dark);
+            transform: translateY(-50%);
+        }
+
+        .number-point {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background-color: var(--color-primary);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: var(--transition);
+            z-index: 2;
+        }
+
+        .number-point:hover {
+            transform: translateY(-50%) scale(1.2);
+            box-shadow: 0 0 0 5px rgba(67, 97, 238, 0.3);
+        }
+
+        .number-point.negative {
+            background-color: var(--color-negative);
+        }
+
+        .number-point.positive {
+            background-color: var(--color-positive);
+        }
+
+        .number-label {
+            position: absolute;
+            top: calc(50% + 25px);
+            font-weight: bold;
+            color: var(--color-dark);
+        }
+
+        /* Interactive Examples */
+        .interactive-example {
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 30px;
+            margin: 40px 0;
+        }
+
+        .example-controls {
+            display: flex;
+            gap: 15px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .example-btn {
+            padding: 12px 25px;
+            background-color: var(--color-primary);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .example-btn:hover {
+            background-color: var(--color-secondary);
+            transform: translateY(-3px);
+        }
+
+        .example-result {
+            margin-top: 20px;
+            padding: 20px;
+            background-color: rgba(67, 97, 238, 0.1);
+            border-radius: var(--border-radius);
+            display: none;
+        }
+
+        .example-result.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Practice Section */
+        .practice-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .practice-card {
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 25px;
+            transition: var(--transition);
+            border-top: 5px solid var(--color-primary);
+        }
+
+        .practice-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .practice-card h4 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: var(--color-secondary);
+        }
+
+        .practice-card p {
+            margin-bottom: 20px;
+        }
+
+        .check-btn {
+            padding: 10px 20px;
+            background-color: var(--color-success);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .check-btn:hover {
+            background-color: #2a9dcc;
+        }
+
+        /* Visual Representations */
+        .visual-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .visual-item {
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 25px;
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .visual-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .visual-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: var(--color-primary);
+        }
+
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, var(--color-secondary) 0%, var(--color-dark) 100%);
+            color: white;
+            padding: 60px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-section h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background-color: var(--color-accent);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: white;
+            padding-left: 5px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.5rem;
+            }
+            
+            .nav-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/assets/site-shell.css">
+  <meta name="site-route" content="/guias-estudio/matematicas-segundaria/aritmetica/numeros-enteros-y-racionales">
+  <meta name="site-category" content="Matemáticas">
+  <meta name="site-label" content="Numeros enteros y racionales">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <span class="math-icon">🔢</span>
+            <h1>Números Enteros</h1>
+            <p>Domina los conceptos básicos de los números enteros de forma divertida y visual</p>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="container nav-container">
+            <a href="/" class="logo">
+                <i class="fas fa-calculator"></i>
+                Matemáticas Jóvenes
+            </a>
+            <div class="nav-links">
+                <a href="#que-son">¿Qué son?</a>
+                <a href="#representacion">Representación</a>
+                <a href="#operaciones">Operaciones</a>
+                <a href="#practica">Práctica</a>
+                <a href="#aplicaciones">Aplicaciones</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- ¿Qué son los números enteros? -->
+            <section id="que-son" class="section">
+                <h2 class="section-title">¿Qué son los números enteros?</h2>
+                <div class="card">
+                    <h3><i class="fas fa-question-circle"></i> Definición</h3>
+                    <p>Los números enteros son aquellos que no tienen parte decimal. Incluyen:</p>
+                    <ul style="margin: 15px 0 15px 20px;">
+                        <li><strong>Números positivos:</strong> 1, 2, 3, 4, ...</li>
+                        <li><strong>El cero:</strong> 0</li>
+                        <li><strong>Números negativos:</strong> -1, -2, -3, -4, ...</li>
+                    </ul>
+                    <p>Se representan con el símbolo <strong>ℤ</strong> y forman un conjunto infinito en ambas direcciones.</p>
+                </div>
+                <div class="card">
+                    <h3><i class="fas fa-lightbulb"></i> ¿Por qué son importantes?</h3>
+                    <p>Los números enteros nos permiten representar situaciones de la vida real que involucran:</p>
+                    <div class="visual-grid">
+                        <div class="visual-item">
+                            <div class="visual-icon"><i class="fas fa-temperature-low"></i></div>
+                            <h4>Temperaturas</h4>
+                            <p>Por debajo y por encima de cero</p>
+                        </div>
+                        <div class="visual-item">
+                            <div class="visual-icon"><i class="fas fa-money-bill-wave"></i></div>
+                            <h4>Deudas y ganancias</h4>
+                            <p>Pérdidas (negativas) y ganancias (positivas)</p>
+                        </div>
+                        <div class="visual-item">
+                            <div class="visual-icon"><i class="fas fa-mountain"></i></div>
+                            <h4>Altitudes</h4>
+                            <p>Por encima y por debajo del nivel del mar</p>
+                        </div>
+                        <div class="visual-item">
+                            <div class="visual-icon"><i class="fas fa-history"></i></div>
+                            <h4>Linea de tiempo</h4>
+                            <p>Años antes y después de un evento</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Representación en la recta numérica -->
+            <section id="representacion" class="section">
+                <h2 class="section-title">Representación en la recta numérica</h2>
+                <div class="card">
+                    <h3><i class="fas fa-ruler-combined"></i> La recta numérica</h3>
+                    <p>Los números enteros se pueden representar en una línea recta donde:</p>
+                    <ul style="margin: 15px 0 15px 20px;">
+                        <li>Los números positivos están a la <strong>derecha</strong> del cero</li>
+                        <li>Los números negativos están a la <strong>izquierda</strong> del cero</li>
+                        <li>El cero es el punto de referencia central</li>
+                    </ul>
+                </div>
+                
+                <div class="number-line-container">
+                    <h3 style="text-align: center; margin-bottom: 20px;">Recta Numérica Interactiva</h3>
+                    <div class="number-line">
+                        <!-- Los puntos se generarán con JavaScript -->
+                    </div>
+                    <p style="text-align: center; margin-top: 20px; font-style: italic;">Haz clic en los números para aprender más sobre ellos</p>
+                </div>
+                
+                <div class="card">
+                    <h3><i class="fas fa-sort-amount-down"></i> Orden en los números enteros</h3>
+                    <p>En la recta numérica, un número es mayor que otro si está situado más a la derecha.</p>
+                    <p><strong>Ejemplo:</strong> -5 < -2 < 0 < 3 < 7</p>
+                    <div class="example-controls">
+                        <button class="example-btn" onclick="showExample('order')">
+                            <i class="fas fa-play-circle"></i> Ver ejemplo
+                        </button>
+                    </div>
+                    <div id="order-example" class="example-result">
+                        <p>Para ordenar números enteros, simplemente imagínalos en la recta numérica:</p>
+                        <p><strong>-8, 2, -1, 5, 0, -3</strong></p>
+                        <p>Ordenados de menor a mayor: <strong>-8 < -3 < -1 < 0 < 2 < 5</strong></p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Operaciones con números enteros -->
+            <section id="operaciones" class="section">
+                <h2 class="section-title">Operaciones con números enteros</h2>
+                
+                <div class="practice-container">
+                    <div class="practice-card">
+                        <h4><i class="fas fa-plus"></i> Suma</h4>
+                        <p>Al sumar números enteros:</p>
+                        <ul style="margin: 10px 0 10px 20px;">
+                            <li>Si tienen el mismo signo, se suman y se conserva el signo</li>
+                            <li>Si tienen signos diferentes, se restan y se conserva el signo del mayor</li>
+                        </ul>
+                        <button class="check-btn" onclick="showExample('suma')">
+                            <i class="fas fa-calculator"></i> Ejemplos
+                        </button>
+                    </div>
+                    
+                    <div class="practice-card">
+                        <h4><i class="fas fa-minus"></i> Resta</h4>
+                        <p>Para restar números enteros, cambiamos el signo del sustraendo y luego sumamos:</p>
+                        <p>a - b = a + (-b)</p>
+                        <button class="check-btn" onclick="showExample('resta')">
+                            <i class="fas fa-calculator"></i> Ejemplos
+                        </button>
+                    </div>
+                    
+                    <div class="practice-card">
+                        <h4><i class="fas fa-times"></i> Multiplicación</h4>
+                        <p>Regla de signos:</p>
+                        <ul style="margin: 10px 0 10px 20px;">
+                            <li>(+) × (+) = +</li>
+                            <li>(+) × (-) = -</li>
+                            <li>(-) × (+) = -</li>
+                            <li>(-) × (-) = +</li>
+                        </ul>
+                        <button class="check-btn" onclick="showExample('multiplicacion')">
+                            <i class="fas fa-calculator"></i> Ejemplos
+                        </button>
+                    </div>
+                    
+                    <div class="practice-card">
+                        <h4><i class="fas fa-divide"></i> División</h4>
+                        <p>La división sigue la misma regla de signos que la multiplicación.</p>
+                        <p>No se puede dividir entre cero.</p>
+                        <button class="check-btn" onclick="showExample('division')">
+                            <i class="fas fa-calculator"></i> Ejemplos
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Ejemplos interactivos -->
+                <div class="interactive-example">
+                    <h3>Practica con operaciones</h3>
+                    <p>Selecciona una operación para ver ejemplos detallados:</p>
+                    
+                    <div class="example-controls">
+                        <button class="example-btn" onclick="showOperationExample('suma')">
+                            <i class="fas fa-plus"></i> Suma
+                        </button>
+                        <button class="example-btn" onclick="showOperationExample('resta')">
+                            <i class="fas fa-minus"></i> Resta
+                        </button>
+                        <button class="example-btn" onclick="showOperationExample('multiplicacion')">
+                            <i class="fas fa-times"></i> Multiplicación
+                        </button>
+                        <button class="example-btn" onclick="showOperationExample('division')">
+                            <i class="fas fa-divide"></i> División
+                        </button>
+                    </div>
+                    
+                    <div id="operation-example" class="example-result">
+                        <!-- El contenido se llenará con JavaScript -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sección de práctica -->
+            <section id="practica" class="section">
+                <h2 class="section-title">¡Pon a prueba tus conocimientos!</h2>
+                
+                <div class="practice-container">
+                    <div class="practice-card">
+                        <h4><i class="fas fa-sort-numeric-down"></i> Ordenar números</h4>
+                        <p>Ordena estos números de menor a mayor: -3, 7, -1, 0, -5, 2</p>
+                        <button class="check-btn" onclick="checkOrder()">
+                            <i class="fas fa-check"></i> Comprobar
+                        </button>
+                        <p id="order-result" style="margin-top: 10px; display: none;"></p>
+                    </div>
+                    
+                    <div class="practice-card">
+                        <h4><i class="fas fa-calculator"></i> Operaciones básicas</h4>
+                        <p>Resuelve: (-5) + 8 - (-3) × 2</p>
+                        <button class="check-btn" onclick="checkCalculation()">
+                            <i class="fas fa-check"></i> Comprobar
+                        </button>
+                        <p id="calc-result" style="margin-top: 10px; display: none;"></p>
+                    </div>
+                    
+                    <div class="practice-card">
+                        <h4><i class="fas fa-temperature-low"></i> Problema de temperatura</h4>
+                        <p>Si la temperatura es de -5°C y sube 8°C, ¿cuál es la nueva temperatura?</p>
+                        <button class="check-btn" onclick="checkTemperature()">
+                            <i class="fas fa-check"></i> Comprobar
+                        </button>
+                        <p id="temp-result" style="margin-top: 10px; display: none;"></p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Aplicaciones en la vida real -->
+            <section id="aplicaciones" class="section">
+                <h2 class="section-title">Aplicaciones en la vida real</h2>
+                
+                <div class="card">
+                    <h3><i class="fas fa-globe-americas"></i> Los números enteros en nuestro día a día</h3>
+                    <p>Los números enteros están presentes en muchas situaciones cotidianas:</p>
+                    
+                    <div class="visual-grid">
+                        <div class="visual-item">
+                            <div class="visual-icon"><i class="fas fa-piggy-bank"></i></div>
+                            <h4>Finanzas personales</h4>
+                            <p>Ingresos (positivos) y gastos (negativos) en tu cuenta bancaria</p>
+                        </div>
+                        <div class="visual-item">
+                            <div class="visual-icon"><i class="fas fa-futbol"></i></div>
+                            <h4>Deportes</h4>
+                            <p>Goles a favor (+) y en contra (-) en una liga deportiva</p>
+                        </div>
+                        <div class="visual-item">
+                            <div class="visual-icon"><i class="fas fa-building"></i></div>
+                            <h4>Edificios</h4>
+                            <p>Pisos por encima (positivos) y por debajo (negativos) del nivel de la calle</p>
+                        </div>
+                        <div class="visual-item">
+                            <div class="visual-icon"><i class="fas fa-gamepad"></i></div>
+                            <h4>Videojuegos</h4>
+                            <p>Puntos ganados (+) y perdidos (-) en partidas competitivas</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3><i class="fas fa-rocket"></i> ¿Listo para el siguiente nivel?</h3>
+                    <p>Ahora que dominas los números enteros, puedes explorar otros temas matemáticos:</p>
+                    <div class="example-controls">
+                        <button class="example-btn" onclick="window.location.href='fracciones.html'">
+                            <i class="fas fa-forward"></i> Fracciones
+                        </button>
+                        <button class="example-btn" onclick="window.location.href='decimales.html'">
+                            <i class="fas fa-forward"></i> Números Decimales
+                        </button>
+                        <button class="example-btn" onclick="window.location.href='algebra.html'">
+                            <i class="fas fa-forward"></i> Álgebra Básica
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Matemáticas Jóvenes</h3>
+                    <p>Aprende matemáticas de forma divertida y accesible. Diseñado especialmente para estudiantes que quieren dominar los conceptos matemáticos fundamentales.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Enlaces Rápidos</h3>
+                    <ul class="footer-links">
+                        <li><a href="/">Inicio</a></li>
+                        <li><a href="aritmetica.html">Aritmética</a></li>
+                        <li><a href="algebra.html">Álgebra</a></li>
+                        <li><a href="geometria.html">Geometría</a></li>
+                        <li><a href="ejercicios.html">Ejercicios</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Contacto</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-envelope"></i> info@matematicasjovenes.com</li>
+                        <li><i class="fas fa-phone"></i> +57 310 310 6954</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Medellín, Colombia</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2023 Matemáticas Jóvenes. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Crear la recta numérica interactiva
+        function createNumberLine() {
+            const numberLine = document.querySelector('.number-line');
+            const numbers = [-5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5];
+            
+            numbers.forEach(num => {
+                const point = document.createElement('div');
+                point.className = `number-point ${num < 0 ? 'negative' : num > 0 ? 'positive' : ''}`;
+                point.textContent = num;
+                point.style.left = `${(num + 5) * 10}%`;
+                
+                const label = document.createElement('div');
+                label.className = 'number-label';
+                label.textContent = num;
+                label.style.left = `${(num + 5) * 10}%`;
+                
+                point.addEventListener('click', () => {
+                    alert(`Número ${num}. ${getNumberInfo(num)}`);
+                });
+                
+                numberLine.appendChild(point);
+                numberLine.appendChild(label);
+            });
+        }
+        
+        function getNumberInfo(num) {
+            if (num === 0) return "El cero es el elemento neutro de la suma.";
+            if (num > 0) return `Es un número positivo. Su opuesto es ${-num}.`;
+            return `Es un número negativo. Su opuesto es ${-num}.`;
+        }
+        
+        // Mostrar ejemplos
+        function showExample(type) {
+            // Ocultar todos los ejemplos primero
+            document.querySelectorAll('.example-result').forEach(el => {
+                el.classList.remove('active');
+            });
+            
+            // Mostrar el ejemplo solicitado
+            document.getElementById(`${type}-example`).classList.add('active');
+        }
+        
+        function showOperationExample(operation) {
+            const exampleDiv = document.getElementById('operation-example');
+            let content = '';
+            
+            switch(operation) {
+                case 'suma':
+                    content = `
+                        <h4>Ejemplos de suma:</h4>
+                        <p><strong>Mismo signo:</strong> 5 + 3 = 8 | (-5) + (-3) = -8</p>
+                        <p><strong>Signos diferentes:</strong> 5 + (-3) = 2 | (-5) + 3 = -2</p>
+                        <p><strong>Propiedad conmutativa:</strong> a + b = b + a</p>
+                        <p><strong>Elemento neutro:</strong> a + 0 = a</p>
+                    `;
+                    break;
+                case 'resta':
+                    content = `
+                        <h4>Ejemplos de resta:</h4>
+                        <p>5 - 3 = 5 + (-3) = 2</p>
+                        <p>5 - (-3) = 5 + 3 = 8</p>
+                        <p>(-5) - 3 = (-5) + (-3) = -8</p>
+                        <p>(-5) - (-3) = (-5) + 3 = -2</p>
+                    `;
+                    break;
+                case 'multiplicacion':
+                    content = `
+                        <h4>Ejemplos de multiplicación:</h4>
+                        <p>5 × 3 = 15</p>
+                        <p>5 × (-3) = -15</p>
+                        <p>(-5) × 3 = -15</p>
+                        <p>(-5) × (-3) = 15</p>
+                        <p><strong>Propiedad conmutativa:</strong> a × b = b × a</p>
+                        <p><strong>Elemento neutro:</strong> a × 1 = a</p>
+                    `;
+                    break;
+                case 'division':
+                    content = `
+                        <h4>Ejemplos de división:</h4>
+                        <p>15 ÷ 3 = 5</p>
+                        <p>15 ÷ (-3) = -5</p>
+                        <p>(-15) ÷ 3 = -5</p>
+                        <p>(-15) ÷ (-3) = 5</p>
+                        <p><strong>Importante:</strong> No se puede dividir entre cero</p>
+                    `;
+                    break;
+            }
+            
+            exampleDiv.innerHTML = content;
+            exampleDiv.classList.add('active');
+        }
+        
+        // Verificar respuestas de práctica
+        function checkOrder() {
+            const result = document.getElementById('order-result');
+            result.textContent = "¡Correcto! El orden es: -5 < -3 < -1 < 0 < 2 < 7";
+            result.style.display = 'block';
+            result.style.color = 'var(--color-positive)';
+        }
+        
+        function checkCalculation() {
+            const result = document.getElementById('calc-result');
+            result.textContent = "¡Correcto! (-5) + 8 - (-3) × 2 = (-5) + 8 - (-6) = 3 + 6 = 9";
+            result.style.display = 'block';
+            result.style.color = 'var(--color-positive)';
+        }
+        
+        function checkTemperature() {
+            const result = document.getElementById('temp-result');
+            result.textContent = "¡Correcto! -5°C + 8°C = 3°C";
+            result.style.display = 'block';
+            result.style.color = 'var(--color-positive)';
+        }
+        
+        // Inicializar la página
+        document.addEventListener('DOMContentLoaded', function() {
+            createNumberLine();
+            
+            // Smooth scrolling para los enlaces de navegación
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+        });
+    </script>
+
+  <script defer src="/assets/site-shell.js"></script>
+</body>
+</html>

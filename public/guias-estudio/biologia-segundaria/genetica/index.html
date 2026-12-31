@@ -1,0 +1,1308 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Genética: Un Mundo Feliz - Centro de Condicionamiento Central</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --color-alfa: #c0392b;
+            --color-beta: #e67e22;
+            --color-gamma: #f39c12;
+            --color-delta: #16a085;
+            --color-epsilon: #7f8c8d;
+            --color-soma: #9b59b6;
+            --color-fondo: #0a0e27;
+            --color-fondo-card: #1a1f3a;
+            --color-texto: #ecf0f1;
+            --color-acento: #3498db;
+            --color-peligro: #e74c3c;
+            --color-exito: #2ecc71;
+            --sombra-neon: 0 0 20px rgba(52, 152, 219, 0.5);
+            --sombra-roja: 0 0 20px rgba(192, 57, 43, 0.5);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Courier New', 'Consolas', monospace;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 50%, #2c3e50 100%);
+            color: var(--color-texto);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Efecto Matrix de fondo */
+        .matrix-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            opacity: 0.03;
+            pointer-events: none;
+            background: repeating-linear-gradient(
+                0deg,
+                transparent,
+                transparent 2px,
+                rgba(52, 152, 219, 0.03) 2px,
+                rgba(52, 152, 219, 0.03) 4px
+            );
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* NAVBAR DISTÓPICA */
+        .navbar {
+            background: rgba(26, 31, 58, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid var(--color-acento);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--color-acento);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-shadow: 0 0 10px var(--color-acento);
+            letter-spacing: 2px;
+        }
+
+        .logo-icon {
+            font-size: 2rem;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-link {
+            color: var(--color-texto);
+            text-decoration: none;
+            padding: 8px 15px;
+            border: 1px solid transparent;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .nav-link:hover {
+            color: var(--color-acento);
+            border-color: var(--color-acento);
+            box-shadow: var(--sombra-neon);
+        }
+
+        .nav-link::before {
+            content: '>';
+            position: absolute;
+            left: 0;
+            opacity: 0;
+            transition: all 0.3s;
+        }
+
+        .nav-link:hover::before {
+            opacity: 1;
+            left: -10px;
+        }
+
+        /* HERO SECTION - DISTÓPICO */
+        .hero {
+            padding: 100px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 50% 50%, rgba(52, 152, 219, 0.1), transparent);
+            animation: scanline 8s linear infinite;
+        }
+
+        @keyframes scanline {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(100%); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            color: var(--color-acento);
+            text-shadow: 0 0 20px var(--color-acento);
+            letter-spacing: 3px;
+            animation: glitch 5s infinite;
+        }
+
+        @keyframes glitch {
+            0%, 90%, 100% { transform: translate(0); }
+            92% { transform: translate(-2px, 2px); }
+            94% { transform: translate(2px, -2px); }
+            96% { transform: translate(-2px, -2px); }
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: var(--color-soma);
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+
+        .quote-box {
+            background: rgba(155, 89, 182, 0.2);
+            border-left: 4px solid var(--color-soma);
+            padding: 20px;
+            margin: 40px auto;
+            max-width: 800px;
+            font-style: italic;
+            font-size: 1.2rem;
+            box-shadow: var(--sombra-neon);
+        }
+
+        /* CASTAS SISTEMA */
+        .castas-system {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 40px 0;
+        }
+
+        .casta-badge {
+            padding: 15px;
+            text-align: center;
+            border-radius: 10px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .casta-badge:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .casta-alfa { background: var(--color-alfa); border-color: var(--color-alfa); }
+        .casta-beta { background: var(--color-beta); border-color: var(--color-beta); }
+        .casta-gamma { background: var(--color-gamma); border-color: var(--color-gamma); }
+        .casta-delta { background: var(--color-delta); border-color: var(--color-delta); }
+        .casta-epsilon { background: var(--color-epsilon); border-color: var(--color-epsilon); }
+
+        /* SECCIONES DE CONTENIDO */
+        .content-section {
+            background: var(--color-fondo-card);
+            border: 1px solid rgba(52, 152, 219, 0.3);
+            border-radius: 15px;
+            padding: 40px;
+            margin-bottom: 40px;
+            box-shadow: var(--sombra-neon);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .content-section::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--color-acento), var(--color-soma));
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            color: var(--color-acento);
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .section-title::after {
+            content: "";
+            flex: 1;
+            height: 2px;
+            background: linear-gradient(to right, var(--color-acento), transparent);
+        }
+
+        /* LABORATORIO DE CONDICIONAMIENTO */
+        .lab-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 30px 0;
+        }
+
+        .lab-card {
+            background: rgba(26, 31, 58, 0.8);
+            border: 2px solid var(--color-acento);
+            border-radius: 15px;
+            padding: 30px;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .lab-card::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(52, 152, 219, 0.1), transparent);
+            animation: rotate 10s linear infinite;
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .lab-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(52, 152, 219, 0.4);
+            border-color: var(--color-soma);
+        }
+
+        .lab-number {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 3rem;
+            color: rgba(52, 152, 219, 0.2);
+            font-weight: bold;
+        }
+
+        .lab-title {
+            font-size: 1.5rem;
+            color: var(--color-acento);
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .lab-description {
+            line-height: 1.8;
+            position: relative;
+            z-index: 2;
+            margin-bottom: 20px;
+        }
+
+        .lab-reference {
+            background: rgba(155, 89, 182, 0.2);
+            padding: 15px;
+            border-radius: 10px;
+            font-style: italic;
+            font-size: 0.9rem;
+            border-left: 3px solid var(--color-soma);
+            position: relative;
+            z-index: 2;
+        }
+
+        /* SIMULADOR GENÉTICO DISTÓPICO */
+        .dystopian-simulator {
+            background: linear-gradient(135deg, rgba(192, 57, 43, 0.1), rgba(155, 89, 182, 0.1));
+            border: 2px solid var(--color-peligro);
+            border-radius: 15px;
+            padding: 40px;
+            margin: 40px 0;
+            position: relative;
+        }
+
+        .simulator-warning {
+            background: var(--color-peligro);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            animation: blink 2s infinite;
+        }
+
+        @keyframes blink {
+            0%, 50%, 100% { opacity: 1; }
+            25%, 75% { opacity: 0.7; }
+        }
+
+        .control-panel {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .control-group {
+            background: rgba(26, 31, 58, 0.6);
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid rgba(52, 152, 219, 0.3);
+        }
+
+        .control-label {
+            color: var(--color-acento);
+            font-weight: bold;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+
+        .control-select {
+            width: 100%;
+            padding: 12px;
+            background: var(--color-fondo-card);
+            color: var(--color-texto);
+            border: 2px solid var(--color-acento);
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .control-select:focus {
+            outline: none;
+            box-shadow: var(--sombra-neon);
+            border-color: var(--color-soma);
+        }
+
+        .control-select:hover {
+            border-color: var(--color-soma);
+        }
+
+        .action-btn {
+            background: linear-gradient(135deg, var(--color-peligro), var(--color-soma));
+            color: white;
+            border: none;
+            padding: 18px 40px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin: 30px auto;
+            box-shadow: 0 10px 30px rgba(192, 57, 43, 0.4);
+        }
+
+        .action-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(192, 57, 43, 0.6);
+        }
+
+        .results-display {
+            background: rgba(26, 31, 58, 0.8);
+            border: 2px solid var(--color-exito);
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 30px;
+            display: none;
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .result-card {
+            background: rgba(46, 204, 113, 0.1);
+            border: 2px solid var(--color-exito);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .result-value {
+            font-size: 2.5rem;
+            color: var(--color-exito);
+            font-weight: bold;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .result-label {
+            font-size: 0.9rem;
+            color: var(--color-texto);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* BOKAVOSKY PROCESS VISUALIZATION */
+        .bokanovsky-viz {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+
+        .embryo-icon {
+            font-size: 3rem;
+            animation: grow 2s infinite;
+            filter: drop-shadow(0 0 10px var(--color-acento));
+        }
+
+        @keyframes grow {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        .arrow {
+            font-size: 2rem;
+            color: var(--color-acento);
+        }
+
+        /* TERMINAL DE COMANDOS */
+        .terminal {
+            background: #000;
+            border: 2px solid var(--color-acento);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 30px 0;
+            font-family: 'Courier New', monospace;
+            box-shadow: var(--sombra-neon);
+        }
+
+        .terminal-header {
+            color: var(--color-acento);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .terminal-content {
+            color: #0f0;
+            line-height: 1.8;
+        }
+
+        .terminal-prompt {
+            color: var(--color-acento);
+        }
+
+        .terminal-cursor {
+            animation: cursor-blink 1s infinite;
+        }
+
+        @keyframes cursor-blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+
+        /* FOOTER DISTÓPICO */
+        .footer {
+            background: var(--color-fondo-card);
+            border-top: 2px solid var(--color-acento);
+            padding: 40px 0 20px;
+            margin-top: 80px;
+            text-align: center;
+        }
+
+        .footer-warning {
+            background: var(--color-peligro);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            font-weight: bold;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .footer-link {
+            color: var(--color-acento);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .footer-link:hover {
+            color: var(--color-soma);
+            text-shadow: 0 0 10px var(--color-soma);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .nav-menu { flex-direction: column; gap: 10px; }
+            .castas-system { grid-template-columns: 1fr; }
+            .lab-container { grid-template-columns: 1fr; }
+        }
+    </style>
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/assets/site-shell.css">
+  <meta name="site-route" content="/guias-estudio/biologia-segundaria/genetica">
+  <meta name="site-category" content="Biología">
+  <meta name="site-label" content="Genetica">
+</head>
+<body>
+    <div class="matrix-bg"></div>
+
+    <header class="navbar">
+        <div class="container">
+            <a href="#" class="logo">
+                <span class="logo-icon">🧬</span>
+                <span>CENTRO DE CONDICIONAMIENTO CENTRAL</span>
+            </a>
+            <ul class="nav-menu">
+                <li><a href="#mendel" class="nav-link">LEYES DE MENDEL</a></li>
+                <li><a href="#bokanovsky" class="nav-link">PROCESO BOKANOVSKY</a></li>
+                <li><a href="#castas" class="nav-link">SISTEMA DE CASTAS</a></li>
+                <li><a href="#simulador" class="nav-link">SIMULADOR</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>GENÉTICA: UN MUNDO FELIZ</h1>
+                <p class="hero-subtitle">Centro de Condicionamiento y Fecundación de Londres Central</p>
+                
+                <div class="quote-box">
+                    <i class="fas fa-quote-left"></i>
+                    "Noventa y seis mellizos idénticos trabajando en noventa y seis máquinas idénticas... El principio de la producción en masa aplicado finalmente a la biología."
+                    <br><strong>- Aldous Huxley, Un Mundo Feliz</strong>
+                </div>
+
+                <div class="castas-system">
+                    <div class="casta-badge casta-alfa">
+                        <div>ALFA</div>
+                        <small>Elite Intelectual</small>
+                    </div>
+                    <div class="casta-badge casta-beta">
+                        <div>BETA</div>
+                        <small>Técnicos</small>
+                    </div>
+                    <div class="casta-badge casta-gamma">
+                        <div>GAMMA</div>
+                        <small>Trabajadores Semi-calificados</small>
+                    </div>
+                    <div class="casta-badge casta-delta">
+                        <div>DELTA</div>
+                        <small>Operarios</small>
+                    </div>
+                    <div class="casta-badge casta-epsilon">
+                        <div>EPSILON</div>
+                        <small>Trabajo Manual</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="container">
+        <!-- INTRODUCCIÓN -->
+        <section class="content-section">
+            <h2 class="section-title">
+                <i class="fas fa-flask"></i>
+                CONTROL GENÉTICO TOTAL
+            </h2>
+            <p style="font-size: 1.1rem; line-height: 1.8;">
+                Bienvenido al Centro de Condicionamiento Central, donde la genética no es solo ciencia, es destino. En la novela distópica de Aldous Huxley <em>"Un Mundo Feliz"</em> (Brave New World, 1932), la humanidad ha perfeccionado el control sobre la reproducción humana, eliminando el azar biológico y creando una sociedad estratificada mediante ingeniería genética y condicionamiento.
+            </p>
+            
+            <div class="terminal">
+                <div class="terminal-header">
+                    <i class="fas fa-terminal"></i>
+                    SISTEMA DE CONTROL GENÉTICO v640.A.F.
+                </div>
+                <div class="terminal-content">
+                    <div><span class="terminal-prompt">root@london-central:~$</span> status --genetics-lab</div>
+                    <div>[OK] Proceso Bokanovsky: ACTIVO</div>
+                    <div>[OK] Producción de castas: ÓPTIMA</div>
+                    <div>[OK] Conformidad social: 99.7%</div>
+                    <div>[WARNING] Individuo Bernard Marx: Desviación detectada</div>
+                    <div><span class="terminal-prompt">root@london-central:~$</span> <span class="terminal-cursor">_</span></div>
+                </div>
+            </div>
+
+            <p style="margin-top: 30px;">
+                A través de las <strong>Leyes de Mendel</strong>, entenderemos los principios científicos reales que Huxley extrapoló hasta crear su visión aterradora: un mundo donde los genes determinan absolutamente tu lugar en la sociedad, donde nacimiento de 96 mellizos idénticos es rutina, y donde la palabra "madre" es obscena.
+            </p>
+        </section>
+
+        <!-- LEYES DE MENDEL CON TEMA DISTÓPICO -->
+        <section id="mendel" class="content-section">
+            <h2 class="section-title">
+                <i class="fas fa-dna"></i>
+                LEYES DE MENDEL: FUNDAMENTOS DEL CONTROL
+            </h2>
+            <p>
+                Gregor Mendel descubrió las leyes básicas de la herencia que, en manos equivocadas, permitirían el control total de la humanidad. Estas son las herramientas científicas que el Estado Mundial utiliza para crear su sociedad "perfecta".
+            </p>
+
+            <div class="lab-container">
+                <div class="lab-card">
+                    <div class="lab-number">01</div>
+                    <h3 class="lab-title">LEY DE LA UNIFORMIDAD</h3>
+                    <p class="lab-description">
+                        <strong>Principio Mendeliano:</strong> Al cruzar dos líneas puras (AA × aa), toda la primera generación es uniforme (Aa).
+                    </p>
+                    <p class="lab-description">
+                        <strong>Aplicación Distópica:</strong> El Estado Mundial utiliza líneas genéticas puras para garantizar uniformidad en cada casta. Los Alfas Más provienen exclusivamente de gametos Alfa Más.
+                    </p>
+                    <div class="lab-reference">
+                        📖 <strong>Referencia literaria:</strong> "El procedimiento Bokanovsky es uno de los instrumentos principales de la estabilidad social. Hombres y mujeres estandarizados en grupos uniformes."
+                    </div>
+                </div>
+
+                <div class="lab-card">
+                    <div class="lab-number">02</div>
+                    <h3 class="lab-title">LEY DE LA SEGREGACIÓN</h3>
+                    <p class="lab-description">
+                        <strong>Principio Mendeliano:</strong> Los alelos se separan durante la formación de gametos. El cruce Aa × Aa produce: 25% AA, 50% Aa, 25% aa.
+                    </p>
+                    <p class="lab-description">
+                        <strong>Aplicación Distópica:</strong> El Estado controla qué gametos se combinan para evitar la variación indeseada. Los embriones "defectuosos" son eliminados antes del decantamiento.
+                    </p>
+                    <div class="lab-reference">
+                        📖 <strong>Referencia literaria:</strong> "Esterilizamos a los que tienen probabilidad de producir resultados por debajo de los estándares... No podemos permitirnos el lujo de desperdiciar recursos."
+                    </div>
+                </div>
+
+                <div class="lab-card">
+                    <div class="lab-number">03</div>
+                    <h3 class="lab-title">LEY DE LA INDEPENDENCIA</h3>
+                    <p class="lab-description">
+                        <strong>Principio Mendeliano:</strong> Diferentes características se heredan independientemente. El color de ojos no afecta la altura.
+                    </p>
+                    <p class="lab-description">
+                        <strong>Aplicación Distópica:</strong> El Centro de Condicionamiento manipula múltiples genes simultáneamente: inteligencia, estatura, complexión, temperamento. Cada casta tiene su "receta" genética precisa.
+                    </p>
+                    <div class="lab-reference">
+                        📖 <strong>Referencia literaria:</strong> "Ochenta y tres Deltas prácticamente sin variar de un modelo... Los productos manufacturados no varían; los hombres y mujeres tampoco."
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROCESO BOKANOVSKY -->
+        <section id="bokanovsky" class="content-section">
+            <h2 class="section-title">
+                <i class="fas fa-vials"></i>
+                EL PROCESO BOKANOVSKY
+            </h2>
+            <p style="font-size: 1.1rem;">
+                El logro supremo de la ingeniería genética: la producción en masa de seres humanos idénticos. Un óvulo, un embrión, un adulto era la norma. Ahora un óvulo produce hasta 96 mellizos idénticos.
+            </p>
+
+            <div class="bokanovsky-viz">
+                <div class="embryo-icon">🥚</div>
+                <div class="arrow">→</div>
+                <div class="embryo-icon">👶</div>
+                <div class="embryo-icon">👶</div>
+                <div class="arrow">→</div>
+                <div class="embryo-icon">👶</div>
+                <div class="embryo-icon">👶</div>
+                <div class="embryo-icon">👶</div>
+                <div class="embryo-icon">👶</div>
+                <div class="arrow">→</div>
+                <div style="font-size: 2rem;">96👥</div>
+            </div>
+
+            <div class="terminal">
+                <div class="terminal-header">
+                    <i class="fas fa-microscope"></i>
+                    PROTOCOLO BOKANOVSKY - LÍNEA DE PRODUCCIÓN DELTA
+                </div>
+                <div class="terminal-content">
+                    <div>> INICIANDO DIVISIÓN CELULAR ARTIFICIAL...</div>
+                    <div>> Óvulo fertilizado: IDENTIFICADO</div>
+                    <div>> Aplicando radiación-X controlada... [████████] 100%</div>
+                    <div>> División en 8 embriones... [████████] COMPLETADO</div>
+                    <div>> División en 16 embriones... [████████] COMPLETADO</div>
+                    <div>> División en 32 embriones... [████████] COMPLETADO</div>
+                    <div>> División en 72 embriones... [████████] COMPLETADO</div>
+                    <div>> División en 96 embriones... [████████] COMPLETADO</div>
+                    <div style="color: var(--color-exito);">[SUCCESS] 96 INDIVIDUOS DELTA IDÉNTICOS PRODUCIDOS</div>
+                    <div>> Asignando a: Planta de Tratamiento de Aguas #47</div>
+                </div>
+            </div>
+
+            <div style="margin-top: 40px;">
+                <h3 style="color: var(--color-soma); margin-bottom: 20px;">
+                    <i class="fas fa-chart-line"></i> Producción Mensual por Casta
+                </h3>
+                <div class="results-grid">
+                    <div class="result-card" style="border-color: var(--color-alfa);">
+                        <span class="result-value" style="color: var(--color-alfa);">250</span>
+                        <span class="result-label">Alfas</span>
+                    </div>
+                    <div class="result-card" style="border-color: var(--color-beta);">
+                        <span class="result-value" style="color: var(--color-beta);">500</span>
+                        <span class="result-label">Betas</span>
+                    </div>
+                    <div class="result-card" style="border-color: var(--color-gamma);">
+                        <span class="result-value" style="color: var(--color-gamma);">2,000</span>
+                        <span class="result-label">Gammas</span>
+                    </div>
+                    <div class="result-card" style="border-color: var(--color-delta);">
+                        <span class="result-value" style="color: var(--color-delta);">7,500</span>
+                        <span class="result-label">Deltas</span>
+                    </div>
+                    <div class="result-card" style="border-color: var(--color-epsilon);">
+                        <span class="result-value" style="color: var(--color-epsilon);">12,000</span>
+                        <span class="result-label">Epsilones</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="quote-box" style="margin-top: 40px;">
+                <i class="fas fa-exclamation-triangle"></i>
+                "Bokanovskificación: el principio de la producción en masa aplicado finalmente a la biología. Progreso. Noventa y seis seres humanos donde antes había uno solo. ¡Progreso!"
+                <br><strong>- Director del Centro, capítulo 1</strong>
+            </div>
+        </section>
+
+        <!-- SIMULADOR GENÉTICO DISTÓPICO -->
+        <section id="simulador" class="content-section">
+            <h2 class="section-title">
+                <i class="fas fa-atom"></i>
+                SIMULADOR DE INGENIERÍA GENÉTICA
+            </h2>
+            
+            <div class="dystopian-simulator">
+                <div class="simulator-warning">
+                    <i class="fas fa-radiation"></i>
+                    <div>
+                        <strong>ADVERTENCIA DEL ESTADO MUNDIAL:</strong>
+                        Este simulador está autorizado solo para personal del Centro de Condicionamiento. El uso no autorizado está castigado con exilio a Islandia.
+                    </div>
+                </div>
+
+                <p style="margin-bottom: 30px; font-size: 1.1rem;">
+                    Experimenta con los cruces genéticos que determinan las castas de nuestra sociedad. Selecciona los genotipos parentales y observa la descendencia predicha según las Leyes de Mendel.
+                </p>
+
+                <div class="control-panel">
+                    <div class="control-group">
+                        <div class="control-label">
+                            <i class="fas fa-mars"></i> GENOTIPO PATERNO
+                        </div>
+                        <select id="parent1" class="control-select">
+                            <option value="AA">AA - Homocigoto Dominante (Alfa Plus)</option>
+                            <option value="Aa" selected>Aa - Heterocigoto (Beta)</option>
+                            <option value="aa">aa - Homocigoto Recesivo (Epsilon)</option>
+                        </select>
+                    </div>
+
+                    <div class="control-group">
+                        <div class="control-label">
+                            <i class="fas fa-venus"></i> GENOTIPO MATERNO
+                        </div>
+                        <select id="parent2" class="control-select">
+                            <option value="AA">AA - Homocigoto Dominante (Alfa Plus)</option>
+                            <option value="Aa" selected>Aa - Heterocigoto (Beta)</option>
+                            <option value="aa">aa - Homocigoto Recesivo (Epsilon)</option>
+                        </select>
+                    </div>
+
+                    <div class="control-group">
+                        <div class="control-label">
+                            <i class="fas fa-dna"></i> CARACTERÍSTICA A ANALIZAR
+                        </div>
+                        <select id="trait" class="control-select">
+                            <option value="inteligencia">Coeficiente Intelectual</option>
+                            <option value="estatura">Estatura Corporal</option>
+                            <option value="resistencia">Resistencia al Alcohol</option>
+                            <option value="conformidad">Conformidad Social</option>
+                        </select>
+                    </div>
+
+                    <div class="control-group">
+                        <div class="control-label">
+                            <i class="fas fa-flask"></i> MÉTODO DE PRODUCCIÓN
+                        </div>
+                        <select id="method" class="control-select">
+                            <option value="normal">Producción Individual</option>
+                            <option value="bokanovsky">Proceso Bokanovsky (×96)</option>
+                            <option value="podsnap">Técnica Podsnap (Acelerada)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button class="action-btn" onclick="executeSimulation()">
+                    <i class="fas fa-play-circle"></i>
+                    EJECUTAR CRUZAMIENTO GENÉTICO
+                </button>
+
+                <div id="simulation-results" class="results-display">
+                    <h3 style="color: var(--color-exito); margin-bottom: 25px; font-size: 1.8rem; text-align: center;">
+                        <i class="fas fa-check-circle"></i> RESULTADOS DEL CRUZAMIENTO
+                    </h3>
+                    
+                    <div id="results-description" style="background: rgba(52, 152, 219, 0.1); padding: 20px; border-radius: 10px; margin-bottom: 30px; border-left: 4px solid var(--color-acento);"></div>
+
+                    <div class="results-grid" id="results-grid"></div>
+
+                    <div id="punnett-display" style="margin-top: 40px;"></div>
+
+                    <div id="caste-assignment" style="margin-top: 40px; background: rgba(155, 89, 182, 0.2); padding: 20px; border-radius: 10px; border-left: 4px solid var(--color-soma);"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CRÍTICA Y REFLEXIÓN -->
+        <section id="castas" class="content-section">
+            <h2 class="section-title">
+                <i class="fas fa-balance-scale"></i>
+                REFLEXIÓN: GENÉTICA Y ÉTICA
+            </h2>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin: 30px 0;">
+                <div style="background: rgba(46, 204, 113, 0.1); padding: 30px; border-radius: 15px; border-left: 4px solid var(--color-exito);">
+                    <h3 style="color: var(--color-exito); margin-bottom: 20px; display: flex; align-items: center; gap: 10px;">
+                        <i class="fas fa-microscope"></i> LA CIENCIA REAL
+                    </h3>
+                    <ul style="line-height: 2; list-style-position: inside;">
+                        <li>Las Leyes de Mendel son fundamentos científicos válidos</li>
+                        <li>La genética moderna permite terapias génicas</li>
+                        <li>Podemos prevenir enfermedades hereditarias</li>
+                        <li>El diagnóstico prenatal salva vidas</li>
+                        <li>La agricultura mejorada alimenta al mundo</li>
+                    </ul>
+                </div>
+
+                <div style="background: rgba(231, 76, 60, 0.1); padding: 30px; border-radius: 15px; border-left: 4px solid var(--color-peligro);">
+                    <h3 style="color: var(--color-peligro); margin-bottom: 20px; display: flex; align-items: center; gap: 10px;">
+                        <i class="fas fa-exclamation-circle"></i> LA ADVERTENCIA DE HUXLEY
+                    </h3>
+                    <ul style="line-height: 2; list-style-position: inside;">
+                        <li>El determinismo genético es peligroso</li>
+                        <li>La eugenesia condujo a atrocidades históricas</li>
+                        <li>La diversidad genética es esencial</li>
+                        <li>La igualdad no requiere uniformidad</li>
+                        <li>La tecnología sin ética es destructiva</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="quote-box" style="background: rgba(231, 76, 60, 0.2); border-color: var(--color-peligro);">
+                <i class="fas fa-quote-left"></i>
+                "¿Te gusta estar esclavizado? ¿Te gusta ser un bebé? Sí, un bebé. Llorando y vomitando... ¿No reclamarías el derecho de ser infeliz?"
+                <br><strong>- John el Salvaje a Mustafá Mond</strong>
+            </div>
+
+            <div style="margin-top: 40px; padding: 30px; background: rgba(52, 152, 219, 0.1); border-radius: 15px;">
+                <h3 style="color: var(--color-acento); margin-bottom: 20px;">
+                    <i class="fas fa-brain"></i> Preguntas para Reflexionar
+                </h3>
+                <ol style="line-height: 2.2; font-size: 1.1rem; margin-left: 20px;">
+                    <li>¿Dónde está el límite entre terapia génica y mejora genética?</li>
+                    <li>¿Quién decide qué características son "deseables"?</li>
+                    <li>¿La estabilidad social justifica la pérdida de individualidad?</li>
+                    <li>¿Podemos usar la genética sin repetir los errores del pasado?</li>
+                    <li>¿La felicidad artificial es mejor que la infelicidad auténtica?</li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- CONCEPTOS CLAVE -->
+        <section class="content-section">
+            <h2 class="section-title">
+                <i class="fas fa-book"></i>
+                GLOSARIO: MENDEL ENCUENTRA A HUXLEY
+            </h2>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-top: 30px;">
+                <div class="control-group">
+                    <div class="control-label">ALELO</div>
+                    <p>Versión de un gen. En Un Mundo Feliz, los alelos "superiores" se reservan para las castas altas.</p>
+                </div>
+
+                <div class="control-group">
+                    <div class="control-label">GENOTIPO</div>
+                    <p>Composición genética completa. En la novela, determina tu casta desde la concepción.</p>
+                </div>
+
+                <div class="control-group">
+                    <div class="control-label">FENOTIPO</div>
+                    <p>Características observables. El Estado Mundial lo controla mediante genes y condicionamiento.</p>
+                </div>
+
+                <div class="control-group">
+                    <div class="control-label">HOMOCIGOTO</div>
+                    <p>Dos alelos idénticos (AA o aa). Las líneas puras de cada casta son homocigotas.</p>
+                </div>
+
+                <div class="control-group">
+                    <div class="control-label">HETEROCIGOTO</div>
+                    <p>Dos alelos diferentes (Aa). Rechazados en Un Mundo Feliz por su variabilidad.</p>
+                </div>
+
+                <div class="control-group">
+                    <div class="control-label">PROCESO BOKANOVSKY</div>
+                    <p>Ficción que exagera la clonación. Convierte un embrión en hasta 96 mellizos idénticos.</p>
+                </div>
+
+                <div class="control-group">
+                    <div class="control-label">DECANTACIÓN</div>
+                    <p>En la novela, el "nacimiento" de humanos cultivados en botellas, no en úteros.</p>
+                </div>
+
+                <div class="control-group">
+                    <div class="control-label">CONDICIONAMIENTO NEOPAVLOVIANO</div>
+                    <p>Manipulación psicológica que complementa la genética para asegurar conformidad social.</p>
+                </div>
+
+                <div class="control-group">
+                    <div class="control-label">SOMA</div>
+                    <p>Droga ficticia sin efectos secundarios. Mantiene feliz a la población, suprimiendo emociones negativas.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONEXIONES CON OTRAS TEMÁTICAS -->
+        <section class="content-section">
+            <h2 class="section-title">
+                <i class="fas fa-link"></i>
+                CONTINÚA TU VIAJE GENÉTICO
+            </h2>
+            
+            <p style="font-size: 1.1rem; margin-bottom: 30px;">
+                La genética tiene muchas facetas. Explora otras obras literarias que examinen diferentes aspectos de la herencia y la manipulación genética:
+            </p>
+
+            <div class="lab-container">
+                <div class="lab-card" style="border-color: var(--color-acento); cursor: pointer;" onclick="alert('Próximamente: ADN y ARN')">
+                    <div class="lab-number">🧬</div>
+                    <h3 class="lab-title">ADN Y ARN</h3>
+                    <p class="lab-description">
+                        Explora la estructura molecular de la vida a través de <strong>Gattaca</strong>, donde tu secuencia de ADN determina tu destino desde el momento de nacer.
+                    </p>
+                    <div class="lab-reference">
+                        🎬 "No existe el gen para el espíritu humano" - Gattaca (1997)
+                    </div>
+                </div>
+
+                <div class="lab-card" style="border-color: var(--color-soma); cursor: pointer;" onclick="alert('Próximamente: Herencia')">
+                    <div class="lab-number">⚡</div>
+                    <h3 class="lab-title">HERENCIA</h3>
+                    <p class="lab-description">
+                        Descubre los patrones de herencia con <strong>Frankenstein</strong>, la historia original sobre la responsabilidad del creador hacia su creación.
+                    </p>
+                    <div class="lab-reference">
+                        📖 "Soy tu criatura y seré dócil con mi rey, pero solo si cumples tu parte" - Frankenstein (1818)
+                    </div>
+                </div>
+
+                <div class="lab-card" style="border-color: var(--color-exito); cursor: pointer;" onclick="alert('Próximamente: Mutaciones')">
+                    <div class="lab-number">🧪</div>
+                    <h3 class="lab-title">MUTACIONES</h3>
+                    <p class="lab-description">
+                        Examina las mutaciones genéticas a través de <strong>X-Men</strong>, donde las diferencias genéticas crean superpoderes... y discriminación.
+                    </p>
+                    <div class="lab-reference">
+                        🦸 "La mutación es la clave de nuestra evolución" - Profesor X
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-warning">
+                <i class="fas fa-radiation"></i>
+                ESTE SITIO ES EDUCATIVO. La novela "Un Mundo Feliz" es una advertencia, no un manual de instrucciones.
+            </div>
+
+            <div class="footer-links">
+                <a href="#" class="footer-link">INICIO</a>
+                <a href="#mendel" class="footer-link">LEYES DE MENDEL</a>
+                <a href="#bokanovsky" class="footer-link">PROCESO BOKANOVSKY</a>
+                <a href="#simulador" class="footer-link">SIMULADOR</a>
+                <a href="#castas" class="footer-link">REFLEXIÓN ÉTICA</a>
+            </div>
+
+            <div style="margin-top: 30px; padding-top: 30px; border-top: 1px solid rgba(52, 152, 219, 0.3); font-size: 0.9rem; opacity: 0.7;">
+                <p>
+                    <strong>"Un Mundo Feliz"</strong> (Brave New World) - Aldous Huxley, 1932
+                    <br>Una distopía que explora los peligros del control totalitario mediante tecnología y condicionamiento.
+                </p>
+                <p style="margin-top: 15px;">
+                    © 2025 Portal Educativo de Genética Literaria | Proyecto Educativo Sin Fines de Lucro
+                </p>
+                <p style="margin-top: 10px; font-size: 0.8rem;">
+                    "La comunidad, la identidad, la estabilidad" - Lema del Estado Mundial (640 A.F.)
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // SIMULADOR GENÉTICO
+        function executeSimulation() {
+            const p1 = document.getElementById('parent1').value;
+            const p2 = document.getElementById('parent2').value;
+            const trait = document.getElementById('trait').value;
+            const method = document.getElementById('method').value;
+
+            const resultsDiv = document.getElementById('simulation-results');
+            const descriptionDiv = document.getElementById('results-description');
+            const resultsGrid = document.getElementById('results-grid');
+            const punnettDisplay = document.getElementById('punnett-display');
+            const casteDiv = document.getElementById('caste-assignment');
+
+            // Calcular combinaciones mendelianas
+            const combinations = calculateCombinations(p1, p2);
+            const counts = countGenotypes(combinations);
+            
+            // Descripción del cruce
+            const traitNames = {
+                inteligencia: 'Coeficiente Intelectual',
+                estatura: 'Estatura Corporal',
+                resistencia: 'Resistencia al Alcohol',
+                conformidad: 'Conformidad Social'
+            };
+
+            const methodNames = {
+                normal: 'Producción Individual',
+                bokanovsky: 'Proceso Bokanovsky (×96 mellizos)',
+                podsnap: 'Técnica Podsnap (Aceleración temporal)'
+            };
+
+            descriptionDiv.innerHTML = `
+                <h4 style="color: var(--color-acento); margin-bottom: 15px;">
+                    <i class="fas fa-info-circle"></i> PARÁMETROS DEL CRUZAMIENTO
+                </h4>
+                <p><strong>Cruce:</strong> ${p1} × ${p2}</p>
+                <p><strong>Característica:</strong> ${traitNames[trait]}</p>
+                <p><strong>Método:</strong> ${methodNames[method]}</p>
+                <p style="margin-top: 15px; font-style: italic;">
+                    Generando ${method === 'bokanovsky' ? '96 individuos idénticos por combinación' : method === 'podsnap' ? 'individuos en tiempo acelerado' : 'individuos únicos'}...
+                </p>
+            `;
+
+            // Mostrar resultados genotípicos
+            resultsGrid.innerHTML = '';
+            const total = Object.values(counts).reduce((a, b) => a + b, 0);
+            const multiplier = method === 'bokanovsky' ? 96 : 1;
+
+            for (const [genotype, count] of Object.entries(counts)) {
+                const percentage = ((count / total) * 100).toFixed(1);
+                const phenotype = getPhenotype(genotype, trait);
+                const casteColor = getCasteColor(genotype);
+
+                resultsGrid.innerHTML += `
+                    <div class="result-card" style="border-color: ${casteColor};">
+                        <span class="result-value" style="color: ${casteColor};">${percentage}%</span>
+                        <div style="font-weight:bold; font-size:1.2rem; margin: 10px 0;">${genotype}</div>
+                        <div class="result-label">${phenotype}</div>
+                        <div style="font-size:0.8rem; margin-top:10px; color: var(--color-texto);">
+                            ${count * multiplier} individuos
+                        </div>
+                    </div>
+                `;
+            }
+
+            // Cuadro de Punnett
+            punnettDisplay.innerHTML = generatePunnettSquare(p1, p2);
+
+            // Asignación de castas
+            const casteInfo = assignCastes(counts, trait);
+            casteDiv.innerHTML = `
+                <h4 style="color: var(--color-soma); margin-bottom: 15px;">
+                    <i class="fas fa-users"></i> ASIGNACIÓN DE CASTAS SEGÚN EL ESTADO MUNDIAL
+                </h4>
+                ${casteInfo}
+                <p style="margin-top: 20px; font-style: italic; font-size: 0.9rem;">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    "Todos trabajan para todos. No podemos prescindir de nadie... Incluso los Epsilones son útiles" - Mustafá Mond
+                </p>
+            `;
+
+            resultsDiv.style.display = 'block';
+            resultsDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function calculateCombinations(p1, p2) {
+            const gametes1 = p1.split('');
+            const gametes2 = p2.split('');
+            const combinations = [];
+
+            gametes1.forEach(g1 => {
+                gametes2.forEach(g2 => {
+                    let combo = [g1, g2].sort((a, b) => {
+                        if (a === a.toUpperCase() && b === b.toLowerCase()) return -1;
+                        if (a === a.toLowerCase() && b === b.toUpperCase()) return 1;
+                        return 0;
+                    }).join('');
+                    combinations.push(combo);
+                });
+            });
+
+            return combinations;
+        }
+
+        function countGenotypes(combinations) {
+            const counts = {};
+            combinations.forEach(genotype => {
+                counts[genotype] = (counts[genotype] || 0) + 1;
+            });
+            return counts;
+        }
+
+        function getPhenotype(genotype, trait) {
+            const phenotypes = {
+                'AA': {
+                    inteligencia: 'IQ Superior (150+)',
+                    estatura: 'Estatura Alta (1.85m+)',
+                    resistencia: 'Resistencia Total',
+                    conformidad: 'Conformidad Absoluta'
+                },
+                'Aa': {
+                    inteligencia: 'IQ Alto (120-150)',
+                    estatura: 'Estatura Media-Alta (1.75m)',
+                    resistencia: 'Resistencia Alta',
+                    conformidad: 'Conformidad Alta'
+                },
+                'aa': {
+                    inteligencia: 'IQ Básico (80-100)',
+                    estatura: 'Estatura Baja (1.55m)',
+                    resistencia: 'Resistencia Baja',
+                    conformidad: 'Conformidad Condicionada'
+                }
+            };
+            return phenotypes[genotype][trait];
+        }
+
+        function getCasteColor(genotype) {
+            const colors = {
+                'AA': 'var(--color-alfa)',
+                'Aa': 'var(--color-beta)',
+                'aa': 'var(--color-epsilon)'
+            };
+            return colors[genotype];
+        }
+
+        function generatePunnettSquare(p1, p2) {
+            const g1 = p1.split('');
+            const g2 = p2.split('');
+            
+            let html = `
+                <h4 style="color: var(--color-acento); margin-bottom: 20px; text-align: center;">
+                    <i class="fas fa-table"></i> CUADRO DE PUNNETT
+                </h4>
+                <div style="display: grid; grid-template-columns: 60px repeat(2, 100px); grid-template-rows: 60px repeat(2, 100px); gap: 10px; justify-content: center; background: rgba(26, 31, 58, 0.6); padding: 20px; border-radius: 15px;">
+                    <div style="background: transparent;"></div>
+                    <div style="background: var(--color-acento); color: white; display: flex; align-items: center; justify-content: center; border-radius: 8px; font-weight: bold;">${g2[0]}</div>
+                    <div style="background: var(--color-acento); color: white; display: flex; align-items: center; justify-content: center; border-radius: 8px; font-weight: bold;">${g2[1]}</div>
+                    
+                    <div style="background: var(--color-acento); color: white; display: flex; align-items: center; justify-content: center; border-radius: 8px; font-weight: bold;">${g1[0]}</div>
+                    <div style="background: var(--color-fondo-card); border: 2px solid var(--color-acento); display: flex; align-items: center; justify-content: center; border-radius: 8px; font-weight: bold; font-size: 1.2rem;">${[g1[0], g2[0]].sort((a,b) => a === a.toUpperCase() ? -1 : 1).join('')}</div>
+                    <div style="background: var(--color-fondo-card); border: 2px solid var(--color-acento); display: flex; align-items: center; justify-content: center; border-radius: 8px; font-weight: bold; font-size: 1.2rem;">${[g1[0], g2[1]].sort((a,b) => a === a.toUpperCase() ? -1 : 1).join('')}</div>
+                    
+                    <div style="background: var(--color-acento); color: white; display: flex; align-items: center; justify-content: center; border-radius: 8px; font-weight: bold;">${g1[1]}</div>
+                    <div style="background: var(--color-fondo-card); border: 2px solid var(--color-acento); display: flex; align-items: center; justify-content: center; border-radius: 8px; font-weight: bold; font-size: 1.2rem;">${[g1[1], g2[0]].sort((a,b) => a === a.toUpperCase() ? -1 : 1).join('')}</div>
+                    <div style="background: var(--color-fondo-card); border: 2px solid var(--color-acento); display: flex; align-items: center; justify-content: center; border-radius: 8px; font-weight: bold; font-size: 1.2rem;">${[g1[1], g2[1]].sort((a,b) => a === a.toUpperCase() ? -1 : 1).join('')}</div>
+                </div>
+            `;
+            return html;
+        }
+
+        function assignCastes(counts, trait) {
+            let html = '<div style="display: flex; flex-direction: column; gap: 15px;">';
+            
+            for (const [genotype, count] of Object.entries(counts)) {
+                let caste, role, color;
+                
+                if (genotype === 'AA') {
+                    caste = 'ALFA PLUS';
+                    role = 'Administradores, científicos, líderes del Estado Mundial';
+                    color = 'var(--color-alfa)';
+                } else if (genotype === 'Aa') {
+                    caste = 'BETA';
+                    role = 'Técnicos especializados, ingenieros, personal médico';
+                    color = 'var(--color-beta)';
+                } else {
+                    caste = 'EPSILON';
+                    role = 'Trabajadores manuales, operarios de ascensor, personal de limpieza';
+                    color = 'var(--color-epsilon)';
+                }
+                
+                html += `
+                    <div style="background: rgba(255,255,255,0.05); padding: 15px; border-radius: 10px; border-left: 4px solid ${color};">
+                        <div style="font-weight: bold; color: ${color}; font-size: 1.2rem; margin-bottom: 5px;">
+                            ${genotype} → CASTA ${caste}
+                        </div>
+                        <div style="font-size: 0.95rem; opacity: 0.9;">
+                            <strong>Rol social:</strong> ${role}
+                        </div>
+                        <div style="font-size: 0.85rem; margin-top: 8px; opacity: 0.7;">
+                            Proporción: ${((count/4) * 100).toFixed(1)}% de la población
+                        </div>
+                    </div>
+                `;
+            }
+            
+            html += '</div>';
+            return html;
+        }
+
+        // Smooth scroll para navegación
+        document.querySelectorAll('.nav-link, .footer-link').forEach(
+  <script defer src="/assets/site-shell.js"></script>

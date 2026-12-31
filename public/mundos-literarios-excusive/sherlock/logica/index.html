@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mundo Holmes | La Enciclopedia de la Lógica</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- MathJax para renderizar ecuaciones LaTeX -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
+            startup: {
+                pageReady: () => {
+                    return MathJax.startup.defaultPageReady().then(() => {
+                        console.log('MathJax inicializado');
+                    });
+                }
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400&family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --paper: #fcfaf2;
+            --ink: #1a1a1a;
+            --oxblood: #631919;
+            --gold: #c5a059;
+            --cabinet: #2b1810;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--paper);
+            color: var(--ink);
+            background-image: radial-gradient(#d1ccc0 0.5px, transparent 0.5px);
+            background-size: 24px 24px;
+        }
+
+        .serif { font-family: 'Crimson Pro', serif; }
+        .display { font-family: 'Playfair Display', serif; }
+
+        .parchment-card {
+            background: #fff;
+            border: 1px solid #e2dcc8;
+            box-shadow: 0 4px 20px -2px rgba(0,0,0,0.05);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .parchment-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px -5px rgba(0,0,0,0.1);
+        }
+
+        .victorian-border {
+            border: 12px solid transparent;
+            border-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0H80V80H0V0ZM10 10V70H70V10H10Z' fill='%23631919'/%3E%3Ccircle cx='10' cy='10' r='5' fill='%23c5a059'/%3E%3Ccircle cx='70' cy='10' r='5' fill='%23c5a059'/%3E%3Ccircle cx='10' cy='70' r='5' fill='%23c5a059'/%3E%3Ccircle cx='70' cy='70' r='5' fill='%23c5a059'/%3E%3C/svg%3E") 30 stretch;
+        }
+
+        .glass-nav {
+            background: rgba(43, 24, 16, 0.95);
+            backdrop-filter: blur(10px);
+        }
+
+        .logic-tag {
+            background: var(--oxblood);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 0.8rem;
+        }
+
+        .affirmation-box {
+            background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+            border-left: 4px solid var(--gold);
+        }
+
+        .math-block {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 1rem 0;
+            overflow-x: auto;
+            border: 1px solid #eee;
+        }
+        
+        .truth-cell-true { background-color: #dcfce7; color: #166534; font-weight: bold; }
+        .truth-cell-false { background-color: #fee2e2; color: #991b1b; font-weight: bold; }
+    </style>
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/assets/site-shell.css">
+  <meta name="site-route" content="/mundos-literarios-excusive/sherlock/logica">
+  <meta name="site-category" content="Mundos Literarios">
+  <meta name="site-label" content="Logica">
+</head>
+<body class="antialiased">
+
+    <!-- Navigation -->
+    <nav class="glass-nav text-stone-200 sticky top-0 z-50 border-b border-stone-800">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-4">
+                <div class="w-10 h-10 flex items-center justify-center bg-stone-800 border border-stone-700 rounded shadow-inner">
+                    <span class="text-amber-500 font-bold">$\forall$</span>
+                </div>
+                <h1 class="display text-xl tracking-tighter uppercase font-black italic">Mundo<span class="text-amber-500">Holmes</span></h1>
+            </div>
+            <div class="hidden lg:flex items-center gap-6 text-[10px] uppercase tracking-widest font-bold">
+                <a href="#proposiciones" class="hover:text-amber-400 transition-colors">Prop. & Tablas</a>
+                <a href="#inferencia" class="hover:text-amber-400 transition-colors">Reglas de Inferencia</a>
+                <a href="#razonamiento" class="hover:text-amber-400 transition-colors">Métodos</a>
+                <a href="#falacias" class="hover:text-amber-400 transition-colors">Falacias</a>
+                <a href="#simulador" class="hover:text-amber-400 transition-colors">Simulador</a>
+            </div>
+            <a href="#contacto" class="bg-amber-600 hover:bg-amber-700 text-white px-4 py-2 rounded text-[10px] font-bold transition">CONTACTO</a>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-6 py-12">
+
+        <!-- Hero Section -->
+        <header class="grid lg:grid-cols-2 gap-16 items-center mb-24 pt-10">
+            <div>
+                <span class="text-amber-600 font-bold tracking-[0.3em] text-[10px] uppercase mb-4 block">Compendio de Lógica Matemática</span>
+                <h2 class="display text-6xl md:text-7xl mb-8 leading-[0.95] text-stone-900">
+                    La Arquitectura <br><span class="text-stone-400 italic">del Pensamiento.</span>
+                </h2>
+                <p class="serif text-xl text-stone-600 mb-10 leading-relaxed italic">
+                    "Es un error capital teorizar antes de poseer datos". Aquí encontrarás la teoría completa para convertir observaciones en certezas matemáticas.
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="#proposiciones" class="px-8 py-4 bg-stone-900 text-white font-bold rounded hover:bg-stone-800 transition shadow-lg">Comenzar Teoría</a>
+                    <a href="#inferencia" class="px-8 py-4 border-2 border-stone-900 text-stone-900 font-bold rounded hover:bg-stone-100 transition">Ver Reglas</a>
+                </div>
+            </div>
+            <div class="relative hidden lg:block">
+                <div class="victorian-border p-4 bg-white shadow-2xl">
+                    <div class="p-8 bg-stone-50 border border-stone-200">
+                        <h3 class="display text-2xl mb-4 italic text-center">Axioma Fundamental</h3>
+                        <div class="math-block text-center text-lg">
+                            $$ (P \to Q) \iff (\neg Q \to \neg P) $$
+                        </div>
+                        <p class="text-[10px] text-stone-500 font-mono mt-4 uppercase text-center">Ley de Contraposición: La herramienta más afilada del detective.</p>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- SECCIÓN 1: Lógica Proposicional y Tablas de Verdad -->
+        <section id="proposiciones" class="mb-32 scroll-mt-24">
+            <div class="flex items-end gap-4 mb-12 border-b border-stone-200 pb-4">
+                <h2 class="display text-4xl text-amber-900">I. Lógica Proposicional</h2>
+                <span class="serif italic text-stone-500 text-lg">El átomo de la verdad</span>
+            </div>
+
+            <div class="grid lg:grid-cols-3 gap-12">
+                <!-- Teoría de Conectores -->
+                <div class="lg:col-span-1 space-y-6">
+                    <div class="parchment-card p-6">
+                        <h4 class="font-bold text-stone-900 mb-4 uppercase tracking-widest text-xs">Conectores Lógicos</h4>
+                        <div class="space-y-4 text-sm serif">
+                            <div>
+                                <strong class="text-amber-700">Negación ($\neg P$)</strong>
+                                <p class="text-stone-600 italic">Invierte el valor de verdad. Si es verdad que llueve, es falso que no llueve.</p>
+                            </div>
+                            <div>
+                                <strong class="text-amber-700">Conjunción ($P \wedge Q$)</strong>
+                                <p class="text-stone-600 italic">Verdadera solo si AMBAS son verdaderas. "El asesino es alto Y zurdo".</p>
+                            </div>
+                            <div>
+                                <strong class="text-amber-700">Disyunción ($P \vee Q$)</strong>
+                                <p class="text-stone-600 italic">Verdadera si AL MENOS UNA es verdadera. "Fue el mayordomo O el cocinero".</p>
+                            </div>
+                            <div>
+                                <strong class="text-amber-700">Implicación ($P \to Q$)</strong>
+                                <p class="text-stone-600 italic">Falsa solo si el antecedente es verdadero y el consecuente falso. "Si hay humo, hay fuego".</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Laboratorio Interactivo -->
+                <div class="lg:col-span-2">
+                    <div class="bg-stone-900 text-stone-100 rounded-3xl p-8 shadow-2xl relative overflow-hidden">
+                        <div class="absolute top-0 right-0 p-8 opacity-5 text-9xl font-serif font-black">T/F</div>
+                        <h3 class="display text-2xl mb-6 text-amber-500 italic">Laboratorio de Verdad</h3>
+                        
+                        <div class="grid md:grid-cols-2 gap-8 mb-8">
+                            <div>
+                                <p class="text-[10px] font-bold uppercase tracking-widest text-stone-400 mb-2">Premisa P (El perro ladró)</p>
+                                <button onclick="toggleLab('P')" id="btn-P" class="w-full py-3 rounded font-bold transition bg-green-600">VERDADERO</button>
+                            </div>
+                            <div>
+                                <p class="text-[10px] font-bold uppercase tracking-widest text-stone-400 mb-2">Premisa Q (El intruso era extraño)</p>
+                                <button onclick="toggleLab('Q')" id="btn-Q" class="w-full py-3 rounded font-bold transition bg-red-600">FALSO</button>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+                            <div class="p-4 bg-white/5 rounded-xl border border-white/10">
+                                <div class="text-xs text-stone-400 mb-1">$P \wedge Q$</div>
+                                <div id="lab-and" class="font-bold text-red-400">FALSO</div>
+                            </div>
+                            <div class="p-4 bg-white/5 rounded-xl border border-white/10">
+                                <div class="text-xs text-stone-400 mb-1">$P \vee Q$</div>
+                                <div id="lab-or" class="font-bold text-green-400">VERDADERO</div>
+                            </div>
+                            <div class="p-4 bg-white/5 rounded-xl border border-white/10">
+                                <div class="text-xs text-stone-400 mb-1">$P \to Q$</div>
+                                <div id="lab-imp" class="font-bold text-red-400">FALSO</div>
+                            </div>
+                            <div class="p-4 bg-white/5 rounded-xl border border-white/10">
+                                <div class="text-xs text-stone-400 mb-1">$P \leftrightarrow Q$</div>
+                                <div id="lab-iff" class="font-bold text-red-400">FALSO</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 2: Reglas de Inferencia (Extendido) -->
+        <section id="inferencia" class="mb-32 scroll-mt-24">
+            <div class="text-center mb-16">
+                <h2 class="display text-4xl mb-4 text-stone-900">II. Reglas de Inferencia</h2>
+                <p class="serif text-stone-500 italic">El motor matemático de la deducción. Memorízalas.</p>
+                <div class="h-1 w-24 bg-stone-900 mx-auto mt-4"></div>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Modus Ponens -->
+                <div class="parchment-card p-6 border-t-4 border-green-700">
+                    <h5 class="font-bold text-lg mb-2">Modus Ponendo Ponens</h5>
+                    <div class="math-block text-center text-sm">$$ P \to Q, P \vdash Q $$</div>
+                    <p class="text-xs serif text-stone-600 italic mb-4">"Afirmando el antecedente, afirmo el consecuente".</p>
+                    <div class="affirmation-box p-3 rounded text-xs">
+                        <strong>Ejemplo:</strong> Si hay arsénico (P), huele a almendras (Q). Hay arsénico. Ergo, huele a almendras.
+                    </div>
+                </div>
+
+                <!-- Modus Tollens -->
+                <div class="parchment-card p-6 border-t-4 border-red-700">
+                    <h5 class="font-bold text-lg mb-2">Modus Tollendo Tollens</h5>
+                    <div class="math-block text-center text-sm">$$ P \to Q, \neg Q \vdash \neg P $$</div>
+                    <p class="text-xs serif text-stone-600 italic mb-4">"Negando el consecuente, niego el antecedente".</p>
+                    <div class="affirmation-box p-3 rounded text-xs">
+                        <strong>Ejemplo:</strong> Si fuera el ladrón (P), tendría la llave (Q). No tiene la llave. Ergo, no es el ladrón.
+                    </div>
+                </div>
+
+                <!-- Silogismo Hipotético -->
+                <div class="parchment-card p-6 border-t-4 border-amber-600">
+                    <h5 class="font-bold text-lg mb-2">Silogismo Hipotético</h5>
+                    <div class="math-block text-center text-sm">$$ P \to Q, Q \to R \vdash P \to R $$</div>
+                    <p class="text-xs serif text-stone-600 italic mb-4">"Ley de la Transitividad".</p>
+                    <div class="affirmation-box p-3 rounded text-xs">
+                        <strong>Ejemplo:</strong> Si llueve, el suelo se moja. Si se moja, hay huellas. Si llueve, habrá huellas.
+                    </div>
+                </div>
+
+                <!-- Silogismo Disyuntivo -->
+                <div class="parchment-card p-6 border-t-4 border-blue-700">
+                    <h5 class="font-bold text-lg mb-2">Silogismo Disyuntivo</h5>
+                    <div class="math-block text-center text-sm">$$ P \vee Q, \neg P \vdash Q $$</div>
+                    <p class="text-xs serif text-stone-600 italic mb-4">"Descarte de posibilidades".</p>
+                    <div class="affirmation-box p-3 rounded text-xs">
+                        <strong>Ejemplo:</strong> Fue Moriarty o Moran. No fue Moriarty. Entonces fue Moran.
+                    </div>
+                </div>
+
+                <!-- Dilema Constructivo -->
+                <div class="parchment-card p-6 border-t-4 border-purple-700">
+                    <h5 class="font-bold text-lg mb-2">Dilema Constructivo</h5>
+                    <div class="math-block text-center text-sm">$$ (P \to Q) \wedge (R \to S), P \vee R \vdash Q \vee S $$</div>
+                    <p class="text-xs serif text-stone-600 italic mb-4">"El ataque en dos frentes".</p>
+                    <div class="affirmation-box p-3 rounded text-xs">
+                        <strong>Ejemplo:</strong> Si ataco por mar gano (Q), si ataco por tierra gano (S). Ataco por mar o tierra. Ganaré de todos modos.
+                    </div>
+                </div>
+
+                <!-- Reductio ad Absurdum -->
+                <div class="parchment-card p-6 border-t-4 border-stone-900 bg-stone-100">
+                    <h5 class="font-bold text-lg mb-2">Reductio ad Absurdum</h5>
+                    <div class="math-block text-center text-sm">$$ P \to (Q \wedge \neg Q) \vdash \neg P $$</div>
+                    <p class="text-xs serif text-stone-600 italic mb-4">"Prueba por contradicción".</p>
+                    <div class="affirmation-box p-3 rounded text-xs">
+                        <strong>Ejemplo:</strong> Asumo que es inocente (P). Eso implica que estaba en dos lugares a la vez (Contradicción). Ergo, no es inocente.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 3: Tipos de Razonamiento -->
+        <section id="razonamiento" class="mb-32 scroll-mt-24">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div>
+                    <h2 class="display text-3xl mb-6">III. La Tríada del Pensamiento</h2>
+                    <p class="serif text-stone-600 italic mb-8">No todo es deducción. Holmes usaba una mezcla magistral de tres métodos.</p>
+                    
+                    <div class="space-y-6">
+                        <details class="group border border-stone-200 rounded-xl p-4 open:bg-stone-50 transition">
+                            <summary class="font-bold text-amber-900 cursor-pointer flex justify-between items-center">
+                                DEDUCCIÓN (Certeza)
+                                <span class="text-amber-500">$\downarrow$</span>
+                            </summary>
+                            <div class="mt-4 text-sm text-stone-600 serif">
+                                <p class="mb-2">De lo <strong>General</strong> a lo <strong>Particular</strong>.</p>
+                                <p>Si las premisas son verdaderas, la conclusión es <em>necesariamente</em> verdadera.</p>
+                                <div class="bg-white p-2 mt-2 border border-stone-200 text-xs font-mono">Todos los hombres son mortales.<br>Sócrates es hombre.<br>Therefore, Sócrates es mortal.</div>
+                            </div>
+                        </details>
+
+                        <details class="group border border-stone-200 rounded-xl p-4 open:bg-stone-50 transition">
+                            <summary class="font-bold text-amber-900 cursor-pointer flex justify-between items-center">
+                                INDUCCIÓN (Probabilidad)
+                                <span class="text-amber-500">$\downarrow$</span>
+                            </summary>
+                            <div class="mt-4 text-sm text-stone-600 serif">
+                                <p class="mb-2">De lo <strong>Particular</strong> a lo <strong>General</strong>.</p>
+                                <p>Establece patrones probables, pero no garantías absolutas.</p>
+                                <div class="bg-white p-2 mt-2 border border-stone-200 text-xs font-mono">El cisne 1 es blanco.<br>El cisne 2 es blanco...<br>Probablemente todos los cisnes son blancos.</div>
+                            </div>
+                        </details>
+
+                        <details class="group border border-stone-200 rounded-xl p-4 open:bg-stone-50 transition">
+                            <summary class="font-bold text-amber-900 cursor-pointer flex justify-between items-center">
+                                ABDUCCIÓN (Hipótesis)
+                                <span class="text-amber-500">$\downarrow$</span>
+                            </summary>
+                            <div class="mt-4 text-sm text-stone-600 serif">
+                                <p class="mb-2">Inferencia a la <strong>Mejor Explicación</strong>.</p>
+                                <p>Es el método principal de diagnóstico y detectivesco. Dada una observación sorprendente, ¿cuál es la causa más plausible?</p>
+                                <div class="bg-white p-2 mt-2 border border-stone-200 text-xs font-mono">El césped está mojado.<br>Pudo llover (A) o regaron (B).<br>El cielo está gris.<br>Es más probable A.</div>
+                            </div>
+                        </details>
+                    </div>
+                </div>
+                
+                <div class="relative">
+                    <div class="victorian-border p-8 bg-white text-center">
+                        <h4 class="display text-xl mb-4">Lógica de Predicados</h4>
+                        <p class="text-xs text-stone-500 mb-6 italic">Cuantificadores para generalizaciones</p>
+                        <div class="space-y-4">
+                            <div class="p-4 bg-stone-50 rounded">
+                                <div class="font-bold text-amber-800">$\forall x (P(x) \to Q(x))$</div>
+                                <div class="text-[10px] uppercase mt-1 text-stone-400">Cuantificador Universal (Para todo)</div>
+                            </div>
+                            <div class="p-4 bg-stone-50 rounded">
+                                <div class="font-bold text-amber-800">$\exists x (P(x) \wedge Q(x))$</div>
+                                <div class="text-[10px] uppercase mt-1 text-stone-400">Cuantificador Existencial (Existe al menos uno)</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 4: Falacias Lógicas (Los Villanos) -->
+        <section id="falacias" class="mb-32 scroll-mt-24">
+            <div class="parchment-card bg-stone-100 p-12 border-t-8 border-stone-800">
+                <h2 class="display text-3xl mb-8 text-center">IV. El Museo de las Falacias</h2>
+                <p class="text-center serif text-stone-600 italic mb-12">Errores de razonamiento que contaminan la deducción pura.</p>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="bg-white p-6 rounded shadow-sm">
+                        <h5 class="font-bold text-red-800 mb-2">Ad Hominem</h5>
+                        <p class="text-xs text-stone-600 italic">Atacar a la persona, no al argumento.</p>
+                        <p class="text-xs mt-2 font-mono bg-red-50 p-2 text-red-900">"Moriarty miente porque es feo." (Inválido)</p>
+                    </div>
+                    <div class="bg-white p-6 rounded shadow-sm">
+                        <h5 class="font-bold text-red-800 mb-2">Hombre de Paja</h5>
+                        <p class="text-xs text-stone-600 italic">Distorsionar el argumento del oponente.</p>
+                        <p class="text-xs mt-2 font-mono bg-red-50 p-2 text-red-900">"Holmes odia a la policía porque los critica." (Falso)</p>
+                    </div>
+                    <div class="bg-white p-6 rounded shadow-sm">
+                        <h5 class="font-bold text-red-800 mb-2">Falso Dilema</h5>
+                        <p class="text-xs text-stone-600 italic">Presentar solo dos opciones cuando hay más.</p>
+                        <p class="text-xs mt-2 font-mono bg-red-50 p-2 text-red-900">"O eres culpable o eres mi amigo." (Inválido)</p>
+                    </div>
+                    <div class="bg-white p-6 rounded shadow-sm">
+                        <h5 class="font-bold text-red-800 mb-2">Post Hoc Ergo Propter Hoc</h5>
+                        <p class="text-xs text-stone-600 italic">Confundir correlación con causalidad.</p>
+                        <p class="text-xs mt-2 font-mono bg-red-50 p-2 text-red-900">"El gallo canta y sale el sol. El gallo saca el sol." (Absurdo)</p>
+                    </div>
+                    <div class="bg-white p-6 rounded shadow-sm">
+                        <h5 class="font-bold text-red-800 mb-2">Afirmación del Consecuente</h5>
+                        <p class="text-xs text-stone-600 italic">Error formal en el Modus Ponens.</p>
+                        <p class="text-xs mt-2 font-mono bg-red-50 p-2 text-red-900">"Si llueve hay nubes. Hay nubes, entonces llueve." (No necesariamente)</p>
+                    </div>
+                    <div class="bg-white p-6 rounded shadow-sm">
+                        <h5 class="font-bold text-red-800 mb-2">Ad Ignorantiam</h5>
+                        <p class="text-xs text-stone-600 italic">Apelar a la ignorancia como prueba.</p>
+                        <p class="text-xs mt-2 font-mono bg-red-50 p-2 text-red-900">"No puedes probar que no fui yo, así que fui yo." (Error)</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 5: Simulador de Caso Práctico -->
+        <section id="simulador" class="mb-32 scroll-mt-24">
+            <div class="max-w-4xl mx-auto text-center mb-10">
+                <h2 class="display text-4xl mb-4">V. Práctica Deductiva</h2>
+                <p class="serif text-stone-500 italic">Aplica las reglas aprendidas (Modus Ponens, Silogismos) para resolver este caso.</p>
+            </div>
+            
+            <div class="parchment-card p-12 victorian-border bg-stone-50">
+                <div class="grid lg:grid-cols-2 gap-16">
+                    <div>
+                        <div id="clues-container" class="space-y-4 mb-10 min-h-[250px] border-2 border-dashed border-stone-200 rounded-3xl p-6 flex flex-col justify-center text-center italic text-stone-400 text-sm">
+                            Inicia la investigación para recolectar premisas.
+                        </div>
+                        <div class="flex gap-4">
+                            <button id="investigate-btn" class="flex-1 py-4 bg-stone-900 text-white font-bold rounded hover:bg-stone-800 shadow-xl transition active:scale-95">BUSCAR PREMISAS</button>
+                            <button id="reset-case-btn" class="px-6 py-4 bg-white border border-stone-200 text-stone-400 rounded hover:text-stone-900 transition font-bold uppercase text-[10px]">Reiniciar</button>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-8 rounded-3xl shadow-inner border border-stone-100">
+                        <div class="flex justify-between items-center mb-6">
+                            <h4 class="display text-xl italic text-stone-800">Sospechosos</h4>
+                            <span id="clues-count" class="text-[10px] font-bold uppercase text-stone-400 bg-stone-100 px-2 py-1 rounded">Datos: 0/5</span>
+                        </div>
+                        <div id="suspects-container" class="space-y-3">
+                            <!-- JS fills this -->
+                        </div>
+                        <button id="accuse-btn" class="w-full mt-10 py-4 border-2 border-stone-900 text-stone-900 font-bold rounded hover:bg-stone-900 hover:text-white transition disabled:opacity-30" disabled>FORMULAR ACUSACIÓN</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN DE CONTACTO -->
+        <section id="contacto" class="mb-20 scroll-mt-24">
+            <div class="bg-amber-900 text-amber-100 rounded-[3rem] p-12 md:p-20 relative overflow-hidden text-center shadow-2xl">
+                <div class="absolute -top-10 -right-10 w-64 h-64 bg-amber-500/10 rounded-full blur-3xl"></div>
+                <h2 class="display text-4xl mb-8">Detective Consultor Privado</h2>
+                <p class="serif text-amber-300 italic mb-12 max-w-xl mx-auto">Para casos complejos que requieren una mente entrenada en lógica simbólica.</p>
+                
+                <div class="flex flex-col md:flex-row justify-center gap-8 items-center">
+                    <a href="https://wa.me/573103106954" target="_blank" class="flex items-center gap-4 bg-amber-950/50 p-6 rounded-2xl border border-amber-800 hover:bg-amber-800 transition cursor-pointer group">
+                        <span class="text-3xl group-hover:scale-110 transition">📱</span>
+                        <div class="text-left">
+                            <p class="text-[10px] font-bold uppercase text-amber-500 tracking-[0.2em]">WhatsApp Directo</p>
+                            <p class="font-bold text-xl">310 310 6954</p>
+                        </div>
+                    </a>
+                    <div class="flex items-center gap-4 bg-amber-950/50 p-6 rounded-2xl border border-amber-800 hover:bg-amber-800 transition cursor-pointer group">
+                        <span class="text-3xl group-hover:scale-110 transition">✉️</span>
+                        <div class="text-left">
+                            <p class="text-[10px] font-bold uppercase text-amber-500 tracking-[0.2em]">Correo Electrónico</p>
+                            <p class="font-bold text-sm">carlossibaja644@gmail.com</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <p class="mt-12 text-[10px] uppercase tracking-widest text-amber-600 font-bold italic">Carlos Sibaja | Investigaciones Lógicas</p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-stone-950 text-stone-500 py-24 border-t border-stone-800">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <h2 class="display text-3xl text-stone-100 mb-4 italic tracking-tighter">Mundo<span class="text-amber-500">Holmes</span></h2>
+            <p class="serif italic text-sm mb-12 opacity-50">"Usted tiene todas las piezas, Watson. Solo tiene que encajarlas en el tablero de la lógica matemática."</p>
+            <div class="w-full h-px bg-stone-800 mb-12"></div>
+            <p class="text-[10px] font-mono tracking-widest uppercase opacity-30">© 2026 Carlos Sibaja</p>
+        </div>
+    </footer>
+
+    <script>
+        // --- LABORATORIO DE VERDAD ---
+        let labState = { P: true, Q: false };
+
+        function toggleLab(prop) {
+            labState[prop] = !labState[prop];
+            const btn = document.getElementById(`btn-${prop}`);
+            btn.textContent = labState[prop] ? 'VERDADERO' : 'FALSO';
+            btn.className = labState[prop] ? 
+                'w-full py-3 rounded font-bold transition bg-green-600 text-white' : 
+                'w-full py-3 rounded font-bold transition bg-red-600 text-white';
+            updateLabResults();
+        }
+
+        function updateLabResults() {
+            const p = labState.P;
+            const q = labState.Q;
+
+            const setRes = (id, val) => {
+                const el = document.getElementById(id);
+                el.textContent = val ? 'VERDADERO' : 'FALSO';
+                el.className = val ? 'font-bold text-green-400' : 'font-bold text-red-400';
+            };
+
+            setRes('lab-and', p && q);
+            setRes('lab-or', p || q);
+            setRes('lab-imp', !p || q); // P -> Q es falso solo si P=T y Q=F
+            setRes('lab-iff', p === q); // Bicondicional
+        }
+
+        // --- SIMULADOR DE CASO ---
+        const caseData = {
+            clues: [
+                { id: 1, text: "Fibra de lana azul encontrada (Premisa P).", icon: "🧶" },
+                { id: 2, text: "Huellas talla 42 (Premisa Q).", icon: "👞" },
+                { id: 3, text: "Sombrero de fieltro (Premisa R).", icon: "🎩" },
+                { id: 4, text: "Clave Admin 221B (Premisa S).", icon: "🔑" },
+                { id: 5, text: "Polen de orquídea (Premisa T).", icon: "🌸" }
+            ],
+            suspects: [
+                { id: 1, name: "Prof. Moriarty", role: "Matemático", desc: "Chaleco azul (P).", guilty: false },
+                { id: 2, name: "Dr. Watson", role: "Cirujano", desc: "Talla 42 (Q).", guilty: false },
+                { id: 3, name: "Insp. Lestrade", role: "Policía", desc: "Tiene clave (S).", guilty: false },
+                { id: 4, name: "Sra. Hudson", role: "Admin", desc: "Clave (S) + Orquídeas (T).", guilty: true }
+            ],
+            discovered: [],
+            selected: null
+        };
+
+        function initCase() {
+            caseData.discovered = [];
+            caseData.selected = null;
+            renderSuspects();
+            const cont = document.getElementById('clues-container');
+            cont.innerHTML = 'Inicia la investigación para recolectar premisas.';
+            cont.className = "space-y-4 mb-10 min-h-[250px] border-2 border-dashed border-stone-200 rounded-3xl p-6 flex flex-col justify-center text-center italic text-stone-400 text-sm";
+            document.getElementById('clues-count').textContent = "Datos: 0/5";
+            document.getElementById('investigate-btn').disabled = false;
+            document.getElementById('investigate-btn').textContent = "BUSCAR PREMISAS";
+            document.getElementById('accuse-btn').disabled = true;
+        }
+
+        function renderSuspects() {
+            const cont = document.getElementById('suspects-container');
+            cont.innerHTML = '';
+            caseData.suspects.forEach(s => {
+                const div = document.createElement('div');
+                div.className = `p-4 border rounded-xl cursor-pointer transition flex items-center justify-between ${caseData.selected === s.id ? 'border-amber-600 bg-amber-50 shadow-md' : 'border-stone-100 hover:border-stone-300'}`;
+                div.innerHTML = `
+                    <div>
+                        <p class="font-bold text-sm text-stone-800">${s.name}</p>
+                        <p class="text-[9px] text-stone-400 uppercase tracking-widest">${s.role}</p>
+                    </div>
+                    <div class="w-5 h-5 rounded-full border border-stone-200 transition-all ${caseData.selected === s.id ? 'bg-amber-600 border-none flex items-center justify-center text-white text-[10px]' : ''}">
+                        ${caseData.selected === s.id ? '✓' : ''}
+                    </div>
+                `;
+                div.onclick = () => {
+                    caseData.selected = s.id;
+                    renderSuspects();
+                    if (caseData.discovered.length >= 2) document.getElementById('accuse-btn').disabled = false;
+                };
+                cont.appendChild(div);
+            });
+        }
+
+        document.getElementById('investigate-btn').onclick = () => {
+            if (caseData.discovered.length >= caseData.clues.length) return;
+            const idx = caseData.discovered.length;
+            caseData.discovered.push(caseData.clues[idx]);
+            
+            const cont = document.getElementById('clues-container');
+            if (idx === 0) {
+                cont.innerHTML = '';
+                cont.className = "space-y-3 mb-10 min-h-[250px] p-2";
+            }
+            
+            const clue = caseData.clues[idx];
+            const div = document.createElement('div');
+            div.className = "p-3 bg-white border border-stone-100 rounded-2xl shadow-sm flex gap-4 items-center animate-[fadeIn_0.5s_ease-out]";
+            div.innerHTML = `<span class="text-2xl">${clue.icon}</span><div><span class="text-xs italic text-stone-600 font-bold block">Premisa #${idx+1}</span><span class="text-xs text-stone-500">${clue.text}</span></div>`;
+            cont.prepend(div);
+
+            document.getElementById('clues-count').textContent = `Datos: ${idx + 1}/5`;
+            
+            if (idx === 4) {
+                const btn = document.getElementById('investigate-btn');
+                btn.disabled = true;
+                btn.textContent = "EVIDENCIA COMPLETA";
+                btn.classList.add('opacity-50', 'cursor-not-allowed');
+            }
+        };
+
+        document.getElementById('accuse-btn').onclick = () => {
+            if(!caseData.selected) return;
+            const s = caseData.suspects.find(x => x.id === caseData.selected);
+            if (s.guilty) {
+                alert(`¡CORRECTO! 🕵️\n\n${s.name} es la culpable. Has aplicado correctamente la intersección de conjuntos (Premisa S ∩ Premisa T).`);
+            } else {
+                alert(`INCORRECTO... ❌\n\n${s.name} no cumple con todas las premisas lógicas necesarias. Revisa la conjunción de evidencias.`);
+            }
+        };
+
+        document.getElementById('reset-case-btn').onclick = initCase;
+
+        window.onload = () => {
+            updateLabResults();
+            initCase();
+        };
+    </script>
+
+  <script defer src="/assets/site-shell.js"></script>
+</body>
+</html>

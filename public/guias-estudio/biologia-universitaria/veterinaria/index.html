@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mundo Veterinaria | Farmacología Interactiva</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Fredoka:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- MathJax para fórmulas matemáticas -->
+    
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: #f0fdf4; /* Fondo verde muy claro */
+            scroll-behavior: smooth;
+        }
+        h1, h2, h3, .font-title {
+            font-family: 'Fredoka', sans-serif;
+        }
+        .card-shadow {
+            box-shadow: 0 10px 25px -5px rgba(5, 150, 105, 0.1), 0 8px 10px -6px rgba(5, 150, 105, 0.1);
+        }
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(2deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+        .simulation-area {
+            background: linear-gradient(to bottom, #dcfce7 0%, #f0fdf4 100%);
+            position: relative;
+            overflow: hidden;
+            background-image: linear-gradient(#bbf7d0 1px, transparent 1px), linear-gradient(90deg, #bbf7d0 1px, transparent 1px);
+            background-size: 20px 20px;
+            background-position: center bottom;
+        }
+        
+        /* Estilos Quiz */
+        .option-btn {
+            transition: all 0.2s;
+        }
+        .option-btn:hover:not(:disabled) {
+            transform: translateX(5px);
+            background-color: rgba(255,255,255,0.2);
+        }
+        .option-btn.correct {
+            background-color: #dcfce7 !important;
+            border-color: #22c55e !important;
+            color: #15803d !important;
+            font-weight: bold;
+        }
+        .option-btn.incorrect {
+            background-color: #fee2e2 !important;
+            border-color: #ef4444 !important;
+            color: #b91c1c !important;
+        }
+
+        /* Jeringa visualizer */
+        .syringe-body {
+            transition: height 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+    </style>
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/assets/site-shell.css">
+  <meta name="site-route" content="/guias-estudio/biologia-universitaria/veterinaria">
+  <meta name="site-category" content="Biología">
+  <meta name="site-label" content="Veterinaria">
+</head>
+<body class="text-slate-800">
+
+    <!-- Navegación -->
+    <nav class="bg-white border-b border-emerald-100 sticky top-0 z-50 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <div class="bg-emerald-500 p-2 rounded-xl text-white shadow-lg shadow-emerald-200">
+                    <!-- Icono Patita -->
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 256 256" fill="currentColor">
+                        <path d="M92.12,94.33a28,28,0,1,0-23.86-24A28,28,0,0,0,92.12,94.33Zm-15.35-39.7a12,12,0,1,1,6.59,15.69A12,12,0,0,1,76.77,54.63ZM163.88,94.33a28,28,0,1,0-4.14-55.69,28,28,0,0,0,4.14,55.69Zm-8.76-38.94a12,12,0,1,1-6.59,15.69A12,12,0,0,1,155.12,55.39ZM220,116a28,28,0,1,0-48-18.41,28,28,0,0,0,48,18.41Zm-37.47-21.78a12,12,0,1,1,15.69,6.59A12,12,0,0,1,182.53,94.22ZM84,97.59a28,28,0,1,0-48,18.41A28,28,0,0,0,84,97.59ZM59.6,100.81A12,12,0,1,1,73.47,85.12,12,12,0,0,1,59.6,100.81Zm114,24.84a37.89,37.89,0,0,0-15.54-9.33,70.52,70.52,0,0,0-60.08,0,38,38,0,0,0-22,34.46c0,27.28,23.32,49.2,52.06,49.2s52.06-21.92,52.06-49.2A37.79,37.79,0,0,0,173.6,125.65Zm-45.6,58.33c-19.92,0-36.06-14.75-36.06-33.2a22,22,0,0,1,12.72-19.95,54.55,54.55,0,0,1,46.68,0A22,22,0,0,1,164.06,150.78C164.06,169.23,147.92,184,128,184Z"></path>
+                    </svg>
+                </div>
+                <span class="font-title font-bold text-2xl tracking-tight text-emerald-900">Mundo<span class="text-emerald-500">Veterinaria</span></span>
+            </div>
+            <div class="hidden md:flex gap-6 text-sm font-semibold">
+                <a href="#simulador" class="text-slate-500 hover:text-emerald-600 transition">Simulador Renal</a>
+                <a href="#teoria" class="text-slate-500 hover:text-emerald-600 transition">Conversiones</a>
+                <a href="#ejercicios" class="text-slate-500 hover:text-emerald-600 transition">Ejercicios Resueltos</a>
+                <a href="#quiz" class="text-slate-500 hover:text-emerald-600 transition">Test (Isabel)</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-6xl mx-auto px-4 py-8">
+        
+        <!-- Hero Section -->
+        <section class="mb-16 text-center md:text-left flex flex-col md:flex-row items-center gap-8 pt-8">
+            <div class="flex-1">
+                <span class="inline-block px-3 py-1 bg-emerald-100 text-emerald-700 rounded-full text-sm font-bold mb-4 border border-emerald-200">👩‍⚕️ Guía de Estudio</span>
+                <h1 class="text-4xl md:text-5xl font-bold mb-4 text-slate-900 leading-tight">
+                    Farmacología Clínica y <span class="text-emerald-500">Cálculos de Dosis</span>
+                </h1>
+                <p class="text-lg text-slate-600 mb-6">
+                    Aprende a dominar las conversiones de unidades, diluciones y el ajuste de medicamentos en pacientes con insuficiencia renal. ¡Perfecto para tus exámenes!
+                </p>
+                <div class="flex flex-wrap justify-center md:justify-start gap-4">
+                    <a href="#simulador" class="px-6 py-3 bg-emerald-500 text-white rounded-xl font-bold hover:bg-emerald-600 transition shadow-lg shadow-emerald-200">Probar Simulador</a>
+                    <a href="#teoria" class="px-6 py-3 bg-white text-emerald-700 border-2 border-emerald-200 rounded-xl font-bold hover:border-emerald-400 transition">Repasar Teoría</a>
+                </div>
+            </div>
+            <div class="flex-1 max-w-sm animate-float hidden md:block">
+                <!-- Tarjeta Flotante -->
+                <div class="bg-white p-6 rounded-3xl card-shadow border border-emerald-100 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-emerald-50 rounded-bl-full -mr-4 -mt-4 opacity-50"></div>
+                    <div class="flex justify-between items-center mb-4 relative z-10">
+                        <span class="font-bold text-emerald-400 uppercase text-xs tracking-wider">Fórmula Maestra</span>
+                        <div class="w-10 h-10 bg-teal-100 rounded-full flex items-center justify-center text-teal-600 text-xl">💊</div>
+                    </div>
+                    <div class="text-center py-4 relative z-10">
+                        <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
+                            <span class="text-lg font-bold text-slate-800">$$ D_{ajustada} = \frac{Clcr_{n} \cdot D_{t}}{Clcr_{p}} $$</span>
+                        </div>
+                        <p class="text-xs text-slate-500 mt-3">Ajuste de dosis en Insuficiencia Renal</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Simulador Interactivo -->
+        <section id="simulador" class="mb-16 bg-white rounded-3xl p-6 md:p-10 card-shadow border border-slate-100 ring-4 ring-emerald-50 relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-emerald-400 to-teal-500"></div>
+            
+            <div class="mb-8">
+                <h2 class="text-3xl font-bold text-slate-900 flex items-center gap-2">
+                    <span class="bg-emerald-100 text-emerald-600 p-2 rounded-xl">s💉</span> Simulador: Ajuste Renal
+                </h2>
+                <p class="text-slate-500 mt-2">Observa cómo disminuye la dosis que debes administrar cuando el riñón del paciente no filtra correctamente.</p>
+            </div>
+            
+            <div class="flex flex-col lg:flex-row gap-10">
+                <!-- Controles del Simulador -->
+                <div class="w-full lg:w-1/2 flex flex-col gap-5">
+                    
+                    <div class="bg-emerald-50 p-4 rounded-2xl border border-emerald-100">
+                        <label class="font-bold text-sm text-emerald-800 block mb-3">1. Datos del Paciente</label>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="text-xs text-slate-500 font-semibold uppercase">Peso (kg)</label>
+                                <input type="number" id="sim-peso" value="50" class="w-full p-2 rounded-lg border border-emerald-200 mt-1 font-mono focus:ring-2 focus:ring-emerald-400 outline-none">
+                            </div>
+                            <div>
+                                <label class="text-xs text-slate-500 font-semibold uppercase">Dosis Teórica (mg/kg)</label>
+                                <input type="number" id="sim-dosis" value="15" class="w-full p-2 rounded-lg border border-emerald-200 mt-1 font-mono focus:ring-2 focus:ring-emerald-400 outline-none">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-orange-50 p-4 rounded-2xl border border-orange-100">
+                        <label class="font-bold text-sm text-orange-800 block mb-3">2. Función Renal (Creatinina)</label>
+                        <div class="space-y-4">
+                            <div>
+                                <div class="flex justify-between items-center mb-1">
+                                    <label class="text-xs text-slate-500 font-semibold uppercase">Clcr Normal (mg/dL)</label>
+                                    <span class="text-xs font-mono font-bold text-orange-600 bg-orange-100 px-2 py-1 rounded" id="val-clcr-norm">1.0</span>
+                                </div>
+                                <input type="range" id="sim-clcr-norm" min="0.5" max="2.0" value="1.0" step="0.1" class="w-full h-2 bg-orange-200 rounded-lg appearance-none cursor-pointer accent-orange-500">
+                            </div>
+                            <div>
+                                <div class="flex justify-between items-center mb-1">
+                                    <label class="text-xs text-slate-500 font-semibold uppercase">Clcr Paciente (mg/dL)</label>
+                                    <span class="text-xs font-mono font-bold text-red-600 bg-red-100 px-2 py-1 rounded" id="val-clcr-pac">1.25</span>
+                                </div>
+                                <input type="range" id="sim-clcr-pac" min="0.5" max="5.0" value="1.25" step="0.05" class="w-full h-2 bg-red-200 rounded-lg appearance-none cursor-pointer accent-red-500">
+                                <p class="text-[10px] text-slate-400 mt-1 italic">Si es mayor al normal, hay insuficiencia.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button onclick="calcularSimulador()" class="w-full py-4 bg-emerald-500 hover:bg-emerald-600 text-white rounded-xl font-bold shadow-lg shadow-emerald-200 transition transform active:scale-95 flex items-center justify-center gap-2 text-lg">
+                        <span>Calcular Ajuste</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Visualizador (Jeringas) -->
+                <div class="w-full lg:w-1/2 bg-slate-50 rounded-2xl border-2 border-slate-200 p-6 flex flex-col justify-center items-center">
+                    <h3 class="font-bold text-center text-slate-700 mb-6">Comparativa de Dosis (mg)</h3>
+                    
+                    <div class="flex justify-center gap-12 w-full h-64 items-end border-b-2 border-slate-300 pb-2 relative">
+                        <!-- Jeringa 1: Sano -->
+                        <div class="flex flex-col items-center gap-2">
+                            <span class="text-xs font-bold text-slate-400">Animal Sano</span>
+                            <div class="w-16 h-48 bg-white border-2 border-slate-300 rounded-t-sm rounded-b-xl relative overflow-hidden flex items-end shadow-inner">
+                                <!-- Marcas jeringa -->
+                                <div class="absolute inset-0 flex flex-col justify-between py-2 px-1 z-10 pointer-events-none opacity-30">
+                                    <div class="w-4 h-px bg-black"></div>
+                                    <div class="w-2 h-px bg-black"></div>
+                                    <div class="w-4 h-px bg-black"></div>
+                                    <div class="w-2 h-px bg-black"></div>
+                                    <div class="w-4 h-px bg-black"></div>
+                                </div>
+                                <!-- Liquido -->
+                                <div id="liq-sano" class="w-full bg-blue-400 syringe-body h-full relative">
+                                    <div class="absolute top-0 w-full h-1 bg-blue-300"></div>
+                                </div>
+                            </div>
+                            <div class="text-xl font-bold text-blue-600 font-mono bg-blue-50 px-3 py-1 rounded-lg border border-blue-100" id="res-dosis-teorica">750 mg</div>
+                        </div>
+
+                        <!-- Jeringa 2: Paciente -->
+                        <div class="flex flex-col items-center gap-2">
+                            <span class="text-xs font-bold text-emerald-600">Este Paciente</span>
+                            <div class="w-16 h-48 bg-white border-2 border-slate-300 rounded-t-sm rounded-b-xl relative overflow-hidden flex items-end shadow-inner">
+                                <!-- Marcas jeringa -->
+                                <div class="absolute inset-0 flex flex-col justify-between py-2 px-1 z-10 pointer-events-none opacity-30">
+                                    <div class="w-4 h-px bg-black"></div>
+                                    <div class="w-2 h-px bg-black"></div>
+                                    <div class="w-4 h-px bg-black"></div>
+                                    <div class="w-2 h-px bg-black"></div>
+                                    <div class="w-4 h-px bg-black"></div>
+                                </div>
+                                <!-- Liquido -->
+                                <div id="liq-paciente" class="w-full bg-emerald-400 syringe-body h-[80%] relative">
+                                    <div class="absolute top-0 w-full h-1 bg-emerald-300"></div>
+                                </div>
+                            </div>
+                            <div class="text-xl font-bold text-emerald-600 font-mono bg-emerald-50 px-3 py-1 rounded-lg border border-emerald-100" id="res-dosis-ajustada">600 mg</div>
+                        </div>
+                    </div>
+                    
+                    <div id="sim-alerta" class="mt-6 text-sm bg-yellow-50 text-yellow-800 p-3 rounded-lg border border-yellow-200 hidden w-full text-center font-semibold">
+                        ⚠️ Cuidado: Si el paciente tiene creatinina alta, requiere menor dosis.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Teoría Ampliada -->
+        <section id="teoria" class="mb-16 space-y-8">
+            <div class="text-center mb-8">
+                <span class="text-emerald-600 font-bold tracking-widest text-xs uppercase">Fundamentos Clínicos</span>
+                <h2 class="text-3xl font-bold text-slate-900 mt-2">Teoría y Conversiones de Oro</h2>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-6">
+                <!-- Tarjeta 1: Conversiones -->
+                <div class="bg-amber-50 p-6 rounded-3xl border border-amber-200 shadow-sm hover:shadow-md transition">
+                    <div class="w-12 h-12 bg-amber-200 rounded-xl flex items-center justify-center text-amber-700 mb-4 text-2xl">
+                        ⚖️
+                    </div>
+                    <h3 class="font-bold text-xl mb-4 text-amber-900">La Tabla de Salvación</h3>
+                    <ul class="space-y-3 text-sm text-amber-800">
+                        <li class="flex items-center gap-2 bg-white/50 p-2 rounded"><strong>Definición Clave:</strong> \( 1\% \text{ es } 1\text{g} / 100\text{ml} \)</li>
+                        <li class="flex items-center gap-2 bg-white/50 p-2 rounded"><strong>Deducción a mg/ml:</strong> \( 1\text{g} = 1000\text{mg} \rightarrow 1000\text{mg} / 100\text{ml} = 10\text{ mg/ml} \)</li>
+                        <li class="flex items-center gap-2 bg-white/50 p-2 rounded"><strong>Deducción a ppm:</strong> \( 10\text{ mg/ml} \times 1000\text{ml} = 10,000\text{ mg/L (ppm)} \)</li>
+                        <li class="flex items-center gap-2 bg-white/50 p-2 rounded"><strong>Volumen:</strong> \( 1 \text{ dL} = 100 \text{ ml} \)</li>
+                        <li class="flex items-center gap-2 bg-white/50 p-2 rounded"><strong>Masas:</strong> \( 1 \text{ mg} = 1,000 \mu\text{g} \)</li>
+                    </ul>
+                </div>
+
+                <!-- Tarjeta 2: Fórmulas -->
+                <div class="space-y-6">
+                    <div class="bg-teal-50 p-6 rounded-3xl border border-teal-200 shadow-sm hover:shadow-md transition h-full">
+                        <div class="w-12 h-12 bg-teal-200 rounded-xl flex items-center justify-center text-teal-700 mb-4 text-2xl">
+                            🧪
+                        </div>
+                        <h3 class="font-bold text-xl mb-2 text-teal-900">Ley de Dilución</h3>
+                        <p class="text-teal-800 text-sm mb-4">La cantidad de soluto no cambia, solo agregas agua. Ambas concentraciones deben estar en la misma unidad.</p>
+                        <div class="bg-white p-3 rounded-xl text-center font-mono font-bold text-lg border border-teal-100 text-teal-700">
+                            $$ C_1 \cdot V_1 = C_2 \cdot V_2 $$
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ejercicios Resueltos -->
+        <section id="ejercicios" class="mb-16">
+            <h2 class="text-3xl font-bold mb-8 text-center text-slate-900">Ejercicios Resueltos paso a paso</h2>
+            
+            <div class="grid md:grid-cols-2 gap-6">
+                <!-- Problema 1: Equino -->
+                <div class="bg-white rounded-3xl border border-slate-200 overflow-hidden hover:shadow-lg transition duration-300 card-shadow">
+                    <div class="bg-emerald-50 p-5 border-b border-emerald-100 flex justify-between items-center">
+                        <h3 class="font-bold text-emerald-800 text-base">🐴 Caso Clínico: Equino</h3>
+                        <span class="bg-emerald-200 text-emerald-800 text-[10px] px-3 py-1 rounded-full font-bold uppercase tracking-wide">Ajuste Renal</span>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-slate-700 mb-4 text-sm leading-relaxed">Caballo de <strong>300 kg</strong>. Dosis: <strong>5 mg/kg</strong>. Presentación: 50 mg/mL.<br>Clcr normal: <strong>1.5 mg/dL</strong>. Clcr paciente: <strong>0.019 mg/mL</strong>.</p>
+                        <details class="group bg-slate-50 rounded-xl border border-slate-200">
+                            <summary class="flex justify-between items-center p-4 cursor-pointer text-emerald-600 font-bold text-sm select-none hover:bg-emerald-50 rounded-xl transition">
+                                <span>Ver Solución Paso a Paso</span>
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 transition-transform group-open:rotate-180" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" /></svg>
+                            </summary>
+                            <div class="p-4 pt-0 text-sm space-y-3 text-slate-600 border-t border-slate-200 mt-2">
+                                <p><strong>1. Dosis Teórica:</strong> \( 300 \text{ kg} \times 5 \text{ mg/kg} = 1500 \text{ mg} \)</p>
+                                <p><strong>2. Igualar Unidades:</strong> Pasamos el normal de dL a mL dividiendo entre 100.<br>\( 1.5 \div 100 = 0.015 \text{ mg/mL} \)</p>
+                                <p><strong>3. Fórmula:</strong> \( D = \frac{0.015 \times 1500}{0.019} \)</p>
+                                <p><strong>4. Volumen:</strong> \( 1184.2 \text{ mg} \div 50 \text{ mg/mL} \)</p>
+                                <div class="bg-emerald-100 text-emerald-800 p-2 rounded text-center font-bold font-mono">Respuesta: 23.68 mL</div>
+                            </div>
+                        </details>
+                    </div>
+                </div>
+
+                <!-- Problema 2: Perro 50kg -->
+                <div class="bg-white rounded-3xl border border-slate-200 overflow-hidden hover:shadow-lg transition duration-300 card-shadow">
+                    <div class="bg-blue-50 p-5 border-b border-blue-100 flex justify-between items-center">
+                        <h3 class="font-bold text-blue-800 text-base">🐶 Caso Clínico: Canino</h3>
+                        <span class="bg-blue-200 text-blue-800 text-[10px] px-3 py-1 rounded-full font-bold uppercase tracking-wide">Ajuste Renal</span>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-slate-700 mb-4 text-sm leading-relaxed">Perro de <strong>50 kg</strong>. Dosis: <strong>15 mg/kg</strong>.<br>Clcr normal: <strong>1.0 mg/dL</strong>. Clcr paciente: <strong>12.5 \(\mu\)g/mL</strong>.</p>
+                        <details class="group bg-slate-50 rounded-xl border border-slate-200">
+                            <summary class="flex justify-between items-center p-4 cursor-pointer text-blue-600 font-bold text-sm select-none hover:bg-blue-50 rounded-xl transition">
+                                <span>Ver Solución Paso a Paso</span>
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 transition-transform group-open:rotate-180" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" /></svg>
+                            </summary>
+                            <div class="p-4 pt-0 text-sm space-y-3 text-slate-600 border-t border-slate-200 mt-2">
+                                <p><strong>1. Dosis Teórica:</strong> \( 50 \text{ kg} \times 15 \text{ mg/kg} = 750 \text{ mg} \)</p>
+                                <p><strong>2. Conversión doble:</strong> Convertir \( 12.5 \mu\text{g/mL} \) a mg/dL.<br> 
+                                a) A mg: \( 12.5 \div 1000 = 0.0125 \text{ mg/mL} \)<br>
+                                b) A dL: \( 0.0125 \times 100 = 1.25 \text{ mg/dL} \)</p>
+                                <p><strong>3. Fórmula:</strong> \( D = \frac{1.0 \times 750}{1.25} \)</p>
+                                <div class="bg-blue-100 text-blue-800 p-2 rounded text-center font-bold font-mono">Respuesta: 600 mg</div>
+                            </div>
+                        </details>
+                    </div>
+                </div>
+
+                <!-- Problema 3: Baño Amitraz -->
+                <div class="bg-white rounded-3xl border border-slate-200 overflow-hidden hover:shadow-lg transition duration-300 card-shadow">
+                    <div class="bg-amber-50 p-5 border-b border-amber-100 flex justify-between items-center">
+                        <h3 class="font-bold text-amber-800 text-base">🛁 Preparación: Baño Amitraz</h3>
+                        <span class="bg-amber-200 text-amber-800 text-[10px] px-3 py-1 rounded-full font-bold uppercase tracking-wide">Dilución</span>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-slate-700 mb-4 text-sm leading-relaxed">Amitraz al <strong>12.5%</strong>. Necesitas baño a <strong>600 ppm</strong>. Usas <strong>30 mL</strong> del frasco original. ¿Cuánta agua necesitas?</p>
+                        <details class="group bg-slate-50 rounded-xl border border-slate-200">
+                            <summary class="flex justify-between items-center p-4 cursor-pointer text-amber-600 font-bold text-sm select-none hover:bg-amber-50 rounded-xl transition">
+                                <span>Ver Solución Paso a Paso</span>
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 transition-transform group-open:rotate-180" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" /></svg>
+                            </summary>
+                            <div class="p-4 pt-0 text-sm space-y-3 text-slate-600 border-t border-slate-200 mt-2">
+                                <p><strong>1. Identificar:</strong> \(C_1=12.5\%\), \(V_1=30\text{ml}\), \(C_2=600\text{ppm}\).</p>
+                                <p><strong>2. Igualar Unidades:</strong> Recuerda que \( 1\% \text{ es } 1\text{g} / 100\text{ml} \), lo que equivale a \( 10,000\text{ ppm} \).<br> Entonces \( 12.5\% = 125,000\text{ ppm} \).</p>
+                                <p><strong>3. Ecuación:</strong> \( 125,000 \times 30 = 600 \times V_2 \)<br>\( V_2 = 3,750,000 \div 600 = 6,250\text{ ml} \)</p>
+                                <p><strong>4. Agua:</strong> \( 6,250 - 30 = 6,220\text{ ml} \)</p>
+                                <div class="bg-amber-100 text-amber-800 p-2 rounded text-center font-bold font-mono">Respuesta: 6,220 ml de agua</div>
+                            </div>
+                        </details>
+                    </div>
+                </div>
+
+                <!-- Problema 4: Clorhexidina -->
+                <div class="bg-white rounded-3xl border border-slate-200 overflow-hidden hover:shadow-lg transition duration-300 card-shadow">
+                    <div class="bg-teal-50 p-5 border-b border-teal-100 flex justify-between items-center">
+                        <h3 class="font-bold text-teal-800 text-base">🏥 Quirófano: Clorhexidina</h3>
+                        <span class="bg-teal-200 text-teal-800 text-[10px] px-3 py-1 rounded-full font-bold uppercase tracking-wide">Dilución</span>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-slate-700 mb-4 text-sm leading-relaxed">Preparar <strong>4 Litros</strong> a <strong>500 mg/L</strong>. Frasco matriz al <strong>20% p/v</strong>. ¿Cuántos ml sacas del frasco?</p>
+                        <details class="group bg-slate-50 rounded-xl border border-slate-200">
+                            <summary class="flex justify-between items-center p-4 cursor-pointer text-teal-600 font-bold text-sm select-none hover:bg-teal-50 rounded-xl transition">
+                                <span>Ver Solución Paso a Paso</span>
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 transition-transform group-open:rotate-180" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" /></svg>
+                            </summary>
+                            <div class="p-4 pt-0 text-sm space-y-3 text-slate-600 border-t border-slate-200 mt-2">
+                                <p><strong>1. Datos:</strong> \(V_2=4,000\text{ml}\), \(C_2=500\text{mg/L}\), \(C_1=20\%\).</p>
+                                <p><strong>2. Igualar Unidades:</strong> Como \( 1\% \text{ es } 1\text{g} / 100\text{ml} \), equivale a \( 10,000\text{ mg/L} \).<br> Entonces \( 20\% = 200,000\text{ mg/L} \).</p>
+                                <p><strong>3. Ecuación:</strong> \( 200,000 \times V_1 = 500 \times 4,000 \)<br>\( V_1 = 2,000,000 \div 200,000 \)</p>
+                                <div class="bg-teal-100 text-teal-800 p-2 rounded text-center font-bold font-mono">Respuesta: 10 ml</div>
+                            </div>
+                        </details>
+                    </div>
+                </div>
+
+                <!-- Problema 5: Ajuste TFG -->
+                <div class="bg-white rounded-3xl border border-slate-200 overflow-hidden hover:shadow-lg transition duration-300 card-shadow">
+                    <div class="bg-indigo-50 p-5 border-b border-indigo-100 flex justify-between items-center">
+                        <h3 class="font-bold text-indigo-800 text-base">🐕 Caso Clínico: Ajuste por TFG</h3>
+                        <span class="bg-indigo-200 text-indigo-800 text-[10px] px-3 py-1 rounded-full font-bold uppercase tracking-wide">Ajuste Renal</span>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-slate-700 mb-4 text-sm leading-relaxed">Perro de <strong>15 kg</strong>. Dosis: <strong>50 mg/kg</strong>.<br>Clcr normal: <strong>1.0 mg/dL</strong>. Clcr paciente: <strong>0.017 mg/mL</strong>.</p>
+                        <details class="group bg-slate-50 rounded-xl border border-slate-200">
+                            <summary class="flex justify-between items-center p-4 cursor-pointer text-indigo-600 font-bold text-sm select-none hover:bg-indigo-50 rounded-xl transition">
+                                <span>Ver Solución Paso a Paso</span>
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 transition-transform group-open:rotate-180" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" /></svg>
+                            </summary>
+                            <div class="p-4 pt-0 text-sm space-y-3 text-slate-600 border-t border-slate-200 mt-2">
+                                <p><strong>1. Dosis Teórica:</strong> \( 15 \text{ kg} \times 50 \text{ mg/kg} = 750 \text{ mg} \)</p>
+                                <p><strong>2. Igualar Unidades:</strong> Pasamos el normal de dL a ml dividiendo entre 100.<br>\( 1.0 \text{ mg/dL} \div 100 = 0.01 \text{ mg/ml} \)</p>
+                                <p><strong>3. Fórmula:</strong> \( D = \frac{0.01 \times 750}{0.017} \)</p>
+                                <p><strong>4. Cálculo Final:</strong> \( 7.5 \div 0.017 \)</p>
+                                <div class="bg-indigo-100 text-indigo-800 p-2 rounded text-center font-bold font-mono">Respuesta: 441.17 mg</div>
+                            </div>
+                        </details>
+                    </div>
+                </div>
+
+                <!-- Problema 6: Dextrosa -->
+                <div class="bg-white rounded-3xl border border-slate-200 overflow-hidden hover:shadow-lg transition duration-300 card-shadow">
+                    <div class="bg-rose-50 p-5 border-b border-rose-100 flex justify-between items-center">
+                        <h3 class="font-bold text-rose-800 text-base">💧 Preparación: Suero Glucosado</h3>
+                        <span class="bg-rose-200 text-rose-800 text-[10px] px-3 py-1 rounded-full font-bold uppercase tracking-wide">Dilución</span>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-slate-700 mb-4 text-sm leading-relaxed">Necesitas <strong>500 ml</strong> de Dextrosa al <strong>5%</strong>. Tienes ampollas de Dextrosa al <strong>50%</strong>. ¿Cuántos ml de la ampolla usas?</p>
+                        <details class="group bg-slate-50 rounded-xl border border-slate-200">
+                            <summary class="flex justify-between items-center p-4 cursor-pointer text-rose-600 font-bold text-sm select-none hover:bg-rose-50 rounded-xl transition">
+                                <span>Ver Solución Paso a Paso</span>
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 transition-transform group-open:rotate-180" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" /></svg>
+                            </summary>
+                            <div class="p-4 pt-0 text-sm space-y-3 text-slate-600 border-t border-slate-200 mt-2">
+                                <p><strong>1. Identificar:</strong> \(C_1=50\%\), \(V_1=\text{?}\), \(C_2=5\%\), \(V_2=500\text{ml}\).</p>
+                                <p><strong>2. ¿Convertir?:</strong> ¡No hace falta! Ambas concentraciones están en porcentaje (% = g/100ml).</p>
+                                <p><strong>3. Ecuación:</strong> \( 50 \times V_1 = 5 \times 500 \)<br>\( 50 \times V_1 = 2500 \)</p>
+                                <p><strong>4. Despejar:</strong> \( V_1 = 2500 \div 50 = 50\text{ ml} \)</p>
+                                <div class="bg-rose-100 text-rose-800 p-2 rounded text-center font-bold font-mono">Tomas 50 ml al 50% y añades 450 ml de agua</div>
+                            </div>
+                        </details>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Test de Conocimiento (Isabel) -->
+        <section id="quiz" class="mb-16">
+            <div class="bg-gradient-to-br from-emerald-800 to-teal-900 rounded-3xl p-8 md:p-12 text-white shadow-2xl relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-96 h-96 bg-white rounded-full opacity-5 blur-3xl"></div>
+                <div class="absolute -bottom-10 -left-10 text-9xl opacity-10">📝</div>
+                
+                <div class="text-center mb-10 relative z-10">
+                    <span class="bg-white/20 text-white px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest border border-white/30 backdrop-blur-sm">Examen de Práctica</span>
+                    <h2 class="text-3xl font-bold mt-6 mb-2">¡Ponte a prueba, Isabel!</h2>
+                    <p class="text-emerald-100 text-sm max-w-lg mx-auto">Selecciona la respuesta correcta en cada pregunta para verificar que dominas las conversiones y fórmulas.</p>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 relative z-10">
+                    <!-- Pregunta 1 -->
+                    <div class="bg-white/10 backdrop-blur-md p-6 rounded-2xl border border-white/20 flex flex-col justify-between hover:bg-white/15 transition">
+                        <p class="font-bold mb-4 text-sm leading-relaxed">1. ¿A cuánto equivale una concentración del 1% (p/v)?</p>
+                        <div class="space-y-2 mt-auto">
+                            <button onclick="checkQuiz(this, false)" class="option-btn w-full text-left p-3 rounded-xl bg-black/20 text-xs border border-transparent text-emerald-50 hover:bg-black/40">100 ppm</button>
+                            <button onclick="checkQuiz(this, true)" class="option-btn w-full text-left p-3 rounded-xl bg-black/20 text-xs border border-transparent text-emerald-50 hover:bg-black/40">10,000 ppm</button>
+                            <button onclick="checkQuiz(this, false)" class="option-btn w-full text-left p-3 rounded-xl bg-black/20 text-xs border border-transparent text-emerald-50 hover:bg-black/40">1,000 ppm</button>
+                        </div>
+                    </div>
+
+                    <!-- Pregunta 2 -->
+                    <div class="bg-white/10 backdrop-blur-md p-6 rounded-2xl border border-white/20 flex flex-col justify-between hover:bg-white/15 transition">
+                        <p class="font-bold mb-4 text-sm leading-relaxed">2. En un paciente con insuficiencia renal severa, la dosis a administrar debe ser:</p>
+                        <div class="space-y-2 mt-auto">
+                            <button onclick="checkQuiz(this, false)" class="option-btn w-full text-left p-3 rounded-xl bg-black/20 text-xs border border-transparent text-emerald-50 hover:bg-black/40">Mayor a la estándar</button>
+                            <button onclick="checkQuiz(this, true)" class="option-btn w-full text-left p-3 rounded-xl bg-black/20 text-xs border border-transparent text-emerald-50 hover:bg-black/40">Menor a la estándar</button>
+                            <button onclick="checkQuiz(this, false)" class="option-btn w-full text-left p-3 rounded-xl bg-black/20 text-xs border border-transparent text-emerald-50 hover:bg-black/40">Igual, solo cambia el medicamento</button>
+                        </div>
+                    </div>
+
+                    <!-- Pregunta 3 -->
+                    <div class="bg-white/10 backdrop-blur-md p-6 rounded-2xl border border-white/20 flex flex-col justify-between hover:bg-white/15 transition">
+                        <p class="font-bold mb-4 text-sm leading-relaxed">3. Para pasar el volumen de Decilitros (dL) a Mililitros (mL), debes:</p>
+                        <div class="space-y-2 mt-auto">
+                            <button onclick="checkQuiz(this, false)" class="option-btn w-full text-left p-3 rounded-xl bg-black/20 text-xs border border-transparent text-emerald-50 hover:bg-black/40">Dividir entre 100</button>
+                            <button onclick="checkQuiz(this, false)" class="option-btn w-full text-left p-3 rounded-xl bg-black/20 text-xs border border-transparent text-emerald-50 hover:bg-black/40">Multiplicar por 1,000</button>
+                            <button onclick="checkQuiz(this, true)" class="option-btn w-full text-left p-3 rounded-xl bg-black/20 text-xs border border-transparent text-emerald-50 hover:bg-black/40">Multiplicar por 100</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Pregunta 4 -->
+                    <div class="bg-white/10 backdrop-blur-md p-6 rounded-2xl border border-white/20 flex flex-col justify-between hover:bg-white/15 transition">
+                        <p class="font-bold mb-4 text-sm leading-relaxed">4. Si tienes un fármaco al 1%, significa que hay:</p>
+                        <div class="space-y-2 mt-auto">
+                            <button onclick="checkQuiz(this, true)" class="option-btn w-full text-left p-3 rounded-xl bg-black/20 text-xs border border-transparent text-emerald-50 hover:bg-black/40">1 gramo en 100 mL</button>
+                            <button onclick="checkQuiz(this, false)" class="option-btn w-full text-left p-3 rounded-xl bg-black/20 text-xs border border-transparent text-emerald-50 hover:bg-black/40">1 mg en 100 mL</button>
+                            <button onclick="checkQuiz(this, false)" class="option-btn w-full text-left p-3 rounded-xl bg-black/20 text-xs border border-transparent text-emerald-50 hover:bg-black/40">1 gramo en 1 Litro</button>
+                        </div>
+                    </div>
+
+                    <!-- Pregunta 5 -->
+                    <div class="bg-white/10 backdrop-blur-md p-6 rounded-2xl border border-white/20 flex flex-col justify-between hover:bg-white/15 transition md:col-span-2 lg:col-span-1">
+                        <p class="font-bold mb-4 text-sm leading-relaxed">5. Al resolver C1×V1 = C2×V2, las concentraciones C1 y C2...</p>
+                        <div class="space-y-2 mt-auto">
+                            <button onclick="checkQuiz(this, false)" class="option-btn w-full text-left p-3 rounded-xl bg-black/20 text-xs border border-transparent text-emerald-50 hover:bg-black/40">Pueden estar en cualquier unidad</button>
+                            <button onclick="checkQuiz(this, true)" class="option-btn w-full text-left p-3 rounded-xl bg-black/20 text-xs border border-transparent text-emerald-50 hover:bg-black/40">Deben estar estrictamente en la misma unidad</button>
+                            <button onclick="checkQuiz(this, false)" class="option-btn w-full text-left p-3 rounded-xl bg-black/20 text-xs border border-transparent text-emerald-50 hover:bg-black/40">Siempre deben convertirse a Porcentaje</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer con Contacto -->
+    <footer class="bg-slate-900 text-slate-300 py-12 border-t-4 border-emerald-500">
+        <div class="max-w-6xl mx-auto px-4 grid md:grid-cols-3 gap-8 text-sm">
+            
+            <!-- Branding -->
+            <div>
+                <div class="flex items-center gap-2 mb-4">
+                    <div class="bg-emerald-500 p-1.5 rounded-lg text-white">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 256 256" fill="currentColor"><path d="M92.12,94.33a28,28,0,1,0-23.86-24A28,28,0,0,0,92.12,94.33Zm-15.35-39.7a12,12,0,1,1,6.59,15.69A12,12,0,0,1,76.77,54.63ZM163.88,94.33a28,28,0,1,0-4.14-55.69,28,28,0,0,0,4.14,55.69Zm-8.76-38.94a12,12,0,1,1-6.59,15.69A12,12,0,0,1,155.12,55.39ZM220,116a28,28,0,1,0-48-18.41,28,28,0,0,0,48,18.41Zm-37.47-21.78a12,12,0,1,1,15.69,6.59A12,12,0,0,1,182.53,94.22ZM84,97.59a28,28,0,1,0-48,18.41A28,28,0,0,0,84,97.59ZM59.6,100.81A12,12,0,1,1,73.47,85.12,12,12,0,0,1,59.6,100.81Zm114,24.84a37.89,37.89,0,0,0-15.54-9.33,70.52,70.52,0,0,0-60.08,0,38,38,0,0,0-22,34.46c0,27.28,23.32,49.2,52.06,49.2s52.06-21.92,52.06-49.2A37.79,37.79,0,0,0,173.6,125.65Zm-45.6,58.33c-19.92,0-36.06-14.75-36.06-33.2a22,22,0,0,1,12.72-19.95,54.55,54.55,0,0,1,46.68,0A22,22,0,0,1,164.06,150.78C164.06,169.23,147.92,184,128,184Z"></path></svg>
+                    </div>
+                    <span class="font-title font-bold text-xl text-white">Mundo<span class="text-emerald-500">Veterinaria</span></span>
+                </div>
+                <p class="mb-4">Plataforma educativa dedicada a estudiantes de medicina veterinaria. Hacemos que la farmacología sea visual, intuitiva y fácil de aplicar en la clínica diaria.</p>
+            </div>
+
+            <!-- Enlaces Rápidos -->
+            <div>
+                <h4 class="text-white font-bold mb-4 uppercase tracking-wider text-xs">Enlaces Rápidos</h4>
+                <ul class="space-y-2">
+                    <li><a href="#simulador" class="hover:text-emerald-400 transition">Simulador de Dosis</a></li>
+                    <li><a href="#teoria" class="hover:text-emerald-400 transition">Tabla de Conversiones</a></li>
+                    <li><a href="#ejercicios" class="hover:text-emerald-400 transition">Casos Clínicos Resueltos</a></li>
+                    <li><a href="#quiz" class="hover:text-emerald-400 transition">Test Evaluativo</a></li>
+                </ul>
+            </div>
+
+            <!-- Contacto -->
+            <div>
+                <h4 class="text-white font-bold mb-4 uppercase tracking-wider text-xs">Contacto y Soporte</h4>
+                <ul class="space-y-3">
+                    <li class="flex items-start gap-3">
+                        <span class="text-emerald-500">📍</span>
+                        <span>Facultad de Medicina Veterinaria<br>Edificio Ciencias, Laboratorio 302<br>Bogotá, Colombia</span>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <span class="text-emerald-500">📞</span>
+                        <span>+57 (300) 123-4567</span>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <span class="text-emerald-500">✉️</span>
+                        <span>contacto@mundoveterinaria.edu</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="max-w-6xl mx-auto px-4 mt-8 pt-8 border-t border-slate-800 text-center text-xs opacity-60">
+            <p>&copy; 2026 Mundo Veterinaria. Material diseñado para Isabel. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        /* ---------------- LOGICA DEL SIMULADOR RENAL ---------------- */
+        const inPeso = document.getElementById('sim-peso');
+        const inDosis = document.getElementById('sim-dosis');
+        const inClcrNorm = document.getElementById('sim-clcr-norm');
+        const inClcrPac = document.getElementById('sim-clcr-pac');
+        
+        const valClcrNorm = document.getElementById('val-clcr-norm');
+        const valClcrPac = document.getElementById('val-clcr-pac');
+        
+        const resTeorica = document.getElementById('res-dosis-teorica');
+        const resAjustada = document.getElementById('res-dosis-ajustada');
+        
+        const liqSano = document.getElementById('liq-sano');
+        const liqPaciente = document.getElementById('liq-paciente');
+        const alertaMsg = document.getElementById('sim-alerta');
+
+        // Actualizar valores de los sliders en tiempo real
+        inClcrNorm.addEventListener('input', () => { valClcrNorm.textContent = inClcrNorm.value; });
+        inClcrPac.addEventListener('input', () => { valClcrPac.textContent = inClcrPac.value; });
+
+        function calcularSimulador() {
+            const peso = parseFloat(inPeso.value) || 0;
+            const dosis = parseFloat(inDosis.value) || 0;
+            const clcrN = parseFloat(inClcrNorm.value) || 1;
+            const clcrP = parseFloat(inClcrPac.value) || 1;
+
+            // Cálculos
+            const dosisTeorica = peso * dosis;
+            const dosisAjustada = (clcrN * dosisTeorica) / clcrP;
+
+            // Actualizar Textos
+            resTeorica.textContent = dosisTeorica.toFixed(1) + ' mg';
+            resAjustada.textContent = dosisAjustada.toFixed(1) + ' mg';
+
+            // Lógica Visual Jeringas (Alturas relativas)
+            // La teórica siempre será el 100% de referencia visual
+            liqSano.style.height = '100%';
+            
+            let porcentajeAjustada = (dosisAjustada / dosisTeorica) * 100;
+            
+            // Limitador visual para que no se desborde la jeringa si el clcr es ilógico
+            if (porcentajeAjustada > 100) porcentajeAjustada = 100; 
+
+            liqPaciente.style.height = `${porcentajeAjustada}%`;
+
+            // Mostrar u ocultar alerta
+            if (clcrP > clcrN) {
+                alertaMsg.classList.remove('hidden');
+            } else {
+                alertaMsg.classList.add('hidden');
+            }
+        }
+
+        // Calcular estado inicial al cargar
+        window.onload = calcularSimulador;
+
+        /* ---------------- LOGICA DEL QUIZ ---------------- */
+        function checkQuiz(btn, isCorrect) {
+            const parent = btn.parentElement;
+            const siblings = parent.querySelectorAll('button');
+            
+            // Deshabilitar todas las opciones
+            siblings.forEach(sib => {
+                sib.classList.remove('correct', 'incorrect');
+                sib.disabled = true;
+                if(sib !== btn) sib.classList.add('opacity-30');
+            });
+
+            // Marcar respuesta
+            if(isCorrect) {
+                btn.classList.add('correct');
+                btn.innerHTML += ' <span class="float-right">✅</span>';
+            } else {
+                btn.classList.add('incorrect');
+                btn.innerHTML += ' <span class="float-right">❌</span>';
+                
+                // Mostrar la correcta a pesar del error
+                siblings.forEach(sib => {
+                    if (sib.onclick.toString().includes('true')) {
+                        sib.classList.remove('opacity-30');
+                        sib.classList.add('border-emerald-500', 'text-emerald-400');
+                    }
+                });
+            }
+        }
+    </script>
+
+  <script defer src="/assets/site-shell.js"></script>
+</body>
+</html>

@@ -1,0 +1,1311 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cálculo Integral | Integrales Definidas e Indefinidas</title>
+    <style>
+        /* --- VARIABLES CÁLCULO INTEGRAL --- */
+        :root {
+            --color-integral: #3a86ff;
+            --color-integral-claro: #4cc9f0;
+            --color-integral-intenso: #1363df;
+            --color-indefinida: #7209b7;
+            --color-definida: #f72585;
+            --color-teorema: #ff9e00;
+            --color-aplicacion: #06d6a0;
+            --color-derivada: #ef476f;
+            --color-fondo: #f8f9fa;
+            --color-texto: #212529;
+            --color-blanco: #ffffff;
+            --color-gris: #6c757d;
+            --color-gris-claro: #e9ecef;
+            
+            /* Gradientes */
+            --gradiente-integral: linear-gradient(135deg, var(--color-integral), var(--color-indefinida));
+            --gradiente-indefinida: linear-gradient(135deg, var(--color-indefinida), var(--color-integral-claro));
+            --gradiente-definida: linear-gradient(135deg, var(--color-definida), var(--color-teorema));
+            --gradiente-teorema: linear-gradient(135deg, var(--color-teorema), var(--color-aplicacion));
+            
+            /* Sombras */
+            --sombra-suave: 0 5px 15px rgba(58, 134, 255, 0.1);
+            --sombra-media: 0 8px 25px rgba(58, 134, 255, 0.15);
+            --sombra-fuerte: 0 12px 30px rgba(58, 134, 255, 0.2);
+            
+            /* Bordes */
+            --borde-redondeado-lg: 18px;
+            --borde-redondeado-md: 12px;
+            --borde-redondeado-sm: 8px;
+            
+            /* Transiciones */
+            --transicion: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .modo-oscuro {
+            --color-integral: #5a7dff;
+            --color-integral-claro: #6a8eff;
+            --color-integral-intenso: #7d9eff;
+            --color-indefinida: #9d4edd;
+            --color-definida: #ff5d8f;
+            --color-teorema: #ffb347;
+            --color-aplicacion: #06d6a0;
+            --color-derivada: #ff5d8f;
+            --color-fondo: #121212;
+            --color-texto: #e0e0e0;
+            --color-blanco: #1e1e1e;
+            --color-gris: #a0a0a0;
+            --color-gris-claro: #2d2d2d;
+            
+            --sombra-suave: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        /* --- ESTILOS BASE --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', 'Inter', system-ui, sans-serif;
+            background-color: var(--color-fondo);
+            color: var(--color-texto);
+            line-height: 1.6;
+            transition: background-color 0.5s ease, color 0.5s ease;
+            min-height: 100vh;
+        }
+
+        .contenedor {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px 40px;
+        }
+
+        /* --- NAVBAR --- */
+        .navbar {
+            background-color: var(--color-blanco);
+            padding: 15px 30px;
+            border-radius: 50px;
+            margin: 20px auto;
+            box-shadow: var(--sombra-media);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1100px;
+            position: sticky;
+            top: 20px;
+            z-index: 1000;
+        }
+
+        .logo { 
+            font-size: 1.5rem; 
+            font-weight: 800; 
+            color: var(--color-integral); 
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo:hover { text-decoration: none; }
+        
+        .boton-modo {
+            background: var(--color-gris-claro);
+            border: none;
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            color: var(--color-texto);
+            font-weight: bold;
+            transition: var(--transicion);
+        }
+        
+        .boton-modo:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--sombra-suave);
+        }
+
+        .boton-volver {
+            background: var(--color-gris-claro);
+            border: none;
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            color: var(--color-texto);
+            font-weight: bold;
+            transition: var(--transicion);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.9rem;
+        }
+        
+        .boton-volver:hover {
+            background: var(--color-integral);
+            color: white;
+        }
+
+        /* --- HERO --- */
+        .hero {
+            background: var(--gradiente-integral);
+            color: white;
+            padding: 80px 20px;
+            border-radius: var(--borde-redondeado-lg);
+            text-align: center;
+            margin-bottom: 50px;
+            box-shadow: var(--sombra-fuerte);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url('https://latex.codecogs.com/svg.latex?\Large&space;\int_a^b&space;f(x)\,dx');
+            background-size: 300px;
+            background-repeat: repeat;
+            opacity: 0.1;
+        }
+
+        .hero h1 { 
+            font-size: 3rem; 
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* --- ANIMACIONES --- */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .animacion-pedagogica {
+            animation: fadeInUp 0.6s ease forwards;
+            opacity: 0;
+        }
+
+        .animacion-flotante {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        /* --- SÍMBOLO INTEGRAL ANIMADO --- */
+        .simbolo-integral {
+            font-size: 5rem;
+            color: var(--color-integral);
+            text-align: center;
+            margin: 20px 0;
+            font-family: 'Cambria', 'Times New Roman', serif;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        /* --- ECUACIONES MEJORADAS --- */
+        .formula-img {
+            vertical-align: middle;
+            max-width: 100%;
+            height: auto;
+            filter: none;
+            transition: filter 0.3s ease;
+        }
+
+        .modo-oscuro .formula-img {
+            filter: invert(1);
+        }
+
+        .contenedor-formula {
+            background: var(--color-blanco);
+            padding: 25px;
+            border-radius: var(--borde-redondeado-md);
+            margin: 20px 0;
+            box-shadow: var(--sombra-suave);
+            text-align: center;
+            border-left: 5px solid var(--color-integral);
+            overflow-x: auto;
+            position: relative;
+        }
+
+        .contenedor-formula.indefinida { border-left-color: var(--color-indefinida); }
+        .contenedor-formula.definida { border-left-color: var(--color-definida); }
+        .contenedor-formula.teorema { border-left-color: var(--color-teorema); }
+
+        /* --- TARJETAS --- */
+        .grid-2 { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); 
+            gap: 30px; 
+            margin-bottom: 50px; 
+        }
+        
+        .grid-3 { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+            gap: 25px; 
+            margin-bottom: 50px; 
+        }
+        
+        .tarjeta {
+            background: var(--color-blanco);
+            padding: 30px;
+            border-radius: var(--borde-redondeado-lg);
+            box-shadow: var(--sombra-suave);
+            transition: var(--transicion);
+            border-top: 5px solid var(--color-integral);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .tarjeta:hover { 
+            transform: translateY(-5px); 
+            box-shadow: var(--sombra-media); 
+        }
+        
+        .tarjeta.indefinida { border-top-color: var(--color-indefinida); }
+        .tarjeta.definida { border-top-color: var(--color-definida); }
+        .tarjeta.teorema { border-top-color: var(--color-teorema); }
+
+        .etiqueta {
+            background: var(--color-integral);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+        .etiqueta.indefinida { background: var(--color-indefinida); color: white; }
+        .etiqueta.definida { background: var(--color-definida); color: white; }
+        .etiqueta.teorema { background: var(--color-teorema); color: #333; }
+        .etiqueta.aplicacion { background: var(--color-aplicacion); color: #333; }
+
+        /* --- VISUALIZACIÓN ÁREA BAJO LA CURVA --- */
+        .visualizacion-area {
+            height: 200px;
+            background: var(--color-gris-claro);
+            border-radius: var(--borde-redondeado-md);
+            margin: 20px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .eje-x, .eje-y {
+            position: absolute;
+            background: var(--color-texto);
+        }
+        
+        .eje-x {
+            bottom: 30px;
+            left: 30px;
+            right: 30px;
+            height: 2px;
+        }
+        
+        .eje-y {
+            top: 30px;
+            left: 30px;
+            bottom: 30px;
+            width: 2px;
+        }
+        
+        .funcion-curva {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+        }
+        
+        .area-relleno {
+            position: absolute;
+            background: var(--color-definida);
+            opacity: 0.3;
+        }
+        
+        /* --- SIMULADOR INTERACTIVO --- */
+        .simulador {
+            background: var(--color-blanco);
+            border-radius: var(--borde-redondeado-lg);
+            padding: 30px;
+            margin: 40px 0;
+            box-shadow: var(--sombra-media);
+            border-left: 5px solid var(--color-integral);
+        }
+        
+        .controles-simulador {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .control-grupo {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        
+        .control-grupo label {
+            font-weight: bold;
+            color: var(--color-integral);
+        }
+        
+        .control-input {
+            padding: 10px;
+            border: 2px solid var(--color-gris-claro);
+            border-radius: var(--borde-redondeado-sm);
+            font-size: 1rem;
+            background: var(--color-blanco);
+            color: var(--color-texto);
+            transition: var(--transicion);
+            font-family: 'Courier New', monospace;
+        }
+        
+        .control-input:focus {
+            outline: none;
+            border-color: var(--color-integral);
+            box-shadow: 0 0 0 3px rgba(58, 134, 255, 0.2);
+        }
+        
+        .boton-simulador {
+            background: var(--color-integral);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 15px;
+            transition: var(--transicion);
+            width: 100%;
+        }
+        
+        .boton-simulador:hover {
+            background: var(--color-integral-intenso);
+            transform: translateY(-2px);
+        }
+        
+        .visualizacion-resultado {
+            margin-top: 30px;
+            padding: 20px;
+            background: var(--color-gris-claro);
+            border-radius: var(--borde-redondeado-md);
+            display: none;
+        }
+        
+        /* --- PASO A PASO --- */
+        .paso-a-paso {
+            counter-reset: paso;
+            margin: 30px 0;
+        }
+        
+        .paso {
+            position: relative;
+            margin-bottom: 20px;
+            padding: 20px 20px 20px 60px;
+            background: var(--color-blanco);
+            border-radius: var(--borde-redondeado-md);
+            box-shadow: var(--sombra-suave);
+            border-left: 4px solid var(--color-integral);
+        }
+        
+        .paso::before {
+            counter-increment: paso;
+            content: "Paso " counter(paso);
+            position: absolute;
+            left: 15px;
+            top: 15px;
+            background: var(--color-integral);
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+        
+        /* --- RELACIÓN DERIVADA-INTEGRAL --- */
+        .relacion-derivada-integral {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 30px 0;
+            padding: 30px;
+            background: var(--color-blanco);
+            border-radius: var(--borde-redondeado-lg);
+            box-shadow: var(--sombra-suave);
+        }
+        
+        .operacion {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+        
+        .operacion .icono {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .flecha-relacion {
+            font-size: 2rem;
+            color: var(--color-integral);
+            margin: 0 20px;
+        }
+        
+        /* --- PROGRESO PEDAGÓGICO --- */
+        .progreso-pedagogico {
+            display: flex;
+            justify-content: space-between;
+            margin: 30px 0;
+            position: relative;
+        }
+        
+        .progreso-pedagogico::before {
+            content: "";
+            position: absolute;
+            top: 20px;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--color-gris-claro);
+            z-index: 1;
+        }
+        
+        .etapa-progreso {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+            width: 25%;
+        }
+        
+        .punto-progreso {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--color-gris-claro);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 10px;
+            font-weight: bold;
+            transition: var(--transicion);
+        }
+        
+        .etapa-progreso.activa .punto-progreso {
+            background: var(--color-integral);
+            color: white;
+            transform: scale(1.1);
+        }
+        
+        .etapa-progreso.completada .punto-progreso {
+            background: var(--color-aplicacion);
+            color: white;
+        }
+        
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .grid-2, .grid-3 { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 2rem; }
+            .navbar { flex-direction: column; gap: 15px; align-items: stretch; }
+            .botones-nav { display: flex; justify-content: space-between; }
+            .relacion-derivada-integral { flex-direction: column; gap: 30px; }
+            .flecha-relacion { transform: rotate(90deg); margin: 10px 0; }
+        }
+    </style>
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/assets/site-shell.css">
+  <meta name="site-route" content="/guias-estudio/matematicas-universitarias/calculo-integral/integral-definida-e-indefinida">
+  <meta name="site-category" content="Matemáticas">
+  <meta name="site-label" content="Integral Definida e Indefinida">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">
+            <span>∫</span>
+            <span>Cálculo Integral</span>
+        </div>
+        <div class="botones-nav">
+            <a href="/" class="boton-volver">🏠 Principal</a>
+            <button class="boton-modo" id="botonModo">🌙 Modo Noche</button>
+        </div>
+    </nav>
+
+    <div class="contenedor">
+        
+        <header class="hero">
+            <h1>Integrales Definidas e Indefinidas</h1>
+            <p>La integral es el proceso inverso a la derivada y nos permite calcular áreas, volúmenes y acumulaciones.</p>
+        </header>
+
+        <div class="progreso-pedagogico">
+            <div class="etapa-progreso activa" id="etapa1">
+                <div class="punto-progreso">∫</div>
+                <span>Conceptos</span>
+            </div>
+            <div class="etapa-progreso" id="etapa2">
+                <div class="punto-progreso">f(x)</div>
+                <span>Propiedades</span>
+            </div>
+            <div class="etapa-progreso" id="etapa3">
+                <div class="punto-progreso">F(x)</div>
+                <span>Ejemplos</span>
+            </div>
+            <div class="etapa-progreso" id="etapa4">
+                <div class="punto-progreso">📐</div>
+                <span>Aplicaciones</span>
+            </div>
+        </div>
+
+        <div class="simbolo-integral animacion-flotante">
+            ∫
+        </div>
+
+        <h2 style="color: var(--color-indefinida); margin-bottom: 20px; text-align: center;" class="animacion-pedagogica">1. Integral Indefinida: La Antiderivada</h2>
+        
+        <div class="grid-2 animacion-pedagogica">
+            <div class="tarjeta indefinida">
+                <span class="etiqueta indefinida">Definición</span>
+                <h3>¿Qué es una integral indefinida?</h3>
+                <p>La integral indefinida de una función f(x) es la familia de todas sus antiderivadas. Es el proceso inverso a la derivación.</p>
+                
+                <div class="contenedor-formula indefinida">
+                    <img src="https://latex.codecogs.com/svg.latex?\huge&space;\int&space;f(x)\,dx&space;=&space;F(x)&space;&plus;&space;C" 
+                         alt="Integral indefinida" class="formula-img">
+                </div>
+                
+                <p>Donde:</p>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li><strong>f(x)</strong> es el integrando (función a integrar)</li>
+                    <li><strong>F(x)</strong> es una antiderivada de f(x) (F'(x) = f(x))</li>
+                    <li><strong>C</strong> es la constante de integración</li>
+                    <li><strong>dx</strong> indica la variable de integración</li>
+                </ul>
+            </div>
+
+            <div class="tarjeta">
+                <span class="etiqueta">Ejemplo Fundamental</span>
+                <h3>Integral de una potencia</h3>
+                <p>La regla básica para integrar funciones potencia:</p>
+                
+                <div class="contenedor-formula">
+                    <img src="https://latex.codecogs.com/svg.latex?\Large&space;\int&space;x^n\,dx&space;=&space;\frac{x^{n&plus;1}}{n&plus;1}&space;&plus;&space;C,\quad&space;n&space;\neq&space;-1" 
+                         alt="Integral de x^n" class="formula-img">
+                </div>
+                
+                <div style="margin-top: 20px;">
+                    <p><strong>Ejemplo:</strong></p>
+                    <img src="https://latex.codecogs.com/svg.latex?\Large&space;\int&space;x^3\,dx&space;=&space;\frac{x^4}{4}&space;&plus;&space;C" 
+                         class="formula-img" style="margin: 10px 0;">
+                </div>
+                
+                <p style="margin-top: 15px; font-size: 0.9rem; color: var(--color-gris);">
+                    Comprobación: Derivando <img src="https://latex.codecogs.com/svg.latex?\small&space;\frac{d}{dx}\left(\frac{x^4}{4}&space;&plus;&space;C\right)&space;=&space;x^3" class="formula-img" style="vertical-align: middle;"> ✓
+                </p>
+            </div>
+        </div>
+
+        <h2 style="color: var(--color-definida); margin-bottom: 20px; text-align: center;" class="animacion-pedagogica">2. Integral Definida: El Área Bajo la Curva</h2>
+        
+        <div class="grid-2 animacion-pedagogica">
+            <div class="tarjeta definida">
+                <span class="etiqueta definida">Definición</span>
+                <h3>¿Qué es una integral definida?</h3>
+                <p>La integral definida de f(x) desde x=a hasta x=b representa el área neta entre la curva y=f(x) y el eje X en el intervalo [a, b].</p>
+                
+                <div class="contenedor-formula definida">
+                    <img src="https://latex.codecogs.com/svg.latex?\huge&space;\int_a^b&space;f(x)\,dx&space;=&space;\lim_{n\to\infty}&space;\sum_{i=1}^n&space;f(x_i^*)\Delta&space;x" 
+                         alt="Integral definida como límite de sumas" class="formula-img">
+                </div>
+                
+                <div style="margin-top: 20px;">
+                    <p><strong>Interpretación geométrica:</strong></p>
+                    <div class="visualizacion-area">
+                        <div class="eje-x"></div>
+                        <div class="eje-y"></div>
+                        <div class="area-relleno" id="areaEjemplo" style="bottom: 30px; left: 30px; right: 30px; height: 100px;"></div>
+                        <div style="position: absolute; bottom: 25px; left: 25px; font-size: 0.8rem;">a</div>
+                        <div style="position: absolute; bottom: 25px; right: 25px; font-size: 0.8rem;">b</div>
+                        <div style="position: absolute; top: 25px; left: 50%; transform: translateX(-50%); font-size: 0.9rem; font-weight: bold;">f(x)</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tarjeta">
+                <span class="etiqueta">Notación y Propiedades</span>
+                <h3>Propiedades de las integrales definidas</h3>
+                
+                <div style="margin-top: 20px;">
+                    <p><strong>1. Invertir límites:</strong></p>
+                    <img src="https://latex.codecogs.com/svg.latex?\Large&space;\int_a^b&space;f(x)\,dx&space;=&space;-\int_b^a&space;f(x)\,dx" 
+                         class="formula-img" style="margin: 10px 0;">
+                    
+                    <p><strong>2. Aditividad del intervalo:</strong></p>
+                    <img src="https://latex.codecogs.com/svg.latex?\Large&space;\int_a^b&space;f(x)\,dx&space;=&space;\int_a^c&space;f(x)\,dx&space;&plus;&space;\int_c^b&space;f(x)\,dx" 
+                         class="formula-img" style="margin: 10px 0;">
+                    
+                    <p><strong>3. Integral de una constante:</strong></p>
+                    <img src="https://latex.codecogs.com/svg.latex?\Large&space;\int_a^b&space;k\,dx&space;=&space;k(b-a)" 
+                         class="formula-img" style="margin: 10px 0;">
+                </div>
+            </div>
+        </div>
+
+        <div class="relacion-derivada-integral animacion-pedagogica">
+            <div class="operacion">
+                <div class="icono" style="color: var(--color-derivada);">d/dx</div>
+                <h3>Derivación</h3>
+                <p>Razón de cambio instantáneo</p>
+                <div style="margin-top: 10px;">
+                    <img src="https://latex.codecogs.com/svg.latex?\large&space;\frac{d}{dx}&space;[F(x)]&space;=&space;f(x)" 
+                         class="formula-img">
+                </div>
+            </div>
+            
+            <div class="flecha-relacion">⇄</div>
+            
+            <div class="operacion">
+                <div class="icono" style="color: var(--color-integral);">∫</div>
+                <h3>Integración</h3>
+                <p>Acumulación o área</p>
+                <div style="margin-top: 10px;">
+                    <img src="https://latex.codecogs.com/svg.latex?\large&space;\int&space;f(x)\,dx&space;=&space;F(x)&space;&plus;&space;C" 
+                         class="formula-img">
+                </div>
+            </div>
+        </div>
+
+        <h2 style="color: var(--color-teorema); margin-bottom: 20px; text-align: center;" class="animacion-pedagogica">3. Teorema Fundamental del Cálculo</h2>
+        
+        <div class="grid-2 animacion-pedagogica">
+            <div class="tarjeta teorema">
+                <span class="etiqueta teorema">Parte 1</span>
+                <h3>Derivada de la integral</h3>
+                <p>Si f es continua en [a, b], entonces la función</p>
+                
+                <div class="contenedor-formula teorema">
+                    <img src="https://latex.codecogs.com/svg.latex?\huge&space;F(x)&space;=&space;\int_a^x&space;f(t)\,dt" 
+                         alt="Función área" class="formula-img">
+                </div>
+                
+                <p>es derivable en (a, b) y F'(x) = f(x).</p>
+                
+                <div style="margin-top: 20px; background: var(--color-gris-claro); padding: 15px; border-radius: var(--borde-redondeado-sm);">
+                    <p><strong>Ejemplo:</strong></p>
+                    <img src="https://latex.codecogs.com/svg.latex?\large&space;\frac{d}{dx}&space;\left[\int_0^x&space;t^2\,dt\right]&space;=&space;x^2" 
+                         class="formula-img">
+                </div>
+            </div>
+
+            <div class="tarjeta teorema">
+                <span class="etiqueta teorema">Parte 2</span>
+                <h3>Cálculo de integrales definidas</h3>
+                <p>Si f es continua en [a, b] y F es cualquier antiderivada de f, entonces:</p>
+                
+                <div class="contenedor-formula teorema">
+                    <img src="https://latex.codecogs.com/svg.latex?\huge&space;\int_a^b&space;f(x)\,dx&space;=&space;F(b)&space;-&space;F(a)" 
+                         alt="Teorema fundamental parte 2" class="formula-img">
+                </div>
+                
+                <p style="margin-top: 15px;">Esta es la conexión crucial entre derivadas e integrales que hace posible calcular áreas exactas.</p>
+                
+                <div style="margin-top: 20px; background: var(--color-gris-claro); padding: 15px; border-radius: var(--borde-redondeado-sm);">
+                    <p><strong>Notación:</strong></p>
+                    <img src="https://latex.codecogs.com/svg.latex?\large&space;F(b)&space;-&space;F(a)&space;=&space;\left[F(x)\right]_a^b&space;=&space;F(x)\Big|_a^b" 
+                         class="formula-img">
+                </div>
+            </div>
+        </div>
+
+        <h2 style="color: var(--color-integral); margin-bottom: 20px; text-align: center;" class="animacion-pedagogica">4. Calculadora de Integrales</h2>
+        
+        <div class="simulador animacion-pedagogica">
+            <h3>🧮 Calculadora Interactiva</h3>
+            <p>Selecciona una función y calcula su integral indefinida o definida. Verifica el paso a paso de la solución.</p>
+            
+            <div class="controles-simulador">
+                <div class="control-grupo">
+                    <label>Función f(x)</label>
+                    <select id="funcionSeleccionada" class="control-input">
+                        <option value="x^2">x² (Potencia)</option>
+                        <option value="x^3">x³ (Potencia cúbica)</option>
+                        <option value="sqrt(x)">√x (Raíz cuadrada)</option>
+                        <option value="1/x">1/x (Inverso)</option>
+                        <option value="sin(x)">sen(x) (Seno)</option>
+                        <option value="cos(x)">cos(x) (Coseno)</option>
+                        <option value="e^x">eˣ (Exponencial)</option>
+                    </select>
+                </div>
+                
+                <div class="control-grupo">
+                    <label>Tipo de integral</label>
+                    <select id="tipoIntegral" class="control-input">
+                        <option value="indefinida">Integral Indefinida</option>
+                        <option value="definida">Integral Definida</option>
+                    </select>
+                </div>
+                
+                <div class="control-grupo" id="grupoLimites" style="display: none;">
+                    <label>Límites de integración</label>
+                    <div style="display: flex; gap: 10px;">
+                        <input type="number" id="limiteA" class="control-input" value="0" placeholder="a (límite inferior)" style="flex: 1;">
+                        <input type="number" id="limiteB" class="control-input" value="1" placeholder="b (límite superior)" style="flex: 1;">
+                    </div>
+                </div>
+            </div>
+            
+            <button class="boton-simulador" id="calcularIntegral">Calcular Integral</button>
+            
+            <div class="visualizacion-resultado" id="visualizacionResultado">
+                <!-- El resultado aparecerá aquí -->
+            </div>
+        </div>
+
+        <h2 style="color: var(--color-aplicacion); margin-bottom: 20px; text-align: center;" class="animacion-pedagogica">5. Ejemplos Resueltos Paso a Paso</h2>
+        
+        <div class="grid-2 animacion-pedagogica">
+            <div class="ejercicio-resuelto" style="background: var(--color-blanco); border-radius: var(--borde-redondeado-lg); padding: 30px; margin-bottom: 30px; box-shadow: var(--sombra-media);">
+                <h3 style="color: var(--color-indefinida);">Ejemplo 1: Integral Indefinida</h3>
+                <p><strong>Problema:</strong> Calcular <img src="https://latex.codecogs.com/svg.latex?\large&space;\int&space;(3x^2&space;&plus;&space;4x&space;-&space;5)\,dx" class="formula-img" style="vertical-align: middle;"></p>
+                
+                <div class="paso-a-paso">
+                    <div class="paso">
+                        <h4>Paso 1: Aplicar linealidad de la integral</h4>
+                        <img src="https://latex.codecogs.com/svg.latex?\large&space;\int&space;(3x^2&space;&plus;&space;4x&space;-&space;5)\,dx&space;=&space;3\int&space;x^2\,dx&space;&plus;&space;4\int&space;x\,dx&space;-&space;5\int&space;dx" 
+                             class="formula-img">
+                    </div>
+                    
+                    <div class="paso">
+                        <h4>Paso 2: Integrar cada término</h4>
+                        <p>Usando <img src="https://latex.codecogs.com/svg.latex?\small&space;\int&space;x^n\,dx&space;=&space;\frac{x^{n&plus;1}}{n&plus;1}&space;&plus;&space;C" class="formula-img">:</p>
+                        <img src="https://latex.codecogs.com/svg.latex?\large&space;3\cdot\frac{x^3}{3}&space;&plus;&space;4\cdot\frac{x^2}{2}&space;-&space;5x&space;&plus;&space;C" 
+                             class="formula-img">
+                    </div>
+                    
+                    <div class="paso">
+                        <h4>Paso 3: Simplificar</h4>
+                        <img src="https://latex.codecogs.com/svg.latex?\large&space;x^3&space;&plus;&space;2x^2&space;-&space;5x&space;&plus;&space;C" 
+                             class="formula-img">
+                    </div>
+                </div>
+                
+                <div style="background: var(--color-indefinida); color: white; padding: 15px; border-radius: var(--borde-redondeado-sm); margin-top: 20px; text-align: center;">
+                    <p><strong>Solución:</strong> <img src="https://latex.codecogs.com/svg.latex?\large&space;\int&space;(3x^2&space;&plus;&space;4x&space;-&space;5)\,dx&space;=&space;x^3&space;&plus;&space;2x^2&space;-&space;5x&space;&plus;&space;C" class="formula-img" style="vertical-align: middle;"></p>
+                </div>
+            </div>
+
+            <div class="ejercicio-resuelto" style="background: var(--color-blanco); border-radius: var(--borde-redondeado-lg); padding: 30px; margin-bottom: 30px; box-shadow: var(--sombra-media);">
+                <h3 style="color: var(--color-definida);">Ejemplo 2: Integral Definida</h3>
+                <p><strong>Problema:</strong> Calcular <img src="https://latex.codecogs.com/svg.latex?\large&space;\int_0^2&space;(x^2&space;&plus;&space;1)\,dx" class="formula-img" style="vertical-align: middle;"></p>
+                
+                <div class="paso-a-paso">
+                    <div class="paso">
+                        <h4>Paso 1: Encontrar una antiderivada</h4>
+                        <img src="https://latex.codecogs.com/svg.latex?\large&space;\int&space;(x^2&space;&plus;&space;1)\,dx&space;=&space;\frac{x^3}{3}&space;&plus;&space;x&space;&plus;&space;C" 
+                             class="formula-img">
+                        <p style="margin-top: 10px;">Tomamos F(x) = x³/3 + x</p>
+                    </div>
+                    
+                    <div class="paso">
+                        <h4>Paso 2: Aplicar el Teorema Fundamental</h4>
+                        <img src="https://latex.codecogs.com/svg.latex?\large&space;\int_0^2&space;(x^2&plus;1)\,dx&space;=&space;F(2)&space;-&space;F(0)" 
+                             class="formula-img">
+                    </div>
+                    
+                    <div class="paso">
+                        <h4>Paso 3: Evaluar F en los límites</h4>
+                        <img src="https://latex.codecogs.com/svg.latex?\large&space;F(2)&space;=&space;\frac{2^3}{3}&space;&plus;&space;2&space;=&space;\frac{8}{3}&space;&plus;&space;2&space;=&space;\frac{14}{3}" 
+                             class="formula-img">
+                        <img src="https://latex.codecogs.com/svg.latex?\large&space;F(0)&space;=&space;\frac{0^3}{3}&space;&plus;&space;0&space;=&space;0" 
+                             class="formula-img" style="margin-top: 10px;">
+                    </div>
+                    
+                    <div class="paso">
+                        <h4>Paso 4: Calcular la diferencia</h4>
+                        <img src="https://latex.codecogs.com/svg.latex?\large&space;\frac{14}{3}&space;-&space;0&space;=&space;\frac{14}{3}&space;\approx&space;4.667" 
+                             class="formula-img">
+                    </div>
+                </div>
+                
+                <div style="background: var(--color-definida); color: white; padding: 15px; border-radius: var(--borde-redondeado-sm); margin-top: 20px; text-align: center;">
+                    <p><strong>Solución:</strong> <img src="https://latex.codecogs.com/svg.latex?\large&space;\int_0^2&space;(x^2&plus;1)\,dx&space;=&space;\frac{14}{3}&space;\approx&space;4.667" class="formula-img" style="vertical-align: middle;"></p>
+                    <p style="margin-top: 10px; font-size: 0.9rem;">Esto representa el área bajo la curva y = x² + 1 desde x=0 hasta x=2.</p>
+                </div>
+            </div>
+        </div>
+
+        <h2 style="color: var(--color-aplicacion); margin-bottom: 20px; text-align: center;" class="animacion-pedagogica">6. Aplicaciones de las Integrales</h2>
+        
+        <div class="grid-3 animacion-pedagogica">
+            <div class="tarjeta aplicacion">
+                <span class="etiqueta aplicacion">Geometría</span>
+                <h3>📐 Área bajo curvas</h3>
+                <p>La aplicación más directa: calcular el área entre una curva y=f(x) y el eje X.</p>
+                <div style="margin-top: 15px; text-align: center;">
+                    <img src="https://latex.codecogs.com/svg.latex?\large&space;A&space;=&space;\int_a^b&space;f(x)\,dx" class="formula-img">
+                </div>
+                <p style="margin-top: 10px; font-size: 0.9rem; color: var(--color-gris);">
+                    Área entre dos curvas: <img src="https://latex.codecogs.com/svg.latex?\small&space;A&space;=&space;\int_a^b&space;[f(x)-g(x)]\,dx" class="formula-img">
+                </p>
+            </div>
+            
+            <div class="tarjeta aplicacion">
+                <span class="etiqueta aplicacion">Física</span>
+                <h3>⚡ Trabajo realizado</h3>
+                <p>En física, el trabajo realizado por una fuerza variable F(x) al mover un objeto desde x=a hasta x=b es:</p>
+                <div style="margin-top: 15px; text-align: center;">
+                    <img src="https://latex.codecogs.com/svg.latex?\large&space;W&space;=&space;\int_a^b&space;F(x)\,dx" class="formula-img">
+                </div>
+                <p style="margin-top: 10px; font-size: 0.9rem; color: var(--color-gris);">
+                    Similarmente para cálculo de centroides, momentos de inercia, etc.
+                </p>
+            </div>
+            
+            <div class="tarjeta aplicacion">
+                <span class="etiqueta aplicacion">Economía</span>
+                <h3>💰 Excedente del consumidor</h3>
+                <p>En economía, el excedente del consumidor representa el beneficio total de los consumidores y se calcula como:</p>
+                <div style="margin-top: 15px; text-align: center;">
+                    <img src="https://latex.codecogs.com/svg.latex?\large&space;EC&space;=&space;\int_0^{Q^*} [D(q)-P^*]\,dq" class="formula-img">
+                </div>
+                <p style="margin-top: 10px; font-size: 0.9rem; color: var(--color-gris);">
+                    Donde D(q) es la función de demanda y P* el precio de equilibrio.
+                </p>
+            </div>
+        </div>
+
+        <div class="comparacion-integrales animacion-pedagogica" style="background: var(--color-blanco); border-radius: var(--borde-redondeado-lg); padding: 30px; margin: 30px 0; box-shadow: var(--sombra-media);">
+            <h3 style="color: var(--color-integral); margin-bottom: 20px; text-align: center;">Comparación: Integral Definida vs. Indefinida</h3>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                <div style="text-align: center; padding: 20px; border-right: 1px solid var(--color-gris-claro);">
+                    <h4 style="color: var(--color-indefinida);">Integral Indefinida</h4>
+                    <div class="contenedor-formula indefinida" style="margin: 15px 0;">
+                        <img src="https://latex.codecogs.com/svg.latex?\Large&space;\int&space;f(x)\,dx" class="formula-img">
+                    </div>
+                    <ul style="text-align: left; margin-top: 15px;">
+                        <li>Resultado: Función + constante C</li>
+                        <li>Representa familia de antiderivadas</li>
+                        <li>Proceso inverso de la derivación</li>
+                        <li>Sin límites de integración</li>
+                    </ul>
+                </div>
+                
+                <div style="text-align: center; padding: 20px;">
+                    <h4 style="color: var(--color-definida);">Integral Definida</h4>
+                    <div class="contenedor-formula definida" style="margin: 15px 0;">
+                        <img src="https://latex.codecogs.com/svg.latex?\Large&space;\int_a^b&space;f(x)\,dx" class="formula-img">
+                    </div>
+                    <ul style="text-align: left; margin-top: 15px;">
+                        <li>Resultado: Número real</li>
+                        <li>Representa área neta bajo la curva</li>
+                        <li>Aplicación del Teorema Fundamental</li>
+                        <li>Con límites de integración</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 30px; padding-top: 20px; border-top: 1px solid var(--color-gris-claro);">
+                <p><strong>Relación:</strong> La integral definida se calcula usando una antiderivada obtenida de la integral indefinida:</p>
+                <img src="https://latex.codecogs.com/svg.latex?\large&space;\int_a^b&space;f(x)\,dx&space;=&space;\left[\int&space;f(x)\,dx\right]_a^b" class="formula-img" style="margin-top: 10px;">
+            </div>
+        </div>
+
+        <div class="recursos-adicionales animacion-pedagogica" style="background: var(--color-blanco); border-radius: var(--borde-redondeado-lg); padding: 30px; margin: 30px 0; box-shadow: var(--sombra-media);">
+            <h3 style="color: var(--color-integral); margin-bottom: 20px; text-align: center;">📚 Resumen Pedagógico</h3>
+            
+            <div class="grid-3">
+                <div style="text-align: center;">
+                    <div style="font-size: 2.5rem; margin-bottom: 10px; color: var(--color-indefinida);">∫dx</div>
+                    <h4>Integral Indefinida</h4>
+                    <p>Antiderivada + Constante<br>F'(x) = f(x) ⇒ ∫f(x)dx = F(x) + C</p>
+                </div>
+                
+                <div style="text-align: center;">
+                    <div style="font-size: 2.5rem; margin-bottom: 10px; color: var(--color-teorema);">∫<sub>a</sub><sup>b</sup></div>
+                    <h4>Teorema Fundamental</h4>
+                    <p>Conexión clave:<br>∫<sub>a</sub><sup>b</sup> f(x)dx = F(b) - F(a)</p>
+                </div>
+                
+                <div style="text-align: center;">
+                    <div style="font-size: 2.5rem; margin-bottom: 10px; color: var(--color-definida);">📐</div>
+                    <h4>Interpretación</h4>
+                    <p>Área bajo la curva<br>Suma continua de infinitesimales</p>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 30px;">
+                <button class="boton-simulador" id="ejerciciosAleatorios" style="width: auto; padding: 12px 30px;">🎲 Generar ejercicio aleatorio</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Modo oscuro/claro
+        const botonModo = document.getElementById('botonModo');
+        const body = document.body;
+
+        if(localStorage.getItem('tema') === 'oscuro') {
+            body.classList.add('modo-oscuro');
+            botonModo.textContent = '☀️ Modo Día';
+        }
+
+        botonModo.addEventListener('click', () => {
+            body.classList.toggle('modo-oscuro');
+            
+            if(body.classList.contains('modo-oscuro')){
+                botonModo.textContent = '☀️ Modo Día';
+                localStorage.setItem('tema', 'oscuro');
+            } else {
+                botonModo.textContent = '🌙 Modo Noche';
+                localStorage.setItem('tema', 'claro');
+            }
+        });
+
+        // Mostrar/ocultar límites según tipo de integral
+        const tipoIntegralSelect = document.getElementById('tipoIntegral');
+        const grupoLimites = document.getElementById('grupoLimites');
+        
+        tipoIntegralSelect.addEventListener('change', function() {
+            if(this.value === 'definida') {
+                grupoLimites.style.display = 'flex';
+            } else {
+                grupoLimites.style.display = 'none';
+            }
+        });
+
+        // Calculadora de integrales
+        const calcularIntegralBtn = document.getElementById('calcularIntegral');
+        const visualizacionResultado = document.getElementById('visualizacionResultado');
+        
+        calcularIntegralBtn.addEventListener('click', function() {
+            const funcion = document.getElementById('funcionSeleccionada').value;
+            const tipo = document.getElementById('tipoIntegral').value;
+            const limiteA = parseFloat(document.getElementById('limiteA').value) || 0;
+            const limiteB = parseFloat(document.getElementById('limiteB').value) || 1;
+            
+            // Obtener información de la función seleccionada
+            const funcionInfo = obtenerInfoFuncion(funcion);
+            
+            let resultadoHTML = '';
+            
+            if(tipo === 'indefinida') {
+                resultadoHTML = `
+                    <h4>📝 Integral Indefinida</h4>
+                    <div style="display: flex; align-items: center; justify-content: center; gap: 20px; margin: 20px 0;">
+                        <div style="font-size: 1.2rem;">
+                            <strong>Problema:</strong>
+                        </div>
+                        <div style="font-size: 1.5rem; font-weight: bold; color: var(--color-indefinida);">
+                            ∫ ${funcionInfo.nombre} dx
+                        </div>
+                    </div>
+                    
+                    <div class="paso-a-paso" style="margin-top: 20px;">
+                        <div class="paso">
+                            <h4>Paso 1: Identificar la función</h4>
+                            <p>f(x) = ${funcionInfo.latex}</p>
+                        </div>
+                        
+                        <div class="paso">
+                            <h4>Paso 2: Aplicar regla de integración</h4>
+                            <p>${funcionInfo.regla}</p>
+                        </div>
+                        
+                        <div class="paso">
+                            <h4>Paso 3: Calcular la integral</h4>
+                            <p>${funcionInfo.integralLatex}</p>
+                        </div>
+                    </div>
+                    
+                    <div style="background: var(--color-indefinida); color: white; padding: 15px; border-radius: var(--borde-redondeado-sm); margin-top: 20px; text-align: center;">
+                        <p><strong>Solución:</strong> ${funcionInfo.resultadoLatex}</p>
+                        <p style="margin-top: 10px; font-size: 0.9rem;">Donde C es la constante de integración.</p>
+                    </div>
+                `;
+            } else {
+                // Integral definida
+                const valorIntegral = calcularIntegralDefinida(funcion, limiteA, limiteB);
+                
+                resultadoHTML = `
+                    <h4>📐 Integral Definida</h4>
+                    <div style="display: flex; align-items: center; justify-content: center; gap: 20px; margin: 20px 0;">
+                        <div style="font-size: 1.2rem;">
+                            <strong>Problema:</strong>
+                        </div>
+                        <div style="font-size: 1.5rem; font-weight: bold; color: var(--color-definida);">
+                            ∫<sub>${limiteA}</sub><sup>${limiteB}</sup> ${funcionInfo.nombre} dx
+                        </div>
+                    </div>
+                    
+                    <div class="paso-a-paso" style="margin-top: 20px;">
+                        <div class="paso">
+                            <h4>Paso 1: Encontrar antiderivada</h4>
+                            <p>F(x) = ${funcionInfo.antiderivada}</p>
+                        </div>
+                        
+                        <div class="paso">
+                            <h4>Paso 2: Aplicar Teorema Fundamental</h4>
+                            <p>∫<sub>${limiteA}</sub><sup>${limiteB}</sup> f(x) dx = F(${limiteB}) - F(${limiteA})</p>
+                        </div>
+                        
+                        <div class="paso">
+                            <h4>Paso 3: Evaluar</h4>
+                            <p>F(${limiteB}) = ${funcionInfo.evaluacionB(limiteB)}</p>
+                            <p>F(${limiteA}) = ${funcionInfo.evaluacionA(limiteA)}</p>
+                        </div>
+                        
+                        <div class="paso">
+                            <h4>Paso 4: Calcular diferencia</h4>
+                            <p>${valorIntegral.expresion} = ${valorIntegral.valor.toFixed(3)}</p>
+                        </div>
+                    </div>
+                    
+                    <div style="background: var(--color-definida); color: white; padding: 15px; border-radius: var(--borde-redondeado-sm); margin-top: 20px; text-align: center;">
+                        <p><strong>Solución:</strong> ∫<sub>${limiteA}</sub><sup>${limiteB}</sup> ${funcionInfo.nombre} dx = ${valorIntegral.valor.toFixed(3)}</p>
+                        <p style="margin-top: 10px; font-size: 0.9rem;">Esto representa el área bajo la curva entre x = ${limiteA} y x = ${limiteB}.</p>
+                    </div>
+                `;
+            }
+            
+            visualizacionResultado.innerHTML = resultadoHTML;
+            visualizacionResultado.style.display = 'block';
+            
+            // Animar la aparición
+            visualizacionResultado.style.animation = 'fadeInUp 0.6s ease forwards';
+            
+            // Actualizar progreso
+            actualizarProgreso(2);
+        });
+
+        // Funciones auxiliares para la calculadora
+        function obtenerInfoFuncion(funcion) {
+            const funciones = {
+                'x^2': {
+                    nombre: 'x²',
+                    latex: 'x^2',
+                    regla: 'Usar regla de potencia: ∫ xⁿ dx = xⁿ⁺¹/(n+1) + C',
+                    integralLatex: '∫ x² dx = x³/3 + C',
+                    resultadoLatex: '∫ x² dx = x³/3 + C',
+                    antiderivada: 'x³/3',
+                    evaluacionB: (b) => `(${b}³)/3 = ${(b*b*b/3).toFixed(3)}`,
+                    evaluacionA: (a) => `(${a}³)/3 = ${(a*a*a/3).toFixed(3)}`
+                },
+                'x^3': {
+                    nombre: 'x³',
+                    latex: 'x^3',
+                    regla: 'Usar regla de potencia: ∫ xⁿ dx = xⁿ⁺¹/(n+1) + C',
+                    integralLatex: '∫ x³ dx = x⁴/4 + C',
+                    resultadoLatex: '∫ x³ dx = x⁴/4 + C',
+                    antiderivada: 'x⁴/4',
+                    evaluacionB: (b) => `(${b}⁴)/4 = ${(Math.pow(b,4)/4).toFixed(3)}`,
+                    evaluacionA: (a) => `(${a}⁴)/4 = ${(Math.pow(a,4)/4).toFixed(3)}`
+                },
+                'sqrt(x)': {
+                    nombre: '√x',
+                    latex: '\\sqrt{x} = x^{1/2}',
+                    regla: 'Reescribir como potencia: √x = x¹ᐟ², luego usar regla de potencia',
+                    integralLatex: '∫ x¹ᐟ² dx = (2/3)x³ᐟ² + C',
+                    resultadoLatex: '∫ √x dx = (2/3)x√x + C',
+                    antiderivada: '(2/3)x√x',
+                    evaluacionB: (b) => `(2/3)${b}√${b} = ${(2/3 * b * Math.sqrt(b)).toFixed(3)}`,
+                    evaluacionA: (a) => `(2/3)${a}√${a} = ${(2/3 * a * Math.sqrt(a)).toFixed(3)}`
+                },
+                '1/x': {
+                    nombre: '1/x',
+                    latex: '\\frac{1}{x}',
+                    regla: 'Caso especial: ∫ 1/x dx = ln|x| + C',
+                    integralLatex: '∫ 1/x dx = ln|x| + C',
+                    resultadoLatex: '∫ 1/x dx = ln|x| + C',
+                    antiderivada: 'ln|x|',
+                    evaluacionB: (b) => `ln|${b}| = ${Math.log(Math.abs(b)).toFixed(3)}`,
+                    evaluacionA: (a) => `ln|${a}| = ${Math.log(Math.abs(a)).toFixed(3)}`
+                },
+                'sin(x)': {
+                    nombre: 'sen(x)',
+                    latex: '\\sin(x)',
+                    regla: '∫ sen(x) dx = -cos(x) + C',
+                    integralLatex: '∫ sen(x) dx = -cos(x) + C',
+                    resultadoLatex: '∫ sen(x) dx = -cos(x) + C',
+                    antiderivada: '-cos(x)',
+                    evaluacionB: (b) => `-cos(${b}) = ${(-Math.cos(b)).toFixed(3)}`,
+                    evaluacionA: (a) => `-cos(${a}) = ${(-Math.cos(a)).toFixed(3)}`
+                },
+                'cos(x)': {
+                    nombre: 'cos(x)',
+                    latex: '\\cos(x)',
+                    regla: '∫ cos(x) dx = sen(x) + C',
+                    integralLatex: '∫ cos(x) dx = sen(x) + C',
+                    resultadoLatex: '∫ cos(x) dx = sen(x) + C',
+                    antiderivada: 'sen(x)',
+                    evaluacionB: (b) => `sen(${b}) = ${Math.sin(b).toFixed(3)}`,
+                    evaluacionA: (a) => `sen(${a}) = ${Math.sin(a).toFixed(3)}`
+                },
+                'e^x': {
+                    nombre: 'eˣ',
+                    latex: 'e^x',
+                    regla: '∫ eˣ dx = eˣ + C (la derivada de eˣ es ella misma)',
+                    integralLatex: '∫ eˣ dx = eˣ + C',
+                    resultadoLatex: '∫ eˣ dx = eˣ + C',
+                    antiderivada: 'eˣ',
+                    evaluacionB: (b) => `e^${b} = ${Math.exp(b).toFixed(3)}`,
+                    evaluacionA: (a) => `e^${a} = ${Math.exp(a).toFixed(3)}`
+                }
+            };
+            
+            return funciones[funcion] || funciones['x^2'];
+        }
+        
+        function calcularIntegralDefinida(funcion, a, b) {
+            // Cálculo aproximado de la integral definida
+            let valor;
+            
+            switch(funcion) {
+                case 'x^2':
+                    valor = (Math.pow(b, 3)/3) - (Math.pow(a, 3)/3);
+                    break;
+                case 'x^3':
+                    valor = (Math.pow(b, 4)/4) - (Math.pow(a, 4)/4);
+                    break;
+                case 'sqrt(x)':
+                    valor = (2/3 * Math.pow(b, 1.5)) - (2/3 * Math.pow(a, 1.5));
+                    break;
+                case '1/x':
+                    valor = Math.log(Math.abs(b)) - Math.log(Math.abs(a));
+                    break;
+                case 'sin(x)':
+                    valor = -Math.cos(b) + Math.cos(a);
+                    break;
+                case 'cos(x)':
+                    valor = Math.sin(b) - Math.sin(a);
+                    break;
+                case 'e^x':
+                    valor = Math.exp(b) - Math.exp(a);
+                    break;
+                default:
+                    valor = (Math.pow(b, 3)/3) - (Math.pow(a, 3)/3);
+            }
+            
+            return {
+                valor: valor,
+                expresion: `F(${b}) - F(${a})`
+            };
+        }
+
+        // Sistema de progreso pedagógico
+        function actualizarProgreso(etapa) {
+            // Marcar etapas como completadas
+            for (let i = 1; i <= etapa; i++) {
+                const etapaElement = document.getElementById(`etapa${i}`);
+                etapaElement.classList.add('completada');
+                if (i < etapa) etapaElement.classList.remove('activa');
+            }
+            
+            // Marcar etapa actual como activa
+            if (etapa < 4) {
+                const etapaActual = document.getElementById(`etapa${etapa + 1}`);
+                const etapas = document.querySelectorAll('.etapa-progreso');
+                etapas.forEach(e => e.classList.remove('activa'));
+                etapaActual.classList.add('activa');
+            }
+            
+            // Guardar progreso en localStorage
+            localStorage.setItem('progresoIntegrales', etapa);
+        }
+        
+        // Inicializar progreso al cargar
+        document.addEventListener('DOMContentLoaded', function() {
+            const progresoActual = parseInt(localStorage.getItem('progresoIntegrales')) || 1;
+            actualizarProgreso(progresoActual);
+            
+            // Configurar botón de ejercicios aleatorios
+            document.getElementById('ejerciciosAleatorios').addEventListener('click', function() {
+                const funciones = ['x^2', 'x^3', 'sqrt(x)', '1/x', 'sin(x)', 'cos(x)', 'e^x'];
+                const funcionAleatoria = funciones[Math.floor(Math.random() * funciones.length)];
+                const tipoAleatorio = Math.random() > 0.5 ? 'indefinida' : 'definida';
+                
+                document.getElementById('funcionSeleccionada').value = funcionAleatoria;
+                document.getElementById('tipoIntegral').value = tipoAleatorio;
+                
+                if(tipoAleatorio === 'definida') {
+                    document.getElementById('grupoLimites').style.display = 'flex';
+                    document.getElementById('limiteA').value = Math.floor(Math.random() * 3);
+                    document.getElementById('limiteB').value = Math.floor(Math.random() * 5) + 1;
+                } else {
+                    document.getElementById('grupoLimites').style.display = 'none';
+                }
+                
+                // Calcular automáticamente
+                setTimeout(() => {
+                    document.getElementById('calcularIntegral').click();
+                }, 300);
+                
+                // Actualizar progreso
+                actualizarProgreso(3);
+            });
+            
+            // Mejorar visualización de fórmulas
+            const formulas = document.querySelectorAll('.formula-img');
+            formulas.forEach(formula => {
+                const alt = formula.getAttribute('alt') || 'Fórmula matemática';
+                formula.setAttribute('title', alt);
+                formula.style.margin = '5px 0';
+            });
+        });
+
+        // Efecto de scroll para animaciones
+        let animacionesActivadas = false;
+        
+        function activarAnimacionesScroll() {
+            if (animacionesActivadas) return;
+            
+            const elementos = document.querySelectorAll('.animacion-pedagogica');
+            const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            const windowHeight = window.innerHeight;
+            
+            elementos.forEach(elemento => {
+                const elementTop = elemento.getBoundingClientRect().top + scrollTop;
+                
+                if (scrollTop + windowHeight > elementTop + 100) {
+                    elemento.style.animationPlayState = 'running';
+                    elemento.style.opacity = '1';
+                }
+            });
+            
+            // Verificar si todas las animaciones se activaron
+            if (document.querySelectorAll('.animacion-pedagogica[style*="opacity: 1"]').length === elementos.length) {
+                animacionesActivadas = true;
+            }
+        }
+        
+        window.addEventListener('scroll', activarAnimacionesScroll);
+        window.addEventListener('load', activarAnimacionesScroll);
+    </script>
+
+  <script defer src="/assets/site-shell.js"></script>
+</body>
+</html>

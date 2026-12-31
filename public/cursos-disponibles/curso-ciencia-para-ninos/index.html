@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FutureLab | Bootcamp de Ciencias Aplicadas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #ffffff; color: #0f172a; }
+        .science-gradient { background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%); } /* Un tono más "espacio/profundo" */
+        .accent-border { border-left: 4px solid #6366f1; } /* Indigo para tecnología */
+        .glass-card { background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.1); }
+        .chart-container { position: relative; height: 350px; width: 100%; }
+        @keyframes subtle-float { 0% { transform: translateY(0); } 50% { transform: translateY(-10px); } 100% { transform: translateY(0); } }
+        .float { animation: subtle-float 6s ease-in-out infinite; }
+    </style>
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/assets/site-shell.css">
+  <meta name="site-route" content="/cursos-disponibles/curso-ciencia-para-ninos">
+  <meta name="site-category" content="Cursos">
+  <meta name="site-label" content="FutureLab — Bootcamp de Ciencias">
+</head>
+<body class="selection:bg-indigo-100 selection:text-indigo-900">
+
+    <!-- Navbar -->
+    <nav class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-100 py-4 px-6">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="font-extrabold text-2xl tracking-tighter text-slate-900 flex items-center gap-2">
+                <span class="text-3xl">⚛️</span> FUTURE<span class="text-indigo-600">LAB</span>
+            </div>
+            <div class="hidden md:flex space-x-8 text-sm font-semibold text-slate-600">
+                <a href="#metodo" class="hover:text-indigo-600 transition-colors">El Método</a>
+                <a href="#programa" class="hover:text-indigo-600 transition-colors">Temario</a>
+                <a href="#precio" class="hover:text-indigo-600 transition-colors">Inscripción</a>
+            </div>
+            <a href="#precio" class="bg-slate-900 text-white px-6 py-2.5 rounded-full text-sm font-bold hover:bg-slate-800 transition-all shadow-lg shadow-indigo-200">
+                Aplicar al Bootcamp
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="py-20 px-6 overflow-hidden relative">
+        <!-- Background decoration -->
+        <div class="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-indigo-50 to-transparent -z-10 opacity-60"></div>
+
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div class="space-y-8">
+                <div class="inline-flex items-center space-x-2 bg-indigo-50 text-indigo-700 px-3 py-1 rounded-full text-xs font-bold tracking-widest uppercase border border-indigo-100">
+                    <span class="relative flex h-2 w-2">
+                        <span class="animate-ping absolute inline-flex h-full w-2 rounded-full bg-indigo-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-indigo-500"></span>
+                    </span>
+                    <span>Cohorte: Octubre 2025</span>
+                </div>
+                <h1 class="text-5xl lg:text-7xl font-extrabold text-slate-900 leading-tight tracking-tight">
+                    Tu hijo no odia la ciencia. <br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-violet-600">Odia memorizarla.</span>
+                </h1>
+                <p class="text-xl text-slate-600 max-w-xl leading-relaxed">
+                    Un entrenamiento intensivo de 4 semanas donde transformamos las fórmulas de pizarra en <strong>simulaciones reales, código y experimentos</strong>. Matemáticas, Física y Química aplicadas a la vida real.
+                </p>
+                
+                <div class="flex flex-wrap items-center gap-6">
+                    <div class="flex -space-x-3 overflow-hidden">
+                        <!-- Avatares ficticios de alumnos felices -->
+                        <img class="inline-block h-10 w-10 rounded-full ring-2 ring-white object-cover" src="https://images.unsplash.com/photo-1544502062-f82887f161a7?auto=format&fit=crop&q=80&w=100" alt=""/>
+                        <img class="inline-block h-10 w-10 rounded-full ring-2 ring-white object-cover" src="https://images.unsplash.com/photo-1595152772835-219674b2a8a6?auto=format&fit=crop&q=80&w=100" alt=""/>
+                        <img class="inline-block h-10 w-10 rounded-full ring-2 ring-white object-cover" src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&q=80&w=100" alt=""/>
+                    </div>
+                    <div class="text-sm font-medium text-slate-500">
+                        <span class="text-indigo-600 font-bold">12 Cupos Disponibles</span> <br> para atención personalizada.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Floating Card (Pricing/Offer) -->
+            <div class="relative">
+                <div class="absolute -top-10 -right-10 w-72 h-72 bg-violet-200 rounded-full filter blur-3xl opacity-40"></div>
+                <div class="science-gradient rounded-3xl p-8 text-white shadow-2xl relative z-10 float border border-slate-700">
+                    <div class="space-y-6">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h3 class="text-2xl font-bold">Scientific Bootcamp</h3>
+                                <p class="text-indigo-300 text-xs mt-1">Nivel: Explorador (10-15 Años)</p>
+                            </div>
+                            <span class="bg-indigo-500 text-[10px] px-2 py-1 rounded-md uppercase font-black tracking-wide">Premium</span>
+                        </div>
+                        
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="bg-white/5 p-4 rounded-xl border border-white/10 hover:bg-white/10 transition-colors">
+                                <p class="text-indigo-400 text-[10px] uppercase font-bold mb-1">Duración</p>
+                                <p class="text-lg font-bold">8 Sesiones</p>
+                            </div>
+                            <div class="bg-white/5 p-4 rounded-xl border border-white/10 hover:bg-white/10 transition-colors">
+                                <p class="text-indigo-400 text-[10px] uppercase font-bold mb-1">Herramientas</p>
+                                <p class="text-lg font-bold text-sm">Python & Sims</p>
+                            </div>
+                        </div>
+
+                        <div class="pt-4 border-t border-white/10">
+                            <p class="text-white/50 text-xs mb-2">Inversión Total del Programa</p>
+                            <div class="flex items-baseline space-x-2">
+                                <span class="text-4xl font-black tracking-tight">$70.000</span>
+                                <span class="text-white/40 font-medium text-sm">COP</span>
+                            </div>
+                            <p class="text-emerald-400 text-[10px] mt-2 font-bold flex items-center gap-1">
+                                <span>●</span> Incluye acceso a software de simulación
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Methodology / Chart Section -->
+    <section id="metodo" class="py-24 bg-slate-50 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div class="order-2 lg:order-1">
+                    <div class="chart-container bg-white p-6 rounded-3xl shadow-xl shadow-slate-200/50 border border-slate-100">
+                        <canvas id="scienceChart"></canvas>
+                    </div>
+                </div>
+                <div class="space-y-6 order-1 lg:order-2">
+                    <h2 class="text-4xl font-bold text-slate-900 tracking-tight">El "Efecto Laboratorio" vs. La Escuela Tradicional</h2>
+                    <p class="text-slate-600 text-lg">
+                        En el colegio, la ciencia se lee. Aquí, la ciencia se hace. Usamos el método de investigación real adaptado a jóvenes mentes curiosas.
+                    </p>
+
+                    <div class="space-y-4">
+                        <div class="bg-white p-6 rounded-2xl border-l-4 border-indigo-500 shadow-sm hover:shadow-md transition-shadow">
+                            <h4 class="font-bold text-slate-900 mb-1 flex items-center gap-2">
+                                🚀 Aprendizaje Basado en Retos
+                            </h4>
+                            <p class="text-sm text-slate-500 leading-relaxed">No hay exámenes. Hay misiones: "Aterrizar en Marte", "Purificar Agua Contaminada" o "Calcular la caída de Iron Man".</p>
+                        </div>
+                        <div class="bg-white p-6 rounded-2xl border-l-4 border-violet-500 shadow-sm hover:shadow-md transition-shadow">
+                            <h4 class="font-bold text-slate-900 mb-1 flex items-center gap-2">
+                                💻 Tecnología Real (No Juguetes)
+                            </h4>
+                            <p class="text-sm text-slate-500 leading-relaxed">Introducimos herramientas como <strong>Simulaciones Interactivas</strong> y lógica básica de programación para modelar la realidad.</p>
+                        </div>
+                        <div class="bg-white p-6 rounded-2xl border-l-4 border-emerald-500 shadow-sm hover:shadow-md transition-shadow">
+                            <h4 class="font-bold text-slate-900 mb-1 flex items-center gap-2">
+                                🧠 Pensamiento Crítico
+                            </h4>
+                            <p class="text-sm text-slate-500 leading-relaxed">Más importante que la respuesta correcta es saber hacer la pregunta correcta. Entrenamos la curiosidad científica.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Authority / Teacher Section -->
+    <section class="py-24 px-6 max-w-4xl mx-auto text-center">
+        <div class="mb-12">
+            <!-- Tu foto iría aquí -->
+            <div class="relative w-24 h-24 mx-auto mb-6">
+                <div class="absolute inset-0 bg-indigo-200 rounded-full blur animate-pulse"></div>
+                <img src="https://ui-avatars.com/api/?name=Carlos+Martinez&background=0f172a&color=fff&size=256" alt="Carlos Martinez" class="relative w-24 h-24 rounded-full border-4 border-white shadow-xl z-10">
+            </div>
+            <h3 class="text-2xl font-bold text-slate-900">Dirigido por Carlos Martinez</h3>
+            <p class="text-indigo-600 font-bold uppercase text-[10px] tracking-widest mt-1">Investigador Científico & Docente</p>
+        </div>
+        <blockquote class="text-3xl font-light text-slate-800 italic leading-snug">
+            "La diferencia entre un alumno aburrido y un futuro ingeniero no es la inteligencia, es la <strong>metodología</strong>. En este curso no enseño fórmulas para aprobar exámenes, enseño a pensar para resolver problemas del mundo real."
+        </blockquote>
+    </section>
+
+    <!-- Program Structure Grid -->
+    <section id="programa" class="py-24 bg-slate-900 text-white px-6 relative overflow-hidden">
+        <!-- Decoration -->
+        <div class="absolute top-0 left-0 w-full h-full bg-[url('https://www.transparenttextures.com/patterns/cube-coat.png')] opacity-5"></div>
+        
+        <div class="max-w-7xl mx-auto relative z-10">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-5xl font-bold mb-4">La Ruta del Investigador</h2>
+                <p class="text-slate-400">4 Semanas de inmersión total.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="glass-card p-8 rounded-3xl hover:-translate-y-2 transition-transform duration-300">
+                    <div class="text-indigo-400 font-bold mb-4 text-xs tracking-widest">SEMANAS 1-2</div>
+                    <div class="text-4xl mb-4">🪐</div>
+                    <h4 class="text-xl font-bold mb-4">Física & Espacio</h4>
+                    <p class="text-sm text-slate-300 mb-6 leading-relaxed">Entendiendo el universo a través del movimiento. Gravedad, órbitas y cohetes usando simuladores web.</p>
+                    <ul class="text-xs text-slate-400 space-y-2">
+                        <li>• Proyecto: Diseño de misión espacial</li>
+                        <li>• Herramienta: PhET Simulations</li>
+                    </ul>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="glass-card p-8 rounded-3xl border-t-4 border-t-indigo-500 bg-white/10 hover:-translate-y-2 transition-transform duration-300">
+                    <div class="text-indigo-400 font-bold mb-4 text-xs tracking-widest">SEMANA 3</div>
+                    <div class="text-4xl mb-4">🧪</div>
+                    <h4 class="text-xl font-bold mb-4">Química de la Materia</h4>
+                    <p class="text-sm text-slate-300 mb-6 leading-relaxed">La cocina del universo. Reacciones, átomos y por qué explotan las cosas (teóricamente).</p>
+                    <ul class="text-xs text-slate-400 space-y-2">
+                        <li>• Proyecto: Análisis forense casero</li>
+                        <li>• Herramienta: Tabla Periódica Interactiva</li>
+                    </ul>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="glass-card p-8 rounded-3xl hover:-translate-y-2 transition-transform duration-300">
+                    <div class="text-indigo-400 font-bold mb-4 text-xs tracking-widest">SEMANA 4</div>
+                    <div class="text-4xl mb-4">💻</div>
+                    <h4 class="text-xl font-bold mb-4">Matemáticas & Código</h4>
+                    <p class="text-sm text-slate-300 mb-6 leading-relaxed">El lenguaje secreto. Introducción a la lógica computacional para resolver problemas científicos.</p>
+                    <ul class="text-xs text-slate-400 space-y-2">
+                        <li>• Proyecto: "Hackeando" la física</li>
+                        <li>• Herramienta: Python Básico / Lógica</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing / CTA -->
+    <section id="precio" class="py-24 px-6 text-center bg-white">
+        <div class="max-w-3xl mx-auto space-y-8">
+            <h2 class="text-4xl font-extrabold text-slate-900">¿Listo para activar su curiosidad?</h2>
+            <p class="text-slate-600">Trabajamos en grupos reducidos (máximo 12 estudiantes) para garantizar feedback directo en cada experimento.</p>
+            
+            <div class="bg-slate-50 border-2 border-slate-900 p-10 rounded-[2.5rem] shadow-2xl relative overflow-hidden inline-block w-full md:w-auto min-w-[350px]">
+                <div class="absolute -right-12 top-8 bg-indigo-600 text-white text-[10px] font-black px-12 py-1 rotate-45 shadow-sm">INSCRIPCIONES ABIERTAS</div>
+                
+                <div class="space-y-6">
+                    <div class="text-sm font-bold text-slate-400 uppercase tracking-widest">Pago Único (Bootcamp Completo)</div>
+                    <div class="flex justify-center items-baseline space-x-2">
+                        <span class="text-6xl font-black text-slate-900">$70.000</span>
+                        <span class="text-2xl font-bold text-slate-400">COP</span>
+                    </div>
+                    
+                    <div class="w-full h-px bg-slate-200 my-4"></div>
+
+                    <ul class="text-left space-y-3 text-sm font-medium text-slate-700 pl-4">
+                        <li class="flex items-center"><span class="text-emerald-500 mr-3 text-lg">✓</span> 8 Sesiones en Vivo (Zoom/Meet)</li>
+                        <li class="flex items-center"><span class="text-emerald-500 mr-3 text-lg">✓</span> Acceso a Simuladores Premium</li>
+                        <li class="flex items-center"><span class="text-emerald-500 mr-3 text-lg">✓</span> Grupo de WhatsApp de Soporte</li>
+                        <li class="flex items-center"><span class="text-emerald-500 mr-3 text-lg">✓</span> Certificado "Junior Scientist"</li>
+                    </ul>
+
+                    <a href="https://wa.me/57310316954?text=Hola%20Carlos,%20quiero%20reservar%20un%20cupo%20para%20el%20Bootcamp%20de%20Ciencias" target="_blank" class="block w-full bg-indigo-600 text-white py-4 rounded-xl font-bold text-lg hover:bg-indigo-700 transition-all shadow-lg shadow-indigo-200 mt-6 transform hover:scale-105 duration-200">
+                        Reservar Cupo vía WhatsApp
+                    </a>
+                    <p class="text-xs text-slate-400 mt-4">Garantía: Si la primera clase no le encanta, te devolvemos el 100%.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 px-6 bg-slate-900 text-center border-t border-slate-800">
+        <div class="font-extrabold text-xl tracking-tighter text-white mb-4">
+            ⚛️ FUTURE<span class="text-indigo-500">LAB</span>
+        </div>
+        <p class="text-slate-500 text-xs">
+            © 2025 FutureLab Academy. <br>
+            Haciendo la ciencia divertida, rigurosa y relevante.
+        </p>
+    </footer>
+
+    <script>
+        // Chart configuration
+        const ctx = document.getElementById('scienceChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['Memorización', 'Interacción', 'Uso de Tecnología', 'Diversión'],
+                datasets: [
+                    {
+                        label: 'Escuela Tradicional',
+                        data: [90, 20, 15, 10],
+                        backgroundColor: '#cbd5e1', // Slate 300
+                        borderRadius: 6,
+                        borderSkipped: false,
+                    },
+                    {
+                        label: 'Método FutureLab',
+                        data: [20, 95, 100, 90],
+                        backgroundColor: '#4f46e5', // Indigo 600
+                        borderRadius: 6,
+                        borderSkipped: false,
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'bottom', labels: { font: { family: "'Plus Jakarta Sans', sans-serif", size: 11 }, usePointStyle: true } },
+                    tooltip: { backgroundColor: '#1e293b', padding: 12, titleFont: { size: 13 }, bodyFont: { size: 12 } }
+                },
+                scales: {
+                    y: { display: false, beginAtZero: true, max: 100 },
+                    x: { grid: { display: false }, ticks: { font: { family: "'Plus Jakarta Sans', sans-serif", size: 10 } } }
+                },
+                animation: { duration: 2000, easing: 'easeOutQuart' }
+            }
+        });
+    </script>
+
+  <script defer src="/assets/site-shell.js"></script>
+</body>
+</html>

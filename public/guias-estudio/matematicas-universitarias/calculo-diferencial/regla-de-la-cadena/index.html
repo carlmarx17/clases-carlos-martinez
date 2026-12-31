@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Regla de la Cadena | Tutorías de Ciencias</title>
+    <style>
+        /* --- Variables de Color --- */
+        :root {
+            --color-primario: #004a99;
+            --color-secundario: #007bff;
+            --color-acento: #0099ff;
+            --color-derivada: #f72585;
+            --color-tangente: #4cc9f0;
+            --color-regla: #7209b7;
+            --color-fondo: #f8f9fa;
+            --color-texto: #333333;
+            --color-blanco: #ffffff;
+            --color-gris-oscuro: #212529;
+            --color-gris-medio: #6c757d;
+            --sombra-suave: 0 4px 6px rgba(0,0,0,0.1);
+            --sombra-media: 0 8px 16px rgba(0,0,0,0.15);
+            --borde-redondeado: 12px;
+        }
+
+        /* --- Reset y Estilos Base --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--color-fondo);
+            color: var(--color-texto);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        h1, h2, h3, h4 {
+            color: var(--color-gris-oscuro);
+            line-height: 1.3;
+            margin-bottom: 1rem;
+        }
+
+        h2 { font-size: 2.5rem; }
+        h3 { font-size: 2rem; }
+        h4 { font-size: 1.25rem; }
+
+        section {
+            padding: 80px 0;
+        }
+
+        /* --- Navbar --- */
+        .navbar {
+            background-color: var(--color-blanco);
+            box-shadow: var(--sombra-suave);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            padding: 0.5rem 0;
+            box-shadow: var(--sombra-media);
+        }
+        
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--color-primario);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .navbar .logo:hover {
+            color: var(--color-secundario);
+        }
+
+        .navbar nav ul {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        .navbar nav a {
+            text-decoration: none;
+            color: var(--color-texto);
+            font-weight: 500;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        
+        .navbar nav a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--color-secundario);
+            transition: width 0.3s ease;
+        }
+
+        .navbar nav a:hover {
+            color: var(--color-secundario);
+        }
+
+        .navbar nav a:hover::after {
+            width: 100%;
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            background: linear-gradient(135deg, var(--color-primario) 0%, var(--color-secundario) 100%);
+            color: var(--color-blanco);
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 60px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff" fill-opacity="0.1" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,138.7C960,139,1056,117,1152,106.7C1248,96,1344,96,1392,96L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') no-repeat center bottom;
+            background-size: cover;
+            opacity: 0.3;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+        }
+
+        .hero h1 {
+            color: var(--color-blanco);
+            font-size: 3rem;
+            margin-bottom: 20px;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            opacity: 0.95;
+            animation: fadeInUp 0.8s ease 0.2s backwards;
+        }
+
+        /* --- Botones --- */
+        .btn {
+            display: inline-block;
+            background-color: var(--color-secundario);
+            color: var(--color-blanco);
+            padding: 12px 28px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,123,255,0.3);
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            background-color: var(--color-acento);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,123,255,0.4);
+        }
+
+        .btn-secondary {
+            background-color: var(--color-blanco);
+            color: var(--color-secundario);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--color-fondo);
+            transform: translateY(-2px);
+        }
+
+        /* --- Sección Explicación --- */
+        .explicacion {
+            background-color: var(--color-blanco);
+        }
+
+        .contenedor-explicacion {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+            margin-top: 40px;
+        }
+
+        .formula-principal {
+            background: linear-gradient(135deg, var(--color-regla) 0%, #9d4edd 100%);
+            color: white;
+            padding: 40px;
+            border-radius: var(--borde-redondeado);
+            text-align: center;
+            box-shadow: var(--sombra-media);
+        }
+
+        .formula-principal h3 {
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .formula {
+            font-size: 2.5rem;
+            font-family: 'Cambria', 'Times New Roman', serif;
+            margin: 20px 0;
+        }
+
+        .explicacion-texto h3 {
+            color: var(--color-regla);
+            margin-bottom: 20px;
+        }
+
+        .explicacion-texto p {
+            margin-bottom: 20px;
+            color: var(--color-gris-medio);
+            line-height: 1.8;
+        }
+
+        /* --- Visualizador Interactivo --- */
+        .visualizador {
+            background-color: var(--color-fondo);
+        }
+
+        .visualizador-contenido {
+            margin-top: 40px;
+        }
+
+        .controles-visualizador {
+            background-color: var(--color-blanco);
+            padding: 30px;
+            border-radius: var(--borde-redondeado);
+            box-shadow: var(--sombra-suave);
+            margin-bottom: 30px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 25px;
+        }
+
+        .control {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .control label {
+            font-weight: 600;
+            color: var(--color-regla);
+        }
+
+        .control select, .control input {
+            padding: 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            background-color: var(--color-blanco);
+            color: var(--color-texto);
+            font-family: inherit;
+        }
+
+        .control select:focus, .control input:focus {
+            outline: none;
+            border-color: var(--color-regla);
+        }
+
+        .canvas-contenedor {
+            width: 100%;
+            height: 400px;
+            background-color: var(--color-blanco);
+            border-radius: var(--borde-redondeado);
+            border: 2px solid #ddd;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+
+        #graficoReglaCadena {
+            width: 100%;
+            height: 100%;
+        }
+
+        .info-derivada {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .info-item {
+            background-color: var(--color-blanco);
+            padding: 20px;
+            border-radius: var(--borde-redondeado);
+            box-shadow: var(--sombra-suave);
+            text-align: center;
+        }
+
+        .info-label {
+            font-size: 0.9rem;
+            color: var(--color-gris-medio);
+            margin-bottom: 8px;
+        }
+
+        .info-valor {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--color-regla);
+        }
+
+        /* --- Ejemplos --- */
+        .ejemplos {
+            background-color: var(--color-blanco);
+        }
+
+        .ejemplos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .ejemplo-card {
+            background-color: var(--color-fondo);
+            padding: 30px;
+            border-radius: var(--borde-redondeado);
+            box-shadow: var(--sombra-suave);
+            transition: all 0.3s ease;
+            border-left: 4px solid var(--color-regla);
+        }
+
+        .ejemplo-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--sombra-media);
+        }
+
+        .ejemplo-card h4 {
+            color: var(--color-regla);
+            margin-bottom: 15px;
+        }
+
+        .formula-ejemplo {
+            font-family: 'Cambria', 'Times New Roman', serif;
+            font-size: 1.2rem;
+            background-color: var(--color-blanco);
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            text-align: center;
+            border: 1px solid #eee;
+        }
+
+        /* --- Ejercicio Interactivo --- */
+        .ejercicio-interactivo {
+            background-color: var(--color-fondo);
+        }
+
+        .ejercicio-contenido {
+            background-color: var(--color-blanco);
+            padding: 40px;
+            border-radius: var(--borde-redondeado);
+            box-shadow: var(--sombra-media);
+            margin-top: 40px;
+        }
+
+        .enunciado {
+            background-color: rgba(114, 9, 183, 0.05);
+            padding: 25px;
+            border-radius: var(--borde-redondeado);
+            margin-bottom: 30px;
+            border-left: 4px solid var(--color-regla);
+        }
+
+        .pasos-solucion {
+            margin-top: 30px;
+        }
+
+        .paso {
+            margin-bottom: 25px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .paso:last-child {
+            border-bottom: none;
+        }
+
+        /* --- Contacto --- */
+        .contacto {
+            background-color: var(--color-blanco);
+        }
+
+        .contacto-form {
+            max-width: 600px;
+            margin: 40px auto 0;
+            background-color: var(--color-fondo);
+            padding: 40px;
+            border-radius: var(--borde-redondeado);
+            box-shadow: var(--sombra-suave);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--color-gris-oscuro);
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--color-secundario);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        /* --- Footer --- */
+        .footer {
+            background-color: var(--color-gris-oscuro);
+            color: var(--color-blanco);
+            padding: 40px 0 20px;
+            text-align: center;
+        }
+
+        .footer-content {
+            margin-bottom: 20px;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .social-links a {
+            color: var(--color-blanco);
+            font-size: 1.5rem;
+            transition: color 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: var(--color-acento);
+        }
+
+        /* --- Animaciones --- */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* --- Responsive --- */
+        @media (max-width: 768px) {
+            .navbar nav {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background-color: var(--color-blanco);
+                box-shadow: var(--sombra-media);
+                padding: 20px;
+            }
+
+            .navbar nav.active {
+                display: block;
+            }
+
+            .navbar nav ul {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .menu-toggle {
+                display: flex;
+                flex-direction: column;
+                cursor: pointer;
+                gap: 5px;
+            }
+
+            .menu-toggle span {
+                width: 25px;
+                height: 3px;
+                background-color: var(--color-primario);
+                transition: all 0.3s ease;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            h2 {
+                font-size: 2rem;
+            }
+
+            .contenedor-explicacion {
+                grid-template-columns: 1fr;
+            }
+
+            .formula-principal {
+                order: -1;
+            }
+
+            .canvas-contenedor {
+                height: 300px;
+            }
+
+            .contacto-form {
+                padding: 30px 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .ejemplos-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/assets/site-shell.css">
+  <meta name="site-route" content="/guias-estudio/matematicas-universitarias/calculo-diferencial/regla-de-la-cadena">
+  <meta name="site-category" content="Matemáticas">
+  <meta name="site-label" content="Regla de la Cadena">
+</head>
+<body>
+    <!-- Navbar -->
+    <header class="navbar">
+        <div class="container">
+            <a href="#" class="logo">👨🏽‍🏫 Tutorías de Ciencias</a>
+            <div class="menu-toggle" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#explicacion">Regla de la Cadena</a></li>
+                    <li><a href="#visualizador">Visualizador</a></li>
+                    <li><a href="#ejemplos">Ejemplos</a></li>
+                    <li><a href="#ejercicio">Ejercicio</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="inicio">
+        <div class="hero-content">
+            <h1>Regla de la Cadena en Derivadas</h1>
+            <p>Aprende a derivar funciones compuestas con esta poderosa herramienta del cálculo diferencial. Claras explicaciones, ejemplos interactivos y ejercicios prácticos.</p>
+            <a href="#explicacion" class="btn">Comenzar a Aprender</a>
+        </div>
+    </section>
+
+    <!-- Sección Explicación -->
+    <section class="explicacion" id="explicacion">
+        <div class="container">
+            <h2 style="text-align: center;">¿Qué es la Regla de la Cadena?</h2>
+            <div class="contenedor-explicacion">
+                <div class="formula-principal">
+                    <h3>Fórmula de la Regla de la Cadena</h3>
+                    <div class="formula">
+                        (f ∘ g)'(x) = f'(g(x)) · g'(x)
+                    </div>
+                    <p>o en notación de Leibniz:</p>
+                    <div class="formula">
+                        dy/dx = (dy/du) · (du/dx)
+                    </div>
+                </div>
+                <div class="explicacion-texto">
+                    <h3>Explicación Conceptual</h3>
+                    <p>La regla de la cadena es una fórmula para calcular la derivada de la composición de dos o más funciones. Es una de las reglas más importantes del cálculo diferencial y se aplica cuando una función está dentro de otra función.</p>
+                    <p>En términos simples: si tenemos una función <strong>y = f(u)</strong> donde <strong>u = g(x)</strong>, entonces la derivada de <strong>y</strong> respecto a <strong>x</strong> es el producto de la derivada de <strong>f</strong> respecto a <strong>u</strong> por la derivada de <strong>u</strong> respecto a <strong>x</strong>.</p>
+                    <p>Esta regla es fundamental para derivar funciones como sen(x²), e^(3x), ln(cos x), y muchas otras que encuentras en problemas reales de física, ingeniería y economía.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Visualizador Interactivo -->
+    <section class="visualizador" id="visualizador">
+        <div class="container">
+            <h2 style="text-align: center;">Visualizador Interactivo</h2>
+            <p style="text-align: center; color: var(--color-gris-medio); margin-bottom: 20px;">Explora cómo funciona la regla de la cadena con diferentes funciones</p>
+            
+            <div class="visualizador-contenido">
+                <div class="controles-visualizador">
+                    <div class="grid-2">
+                        <div class="control">
+                            <label for="funcionExterior">Función Exterior f(u):</label>
+                            <select id="funcionExterior">
+                                <option value="sen">sen(u)</option>
+                                <option value="cos">cos(u)</option>
+                                <option value="exp">eᵘ</option>
+                                <option value="ln">ln(u)</option>
+                                <option value="cuadrado">u²</option>
+                                <option value="cubo">u³</option>
+                            </select>
+                        </div>
+                        <div class="control">
+                            <label for="funcionInterior">Función Interior g(x):</label>
+                            <select id="funcionInterior">
+                                <option value="x2">x²</option>
+                                <option value="2x">2x</option>
+                                <option value="3x">3x</option>
+                                <option value="senx">sen(x)</option>
+                                <option value="cosx">cos(x)</option>
+                                <option value="exp">eˣ</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="control">
+                        <label for="puntoX">Punto de evaluación x = <span id="valorX">0</span></label>
+                        <input type="range" id="puntoX" min="-3" max="3" step="0.1" value="0">
+                    </div>
+                </div>
+                
+                <div class="canvas-contenedor">
+                    <canvas id="graficoReglaCadena"></canvas>
+                </div>
+                
+                <div class="info-derivada">
+                    <div class="info-item">
+                        <div class="info-label">Función Compuesta</div>
+                        <div class="info-valor" id="funcionCompuesta">sen(x²)</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Derivada f'(g(x))</div>
+                        <div class="info-valor" id="derivadaExterior">cos(x²)</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Derivada g'(x)</div>
+                        <div class="info-valor" id="derivadaInterior">2x</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Derivada Final</div>
+                        <div class="info-valor" id="derivadaFinal">2x·cos(x²)</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ejemplos -->
+    <section class="ejemplos" id="ejemplos">
+        <div class="container">
+            <h2 style="text-align: center;">Ejemplos de Aplicación</h2>
+            <p style="text-align: center; color: var(--color-gris-medio); margin-bottom: 20px;">Aprende con estos ejemplos prácticos de la regla de la cadena</p>
+            
+            <div class="ejemplos-grid">
+                <div class="ejemplo-card">
+                    <h4>Ejemplo 1: Función Exponencial</h4>
+                    <p>Derivar: y = e^(3x)</p>
+                    <div class="formula-ejemplo">
+                        f(u) = eᵘ, g(x) = 3x<br>
+                        f'(u) = eᵘ, g'(x) = 3<br>
+                        y' = e^(3x) · 3 = 3e^(3x)
+                    </div>
+                </div>
+                
+                <div class="ejemplo-card">
+                    <h4>Ejemplo 2: Función Trigonométrica</h4>
+                    <p>Derivar: y = sen(x²)</p>
+                    <div class="formula-ejemplo">
+                        f(u) = sen(u), g(x) = x²<br>
+                        f'(u) = cos(u), g'(x) = 2x<br>
+                        y' = cos(x²) · 2x = 2x·cos(x²)
+                    </div>
+                </div>
+                
+                <div class="ejemplo-card">
+                    <h4>Ejemplo 3: Función Logarítmica</h4>
+                    <p>Derivar: y = ln(cos x)</p>
+                    <div class="formula-ejemplo">
+                        f(u) = ln(u), g(x) = cos x<br>
+                        f'(u) = 1/u, g'(x) = -sen x<br>
+                        y' = (1/cos x) · (-sen x) = -tan x
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ejercicio Interactivo -->
+    <section class="ejercicio-interactivo" id="ejercicio">
+        <div class="container">
+            <h2 style="text-align: center;">Ejercicio Interactivo</h2>
+            <div class="ejercicio-contenido">
+                <div class="enunciado">
+                    <h4>Ejercicio: Aplica la Regla de la Cadena</h4>
+                    <p>Calcula la derivada de la siguiente función usando la regla de la cadena:</p>
+                    <div class="formula-ejemplo" style="font-size: 1.5rem;">
+                        y = (2x³ - 5x + 1)⁴
+                    </div>
+                    <p>Selecciona la opción correcta:</p>
+                </div>
+                
+                <div class="opciones">
+                    <div class="opcion" onclick="verificarRespuesta(1)">
+                        <input type="radio" name="opcion" id="opcion1">
+                        <label for="opcion1">y' = 4(2x³ - 5x + 1)³ · (6x² - 5)</label>
+                    </div>
+                    
+                    <div class="opcion" onclick="verificarRespuesta(2)">
+                        <input type="radio" name="opcion" id="opcion2">
+                        <label for="opcion2">y' = 4(6x² - 5)³</label>
+                    </div>
+                    
+                    <div class="opcion" onclick="verificarRespuesta(3)">
+                        <input type="radio" name="opcion" id="opcion3">
+                        <label for="opcion3">y' = (2x³ - 5x + 1)⁴ · (6x² - 5)</label>
+                    </div>
+                    
+                    <div class="opcion" onclick="verificarRespuesta(4)">
+                        <input type="radio" name="opcion" id="opcion4">
+                        <label for="opcion4">y' = 4(2x³ - 5x + 1)³</label>
+                    </div>
+                </div>
+                
+                <div id="resultado-ejercicio" style="display: none; margin-top: 30px; padding: 20px; border-radius: var(--borde-redondeado); text-align: center;"></div>
+                
+                <div class="pasos-solucion" id="pasos-solucion" style="display: none;">
+                    <h4 style="margin-top: 30px;">Solución Paso a Paso:</h4>
+                    <div class="paso">
+                        <strong>Paso 1:</strong> Identificar las funciones:<br>
+                        f(u) = u⁴ (función exterior) y g(x) = 2x³ - 5x + 1 (función interior)
+                    </div>
+                    <div class="paso">
+                        <strong>Paso 2:</strong> Calcular las derivadas:<br>
+                        f'(u) = 4u³ y g'(x) = 6x² - 5
+                    </div>
+                    <div class="paso">
+                        <strong>Paso 3:</strong> Aplicar la regla de la cadena:<br>
+                        y' = f'(g(x)) · g'(x) = 4(2x³ - 5x + 1)³ · (6x² - 5)
+                    </div>
+                </div>
+                
+                <button class="btn" onclick="mostrarSolucion()" style="margin-top: 30px; width: 100%;">Mostrar Solución Completa</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacto -->
+    <section class="contacto" id="contacto">
+        <div class="container">
+            <h2 style="text-align: center;">¿Necesitas Ayuda con Cálculo?</h2>
+            <p style="text-align: center; color: var(--color-gris-medio); margin-bottom: 20px;">Contáctame para clases personalizadas de cálculo diferencial e integral</p>
+            
+            <form class="contacto-form" onsubmit="enviarFormulario(event)">
+                <div class="form-group">
+                    <label for="nombre">Nombre Completo</label>
+                    <input type="text" id="nombre" name="nombre" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="telefono">Teléfono</label>
+                    <input type="tel" id="telefono" name="telefono">
+                </div>
+                <div class="form-group">
+                    <label for="nivel">Nivel de Estudio</label>
+                    <select id="nivel" name="nivel">
+                        <option value="bachillerato">Bachillerato</option>
+                        <option value="universidad">Universidad</option>
+                        <option value="posgrado">Posgrado</option>
+                        <option value="otro">Otro</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="mensaje">Mensaje</label>
+                    <textarea id="mensaje" name="mensaje" required>Me gustaría recibir más información sobre tus tutorías de cálculo...</textarea>
+                </div>
+                <button type="submit" class="btn" style="width: 100%;">Enviar Mensaje</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <h3>Carlos Martínez - Tutorías de Ciencias</h3>
+                <div class="social-links">
+                    <a href="#" title="Facebook">📘</a>
+                    <a href="#" title="Instagram">📷</a>
+                    <a href="#" title="LinkedIn">💼</a>
+                    <a href="#" title="WhatsApp">💬</a>
+                </div>
+                <p>Especialista en cálculo diferencial e integral</p>
+                <p>Email: carlossibaja644@gmail.com | Tel: +57 310 310 6954</p>
+            </div>
+            <p style="margin-top: 20px; opacity: 0.7;">&copy; 2025 Tutorías de Ciencias. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Efecto scroll en navbar
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Toggle menú móvil
+        function toggleMenu() {
+            const nav = document.querySelector('.navbar nav');
+            nav.classList.toggle('active');
+        }
+
+        // Smooth scroll para enlaces
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    // Cerrar menú móvil si está abierto
+                    document.querySelector('.navbar nav').classList.remove('active');
+                }
+            });
+        });
+
+        // Visualizador de la Regla de la Cadena
+        const canvas = document.getElementById('graficoReglaCadena');
+        const ctx = canvas.getContext('2d');
+        const funcionExteriorSelect = document.getElementById('funcionExterior');
+        const funcionInteriorSelect = document.getElementById('funcionInterior');
+        const puntoXInput = document.getElementById('puntoX');
+        const valorXSpan = document.getElementById('valorX');
+        const funcionCompuestaSpan = document.getElementById('funcionCompuesta');
+        const derivadaExteriorSpan = document.getElementById('derivadaExterior');
+        const derivadaInteriorSpan = document.getElementById('derivadaInterior');
+        const derivadaFinalSpan = document.getElementById('derivadaFinal');
+
+        // Ajustar tamaño del canvas
+        function ajustarCanvas() {
+            const contenedor = canvas.parentElement;
+            canvas.width = contenedor.clientWidth;
+            canvas.height = contenedor.clientHeight;
+        }
+
+        // Definir funciones y sus derivadas
+        const funcionesExterior = {
+            sen: { f: u => Math.sin(u), df: u => Math.cos(u), nombre: 'sen(u)', nombreDerivada: 'cos(u)' },
+            cos: { f: u => Math.cos(u), df: u => -Math.sin(u), nombre: 'cos(u)', nombreDerivada: '-sen(u)' },
+            exp: { f: u => Math.exp(u/2), df: u => Math.exp(u/2)/2, nombre: 'eᵘ', nombreDerivada: 'eᵘ' },
+            ln: { f: u => u > 0.1 ? Math.log(u) : null, df: u => 1/u, nombre: 'ln(u)', nombreDerivada: '1/u' },
+            cuadrado: { f: u => u*u, df: u => 2*u, nombre: 'u²', nombreDerivada: '2u' },
+            cubo: { f: u => u*u*u, df: u => 3*u*u, nombre: 'u³', nombreDerivada: '3u²' }
+        };
+
+        const funcionesInterior = {
+            x2: { g: x => x*x, dg: x => 2*x, nombre: 'x²', nombreDerivada: '2x' },
+            '2x': { g: x => 2*x, dg: x => 2, nombre: '2x', nombreDerivada: '2' },
+            '3x': { g: x => 3*x, dg: x => 3, nombre: '3x', nombreDerivada: '3' },
+            senx: { g: x => Math.sin(x), dg: x => Math.cos(x), nombre: 'sen(x)', nombreDerivada: 'cos(x)' },
+            cosx: { g: x => Math.cos(x), dg: x => -Math.sin(x), nombre: 'cos(x)', nombreDerivada: '-sen(x)' },
+            exp: { g: x => Math.exp(x/2), dg: x => Math.exp(x/2)/2, nombre: 'eˣ', nombreDerivada: 'eˣ' }
+        };
+
+        // Dibujar gráfico
+        function dibujarGrafico() {
+            ajustarCanvas();
+            
+            const w = canvas.width;
+            const h = canvas.height;
+            const escalaX = w / 10; // 10 unidades en el eje X
+            const escalaY = h / 8;  // 8 unidades en el eje Y
+            const origenX = w / 2;
+            const origenY = h / 2;
+            
+            // Limpiar canvas
+            ctx.clearRect(0, 0, w, h);
+            
+            // Dibujar ejes
+            ctx.strokeStyle = '#ddd';
+            ctx.lineWidth = 1;
+            
+            // Eje X
+            ctx.beginPath();
+            ctx.moveTo(0, origenY);
+            ctx.lineTo(w, origenY);
+            ctx.stroke();
+            
+            // Eje Y
+            ctx.beginPath();
+            ctx.moveTo(origenX, 0);
+            ctx.lineTo(origenX, h);
+            ctx.stroke();
+            
+            // Obtener funciones seleccionadas
+            const tipoExterior = funcionExteriorSelect.value;
+            const tipoInterior = funcionInteriorSelect.value;
+            const funcExterior = funcionesExterior[tipoExterior];
+            const funcInterior = funcionesInterior[tipoInterior];
+            const puntoX = parseFloat(puntoXInput.value);
+            
+            // Calcular valores
+            const valorInterior = funcInterior.g(puntoX);
+            const valorFuncion = funcExterior.f(valorInterior);
+            const derivadaExterior = funcExterior.df(valorInterior);
+            const derivadaInterior = funcInterior.dg(puntoX);
+            const derivadaFinal = derivadaExterior * derivadaInterior;
+            
+            // Dibujar función compuesta
+            ctx.strokeStyle = '#f72585';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            
+            for (let px = 0; px < w; px++) {
+                const x = (px - origenX) / escalaX;
+                const u = funcInterior.g(x);
+                let y;
+                
+                if (funcExterior.f(u) !== null) {
+                    y = funcExterior.f(u);
+                    const py = origenY - y * escalaY;
+                    
+                    if (px === 0) {
+                        ctx.moveTo(px, py);
+                    } else {
+                        ctx.lineTo(px, py);
+                    }
+                }
+            }
+            ctx.stroke();
+            
+            // Dibujar punto en la gráfica
+            const px = origenX + puntoX * escalaX;
+            const py = origenY - valorFuncion * escalaY;
+            
+            ctx.fillStyle = '#f72585';
+            ctx.beginPath();
+            ctx.arc(px, py, 8, 0, Math.PI * 2);
+            ctx.fill();
+            
+            // Dibujar recta tangente
+            ctx.strokeStyle = '#4cc9f0';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            
+            const x1 = puntoX - 2;
+            const y1 = valorFuncion + derivadaFinal * (-2);
+            const x2 = puntoX + 2;
+            const y2 = valorFuncion + derivadaFinal * 2;
+            
+            ctx.moveTo(origenX + x1 * escalaX, origenY - y1 * escalaY);
+            ctx.lineTo(origenX + x2 * escalaX, origenY - y2 * escalaY);
+            ctx.stroke();
+            
+            // Actualizar información
+            valorXSpan.textContent = puntoX.toFixed(1);
+            
+            // Mostrar funciones
+            let funcionCompuesta = "";
+            if (tipoExterior === "sen") funcionCompuesta = `sen(${funcInterior.nombre})`;
+            else if (tipoExterior === "cos") funcionCompuesta = `cos(${funcInterior.nombre})`;
+            else if (tipoExterior === "exp") funcionCompuesta = `e^(${funcInterior.nombre})`;
+            else if (tipoExterior === "ln") funcionCompuesta = `ln(${funcInterior.nombre})`;
+            else funcionCompuesta = `(${funcInterior.nombre})${tipoExterior === "cuadrado" ? "²" : "³"}`;
+            
+            funcionCompuestaSpan.textContent = funcionCompuesta;
+            derivadaExteriorSpan.textContent = funcExterior.nombreDerivada.replace('u', funcInterior.nombre);
+            derivadaInteriorSpan.textContent = funcInterior.nombreDerivada;
+            derivadaFinalSpan.textContent = `${funcInterior.nombreDerivada}·${funcExterior.nombreDerivada.replace('u', funcInterior.nombre)}`;
+        }
+
+        // Inicializar eventos
+        funcionExteriorSelect.addEventListener('change', dibujarGrafico);
+        funcionInteriorSelect.addEventListener('change', dibujarGrafico);
+        puntoXInput.addEventListener('input', dibujarGrafico);
+        window.addEventListener('resize', dibujarGrafico);
+
+        // Inicializar gráfico
+        dibujarGrafico();
+
+        // Ejercicio interactivo
+        function verificarRespuesta(opcion) {
+            const resultado = document.getElementById('resultado-ejercicio');
+            const pasos = document.getElementById('pasos-solucion');
+            
+            // Marcar la opción seleccionada
+            document.querySelectorAll('.opcion').forEach((el, index) => {
+                el.style.backgroundColor = '';
+                if (index + 1 === opcion) {
+                    el.style.backgroundColor = 'rgba(114, 9, 183, 0.1)';
+                }
+            });
+            
+            // Verificar respuesta
+            if (opcion === 1) {
+                resultado.innerHTML = '<div style="background-color: #d4edda; color: #155724; padding: 15px; border-radius: 8px; border: 1px solid #c3e6cb;"><strong>¡Correcto!</strong> Has aplicado correctamente la regla de la cadena.</div>';
+                resultado.style.display = 'block';
+            } else {
+                resultado.innerHTML = '<div style="background-color: #f8d7da; color: #721c24; padding: 15px; border-radius: 8px; border: 1px solid #f5c6cb;"><strong>Incorrecto.</strong> Revisa los pasos de la solución.</div>';
+                resultado.style.display = 'block';
+            }
+            
+            // Mostrar pasos de solución
+            pasos.style.display = 'block';
+            
+            // Desplazar hacia el resultado
+            resultado.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function mostrarSolucion() {
+            const pasos = document.getElementById('pasos-solucion');
+            const resultado = document.getElementById('resultado-ejercicio');
+            
+            if (pasos.style.display === 'none') {
+                pasos.style.display = 'block';
+                resultado.innerHTML = '<div style="background-color: #fff3cd; color: #856404; padding: 15px; border-radius: 8px; border: 1px solid #ffeaa7;"><strong>Solución:</strong> La respuesta correcta es la opción 1: y\' = 4(2x³ - 5x + 1)³ · (6x² - 5)</div>';
+                resultado.style.display = 'block';
+                pasos.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // Manejo del formulario de contacto
+        function enviarFormulario(event) {
+            event.preventDefault();
+            const nombre = document.getElementById('nombre').value;
+            
+            alert(`¡Gracias ${nombre}! Tu mensaje ha sido enviado. Te contactaré pronto para coordinar una clase.`);
+            event.target.reset();
+        }
+
+        // Animación de entrada para las cards
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeInUp 0.6s ease forwards';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.ejemplo-card').forEach(card => {
+            observer.observe(card);
+        });
+    </script>
+
+  <script defer src="/assets/site-shell.js"></script>
+</body>
+</html>

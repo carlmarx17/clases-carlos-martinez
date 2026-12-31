@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Macondo: Genética y Herencia | Tutorías Carlos Sibaja</title>
+    
+    <!-- Tipografías de Google -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Space+Grotesk:wght@300;500;700&display=swap" rel="stylesheet">
+    
+    <!-- MathJax para Ecuaciones Genéticas -->
+    
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    
+    <!-- Font Awesome para iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #f1c40f; /* Amarillo Mariposa */
+            --primary-glow: rgba(241, 196, 15, 0.4);
+            --secondary: #e67e22; /* Tierra Macondo */
+            --accent: #2ecc71; /* Selva */
+            --danger: #e74c3c; /* Error genético */
+            --bg-dark: #0f0f0f;
+            --card-bg: rgba(20, 20, 20, 0.7);
+            --card-border: rgba(241, 196, 15, 0.15);
+            --text-main: #f0f0f5;
+            --text-dim: #aaaaaa;
+            --radius: 20px;
+            --shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* --- Fondo Animado Mejorado --- */
+        #butterflyfield {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            background: radial-gradient(ellipse at center, #1a2a3a 0%, #0a0a0a 100%);
+        }
+
+        .contenedor { max-width: 1100px; margin: 0 auto; padding: 20px; }
+
+        /* --- Hero Mejorado --- */
+        .hero {
+            height: 70vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, rgba(241, 196, 15, 0.1) 0%, transparent 70%);
+            z-index: -1;
+        }
+
+        .hero h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(2.5rem, 9vw, 5rem);
+            font-weight: 800;
+            background: linear-gradient(to bottom, #fff 20%, var(--primary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 15px;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+
+        .hero-subtitle {
+            max-width: 600px;
+            font-size: 1.1rem;
+            color: var(--text-dim);
+            font-weight: 300;
+            line-height: 1.6;
+        }
+
+        /* --- Tarjetas Mejoradas --- */
+        .tarjeta {
+            background: linear-gradient(145deg, rgba(30, 30, 30, 0.8), rgba(20, 20, 20, 0.9));
+            backdrop-filter: blur(15px);
+            border: 1px solid var(--card-border);
+            padding: 50px;
+            border-radius: var(--radius);
+            margin-bottom: 80px;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .tarjeta:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        .tarjeta::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+        }
+
+        h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.5rem;
+            color: white;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        h2 span {
+            color: var(--primary);
+            background: rgba(241, 196, 15, 0.1);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+        }
+
+        /* --- Video Mejorado --- */
+        .video-box {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%;
+            height: 0;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 2px solid var(--primary);
+            margin: 40px 0;
+            box-shadow: 0 0 40px var(--primary-glow);
+            transition: all 0.3s ease;
+        }
+
+        .video-box:hover {
+            box-shadow: 0 0 60px var(--primary-glow);
+            transform: scale(1.01);
+        }
+
+        .video-box iframe {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            border: none;
+        }
+
+        .video-caption {
+            text-align: center;
+            margin-top: 15px;
+            color: var(--text-dim);
+            font-size: 0.9rem;
+            font-style: italic;
+        }
+
+        /* --- Bloques Informativos Mejorados --- */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .info-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 30px;
+            border-radius: 16px;
+            border-left: 5px solid var(--primary);
+            transition: transform 0.3s ease, background 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .info-card i {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .info-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: white;
+        }
+
+        /* --- Cuadro Matemático Mejorado --- */
+        .math-card {
+            background: linear-gradient(135deg, rgba(241, 196, 15, 0.1), rgba(230, 126, 34, 0.1));
+            color: white;
+            padding: 40px;
+            border-radius: 16px;
+            margin: 40px 0;
+            text-align: center;
+            font-size: 1.5rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(241, 196, 15, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .math-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(241, 196, 15, 0.05) 0%, transparent 70%);
+            z-index: 0;
+        }
+
+        .math-card > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* --- Diagrama de Punnett --- */
+        .punnett-container {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 16px;
+            padding: 30px;
+            margin: 40px 0;
+            border: 1px solid var(--card-border);
+        }
+
+        .punnett-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: repeat(3, 1fr);
+            gap: 10px;
+            max-width: 400px;
+            margin: 20px auto;
+        }
+
+        .punnett-cell {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--card-border);
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .punnett-cell.header {
+            background: rgba(241, 196, 15, 0.2);
+            color: var(--primary);
+        }
+
+        .punnett-cell.aa {
+            background: rgba(231, 76, 60, 0.2);
+            color: #e74c3c;
+        }
+
+        .punnett-cell:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        /* --- Quiz Mejorado --- */
+        .quiz-container {
+            background: rgba(241, 196, 15, 0.05);
+            border: 1px solid var(--primary);
+            padding: 40px;
+            border-radius: 20px;
+            margin-top: 50px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .quiz-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+        }
+
+        .quiz-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .quiz-header i {
+            font-size: 2rem;
+            color: var(--primary);
+        }
+
+        .opcion {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            border-radius: 12px;
+            margin: 15px 0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            gap: 15px;
+            border: 1px solid transparent;
+            align-items: flex-start;
+        }
+
+        .opcion:hover { 
+            background: rgba(241, 196, 15, 0.15); 
+            transform: translateX(10px); 
+            border-color: rgba(241, 196, 15, 0.3);
+        }
+
+        .opcion.correcta { 
+            background: rgba(46, 204, 113, 0.2) !important; 
+            border-color: #2ecc71;
+            color: #2ecc71;
+        }
+
+        .opcion.incorrecta { 
+            background: rgba(231, 76, 60, 0.2) !important; 
+            border-color: #e74c3c;
+            color: #e74c3c;
+        }
+
+        .opcion-number {
+            background: rgba(255, 255, 255, 0.1);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            flex-shrink: 0;
+            color: var(--primary);
+        }
+
+        .opcion.correcta .opcion-number,
+        .opcion.incorrecta .opcion-number {
+            color: white;
+        }
+
+        /* --- Progress Bar --- */
+        .progress-container {
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 3px;
+            margin: 30px 0;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            width: 0%;
+            transition: width 0.5s ease;
+            border-radius: 3px;
+        }
+
+        /* --- Footer Mejorado --- */
+        .footer {
+            padding: 80px 40px;
+            text-align: center;
+            border-top: 1px solid var(--card-border);
+            background: linear-gradient(to top, rgba(241, 196, 15, 0.05), transparent);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--primary), transparent);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .contact-card {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 16px;
+            border: 1px solid var(--card-border);
+            transition: all 0.3s ease;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .contact-card i {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .contact-card a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 700;
+            display: block;
+            margin-top: 10px;
+            font-size: 1.1rem;
+        }
+
+        /* --- Animaciones --- */
+        .reveal { 
+            opacity: 0; 
+            transform: translateY(40px); 
+            transition: opacity 0.8s ease, transform 0.8s ease; 
+        }
+        
+        .reveal.active { 
+            opacity: 1; 
+            transform: translateY(0); 
+        }
+
+        /* --- Responsive --- */
+        @media (max-width: 768px) {
+            .contenedor { padding: 15px; }
+            .tarjeta { padding: 30px; margin-bottom: 50px; }
+            h2 { font-size: 2rem; }
+            .hero { height: 60vh; }
+            .info-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/assets/site-shell.css">
+  <meta name="site-route" content="/mundos-literarios-excusive/macondo/peligros-de-la-endogamia">
+  <meta name="site-category" content="Mundos Literarios">
+  <meta name="site-label" content="Peligros de la Endogamia">
+</head>
+<body>
+
+<canvas id="butterflyfield"></canvas>
+
+<div class="contenedor">
+    <header class="hero reveal">
+        <p><i class="fas fa-dna"></i> Literatura y Genética</p>
+        <h1>El Código Genético de Macondo</h1>
+        <p class="hero-subtitle">Descifrando los patrones de herencia en la familia Buendía a través de la genética mendeliana y la probabilidad</p>
+    </header>
+
+    <!-- Sección 1: La Profecía de la Cola de Cerdo -->
+    <section class="tarjeta reveal">
+        <h2><span>01</span> El Miedo Ancestral</h2>
+        <p>En <em>Cien años de soledad</em>, Úrsula Iguarán vive aterrorizada de que sus hijos nazcan con una <strong>cola de cerdo</strong>. Este miedo no es superstición, sino intuición genética: el matrimonio entre primos hermanos aumenta exponencialmente la probabilidad de que se expresen alelos recesivos deletéreos.</p>
+        
+        <div class="video-box">
+            <iframe src="https://www.youtube.com/embed/u_qsXIfPUuI" allowfullscreen></iframe>
+        </div>
+        <div class="video-caption">Video educativo sobre genética y endogamia</div>
+
+        <div class="info-grid">
+            <div class="info-card">
+                <i class="fas fa-family"></i>
+                <h3>Endogamia</h3>
+                <p>Reproducción entre individuos estrechamente relacionados. En poblaciones pequeñas como Macondo, lleva a la acumulación de alelos recesivos perjudiciales en homocigosis.</p>
+            </div>
+            <div class="info-card">
+                <i class="fas fa-dna"></i>
+                <h3>Homocigosis</h3>
+                <p>Condición en la que un individuo tiene dos alelos idénticos para un gen. La endogamia aumenta drásticamente la frecuencia de homocigosis para genes recesivos.</p>
+            </div>
+            <div class="info-card">
+                <i class="fas fa-chart-line"></i>
+                <h3>Probabilidad Aumentada</h3>
+                <p>Mientras en una población grande la probabilidad de portar el mismo alelo recesivo es baja, en familias consanguíneas esta probabilidad puede superar el 50%.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección 2: El Cálculo de la Herencia -->
+    <section class="tarjeta reveal">
+        <h2><span>02</span> Matemáticas de la Herencia</h2>
+        <p>Supongamos que el gen de la "cola de cerdo" es recesivo ($a$) y el alelo normal es dominante ($A$). Los portadores ($Aa$) no muestran el fenotipo, pero pueden transmitirlo a su descendencia.</p>
+        
+        <div class="math-card">
+            \[ P(\text{hijo con cola}) = P(\text{padre } Aa) \times P(\text{madre } Aa) \times \frac{1}{4} \]
+            <p style="margin-top: 20px; font-size: 1.1rem;">Para primos hermanos que comparten abuelos, la probabilidad de ambos ser portadores aumenta drásticamente.</p>
+        </div>
+        
+        <div class="punnett-container">
+            <h3 style="text-align: center; margin-bottom: 20px;">Cuadro de Punnett: Cruce entre portadores (Aa × Aa)</h3>
+            <div class="punnett-grid">
+                <div class="punnett-cell header"></div>
+                <div class="punnett-cell header">A (50%)</div>
+                <div class="punnett-cell header">a (50%)</div>
+                <div class="punnett-cell header">A (50%)</div>
+                <div class="punnett-cell">AA (25%)</div>
+                <div class="punnett-cell">Aa (25%)</div>
+                <div class="punnett-cell header">a (50%)</div>
+                <div class="punnett-cell">Aa (25%)</div>
+                <div class="punnett-cell aa">aa (25%)</div>
+            </div>
+            <p style="text-align: center; margin-top: 20px; color: var(--text-dim)">Solo el genotipo <strong>aa</strong> (25%) expresa la cola de cerdo</p>
+        </div>
+
+        <div class="info-card" style="border-left-color: var(--secondary); margin-top: 30px;">
+            <i class="fas fa-calculator"></i>
+            <h3>Coeficiente de Consanguinidad (F)</h3>
+            <p>Mide la probabilidad de que dos alelos en un locus sean idénticos por descendencia. Para hijos de primos hermanos, $F = 1/16 ≈ 6.25\%$, significativamente mayor que en parejas no relacionadas.</p>
+        </div>
+    </section>
+
+    <!-- Sección 3: Análisis ICFES -->
+    <section class="tarjeta reveal">
+        <div class="quiz-header">
+            <i class="fas fa-graduation-cap"></i>
+            <h2 style="margin-bottom: 0;">Entrenamiento ICFES: Genética</h2>
+        </div>
+        
+        <div class="progress-container">
+            <div class="progress-bar" id="quiz-progress"></div>
+        </div>
+        
+        <div class="quiz-container">
+            <p><strong>PREGUNTA 1:</strong> En la familia Buendía, se observa que la "cola de cerdo" solo aparece cuando ambos padres pertenecen a la misma línea familiar. Si este rasgo es recesivo, ¿por qué no aparece en todas las generaciones?</p>
+            
+            <div class="opcion" onclick="responder(this, 1, false, 'Si fuera dominante, aparecería en cada generación si un padre lo tiene.')">
+                <div class="opcion-number">A</div>
+                <div>Porque es un rasgo dominante que requiere que ambos padres lo tengan.</div>
+            </div>
+            <div class="opcion" onclick="responder(this, 1, true, '¡Correcto! Los heterocigotos (Aa) portan el gen recesivo pero no expresan el fenotipo, solo lo transmiten.')">
+                <div class="opcion-number">B</div>
+                <div>Porque los padres pueden ser portadores heterocigotos y no expresar el fenotipo.</div>
+            </div>
+            <div class="opcion" onclick="responder(this, 1, false, 'La selección natural actúa sobre el fenotipo, pero no explica por qué se oculta el gen.')">
+                <div class="opcion-number">C</div>
+                <div>Debido a que el ambiente de Macondo inhibe la expresión de genes extraños.</div>
+            </div>
+            <div class="opcion" onclick="responder(this, 1, false, 'Si fuera ligado al sexo, veríamos un patrón de herencia diferente entre hombres y mujeres.')">
+                <div class="opcion-number">D</div>
+                <div>Porque es un gen ligado al cromosoma Y y solo lo heredan los varones.</div>
+            </div>
+            <div id="feedback1" style="margin-top:25px; font-weight:600; min-height: 30px;"></div>
+        </div>
+
+        <div class="quiz-container">
+            <p><strong>PREGUNTA 2:</strong> La endogamia prolongada en una población pequeña como la de Macondo produce un fenómeno conocido como "Deriva Genética". Una consecuencia negativa de esto es:</p>
+            
+            <div class="opcion" onclick="responder(this, 2, false, 'Al contrario, la deriva y la endogamia reducen la variabilidad genética.')">
+                <div class="opcion-number">A</div>
+                <div>El aumento de la variabilidad genética para adaptarse a nuevas enfermedades.</div>
+            </div>
+            <div class="opcion" onclick="responder(this, 2, true, '¡Exacto! La deriva genética en poblaciones pequeñas lleva a la pérdida de alelos y fijación de mutaciones deletéreas.')">
+                <div class="opcion-number">B</div>
+                <div>La pérdida de alelos útiles y la fijación de mutaciones deletéreas.</div>
+            </div>
+            <div class="opcion" onclick="responder(this, 2, false, 'La especiación requiere mucho más tiempo y aislamiento reproductivo total.')">
+                <div class="opcion-number">C</div>
+                <div>La creación instantánea de una nueva especie de seres humanos con cola.</div>
+            </div>
+            <div id="feedback2" style="margin-top:25px; font-weight:600; min-height: 30px;"></div>
+        </div>
+        
+        <div class="quiz-container">
+            <p><strong>PREGUNTA 3:</strong> Si José Arcadio Buendía y Úrsula Iguarán fueran ambos portadores heterocigotos (Aa) del gen de la cola de cerdo, ¿cuál es la probabilidad de que su primer hijo nazca con el fenotipo afectado?</p>
+            
+            <div class="opcion" onclick="responder(this, 3, false, 'Para un cruce Aa × Aa, la probabilidad de aa es 1/4 (25%), no 50%.')">
+                <div class="opcion-number">A</div>
+                <div>50%</div>
+            </div>
+            <div class="opcion" onclick="responder(this, 3, true, '¡Correcto! En un cruce entre heterocigotos, la probabilidad de homocigoto recesivo (aa) es 1/4 = 25%.')">
+                <div class="opcion-number">B</div>
+                <div>25%</div>
+            </div>
+            <div class="opcion" onclick="responder(this, 3, false, '100% solo si ambos padres fueran homocigotos recesivos (aa).')">
+                <div class="opcion-number">C</div>
+                <div>100%</div>
+            </div>
+            <div class="opcion" onclick="responder(this, 3, false, '0% solo si al menos uno de los padres fuera homocigoto dominante (AA).')">
+                <div class="opcion-number">D</div>
+                <div>0%</div>
+            </div>
+            <div id="feedback3" style="margin-top:25px; font-weight:600; min-height: 30px;"></div>
+        </div>
+        
+        <div style="text-align: center; margin-top: 40px;">
+            <button id="reset-quiz" style="background: var(--primary); color: #000; border: none; padding: 15px 30px; border-radius: 50px; font-weight: 700; cursor: pointer; font-size: 1rem;">
+                <i class="fas fa-redo"></i> Reiniciar Quiz
+            </button>
+        </div>
+    </section>
+
+    <!-- Footer Contacto -->
+    <footer class="footer reveal">
+        <h2>¿Listo para descifrar el código genético de Macondo?</h2>
+        <p style="color: var(--text-dim); max-width: 700px; margin: 0 auto 40px;">Domina la genética, biología y probabilidad con tutorías personalizadas que transforman conceptos complejos en conocimiento accesible.</p>
+        
+        <div class="contact-grid">
+            <div class="contact-card">
+                <i class="fab fa-whatsapp"></i>
+                <h3>Tutoría Personalizada</h3>
+                <p>Clases individuales y grupales</p>
+                <a href="https://wa.me/573103106954">📱 WhatsApp: Carlos Sibaja</a>
+            </div>
+            <div class="contact-card">
+                <i class="fas fa-envelope"></i>
+                <h3>Material de Estudio</h3>
+                <p>Guías, resúmenes y ejercicios</p>
+                <a href="mailto:carlossibaja644@gmail.com">📧 Email Tutorías</a>
+            </div>
+            <div class="contact-card">
+                <i class="fas fa-book"></i>
+                <h3>Recursos Adicionales</h3>
+                <p>Bibliografía especializada</p>
+                <a href="#" onclick="alert('Solicita la bibliografía por WhatsApp o email')">📚 Bibliografía Recomendada</a>
+            </div>
+        </div>
+        
+        <p style="margin-top: 60px; opacity: 0.7; font-size: 0.9rem; font-style: italic;">
+            "Porque las estirpes condenadas a cien años de soledad no tenían una segunda oportunidad sobre la tierra...<br>
+            <strong style="color: var(--primary);">¡a menos que comprendan las leyes de la herencia genética!</strong>"
+        </p>
+    </footer>
+</div>
+
+<script>
+    // --- Canvas de Mariposas Amarillas Mejorado ---
+    const canvas = document.getElementById('butterflyfield');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    const butterflyCount = 60;
+
+    function init() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        
+        particles = [];
+        for(let i = 0; i < butterflyCount; i++) {
+            particles.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                size: Math.random() * 4 + 1,
+                speedX: (Math.random() - 0.5) * 1.2,
+                speedY: (Math.random() - 0.5) * 1.2,
+                angle: Math.random() * Math.PI * 2,
+                angleSpeed: (Math.random() - 0.5) * 0.05,
+                wings: Math.random() > 0.5,
+                color: `rgba(241, 196, 15, ${Math.random() * 0.5 + 0.3})`
+            });
+        }
+    }
+
+    function drawButterfly(x, y, size, angle, color, wingsUp) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(angle);
+        
+        // Cuerpo
+        ctx.fillStyle = color;
+        ctx.fillRect(-size/4, -size*1.5, size/2, size*3);
+        
+        // Alas
+        ctx.fillStyle = color;
+        // Ala superior izquierda
+        ctx.beginPath();
+        ctx.ellipse(-size*0.8, -size*0.5, size*1.2, size*0.8, 0, 0, Math.PI * 2);
+        ctx.fill();
+        
+        // Ala superior derecha
+        ctx.beginPath();
+        ctx.ellipse(size*0.8, -size*0.5, size*1.2, size*0.8, 0, 0, Math.PI * 2);
+        ctx.fill();
+        
+        // Ala inferior izquierda
+        ctx.beginPath();
+        if(wingsUp) {
+            ctx.ellipse(-size*0.6, size*0.3, size*1.0, size*0.6, 0.3, 0, Math.PI * 2);
+        } else {
+            ctx.ellipse(-size*0.6, size*0.8, size*1.0, size*0.6, -0.3, 0, Math.PI * 2);
+        }
+        ctx.fill();
+        
+        // Ala inferior derecha
+        ctx.beginPath();
+        if(wingsUp) {
+            ctx.ellipse(size*0.6, size*0.3, size*1.0, size*0.6, -0.3, 0, Math.PI * 2);
+        } else {
+            ctx.ellipse(size*0.6, size*0.8, size*1.0, size*0.6, 0.3, 0, Math.PI * 2);
+        }
+        ctx.fill();
+        
+        ctx.restore();
+    }
+
+    function draw() {
+        // Fondo semi-transparente para efecto de rastro
+        ctx.fillStyle = 'rgba(10, 10, 10, 0.05)';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        
+        particles.forEach(p => {
+            drawButterfly(p.x, p.y, p.size, p.angle, p.color, p.wings);
+            
+            p.x += p.speedX + Math.sin(p.angle) * 0.3;
+            p.y += p.speedY + Math.cos(p.angle) * 0.3;
+            p.angle += p.angleSpeed;
+            p.wings = Math.sin(Date.now() / 500 + p.x) > 0;
+            
+            // Reaparecer en los bordes
+            if(p.x < -50) p.x = canvas.width + 50;
+            if(p.x > canvas.width + 50) p.x = -50;
+            if(p.y < -50) p.y = canvas.height + 50;
+            if(p.y > canvas.height + 50) p.y = -50;
+        });
+        
+        requestAnimationFrame(draw);
+    }
+
+    init();
+    draw();
+    window.onresize = init;
+
+    // --- Sistema de Quiz Mejorado ---
+    let quizScore = 0;
+    const totalQuestions = 3;
+    
+    function responder(el, questionNum, correcta, msg) {
+        const parent = el.parentElement;
+        const opciones = parent.querySelectorAll('.opcion');
+        const feedback = parent.querySelector(`#feedback${questionNum}`);
+        
+        // Si ya se respondió, no hacer nada
+        if(el.classList.contains('correcta') || el.classList.contains('incorrecta')) {
+            return;
+        }
+        
+        opciones.forEach(o => {
+            o.style.pointerEvents = 'none';
+            o.classList.remove('correcta', 'incorrecta');
+        });
+
+        if(correcta) {
+            el.classList.add('correcta');
+            feedback.innerHTML = `<span style="color: #2ecc71;"><i class="fas fa-check-circle"></i> ¡EXCELENTE!</span> ${msg}`;
+            quizScore++;
+        } else {
+            el.classList.add('incorrecta');
+            feedback.innerHTML = `<span style="color: #e74c3c;"><i class="fas fa-times-circle"></i> SIGUE INTENTANDO</span> ${msg}`;
+        }
+        
+        // Actualizar barra de progreso
+        updateProgressBar();
+    }
+    
+    function updateProgressBar() {
+        const progress = (quizScore / totalQuestions) * 100;
+        document.getElementById('quiz-progress').style.width = `${progress}%`;
+    }
+    
+    // Reiniciar quiz
+    document.getElementById('reset-quiz').addEventListener('click', function() {
+        quizScore = 0;
+        updateProgressBar();
+        
+        // Resetear todas las preguntas
+        document.querySelectorAll('.opcion').forEach(o => {
+            o.style.pointerEvents = 'auto';
+            o.classList.remove('correcta', 'incorrecta');
+        });
+        
+        document.querySelectorAll('[id^="feedback"]').forEach(fb => {
+            fb.innerHTML = '';
+        });
+    });
+
+    // --- Animación Scroll ---
+    function reveal() {
+        document.querySelectorAll('.reveal').forEach(r => {
+            if(r.getBoundingClientRect().top < window.innerHeight - 100) {
+                r.classList.add('active');
+            }
+        });
+    }
+    
+    window.addEventListener('scroll', reveal);
+    window.onload = function() {
+        reveal();
+        // Inicializar MathJax
+        if (window.MathJax) {
+            window.MathJax.typesetPromise();
+        }
+    };
+</script>
+
+
+  <script defer src="/assets/site-shell.js"></script>
+</body>
+</html>

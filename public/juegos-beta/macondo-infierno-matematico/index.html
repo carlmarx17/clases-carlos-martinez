@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>100 Años de Soledad: Infierno Matemático</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            color: #fff;
+            font-family: 'Courier New', monospace;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        h1 {
+            color: #e94560;
+            text-shadow: 0 0 10px rgba(233, 69, 96, 0.7);
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #00b7c2;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        #gameContainer {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        #gameCanvas {
+            border: 4px solid #0f3460;
+            border-radius: 8px;
+            background-color: #000;
+            box-shadow: 0 0 20px rgba(15, 52, 96, 0.8);
+        }
+
+        #ui {
+            width: 800px;
+            margin-top: 20px;
+            background: rgba(15, 52, 96, 0.8);
+            border-radius: 8px;
+            padding: 15px;
+            box-sizing: border-box;
+            display: none;
+        }
+
+        #ui.visible {
+            display: block;
+        }
+
+        #dialogBox {
+            background: rgba(0, 0, 0, 0.9);
+            border: 2px solid #e94560;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+            color: #fff;
+            font-size: 18px;
+            min-height: 80px;
+        }
+
+        #mathProblem {
+            background: rgba(0, 0, 0, 0.9);
+            border: 2px solid #00b7c2;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+            color: #fff;
+            font-size: 18px;
+        }
+
+        #mathProblem input {
+            background: transparent;
+            border: 1px solid #00b7c2;
+            color: #fff;
+            padding: 8px;
+            font-size: 16px;
+            width: 200px;
+            margin-right: 10px;
+        }
+
+        #mathProblem button {
+            background: #00b7c2;
+            border: none;
+            color: #000;
+            padding: 8px 16px;
+            font-size: 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        #mathProblem button:hover {
+            background: #0097a7;
+        }
+
+        #inventory {
+            background: rgba(0, 0, 0, 0.9);
+            border: 2px solid #f9ca24;
+            border-radius: 8px;
+            padding: 15px;
+            color: #fff;
+            font-size: 16px;
+        }
+
+        #inventory h3 {
+            color: #f9ca24;
+            margin-top: 0;
+        }
+
+        .controls {
+            width: 800px;
+            background: rgba(15, 52, 96, 0.8);
+            border-radius: 8px;
+            padding: 15px;
+            box-sizing: border-box;
+            margin-top: 20px;
+        }
+
+        .controls h3 {
+            color: #e94560;
+            margin-top: 0;
+        }
+
+        .key {
+            display: inline-block;
+            background: #0f3460;
+            border: 2px solid #00b7c2;
+            border-radius: 4px;
+            padding: 4px 8px;
+            margin: 0 5px;
+            font-weight: bold;
+        }
+
+        .circle-info {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 10px;
+            border-radius: 8px;
+            border: 2px solid #e94560;
+            color: #fff;
+            font-size: 14px;
+        }
+    </style>
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/assets/site-shell.css">
+  <meta name="site-route" content="/juegos-beta/macondo-infierno-matematico">
+  <meta name="site-category" content="Juegos Beta">
+  <meta name="site-label" content="100 Años de Soledad: Infierno Matemático">
+</head>
+<body>
+    <h1>100 Años de Soledad: Infierno Matemático</h1>
+    <p class="subtitle">Explora los círculos del infierno, resuelve integrales y desentraña los misterios de Macondo</p>
+
+    <div id="gameContainer">
+        <div class="circle-info">
+            Círculo: <span id="circleName">Límbo</span><br>
+            Alma: <span id="soulName">Melquíades</span>
+        </div>
+        <canvas id="gameCanvas" width="800" height="600"></canvas>
+    </div>
+
+    <div id="ui">
+        <div id="dialogBox">
+            <p id="dialogText">Bienvenido al Infierno de Macondo. Presiona 'E' para interactuar.</p>
+        </div>
+        <div id="mathProblem" style="display: none;">
+            <h3>Desafío Matemático</h3>
+            <p id="problemText">Resuelve la integral: ∫(2x) dx</p>
+            <input type="text" id="answerInput" placeholder="Tu respuesta...">
+            <button id="submitAnswer">Enviar</button>
+            <p id="resultFeedback"></p>
+        </div>
+        <div id="inventory" style="display: none;">
+            <h3>Inventario</h3>
+            <ul id="inventoryList">
+                <!-- Los ítems se añadirán aquí con JavaScript -->
+            </ul>
+        </div>
+    </div>
+
+    <div class="controls">
+        <h3>Controles</h3>
+        <p><span class="key">←</span> <span class="key">↑</span> <span class="key">↓</span> <span class="key">→</span> : Moverse</p>
+        <p><span class="key">E</span> : Interactuar / Hablar</p>
+        <p><span class="key">I</span> : Mostrar/ocultar inventario</p>
+        <p><span class="key">ESPACIO</span> : Saltar diálogo</p>
+    </div>
+
+    <script>
+        // Configuración del juego
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+        const dialogBox = document.getElementById('dialogBox');
+        const dialogText = document.getElementById('dialogText');
+        const mathProblem = document.getElementById('mathProblem');
+        const problemText = document.getElementById('problemText');
+        const answerInput = document.getElementById('answerInput');
+        const submitAnswer = document.getElementById('submitAnswer');
+        const resultFeedback = document.getElementById('resultFeedback');
+        const inventoryUI = document.getElementById('inventory');
+        const inventoryList = document.getElementById('inventoryList');
+        const circleName = document.getElementById('circleName');
+        const soulName = document.getElementById('soulName');
+
+        // Variables del juego
+        let player = {
+            x: 400,
+            y: 300,
+            width: 32,
+            height: 32,
+            speed: 5,
+            direction: 'down'
+        };
+
+        let keys = {};
+        let currentCircle = 1;
+        let dialogActive = false;
+        let mathChallengeActive = false;
+        let currentChallenge = null;
+        let inventory = [];
+        let inventoryVisible = false;
+
+        // Círculos del infierno (cada uno con un personaje de Cien Años de Soledad)
+        const circles = [
+            { name: "Límbo", soul: "Melquíades", color: "#3498db", challenge: "algebra" },
+            { name: "Lujuria", soul: "Rebeca", color: "#e74c3c", challenge: "limits" },
+            { name: "Gula", soul: "Fernanda del Carpio", color: "#2ecc71", challenge: "derivatives" },
+            { name: "Avaricia", soul: "José Arcadio Buendía", color: "#f1c40f", challenge: "integrals" },
+            { name: "Ira", soul: "Amaranta", color: "#e67e22", challenge: "differential" },
+            { name: "Herejía", soul: "Colonel Aureliano Buendía", color: "#9b59b6", challenge: "series" },
+            { name: "Violencia", soul: "José Arcadio", color: "#1abc9c", challenge: "multivariable" },
+            { name: "Fraude", soul: "Pilar Ternera", color: "#34495e", challenge: "complex" },
+            { name: "Traición", soul: "Aureliano Babilonia", color: "#2c3e50", challenge: "advanced" }
+        ];
+
+        // Problemas matemáticos por tipo
+        const problems = {
+            algebra: [
+                { question: "Resuelve para x: 3x + 5 = 20", answer: "5" },
+                { question: "Factoriza: x^2 - 9", answer: "(x+3)(x-3)" },
+                { question: "Simplifica: (2x^2 * 3x^3) / 6x^4", answer: "x" }
+            ],
+            limits: [
+                { question: "Límite cuando x tiende a 2 de (x^2 - 4)/(x - 2)", answer: "4" },
+                { question: "Límite cuando x tiende a infinito de 1/x", answer: "0" },
+                { question: "Límite cuando x tiende a 0 de sin(x)/x", answer: "1" }
+            ],
+            derivatives: [
+                { question: "Deriva: f(x) = 3x^2 + 2x - 5", answer: "6x+2" },
+                { question: "Deriva: f(x) = sin(x)", answer: "cos(x)" },
+                { question: "Deriva: f(x) = e^x", answer: "e^x" }
+            ],
+            integrals: [
+                { question: "∫(2x) dx", answer: "x^2 + C" },
+                { question: "∫(cos(x)) dx", answer: "sin(x) + C" },
+                { question: "∫(1/x) dx", answer: "ln|x| + C" }
+            ],
+            differential: [
+                { question: "Resuelve: dy/dx = 2x", answer: "y = x^2 + C" },
+                { question: "Resuelve: dy/dx = y", answer: "y = Ce^x" },
+                { question: "Resuelve: dy/dx = x/y", answer: "y^2 = x^2 + C" }
+            ],
+            series: [
+                { question: "Suma de la serie geométrica: 1 + 1/2 + 1/4 + ...", answer: "2" },
+                { question: "¿Converge la serie armónica?", answer: "no" },
+                { question: "Radio de convergencia de ∑(x^n/n)", answer: "1" }
+            ],
+            multivariable: [
+                { question: "Gradiente de f(x,y) = x^2 + y^2", answer: "(2x, 2y)" },
+                { question: "∂/∂x de sin(xy)", answer: "y*cos(xy)" },
+                { question: "Integral doble ∫∫ dx dy sobre [0,1]x[0,1]", answer: "1" }
+            ],
+            complex: [
+                { question: "i^2 = ?", answer: "-1" },
+                { question: "Módulo de 3 + 4i", answer: "5" },
+                { question: "Resuelve: z^2 + 1 = 0", answer: "±i" }
+            ],
+            advanced: [
+                { question: "¿Qué es la transformada de Fourier?", answer: "descomposición en frecuencias" },
+                { question: "¿Qué es un espacio de Hilbert?", answer: "espacio vectorial completo" },
+                { question: "¿Qué dice el teorema de incompletitud de Gödel?", answer: "sistemas inconsistentes o incompletos" }
+            ]
+        };
+
+        // NPCs en el juego
+        let npcs = [
+            { x: 500, y: 200, name: "Melquíades", circle: 1, dialog: "Soy Melquíades, atrapado en el Límbo. Para avanzar, demuestra que comprendes el álgebra." },
+            { x: 300, y: 400, name: "Rebeca", circle: 2, dialog: "La lujuria me consume. Resuelve este límite para purgar mi alma." },
+            { x: 600, y: 500, name: "José Arcadio Buendía", circle: 4, dialog: "Mi avaricia por el conocimiento me trajo aquí. Resuelve esta integral para continuar." }
+        ];
+
+        // Portal al siguiente círculo
+        let portal = { x: 700, y: 100, width: 50, height: 50, active: false };
+
+        // Función para generar un problema aleatorio según el círculo
+        function generateProblem(circleIndex) {
+            const circle = circles[circleIndex - 1];
+            const problemType = circle.challenge;
+            const problemList = problems[problemType];
+            return problemList[Math.floor(Math.random() * problemList.length)];
+        }
+
+        // Dibujar al jugador
+        function drawPlayer() {
+            ctx.fillStyle = '#e94560';
+            ctx.fillRect(player.x, player.y, player.width, player.height);
+            
+            // Dibujar ojos según dirección
+            ctx.fillStyle = 'white';
+            if (player.direction === 'right') {
+                ctx.fillRect(player.x + 20, player.y + 8, 6, 6);
+            } else if (player.direction === 'left') {
+                ctx.fillRect(player.x + 6, player.y + 8, 6, 6);
+            } else if (player.direction === 'up') {
+                ctx.fillRect(player.x + 8, player.y + 6, 6, 6);
+            } else { // down
+                ctx.fillRect(player.x + 8, player.y + 20, 6, 6);
+            }
+        }
+
+        // Dibujar NPCs
+        function drawNpcs() {
+            npcs.forEach(npc => {
+                if (npc.circle === currentCircle) {
+                    ctx.fillStyle = '#00b7c2';
+                    ctx.fillRect(npc.x, npc.y, 32, 32);
+                    
+                    // Dibujar nombre
+                    ctx.fillStyle = 'white';
+                    ctx.font = '12px Arial';
+                    ctx.fillText(npc.name, npc.x, npc.y - 5);
+                }
+            });
+        }
+
+        // Dibujar portal
+        function drawPortal() {
+            if (portal.active) {
+                ctx.fillStyle = '#f9ca24';
+                ctx.fillRect(portal.x, portal.y, portal.width, portal.height);
+                ctx.fillStyle = 'black';
+                ctx.font = '14px Arial';
+                ctx.fillText('PORTAL', portal.x + 5, portal.y + 30);
+            }
+        }
+
+        // Dibujar el círculo actual
+        function drawCircle() {
+            const circle = circles[currentCircle - 1];
+            ctx.fillStyle = circle.color + '20'; // Color con transparencia
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            // Dibujar límites del círculo
+            ctx.strokeStyle = circle.color;
+            ctx.lineWidth = 10;
+            ctx.strokeRect(5, 5, canvas.width - 10, canvas.height - 10);
+            
+            // Actualizar UI con información del círculo
+            circleName.textContent = circle.name;
+            soulName.textContent = circle.soul;
+        }
+
+        // Detección de colisiones
+        function checkCollision(rect1, rect2) {
+            return rect1.x < rect2.x + rect2.width &&
+                   rect1.x + rect1.width > rect2.x &&
+                   rect1.y < rect2.y + rect2.height &&
+                   rect1.y + rect1.height > rect2.y;
+        }
+
+        // Mostrar diálogo
+        function showDialog(text) {
+            dialogText.textContent = text;
+            dialogBox.style.display = 'block';
+            dialogActive = true;
+            mathProblem.style.display = 'none';
+            inventoryUI.style.display = 'none';
+        }
+
+        // Ocultar diálogo
+        function hideDialog() {
+            dialogBox.style.display = 'none';
+            dialogActive = false;
+        }
+
+        // Mostrar problema matemático
+        function showMathProblem(problem) {
+            currentChallenge = problem;
+            problemText.textContent = problem.question;
+            mathProblem.style.display = 'block';
+            resultFeedback.textContent = '';
+            answerInput.value = '';
+            answerInput.focus();
+            mathChallengeActive = true;
+        }
+
+        // Ocultar problema matemático
+        function hideMathProblem() {
+            mathProblem.style.display = 'none';
+            mathChallengeActive = false;
+        }
+
+        // Actualizar inventario en la UI
+        function updateInventory() {
+            inventoryList.innerHTML = '';
+            inventory.forEach(item => {
+                const li = document.createElement('li');
+                li.textContent = item;
+                inventoryList.appendChild(li);
+            });
+        }
+
+        // Mostrar/ocultar inventario
+        function toggleInventory() {
+            inventoryVisible = !inventoryVisible;
+            if (inventoryVisible) {
+                inventoryUI.style.display = 'block';
+                dialogBox.style.display = 'none';
+                mathProblem.style.display = 'none';
+                updateInventory();
+            } else {
+                inventoryUI.style.display = 'none';
+            }
+        }
+
+        // Mover al jugador
+        function movePlayer() {
+            if (keys['ArrowUp'] || keys['w'] || keys['W']) {
+                player.y -= player.speed;
+                player.direction = 'up';
+            }
+            if (keys['ArrowDown'] || keys['s'] || keys['S']) {
+                player.y += player.speed;
+                player.direction = 'down';
+            }
+            if (keys['ArrowLeft'] || keys['a'] || keys['A']) {
+                player.x -= player.speed;
+                player.direction = 'left';
+            }
+            if (keys['ArrowRight'] || keys['d'] || keys['D']) {
+                player.x += player.speed;
+                player.direction = 'right';
+            }
+            
+            // Limitar al jugador dentro del canvas
+            player.x = Math.max(0, Math.min(canvas.width - player.width, player.x));
+            player.y = Math.max(0, Math.min(canvas.height - player.height, player.y));
+            
+            // Verificar colisiones con NPCs
+            const playerRect = { x: player.x, y: player.y, width: player.width, height: player.height };
+            
+            npcs.forEach(npc => {
+                if (npc.circle === currentCircle) {
+                    const npcRect = { x: npc.x, y: npc.y, width: 32, height: 32 };
+                    if (checkCollision(playerRect, npcRect)) {
+                        if (!dialogActive && !mathChallengeActive) {
+                            showDialog(npc.dialog);
+                        }
+                    }
+                }
+            });
+            
+            // Verificar colisión con el portal
+            if (portal.active && checkCollision(playerRect, portal)) {
+                if (currentCircle < circles.length) {
+                    currentCircle++;
+                    player.x = 100;
+                    player.y = 100;
+                    portal.active = false;
+                    hideDialog();
+                    hideMathProblem();
+                    inventoryUI.style.display = 'none';
+                    showDialog(`Has avanzado al ${currentCircle}º círculo: ${circles[currentCircle-1].name}. Habla con ${circles[currentCircle-1].soul} para continuar.`);
+                    
+                    // Añadir un ítem al inventario
+                    inventory.push(`Alma de ${circles[currentCircle-2].name}`);
+                    updateInventory();
+                } else {
+                    showDialog("¡Felicidades! Has completado todos los círculos del infierno. Las almas de Macondo han encontrado la redención.");
+                }
+            }
+        }
+
+        // Bucle principal del juego
+        function gameLoop() {
+            // Limpiar canvas
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            // Dibujar y actualizar
+            drawCircle();
+            drawNpcs();
+            drawPortal();
+            drawPlayer();
+            
+            if (!dialogActive && !mathChallengeActive) {
+                movePlayer();
+            }
+            
+            requestAnimationFrame(gameLoop);
+        }
+
+        // Event listeners para teclas
+        document.addEventListener('keydown', (e) => {
+            keys[e.key] = true;
+            
+            // Interactuar con E
+            if (e.key === 'e' || e.key === 'E') {
+                if (mathChallengeActive) {
+                    // No hacer nada si hay un problema activo
+                    return;
+                }
+                
+                if (dialogActive) {
+                    // Si hay diálogo activo, presentar un problema matemático
+                    hideDialog();
+                    const problem = generateProblem(currentCircle);
+                    showMathProblem(problem);
+                } else {
+                    // Si no hay diálogo activo, verificar si estamos cerca de un NPC
+                    const playerRect = { x: player.x, y: player.y, width: player.width, height: player.height };
+                    let nearNpc = false;
+                    
+                    npcs.forEach(npc => {
+                        if (npc.circle === currentCircle) {
+                            const npcRect = { x: npc.x, y: npc.y, width: 32, height: 32 };
+                            if (checkCollision(playerRect, npcRect)) {
+                                nearNpc = true;
+                                showDialog(npc.dialog);
+                            }
+                        }
+                    });
+                    
+                    // Si no estamos cerca de un NPC, mostrar el diálogo por defecto
+                    if (!nearNpc) {
+                        showDialog("Estás explorando el infierno de Macondo. Encuentra un alma para interactuar.");
+                    }
+                }
+            }
+            
+            // Mostrar/ocultar inventario con I
+            if (e.key === 'i' || e.key === 'I') {
+                toggleInventory();
+            }
+            
+            // Saltar diálogo con espacio
+            if (e.key === ' ' && dialogActive) {
+                hideDialog();
+            }
+        });
+
+        document.addEventListener('keyup', (e) => {
+            keys[e.key] = false;
+        });
+
+        // Manejar la respuesta del problema matemático
+        submitAnswer.addEventListener('click', () => {
+            const userAnswer = answerInput.value.trim().toLowerCase();
+            const correctAnswer = currentChallenge.answer.toLowerCase();
+            
+            // Comparación flexible de respuestas
+            if (userAnswer === correctAnswer || 
+                userAnswer.replace(/\s+/g, '') === correctAnswer.replace(/\s+/g, '')) {
+                resultFeedback.textContent = "¡Correcto! El alma está impresionada.";
+                resultFeedback.style.color = '#2ecc71';
+                
+                // Activar el portal después de 2 segundos
+                setTimeout(() => {
+                    portal.active = true;
+                    hideMathProblem();
+                    showDialog("¡Bien hecho! El portal al siguiente círculo se ha abierto. Dirígete hacia él.");
+                }, 2000);
+            } else {
+                resultFeedback.textContent = "Incorrecto. Inténtalo de nuevo.";
+                resultFeedback.style.color = '#e74c3c';
+            }
+        });
+
+        // También permitir enviar con Enter
+        answerInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                submitAnswer.click();
+            }
+        });
+
+        // Iniciar el juego
+        showDialog("Bienvenido al Infierno de Macondo. Eres el último Buendía, condenado a recorrer los 9 círculos del infierno. Habla con las almas (presiona E) y resuelve problemas matemáticos para redimir sus pecados. Usa las flechas para moverte.");
+        gameLoop();
+    </script>
+
+  <script defer src="/assets/site-shell.js"></script>
+</body>
+</html>

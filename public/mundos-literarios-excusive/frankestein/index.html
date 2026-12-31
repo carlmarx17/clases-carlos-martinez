@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frankenstein y el Sistema Inmune | Tutorías Carlos Sibaja</title>
+    
+    <!-- Tipografías de Google -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Space+Grotesk:wght@300;500;700&family=Creepster&display=swap" rel="stylesheet">
+    
+    <!-- MathJax para Ecuaciones Inmunológicas -->
+    
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    
+    <style>
+        :root {
+            --primary: #55efc4; /* Verde Eléctrico/Médico */
+            --primary-glow: rgba(85, 239, 196, 0.4);
+            --secondary: #a29bfe; /* Púrpura Glóbulo Blanco */
+            --accent: #d63031; /* Rojo Rechazo */
+            --bg-dark: #0f141a;
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --card-border: rgba(255, 255, 255, 0.08);
+            --text-main: #f0f0f5;
+            --radius: 28px;
+            --font-gothic: 'Creepster', cursive;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* --- Fondo Animado (Chispas Eléctricas) --- */
+        #electricity {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            background: radial-gradient(circle at center, #1a2a2a 0%, #0f141a 100%);
+        }
+
+        .contenedor { max-width: 1050px; margin: 0 auto; padding: 40px 20px; }
+
+        /* --- Hero --- */
+        .hero {
+            height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-family: var(--font-gothic);
+            font-size: clamp(3rem, 10vw, 6rem);
+            font-weight: 400;
+            background: linear-gradient(to bottom, #fff 40%, var(--primary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+            letter-spacing: 5px;
+        }
+
+        .hero p {
+            font-family: 'Space Grotesk', sans-serif;
+            color: var(--primary);
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+        }
+
+        /* --- Tarjetas Glassmorphism --- */
+        .tarjeta {
+            background: var(--card-bg);
+            backdrop-filter: blur(15px);
+            border: 1px solid var(--card-border);
+            padding: 50px;
+            border-radius: var(--radius);
+            margin-bottom: 60px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
+        }
+
+        h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.4rem;
+            color: var(--white);
+            margin-bottom: 25px;
+            display: flex; align-items: center; gap: 15px;
+        }
+
+        h2 span { color: var(--primary); }
+
+        /* --- Contenedores de Imágenes de Drive --- */
+        .image-frame {
+            width: 100%;
+            background: #000;
+            border-radius: 20px;
+            border: 2px solid var(--primary);
+            box-shadow: 0 0 30px var(--primary-glow);
+            margin: 30px 0;
+            overflow: hidden;
+            aspect-ratio: 16 / 9;
+        }
+
+        .image-frame iframe { width: 100%; height: 100%; border: none; }
+
+        /* --- Bloques Informativos --- */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+
+        .info-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 30px;
+            border-radius: 20px;
+            border-top: 4px solid var(--primary);
+        }
+
+        .math-card {
+            background: #fff;
+            color: #1a1a1a;
+            padding: 35px;
+            border-radius: 20px;
+            margin: 30px 0;
+            text-align: center;
+            font-size: 1.4rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            border-left: 10px solid var(--accent);
+        }
+
+        /* --- Referencias Científicas --- */
+        .referencia {
+            background: rgba(162, 155, 254, 0.1);
+            border-left: 5px solid var(--secondary);
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 0 15px 15px 0;
+            font-size: 0.9rem;
+        }
+
+        .referencia .autor {
+            color: var(--secondary);
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        /* --- Quiz --- */
+        .quiz-section {
+            background: rgba(85, 239, 196, 0.05);
+            padding: 40px;
+            border-radius: var(--radius);
+            border: 1px dashed var(--primary);
+        }
+
+        .pregunta-card {
+            background: rgba(0,0,0,0.3);
+            padding: 30px;
+            border-radius: 20px;
+            margin-top: 30px;
+        }
+
+        .opcion {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 18px;
+            border-radius: 12px;
+            margin: 12px 0;
+            cursor: pointer;
+            transition: 0.3s;
+            display: flex; gap: 15px;
+            border: 1px solid var(--card-border);
+        }
+
+        .opcion:hover { background: rgba(85, 239, 196, 0.15); transform: translateX(10px); }
+        .opcion.correcta { background: #00b894 !important; border-color: #55efc4; }
+        .opcion.incorrecta { background: #d63031 !important; border-color: #ff7675; }
+
+        /* --- Footer --- */
+        .footer {
+            background: linear-gradient(to top, rgba(85, 239, 196, 0.1), transparent);
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .contact-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            background: var(--card-bg);
+            padding: 15px 30px;
+            border-radius: 50px;
+            border: 1px solid var(--card-border);
+            text-decoration: none;
+            color: var(--white);
+            margin: 10px;
+            font-weight: 700;
+        }
+
+        .contact-pill:hover { background: var(--primary); color: #000; }
+
+        .reveal { opacity: 0; transform: translateY(30px); transition: 0.8s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        
+        /* --- Nuevos elementos --- */
+        .concepto-cientifico {
+            background: rgba(85, 239, 196, 0.08);
+            padding: 25px;
+            border-radius: 15px;
+            margin: 20px 0;
+            border-left: 5px solid var(--primary);
+        }
+        
+        .concepto-titulo {
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+        
+        .timeline {
+            position: relative;
+            padding: 20px 0;
+            margin: 30px 0;
+        }
+        
+        .timeline-item {
+            position: relative;
+            padding-left: 30px;
+            margin-bottom: 25px;
+            border-left: 3px solid var(--secondary);
+            padding-bottom: 10px;
+        }
+        
+        .timeline-year {
+            position: absolute;
+            left: -50px;
+            top: 0;
+            background: var(--secondary);
+            color: var(--bg-dark);
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+    </style>
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/assets/site-shell.css">
+  <meta name="site-route" content="/mundos-literarios-excusive/frankestein">
+  <meta name="site-category" content="Mundos Literarios">
+  <meta name="site-label" content="Frankestein">
+</head>
+<body>
+
+<canvas id="electricity"></canvas>
+
+<div class="contenedor">
+    <!-- Hero -->
+    <header class="hero reveal">
+        <p>Biología Gótica y Medicina Moderna</p>
+        <h1>Frankenstein</h1>
+        <p style="margin-top: 20px; max-width: 700px; font-size: 1rem; letter-spacing: normal; text-transform: none;">
+            Un análisis inmunológico del monstruo literario desde la perspectiva de la ciencia moderna
+        </p>
+    </header>
+
+    <!-- Sección 1: La Criatura y lo "No-Propio" -->
+    <section class="tarjeta reveal">
+        <h2><span>01.</span> El Mosaico de Victor Frankenstein: Un Xenotrasplante Masivo</h2>
+        <p>Victor Frankenstein creó a su criatura uniendo partes de diferentes cuerpos. En términos de inmunología, esto es un **xenotrasplante** masivo. El mayor obstáculo que enfrentaría hoy no sería la electricidad, sino el rechazo inmune.</p>
+        
+        <div class="concepto-cientifico">
+            <div class="concepto-titulo">Inmunología de Trasplantes: Teoría de lo Propio vs lo Extraño</div>
+            <p>El sistema inmune distingue entre "self" (propio) y "non-self" (extraño) mediante los <strong>Complejos Principales de Histocompatibilidad (MHC)</strong>, llamados HLA en humanos. Estas moléculas presentan fragmentos de proteínas a los linfocitos T, que detectan células extrañas o infectadas.</p>
+            
+            <div class="referencia">
+                <div class="autor">Medzhitov, R., & Janeway, C. (2002). Innate immune recognition.</div>
+                <p><em>Annual Review of Immunology, 20</em>, 197-216. Establece los principios fundamentales del reconocimiento inmunológico.</p>
+            </div>
+        </div>
+        
+        <div class="image-frame">
+            <!-- Imagen de Frankenstein proporcionada -->
+            <iframe src="https://drive.google.com/file/d/1nDyQG_9o9Ma0trZeW_TYsXMVqI8-cKx8/preview"></iframe>
+        </div>
+
+        <div class="info-card">
+            <strong>Investigación Científica: Tasa de Rechazo en Xenotrasplantes</strong>
+            <p>Estudios en primates muestran que trasplantes entre especies (xenotrasplantes) tienen una tasa de rechazo agudo del 95-100% en las primeras 48 horas sin inmunosupresión. El principal mecanismo es la activación del <strong>sistema del complemento</strong> y la respuesta de anticuerpos preformados.</p>
+            
+            <div class="referencia">
+                <div class="autor">Cooper, D. K., et al. (2017). Xenotransplantation: Progress and challenges.</div>
+                <p><em>Current Opinion in Organ Transplantation, 22(6)</em>, 513-519. Revisión del estado actual de los xenotrasplantes.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección 2: La Batalla Inmune -->
+    <section class="tarjeta reveal">
+        <h2><span>02.</span> La Batalla del Reconocimiento: Inmunobiología del Rechazo</h2>
+        <p>Cuando un tejido extraño entra al cuerpo, se desata una guerra molecular. Las células T y B se activan para destruir lo que consideran una amenaza invasora mediante tres fases: reconocimiento, activación y efectora.</p>
+        
+        <div class="image-frame">
+            <!-- Imagen de la batalla inmune proporcionada -->
+            <iframe src="https://drive.google.com/file/d/1IipN7NIJAQHYp86BMLag-Zv1SWNsmgIn/preview"></iframe>
+        </div>
+
+        <div class="concepto-cientifico">
+            <div class="concepto-titulo">Tipos de Rechazo en Trasplantes</div>
+            <ul style="padding-left: 20px; margin-top: 10px;">
+                <li><strong>Hiperagudo (minutos-horas):</strong> Mediado por anticuerpos preexistentes contra antígenos del donante.</li>
+                <li><strong>Agudo (días-semanas):</strong> Respuesta adaptativa de linfocitos T CD8+ (citotóxicos) y CD4+ (ayudadores).</li>
+                <li><strong>Crónico (meses-años):</strong> Fibrosis y deterioro progresivo del injerto por mecanismos inmunológicos y no inmunológicos.</li>
+            </ul>
+            
+            <div class="referencia">
+                <div class="autor">Halloran, P. F. (2004). Immunosuppressive drugs for kidney transplantation.</div>
+                <p><em>New England Journal of Medicine, 351(26)</em>, 2715-2729. Clasificación y mecanismos del rechazo de trasplantes.</p>
+            </div>
+        </div>
+
+        <div class="math-card">
+            \[ P(\text{Aceptación}) = \prod_{i=1}^{n} \left(1 - \frac{D_i \cdot R_i}{M_i}\right) \]
+            <p style="font-size: 1rem; color: #666; margin-top: 10px;">Modelo matemático simplificado de la probabilidad de aceptación de un trasplante basado en la compatibilidad de n loci HLA entre donante (D) y receptor (R), con M representando la diversidad máxima en la población.</p>
+        </div>
+    </section>
+
+    <!-- Sección 3: Logros y Fracasos de la Ciencia -->
+    <section class="tarjeta reveal">
+        <h2><span>03.</span> Cronología Científica: De Galvani a los Inmunosupresores</h2>
+        <p>La ciencia ha avanzado desde los experimentos galvánicos (electricidad en músculos) hasta la ingeniería de tejidos y terapia génica.</p>
+        
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-year">1791</div>
+                <p><strong>Luigi Galvani</strong> descubre la "electricidad animal" al hacer contraer músculos de rana con corriente eléctrica, inspirando la reanimación eléctrica en Frankenstein.</p>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-year">1954</div>
+                <p><strong>Primer trasplante renal exitoso</strong> entre gemelos idénticos por Joseph Murray (Premio Nobel 1990), evitando el rechazo inmunológico por identidad genética.</p>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-year">1967</div>
+                <p><strong>Primer trasplante de corazón humano</strong> por Christiaan Barnard. El paciente sobrevivió 18 días con inmunosupresión básica (corticosteroides y azatioprina).</p>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-year">1978</div>
+                <p><strong>Descubrimiento de la ciclosporina</strong> por Jean Borel, revolucionando la inmunosupresión al inhibir selectivamente la activación de linfocitos T vía calcineurina.</p>
+                
+                <div class="referencia">
+                    <div class="autor">Borel, J. F., et al. (1977). Biological effects of cyclosporin A.</div>
+                    <p><em>Agents and Actions, 7(2)</em>, 228-235. Estudio pionero sobre el mecanismo de acción de la ciclosporina.</p>
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-year">2005</div>
+                <p><strong>Primer trasplante facial parcial</strong> en Francia. Requirió inmunosupresión de por vida pero demostró la viabilidad de trasplantes compuestos.</p>
+            </div>
+        </div>
+
+        <div class="info-grid">
+            <div class="info-card" style="border-top-color: #2ecc71;">
+                <span style="color: #2ecc71; font-weight: 800;">Logros Actuales:</span>
+                <p>Uso de <strong>inmunosupresores específicos</strong> (tacrolimus, sirolimus, anticuerpos monoclonales anti-CD25), trasplantes de cara completa y <strong>órganos bioimpresos en 3D</strong> con células del propio paciente para evitar el rechazo.</p>
+                
+                <div class="referencia">
+                    <div class="autor">Atala, A., et al. (2019). 3D bioprinting of tissues and organs.</div>
+                    <p><em>Nature Biotechnology, 37</em>, 855-864. Avances en ingeniería de tejidos para trasplantes.</p>
+                </div>
+            </div>
+            <div class="info-card" style="border-top-color: var(--accent);">
+                <span style="color: var(--accent); font-weight: 800;">Fracasos Históricos:</span>
+                <p>Las primeras transfusiones de sangre animal a humanos (siglo XVII) y los <strong>xenotrasplantes de chimpancé a humano</strong> (1963-1990s) que fracasaron por rechazo hiperagudo mediado por anticuerpos anti-αGal.</p>
+                
+                <div class="referencia">
+                    <div class="autor">Cooper, D. K., & Gollackner, B. (2002). Overcoming the xenograft barrier.</div>
+                    <p><em>Xenotransplantation, 9(6)</em>, 367-368. Análisis de los obstáculos en xenotrasplantes.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección 4: Entrenamiento ICFES -->
+    <section class="tarjeta quiz-section reveal">
+        <h2 style="justify-content: center;">📝 Entrenamiento ICFES: Inmunología y Biología Molecular</h2>
+        <p style="text-align: center; margin-bottom: 30px;">Preguntas basadas en estándares del ICFES y pruebas Saber 11°</p>
+        
+        <div class="pregunta-card">
+            <p><strong>PREGUNTA 1 (Biología Molecular).</strong> Si Victor Frankenstein hubiera usado partes de cuerpos con diferentes grupos sanguíneos y tipos de HLA, el sistema inmune de la criatura habría atacado sus propios órganos. Este proceso se conoce como:</p>
+            
+            <div class="opcion" onclick="responder(this, true, '¡Correcto! El rechazo mediado por linfocitos T ocurre cuando reconocen el complejo mayor de histocompatibilidad (MHC/HLA) del donante como extraño, activando una respuesta citotóxica. Referencia: Janeway\'s Immunobiology, 9ª ed.')">
+                <strong>A.</strong> Rechazo de injerto mediado por linfocitos T.
+            </div>
+            <div class="opcion" onclick="responder(this, false, 'La apoptosis es muerte celular programada, un mecanismo fisiológico normal, no la respuesta principal contra tejidos extraños.')">
+                <strong>B.</strong> Apoptosis sistémica por exceso de energía eléctrica.
+            </div>
+            <div class="opcion" onclick="responder(this, false, 'La simbiosis es una relación de beneficio mutuo entre organismos, como en los líquenes (hongo+alga), no aplica aquí.')">
+                <strong>C.</strong> Simbiosis celular entre tejidos de diferente origen.
+            </div>
+            <div class="opcion" onclick="responder(this, false, 'La homeostasis inmune se refiere al equilibrio en la respuesta inmunológica, no al ataque contra lo extraño.')">
+                <strong>D.</strong> Homeostasis inmune por desregulación de citoquinas.
+            </div>
+            <div id="res1" style="margin-top:15px; font-weight:800; color: var(--primary);"></div>
+        </div>
+
+        <div class="pregunta-card">
+            <p><strong>PREGUNTA 2 (Genética e Inmunología).</strong> Para evitar que la "criatura" muera por un ataque de sus propias defensas, la medicina moderna utiliza fármacos inmunosupresores como la ciclosporina. El mecanismo de acción de estos medicamentos es:</p>
+            
+            <div class="opcion" onclick="responder(this, false, 'Esto sería lo opuesto a la inmunosupresión; aumentaría el rechazo. Los corticosteroides tienen efecto antiinflamatorio pero no aumentan anticuerpos específicos.')">
+                <strong>A.</strong> Aumentar la producción de anticuerpos específicos contra el injerto.
+            </div>
+            <div class="opcion" onclick="responder(this, true, '¡Exacto! La ciclosporina inhibe la calcineurina, bloqueando la activación de NFAT y la transcripción de IL-2 en linfocitos T, reduciendo la respuesta inmune. Referencia: Borel et al., Agents and Actions (1977).')">
+                <strong>B.</strong> Inhibir la activación y proliferación de linfocitos T.
+            </div>
+            <div class="opcion" onclick="responder(this, false, 'El HLA está determinado genéticamente y es estable; los fármacos no modifican el genoma de células somáticas.')">
+                <strong>C.</strong> Cambiar el código genético de los HLA para que todos sean iguales.
+            </div>
+            <div class="opcion" onclick="responder(this, false, 'La fagocitosis es realizada por macrófagos y neutrófilos; los inmunosupresores no bloquean específicamente este proceso.')">
+                <strong>D.</strong> Bloquear la fagocitosis de células del injerto por macrófagos.
+            </div>
+            <div id="res2" style="margin-top:15px; font-weight:800; color: var(--primary);"></div>
+        </div>
+        
+        <div class="pregunta-card">
+            <p><strong>PREGUNTA 3 (Biología Celular).</strong> En un experimento hipotético, Frankenstein utiliza células madre pluripotentes inducidas (iPSC) del propio Dr. Frankenstein para crear tejidos para su criatura. ¿Qué ventaja tendría este enfoque?</p>
+            
+            <div class="opcion" onclick="responder(this, false, 'Las iPSC no producen electricidad biológica adicional; son células reprogramadas genéticamente.')">
+                <strong>A.</strong> Aumentarían la conductividad eléctrica entre tejidos.
+            </div>
+            <div class="opcion" onclick="responder(this, true, '¡Correcto! Las iPSC derivadas del receptor serían genéticamente idénticas, minimizando el rechazo inmunológico. Referencia: Takahashi & Yamanaka, Cell (2006).')">
+                <strong>B.</strong> Los tejidos tendrían el mismo perfil HLA, reduciendo el riesgo de rechazo.
+            </div>
+            <div class="opcion" onclick="responder(this, false, 'Las iPSC sí pueden diferenciarse a múltiples linajes celulares; de hecho, ésa es su principal característica.')">
+                <strong>C.</strong> Las iPSC no pueden diferenciarse a diferentes tipos celulares.
+            </div>
+            <div class="opcion" onclick="responder(this, false, 'El metabolismo energético no es la principal ventaja de las iPSC en trasplantes.')">
+                <strong>D.</strong> Aumentarían el metabolismo energético de la criatura.
+            </div>
+            <div id="res3" style="margin-top:15px; font-weight:800; color: var(--primary);"></div>
+        </div>
+    </section>
+
+    <!-- Footer Contacto -->
+    <footer class="footer reveal">
+        <h2>¿Quieres dominar la ciencia de la vida?</h2>
+        <p>Aprende Biología, Genética e Inmunología con un enfoque único basado en evidencia científica y aplicaciones modernas.</p>
+        
+        <div style="margin-top: 30px;">
+            <a href="https://wa.me/573103106954" class="contact-pill">📱 WhatsApp: Carlos Sibaja</a>
+            <a href="mailto:carlossibaja644@gmail.com" class="contact-pill">📧 Email Tutorías</a>
+        </div>
+        
+        <div class="referencia" style="margin-top: 40px; max-width: 800px; margin-left: auto; margin-right: auto;">
+            <div class="concepto-titulo">Referencias Bibliográficas Clave</div>
+            <ul style="margin-top: 10px; font-size: 0.85rem;">
+                <li>Janeway, C. A., et al. (2001). <em>Immunobiology: The Immune System in Health and Disease</em>. Garland Science.</li>
+                <li>Takahashi, K., & Yamanaka, S. (2006). Induction of pluripotent stem cells from mouse embryonic and adult fibroblast cultures. <em>Cell, 126(4)</em>, 663-676.</li>
+                <li>Borel, J. F. (2002). History of the discovery of cyclosporin and of its early pharmacological development. <em>Wiener Klinische Wochenschrift, 114(12)</em>, 433-437.</li>
+                <li>Cooper, D. K., et al. (2002). Will the pig solve the transplantation backlog? <em>Annual Review of Medicine, 53</em>, 133-147.</li>
+            </ul>
+        </div>
+        
+        <p style="margin-top: 40px; opacity: 0.5; font-size: 0.8rem;">"La vida es un mosaico complejo; entender cómo el cuerpo protege su identidad es la clave de la medicina moderna."</p>
+    </footer>
+</div>
+
+<script>
+    // --- Canvas de Electricidad Animada ---
+    const canvas = document.getElementById('electricity');
+    const ctx = canvas.getContext('2d');
+    let bolts = [];
+
+    function init() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+    }
+
+    function createBolt() {
+        if(Math.random() > 0.95) {
+            bolts.push({
+                x: Math.random() * canvas.width,
+                y: 0,
+                path: [{x: Math.random() * canvas.width, y: 0}],
+                life: 20
+            });
+        }
+    }
+
+    function draw() {
+        ctx.fillStyle = 'rgba(15, 20, 26, 0.2)';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        
+        createBolt();
+
+        bolts.forEach((b, index) => {
+            ctx.strokeStyle = `rgba(85, 239, 196, ${b.life / 20})`;
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(b.x, b.y);
+            
+            let lastX = b.x;
+            let lastY = b.y;
+            
+            for(let i = 0; i < 5; i++) {
+                lastX += (Math.random() - 0.5) * 50;
+                lastY += Math.random() * 100;
+                ctx.lineTo(lastX, lastY);
+            }
+            
+            ctx.stroke();
+            b.life--;
+            if(b.life <= 0) bolts.splice(index, 1);
+        });
+        
+        requestAnimationFrame(draw);
+    }
+    init(); draw();
+    window.onresize = init;
+
+    // --- Lógica Quiz ---
+    function responder(el, correcta, msg) {
+        const parent = el.parentElement;
+        const feedback = parent.querySelector('div[id^="res"]');
+        const opciones = parent.querySelectorAll('.opcion');
+
+        opciones.forEach(o => {
+            o.style.pointerEvents = 'none';
+            o.classList.remove('correcta', 'incorrecta');
+        });
+
+        if(correcta) {
+            el.classList.add('correcta');
+            feedback.innerHTML = "⚡ ¡CIENCIA VIVA! " + msg;
+            feedback.style.color = "var(--primary)";
+        } else {
+            el.classList.add('incorrecta');
+            feedback.innerHTML = "🧪 SIGUE EXPERIMENTANDO... " + msg;
+            feedback.style.color = "#d63031";
+        }
+    }
+
+    // --- Reveal Animation ---
+    const reveal = () => {
+        document.querySelectorAll('.reveal').forEach(r => {
+            if(r.getBoundingClientRect().top < window.innerHeight - 80) {
+                r.classList.add('active');
+            }
+        });
+    }
+    window.addEventListener('scroll', reveal);
+    window.onload = reveal;
+</script>
+
+
+  <script defer src="/assets/site-shell.js"></script>
+</body>
+</html>

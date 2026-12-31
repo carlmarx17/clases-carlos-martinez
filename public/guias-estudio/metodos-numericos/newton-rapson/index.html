@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Método de Newton-Raphson | Prof. Carlos Martínez</title>
+    <meta name="description" content="Guía interactiva del Método de Newton-Raphson para estudiantes de métodos numéricos. Incluye calculadora, teoría y ejercicios.">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    
+    
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            900: '#1e3a8a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { background-color: #f8fafc; }
+        .gradient-text {
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            background-image: linear-gradient(to right, #2563eb, #7c3aed);
+        }
+        .math-card {
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .math-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.1);
+        }
+        /* Animación suave para las tabs */
+        .tab-content {
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/assets/site-shell.css">
+  <meta name="site-route" content="/guias-estudio/metodos-numericos/newton-rapson">
+  <meta name="site-category" content="Métodos Numéricos">
+  <meta name="site-label" content="Newton Rapson">
+</head>
+<body class="text-slate-700 antialiased selection:bg-blue-100 selection:text-blue-900">
+
+    <nav class="bg-white/90 backdrop-blur-lg border-b border-slate-200 sticky top-0 z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="bg-gradient-to-tr from-blue-600 to-indigo-600 p-2 rounded-lg text-white shadow-lg shadow-blue-500/30">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                    </svg>
+                </div>
+                <span class="font-bold text-xl tracking-tight text-slate-800">Prof. <span class="text-blue-600">Martínez</span></span>
+            </div>
+
+            <div class="hidden md:flex gap-8 text-sm font-semibold text-slate-500">
+                <a href="#video" class="hover:text-blue-600 transition">Video Clase</a>
+                <a href="#teoria" class="hover:text-blue-600 transition">Teoría</a>
+                <a href="#simulador" class="text-indigo-600 hover:text-indigo-700 transition">⚡ Simulador</a>
+                <a href="#ejemplos" class="hover:text-blue-600 transition">Ejemplos</a>
+                <a href="#ejercicios" class="hover:text-blue-600 transition">Quiz</a>
+            </div>
+            
+            <a href="#contacto" class="hidden md:block px-5 py-2 bg-slate-900 text-white rounded-full text-sm font-bold hover:bg-slate-800 transition shadow-lg shadow-slate-900/20">
+                Contacto
+            </a>
+
+            <button onclick="toggleMenu()" class="md:hidden text-slate-600 p-2">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                </svg>
+            </button>
+        </div>
+        
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 px-4 py-4 space-y-3 shadow-lg">
+            <a href="#video" class="block text-slate-600 font-medium">Video Clase</a>
+            <a href="#teoria" class="block text-slate-600 font-medium">Teoría</a>
+            <a href="#simulador" class="block text-indigo-600 font-bold">⚡ Simulador Interactivo</a>
+            <a href="#ejemplos" class="block text-slate-600 font-medium">Ejemplos</a>
+            <a href="#contacto" class="block text-blue-600 font-bold">Contactar Profesor</a>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-4 py-12">
+
+        <header class="text-center mb-16 max-w-4xl mx-auto">
+            <div class="inline-block px-4 py-1.5 mb-4 bg-blue-50 text-blue-700 rounded-full text-xs font-bold uppercase tracking-wider border border-blue-100">
+                Métodos Numéricos: Unidad 2
+            </div>
+            <h1 class="text-4xl md:text-6xl font-bold mb-6 text-slate-900 leading-tight tracking-tight">
+                El Método de <br><span class="gradient-text">Newton-Raphson</span>
+            </h1>
+            <p class="text-lg md:text-xl text-slate-500 max-w-2xl mx-auto leading-relaxed">
+                Domina el algoritmo iterativo más eficiente para encontrar raíces de ecuaciones no lineales. Fundamental para física computacional e ingeniería.
+            </p>
+        </header>
+
+        <section id="video" class="mb-24 scroll-mt-24">
+            <div class="bg-slate-900 rounded-3xl p-2 md:p-4 shadow-2xl max-w-4xl mx-auto transform hover:scale-[1.01] transition duration-500">
+                <div class="aspect-video rounded-2xl overflow-hidden bg-slate-800 relative">
+                    <iframe class="w-full h-full" 
+                            src="https://www.youtube.com/embed/KTkR1u3x42k?si=title=Explicacion_Newton_Raphson" 
+                            title="Explicación del método de Newton-Raphson por Julioprofe" 
+                            frameborder="0" 
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                            allowfullscreen>
+                    </iframe>
+                </div>
+                <div class="p-4 text-center">
+                    <p class="text-slate-400 text-sm font-medium">🎥 Video Recomendado: Explicación clara y paso a paso por Julioprofe.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="simulador" class="mb-24 scroll-mt-24">
+            <div class="bg-gradient-to-br from-indigo-600 to-blue-700 rounded-3xl p-8 md:p-12 text-white shadow-xl overflow-hidden relative">
+                <div class="absolute top-0 right-0 -mr-20 -mt-20 w-64 h-64 bg-white opacity-10 rounded-full blur-3xl"></div>
+                <div class="absolute bottom-0 left-0 -ml-20 -mb-20 w-64 h-64 bg-purple-500 opacity-20 rounded-full blur-3xl"></div>
+
+                <div class="relative z-10 flex flex-col md:flex-row gap-12 items-center">
+                    <div class="md:w-1/2">
+                        <h2 class="text-3xl font-bold mb-4 flex items-center gap-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-yellow-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                            </svg>
+                            Simulador en Vivo
+                        </h2>
+                        <p class="text-indigo-100 mb-6 text-lg">
+                            Visualiza cómo el método converge para encontrar la raíz cuadrada de un número \(N\). 
+                            <br><span class="text-sm opacity-70">Función: \(f(x) = x^2 - N\), Derivada: \(f'(x) = 2x\)</span>
+                        </p>
+                        
+                        <div class="space-y-4 bg-white/10 p-6 rounded-2xl backdrop-blur-sm border border-white/20">
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-indigo-200 mb-1">Número a calcular raíz (N)</label>
+                                <input type="number" id="sim-n" value="10" class="w-full bg-white/20 border border-white/30 rounded-lg px-4 py-2 text-white placeholder-white/50 focus:outline-none focus:bg-white/30 transition font-mono">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-indigo-200 mb-1">Valor Inicial (\(x_0\))</label>
+                                <input type="number" id="sim-x0" value="2" class="w-full bg-white/20 border border-white/30 rounded-lg px-4 py-2 text-white placeholder-white/50 focus:outline-none focus:bg-white/30 transition font-mono">
+                            </div>
+                            <button onclick="runSimulation()" class="w-full bg-white text-indigo-700 font-bold py-3 rounded-lg hover:bg-indigo-50 transition shadow-lg">
+                                🚀 Calcular Iteraciones
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="md:w-1/2 w-full">
+                        <div class="bg-slate-900 rounded-xl p-6 shadow-2xl border border-slate-700 h-80 overflow-y-auto font-mono text-sm" id="sim-results">
+                            <p class="text-slate-500 text-center mt-20">Presiona "Calcular" para ver la magia...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="teoria" class="mb-24 scroll-mt-24">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-3xl font-bold text-slate-800 mb-6">📐 Interpretación Geométrica</h2>
+                    <p class="text-slate-600 mb-6 text-lg">
+                        El método se basa en trazar la <strong>recta tangente</strong> a la función en el punto actual. La intersección de esta tangente con el eje X se convierte en nuestra siguiente aproximación.
+                    </p>
+                    <div class="bg-blue-50 border-l-4 border-blue-500 p-6 rounded-r-xl mb-6">
+                        <h3 class="font-bold text-blue-900 mb-2">La Fórmula Maestra</h3>
+                        <p class="text-slate-700 mb-2">Para obtener el siguiente punto \(x_{n+1}\):</p>
+                        <div class="text-2xl font-mono text-blue-700 text-center py-2">
+                            \[ x_{n+1} = x_n - \frac{f(x_n)}{f'(x_n)} \]
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-3xl shadow-lg border border-slate-100 flex justify-center">
+                    <svg viewBox="0 0 400 300" class="w-full h-auto max-w-md">
+                        <defs>
+                            <marker id="arrow" markerWidth="10" markerHeight="10" refX="0" refY="3" orient="auto" markerUnits="strokeWidth">
+                                <path d="M0,0 L0,6 L9,3 z" fill="#94a3b8" />
+                            </marker>
+                        </defs>
+                        <path d="M40 260 L360 260 M40 260 L40 40" stroke="#e2e8f0" stroke-width="2" marker-end="url(#arrow)"/>
+                        
+                        <path d="M50 250 Q 150 50, 350 150" fill="none" stroke="#2563eb" stroke-width="3"/>
+                        
+                        <line x1="120" y1="135" x2="120" y2="260" stroke="#cbd5e1" stroke-dasharray="4"/>
+                        <circle cx="120" cy="135" r="5" fill="#ef4444"/> <text x="110" y="125" class="text-xs font-bold" fill="#ef4444">f(x₀)</text>
+                        <text x="115" y="280" class="text-sm font-bold" fill="#64748b">x₀</text>
+
+                        <line x1="120" y1="135" x2="210" y2="260" stroke="#ef4444" stroke-width="2"/>
+                        
+                        <circle cx="210" cy="260" r="5" fill="#10b981"/>
+                        <text x="205" y="285" class="text-sm font-bold" fill="#10b981">x₁</text>
+                        
+                        <text x="220" y="240" font-size="12" fill="#64748b">Nueva aproximación</text>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <section id="ejemplos" class="mb-24 scroll-mt-24">
+            <h2 class="text-3xl font-bold text-slate-800 mb-10 text-center">📚 Ejemplos Prácticos</h2>
+            
+            <div class="bg-white rounded-2xl shadow-xl border border-slate-100 overflow-hidden max-w-4xl mx-auto">
+                <div class="flex border-b border-slate-100 bg-slate-50/50">
+                    <button onclick="switchTab('ex1')" id="tab-ex1" class="flex-1 py-5 px-4 text-sm font-bold text-blue-600 border-b-2 border-blue-600 bg-white transition-colors">
+                        Polinomio Cúbico
+                    </button>
+                    <button onclick="switchTab('ex2')" id="tab-ex2" class="flex-1 py-5 px-4 text-sm font-bold text-slate-500 hover:text-blue-600 transition-colors">
+                        Trigonométrica
+                    </button>
+                    <button onclick="switchTab('ex3')" id="tab-ex3" class="flex-1 py-5 px-4 text-sm font-bold text-slate-500 hover:text-blue-600 transition-colors">
+                        Exponencial
+                    </button>
+                </div>
+
+                <div class="p-8 md:p-10 min-h-[300px]">
+                    <div id="content-ex1" class="tab-content block">
+                        <div class="flex items-center justify-between mb-6">
+                            <h3 class="text-2xl font-bold text-slate-800">\(f(x) = x^3 - 2x - 5\)</h3>
+                            <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-xs font-bold">Nivel: Básico</span>
+                        </div>
+                        <div class="grid md:grid-cols-2 gap-8">
+                            <div>
+                                <p class="mb-2 text-slate-600"><strong>Derivada:</strong> \(f'(x) = 3x^2 - 2\)</p>
+                                <p class="mb-4 text-slate-600"><strong>Valor inicial:</strong> \(x_0 = 2\)</p>
+                                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 font-mono text-sm space-y-2">
+                                    <p class="text-slate-500"># Iteración 1</p>
+                                    <p>f(2) = 8 - 4 - 5 = -1</p>
+                                    <p>f'(2) = 12 - 2 = 10</p>
+                                    <p class="text-blue-600 font-bold">x₁ = 2 - (-1/10) = 2.1</p>
+                                </div>
+                            </div>
+                            <div class="flex flex-col justify-center">
+                                <div class="bg-green-50 p-6 rounded-xl border border-green-100 text-center">
+                                    <p class="text-sm text-green-800 uppercase font-bold mb-2">Raíz Aproximada</p>
+                                    <p class="text-3xl font-mono text-green-600 font-bold">2.09455</p>
+                                    <p class="text-xs text-green-600/70 mt-2">Converge en 4 iteraciones</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="content-ex2" class="tab-content hidden">
+                        <div class="flex items-center justify-between mb-6">
+                            <h3 class="text-2xl font-bold text-slate-800">\(f(x) = \cos(x) - x\)</h3>
+                            <span class="px-3 py-1 bg-yellow-100 text-yellow-700 rounded-full text-xs font-bold">Nivel: Intermedio</span>
+                        </div>
+                        <p class="mb-4 text-slate-600">Este es un problema clásico de "punto fijo". Usaremos radianes.</p>
+                        <div class="bg-slate-50 p-5 rounded-xl border border-slate-200 font-mono text-sm">
+                            <p class="mb-2"><strong>Derivada:</strong> \(f'(x) = -\sin(x) - 1\)</p>
+                            <p class="mb-4"><strong>Inicio:</strong> \(x_0 = 0.5\)</p>
+                            <hr class="border-slate-200 my-3">
+                            <p>x₁ ≈ 0.755222</p>
+                            <p>x₂ ≈ 0.739142</p>
+                            <p>x₃ ≈ 0.739085 <span class="text-green-600 font-bold">✓ (Raíz)</span></p>
+                        </div>
+                    </div>
+
+                    <div id="content-ex3" class="tab-content hidden">
+                        <div class="flex items-center justify-between mb-6">
+                            <h3 class="text-2xl font-bold text-slate-800">\(f(x) = e^{-x} - x\)</h3>
+                            <span class="px-3 py-1 bg-red-100 text-red-700 rounded-full text-xs font-bold">Nivel: Avanzado</span>
+                        </div>
+                        <p class="mb-4 text-slate-600">Buscamos donde la exponencial corta la identidad.</p>
+                        <div class="bg-slate-50 p-5 rounded-xl border border-slate-200 font-mono text-sm">
+                            <p class="mb-2"><strong>Derivada:</strong> \(f'(x) = -e^{-x} - 1\)</p>
+                            <p class="mb-4"><strong>Inicio:</strong> \(x_0 = 0\)</p>
+                            <p class="text-slate-500 text-xs mb-2">Nota: El denominador nunca será cero porque \(e^{-x}\) es siempre positivo.</p>
+                            <p class="text-blue-600 font-bold">Resultado final: x ≈ 0.56714</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="ejercicios" class="mb-24 scroll-mt-24">
+            <h2 class="text-3xl font-bold text-slate-800 mb-10 text-center">🧠 Comprueba tu aprendizaje</h2>
+            <div class="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+                <div class="math-card bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                    <p class="font-bold text-slate-800 mb-4">1. ¿Qué requisito es indispensable para Newton-Raphson?</p>
+                    <div class="space-y-2 text-sm">
+                        <label class="flex items-center p-3 rounded-lg border border-slate-100 hover:bg-slate-50 cursor-pointer transition">
+                            <input type="radio" name="q1" value="a" class="mr-3 text-blue-600"> La función debe ser lineal
+                        </label>
+                        <label class="flex items-center p-3 rounded-lg border border-slate-100 hover:bg-slate-50 cursor-pointer transition">
+                            <input type="radio" name="q1" value="b" class="mr-3 text-blue-600"> La derivada debe ser continua y no nula
+                        </label>
+                        <label class="flex items-center p-3 rounded-lg border border-slate-100 hover:bg-slate-50 cursor-pointer transition">
+                            <input type="radio" name="q1" value="c" class="mr-3 text-blue-600"> Empezar en x=0
+                        </label>
+                    </div>
+                    <button onclick="checkAnswer(1, 'b')" class="mt-4 w-full py-2 bg-slate-800 text-white rounded-lg text-sm font-bold hover:bg-slate-700 transition">Verificar</button>
+                    <div id="feedback1" class="mt-3 text-sm hidden font-medium text-center"></div>
+                </div>
+
+                <div class="math-card bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                    <p class="font-bold text-slate-800 mb-4">2. ¿Qué tipo de convergencia tiene usualmente?</p>
+                    <div class="space-y-2 text-sm">
+                        <label class="flex items-center p-3 rounded-lg border border-slate-100 hover:bg-slate-50 cursor-pointer transition">
+                            <input type="radio" name="q2" value="a" class="mr-3 text-blue-600"> Lineal (lenta)
+                        </label>
+                        <label class="flex items-center p-3 rounded-lg border border-slate-100 hover:bg-slate-50 cursor-pointer transition">
+                            <input type="radio" name="q2" value="b" class="mr-3 text-blue-600"> Cuadrática (rápida)
+                        </label>
+                    </div>
+                    <button onclick="checkAnswer(2, 'b')" class="mt-4 w-full py-2 bg-slate-800 text-white rounded-lg text-sm font-bold hover:bg-slate-700 transition">Verificar</button>
+                    <div id="feedback2" class="mt-3 text-sm hidden font-medium text-center"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contacto" class="mb-12">
+            <div class="bg-white rounded-3xl p-8 md:p-12 shadow-xl border border-slate-100 text-center max-w-3xl mx-auto relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-blue-500 via-indigo-500 to-purple-500"></div>
+                
+                <h2 class="text-3xl font-bold mb-3 text-slate-800">¿Dudas con la asignatura?</h2>
+                <p class="text-slate-500 mb-8">Profesor Carlos Martínez - Matemáticas, Física y Química</p>
+                
+                <div class="flex flex-col md:flex-row justify-center gap-4">
+                    <a href="https://wa.me/573103106954" target="_blank" class="flex items-center justify-center gap-3 px-6 py-4 bg-green-50 text-green-700 rounded-xl font-bold hover:bg-green-100 transition border border-green-200">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-8.68-2.031-9.67-.272-.099-.47-.149-.669-.149-.198 0-.42.001-.643.001-.223 0-.583.084-.89.421-.307.337-1.178 1.152-1.178 2.81 0 1.658 1.207 3.26 1.375 3.483.169.223 2.376 3.628 5.757 5.087 2.26 1.054 2.718.844 3.214.794.495-.05 1.583-.647 1.806-1.272.223-.625.223-1.161.156-1.272z"/></svg>
+                        WhatsApp: 310 310 6954
+                    </a>
+                    <a href="mailto:carlossibaja644@gmail.com" class="flex items-center justify-center gap-3 px-6 py-4 bg-blue-50 text-blue-700 rounded-xl font-bold hover:bg-blue-100 transition border border-blue-200">
+                        <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
+                        carlossibaja644@gmail.com
+                    </a>
+                </div>
+                <div class="mt-6">
+                    <a href="/" target="_blank" class="text-sm font-semibold text-slate-400 hover:text-blue-600 transition">
+                        Visita mi sitio web oficial: clasescarlosmartinez.site
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-900 py-8 border-t border-slate-800 text-center">
+        <p class="text-slate-500 text-sm">&copy; 2026 Prof. Carlos Martínez. Material educativo para uso académico.</p>
+    </footer>
+
+    <script>
+        // Lógica del Menú Móvil
+        function toggleMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Lógica de Tabs
+        function switchTab(tabId) {
+            // Ocultar todos
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('#ejemplos button').forEach(btn => {
+                btn.classList.remove('text-blue-600', 'border-b-2', 'border-blue-600', 'bg-white');
+                btn.classList.add('text-slate-500');
+            });
+
+            // Mostrar actual
+            document.getElementById('content-' + tabId).classList.remove('hidden');
+            const activeBtn = document.getElementById('tab-' + tabId);
+            activeBtn.classList.add('text-blue-600', 'border-b-2', 'border-blue-600', 'bg-white');
+            activeBtn.classList.remove('text-slate-500');
+        }
+
+        // Lógica del Quiz
+        function checkAnswer(questionNum, correctValue) {
+            const radios = document.getElementsByName('q' + questionNum);
+            let selected = null;
+            for (let radio of radios) {
+                if (radio.checked) {
+                    selected = radio.value;
+                    break;
+                }
+            }
+            const feedback = document.getElementById('feedback' + questionNum);
+            feedback.classList.remove('hidden');
+            
+            if (!selected) {
+                feedback.innerHTML = '<span class="text-yellow-600">⚠️ Selecciona una opción primero.</span>';
+                return;
+            }
+            if (selected === correctValue) {
+                feedback.innerHTML = '<span class="text-green-600">✅ ¡Correcto! Muy bien.</span>';
+            } else {
+                feedback.innerHTML = '<span class="text-red-500">❌ Incorrecto. Intenta de nuevo.</span>';
+            }
+        }
+
+        // Lógica del Simulador (Newton Raphson para Raíz Cuadrada)
+        function runSimulation() {
+            const N = parseFloat(document.getElementById('sim-n').value);
+            let x = parseFloat(document.getElementById('sim-x0').value);
+            const container = document.getElementById('sim-results');
+            
+            container.innerHTML = ''; // Limpiar
+
+            if (isNaN(N) || isNaN(x)) {
+                container.innerHTML = '<p class="text-red-400">Por favor ingresa números válidos.</p>';
+                return;
+            }
+
+            let html = `<p class="text-indigo-300 border-b border-slate-700 pb-2 mb-2">Calculando raíz de ${N} iniciando en ${x}...</p>`;
+            
+            for (let i = 1; i <= 6; i++) {
+                // Fórmula: x_new = x - (x^2 - N) / (2x)
+                // Simplificada para raíz cuadrada: x_new = 0.5 * (x + N/x)
+                let f = x*x - N;
+                let df = 2*x;
+                
+                if (df === 0) {
+                    html += `<p class="text-red-400">Error: Derivada cero. No se puede continuar.</p>`;
+                    break;
+                }
+
+                let x_new = x - (f/df);
+                
+                html += `
+                <div class="mb-3 font-mono text-xs md:text-sm">
+                    <span class="text-slate-500 mr-2">Iter ${i}:</span>
+                    <span class="text-green-400 font-bold">${x_new.toFixed(6)}</span>
+                    <br>
+                    <span class="text-slate-600">Error aprox: ${Math.abs(x_new - x).toFixed(6)}</span>
+                </div>`;
+                
+                if (Math.abs(x_new - x) < 0.000001) {
+                    html += `<p class="text-green-400 font-bold mt-2 border-t border-slate-700 pt-2">✨ Convergencia alcanzada.</p>`;
+                    break;
+                }
+                x = x_new;
+            }
+            
+            container.innerHTML = html;
+        }
+    </script>
+
+  <script defer src="/assets/site-shell.js"></script>
+</body>
+</html>

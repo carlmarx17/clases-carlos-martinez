@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Página no encontrada | Prof. Carlos Martínez</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/assets/site-shell.css">
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: #0f172a;
+      color: #f8fafc;
+      font-family: system-ui, -apple-system, sans-serif;
+      text-align: center;
+      padding: 24px;
+    }
+    .box { max-width: 520px; }
+    h1 { font-size: 4rem; margin: 0; color: #38bdf8; }
+    h2 { margin: 8px 0 12px; font-size: 1.5rem; }
+    p { color: #94a3b8; line-height: 1.6; margin-bottom: 24px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+    a, button {
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .primary { background: #2563eb; color: #fff; border: none; }
+    .ghost { background: rgba(30, 41, 59, 0.9); color: #e2e8f0; border: 1px solid rgba(148, 163, 184, 0.25); }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>404</h1>
+    <h2>No encontramos esta página</h2>
+    <p>El enlace puede haberse actualizado durante la migración. Usa el buscador global para encontrar cualquier guía, curso o mundo literario al instante.</p>
+    <div class="actions">
+      <a class="primary" href="/">Ir al Inicio</a>
+      <button type="button" class="ghost" data-cm-open-search>Buscar en el sitio (⌘K)</button>
+      <a class="ghost" href="/guias-estudio/">Guías de Estudio</a>
+      <a class="ghost" href="/mundos-literarios-excusive/">Mundos Literarios</a>
+    </div>
+  </div>
+  <script defer src="/assets/site-shell.js"></script>
+</body>
+</html>

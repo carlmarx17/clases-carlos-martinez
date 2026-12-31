@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nomenclatura Inorgánica | Mundo Química</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: #f8fafc;
+            scroll-behavior: smooth;
+        }
+        .card-shadow {
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+        }
+        .tab-active {
+            background-color: #059669;
+            color: white;
+            transform: translateY(-2px);
+        }
+        .formula-box {
+            background: linear-gradient(135deg, #064e3b 0%, #065f46 100%);
+        }
+        .animate-pop {
+            animation: pop 0.3s ease-out;
+        }
+        .valence-positive {
+            background-color: #dcfce7;
+            color: #166534;
+        }
+        .valence-negative {
+            background-color: #fef3c7;
+            color: #92400e;
+        }
+        .valence-both {
+            background: linear-gradient(90deg, #dcfce7 50%, #fef3c7 50%);
+            color: #166534;
+        }
+        @keyframes pop {
+            0% { transform: scale(0.95); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .periodic-cell {
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+        .periodic-cell:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/assets/site-shell.css">
+  <meta name="site-route" content="/guias-estudio/quimica-segundaria/nomenclatura">
+  <meta name="site-category" content="Química">
+  <meta name="site-label" content="Nomenclatura">
+</head>
+<body class="text-slate-800">
+
+    <!-- Navegación -->
+    <nav class="bg-white border-b border-emerald-100 sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <div class="bg-emerald-600 p-2 rounded-lg text-white">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+                    </svg>
+                </div>
+                <span class="font-bold text-xl tracking-tight">Mundo <span class="text-emerald-600">Química</span></span>
+            </div>
+            <div class="hidden md:flex gap-6 text-sm font-semibold">
+                <a href="#sistemas" class="text-slate-500 hover:text-emerald-600 transition">Sistemas</a>
+                <a href="#estados" class="text-slate-500 hover:text-emerald-600 transition">Estados</a>
+                <a href="#estructura" class="text-slate-500 hover:text-emerald-600 transition">Estructura</a>
+                <a href="#explorador" class="text-slate-500 hover:text-emerald-600 transition">Explorador</a>
+                <a href="#practica" class="text-slate-500 hover:text-emerald-600 transition">Práctica</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-6xl mx-auto px-4 py-8">
+        
+        <!-- Hero Section -->
+        <section class="mb-12 flex flex-col md:flex-row items-center gap-12 py-8">
+            <div class="flex-1">
+                <span class="inline-block px-3 py-1 bg-emerald-100 text-emerald-700 rounded-full text-sm font-semibold mb-4">Unidad: Nomenclatura</span>
+                <h1 class="text-4xl md:text-5xl font-bold mb-4 text-slate-900 leading-tight">
+                    El lenguaje de las <span class="text-emerald-600">Moléculas</span>
+                </h1>
+                <p class="text-lg text-slate-600 mb-6">
+                    Aprende a nombrar compuestos inorgánicos bajo las normas de la <strong>IUPAC</strong>. Domina las reglas de óxidos, ácidos y sales con el Prof. Carlos Martinez.
+                </p>
+                <div class="flex gap-4">
+                    <a href="#explorador" class="px-6 py-3 bg-emerald-600 text-white rounded-xl font-bold hover:bg-emerald-700 transition shadow-lg shadow-emerald-200">Explorar Funciones</a>
+                    <a href="#estados" class="px-6 py-3 bg-white border-2 border-slate-200 text-slate-700 rounded-xl font-bold hover:bg-slate-50 transition">Ver Estados</a>
+                </div>
+            </div>
+            <div class="flex-1 hidden md:block">
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="bg-white p-6 rounded-3xl card-shadow border border-emerald-50 text-center">
+                        <div class="text-3xl font-bold text-emerald-600 mb-1">Fe₂O₃</div>
+                        <div class="text-xs text-slate-400 uppercase font-bold tracking-widest">Óxido Férrico</div>
+                    </div>
+                    <div class="bg-emerald-600 p-6 rounded-3xl card-shadow text-white text-center mt-8">
+                        <div class="text-3xl font-bold mb-1">HCl</div>
+                        <div class="text-xs text-emerald-200 uppercase font-bold tracking-widest">Ácido Clorhídrico</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sistemas de Nomenclatura -->
+        <section id="sistemas" class="mb-16">
+            <h2 class="text-2xl font-bold mb-8 flex items-center gap-3">
+                <span class="w-8 h-8 bg-emerald-100 text-emerald-600 rounded-lg flex items-center justify-center text-sm">1</span>
+                Sistemas de Nomenclatura
+            </h2>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="bg-white p-6 rounded-3xl border border-slate-100 shadow-sm">
+                    <h3 class="font-bold text-emerald-600 mb-2">Sistemática (IUPAC)</h3>
+                    <p class="text-sm text-slate-500 leading-relaxed">Usa prefijos griegos (mono, di, tri, tetra...) para indicar el número de átomos de cada elemento.</p>
+                    <div class="mt-4 text-xs font-mono bg-slate-50 p-2 rounded">Ej: Trióxido de dihierro</div>
+                </div>
+                <div class="bg-white p-6 rounded-3xl border border-slate-100 shadow-sm">
+                    <h3 class="font-bold text-emerald-600 mb-2">Stock</h3>
+                    <p class="text-sm text-slate-500 leading-relaxed">Nombra el compuesto y añade el número de oxidación entre paréntesis en números romanos.</p>
+                    <div class="mt-4 text-xs font-mono bg-slate-50 p-2 rounded">Ej: Óxido de hierro (III)</div>
+                </div>
+                <div class="bg-white p-6 rounded-3xl border border-slate-100 shadow-sm">
+                    <h3 class="font-bold text-emerald-600 mb-2">Tradicional</h3>
+                    <p class="text-sm text-slate-500 leading-relaxed">Usa prefijos (hipo-, per-) y sufijos (-oso, -ico) según el estado de oxidación del elemento.</p>
+                    <div class="mt-4 text-xs font-mono bg-slate-50 p-2 rounded">Ej: Óxido Férrico</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tabla de Estados de Oxidación -->
+        <section id="estados" class="mb-16">
+            <h2 class="text-2xl font-bold mb-8 flex items-center gap-3">
+                <span class="w-8 h-8 bg-emerald-100 text-emerald-600 rounded-lg flex items-center justify-center text-sm">2</span>
+                Estados de Oxidación Comunes
+            </h2>
+            <div class="bg-white rounded-3xl p-6 card-shadow border border-slate-100 overflow-hidden">
+                <p class="text-slate-600 mb-6 text-center">Los estados de oxidación (valencias) determinan cómo se combinan los elementos para formar compuestos.</p>
+                
+                <div class="overflow-x-auto">
+                    <table class="w-full border-collapse">
+                        <thead>
+                            <tr class="bg-emerald-50">
+                                <th class="py-3 px-4 text-left font-bold text-emerald-700 border-b border-emerald-100">Elemento</th>
+                                <th class="py-3 px-4 text-left font-bold text-emerald-700 border-b border-emerald-100">Símbolo</th>
+                                <th class="py-3 px-4 text-left font-bold text-emerald-700 border-b border-emerald-100">Estados de Oxidación Comunes</th>
+                                <th class="py-3 px-4 text-left font-bold text-emerald-700 border-b border-emerald-100">Ejemplo de Compuesto</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="hover:bg-slate-50 transition">
+                                <td class="py-3 px-4 border-b border-slate-100 font-medium">Sodio</td>
+                                <td class="py-3 px-4 border-b border-slate-100">
+                                    <span class="inline-block w-8 h-8 bg-emerald-100 text-emerald-700 rounded-lg flex items-center justify-center font-bold">Na</span>
+                                </td>
+                                <td class="py-3 px-4 border-b border-slate-100">
+                                    <span class="valence-positive px-3 py-1 rounded-full text-sm font-medium">+1</span>
+                                </td>
+                                <td class="py-3 px-4 border-b border-slate-100 text-sm">NaCl (Cloruro de sodio)</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50 transition">
+                                <td class="py-3 px-4 border-b border-slate-100 font-medium">Calcio</td>
+                                <td class="py-3 px-4 border-b border-slate-100">
+                                    <span class="inline-block w-8 h-8 bg-emerald-100 text-emerald-700 rounded-lg flex items-center justify-center font-bold">Ca</span>
+                                </td>
+                                <td class="py-3 px-4 border-b border-slate-100">
+                                    <span class="valence-positive px-3 py-1 rounded-full text-sm font-medium">+2</span>
+                                </td>
+                                <td class="py-3 px-4 border-b border-slate-100 text-sm">CaO (Óxido de calcio)</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50 transition">
+                                <td class="py-3 px-4 border-b border-slate-100 font-medium">Aluminio</td>
+                                <td class="py-3 px-4 border-b border-slate-100">
+                                    <span class="inline-block w-8 h-8 bg-emerald-100 text-emerald-700 rounded-lg flex items-center justify-center font-bold">Al</span>
+                                </td>
+                                <td class="py-3 px-4 border-b border-slate-100">
+                                    <span class="valence-positive px-3 py-1 rounded-full text-sm font-medium">+3</span>
+                                </td>
+                                <td class="py-3 px-4 border-b border-slate-100 text-sm">Al₂O₃ (Óxido de aluminio)</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50 transition">
+                                <td class="py-3 px-4 border-b border-slate-100 font-medium">Hierro</td>
+                                <td class="py-3 px-4 border-b border-slate-100">
+                                    <span class="inline-block w-8 h-8 bg-emerald-100 text-emerald-700 rounded-lg flex items-center justify-center font-bold">Fe</span>
+                                </td>
+                                <td class="py-3 px-4 border-b border-slate-100">
+                                    <span class="valence-positive px-3 py-1 rounded-full text-sm font-medium mr-2">+2</span>
+                                    <span class="valence-positive px-3 py-1 rounded-full text-sm font-medium">+3</span>
+                                </td>
+                                <td class="py-3 px-4 border-b border-slate-100 text-sm">FeO (Óxido ferroso), Fe₂O₃ (Óxido férrico)</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50 transition">
+                                <td class="py-3 px-4 border-b border-slate-100 font-medium">Oxígeno</td>
+                                <td class="py-3 px-4 border-b border-slate-100">
+                                    <span class="inline-block w-8 h-8 bg-red-100 text-red-700 rounded-lg flex items-center justify-center font-bold">O</span>
+                                </td>
+                                <td class="py-3 px-4 border-b border-slate-100">
+                                    <span class="valence-negative px-3 py-1 rounded-full text-sm font-medium">-2</span>
+                                </td>
+                                <td class="py-3 px-4 border-b border-slate-100 text-sm">H₂O (Agua), CO₂ (Dióxido de carbono)</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50 transition">
+                                <td class="py-3 px-4 border-b border-slate-100 font-medium">Cloro</td>
+                                <td class="py-3 px-4 border-b border-slate-100">
+                                    <span class="inline-block w-8 h-8 bg-red-100 text-red-700 rounded-lg flex items-center justify-center font-bold">Cl</span>
+                                </td>
+                                <td class="py-3 px-4 border-b border-slate-100">
+                                    <span class="valence-negative px-3 py-1 rounded-full text-sm font-medium mr-2">-1</span>
+                                    <span class="valence-both px-3 py-1 rounded-full text-sm font-medium">+1, +3, +5, +7</span>
+                                </td>
+                                <td class="py-3 px-4 border-b border-slate-100 text-sm">HCl (Ácido clorhídrico), HClO (Ácido hipocloroso)</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50 transition">
+                                <td class="py-3 px-4 border-b border-slate-100 font-medium">Azufre</td>
+                                <td class="py-3 px-4 border-b border-slate-100">
+                                    <span class="inline-block w-8 h-8 bg-red-100 text-red-700 rounded-lg flex items-center justify-center font-bold">S</span>
+                                </td>
+                                <td class="py-3 px-4 border-b border-slate-100">
+                                    <span class="valence-negative px-3 py-1 rounded-full text-sm font-medium mr-2">-2</span>
+                                    <span class="valence-both px-3 py-1 rounded-full text-sm font-medium">+4, +6</span>
+                                </td>
+                                <td class="py-3 px-4 border-b border-slate-100 text-sm">H₂S (Ácido sulfhídrico), SO₂ (Dióxido de azufre)</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50 transition">
+                                <td class="py-3 px-4 border-b border-slate-100 font-medium">Nitrógeno</td>
+                                <td class="py-3 px-4 border-b border-slate-100">
+                                    <span class="inline-block w-8 h-8 bg-red-100 text-red-700 rounded-lg flex items-center justify-center font-bold">N</span>
+                                </td>
+                                <td class="py-3 px-4 border-b border-slate-100">
+                                    <span class="valence-negative px-3 py-1 rounded-full text-sm font-medium mr-2">-3</span>
+                                    <span class="valence-both px-3 py-1 rounded-full text-sm font-medium">+1, +2, +3, +4, +5</span>
+                                </td>
+                                <td class="py-3 px-4 border-b border-slate-100 text-sm">NH₃ (Amoniaco), HNO₃ (Ácido nítrico)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="mt-6 p-4 bg-slate-50 rounded-xl border border-slate-200">
+                    <div class="flex items-center gap-2 mb-2">
+                        <div class="w-3 h-3 bg-emerald-200 rounded-full"></div>
+                        <span class="text-sm font-medium text-slate-700">Metales: Tienden a perder electrones (estados positivos)</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <div class="w-3 h-3 bg-amber-200 rounded-full"></div>
+                        <span class="text-sm font-medium text-slate-700">No metales: Pueden ganar o perder electrones (estados positivos y negativos)</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Estructura de Nombres -->
+        <section id="estructura" class="mb-16">
+            <h2 class="text-2xl font-bold mb-8 flex items-center gap-3">
+                <span class="w-8 h-8 bg-emerald-100 text-emerald-600 rounded-lg flex items-center justify-center text-sm">3</span>
+                Estructura de los Nombres Químicos
+            </h2>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Prefijos Numéricos -->
+                <div class="bg-white p-8 rounded-3xl border border-slate-100 shadow-sm">
+                    <h3 class="font-bold text-xl text-emerald-600 mb-4">Prefijos Numéricos (Nomenclatura Sistemática)</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between p-3 bg-slate-50 rounded-lg">
+                            <span class="font-medium">mono-</span>
+                            <span class="bg-emerald-100 text-emerald-700 px-3 py-1 rounded-full text-sm font-bold">1</span>
+                        </div>
+                        <div class="flex items-center justify-between p-3 bg-slate-50 rounded-lg">
+                            <span class="font-medium">di-</span>
+                            <span class="bg-emerald-100 text-emerald-700 px-3 py-1 rounded-full text-sm font-bold">2</span>
+                        </div>
+                        <div class="flex items-center justify-between p-3 bg-slate-50 rounded-lg">
+                            <span class="font-medium">tri-</span>
+                            <span class="bg-emerald-100 text-emerald-700 px-3 py-1 rounded-full text-sm font-bold">3</span>
+                        </div>
+                        <div class="flex items-center justify-between p-3 bg-slate-50 rounded-lg">
+                            <span class="font-medium">tetra-</span>
+                            <span class="bg-emerald-100 text-emerald-700 px-3 py-1 rounded-full text-sm font-bold">4</span>
+                        </div>
+                        <div class="flex items-center justify-between p-3 bg-slate-50 rounded-lg">
+                            <span class="font-medium">penta-</span>
+                            <span class="bg-emerald-100 text-emerald-700 px-3 py-1 rounded-full text-sm font-bold">5</span>
+                        </div>
+                        <div class="flex items-center justify-between p-3 bg-slate-50 rounded-lg">
+                            <span class="font-medium">hexa-</span>
+                            <span class="bg-emerald-100 text-emerald-700 px-3 py-1 rounded-full text-sm font-bold">6</span>
+                        </div>
+                    </div>
+                    <p class="mt-4 text-sm text-slate-500 italic">Ej: CO₂ = Dióxido de carbono (di- indica 2 átomos de oxígeno)</p>
+                </div>
+                
+                <!-- Sufijos Tradicionales -->
+                <div class="bg-white p-8 rounded-3xl border border-slate-100 shadow-sm">
+                    <h3 class="font-bold text-xl text-emerald-600 mb-4">Sufijos Tradicionales (Según Estado de Oxidación)</h3>
+                    <div class="space-y-4">
+                        <div class="p-4 bg-gradient-to-r from-amber-50 to-yellow-50 rounded-xl border border-amber-100">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="font-bold text-amber-700">Estado más bajo</span>
+                                <span class="bg-amber-100 text-amber-700 px-2 py-1 rounded text-xs font-bold">hipo-...-oso</span>
+                            </div>
+                            <p class="text-sm text-slate-600">Ej: Cl₂O = Anhídrido hipocloroso (Cl: +1)</p>
+                        </div>
+                        <div class="p-4 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-xl border border-blue-100">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="font-bold text-blue-700">Estado intermedio bajo</span>
+                                <span class="bg-blue-100 text-blue-700 px-2 py-1 rounded text-xs font-bold">...-oso</span>
+                            </div>
+                            <p class="text-sm text-slate-600">Ej: Cl₂O₃ = Anhídrido cloroso (Cl: +3)</p>
+                        </div>
+                        <div class="p-4 bg-gradient-to-r from-emerald-50 to-green-50 rounded-xl border border-emerald-100">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="font-bold text-emerald-700">Estado intermedio alto</span>
+                                <span class="bg-emerald-100 text-emerald-700 px-2 py-1 rounded text-xs font-bold">...-ico</span>
+                            </div>
+                            <p class="text-sm text-slate-600">Ej: Cl₂O₅ = Anhídrido clórico (Cl: +5)</p>
+                        </div>
+                        <div class="p-4 bg-gradient-to-r from-purple-50 to-pink-50 rounded-xl border border-purple-100">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="font-bold text-purple-700">Estado más alto</span>
+                                <span class="bg-purple-100 text-purple-700 px-2 py-1 rounded text-xs font-bold">per-...-ico</span>
+                            </div>
+                            <p class="text-sm text-slate-600">Ej: Cl₂O₇ = Anhídrido perclórico (Cl: +7)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Ejemplo de desglose -->
+            <div class="mt-8 bg-gradient-to-r from-emerald-50 to-teal-50 p-8 rounded-3xl border border-emerald-100">
+                <h3 class="font-bold text-xl text-emerald-700 mb-4 text-center">Desglose de un Nombre Completo</h3>
+                <div class="flex flex-col items-center justify-center">
+                    <div class="text-3xl font-bold text-emerald-800 mb-2">Ácido Perclórico</div>
+                    <div class="text-slate-600 mb-6 text-center">Fórmula: HClO₄ (Cloro con estado de oxidación +7)</div>
+                    
+                    <div class="flex flex-wrap justify-center gap-4">
+                        <div class="text-center p-4 bg-white rounded-2xl shadow-sm">
+                            <div class="text-xs text-slate-400 mb-1">PREFIJO</div>
+                            <div class="text-lg font-bold text-purple-600">"per-"</div>
+                            <div class="text-sm text-slate-500 mt-1">Indica el estado de oxidación más alto</div>
+                        </div>
+                        
+                        <div class="flex items-center justify-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 5l7 7-7 7M5 5l7 7-7 7" />
+                            </svg>
+                        </div>
+                        
+                        <div class="text-center p-4 bg-white rounded-2xl shadow-sm">
+                            <div class="text-xs text-slate-400 mb-1">RAÍZ</div>
+                            <div class="text-lg font-bold text-emerald-600">"clor"</div>
+                            <div class="text-sm text-slate-500 mt-1">Del elemento cloro (Cl)</div>
+                        </div>
+                        
+                        <div class="flex items-center justify-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 5l7 7-7 7M5 5l7 7-7 7" />
+                            </svg>
+                        </div>
+                        
+                        <div class="text-center p-4 bg-white rounded-2xl shadow-sm">
+                            <div class="text-xs text-slate-400 mb-1">SUFIJO</div>
+                            <div class="text-lg font-bold text-blue-600">"-ico"</div>
+                            <div class="text-sm text-slate-500 mt-1">Indica estado de oxidación alto</div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-6 text-center text-sm text-slate-500">
+                        <p>Regla nemotécnica: <strong>per-</strong> (más alto) + <strong>raíz del elemento</strong> + <strong>-ico</strong> (estado alto)</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Explorador Interactivo -->
+        <section id="explorador" class="mb-16 bg-white rounded-[3rem] p-6 md:p-12 card-shadow border border-slate-100 overflow-hidden">
+            <div class="text-center mb-10">
+                <h2 class="text-3xl font-bold">Explorador de Funciones Químicas</h2>
+                <p class="text-slate-500 mt-2">Selecciona un tipo de compuesto para ver sus reglas y ejemplos.</p>
+            </div>
+
+            <!-- Tabs -->
+            <div class="flex flex-wrap justify-center gap-2 mb-10">
+                <button onclick="showFunction('oxidos')" id="tab-oxidos" class="tab-btn px-5 py-2 rounded-full text-sm font-bold bg-slate-100 hover:bg-slate-200 transition">Óxidos</button>
+                <button onclick="showFunction('hidroxidos')" id="tab-hidroxidos" class="tab-btn px-5 py-2 rounded-full text-sm font-bold bg-slate-100 hover:bg-slate-200 transition">Hidróxidos</button>
+                <button onclick="showFunction('acidos')" id="tab-acidos" class="tab-btn px-5 py-2 rounded-full text-sm font-bold bg-slate-100 hover:bg-slate-200 transition">Ácidos</button>
+                <button onclick="showFunction('hidruros')" id="tab-hidruros" class="tab-btn px-5 py-2 rounded-full text-sm font-bold bg-slate-100 hover:bg-slate-200 transition">Hidruros</button>
+                <button onclick="showFunction('sales')" id="tab-sales" class="tab-btn px-5 py-2 rounded-full text-sm font-bold bg-slate-100 hover:bg-slate-200 transition">Sales</button>
+            </div>
+
+            <!-- Contenido de Tab -->
+            <div id="function-content" class="animate-pop">
+                <!-- Se llena con JS -->
+            </div>
+        </section>
+
+        <!-- Zona de Práctica -->
+        <section id="practica" class="mb-16">
+            <div class="bg-slate-900 text-white rounded-[3.5rem] p-10 md:p-16 relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-64 h-64 bg-emerald-500/10 rounded-full blur-3xl"></div>
+                
+                <h2 class="text-3xl font-bold mb-8 text-center">Desafío de Nomenclatura</h2>
+                
+                <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                    <div class="bg-slate-800/50 p-6 rounded-3xl border border-slate-700">
+                        <h4 class="text-emerald-400 font-bold mb-3 uppercase tracking-widest text-xs">Identifica la Fórmula</h4>
+                        <p class="text-lg mb-4">¿Cuál es la fórmula del <strong>Hidróxido de Magnesio</strong>?</p>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button onclick="checkQuiz(this, false)" class="p-3 bg-slate-700 hover:bg-slate-600 rounded-xl transition text-sm">MgOH</button>
+                            <button onclick="checkQuiz(this, true)" class="p-3 bg-slate-700 hover:bg-slate-600 rounded-xl transition text-sm">Mg(OH)₂</button>
+                        </div>
+                    </div>
+                    <div class="bg-slate-800/50 p-6 rounded-3xl border border-slate-700">
+                        <h4 class="text-emerald-400 font-bold mb-3 uppercase tracking-widest text-xs">Nombra el Compuesto</h4>
+                        <p class="text-lg mb-4">¿Cómo se llama el compuesto <strong>H₂SO₄</strong>?</p>
+                        <div class="grid grid-cols-1 gap-2">
+                            <button onclick="checkQuiz(this, true)" class="p-3 bg-slate-700 hover:bg-slate-600 rounded-xl transition text-sm text-left">Ácido Sulfúrico</button>
+                            <button onclick="checkQuiz(this, false)" class="p-3 bg-slate-700 hover:bg-slate-600 rounded-xl transition text-sm text-left">Ácido Sulfuroso</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-10 bg-slate-800/30 p-6 rounded-3xl border border-slate-700 max-w-2xl mx-auto">
+                    <h4 class="text-emerald-400 font-bold mb-4 uppercase tracking-widest text-xs text-center">Ejercicio de Estados de Oxidación</h4>
+                    <p class="text-center mb-4">¿Cuál es el estado de oxidación del hierro en el compuesto Fe₂O₃?</p>
+                    <div class="grid grid-cols-3 gap-3">
+                        <button onclick="checkValenceQuiz(this, false)" class="p-4 bg-slate-700 hover:bg-slate-600 rounded-xl transition">+1</button>
+                        <button onclick="checkValenceQuiz(this, false)" class="p-4 bg-slate-700 hover:bg-slate-600 rounded-xl transition">+2</button>
+                        <button onclick="checkValenceQuiz(this, true)" class="p-4 bg-slate-700 hover:bg-slate-600 rounded-xl transition">+3</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Perfil Docente -->
+        <section class="bg-white rounded-[3rem] p-8 md:p-12 card-shadow border border-emerald-100 flex flex-col md:flex-row items-center gap-8">
+            <div class="w-32 h-32 bg-emerald-100 rounded-full flex items-center justify-center text-5xl">🧪</div>
+            <div class="flex-1 text-center md:text-left">
+                <h2 class="text-3xl font-bold text-slate-900 mb-2">Prof. Carlos Alberto Martinez Sibaja</h2>
+                <p class="text-slate-500 text-lg mb-4">Enseñando a descifrar el código de la materia. Contacta para profundizar en química orgánica e inorgánica.</p>
+                <div class="flex flex-wrap justify-center md:justify-start gap-4 text-sm font-bold">
+                    <span class="bg-slate-100 px-4 py-2 rounded-full">📩 carlossibaja644@gmail.com</span>
+                    <span class="bg-slate-100 px-4 py-2 rounded-full">📞 3103106954</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="py-12 text-center text-slate-400 text-sm">
+        <p>&copy; 2026 - Mundo Química Interactiva - Guía de Nomenclatura Inorgánica</p>
+    </footer>
+
+    <script>
+        const data = {
+            oxidos: {
+                title: "Óxidos (Básicos y Ácidos)",
+                desc: "Combinación del oxígeno (-2) con un metal o no metal.",
+                formula: "MₓOᵧ",
+                rules: [
+                    "Básicos: Metal + Oxígeno. Ej: CaO (Óxido de calcio).",
+                    "Ácidos (Anhidridos): No Metal + Oxígeno. Ej: CO₂ (Dióxido de carbono).",
+                    "Regla Stock: Óxido de [Elemento] (N° Oxidación)."
+                ],
+                examples: [
+                    {f: "Na₂O", n: "Óxido de sodio"},
+                    {f: "Fe₂O₃", n: "Óxido de hierro (III)"},
+                    {f: "SO₃", n: "Trióxido de azufre"}
+                ]
+            },
+            hidroxidos: {
+                title: "Hidróxidos (Bases)",
+                desc: "Combinación de un metal con el grupo hidroxilo (OH⁻¹).",
+                formula: "M(OH)ₙ",
+                rules: [
+                    "Se forman por la reacción de un óxido básico con agua.",
+                    "El número de grupos OH depende de la valencia del metal.",
+                    "Se nombran como 'Hidróxido de [Metal]'."
+                ],
+                examples: [
+                    {f: "NaOH", n: "Hidróxido de sodio (Sosa)"},
+                    {f: "Al(OH)₃", n: "Hidróxido de aluminio"},
+                    {f: "Ca(OH)₂", n: "Hidróxido de calcio"}
+                ]
+            },
+            acidos: {
+                title: "Ácidos (Hidrácidos y Oxácidos)",
+                desc: "Compuestos que liberan iones H⁺ en solución.",
+                formula: "HₓA o HₓXOᵧ",
+                rules: [
+                    "Hidrácidos: H + No Metal (S, Se, Te, F, Cl, Br, I). Ej: HCl.",
+                    "Oxácidos: H + No Metal + Oxígeno. Ej: H₂SO₄.",
+                    "Tradicional: Terminación -hídrico (hidrácidos) o -oso/-ico (oxácidos)."
+                ],
+                examples: [
+                    {f: "HCl", n: "Ácido clorhídrico"},
+                    {f: "HNO₃", n: "Ácido nítrico"},
+                    {f: "H₃PO₄", n: "Ácido fosfórico"}
+                ]
+            },
+            hidruros: {
+                title: "Hidruros",
+                desc: "Combinación de un elemento con hidrógeno.",
+                formula: "MHₙ / HₙNM",
+                rules: [
+                    "Metálicos: Metal + H (-1). Ej: LiH (Hidruro de litio).",
+                    "No Metálicos: No Metal + H (+1). Algunos tienen nombres especiales.",
+                    "Especiales: NH₃ (Amoniaco), CH₄ (Metano)."
+                ],
+                examples: [
+                    {f: "KH", n: "Hidruro de potasio"},
+                    {f: "CaH₂", n: "Hidruro de calcio"},
+                    {f: "PH₃", n: "Fosfina"}
+                ]
+            },
+            sales: {
+                title: "Sales (Binarias y Oxisales)",
+                desc: "Producto de la reacción entre un ácido y una base.",
+                formula: "MₓAᵧ / Mₓ(XOᵧ)ᵤ",
+                rules: [
+                    "Binarias: Metal + No Metal. Ej: NaCl.",
+                    "Oxisales: Metal + No Metal + Oxígeno. Ej: CaCO₃.",
+                    "Cambio de sufijos: -oso por -ito, -ico por -ato."
+                ],
+                examples: [
+                    {f: "NaCl", n: "Cloruro de sodio"},
+                    {f: "KMnO₄", n: "Permanganato de potasio"},
+                    {f: "CuSO₄", n: "Sulfato de cobre (II)"}
+                ]
+            }
+        };
+
+        const contentDiv = document.getElementById('function-content');
+
+        function showFunction(key) {
+            const item = data[key];
+            
+            // Actualizar botones
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('tab-active'));
+            document.getElementById(`tab-${key}`).classList.add('tab-active');
+
+            // Renderizar contenido
+            contentDiv.innerHTML = `
+                <div class="grid lg:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <h3 class="text-2xl font-bold text-emerald-900 mb-2">${item.title}</h3>
+                        <p class="text-slate-600 mb-6">${item.desc}</p>
+                        
+                        <div class="space-y-4">
+                            <h4 class="font-bold text-sm uppercase tracking-widest text-slate-400">Reglas de Llenado</h4>
+                            <ul class="space-y-2">
+                                ${item.rules.map(r => `
+                                    <li class="flex items-start gap-2 text-sm text-slate-700">
+                                        <span class="text-emerald-500 mt-1">•</span> ${r}
+                                    </li>
+                                `).join('')}
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="space-y-6">
+                        <div class="formula-box p-8 rounded-[2.5rem] text-white text-center shadow-xl">
+                            <div class="text-xs uppercase font-bold opacity-60 mb-2 tracking-widest">Estructura General</div>
+                            <div class="text-5xl font-bold math-font">${item.formula}</div>
+                        </div>
+
+                        <div class="bg-slate-50 p-6 rounded-3xl border border-slate-200">
+                            <h4 class="font-bold text-xs uppercase tracking-widest text-slate-400 mb-4">Ejemplos Comunes</h4>
+                            <div class="space-y-3">
+                                ${item.examples.map(ex => `
+                                    <div class="flex justify-between items-center bg-white p-3 rounded-xl border border-slate-100 shadow-sm">
+                                        <span class="font-bold text-emerald-700">${ex.f}</span>
+                                        <span class="text-xs text-slate-500 italic">${ex.n}</span>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function checkQuiz(btn, isCorrect) {
+            const allButtons = btn.parentElement.querySelectorAll('button');
+            allButtons.forEach(b => b.disabled = true);
+            
+            if (isCorrect) {
+                btn.classList.add('bg-emerald-600', 'text-white');
+                btn.innerHTML = "¡Correcto! ✨";
+            } else {
+                btn.classList.add('bg-rose-600', 'text-white');
+                btn.innerHTML = "Intenta de nuevo ❌";
+                
+                // Encuentra la respuesta correcta y resáltala
+                allButtons.forEach(b => {
+                    if (b !== btn && b.onclick.toString().includes('true')) {
+                        b.classList.add('bg-emerald-600', 'text-white');
+                        b.innerHTML = "Respuesta correcta";
+                    }
+                });
+            }
+        }
+
+        function checkValenceQuiz(btn, isCorrect) {
+            const allButtons = btn.parentElement.querySelectorAll('button');
+            allButtons.forEach(b => b.disabled = true);
+            
+            if (isCorrect) {
+                btn.classList.add('bg-emerald-600', 'text-white');
+                btn.innerHTML = "¡Correcto! +3 ✨";
+            } else {
+                btn.classList.add('bg-rose-600', 'text-white');
+                btn.innerHTML = "Incorrecto ❌";
+                
+                // Encuentra la respuesta correcta y resáltala
+                allButtons.forEach(b => {
+                    if (b.onclick.toString().includes('true')) {
+                        b.classList.add('bg-emerald-600', 'text-white');
+                        b.innerHTML = "¡Correcto! +3 ✨";
+                    }
+                });
+            }
+        }
+
+        window.onload = () => showFunction('oxidos');
+    </script>
+
+  <script defer src="/assets/site-shell.js"></script>
+</body>
+</html>

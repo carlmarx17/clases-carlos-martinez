@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Astronomía Homérica: El Cielo de la Ilíada</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-oro: #c5a059;
+            --color-bronce: #cd7f32;
+            --color-noche: #0a0e1a;
+            --color-pergamino: #f4e9d5;
+            --color-texto: #2c2c2c;
+            --sombra: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Gentium Book Plus', serif; background-color: var(--color-pergamino); color: var(--color-texto); line-height: 1.8; }
+
+        /* --- Estilo Griego / Nav --- */
+        header {
+            background: var(--color-noche);
+            padding: 20px 0;
+            position: fixed; width: 100%; top: 0; z-index: 1000;
+            border-bottom: 4px solid var(--color-oro);
+        }
+        .nav-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 0 20px; }
+        .logo { font-family: 'Cinzel', serif; color: var(--color-oro); font-size: 1.6rem; text-decoration: none; }
+        nav a { color: white; text-decoration: none; margin-left: 25px; font-family: 'Cinzel'; font-size: 0.9rem; transition: 0.3s; }
+        nav a:hover { color: var(--color-oro); }
+
+        /* --- Hero Section --- */
+        .hero {
+            height: 70vh;
+            background: linear-gradient(rgba(10, 14, 26, 0.8), rgba(10, 14, 26, 0.8)), 
+                        url('https://images.unsplash.com/photo-1532971369215-5e206012826c?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover; display: flex; align-items: center; justify-content: center; text-align: center; color: white;
+            border-bottom: 10px double var(--color-oro);
+        }
+        .hero-content h1 { font-family: 'Cinzel'; font-size: 3.5rem; color: var(--color-oro); margin-bottom: 20px; }
+        .hero-content p { font-size: 1.3rem; max-width: 800px; margin: 0 auto; font-style: italic; }
+
+        section { padding: 80px 20px; max-width: 1100px; margin: 0 auto; }
+        .section-title { font-family: 'Cinzel'; text-align: center; font-size: 2.2rem; margin-bottom: 40px; color: var(--color-bronce); border-bottom: 2px solid var(--color-oro); display: inline-block; width: 100%; }
+
+        /* --- Cosmología --- */
+        .escudo-box { display: flex; gap: 40px; align-items: center; flex-wrap: wrap; margin-top: 40px; }
+        .escudo-img { flex: 1; min-width: 300px; position: relative; }
+        .escudo-txt { flex: 1; min-width: 300px; }
+        .quote { font-style: italic; background: #e8dab2; padding: 20px; border-left: 5px solid var(--color-bronce); margin: 20px 0; }
+
+        /* --- Constelaciones Grid --- */
+        .const-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; margin-top: 50px; }
+        .const-card { background: white; padding: 25px; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); border: 1px solid #ddd; }
+        .const-card h3 { font-family: 'Cinzel'; color: var(--color-bronce); margin-bottom: 15px; }
+
+        /* --- Laboratorio Estelar --- */
+        #lab-estelar { background: var(--color-noche); color: white; padding: 40px; border-radius: 20px; margin: 50px 0; border: 4px double var(--color-oro); }
+        .sky-canvas { background: #00050a; width: 100%; height: 400px; border-radius: 10px; border: 1px solid #1e2a44; }
+        .lab-controls { margin-top: 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+        /* --- Recursos Estilo Pergamino --- */
+        .recursos-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; }
+        .recurso-card { background: #fffdf5; padding: 30px; border: 1px solid #d4c5a1; border-radius: 5px; text-align: center; transition: 0.3s; }
+        .recurso-card:hover { transform: translateY(-5px); box-shadow: 0 5px 20px rgba(0,0,0,0.1); border-color: var(--color-oro); }
+        .recurso-card i { font-size: 2.5rem; color: var(--color-bronce); margin-bottom: 15px; }
+        .btn-link { display: inline-block; margin-top: 15px; color: var(--color-bronce); font-family: 'Cinzel'; text-decoration: none; font-weight: bold; }
+
+        footer { background: var(--color-noche); color: white; text-align: center; padding: 60px 0; border-top: 4px solid var(--color-oro); }
+
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 2rem; }
+            .lab-controls { grid-template-columns: 1fr; }
+        }
+    </style>
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/assets/site-shell.css">
+  <meta name="site-route" content="/mundos-literarios-excusive/odisea/astronomia-homerica">
+  <meta name="site-category" content="Mundos Literarios">
+  <meta name="site-label" content="Astronomía Homérica: El Cielo de la Ilíada">
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">ASTRONOMÍA HOMÉRICA</a>
+            <nav>
+                <a href="#cosmos">Cosmología</a>
+                <a href="#constelaciones">Constelaciones</a>
+                <a href="#navegacion">Navegación</a>
+                <a href="#recursos">Recursos</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>El Cielo de Aquiles</h1>
+            <p>"Allí puso la tierra, el cielo y el mar, el sol infatigable y la luna llena, y las estrellas que el cielo coronan."</p>
+            <p style="font-size: 0.9rem; color: var(--color-oro); margin-top: 15px;">— Homero, Ilíada, Canto XVIII</p>
+        </div>
+    </section>
+
+    <section id="cosmos">
+        <h2 class="section-title">La Cosmología del Siglo VIII a.C.</h2>
+        <div class="escudo-box">
+            <div class="escudo-img">
+                
+                <p style="font-size: 0.8rem; text-align: center; margin-top: 10px;">Reconstrucción teórica del Escudo grabado por Hefesto.</p>
+            </div>
+            <div class="escudo-txt">
+                <h3>El Universo Circular</h3>
+                <p>Para Homero, el mundo es un disco plano rodeado por el inmenso río **Océano**. El cielo es una bóveda de bronce o hierro donde los astros se mueven en trayectorias cíclicas.</p>
+                <div class="quote">
+                    "Hizo aparecer también al río Océano, que corría por el borde extremo del escudo bien construido."
+                </div>
+                <p>Este sistema de referencia es geocéntrico y limitado, pero de una precisión asombrosa para la navegación práctica y el ciclo agrícola.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="constelaciones">
+        <h2 class="section-title">Las Constelaciones de la Ilíada</h2>
+        <p style="text-align: center;">Hefesto no grabó estrellas al azar, sino las más brillantes que regían el destino de los héroes:</p>
+        
+        <div class="const-grid">
+            <div class="const-card">
+                <h3>Las Pléyades</h3>
+                <p>Conocidas como "Las Siete Hermanas". Su aparición marcaba el inicio de la navegación segura en el Egeo y el fin del invierno.</p>
+            </div>
+            <div class="const-card">
+                <h3>Las Híades</h3>
+                <p>Relacionadas con las lluvias (su nombre significa "las lluviosas"). Eran fundamentales para el calendario de los aqueos en el campamento.</p>
+            </div>
+            <div class="const-card">
+                <h3>Orión</h3>
+                <p>"El Gigante Cazador". Siempre persiguiendo a las Pléyades por el firmamento. Símbolo de fuerza y dirección cardinal.</p>
+            </div>
+            <div class="const-card">
+                <h3>La Osa (Arctos)</h3>
+                <p>Llamada también "El Carro". Homero destaca que es la única que nunca se sumerge en el Océano (circumpolar), siendo la guía eterna de los marineros.</p>
+            </div>
+        </div>
+        
+    </section>
+
+    <section id="navegacion">
+        <h2 class="section-title">Navegación Estelar</h2>
+        <div id="lab-estelar">
+            <h3>Laboratorio Virtual: El Rumbo de Odiseo</h3>
+            <p>Ajusta el tiempo de la noche para ver cómo los astros giran alrededor de la Estrella Polar. Observa por qué la Osa Mayor era la guía preferida.</p>
+            
+            <div class="sky-canvas" id="skyBox">
+                <canvas id="starsCanvas"></canvas>
+            </div>
+
+            <div class="lab-controls">
+                <div>
+                    <label>Rotación del Firmamento</label>
+                    <input type="range" id="skyRotation" min="0" max="6.28" step="0.01" value="0" style="width: 100%;">
+                </div>
+                <div style="background: rgba(255,255,255,0.1); padding: 10px; border-radius: 5px;">
+                    <strong>Guía de Navegación:</strong><br>
+                    Busca la Osa Mayor (Arctos). Si la mantienes a tu izquierda, navegas hacia el Este (Troya).
+                </div>
+            </div>
+        </div>
+        
+    </section>
+
+    <section id="recursos">
+        <h2 class="section-title">Recursos Pedagógicos</h2>
+        <div class="recursos-grid">
+            
+            <div class="recurso-card">
+                <i class="fas fa-scroll"></i>
+                <h3>Guías de Estudio</h3>
+                <p>Análisis literario de las referencias astronómicas en los cantos XVIII y V.</p>
+                <a href="#" class="btn-link">Ver Guía PDF</a>
+            </div>
+
+            <div class="recurso-card">
+                <i class="fas fa-compass"></i>
+                <h3>Laboratorio Virtual</h3>
+                <p>Identificador de estrellas basado en las descripciones de Homero.</p>
+                <a href="#lab-estelar" class="btn-link">Ir al Lab</a>
+            </div>
+
+            <div class="recurso-card">
+                <i class="fas fa-feather-alt"></i>
+                <h3>Evaluaciones</h3>
+                <p>Cuestionario: "Los astros y el mito". Evalúa tu comprensión del cosmos griego.</p>
+                <a href="#" class="btn-link">Iniciar Quiz</a>
+            </div>
+
+            <div class="recurso-card">
+                <i class="fas fa-video"></i>
+                <h3>Videos Educativos</h3>
+                <p>Documental corto: "Cómo Hefesto forjó el primer mapa del universo".</p>
+                <a href="#" class="btn-link">Reproducir</a>
+            </div>
+
+            <div class="recurso-card">
+                <i class="fas fa-landmark"></i>
+                <h3>Investigaciones</h3>
+                <p>Arqueoastronomía: ¿Qué tan preciso era el cielo de Homero?</p>
+                <a href="#" class="btn-link">Leer Artículos</a>
+            </div>
+
+            <div class="recurso-card">
+                <i class="fas fa-users"></i>
+                <h3>Foro de Discusión</h3>
+                <p>Debate sobre la influencia de la mitología en la ciencia antigua.</p>
+                <a href="#" class="btn-link">Participar</a>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Tutorías de Humanidades y Ciencias - Carlos Martínez</p>
+            <p style="font-size: 0.8rem; opacity: 0.7; margin-top: 10px;">Basado en las descripciones clásicas de la Ilíada y la Odisea.</p>
+        </div>
+    </footer>
+
+    <script>
+        const canvas = document.getElementById('starsCanvas');
+        const ctx = canvas.getContext('2d');
+        const slider = document.getElementById('skyRotation');
+
+        function resize() {
+            canvas.width = canvas.parentElement.clientWidth;
+            canvas.height = canvas.parentElement.clientHeight;
+        }
+
+        const stars = [];
+        for(let i=0; i<150; i++) {
+            stars.push({
+                r: Math.random() * 300,
+                a: Math.random() * Math.PI * 2,
+                s: Math.random() * 2
+            });
+        }
+
+        // Estrellas de la Osa Mayor (simplificadas)
+        const osaMayor = [
+            {r: 150, a: 0.2}, {r: 160, a: 0.4}, {r: 170, a: 0.6},
+            {r: 190, a: 0.8}, {r: 210, a: 0.7}, {r: 215, a: 0.5}, {r: 195, a: 0.4}
+        ];
+
+        function draw() {
+            ctx.clearRect(0,0, canvas.width, canvas.height);
+            const rot = parseFloat(slider.value);
+            const cx = canvas.width / 2;
+            const cy = canvas.height / 2;
+
+            // Fondo estelar aleatorio
+            ctx.fillStyle = "white";
+            stars.forEach(s => {
+                const x = cx + s.r * Math.cos(s.a + rot);
+                const y = cy + s.r * Math.sin(s.a + rot);
+                ctx.beginPath();
+                ctx.arc(x, y, s.s, 0, Math.PI*2);
+                ctx.fill();
+            });
+
+            // Dibujar Osa Mayor en Dorado
+            ctx.fillStyle = "#c5a059";
+            ctx.strokeStyle = "rgba(197, 160, 89, 0.4)";
+            ctx.beginPath();
+            osaMayor.forEach((s, i) => {
+                const x = cx + s.r * Math.cos(s.a + rot);
+                const y = cy + s.r * Math.sin(s.a + rot);
+                ctx.arc(x, y, 3, 0, Math.PI*2);
+                if(i === 0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+            });
+            ctx.stroke();
+            ctx.fill();
+
+            // Centro (Polo Norte)
+            ctx.fillStyle = "gold";
+            ctx.beginPath(); ctx.arc(cx, cy, 4, 0, Math.PI*2); ctx.fill();
+
+            requestAnimationFrame(draw);
+        }
+
+        window.addEventListener('resize', resize);
+        resize();
+        draw();
+    </script>
+
+  <script defer src="/assets/site-shell.js"></script>
+</body>
+</html>

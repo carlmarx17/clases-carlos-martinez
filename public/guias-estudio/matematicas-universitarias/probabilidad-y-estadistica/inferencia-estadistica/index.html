@@ -1,0 +1,2079 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inferencia Estadística | Prof. Carlos Alberto Martínez</title>
+    <!-- Librerías Externas -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <!-- Chart.js para visualizaciones -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Librería para descarga PDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    
+    <style>
+        :root {
+            --holmes-brown: #2c1e14;
+            --holmes-gold: #c19a28;
+            --paper: #f4ecd8;
+            --ink: #1a1a1a;
+            --detective-blue: #003459;
+            --bg-body: #fdfaf1;
+            --card-bg: #f4ecd8;
+            --text-main: #1a1a1a;
+            --text-muted: #4a4a4a;
+            --header-bg: #2c1e14;
+            --correct-green: #2e7d32;
+            --incorrect-red: #c62828;
+        }
+
+        body.dark-mode {
+            --bg-body: #0a0e14;
+            --card-bg: #161b22;
+            --text-main: #e6edf3;
+            --text-muted: #8b949e;
+            --paper: #161b22;
+            --ink: #e6edf3;
+            --correct-green: #4caf50;
+            --incorrect-red: #f44336;
+        }
+
+        body { 
+            font-family: 'Gentium Book Plus', serif; 
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            transition: all 0.3s ease;
+            scroll-behavior: smooth;
+        }
+
+        .font-cinzel { font-family: 'Cinzel', serif; }
+
+        .hero-bg {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.8)), 
+                        url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .parchment {
+            background-color: var(--card-bg);
+            background-image: url("https://www.transparenttextures.com/patterns/paper-fibers.png");
+            border: 1px solid var(--holmes-gold);
+            box-shadow: 10px 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        header {
+            background: var(--header-bg);
+            border-bottom: 3px solid var(--holmes-gold);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+        }
+
+        .detective-tip {
+            border-left: 5px solid var(--holmes-gold);
+            background: rgba(193, 154, 40, 0.1);
+            padding: 1.5rem;
+            margin: 1rem 0;
+            font-style: italic;
+            border-radius: 0 10px 10px 0;
+        }
+
+        .math-display {
+            background: rgba(0,0,0,0.05);
+            border-radius: 12px;
+            padding: 1.5rem;
+            border: 1px dashed var(--holmes-gold);
+            margin: 1.5rem 0;
+        }
+
+        .dark-mode .math-display {
+            background: rgba(255,255,255,0.05);
+        }
+
+        .dist-btn.active {
+            background: var(--holmes-gold);
+            color: white;
+            border-color: var(--holmes-gold);
+            box-shadow: 0 0 15px rgba(193, 154, 40, 0.4);
+        }
+
+        .step-pill {
+            background: var(--holmes-gold);
+            color: #2c1e14;
+            padding: 2px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .reveal-btn {
+            background: var(--holmes-brown);
+            color: var(--holmes-gold);
+            border: 1px solid var(--holmes-gold);
+            transition: all 0.3s;
+        }
+
+        .reveal-btn:hover {
+            background: var(--holmes-gold);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .mode-toggle {
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+            transition: 0.3s;
+        }
+
+        .mode-toggle:hover {
+            background: var(--holmes-gold);
+        }
+
+        .case-card {
+            transition: transform 0.3s ease;
+        }
+        .case-card:hover {
+            transform: translateY(-5px);
+        }
+
+        canvas {
+            filter: drop-shadow(0 0 10px rgba(0,0,0,0.1));
+        }
+
+        .dark-mode canvas {
+            filter: drop-shadow(0 0 10px rgba(193, 154, 40, 0.2));
+        }
+        
+        /* Estilos para nuevas funciones pedagógicas */
+        .quiz-question {
+            border: 2px solid var(--detective-blue);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            background-color: rgba(0, 52, 89, 0.05);
+        }
+        
+        .quiz-option {
+            display: block;
+            padding: 0.75rem 1rem;
+            margin: 0.5rem 0;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .quiz-option:hover {
+            background-color: rgba(193, 154, 40, 0.1);
+            border-color: var(--holmes-gold);
+        }
+        
+        .quiz-option.correct {
+            background-color: rgba(46, 125, 50, 0.15);
+            border-color: var(--correct-green);
+            color: var(--correct-green);
+        }
+        
+        .quiz-option.incorrect {
+            background-color: rgba(198, 40, 40, 0.15);
+            border-color: var(--incorrect-red);
+            color: var(--incorrect-red);
+        }
+        
+        .explanation-box {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+            margin-top: 1rem;
+        }
+        
+        .explanation-box.show {
+            max-height: 300px;
+        }
+        
+        .progress-bar {
+            height: 10px;
+            background-color: rgba(0, 0, 0, 0.1);
+            border-radius: 5px;
+            overflow: hidden;
+            margin: 1rem 0;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background-color: var(--holmes-gold);
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+        
+        .flashcard {
+            perspective: 1000px;
+            height: 300px;
+            cursor: pointer;
+        }
+        
+        .flashcard-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.8s;
+            transform-style: preserve-3d;
+        }
+        
+        .flashcard.flipped .flashcard-inner {
+            transform: rotateY(180deg);
+        }
+        
+        .flashcard-front, .flashcard-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            border-radius: 20px;
+        }
+        
+        .flashcard-front {
+            background-color: var(--card-bg);
+            border: 2px solid var(--holmes-gold);
+        }
+        
+        .flashcard-back {
+            background-color: var(--detective-blue);
+            color: white;
+            transform: rotateY(180deg);
+        }
+        
+        .timeline {
+            position: relative;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 6px;
+            background-color: var(--holmes-gold);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -3px;
+        }
+        
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            width: 50%;
+            box-sizing: border-box;
+        }
+        
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 25px;
+            height: 25px;
+            right: -13px;
+            background-color: var(--paper);
+            border: 4px solid var(--holmes-gold);
+            top: 15px;
+            border-radius: 50%;
+            z-index: 1;
+        }
+        
+        .timeline-item:nth-child(odd) {
+            left: 0;
+        }
+        
+        .timeline-item:nth-child(even) {
+            left: 50%;
+        }
+        
+        .timeline-item:nth-child(even)::after {
+            left: -13px;
+        }
+        
+        .simulator-controls {
+            background: rgba(0, 0, 0, 0.05);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .btn-pedagogico {
+            background: linear-gradient(135deg, var(--holmes-gold), #a87c1f);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(193, 154, 40, 0.3);
+        }
+        
+        .btn-pedagogico:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(193, 154, 40, 0.5);
+        }
+        
+        .btn-pedagogico:active {
+            transform: translateY(1px);
+        }
+        
+        .concept-map {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .concept-node {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 1.5rem;
+            border: 2px solid transparent;
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .concept-node:hover {
+            border-color: var(--holmes-gold);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .concept-node.central {
+            border-color: var(--holmes-gold);
+            border-width: 3px;
+            background: rgba(193, 154, 40, 0.05);
+        }
+        
+        .print-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 100;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--holmes-gold);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s;
+        }
+        
+        .print-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        @media screen and (max-width: 768px) {
+            .timeline::after {
+                left: 31px;
+            }
+            
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+            
+            .timeline-item::after {
+                left: 18px;
+            }
+            
+            .timeline-item:nth-child(even) {
+                left: 0;
+            }
+        }
+    </style>
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/assets/site-shell.css">
+  <meta name="site-route" content="/guias-estudio/matematicas-universitarias/probabilidad-y-estadistica/inferencia-estadistica">
+  <meta name="site-category" content="Matemáticas">
+  <meta name="site-label" content="Inferencia Estadistica">
+</head>
+<body class="pt-20">
+
+    <header class="fixed top-0 w-full z-50 py-3">
+        <div class="max-w-7xl mx-auto px-4 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <i class="fas fa-search text-holmes-gold text-2xl"></i>
+                <a href="#" class="font-cinzel text-xl text-white tracking-widest uppercase">HOLMES<span class="text-holmes-gold">ESTADÍSTICO</span></a>
+            </div>
+            <nav class="hidden lg:flex gap-8 font-cinzel text-[10px] uppercase tracking-[0.2em]">
+                <a href="#teoria" class="text-white hover:text-holmes-gold transition">Guía Teórica</a>
+                <a href="#distribuciones" class="text-white hover:text-holmes-gold transition">Funciones</a>
+                <a href="#calculadora" class="text-white hover:text-holmes-gold transition">Inferencia</a>
+                <a href="#quiz" class="text-white hover:text-holmes-gold transition">Autoevaluación</a>
+                <a href="#herramientas" class="text-white hover:text-holmes-gold transition">Herramientas</a>
+                <a href="#casos" class="text-white hover:text-holmes-gold transition">Códice Casos</a>
+                <a href="#contacto" class="text-white hover:text-holmes-gold transition">Audiencia</a>
+            </nav>
+            <div class="flex items-center gap-4">
+                <div class="mode-toggle" id="modeBtn" title="Cambiar Iluminación">
+                    <i class="fas fa-moon text-white" id="modeIcon"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative h-[65vh] flex items-center justify-center text-center hero-bg">
+        <div class="px-4 max-w-5xl z-10">
+            <h1 class="font-cinzel text-5xl md:text-8xl text-holmes-gold mb-6 font-bold drop-shadow-2xl tracking-tighter uppercase">Inferencia Criminal</h1>
+            <p class="text-xl md:text-3xl text-white italic font-light drop-shadow-lg mb-8">"No hay nada más engañoso que un hecho obvio."</p>
+            <div class="h-1 w-32 bg-holmes-gold mx-auto"></div>
+            <p class="text-white mt-6 max-w-3xl mx-auto text-lg">Una aventura pedagógica en el mundo de la estadística inferencial</p>
+        </div>
+    </section>
+
+    <main class="max-w-7xl mx-auto px-4 py-16 space-y-32">
+
+        <!-- Sección de Teoría para Examen -->
+        <section id="teoria" class="scroll-mt-24">
+            <div class="text-center mb-16">
+                <h2 class="font-cinzel text-4xl text-holmes-gold mb-4 uppercase">Tratado de Inferencia Moderna</h2>
+                <p class="text-slate-500 italic">"Los datos, los datos, los datos. No puedo hacer ladrillos sin arcilla."</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Tarjeta 1 -->
+                <div class="parchment p-8 rounded-2xl border-t-4 border-holmes-gold">
+                    <h3 class="font-cinzel text-xl font-bold mb-4 text-detective-blue underline uppercase">I. La Verdad Bayesiana</h3>
+                    <p class="text-sm opacity-90 leading-relaxed">
+                        El Teorema de Bayes es el proceso de actualización de creencias. Empezamos con una sospecha inicial ($P(H)$) y la ajustamos con evidencia ($E$).
+                    </p>
+                    <div class="math-display text-center text-xl">
+                        $$P(H|E) = \frac{P(E|H) \cdot P(H)}{P(E)}$$
+                    </div>
+                    <p class="text-xs italic text-slate-500 mt-2">Deducción: El resultado es la probabilidad posterior.</p>
+                    <button onclick="showExample('bayes')" class="btn-pedagogico w-full mt-4">Ver Ejemplo Interactivo</button>
+                </div>
+
+                <!-- Tarjeta 2 -->
+                <div class="parchment p-8 rounded-2xl border-t-4 border-holmes-gold">
+                    <h3 class="font-cinzel text-xl font-bold mb-4 text-detective-blue underline uppercase">II. Pruebas de Hipótesis</h3>
+                    <p class="text-sm opacity-90 leading-relaxed mb-4">
+                        En el tribunal estadístico, se presume la inocencia ($H_0$). Solo la rechazamos si la evidencia es "extremadamente inusual" bajo esa presunción.
+                    </p>
+                    <ul class="text-xs space-y-2">
+                        <li><i class="fas fa-check-circle text-holmes-gold mr-2"></i> <strong>Hipótesis Nula ($H_0$):</strong> No hay efecto/crimen.</li>
+                        <li><i class="fas fa-exclamation-triangle text-holmes-gold mr-2"></i> <strong>P-valor:</strong> Probabilidad de hallar lo observado si $H_0$ es cierta.</li>
+                    </ul>
+                    <div class="detective-tip text-xs mt-4">
+                        <strong>Regla de Oro:</strong> Si p-valor < $\alpha$, rechazamos al sospechoso.
+                    </div>
+                    <button onclick="showExample('hipotesis')" class="btn-pedagogico w-full mt-4">Simular Prueba</button>
+                </div>
+
+                <!-- Tarjeta 3 -->
+                <div class="parchment p-8 rounded-2xl border-t-4 border-holmes-gold">
+                    <h3 class="font-cinzel text-xl font-bold mb-4 text-detective-blue underline uppercase">III. El Error Judicial</h3>
+                    <p class="text-sm opacity-90 leading-relaxed">
+                        Todo detective puede errar. Cuantificamos nuestra incertidumbre para minimizar la injusticia.
+                    </p>
+                    <div class="space-y-3 mt-4 text-xs">
+                        <div class="p-2 bg-red-500/10 rounded">
+                            <strong>Error Tipo I:</strong> Condenar a un inocente (Rechazar $H_0$ siendo verdadera).
+                        </div>
+                        <div class="p-2 bg-blue-500/10 rounded">
+                            <strong>Error Tipo II:</strong> Dejar libre al culpable (No rechazar $H_0$ siendo falsa).
+                        </div>
+                    </div>
+                    <button onclick="showExample('error')" class="btn-pedagogico w-full mt-4">Analizar Errores</button>
+                </div>
+            </div>
+            
+            <!-- Mapa Conceptual Interactivo -->
+            <div class="mt-16">
+                <h3 class="font-cinzel text-2xl text-center text-holmes-gold mb-8 uppercase">Mapa Conceptual de Inferencia</h3>
+                <div class="concept-map">
+                    <div class="concept-node central">
+                        <h4 class="font-bold text-lg mb-2">Inferencia Estadística</h4>
+                        <p class="text-sm">Conclusión sobre poblaciones a partir de muestras</p>
+                    </div>
+                    <div class="concept-node">
+                        <h4 class="font-bold mb-1">Estimación</h4>
+                        <p class="text-xs">Puntual y por intervalos</p>
+                    </div>
+                    <div class="concept-node">
+                        <h4 class="font-bold mb-1">Prueba de Hipótesis</h4>
+                        <p class="text-xs">Contraste de afirmaciones</p>
+                    </div>
+                    <div class="concept-node">
+                        <h4 class="font-bold mb-1">Teorema Central del Límite</h4>
+                        <p class="text-xs">Fundamento de la inferencia</p>
+                    </div>
+                    <div class="concept-node">
+                        <h4 class="font-bold mb-1">Distribuciones Muestrales</h4>
+                        <p class="text-xs">Normal, t, χ², F</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Funciones Dinámicas MEJORADA con controles -->
+        <section id="distribuciones" class="scroll-mt-24">
+            <div class="text-center mb-16">
+                <h2 class="font-cinzel text-3xl text-holmes-gold mb-2 uppercase tracking-tighter">Códice de Funciones</h2>
+                <p class="text-slate-500">"El mundo está lleno de cosas obvias que nadie observa jamás."</p>
+            </div>
+
+            <div class="parchment p-8 md:p-12 rounded-[2.5rem] shadow-2xl">
+                <div class="flex flex-wrap justify-center gap-4 mb-12">
+                    <button onclick="updateDist('normal')" id="btn-normal" class="dist-btn active px-8 py-3 border border-holmes-gold rounded-full font-cinzel text-xs transition-all uppercase">Distribución Normal</button>
+                    <button onclick="updateDist('binomial')" id="btn-binomial" class="dist-btn px-8 py-3 border border-holmes-gold rounded-full font-cinzel text-xs transition-all uppercase">Binomial</button>
+                    <button onclick="updateDist('poisson')" id="btn-poisson" class="dist-btn px-8 py-3 border border-holmes-gold rounded-full font-cinzel text-xs transition-all uppercase">Poisson</button>
+                    <button onclick="updateDist('tstudent')" id="btn-tstudent" class="dist-btn px-8 py-3 border border-holmes-gold rounded-full font-cinzel text-xs transition-all uppercase">t-Student</button>
+                </div>
+
+                <!-- Controles para parámetros -->
+                <div id="paramControls" class="simulator-controls mb-8">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-bold mb-2">Media (μ)</label>
+                            <input type="range" id="paramMean" min="0" max="100" value="50" class="w-full" oninput="updateDistributionParams()">
+                            <div class="flex justify-between text-xs">
+                                <span id="meanValue">50</span>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold mb-2">Desviación Estándar (σ)</label>
+                            <input type="range" id="paramStd" min="1" max="30" value="10" class="w-full" oninput="updateDistributionParams()">
+                            <div class="flex justify-between text-xs">
+                                <span id="stdValue">10</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-4" id="extraParams"></div>
+                </div>
+
+                <div class="grid lg:grid-cols-2 gap-16 items-center">
+                    <div class="space-y-6">
+                        <h3 class="font-cinzel text-3xl text-detective-blue font-bold" id="distTitle">Curva Normal</h3>
+                        <p class="opacity-80 leading-relaxed text-lg" id="distDesc">La campana de Gauss rige las estaturas, el peso y los errores de observación. Holmes la utiliza para identificar sospechosos que se salen de la norma poblacional.</p>
+                        <div class="math-display text-xl" id="distFormula">
+                            $$f(x) = \frac{1}{\sigma\sqrt{2\pi}} e^{-\frac{1}{2}\left(\frac{x-\mu}{\sigma}\right)^2}$$
+                        </div>
+                        <div id="distProperties" class="text-sm">
+                            <p><strong>Propiedades:</strong> Simétrica, media=mediana=moda, regla 68-95-99.7</p>
+                        </div>
+                    </div>
+                    <div class="bg-black/5 dark:bg-white/5 p-8 rounded-3xl border-2 border-dashed border-holmes-gold min-h-[350px] flex items-center justify-center">
+                        <canvas id="distCanvas" class="w-full h-72"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Calculadora de Inferencia MEJORADA -->
+        <section id="calculadora" class="mb-24 bg-holmes-brown text-white p-12 md:p-24 rounded-[4rem] shadow-2xl border-t-8 border-holmes-gold relative overflow-hidden">
+            <div class="absolute top-0 right-0 p-10 opacity-10 hidden md:block">
+                <i class="fas fa-pipe text-[15rem]"></i>
+            </div>
+            
+            <div class="grid lg:grid-cols-2 gap-16 items-center relative z-10">
+                <div>
+                    <h2 class="font-cinzel text-4xl text-holmes-gold mb-8 uppercase font-bold">Laboratorio Bayesiano</h2>
+                    <p class="text-slate-400 mb-12 text-lg italic">"Dato! Dato! Dato! No puedo hacer ladrillos sin arcilla."</p>
+                    
+                    <div class="space-y-12">
+                        <div class="space-y-4">
+                            <label class="flex justify-between text-xs font-bold uppercase tracking-widest text-slate-400">
+                                Sospecha Inicial \(P(H)\)
+                                <span class="text-holmes-gold text-2xl font-mono" id="valPrior">10%</span>
+                            </label>
+                            <input type="range" id="inputPrior" min="1" max="99" value="10" class="w-full h-2 bg-slate-700 rounded-lg appearance-none cursor-pointer">
+                            <p class="text-xs text-slate-400">Probabilidad a priori de que la hipótesis sea cierta</p>
+                        </div>
+                        <div class="space-y-4">
+                            <label class="flex justify-between text-xs font-bold uppercase tracking-widest text-slate-400">
+                                Calidad de Evidencia \(P(E|H)\)
+                                <span class="text-holmes-gold text-2xl font-mono" id="valVer">80%</span>
+                            </label>
+                            <input type="range" id="inputVer" min="1" max="99" value="80" class="w-full h-2 bg-slate-700 rounded-lg appearance-none cursor-pointer">
+                            <p class="text-xs text-slate-400">Probabilidad de observar la evidencia si la hipótesis es cierta</p>
+                        </div>
+                        <div class="space-y-4">
+                            <label class="flex justify-between text-xs font-bold uppercase tracking-widest text-slate-400">
+                                Falsa Alarma \(P(E|\neg H)\)
+                                <span class="text-holmes-gold text-2xl font-mono" id="valFalseAlarm">25%</span>
+                            </label>
+                            <input type="range" id="inputFalseAlarm" min="1" max="99" value="25" class="w-full h-2 bg-slate-700 rounded-lg appearance-none cursor-pointer">
+                            <p class="text-xs text-slate-400">Probabilidad de observar la evidencia si la hipótesis es falsa</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white/10 backdrop-blur-xl p-16 rounded-[3rem] border border-white/20 text-center shadow-2xl">
+                    <h4 class="text-xs font-bold text-slate-300 uppercase tracking-widest mb-6">Probabilidad Posterior de Culpabilidad</h4>
+                    <div class="text-9xl font-bold text-holmes-gold mb-6 transition-all duration-500" id="resPosterior">28.5%</div>
+                    <div class="text-sm text-slate-400 italic">"Actualizado mediante Deducción Matemática"</div>
+                    
+                    <div class="mt-8">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="posteriorBar"></div>
+                        </div>
+                        <div class="flex justify-between text-xs text-slate-400">
+                            <span>Inocente (0%)</span>
+                            <span>Culpable (100%)</span>
+                        </div>
+                    </div>
+                    
+                    <button onclick="explainBayesCalculation()" class="btn-pedagogico mt-8 w-full">Explicar Cálculo Paso a Paso</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- NUEVA SECCIÓN: Autoevaluación -->
+        <section id="quiz" class="scroll-mt-24">
+            <div class="text-center mb-16">
+                <h2 class="font-cinzel text-4xl text-holmes-gold mb-4 uppercase">Prueba de Deducción Estadística</h2>
+                <p class="text-slate-500 italic">"Mi mente se rebela ante el estancamiento. Dame problemas, dame trabajo."</p>
+            </div>
+
+            <div class="parchment p-8 rounded-3xl">
+                <div class="text-center mb-8">
+                    <h3 class="font-cinzel text-2xl text-detective-blue mb-2">Autoevaluación Interactiva</h3>
+                    <p class="text-slate-600">Responde las siguientes preguntas para evaluar tu comprensión</p>
+                    <div class="flex justify-center mt-4">
+                        <div class="progress-bar w-64">
+                            <div class="progress-fill" id="quizProgress" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <p class="text-sm mt-2" id="quizScore">Puntuación: 0/5</p>
+                </div>
+
+                <div id="quizContainer">
+                    <!-- Preguntas cargadas por JavaScript -->
+                </div>
+
+                <div class="text-center mt-8">
+                    <button onclick="resetQuiz()" class="btn-pedagogico px-8">Reiniciar Prueba</button>
+                    <button onclick="showQuizAnswers()" class="btn-pedagogico px-8 ml-4" style="background: var(--detective-blue);">Ver Soluciones</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- NUEVA SECCIÓN: Herramientas Pedagógicas -->
+        <section id="herramientas" class="scroll-mt-24">
+            <div class="text-center mb-16">
+                <h2 class="font-cinzel text-4xl text-holmes-gold mb-4 uppercase">Arsenal del Detective Estadístico</h2>
+                <p class="text-slate-500 italic">"Es un error capital teorizar antes de poseer datos."</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Flash Cards -->
+                <div class="parchment p-8 rounded-3xl">
+                    <h3 class="font-cinzel text-2xl text-detective-blue mb-4">Cartas de Memoria</h3>
+                    <p class="mb-6">Practica los conceptos clave con estas tarjetas interactivas</p>
+                    
+                    <div class="flashcard mb-6" id="flashcard" onclick="flipFlashcard()">
+                        <div class="flashcard-inner">
+                            <div class="flashcard-front">
+                                <h4 class="font-bold text-xl mb-4" id="flashcardTerm">P-valor</h4>
+                                <p class="text-center">Haz clic para ver la definición</p>
+                                <i class="fas fa-sync-alt mt-4 text-holmes-gold"></i>
+                            </div>
+                            <div class="flashcard-back">
+                                <p class="text-center text-lg" id="flashcardDefinition">Probabilidad de obtener resultados al menos tan extremos como los observados, asumiendo que la hipótesis nula es cierta.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center">
+                        <button onclick="nextFlashcard()" class="btn-pedagogico">Siguiente Concepto</button>
+                    </div>
+                </div>
+
+                <!-- Simulador de Teorema Central del Límite -->
+                <div class="parchment p-8 rounded-3xl">
+                    <h3 class="font-cinzel text-2xl text-detective-blue mb-4">Simulador TCL</h3>
+                    <p class="mb-6">Visualiza cómo funciona el Teorema Central del Límite</p>
+                    
+                    <div class="simulator-controls mb-6">
+                        <div class="mb-4">
+                            <label class="block text-sm font-bold mb-2">Tamaño de Muestra (n)</label>
+                            <input type="range" id="sampleSize" min="5" max="100" value="30" class="w-full" oninput="updateCLTSimulation()">
+                            <div class="flex justify-between text-xs">
+                                <span id="sampleSizeValue">30</span>
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <label class="block text-sm font-bold mb-2">Número de Muestras</label>
+                            <input type="range" id="numSamples" min="10" max="1000" value="100" class="w-full" oninput="updateCLTSimulation()">
+                            <div class="flex justify-between text-xs">
+                                <span id="numSamplesValue">100</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="h-64 bg-black/5 dark:bg-white/5 rounded-xl flex items-center justify-center">
+                        <canvas id="cltCanvas"></canvas>
+                    </div>
+                    
+                    <div class="text-center mt-6">
+                        <button onclick="runCLTSimulation()" class="btn-pedagogico">Simular Muestreo</button>
+                    </div>
+                </div>
+
+                <!-- Línea de tiempo histórica -->
+                <div class="parchment p-8 rounded-3xl md:col-span-2">
+                    <h3 class="font-cinzel text-2xl text-detective-blue mb-8 text-center">Cronología de la Inferencia Estadística</h3>
+                    
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="parchment p-6">
+                                <h4 class="font-bold text-lg">1713 - Ars Conjectandi</h4>
+                                <p class="text-sm">Jacob Bernoulli publica la ley de los grandes números.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="parchment p-6">
+                                <h4 class="font-bold text-lg">1763 - Teorema de Bayes</h4>
+                                <p class="text-sm">Publicación póstuma del trabajo de Thomas Bayes sobre probabilidad inversa.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="parchment p-6">
+                                <h4 class="font-bold text-lg">1809 - Método de Mínimos Cuadrados</h4>
+                                <p class="text-sm">Carl Friedrich Gauss desarrolla el método para ajustar observaciones.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="parchment p-6">
+                                <h4 class="font-bold text-lg">1908 - Distribución t</h4>
+                                <p class="text-sm">William Sealy Gosset publica bajo el pseudónimo "Student".</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="parchment p-6">
+                                <h4 class="font-bold text-lg">1925 - Pruebas de Hipótesis</h4>
+                                <p class="text-sm">Ronald Fisher desarrolla los fundamentos de las pruebas de significancia.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Códice de Casos Resueltos Paso a Paso -->
+        <section id="casos" class="scroll-mt-24 pb-20">
+            <div class="text-center mb-16">
+                <h2 class="font-cinzel text-5xl text-holmes-gold mb-4 uppercase font-bold">Expedientes del Maestro</h2>
+                <p class="text-slate-500 italic">"Una vez eliminado lo imposible, lo que queda debe ser la verdad."</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-10">
+                <!-- Caso 1 -->
+                <div class="parchment p-10 rounded-3xl border-l-8 border-detective-blue case-card">
+                    <div class="flex justify-between items-start mb-6">
+                        <h3 class="font-cinzel text-2xl font-bold text-detective-blue">I. El Carruaje Azul</h3>
+                        <span class="bg-detective-blue/10 text-detective-blue px-4 py-1 rounded-full text-[10px] font-bold uppercase">Bayes</span>
+                    </div>
+                    <p class="opacity-90 mb-6">Un carruaje atropelló a un transeúnte. El 15% son Azules. Un testigo afirma que era Azul. Su precisión identificando colores en la noche es del 80%.</p>
+                    
+                    <button onclick="toggleSolve('solve1')" class="w-full reveal-btn py-4 rounded-xl font-bold text-xs tracking-widest uppercase shadow-lg">Analizar Paso a Paso</button>
+                    
+                    <div id="solve1" class="hidden mt-8 space-y-6 bg-black/5 dark:bg-white/5 p-6 rounded-2xl border border-holmes-gold/30">
+                        <p class="text-sm"><span class="step-pill">1</span> <strong>Planteamiento:</strong> \(P(Azul)=0.15\), \(P(Verde)=0.85\). Precisión \(P(Testigo|Azul)=0.80\).</p>
+                        <p class="text-sm"><span class="step-pill">2</span> <strong>Probabilidad Total:</strong> El testigo dirá "Azul" si acierta con uno azul O si yerra con uno verde:<br>
+                        \(P(T) = (0.15 \times 0.80) + (0.85 \times 0.20) = 0.29\)</p>
+                        <p class="text-sm"><span class="step-pill">3</span> <strong>Resultado:</strong> \(P(Azul|T) = \frac{0.12}{0.29} \approx 41\%\).</p>
+                        <p class="font-bold text-danger-red p-3 bg-red-500/10 rounded-lg">Inferencia: ¡Es más probable que el carruaje fuera verde (59%)!</p>
+                        <button onclick="simulateCarriageCase()" class="btn-pedagogico w-full">Simular 1000 casos similares</button>
+                    </div>
+                </div>
+
+                <!-- Caso 2 -->
+                <div class="parchment p-10 rounded-3xl border-l-8 border-detective-blue case-card">
+                    <div class="flex justify-between items-start mb-6">
+                        <h3 class="font-cinzel text-2xl font-bold text-detective-blue">II. La Zancada del Gigante</h3>
+                        <span class="bg-detective-blue/10 text-detective-blue px-4 py-1 rounded-full text-[10px] font-bold uppercase">Z-Score</span>
+                    </div>
+                    <p class="opacity-90 mb-6">Se halló una huella con una zancada de 92 cm. La media poblacional es 78 cm con una desviación estándar (\(\sigma\)) de 6 cm. ¿Es inusual?</p>
+                    
+                    <button onclick="toggleSolve('solve2')" class="w-full reveal-btn py-4 rounded-xl font-bold text-xs tracking-widest uppercase shadow-lg">Analizar Paso a Paso</button>
+                    
+                    <div id="solve2" class="hidden mt-8 space-y-6 bg-black/5 dark:bg-white/5 p-6 rounded-2xl border border-holmes-gold/30">
+                        <p class="text-sm"><span class="step-pill">1</span> <strong>Fórmula Z:</strong> Buscamos cuántas desviaciones se aleja el dato de la media.<br>
+                        \(Z = \frac{X - \mu}{\sigma}\)</p>
+                        <p class="text-sm"><span class="step-pill">2</span> <strong>Cálculo:</strong> \(Z = \frac{92 - 78}{6} = \frac{14}{6} = 2.33\).</p>
+                        <p class="text-sm"><span class="step-pill">3</span> <strong>Inferencia:</strong> Un valor Z de 2.33 significa que solo el 1% de los hombres tiene una zancada mayor.</p>
+                        <p class="font-bold text-detective-blue p-3 bg-blue-500/10 rounded-lg">Deducción: Buscamos a un sospechoso con una estatura en el percentil 99.</p>
+                        <button onclick="calculateZScore()" class="btn-pedagogico w-full">Calcular Z-Score Personalizado</button>
+                    </div>
+                </div>
+
+                <!-- Caso 3 -->
+                <div class="parchment p-10 rounded-3xl border-l-8 border-detective-blue case-card md:col-span-2">
+                    <div class="flex justify-between items-start mb-6">
+                        <h3 class="font-cinzel text-2xl font-bold text-detective-blue uppercase">III. El Veneno del Coronel (Hipótesis)</h3>
+                        <span class="bg-detective-blue/10 text-detective-blue px-4 py-1 rounded-full text-[10px] font-bold uppercase">T-Test</span>
+                    </div>
+                    <p class="opacity-90 mb-6">Se sospecha que el Coronel fue envenenado con una sustancia que eleva la frecuencia cardíaca. Se toma una muestra de 10 sospechosos cuya media es de 95 ppm. La frecuencia normal (\(\mu_0\)) es 75 ppm con \(\sigma=15\). Usando \(\alpha=0.05\), ¿hay evidencia de envenenamiento masivo?</p>
+                    
+                    <button onclick="toggleSolve('solve3')" class="w-full reveal-btn py-4 rounded-xl font-bold text-xs tracking-widest uppercase shadow-lg">Analizar Paso a Paso</button>
+                    
+                    <div id="solve3" class="hidden mt-8 grid md:grid-cols-2 gap-8 bg-black/5 dark:bg-white/5 p-8 rounded-2xl border border-holmes-gold/30">
+                        <div class="space-y-4">
+                            <p class="text-sm"><span class="step-pill">1</span> <strong>Hipótesis:</strong><br>\(H_0: \mu = 75\) (No hay veneno)<br>\(H_1: \mu > 75\) (Efecto veneno)</p>
+                            <p class="text-sm"><span class="step-pill">2</span> <strong>Cálculo Estadístico:</strong><br>\(Z = \frac{\bar{X} - \mu}{\sigma / \sqrt{n}} = \frac{95 - 75}{15 / \sqrt{10}} = \frac{20}{4.74} = 4.22\)</p>
+                        </div>
+                        <div class="space-y-4">
+                            <p class="text-sm"><span class="step-pill">3</span> <strong>Decisión:</strong><br>Para \(\alpha=0.05\), el valor crítico de Z es 1.64. Como 4.22 > 1.64, rechazamos \(H_0\).</p>
+                            <p class="font-bold text-danger-red p-4 bg-red-500/20 rounded-xl border border-danger-red/30">Veredicto Maestro: La probabilidad de que este aumento sea azaroso es casi nula ($p < 0.0001$). ¡El veneno ha sido confirmado por la ley de los grandes números!</p>
+                        </div>
+                        <div class="md:col-span-2">
+                            <button onclick="simulateHypothesisTest()" class="btn-pedagogico w-full">Simular Prueba de Hipótesis con Diferentes Parámetros</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Audiencia con el Maestro (Contacto Asegurado) -->
+        <section id="contacto" class="relative bg-slate-900 text-white rounded-[4rem] p-12 md:p-24 overflow-hidden shadow-2xl border-t-8 border-holmes-gold">
+            <div class="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/royal-lineage.png')]"></div>
+            
+            <div class="relative z-10 text-center max-w-5xl mx-auto">
+                <h2 class="font-cinzel text-5xl text-holmes-gold mb-8 drop-shadow-xl font-bold uppercase tracking-widest">Solicitad vuestra Audiencia</h2>
+                <p class="text-white text-xl md:text-2xl italic mb-16 font-light opacity-90">"Para que ningún misterio se resista a vuestra lógica estadística."</p>
+                
+                <div class="grid md:grid-cols-2 gap-12 items-stretch mb-16 text-left">
+                    <div class="bg-white/10 backdrop-blur-md border border-holmes-gold/40 p-10 rounded-[3rem] transform hover:scale-105 transition-all duration-500">
+                        <i class="fas fa-feather-pointed text-4xl text-holmes-gold mb-6"></i>
+                        <h3 class="font-cinzel text-xs tracking-[0.3em] text-holmes-gold mb-4 uppercase font-bold">Misiva Electrónica</h3>
+                        <a href="mailto:carlossibaja644@gmail.com" class="text-xl md:text-2xl font-bold text-white hover:text-holmes-gold transition underline decoration-dashed underline-offset-8">carlossibaja644@gmail.com</a>
+                    </div>
+                    
+                    <div class="bg-white/10 backdrop-blur-md border border-holmes-gold/40 p-10 rounded-[3rem] transform hover:scale-105 transition-all duration-500">
+                        <i class="fas fa-tower-broadcast text-4xl text-white mb-6"></i>
+                        <h3 class="font-cinzel text-xs tracking-[0.3em] text-holmes-gold mb-4 uppercase font-bold">Línea de Baker Street</h3>
+                        <p class="text-4xl font-bold text-white tracking-widest">+57 310 310 6954</p>
+                        <p class="text-[10px] text-white/70 mt-4 uppercase font-bold italic tracking-widest">Profesor Carlos Alberto Martínez Sibaja</p>
+                    </div>
+                </div>
+
+                <a href="https://wa.me/573103106954" target="_blank" class="inline-flex items-center gap-5 bg-holmes-gold text-slate-900 px-14 py-6 rounded-full font-cinzel font-bold text-xl hover:bg-white transition shadow-[0_0_50px_rgba(193,154,40,0.4)] hover:shadow-white group">
+                    <i class="fab fa-whatsapp text-3xl group-hover:rotate-12 transition"></i> 
+                    SOLICITAR CLASE MAGISTRAL
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="py-16 bg-black text-white text-center text-sm border-t border-holmes-gold/30">
+        <p class="font-cinzel tracking-[0.6em] text-holmes-gold mb-6 italic uppercase opacity-60">Sapientia Per Inferencia</p>
+        <p class="opacity-40 tracking-widest">&copy; 2026 - Maestro Carlos Alberto Martínez S. | Baker Street Archives</p>
+        <div class="mt-6">
+            <button onclick="generatePDF()" class="btn-pedagogico text-sm">Descargar Guía de Estudio (PDF)</button>
+        </div>
+    </footer>
+
+    <!-- Botón fijo para imprimir -->
+    <div class="print-btn" onclick="printPage()" title="Imprimir guía de estudio">
+        <i class="fas fa-print"></i>
+    </div>
+
+    <script>
+        // --- DATOS Y CONFIGURACIÓN INICIAL ---
+        const flashcardData = [
+            { term: "P-valor", definition: "Probabilidad de obtener resultados al menos tan extremos como los observados, asumiendo que la hipótesis nula es cierta." },
+            { term: "Intervalo de Confianza", definition: "Rango de valores que probablemente contiene el parámetro poblacional con un nivel de confianza específico." },
+            { term: "Error Tipo I", definition: "Rechazar la hipótesis nula cuando en realidad es verdadera (falso positivo)." },
+            { term: "Error Tipo II", definition: "No rechazar la hipótesis nula cuando en realidad es falsa (falso negativo)." },
+            { term: "Potencia de la Prueba", definition: "Probabilidad de rechazar correctamente la hipótesis nula cuando es falsa (1 - β)." },
+            { term: "Teorema de Bayes", definition: "Fórmula para actualizar la probabilidad de una hipótesis a medida que se obtiene nueva evidencia." },
+            { term: "Distribución Normal", definition: "Distribución de probabilidad continua simétrica con forma de campana, definida por media y desviación estándar." },
+            { term: "Hipótesis Nula (H₀)", definition: "Hipótesis de que no hay efecto o diferencia, la que se pone a prueba en una prueba estadística." },
+            { term: "Hipótesis Alternativa (H₁)", definition: "Hipótesis que contradice a la nula, generalmente afirmando que hay un efecto o diferencia." },
+            { term: "Estadístico de Prueba", definition: "Valor calculado a partir de datos de muestra utilizado para decidir si rechazar la hipótesis nula." }
+        ];
+
+        const quizQuestions = [
+            {
+                question: "¿Qué representa un p-valor de 0.03 en una prueba de hipótesis con α=0.05?",
+                options: [
+                    "Hay un 3% de probabilidad de que la hipótesis nula sea verdadera",
+                    "Si la hipótesis nula fuera verdadera, habría un 3% de probabilidad de obtener resultados al menos tan extremos como los observados",
+                    "Hay un 97% de probabilidad de que la hipótesis alternativa sea verdadera",
+                    "El tamaño del efecto es 0.03"
+                ],
+                correct: 1,
+                explanation: "El p-valor es la probabilidad de obtener resultados al menos tan extremos como los observados, asumiendo que H₀ es verdadera. Un p-valor de 0.03 significa que si H₀ fuera verdadera, solo habría un 3% de probabilidad de obtener los datos observados o más extremos."
+            },
+            {
+                question: "En el Teorema de Bayes, ¿qué representa P(H|E)?",
+                options: [
+                    "La probabilidad de observar la evidencia dado que la hipótesis es verdadera",
+                    "La probabilidad a priori de la hipótesis",
+                    "La probabilidad posterior de la hipótesis dada la evidencia",
+                    "La probabilidad marginal de la evidencia"
+                ],
+                correct: 2,
+                explanation: "P(H|E) es la probabilidad posterior, es decir, la probabilidad actualizada de que la hipótesis H sea verdadera después de haber observado la evidencia E."
+            },
+            {
+                question: "¿Cuál de las siguientes NO es una propiedad de la distribución normal?",
+                options: [
+                    "Es simétrica alrededor de la media",
+                    "La media, mediana y moda son iguales",
+                    "Tiene colas pesadas (más datos en las colas que una distribución normal)",
+                    "Sigue la regla 68-95-99.7"
+                ],
+                correct: 2,
+                explanation: "La distribución normal tiene colas ligeras (pocos datos en las colas), no colas pesadas. Las distribuciones con colas pesadas, como la t-Student con pocos grados de libertad, tienen más probabilidad en las colas."
+            },
+            {
+                question: "Si un intervalo de confianza del 95% para la media es (45, 55), ¿cuál es la interpretación correcta?",
+                options: [
+                    "Hay un 95% de probabilidad de que la media poblacional esté entre 45 y 55",
+                    "El 95% de las medias muestrales estarán entre 45 y 55",
+                    "Si tomáramos muchas muestras y construyéramos intervalos de confianza de esta manera, aproximadamente el 95% de ellos contendrían la media poblacional",
+                    "El 95% de los datos de la muestra están entre 45 y 55"
+                ],
+                correct: 2,
+                explanation: "Un intervalo de confianza del 95% significa que si repitiéramos el procedimiento de muestreo muchas veces, aproximadamente el 95% de los intervalos construidos contendrían el verdadero parámetro poblacional."
+            },
+            {
+                question: "En una prueba de hipótesis, ¿qué error se comete cuando se rechaza H₀ siendo verdadera?",
+                options: [
+                    "Error Tipo I",
+                    "Error Tipo II",
+                    "Error de medición",
+                    "Error de muestreo"
+                ],
+                correct: 0,
+                explanation: "El Error Tipo I ocurre cuando rechazamos la hipótesis nula (H₀) cuando en realidad es verdadera. Este error está controlado por el nivel de significancia α."
+            }
+        ];
+
+        // --- VARIABLES GLOBALES ---
+        let currentFlashcardIndex = 0;
+        let quizAnswers = [];
+        let quizSubmitted = false;
+        let currentDistribution = 'normal';
+        let distributionParams = {
+            normal: { mean: 50, std: 10 },
+            binomial: { n: 20, p: 0.5 },
+            poisson: { lambda: 5 },
+            tstudent: { df: 10 }
+        };
+
+        // --- MODO NOCTURNO / CLARO ---
+        const modeBtn = document.getElementById('modeBtn');
+        const modeIcon = document.getElementById('modeIcon');
+        const body = document.body;
+
+        modeBtn.addEventListener('click', () => {
+            body.classList.toggle('dark-mode');
+            if(body.classList.contains('dark-mode')) {
+                modeIcon.classList.replace('fa-moon', 'fa-sun');
+            } else {
+                modeIcon.classList.replace('fa-sun', 'fa-moon');
+            }
+            // Actualizar gráficos cuando cambie el modo
+            if (currentDistribution) updateDist(currentDistribution);
+        });
+
+        // --- LÓGICA DE DISTRIBUCIONES (Mejorada) ---
+        const dists = {
+            normal: {
+                title: "Distribución Normal",
+                desc: "Describe variables continuas que se agrupan simétricamente alrededor de la media. Útil para perfiles antropométricos.",
+                formula: "$$f(x) = \\frac{1}{\\sigma\\sqrt{2\\pi}} e^{-\\frac{1}{2}\\left(\\frac{x-\\mu}{\\sigma}\\right)^2}$$",
+                properties: "<strong>Propiedades:</strong> Simétrica, media=mediana=moda, regla 68-95-99.7",
+                draw: (ctx, params) => {
+                    const { mean, std } = params;
+                    ctx.clearRect(0, 0, 400, 300);
+                    
+                    // Ejes
+                    ctx.beginPath();
+                    ctx.strokeStyle = body.classList.contains('dark-mode') ? '#8b949e' : '#4a4a4a';
+                    ctx.lineWidth = 1;
+                    ctx.moveTo(30, 250); ctx.lineTo(370, 250); // Eje X
+                    ctx.moveTo(200, 30); ctx.lineTo(200, 270); // Eje Y
+                    ctx.stroke();
+                    
+                    // Etiquetas
+                    ctx.font = '12px Arial';
+                    ctx.fillStyle = body.classList.contains('dark-mode') ? '#e6edf3' : '#1a1a1a';
+                    ctx.fillText('x', 360, 265);
+                    ctx.fillText('f(x)', 180, 25);
+                    
+                    // Curva normal
+                    ctx.beginPath();
+                    ctx.strokeStyle = '#c19a28';
+                    ctx.lineWidth = 3;
+                    
+                    for(let i = 0; i <= 400; i++) {
+                        const x = (i - 200) / 4 + mean;
+                        const y = 250 - 200 * Math.exp(-0.5 * Math.pow((x - mean) / std, 2)) / (std * Math.sqrt(2 * Math.PI));
+                        
+                        if(i === 0) ctx.moveTo(i, y);
+                        else ctx.lineTo(i, y);
+                    }
+                    ctx.stroke();
+                    
+                    // Media
+                    ctx.beginPath();
+                    ctx.strokeStyle = '#003459';
+                    ctx.lineWidth = 2;
+                    ctx.moveTo(200, 240);
+                    ctx.lineTo(200, 260);
+                    ctx.stroke();
+                    
+                    ctx.fillStyle = '#003459';
+                    ctx.fillText(`μ = ${mean}`, 180, 280);
+                    ctx.fillText(`σ = ${std}`, 240, 280);
+                },
+                controls: () => {
+                    return `
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-bold mb-2">Media (μ)</label>
+                                <input type="range" id="paramMean" min="0" max="100" value="${distributionParams.normal.mean}" class="w-full" oninput="updateDistributionParams()">
+                                <div class="flex justify-between text-xs">
+                                    <span id="meanValue">${distributionParams.normal.mean}</span>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-bold mb-2">Desviación Estándar (σ)</label>
+                                <input type="range" id="paramStd" min="1" max="30" value="${distributionParams.normal.std}" class="w-full" oninput="updateDistributionParams()">
+                                <div class="flex justify-between text-xs">
+                                    <span id="stdValue">${distributionParams.normal.std}</span>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }
+            },
+            binomial: {
+                title: "Distribución Binomial",
+                desc: "Probabilidades discretas de éxito en n intentos independientes. Vital para el análisis de múltiples testigos.",
+                formula: "$$P(X=k) = \\binom{n}{k} p^k (1-p)^{n-k}$$",
+                properties: "<strong>Propiedades:</strong> Discreta, n ensayos independientes, probabilidad constante p",
+                draw: (ctx, params) => {
+                    const { n, p } = params;
+                    ctx.clearRect(0, 0, 400, 300);
+                    
+                    // Ejes
+                    ctx.beginPath();
+                    ctx.strokeStyle = body.classList.contains('dark-mode') ? '#8b949e' : '#4a4a4a';
+                    ctx.lineWidth = 1;
+                    ctx.moveTo(30, 250); ctx.lineTo(370, 250);
+                    ctx.stroke();
+                    
+                    // Barras binomiales
+                    ctx.fillStyle = '#003459';
+                    
+                    // Calcular y dibujar barras
+                    const maxK = n;
+                    const barWidth = 300 / (maxK + 1);
+                    
+                    for(let k = 0; k <= maxK; k++) {
+                        // Probabilidad binomial
+                        const comb = factorial(n) / (factorial(k) * factorial(n - k));
+                        const prob = comb * Math.pow(p, k) * Math.pow(1 - p, n - k);
+                        
+                        const barHeight = prob * 200;
+                        const x = 50 + k * barWidth;
+                        
+                        ctx.fillRect(x, 250 - barHeight, barWidth * 0.8, barHeight);
+                        
+                        // Etiqueta cada 5 barras
+                        if(k % 5 === 0 || k === maxK) {
+                            ctx.fillStyle = body.classList.contains('dark-mode') ? '#e6edf3' : '#1a1a1a';
+                            ctx.font = '10px Arial';
+                            ctx.fillText(k, x + barWidth * 0.4, 265);
+                            ctx.fillStyle = '#003459';
+                        }
+                    }
+                    
+                    ctx.fillStyle = body.classList.contains('dark-mode') ? '#e6edf3' : '#1a1a1a';
+                    ctx.font = '12px Arial';
+                    ctx.fillText(`n = ${n}, p = ${p}`, 150, 280);
+                    
+                    function factorial(num) {
+                        if(num <= 1) return 1;
+                        return num * factorial(num - 1);
+                    }
+                },
+                controls: () => {
+                    return `
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-bold mb-2">Número de ensayos (n)</label>
+                                <input type="range" id="paramN" min="1" max="30" value="${distributionParams.binomial.n}" class="w-full" oninput="updateDistributionParams()">
+                                <div class="flex justify-between text-xs">
+                                    <span id="nValue">${distributionParams.binomial.n}</span>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-bold mb-2">Probabilidad de éxito (p)</label>
+                                <input type="range" id="paramP" min="0" max="100" value="${distributionParams.binomial.p * 100}" class="w-full" oninput="updateDistributionParams()">
+                                <div class="flex justify-between text-xs">
+                                    <span id="pValue">${distributionParams.binomial.p}</span>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }
+            },
+            poisson: {
+                title: "Distribución de Poisson",
+                desc: "Probabilidad de un número de eventos en un intervalo fijo. Ideal para el análisis de frecuencia delictiva.",
+                formula: "$$P(X=k) = \\frac{\\lambda^k e^{-\\lambda}}{k!}$$",
+                properties: "<strong>Propiedades:</strong> Discreta, eventos independientes, tasa constante λ",
+                draw: (ctx, params) => {
+                    const { lambda } = params;
+                    ctx.clearRect(0, 0, 400, 300);
+                    
+                    // Ejes
+                    ctx.beginPath();
+                    ctx.strokeStyle = body.classList.contains('dark-mode') ? '#8b949e' : '#4a4a4a';
+                    ctx.lineWidth = 1;
+                    ctx.moveTo(30, 250); ctx.lineTo(370, 250);
+                    ctx.stroke();
+                    
+                    // Barras Poisson
+                    ctx.fillStyle = '#ae2012';
+                    
+                    // Calcular y dibujar barras (hasta aproximadamente 3*lambda)
+                    const maxK = Math.min(30, Math.floor(3 * lambda) + 5);
+                    const barWidth = 300 / (maxK + 1);
+                    
+                    for(let k = 0; k <= maxK; k++) {
+                        // Probabilidad Poisson
+                        const prob = Math.pow(lambda, k) * Math.exp(-lambda) / factorial(k);
+                        
+                        const barHeight = prob * 300;
+                        const x = 50 + k * barWidth;
+                        
+                        ctx.fillRect(x, 250 - barHeight, barWidth * 0.8, barHeight);
+                        
+                        // Etiqueta cada 3 barras
+                        if(k % 3 === 0 || k === maxK) {
+                            ctx.fillStyle = body.classList.contains('dark-mode') ? '#e6edf3' : '#1a1a1a';
+                            ctx.font = '10px Arial';
+                            ctx.fillText(k, x + barWidth * 0.4, 265);
+                            ctx.fillStyle = '#ae2012';
+                        }
+                    }
+                    
+                    ctx.fillStyle = body.classList.contains('dark-mode') ? '#e6edf3' : '#1a1a1a';
+                    ctx.font = '12px Arial';
+                    ctx.fillText(`λ = ${lambda}`, 150, 280);
+                    
+                    function factorial(num) {
+                        if(num <= 1) return 1;
+                        return num * factorial(num - 1);
+                    }
+                },
+                controls: () => {
+                    return `
+                        <div>
+                            <label class="block text-sm font-bold mb-2">Tasa promedio (λ)</label>
+                            <input type="range" id="paramLambda" min="0.5" max="20" step="0.5" value="${distributionParams.poisson.lambda}" class="w-full" oninput="updateDistributionParams()">
+                            <div class="flex justify-between text-xs">
+                                <span id="lambdaValue">${distributionParams.poisson.lambda}</span>
+                            </div>
+                        </div>
+                    `;
+                }
+            },
+            tstudent: {
+                title: "Distribución t-Student",
+                desc: "Similar a la normal pero con colas más pesadas. Usada cuando la desviación estándar poblacional es desconocida.",
+                formula: "$$f(t) = \\frac{\\Gamma(\\frac{\\nu+1}{2})}{\\sqrt{\\nu\\pi}\\Gamma(\\frac{\\nu}{2})} \\left(1+\\frac{t^2}{\\nu}\\right)^{-\\frac{\\nu+1}{2}}$$",
+                properties: "<strong>Propiedades:</strong> Colas más pesadas que la normal, converge a normal cuando ν→∞",
+                draw: (ctx, params) => {
+                    const { df } = params;
+                    ctx.clearRect(0, 0, 400, 300);
+                    
+                    // Ejes
+                    ctx.beginPath();
+                    ctx.strokeStyle = body.classList.contains('dark-mode') ? '#8b949e' : '#4a4a4a';
+                    ctx.lineWidth = 1;
+                    ctx.moveTo(30, 250); ctx.lineTo(370, 250);
+                    ctx.moveTo(200, 30); ctx.lineTo(200, 270);
+                    ctx.stroke();
+                    
+                    // Curva t-Student
+                    ctx.beginPath();
+                    ctx.strokeStyle = '#2e7d32';
+                    ctx.lineWidth = 3;
+                    
+                    // Función de densidad t (aproximada)
+                    for(let i = 0; i <= 400; i++) {
+                        const t = (i - 200) / 20; // Escala
+                        // Aproximación de la densidad t
+                        const factor = gamma((df + 1) / 2) / (Math.sqrt(df * Math.PI) * gamma(df / 2));
+                        const y = 250 - 150 * factor * Math.pow(1 + t*t/df, -(df + 1)/2);
+                        
+                        if(i === 0) ctx.moveTo(i, y);
+                        else ctx.lineTo(i, y);
+                    }
+                    ctx.stroke();
+                    
+                    // Comparación con normal (línea punteada)
+                    ctx.beginPath();
+                    ctx.strokeStyle = body.classList.contains('dark-mode') ? '#8b949e' : '#4a4a4a';
+                    ctx.lineWidth = 1;
+                    ctx.setLineDash([5, 5]);
+                    
+                    for(let i = 0; i <= 400; i++) {
+                        const x = (i - 200) / 20;
+                        const y = 250 - 150 * Math.exp(-0.5 * x * x) / Math.sqrt(2 * Math.PI);
+                        
+                        if(i === 0) ctx.moveTo(i, y);
+                        else ctx.lineTo(i, y);
+                    }
+                    ctx.stroke();
+                    ctx.setLineDash([]);
+                    
+                    ctx.fillStyle = body.classList.contains('dark-mode') ? '#e6edf3' : '#1a1a1a';
+                    ctx.font = '12px Arial';
+                    ctx.fillText(`Grados de libertad: ν = ${df}`, 150, 280);
+                    ctx.fillText("--- Normal", 280, 280);
+                    
+                    // Función gamma aproximada
+                    function gamma(z) {
+                        if(z === 0.5) return Math.sqrt(Math.PI);
+                        if(z === 1) return 1;
+                        if(z === 1.5) return Math.sqrt(Math.PI) / 2;
+                        return 1; // Simplificación para la visualización
+                    }
+                },
+                controls: () => {
+                    return `
+                        <div>
+                            <label class="block text-sm font-bold mb-2">Grados de libertad (ν)</label>
+                            <input type="range" id="paramDF" min="1" max="30" value="${distributionParams.tstudent.df}" class="w-full" oninput="updateDistributionParams()">
+                            <div class="flex justify-between text-xs">
+                                <span id="dfValue">${distributionParams.tstudent.df}</span>
+                            </div>
+                        </div>
+                    `;
+                }
+            }
+        };
+
+        function updateDist(id) {
+            currentDistribution = id;
+            const d = dists[id];
+            
+            // Actualizar botones activos
+            document.querySelectorAll('.dist-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById('btn-'+id).classList.add('active');
+            
+            // Actualizar contenido
+            document.getElementById('distTitle').innerText = d.title;
+            document.getElementById('distDesc').innerText = d.desc;
+            document.getElementById('distFormula').innerHTML = d.formula;
+            document.getElementById('distProperties').innerHTML = d.properties;
+            
+            // Actualizar controles
+            document.getElementById('extraParams').innerHTML = d.controls();
+            
+            // Actualizar gráfico
+            drawDistribution(id);
+            
+            // Re-renderizar MathJax
+            MathJax.typesetPromise();
+            
+            // Actualizar valores de controles
+            updateDistributionParams();
+        }
+
+        function drawDistribution(id) {
+            const canvas = document.getElementById('distCanvas');
+            const ctx = canvas.getContext('2d');
+            
+            // Ajustar tamaño del canvas para alta resolución
+            const dpr = window.devicePixelRatio || 1;
+            const rect = canvas.getBoundingClientRect();
+            
+            canvas.width = rect.width * dpr;
+            canvas.height = rect.height * dpr;
+            
+            ctx.scale(dpr, dpr);
+            ctx.clearRect(0, 0, rect.width, rect.height);
+            
+            // Dibujar distribución
+            dists[id].draw(ctx, distributionParams[id]);
+        }
+
+        function updateDistributionParams() {
+            const dist = currentDistribution;
+            
+            switch(dist) {
+                case 'normal':
+                    distributionParams.normal.mean = parseInt(document.getElementById('paramMean').value);
+                    distributionParams.normal.std = parseInt(document.getElementById('paramStd').value);
+                    document.getElementById('meanValue').textContent = distributionParams.normal.mean;
+                    document.getElementById('stdValue').textContent = distributionParams.normal.std;
+                    break;
+                case 'binomial':
+                    distributionParams.binomial.n = parseInt(document.getElementById('paramN').value);
+                    distributionParams.binomial.p = parseInt(document.getElementById('paramP').value) / 100;
+                    document.getElementById('nValue').textContent = distributionParams.binomial.n;
+                    document.getElementById('pValue').textContent = distributionParams.binomial.p.toFixed(2);
+                    break;
+                case 'poisson':
+                    distributionParams.poisson.lambda = parseFloat(document.getElementById('paramLambda').value);
+                    document.getElementById('lambdaValue').textContent = distributionParams.poisson.lambda;
+                    break;
+                case 'tstudent':
+                    distributionParams.tstudent.df = parseInt(document.getElementById('paramDF').value);
+                    document.getElementById('dfValue').textContent = distributionParams.tstudent.df;
+                    break;
+            }
+            
+            drawDistribution(dist);
+        }
+
+        // --- CALCULADORA DE BAYES MEJORADA ---
+        const inputPrior = document.getElementById('inputPrior');
+        const inputVer = document.getElementById('inputVer');
+        const inputFalseAlarm = document.getElementById('inputFalseAlarm');
+        const valPrior = document.getElementById('valPrior');
+        const valVer = document.getElementById('valVer');
+        const valFalseAlarm = document.getElementById('valFalseAlarm');
+        const resPosterior = document.getElementById('resPosterior');
+        const posteriorBar = document.getElementById('posteriorBar');
+
+        function updateBayes() {
+            const p = inputPrior.value / 100;
+            const v = inputVer.value / 100;
+            const falsePos = inputFalseAlarm.value / 100;
+            
+            // Fórmula de Bayes
+            const posterior = (v * p) / ((v * p) + (falsePos * (1 - p)));
+            
+            // Actualizar valores
+            valPrior.textContent = inputPrior.value + "%";
+            valVer.textContent = inputVer.value + "%";
+            valFalseAlarm.textContent = inputFalseAlarm.value + "%";
+            resPosterior.textContent = (posterior * 100).toFixed(1) + "%";
+            
+            // Actualizar barra de progreso
+            posteriorBar.style.width = (posterior * 100) + "%";
+        }
+
+        inputPrior.addEventListener('input', updateBayes);
+        inputVer.addEventListener('input', updateBayes);
+        inputFalseAlarm.addEventListener('input', updateBayes);
+
+        function explainBayesCalculation() {
+            const p = inputPrior.value / 100;
+            const v = inputVer.value / 100;
+            const falsePos = inputFalseAlarm.value / 100;
+            const posterior = (v * p) / ((v * p) + (falsePos * (1 - p)));
+            
+            const explanation = `
+                <div class="bg-white/10 p-6 rounded-xl mt-4 text-sm">
+                    <p class="font-bold mb-2">Explicación paso a paso:</p>
+                    <p>1. <strong>Probabilidad a priori:</strong> P(H) = ${(p*100).toFixed(1)}%</p>
+                    <p>2. <strong>Verosimilitud:</strong> P(E|H) = ${(v*100).toFixed(1)}%</p>
+                    <p>3. <strong>Falsa alarma:</strong> P(E|¬H) = ${(falsePos*100).toFixed(1)}%</p>
+                    <p>4. <strong>Probabilidad marginal:</strong> P(E) = P(E|H)·P(H) + P(E|¬H)·P(¬H)</p>
+                    <p class="ml-4">= (${v.toFixed(3)} × ${p.toFixed(3)}) + (${falsePos.toFixed(3)} × ${(1-p).toFixed(3)})</p>
+                    <p class="ml-4">= ${(v*p).toFixed(3)} + ${(falsePos*(1-p)).toFixed(3)} = ${(v*p + falsePos*(1-p)).toFixed(3)}</p>
+                    <p>5. <strong>Teorema de Bayes:</strong> P(H|E) = [P(E|H)·P(H)] / P(E)</p>
+                    <p class="ml-4">= ${(v*p).toFixed(3)} / ${(v*p + falsePos*(1-p)).toFixed(3)} = ${posterior.toFixed(3)} (${(posterior*100).toFixed(1)}%)</p>
+                </div>
+            `;
+            
+            // Crear o actualizar la explicación
+            let explanationDiv = document.getElementById('bayesExplanation');
+            if (!explanationDiv) {
+                explanationDiv = document.createElement('div');
+                explanationDiv.id = 'bayesExplanation';
+                document.querySelector('#calculadora .bg-white\\/10').appendChild(explanationDiv);
+            }
+            explanationDiv.innerHTML = explanation;
+        }
+
+        // --- FUNCIONALIDADES DE FLASHCARDS ---
+        function loadFlashcard() {
+            const card = flashcardData[currentFlashcardIndex];
+            document.getElementById('flashcardTerm').textContent = card.term;
+            document.getElementById('flashcardDefinition').textContent = card.definition;
+            
+            // Asegurar que la tarjeta no esté volteada
+            document.getElementById('flashcard').classList.remove('flipped');
+        }
+
+        function flipFlashcard() {
+            document.getElementById('flashcard').classList.toggle('flipped');
+        }
+
+        function nextFlashcard() {
+            currentFlashcardIndex = (currentFlashcardIndex + 1) % flashcardData.length;
+            loadFlashcard();
+        }
+
+        // --- SISTEMA DE AUTOEVALUACIÓN ---
+        function loadQuiz() {
+            const container = document.getElementById('quizContainer');
+            container.innerHTML = '';
+            quizAnswers = [];
+            
+            quizQuestions.forEach((q, index) => {
+                const questionDiv = document.createElement('div');
+                questionDiv.className = 'quiz-question';
+                questionDiv.id = `question-${index}`;
+                
+                let optionsHTML = '';
+                q.options.forEach((opt, optIndex) => {
+                    optionsHTML += `
+                        <div class="quiz-option" onclick="selectAnswer(${index}, ${optIndex})" id="option-${index}-${optIndex}">
+                            ${opt}
+                        </div>
+                    `;
+                });
+                
+                questionDiv.innerHTML = `
+                    <h4 class="font-bold mb-4">${index + 1}. ${q.question}</h4>
+                    ${optionsHTML}
+                    <div class="explanation-box" id="explanation-${index}">
+                        <div class="p-4 bg-blue-500/10 rounded-lg mt-2">
+                            <strong>Explicación:</strong> ${q.explanation}
+                        </div>
+                    </div>
+                `;
+                
+                container.appendChild(questionDiv);
+                quizAnswers.push(null);
+            });
+            
+            updateQuizProgress();
+        }
+
+        function selectAnswer(questionIndex, optionIndex) {
+            if (quizSubmitted) return;
+            
+            const question = quizQuestions[questionIndex];
+            const isCorrect = optionIndex === question.correct;
+            
+            // Guardar respuesta
+            quizAnswers[questionIndex] = optionIndex;
+            
+            // Resetear estilos de todas las opciones de esta pregunta
+            for (let i = 0; i < question.options.length; i++) {
+                const optionElement = document.getElementById(`option-${questionIndex}-${i}`);
+                optionElement.classList.remove('correct', 'incorrect');
+            }
+            
+            // Aplicar estilos
+            const selectedElement = document.getElementById(`option-${questionIndex}-${optionIndex}`);
+            selectedElement.classList.add(isCorrect ? 'correct' : 'incorrect');
+            
+            // Si es incorrecta, mostrar cuál era la correcta
+            if (!isCorrect) {
+                const correctElement = document.getElementById(`option-${questionIndex}-${question.correct}`);
+                correctElement.classList.add('correct');
+            }
+            
+            updateQuizProgress();
+        }
+
+        function updateQuizProgress() {
+            const answered = quizAnswers.filter(a => a !== null).length;
+            const total = quizQuestions.length;
+            const progress = (answered / total) * 100;
+            
+            document.getElementById('quizProgress').style.width = `${progress}%`;
+            document.getElementById('quizScore').textContent = `Puntuación: ${answered}/${total}`;
+        }
+
+        function showQuizAnswers() {
+            quizSubmitted = true;
+            
+            let score = 0;
+            quizQuestions.forEach((q, index) => {
+                if (quizAnswers[index] === q.correct) {
+                    score++;
+                }
+                
+                // Mostrar explicación
+                document.getElementById(`explanation-${index}`).classList.add('show');
+            });
+            
+            // Mostrar puntuación final
+            const finalScore = `Puntuación final: ${score}/${quizQuestions.length} (${((score/quizQuestions.length)*100).toFixed(0)}%)`;
+            document.getElementById('quizScore').innerHTML = `<strong>${finalScore}</strong>`;
+            
+            // Mensaje según puntuación
+            let message = '';
+            if (score === quizQuestions.length) {
+                message = '¡Excelente! Eres un verdadero detective estadístico.';
+            } else if (score >= quizQuestions.length * 0.7) {
+                message = '¡Muy bien! Tienes buenas habilidades de inferencia.';
+            } else if (score >= quizQuestions.length * 0.5) {
+                message = 'Aprobado. Sigue practicando para mejorar.';
+            } else {
+                message = 'Necesitas repasar los conceptos. Revisa la teoría y vuelve a intentarlo.';
+            }
+            
+            document.getElementById('quizScore').innerHTML += `<br><em>${message}</em>`;
+        }
+
+        function resetQuiz() {
+            quizSubmitted = false;
+            quizAnswers = [];
+            loadQuiz();
+        }
+
+        // --- SIMULADOR DE TEOREMA CENTRAL DEL LÍMITE ---
+        function runCLTSimulation() {
+            const canvas = document.getElementById('cltCanvas');
+            const ctx = canvas.getContext('2d');
+            
+            // Ajustar tamaño del canvas
+            const container = canvas.parentElement;
+            canvas.width = container.clientWidth;
+            canvas.height = container.clientHeight;
+            
+            const sampleSize = parseInt(document.getElementById('sampleSize').value);
+            const numSamples = parseInt(document.getElementById('numSamples').value);
+            
+            // Limpiar canvas
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            // Distribución poblacional (exponencial como ejemplo)
+            const populationMean = 5;
+            const populationStd = 5;
+            
+            // Simular medias muestrales
+            const sampleMeans = [];
+            
+            for (let i = 0; i < numSamples; i++) {
+                let sum = 0;
+                for (let j = 0; j < sampleSize; j++) {
+                    // Generar valor de población exponencial
+                    sum += -Math.log(1 - Math.random()) * populationMean;
+                }
+                sampleMeans.push(sum / sampleSize);
+            }
+            
+            // Calcular histograma
+            const minMean = Math.min(...sampleMeans);
+            const maxMean = Math.max(...sampleMeans);
+            const binCount = 20;
+            const binWidth = (maxMean - minMean) / binCount;
+            
+            const histogram = new Array(binCount).fill(0);
+            sampleMeans.forEach(mean => {
+                const binIndex = Math.min(binCount - 1, Math.floor((mean - minMean) / binWidth));
+                histogram[binIndex]++;
+            });
+            
+            const maxFreq = Math.max(...histogram);
+            
+            // Dibujar histograma
+            const margin = 30;
+            const graphWidth = canvas.width - 2 * margin;
+            const graphHeight = canvas.height - 2 * margin;
+            
+            // Ejes
+            ctx.beginPath();
+            ctx.strokeStyle = body.classList.contains('dark-mode') ? '#8b949e' : '#4a4a4a';
+            ctx.lineWidth = 1;
+            ctx.moveTo(margin, margin);
+            ctx.lineTo(margin, margin + graphHeight);
+            ctx.lineTo(margin + graphWidth, margin + graphHeight);
+            ctx.stroke();
+            
+            // Histograma
+            ctx.fillStyle = '#c19a28';
+            const barWidth = graphWidth / binCount;
+            
+            for (let i = 0; i < binCount; i++) {
+                const barHeight = (histogram[i] / maxFreq) * graphHeight * 0.8;
+                const x = margin + i * barWidth;
+                const y = margin + graphHeight - barHeight;
+                
+                ctx.fillRect(x, y, barWidth - 1, barHeight);
+            }
+            
+            // Curva normal teórica (TCL)
+            const sampleMeanStd = populationStd / Math.sqrt(sampleSize);
+            
+            ctx.beginPath();
+            ctx.strokeStyle = '#003459';
+            ctx.lineWidth = 2;
+            
+            for (let i = 0; i <= graphWidth; i++) {
+                const x = minMean + (i / graphWidth) * (maxMean - minMean);
+                const z = (x - populationMean) / sampleMeanStd;
+                const y = margin + graphHeight - (Math.exp(-0.5 * z * z) / (sampleMeanStd * Math.sqrt(2 * Math.PI))) * graphHeight * 0.8 * 5;
+                
+                if (i === 0) ctx.moveTo(margin + i, y);
+                else ctx.lineTo(margin + i, y);
+            }
+            ctx.stroke();
+            
+            // Etiquetas
+            ctx.fillStyle = body.classList.contains('dark-mode') ? '#e6edf3' : '#1a1a1a';
+            ctx.font = '12px Arial';
+            ctx.fillText('Distribución de Medias Muestrales', canvas.width / 2 - 100, margin / 2);
+            ctx.fillText(`n = ${sampleSize}, Muestras = ${numSamples}`, margin, margin + graphHeight + 20);
+            
+            // Leyenda
+            ctx.fillStyle = '#c19a28';
+            ctx.fillRect(margin + graphWidth - 100, margin, 10, 10);
+            ctx.fillStyle = body.classList.contains('dark-mode') ? '#e6edf3' : '#1a1a1a';
+            ctx.fillText('Medias muestrales', margin + graphWidth - 85, margin + 10);
+            
+            ctx.beginPath();
+            ctx.strokeStyle = '#003459';
+            ctx.lineWidth = 2;
+            ctx.moveTo(margin + graphWidth - 100, margin + 20);
+            ctx.lineTo(margin + graphWidth - 80, margin + 20);
+            ctx.stroke();
+            ctx.fillText('Normal teórica (TCL)', margin + graphWidth - 85, margin + 25);
+        }
+
+        function updateCLTSimulation() {
+            document.getElementById('sampleSizeValue').textContent = document.getElementById('sampleSize').value;
+            document.getElementById('numSamplesValue').textContent = document.getElementById('numSamples').value;
+        }
+
+        // --- FUNCIONES AUXILIARES ---
+        function toggleSolve(id) {
+            document.getElementById(id).classList.toggle('hidden');
+        }
+
+        function showExample(type) {
+            let message = '';
+            let title = '';
+            
+            switch(type) {
+                case 'bayes':
+                    title = 'Ejemplo de Teorema de Bayes';
+                    message = `
+                        <strong>Problema:</strong> El 1% de la población tiene una enfermedad. 
+                        Una prueba detecta la enfermedad en el 99% de los enfermos, pero da falso positivo 
+                        en el 5% de los sanos. Si una persona da positivo, ¿cuál es la probabilidad 
+                        de que realmente esté enferma?<br><br>
+                        <strong>Solución:</strong> P(Enfermo|Positivo) = (0.99 × 0.01) / [(0.99 × 0.01) + (0.05 × 0.99)] ≈ 16.7%.<br>
+                        Aunque la prueba es "precisa", la baja prevalencia hace que la mayoría de positivos sean falsos.
+                    `;
+                    break;
+                case 'hipotesis':
+                    title = 'Prueba de Hipótesis Simulada';
+                    message = `
+                        <strong>Escenario:</strong> Un casino sospecha que un dado está cargado (favorece el 6).<br>
+                        <strong>H₀:</strong> El dado es justo (p=1/6 para el 6).<br>
+                        <strong>H₁:</strong> El dado está cargado (p>1/6 para el 6).<br><br>
+                        <strong>Experimento:</strong> Se lanza el dado 60 veces, obteniendo 15 seises.<br>
+                        <strong>Resultado bajo H₀:</strong> Valor esperado = 10 seises, Z = (15-10)/√(60×1/6×5/6) ≈ 2.24.<br>
+                        <strong>p-valor:</strong> P(Z ≥ 2.24) ≈ 0.0125 (unilateral).<br>
+                        <strong>Conclusión:</strong> Con α=0.05, rechazamos H₀. Hay evidencia de que el dado está cargado.
+                    `;
+                    break;
+                case 'error':
+                    title = 'Análisis de Errores Estadísticos';
+                    message = `
+                        <strong>Contexto médico:</strong> Prueba para una enfermedad rara (prevalencia 0.1%).<br>
+                        <strong>Sensibilidad:</strong> 99% (detecta el 99% de los enfermos).<br>
+                        <strong>Especificidad:</strong> 99% (solo 1% de falsos positivos).<br><br>
+                        <strong>Resultado paradójico:</strong> De 100,000 personas:<br>
+                        - 100 tendrán la enfermedad → 99 detectados (verdaderos positivos)<br>
+                        - 99,900 estarán sanas → 999 falsos positivos<br>
+                        <strong>Conclusión:</strong> Si das positivo, probabilidad real de estar enfermo = 99/(99+999) ≈ 9%.<br>
+                        ¡El 91% de los positivos son falsos a pesar de la "precisión" del 99%!
+                    `;
+                    break;
+            }
+            
+            // Mostrar en un modal simple
+            const modalHTML = `
+                <div id="exampleModal" class="fixed inset-0 bg-black/70 flex items-center justify-center z-50 p-4">
+                    <div class="parchment p-8 rounded-2xl max-w-2xl max-h-[80vh] overflow-y-auto">
+                        <div class="flex justify-between items-center mb-6">
+                            <h3 class="font-cinzel text-2xl text-holmes-gold">${title}</h3>
+                            <button onclick="closeExample()" class="text-2xl text-slate-500 hover:text-holmes-gold">&times;</button>
+                        </div>
+                        <div class="space-y-4">
+                            ${message}
+                        </div>
+                        <div class="mt-8 text-center">
+                            <button onclick="closeExample()" class="btn-pedagogico">Cerrar</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            // Remover modal existente si hay uno
+            const existingModal = document.getElementById('exampleModal');
+            if (existingModal) existingModal.remove();
+            
+            // Añadir nuevo modal
+            document.body.insertAdjacentHTML('beforeend', modalHTML);
+        }
+
+        function closeExample() {
+            const modal = document.getElementById('exampleModal');
+            if (modal) modal.remove();
+        }
+
+        function simulateCarriageCase() {
+            const simulations = 1000;
+            let azulCount = 0;
+            let testigoCorrecto = 0;
+            
+            for (let i = 0; i < simulations; i++) {
+                // Determinar color real (15% azul, 85% verde)
+                const esAzul = Math.random() < 0.15;
+                
+                // Testigo identifica (80% de precisión)
+                let testigoDiceAzul;
+                if (esAzul) {
+                    testigoDiceAzul = Math.random() < 0.80;
+                } else {
+                    testigoDiceAzul = Math.random() < 0.20; // 20% de error
+                }
+                
+                if (testigoDiceAzul) {
+                    azulCount++;
+                    if (esAzul) testigoCorrecto++;
+                }
+            }
+            
+            const probabilidadPosterior = (testigoCorrecto / azulCount * 100).toFixed(1);
+            
+            alert(`Simulación de 1000 casos:\n\n` +
+                  `- El testigo dijo "Azul" en ${azulCount} casos\n` +
+                  `- De esos, realmente era azul en ${testigoCorrecto} casos\n` +
+                  `- Probabilidad posterior estimada: ${probabilidadPosterior}%\n\n` +
+                  `(Resultado teórico: 41.4%)`);
+        }
+
+        function calculateZScore() {
+            const x = prompt("Introduce el valor observado (X):", "92");
+            const mu = prompt("Introduce la media poblacional (μ):", "78");
+            const sigma = prompt("Introduce la desviación estándar (σ):", "6");
+            
+            if (x && mu && sigma) {
+                const z = (parseFloat(x) - parseFloat(mu)) / parseFloat(sigma);
+                const percentil = (0.5 * (1 + erf(z / Math.sqrt(2)))) * 100;
+                
+                let interpretacion;
+                if (Math.abs(z) < 1) interpretacion = "valor típico (dentro de 1σ)";
+                else if (Math.abs(z) < 2) interpretacion = "valor algo inusual (entre 1σ y 2σ)";
+                else if (Math.abs(z) < 3) interpretacion = "valor inusual (entre 2σ y 3σ)";
+                else interpretacion = "valor extremadamente inusual (más de 3σ)";
+                
+                alert(`Cálculo de Z-Score:\n\n` +
+                      `Z = (${x} - ${mu}) / ${sigma} = ${z.toFixed(2)}\n\n` +
+                      `Interpretación:\n` +
+                      `- Percentil: ${percentil.toFixed(1)}%\n` +
+                      `- ${interpretacion}\n` +
+                      `- Aproximadamente ${(100 - percentil).toFixed(1)}% de la población tiene valores mayores`);
+            }
+            
+            // Función error para cálculo de percentil
+            function erf(x) {
+                // Aproximación de Abramowitz y Stegun
+                const a1 = 0.254829592;
+                const a2 = -0.284496736;
+                const a3 = 1.421413741;
+                const a4 = -1.453152027;
+                const a5 = 1.061405429;
+                const p = 0.3275911;
+                
+                const sign = (x < 0) ? -1 : 1;
+                x = Math.abs(x);
+                
+                const t = 1.0 / (1.0 + p * x);
+                const y = 1.0 - (((((a5 * t + a4) * t) + a3) * t + a2) * t + a1) * t * Math.exp(-x * x);
+                
+                return sign * y;
+            }
+        }
+
+        function simulateHypothesisTest() {
+            const mediaMuestral = prompt("Media muestral (X̄):", "95");
+            const mediaPoblacional = prompt("Media poblacional bajo H₀ (μ₀):", "75");
+            const desviacion = prompt("Desviación estándar (σ):", "15");
+            const tamanoMuestra = prompt("Tamaño de muestra (n):", "10");
+            const alpha = prompt("Nivel de significancia (α):", "0.05");
+            
+            if (mediaMuestral && mediaPoblacional && desviacion && tamanoMuestra && alpha) {
+                const xBar = parseFloat(mediaMuestral);
+                const mu0 = parseFloat(mediaPoblacional);
+                const sigma = parseFloat(desviacion);
+                const n = parseInt(tamanoMuestra);
+                const alphaNum = parseFloat(alpha);
+                
+                // Calcular estadístico Z
+                const z = (xBar - mu0) / (sigma / Math.sqrt(n));
+                
+                // Valor crítico (unilateral)
+                const zCritico = Math.abs(inverseNormalCDF(1 - alphaNum));
+                
+                // Valor p (unilateral)
+                const pValor = 1 - normalCDF(z);
+                
+                // Potencia aproximada (asumiendo efecto real = diferencia observada)
+                const efectoReal = xBar - mu0;
+                const zBeta = zCritico - (efectoReal / (sigma / Math.sqrt(n)));
+                const potencia = 1 - normalCDF(zBeta);
+                
+                let conclusion;
+                if (z > zCritico) {
+                    conclusion = `Rechazamos H₀ (Z = ${z.toFixed(2)} > ${zCritico.toFixed(2)})`;
+                } else {
+                    conclusion = `No rechazamos H₀ (Z = ${z.toFixed(2)} ≤ ${zCritico.toFixed(2)})`;
+                }
+                
+                alert(`Resultado de la prueba de hipótesis:\n\n` +
+                      `Estadístico Z = ${z.toFixed(2)}\n` +
+                      `Valor p = ${pValor.toFixed(4)}\n` +
+                      `Valor crítico (α=${alpha}) = ${zCritico.toFixed(2)}\n` +
+                      `Potencia estimada = ${(potencia*100).toFixed(1)}%\n\n` +
+                      `${conclusion}`);
+            }
+            
+            // Funciones auxiliares para distribución normal
+            function normalCDF(z) {
+                // Aproximación de Abramowitz y Stegun
+                const t = 1 / (1 + 0.2316419 * Math.abs(z));
+                const d = 0.3989423 * Math.exp(-z * z / 2);
+                let prob = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274))));
+                if (z > 0) prob = 1 - prob;
+                return prob;
+            }
+            
+            function inverseNormalCDF(p) {
+                // Aproximación de Peter John Acklam
+                const a1 = -39.6968302866538, a2 = 220.946098424521, a3 = -275.928510446969;
+                const a4 = 138.357751867269, a5 = -30.6647980661472, a6 = 2.50662827745924;
+                const b1 = -54.4760987982241, b2 = 161.585836858041, b3 = -155.698979859887;
+                const b4 = 66.8013118877197, b5 = -13.2806815528857;
+                const c1 = -0.00778489400243029, c2 = -0.322396458041136, c3 = -2.40075827716184;
+                const c4 = -2.54973253934373, c5 = 4.37466414146497, c6 = 2.93816398269878;
+                const d1 = 0.00778469570904146, d2 = 0.32246712907004, d3 = 2.445134137143;
+                const d4 = 3.75440866190742;
+                
+                const p_low = 0.02425;
+                const p_high = 1 - p_low;
+                
+                let q, r;
+                
+                if (p < p_low) {
+                    q = Math.sqrt(-2 * Math.log(p));
+                    return (((((c1 * q + c2) * q + c3) * q + c4) * q + c5) * q + c6) /
+                           ((((d1 * q + d2) * q + d3) * q + d4) * q + 1);
+                } else if (p <= p_high) {
+                    q = p - 0.5;
+                    r = q * q;
+                    return (((((a1 * r + a2) * r + a3) * r + a4) * r + a5) * r + a6) * q /
+                           (((((b1 * r + b2) * r + b3) * r + b4) * r + b5) * r + 1);
+                } else {
+                    q = Math.sqrt(-2 * Math.log(1 - p));
+                    return -(((((c1 * q + c2) * q + c3) * q + c4) * q + c5) * q + c6) /
+                           ((((d1 * q + d2) * q + d3) * q + d4) * q + 1);
+                }
+            }
+        }
+
+        // --- FUNCIONALIDADES DE IMPRESIÓN Y EXPORTACIÓN ---
+        function printPage() {
+            // Crear un contenido optimizado para impresión
+            const printContent = `
+                <!DOCTYPE html>
+                <html>
+                <head>
+                    <title>Guía de Inferencia Estadística - HolmesEstadístico</title>
+                    <style>
+                        body { font-family: 'Times New Roman', serif; line-height: 1.6; }
+                        h1, h2, h3 { font-family: 'Cinzel', serif; color: #2c1e14; }
+                        .print-section { margin-bottom: 30px; }
+                        .print-card { border: 1px solid #c19a28; padding: 15px; margin: 10px 0; border-radius: 5px; }
+                        .formula { background: #f5f5f5; padding: 10px; text-align: center; margin: 10px 0; }
+                        .page-break { page-break-after: always; }
+                        @media print {
+                            .no-print { display: none; }
+                        }
+                    </style>
+                </head>
+                <body>
+                    <div class="no-print" style="text-align:center; padding:20px; background:#f0f0f0;">
+                        <h2>Preparando documento para impresión...</h2>
+                        <p>Esta vista previa está optimizada para impresión.</p>
+                        <button onclick="window.print()" style="padding:10px 20px; background:#c19a28; color:white; border:none; border-radius:5px; cursor:pointer;">Imprimir ahora</button>
+                        <button onclick="window.close()" style="padding:10px 20px; background:#666; color:white; border:none; border-radius:5px; cursor:pointer; margin-left:10px;">Cerrar</button>
+                    </div>
+                    
+                    <h1 style="text-align:center; color:#c19a28;">Guía de Inferencia Estadística</h1>
+                    <h3 style="text-align:center;">Prof. Carlos Alberto Martínez Sibaja</h3>
+                    <hr>
+                    
+                    <div class="print-section">
+                        <h2>I. Teoría Fundamental</h2>
+                        <div class="print-card">
+                            <h3>Teorema de Bayes</h3>
+                            <div class="formula">$$P(H|E) = \\frac{P(E|H) \\cdot P(H)}{P(E)}$$</div>
+                            <p><strong>Interpretación:</strong> Actualización de creencias con nueva evidencia.</p>
+                        </div>
+                        <div class="print-card">
+                            <h3>Pruebas de Hipótesis</h3>
+                            <p><strong>Hipótesis Nula (H₀):</strong> Presunción de inocencia / no efecto.</p>
+                            <p><strong>Hipótesis Alternativa (H₁):</strong> Afirmación que se quiere probar.</p>
+                            <p><strong>P-valor:</strong> Probabilidad de observar datos tan extremos si H₀ es verdadera.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="print-section">
+                        <h2>II. Distribuciones Principales</h2>
+                        <div class="print-card">
+                            <h3>Distribución Normal</h3>
+                            <div class="formula">$$f(x) = \\frac{1}{\\sigma\\sqrt{2\\pi}} e^{-\\frac{1}{2}\\left(\\frac{x-\\mu}{\\sigma}\\right)^2}$$</div>
+                            <p><strong>Propiedades:</strong> Simétrica, regla 68-95-99.7, media=mediana=moda.</p>
+                        </div>
+                        <div class="print-card">
+                            <h3>Distribución Binomial</h3>
+                            <div class="formula">$$P(X=k) = \\binom{n}{k} p^k (1-p)^{n-k}$$</div>
+                            <p><strong>Aplicación:</strong> Conteo de éxitos en n ensayos independientes.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="print-section">
+                        <h2>III. Casos de Estudio</h2>
+                        <div class="print-card">
+                            <h3>Caso 1: El Carruaje Azul (Bayes)</h3>
+                            <p><strong>Problema:</strong> 15% carruajes azules. Testigo con 80% precisión dice "azul".</p>
+                            <p><strong>Solución:</strong> P(Azul|Testigo) = 41% → Es más probable que sea verde (59%).</p>
+                        </div>
+                        <div class="print-card">
+                            <h3>Caso 2: La Zancada del Gigante (Z-score)</h3>
+                            <p><strong>Problema:</strong> Huella de 92cm vs media 78cm (σ=6cm).</p>
+                            <p><strong>Solución:</strong> Z = 2.33 → Percentil 99. Buscar sospechoso en el 1% superior.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="print-section">
+                        <h2>IV. Glosario de Términos</h2>
+                        <p><strong>P-valor:</strong> Probabilidad de obtener resultados al menos tan extremos como los observados, asumiendo H₀ verdadera.</p>
+                        <p><strong>Intervalo de Confianza:</strong> Rango que probablemente contiene el parámetro poblacional.</p>
+                        <p><strong>Error Tipo I:</strong> Rechazar H₀ siendo verdadera (falso positivo).</p>
+                        <p><strong>Error Tipo II:</strong> No rechazar H₀ siendo falsa (falso negativo).</p>
+                        <p><strong>Potencia:</strong> Probabilidad de rechazar H₀ cuando es falsa (1 - β).</p>
+                    </div>
+                    
+                    <div style="margin-top:50px; padding-top:20px; border-top:1px solid #ccc; font-size:0.9em; color:#666;">
+                        <p>Generado desde HolmesEstadístico - https://holmesestadistico.com</p>
+                        <p>Prof. Carlos Alberto Martínez Sibaja - carlossibaja644@gmail.com</p>
+                    </div>
+                    
+                    <script>
+                        // Intentar imprimir automáticamente
+                        setTimeout(() => {
+                            window.print();
+                        }, 1000);
+                    </script>
+                
+  <script defer src="/assets/site-shell.js"></script>
+</body>
+                </html>
+            `;
+            
+            const printWindow = window.open('', '_blank');
+            printWindow.document.write(printContent);
+            printWindow.document.close();
+        }
+
+        async function generatePDF() {
+            // Nota: jsPDF está incluido pero requiere configuración adicional
+            // Esta es una implementación simplificada
+            alert("Para generar un PDF completo, por favor use la función de imprimir y seleccione 'Guardar como PDF' en el diálogo de impresión.\n\nEsta funcionalidad está en desarrollo para una futura versión.");
+            
+            // Implementación básica con jsPDF (comentada por complejidad)
+            /*
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+            
+            doc.setFontSize(20);
+            doc.text("Guía de Inferencia Estadística", 20, 20);
+            doc.setFontSize(12);
+            doc.text("Prof. Carlos Alberto Martínez Sibaja", 20, 30);
+            
+            // Más contenido PDF aquí...
+            
+            doc.save("guia-inferencia-estadistica.pdf");
+            */
+        }
+
+        // --- INICIALIZACIÓN AL CARGAR LA PÁGINA ---
+        window.onload = () => {
+            // Inicializar canvas de distribuciones
+            const canvas = document.getElementById('distCanvas');
+            canvas.width = 400;
+            canvas.height = 300;
+            
+            // Cargar distribución inicial
+            updateDist('normal');
+            
+            // Inicializar calculadora Bayes
+            updateBayes();
+            
+            // Cargar flashcards
+            loadFlashcard();
+            
+            // Cargar cuestionario
+            loadQuiz();
+            
+            // Inicializar simulador TCL
+            updateCLTSimulation();
+            
+            // Configurar MathJax
+            MathJax.typesetPromise();
+            
+            // Configurar navegación suave
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        };
+    </script>
+</body>
+</html>

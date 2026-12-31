@@ -1,0 +1,1602 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Odisea Bioquímica: La Tierra de las Proteínas</title>
+    <style>
+        /* --- VARIABLES BIOQUÍMICAS --- */
+        :root {
+            --color-carbohidratos: #4CAF50;
+            --color-lipidos: #FF9800;
+            --color-proteinas: #2196F3;
+            --color-proteinas-claro: #BBDEFB;
+            --color-proteinas-intenso: #1976D2;
+            --color-nucleicos: #9C27B0;
+            --color-metabolismo: #F44336;
+            --color-ulises: #795548;
+            --color-itaca: #3F51B5;
+            --color-mar: #03A9F4;
+            --color-tierra: #8BC34A;
+            --color-fondo: #f5f5f5;
+            --color-texto: #212121;
+            --color-blanco: #ffffff;
+            --color-gris: #757575;
+            --color-gris-claro: #e0e0e0;
+            
+            /* Gradientes */
+            --gradiente-proteinas: linear-gradient(135deg, #2196F3, #1976D2);
+            --gradiente-aminoacidos: linear-gradient(135deg, #2196F3, #64B5F6);
+            --gradiente-estructura: linear-gradient(135deg, #1976D2, #0D47A1);
+            
+            /* Sombras */
+            --sombra-suave: 0 5px 15px rgba(33, 150, 243, 0.1);
+            --sombra-media: 0 8px 25px rgba(33, 150, 243, 0.15);
+            --sombra-fuerte: 0 12px 30px rgba(33, 150, 243, 0.2);
+            
+            /* Bordes */
+            --borde-redondeado-lg: 20px;
+            --borde-redondeado-md: 15px;
+            --borde-redondeado-sm: 10px;
+            
+            /* Transiciones */
+            --transicion: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --transicion-lenta: all 0.8s ease;
+        }
+
+        .modo-oscuro {
+            --color-fondo: #121212;
+            --color-texto: #e0e0e0;
+            --color-blanco: #1e1e1e;
+            --color-gris: #b0b0b0;
+            --color-gris-claro: #2d2d2d;
+            --color-proteinas-claro: #0d2d5c;
+            --sombra-suave: 0 5px 15px rgba(33, 150, 243, 0.1);
+            --sombra-media: 0 8px 25px rgba(0, 0, 0, 0.4);
+            --sombra-fuerte: 0 12px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        /* --- ESTILOS BASE --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', 'Inter', system-ui, sans-serif;
+            background-color: var(--color-fondo);
+            color: var(--color-texto);
+            line-height: 1.6;
+            transition: var(--transicion);
+            min-height: 100vh;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(33, 150, 243, 0.05) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(156, 39, 176, 0.05) 0%, transparent 20%),
+                linear-gradient(to bottom, transparent 95%, rgba(33, 150, 243, 0.05) 100%);
+        }
+
+        .contenedor {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px 60px;
+        }
+
+        /* --- NAVBAR --- */
+        .navbar {
+            background-color: var(--color-blanco);
+            padding: 15px 30px;
+            border-radius: 50px;
+            margin: 20px auto;
+            box-shadow: var(--sombra-media);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1100px;
+            position: sticky;
+            top: 20px;
+            z-index: 1000;
+            border: 2px solid var(--color-proteinas);
+        }
+
+        .logo { 
+            font-size: 1.5rem; 
+            font-weight: 800; 
+            color: var(--color-proteinas); 
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo span:first-child {
+            font-size: 2rem;
+            animation: brillo 3s infinite alternate;
+        }
+
+        .boton-modo {
+            background: var(--color-gris-claro);
+            border: none;
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            color: var(--color-texto);
+            font-weight: bold;
+            transition: var(--transicion);
+        }
+        
+        .boton-modo:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--sombra-suave);
+        }
+
+        .boton-volver {
+            background: var(--color-gris-claro);
+            border: none;
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            color: var(--color-texto);
+            font-weight: bold;
+            transition: var(--transicion);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.9rem;
+        }
+        
+        .boton-volver:hover {
+            background: var(--color-proteinas);
+            color: var(--color-texto);
+        }
+
+        /* --- HERO TIERRA DE PROTEÍNAS --- */
+        .hero-tierra {
+            background: linear-gradient(135deg, var(--color-tierra), #689F38);
+            color: white;
+            padding: 80px 20px;
+            border-radius: var(--borde-redondeado-lg);
+            text-align: center;
+            margin-bottom: 50px;
+            box-shadow: var(--sombra-fuerte);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-tierra::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                radial-gradient(circle, rgba(255, 255, 255, 0.1) 1px, transparent 1px),
+                url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100"><circle cx="50" cy="50" r="40" fill="none" stroke="white" stroke-width="1" opacity="0.1"/></svg>');
+            background-size: 50px 50px, 200px 200px;
+            opacity: 0.3;
+        }
+
+        .hero-tierra h1 { 
+            font-size: 3.5rem; 
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+            text-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero-tierra p {
+            font-size: 1.4rem;
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+            color: rgba(255, 255, 255, 0.95);
+            font-style: italic;
+        }
+
+        .icono-tierra {
+            font-size: 5rem;
+            margin-bottom: 20px;
+            display: block;
+            animation: flotar 6s infinite alternate;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* --- ANIMACIONES --- */
+        @keyframes brillo {
+            0% { text-shadow: 0 0 5px var(--color-proteinas); }
+            100% { text-shadow: 0 0 20px var(--color-proteinas), 0 0 30px var(--color-proteinas-intenso); }
+        }
+
+        @keyframes flotar {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        @keyframes aparecer {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes plegar {
+            0% { transform: rotateY(0); }
+            100% { transform: rotateY(180deg); }
+        }
+
+        @keyframes latir {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .animacion-brillo {
+            animation: brillo 3s infinite alternate;
+        }
+
+        .animacion-flotar {
+            animation: flotar 5s ease-in-out infinite;
+        }
+
+        .animacion-aparecer {
+            animation: aparecer 1s ease forwards;
+        }
+
+        .animacion-plegar {
+            animation: plegar 2s ease-in-out infinite alternate;
+        }
+
+        .animacion-latir {
+            animation: latir 2s ease-in-out infinite;
+        }
+
+        /* --- MAPA DEL VIAJE --- */
+        .mapa-viaje {
+            background: var(--color-blanco);
+            border-radius: var(--borde-redondeado-lg);
+            padding: 40px;
+            margin: 60px 0;
+            box-shadow: var(--sombra-media);
+            border: 3px solid var(--color-proteinas);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .mapa-viaje::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, 
+                var(--color-carbohidratos) 0%, 
+                var(--color-lipidos) 25%, 
+                var(--color-proteinas) 50%, 
+                var(--color-nucleicos) 75%, 
+                var(--color-metabolismo) 100%);
+        }
+
+        .mapa-viaje h2 {
+            color: var(--color-proteinas);
+            margin-bottom: 30px;
+            font-size: 2.2rem;
+            text-align: center;
+        }
+
+        .etapas-viaje {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 40px 0;
+            position: relative;
+        }
+
+        @media (max-width: 768px) {
+            .etapas-viaje {
+                flex-direction: column;
+                gap: 30px;
+            }
+        }
+
+        .etapa {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+            width: 18%;
+        }
+
+        @media (max-width: 768px) {
+            .etapa {
+                width: 100%;
+                flex-direction: row;
+                gap: 20px;
+            }
+        }
+
+        .punto-etapa {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--color-gris-claro);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 10px;
+            font-weight: bold;
+            transition: var(--transicion);
+            border: 3px solid transparent;
+            font-size: 1.5rem;
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            .punto-etapa {
+                margin-bottom: 0;
+            }
+        }
+
+        .etapa.activa .punto-etapa {
+            transform: scale(1.1);
+            box-shadow: 0 0 20px var(--color-proteinas);
+        }
+
+        .etapa.completada .punto-etapa {
+            opacity: 0.9;
+        }
+
+        .etapa.carbohidratos .punto-etapa { 
+            background: var(--color-carbohidratos); 
+            border-color: var(--color-carbohidratos);
+        }
+        .etapa.lipidos .punto-etapa { 
+            background: var(--color-lipidos); 
+            border-color: var(--color-lipidos);
+        }
+        .etapa.proteinas .punto-etapa { 
+            background: var(--gradiente-proteinas); 
+            border-color: var(--color-proteinas);
+        }
+        .etapa.nucleicos .punto-etapa { 
+            background: linear-gradient(135deg, var(--color-nucleicos), #6A1B9A); 
+            border-color: var(--color-nucleicos);
+        }
+        .etapa.metabolismo .punto-etapa { 
+            background: linear-gradient(135deg, var(--color-metabolismo), #B71C1C); 
+            border-color: var(--color-metabolismo);
+        }
+
+        .etapa.itaca .punto-etapa {
+            background: linear-gradient(135deg, var(--color-itaca), #1A237E);
+            border-color: var(--color-itaca);
+            animation: brillo 2s infinite alternate;
+        }
+
+        .nombre-etapa {
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .etapa.activa .nombre-etapa {
+            color: var(--color-proteinas);
+            font-weight: bold;
+        }
+
+        .linea-viaje {
+            position: absolute;
+            top: 30px;
+            left: 10%;
+            right: 10%;
+            height: 3px;
+            background: var(--color-gris-claro);
+            z-index: 1;
+        }
+
+        @media (max-width: 768px) {
+            .linea-viaje {
+                display: none;
+            }
+        }
+
+        /* --- CONSTRUCCIÓN DE PROTEÍNAS --- */
+        .construccion-proteina {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 120px;
+            z-index: 100;
+            opacity: 0.8;
+            pointer-events: none;
+        }
+
+        /* --- TIERRA DE LAS PROTEÍNAS --- */
+        .tierra-tema {
+            background: var(--color-blanco);
+            border-radius: var(--borde-redondeado-lg);
+            padding: 40px;
+            margin: 60px 0;
+            box-shadow: var(--sombra-media);
+            border-left: 8px solid var(--color-proteinas);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tierra-tema::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradiente-proteinas);
+        }
+
+        .tierra-tema h2 {
+            color: var(--color-proteinas);
+            margin-bottom: 20px;
+            font-size: 2.2rem;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .tierra-tema h2 span {
+            background: var(--gradiente-proteinas);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+        }
+
+        .metafora-tierra {
+            background: linear-gradient(135deg, rgba(33, 150, 243, 0.1), rgba(25, 118, 210, 0.1));
+            border-radius: var(--borde-redondeado-md);
+            padding: 25px;
+            margin: 25px 0;
+            border-left: 4px solid var(--color-proteinas-intenso);
+            font-style: italic;
+        }
+
+        /* --- AMINOÁCIDOS --- */
+        .aminoacidos-seccion {
+            background: linear-gradient(135deg, rgba(33, 150, 243, 0.05), rgba(100, 181, 246, 0.05));
+            border-radius: var(--borde-redondeado-lg);
+            padding: 40px;
+            margin: 60px 0;
+            border: 2px solid var(--color-proteinas-claro);
+        }
+
+        .aminoacidos-seccion h2 {
+            color: var(--color-proteinas-intenso);
+            margin-bottom: 30px;
+            font-size: 2rem;
+            text-align: center;
+        }
+
+        .estructura-aminoacido {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin: 40px 0;
+            align-items: center;
+        }
+
+        @media (max-width: 768px) {
+            .estructura-aminoacido {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .parte-aminoacido {
+            background: var(--color-blanco);
+            border-radius: var(--borde-redondeado-md);
+            padding: 25px;
+            box-shadow: var(--sombra-suave);
+            border-top: 5px solid var(--color-proteinas);
+            transition: var(--transicion);
+        }
+
+        .parte-aminoacido:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--sombra-media);
+        }
+
+        .parte-aminoacido h3 {
+            color: var(--color-proteinas-intenso);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .grupos-aminoacidos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .grupo {
+            background: var(--color-blanco);
+            border-radius: var(--borde-redondeado-md);
+            padding: 20px;
+            box-shadow: var(--sombra-suave);
+            border-left: 5px solid var(--color-proteinas);
+        }
+
+        .grupo h4 {
+            color: var(--color-proteinas);
+            margin-bottom: 15px;
+        }
+
+        .ejemplos-aminoacidos {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .ejemplo-aminoacido {
+            background: var(--color-proteinas-claro);
+            color: var(--color-proteinas-intenso);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        /* --- ESTRUCTURA DE PROTEÍNAS --- */
+        .estructura-proteina {
+            background: var(--color-blanco);
+            border-radius: var(--borde-redondeado-lg);
+            padding: 40px;
+            margin: 60px 0;
+            box-shadow: var(--sombra-media);
+            border-top: 5px solid var(--color-proteinas-intenso);
+            text-align: center;
+        }
+
+        .estructura-proteina h2 {
+            color: var(--color-proteinas-intenso);
+            margin-bottom: 30px;
+            font-size: 2rem;
+        }
+
+        .niveles-estructura {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .nivel {
+            background: var(--color-fondo);
+            border-radius: var(--borde-redondeado-md);
+            padding: 25px;
+            border: 2px solid var(--color-proteinas-claro);
+            transition: var(--transicion);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nivel:hover {
+            transform: translateY(-5px);
+            border-color: var(--color-proteinas);
+            box-shadow: var(--sombra-suave);
+        }
+
+        .nivel h3 {
+            color: var(--color-proteinas);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .numero-nivel {
+            background: var(--color-proteinas);
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        /* --- VISUALIZACIÓN 3D --- */
+        .visualizacion-3d {
+            background: linear-gradient(135deg, var(--color-proteinas-intenso), #0D47A1);
+            color: white;
+            border-radius: var(--borde-redondeado-lg);
+            padding: 40px;
+            margin: 60px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .visualizacion-3d::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--color-proteinas), var(--color-nucleicos));
+        }
+
+        .visualizacion-3d h2 {
+            color: white;
+            margin-bottom: 30px;
+            font-size: 2rem;
+            text-align: center;
+        }
+
+        .modelo-3d {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 300px;
+            margin: 30px 0;
+            position: relative;
+            perspective: 1000px;
+        }
+
+        .estructura-3d {
+            width: 200px;
+            height: 200px;
+            position: relative;
+            transform-style: preserve-3d;
+            animation: girar-3d 20s infinite linear;
+        }
+
+        .helice-alfa, .hoja-beta {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 10px;
+            opacity: 0.8;
+        }
+
+        .helice-alfa {
+            background: linear-gradient(135deg, rgba(255,255,255,0.3), rgba(255,255,255,0.1));
+            transform: rotateX(60deg) rotateY(30deg);
+            box-shadow: inset 0 0 20px rgba(255,255,255,0.2);
+        }
+
+        .hoja-beta {
+            background: linear-gradient(135deg, rgba(255,255,255,0.2), rgba(255,255,255,0.05));
+            transform: rotateX(-60deg) rotateY(30deg);
+            border: 2px dashed rgba(255,255,255,0.3);
+        }
+
+        @keyframes girar-3d {
+            0% { transform: rotateY(0); }
+            100% { transform: rotateY(360deg); }
+        }
+
+        /* --- FUNCIONES DE PROTEÍNAS --- */
+        .funciones-proteinas {
+            background: linear-gradient(135deg, rgba(33, 150, 243, 0.1), rgba(100, 181, 246, 0.1));
+            border-radius: var(--borde-redondeado-lg);
+            padding: 40px;
+            margin: 60px 0;
+            border: 2px dashed var(--color-proteinas);
+        }
+
+        .funciones-proteinas h2 {
+            color: var(--color-proteinas-intenso);
+            margin-bottom: 30px;
+            font-size: 2rem;
+            text-align: center;
+        }
+
+        .grid-funciones {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .funcion {
+            background: var(--color-blanco);
+            border-radius: var(--borde-redondeado-md);
+            padding: 25px;
+            box-shadow: var(--sombra-suave);
+            border-left: 5px solid var(--color-proteinas);
+            transition: var(--transicion);
+        }
+
+        .funcion:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--sombra-media);
+        }
+
+        .funcion h3 {
+            color: var(--color-proteinas);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .icono-funcion {
+            background: var(--color-proteinas);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        /* --- DESNATURALIZACIÓN --- */
+        .desnaturalizacion {
+            background: var(--color-blanco);
+            border-radius: var(--borde-redondeado-lg);
+            padding: 40px;
+            margin: 60px 0;
+            box-shadow: var(--sombra-media);
+            border: 3px solid var(--color-metabolismo);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .desnaturalizacion::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--color-proteinas), var(--color-metabolismo));
+        }
+
+        .desnaturalizacion h2 {
+            color: var(--color-metabolismo);
+            margin-bottom: 30px;
+            font-size: 2rem;
+            text-align: center;
+        }
+
+        .proceso-desnaturalizacion {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            gap: 20px;
+            align-items: center;
+            margin: 30px 0;
+        }
+
+        @media (max-width: 768px) {
+            .proceso-desnaturalizacion {
+                grid-template-columns: 1fr;
+                grid-template-rows: auto auto auto;
+            }
+        }
+
+        .estado {
+            background: var(--color-fondo);
+            border-radius: var(--borde-redondeado-md);
+            padding: 25px;
+            text-align: center;
+            border: 2px solid;
+        }
+
+        .estado.nativa {
+            border-color: var(--color-proteinas);
+        }
+
+        .estado.desnaturalizada {
+            border-color: var(--color-metabolismo);
+        }
+
+        .flecha-proceso {
+            font-size: 2.5rem;
+            color: var(--color-metabolismo);
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .flecha-proceso {
+                transform: rotate(90deg);
+            }
+        }
+
+        /* --- DESAFÍOS DE ULISES --- */
+        .desafios-ulises {
+            background: linear-gradient(135deg, var(--color-proteinas-intenso), #0D47A1);
+            color: white;
+            border-radius: var(--borde-redondeado-lg);
+            padding: 40px;
+            margin: 60px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .desafios-ulises::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--color-ulises), var(--color-proteinas));
+        }
+
+        .desafios-ulises h2 {
+            color: white;
+            margin-bottom: 30px;
+            font-size: 2rem;
+            text-align: center;
+        }
+
+        .desafio {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: var(--borde-redondeado-md);
+            padding: 25px;
+            margin-bottom: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: var(--transicion);
+        }
+
+        .desafio:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .respuesta-desafio {
+            background: rgba(255, 255, 255, 0.9);
+            color: var(--color-texto);
+            border-radius: var(--borde-redondeado-sm);
+            padding: 15px;
+            margin-top: 15px;
+            display: none;
+            animation: aparecer 0.5s ease;
+        }
+
+        .respuesta-desafio.mostrar {
+            display: block;
+        }
+
+        /* --- NAVEGACIÓN --- */
+        .navegacion-viaje {
+            display: flex;
+            justify-content: space-between;
+            margin: 40px 0;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .btn-viaje {
+            padding: 15px 30px;
+            border: none;
+            border-radius: var(--borde-redondeado-md);
+            font-weight: bold;
+            cursor: pointer;
+            transition: var(--transicion);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: var(--sombra-media);
+            font-size: 1.1rem;
+        }
+
+        .btn-viaje.anterior {
+            background: var(--color-gris-claro);
+            color: var(--color-texto);
+        }
+
+        .btn-viaje.siguiente {
+            background: var(--gradiente-proteinas);
+            color: white;
+        }
+
+        .btn-viaje:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--sombra-fuerte);
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .hero-tierra h1 { font-size: 2.5rem; }
+            .hero-tierra p { font-size: 1.1rem; }
+            .grupos-aminoacidos { grid-template-columns: 1fr; }
+            .niveles-estructura { grid-template-columns: 1fr; }
+            .grid-funciones { grid-template-columns: 1fr; }
+            .navegacion-viaje { flex-direction: column; }
+            .btn-viaje { width: 100%; justify-content: center; }
+            .construccion-proteina { display: none; }
+            .navbar { flex-direction: column; gap: 15px; align-items: stretch; }
+        }
+
+        @media (max-width: 480px) {
+            .hero-tierra h1 { font-size: 2rem; }
+            .tierra-tema h2 { font-size: 1.8rem; }
+            .aminoacidos-seccion h2, .funciones-proteinas h2 { font-size: 1.6rem; }
+        }
+    </style>
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/assets/site-shell.css">
+  <meta name="site-route" content="/guias-estudio/bioquimica/proteinas">
+  <meta name="site-category" content="Bioquímica">
+  <meta name="site-label" content="Proteinas">
+</head>
+<body>
+
+    <!-- Construcción de proteína animada -->
+    <div class="construccion-proteina">
+        <div style="position: relative; width: 120px; height: 120px;">
+            <div style="position: absolute; top: 0; left: 0; width: 20px; height: 20px; background: var(--color-proteinas); border-radius: 50%; animation: flotar 2s infinite;"></div>
+            <div style="position: absolute; top: 20px; left: 30px; width: 20px; height: 20px; background: var(--color-proteinas); border-radius: 50%; animation: flotar 2s infinite 0.2s;"></div>
+            <div style="position: absolute; top: 40px; left: 10px; width: 20px; height: 20px; background: var(--color-proteinas); border-radius: 50%; animation: flotar 2s infinite 0.4s;"></div>
+            <div style="position: absolute; top: 60px; left: 40px; width: 20px; height: 20px; background: var(--color-proteinas); border-radius: 50%; animation: flotar 2s infinite 0.6s;"></div>
+            <div style="position: absolute; top: 80px; left: 20px; width: 20px; height: 20px; background: var(--color-proteinas); border-radius: 50%; animation: flotar 2s infinite 0.8s;"></div>
+            <div style="position: absolute; top: 100px; left: 50px; width: 20px; height: 20px; background: var(--color-proteinas); border-radius: 50%; animation: flotar 2s infinite 1s;"></div>
+        </div>
+    </div>
+
+    <nav class="navbar">
+        <div class="logo">
+            <span>⚓</span>
+            <span>La Odisea Bioquímica</span>
+        </div>
+        <div class="botones-nav">
+            <a href="lipidos.html" class="boton-volver">⬅️ Mar de los Lípidos</a>
+            <button class="boton-modo" id="botonModo">🌙 Modo Noche</button>
+        </div>
+    </nav>
+
+    <div class="contenedor">
+        
+        <!-- Hero Tierra de Proteínas -->
+        <header class="hero-tierra animacion-aparecer">
+            <div class="icono-tierra animacion-flotar">🏔️</div>
+            <h1>La Tierra de las Proteínas</h1>
+            <p>La tercera etapa del viaje. Ulises desembarca en una tierra donde las moléculas trabajadoras construyen, transportan, defienden y regulan toda la vida celular.</p>
+        </header>
+
+        <!-- Mapa del Viaje -->
+        <div class="mapa-viaje animacion-aparecer">
+            <h2>El Mapa del Viaje de Regreso a Ítaca</h2>
+            <p style="text-align: center; margin-bottom: 20px;">
+                Ulisés ha navegado el Mar de los Lípidos y ahora desembarca en la Tierra de las Proteínas. 
+                Cada etapa dominada lo acerca más a su Ítaca bioquímica.
+            </p>
+            
+            <div class="linea-viaje"></div>
+            
+            <div class="etapas-viaje">
+                <div class="etapa carbohidratos completada">
+                    <div class="punto-etapa">C</div>
+                    <div class="nombre-etapa">Isla de los Carbohidratos</div>
+                </div>
+                
+                <div class="etapa lipidos completada">
+                    <div class="punto-etapa">L</div>
+                    <div class="nombre-etapa">Mar de los Lípidos</div>
+                </div>
+                
+                <div class="etapa proteinas activa">
+                    <div class="punto-etapa">P</div>
+                    <div class="nombre-etapa">Tierra de las Proteínas</div>
+                </div>
+                
+                <div class="etapa nucleicos">
+                    <div class="punto-etapa">N</div>
+                    <div class="nombre-etapa">Archipiélago de los Ácidos Nucleicos</div>
+                </div>
+                
+                <div class="etapa metabolismo">
+                    <div class="punto-etapa">M</div>
+                    <div class="nombre-etapa">Océano del Metabolismo</div>
+                </div>
+                
+                <div class="etapa itaca">
+                    <div class="punto-etapa">🏠</div>
+                    <div class="nombre-etapa">Ítaca: Dominio Bioquímico</div>
+                </div>
+            </div>
+            
+            <div style="background: var(--color-fondo); padding: 20px; border-radius: var(--borde-redondeado-md); margin-top: 40px; text-align: center;">
+                <p style="margin: 0; font-style: italic;">
+                    "Las proteínas son los trabajadores incansables de la célula. Como los artesanos de Ítaca, 
+                    cada proteína tiene una forma única que determina su función específica en el gran palacio celular."
+                </p>
+            </div>
+        </div>
+
+        <!-- Tierra de las Proteínas -->
+        <div class="tierra-tema animacion-aparecer">
+            <h2><span>P</span> Tierra de las Proteínas: Los Trabajadores Moleculares</h2>
+            
+            <div class="metafora-tierra">
+                <p>
+                    <strong>La metáfora:</strong> Ulises llega a una tierra fértil donde cada molécula es un artesano especializado. 
+                    Algunas construyen estructuras como los albañiles, otras transportan mercancías como los comerciantes, 
+                    algunas defienden la ciudad como soldados, y otras gobiernan como los sabios consejeros. 
+                    Todas comparten un lenguaje común: el código de los aminoácidos.
+                </p>
+            </div>
+            
+            <p>
+                Las proteínas son macromoléculas formadas por cadenas lineales de aminoácidos. Son las moléculas más versátiles 
+                y diversas de los seres vivos, realizando prácticamente todas las funciones celulares. Su estructura tridimensional 
+                única determina su función específica.
+            </p>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin: 40px 0;">
+                <div style="background: rgba(33, 150, 243, 0.1); padding: 20px; border-radius: var(--borde-redondeado-md); border-left: 4px solid var(--color-proteinas);">
+                    <h4 style="color: var(--color-proteinas-intenso); margin-bottom: 10px;">Composición Elemental</h4>
+                    <p style="margin: 0;">C, H, O, N (siempre) + S (a veces). El nitrógeno es característico de las proteínas.</p>
+                </div>
+                
+                <div style="background: rgba(33, 150, 243, 0.1); padding: 20px; border-radius: var(--borde-redondeado-md); border-left: 4px solid var(--color-proteinas);">
+                    <h4 style="color: var(--color-proteinas-intenso); margin-bottom: 10px;">Unidades Básicas</h4>
+                    <p style="margin: 0;">20 aminoácidos proteinogénicos diferentes. Secuencia única para cada proteína.</p>
+                </div>
+                
+                <div style="background: rgba(33, 150, 243, 0.1); padding: 20px; border-radius: var(--borde-redondeado-md); border-left: 4px solid var(--color-proteinas);">
+                    <h4 style="color: var(--color-proteinas-intenso); margin-bottom: 10px;">Diversidad</h4>
+                    <p style="margin: 0;">Inmensa variedad: desde 50 hasta miles de aminoácidos por proteína.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Aminoácidos -->
+        <div class="aminoacidos-seccion animacion-aparecer">
+            <h2>Los Aminoácidos: Los Ladrillos de la Vida</h2>
+            <p style="text-align: center; margin-bottom: 30px;">
+                Los 20 aminoácidos proteinogénicos son los ladrillos con los que se construyen todas las proteínas. 
+                Ulises debe conocer sus características para entender cómo se construyen las estructuras proteicas.
+            </p>
+            
+            <div class="estructura-aminoacido">
+                <div class="parte-aminoacido">
+                    <h3>Estructura General</h3>
+                    <p>Todos los aminoácidos comparten una estructura común:</p>
+                    <div style="text-align: center; margin: 15px 0;">
+                        <div style="background: white; padding: 15px; border-radius: var(--borde-redondeado-sm); font-family: monospace;">
+                            H₂N-CH(R)-COOH
+                        </div>
+                    </div>
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li><strong>Grupo amino</strong> (-NH₂): Básico, acepta protones</li>
+                        <li><strong>Grupo carboxilo</strong> (-COOH): Ácido, dona protones</li>
+                        <li><strong>Cadena lateral (R)</strong>: Diferente en cada aminoácido</li>
+                        <li><strong>Carbono α</strong>: Quiral (excepto glicina)</li>
+                    </ul>
+                </div>
+                
+                <div class="parte-aminoacido">
+                    <h3>Enlace Peptídico</h3>
+                    <p>Los aminoácidos se unen mediante enlaces peptídicos:</p>
+                    <div style="text-align: center; margin: 15px 0;">
+                        <div style="background: white; padding: 15px; border-radius: var(--borde-redondeado-sm); font-family: monospace;">
+                            -CO-NH-
+                        </div>
+                    </div>
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li><strong>Reacción de condensación:</strong> Pérdida de una molécula de agua</li>
+                        <li><strong>Carácter parcial de doble enlace:</strong> Rígido y planar</li>
+                        <li><strong>Direccionalidad:</strong> Extremo N-terminal (NH₂) y C-terminal (COOH)</li>
+                        <li><strong>Cadena polipeptídica:</strong> Secuencia lineal de residuos</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <h3 style="color: var(--color-proteinas-intenso); margin-top: 40px; margin-bottom: 20px;">Clasificación de Aminoácidos</h3>
+            
+            <div class="grupos-aminoacidos">
+                <div class="grupo">
+                    <h4>1. Apolares / Hidrofóbicos</h4>
+                    <p>Cadena lateral no polar, insolubles en agua. Suelen estar en el interior de proteínas.</p>
+                    <div class="ejemplos-aminoacidos">
+                        <span class="ejemplo-aminoacido">Alanina (Ala)</span>
+                        <span class="ejemplo-aminoacido">Valina (Val)</span>
+                        <span class="ejemplo-aminoacido">Leucina (Leu)</span>
+                        <span class="ejemplo-aminoacido">Isoleucina (Ile)</span>
+                        <span class="ejemplo-aminoacido">Metionina (Met)</span>
+                    </div>
+                </div>
+                
+                <div class="grupo">
+                    <h4>2. Polares / Hidrofílicos</h4>
+                    <p>Cadena lateral polar pero sin carga. Forman puentes de hidrógeno.</p>
+                    <div class="ejemplos-aminoacidos">
+                        <span class="ejemplo-aminoacido">Serina (Ser)</span>
+                        <span class="ejemplo-aminoacido">Treonina (Thr)</span>
+                        <span class="ejemplo-aminoacido">Asparagina (Asn)</span>
+                        <span class="ejemplo-aminoacido">Glutamina (Gln)</span>
+                        <span class="ejemplo-aminoacido">Tirosina (Tyr)</span>
+                    </div>
+                </div>
+                
+                <div class="grupo">
+                    <h4>3. Ácidos / Cargados (-)</h4>
+                    <p>Cadena lateral con grupo carboxilo, carga negativa a pH fisiológico.</p>
+                    <div class="ejemplos-aminoacidos">
+                        <span class="ejemplo-aminoacido">Ácido aspártico (Asp)</span>
+                        <span class="ejemplo-aminoacido">Ácido glutámico (Glu)</span>
+                    </div>
+                </div>
+                
+                <div class="grupo">
+                    <h4>4. Básicos / Cargados (+)</h4>
+                    <p>Cadena lateral con grupo amino, carga positiva a pH fisiológico.</p>
+                    <div class="ejemplos-aminoacidos">
+                        <span class="ejemplo-aminoacido">Lisina (Lys)</span>
+                        <span class="ejemplo-aminoacido">Arginina (Arg)</span>
+                        <span class="ejemplo-aminoacido">Histidina (His)</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="background: var(--color-proteinas-claro); padding: 20px; border-radius: var(--borde-redondeado-md); margin-top: 30px; text-align: left;">
+                <h4 style="color: var(--color-proteinas-intenso); margin-bottom: 10px;">Propiedades Especiales</h4>
+                <p style="margin: 0;">
+                    <strong>Glicina:</strong> El más simple (R=H), no es quiral, proporciona flexibilidad.<br>
+                    <strong>Prolina:</strong> Anillo rígido, interrumpe estructuras regulares como α-hélices.<br>
+                    <strong>Cisteína:</strong> Forma puentes disulfuro (-S-S-) que estabilizan estructuras terciarias.
+                </p>
+            </div>
+        </div>
+
+        <!-- Estructura de Proteínas -->
+        <div class="estructura-proteina animacion-aparecer">
+            <h2>Estructura de las Proteínas: La Arquitectura Molecular</h2>
+            <p>La función de una proteína depende completamente de su estructura tridimensional. Ulises debe comprender los cuatro niveles de organización estructural.</p>
+            
+            <div class="niveles-estructura">
+                <div class="nivel">
+                    <h3><span class="numero-nivel">1°</span> Estructura Primaria</h3>
+                    <p>Secuencia lineal de aminoácidos unidos por enlaces peptídicos. Determinada por el ADN.</p>
+                    <div style="background: white; padding: 10px; border-radius: var(--borde-redondeado-sm); margin-top: 15px; font-family: monospace; font-size: 0.9rem;">
+                        Met-Val-Leu-Asp-Gln-Arg...
+                    </div>
+                    <div style="margin-top: 15px; color: var(--color-proteinas-intenso); font-weight: 500;">
+                        <strong>Defectos:</strong> Anemia falciforme (Glu→Val)
+                    </div>
+                </div>
+                
+                <div class="nivel">
+                    <h3><span class="numero-nivel">2°</span> Estructura Secundaria</h3>
+                    <p>Plegamiento local de la cadena polipeptídica. Estabilizada por puentes de hidrógeno.</p>
+                    <div style="display: flex; justify-content: space-around; margin-top: 15px;">
+                        <div style="text-align: center;">
+                            <div style="width: 30px; height: 30px; background: var(--color-proteinas); margin: 0 auto 5px; border-radius: 5px;"></div>
+                            <small>α-hélice</small>
+                        </div>
+                        <div style="text-align: center;">
+                            <div style="width: 40px; height: 20px; background: var(--color-proteinas); margin: 0 auto 5px; border-radius: 3px;"></div>
+                            <small>β-lámina</small>
+                        </div>
+                    </div>
+                    <div style="margin-top: 15px; color: var(--color-proteinas-intenso); font-weight: 500;">
+                        <strong>Ejemplo:</strong> Queratina (α-hélice)
+                    </div>
+                </div>
+                
+                <div class="nivel">
+                    <h3><span class="numero-nivel">3°</span> Estructura Terciaria</h3>
+                    <p>Plegamiento tridimensional completo de una sola cadena polipeptídica.</p>
+                    <div style="text-align: center; margin-top: 15px;">
+                        <div style="width: 60px; height: 60px; background: var(--color-proteinas); margin: 0 auto; border-radius: 10px; opacity: 0.7;"></div>
+                    </div>
+                    <div style="margin-top: 15px; color: var(--color-proteinas-intenso); font-weight: 500;">
+                        <strong>Estabilizada por:</strong> Puentes disulfuro, interacciones hidrofóbicas, etc.
+                    </div>
+                </div>
+                
+                <div class="nivel">
+                    <h3><span class="numero-nivel">4°</span> Estructura Cuaternaria</h3>
+                    <p>Asociación de varias cadenas polipeptídicas (subunidades) para formar un complejo proteico funcional.</p>
+                    <div style="display: flex; justify-content: center; gap: 5px; margin-top: 15px;">
+                        <div style="width: 30px; height: 30px; background: var(--color-proteinas); border-radius: 5px; opacity: 0.7;"></div>
+                        <div style="width: 30px; height: 30px; background: var(--color-proteinas); border-radius: 5px; opacity: 0.7;"></div>
+                        <div style="width: 30px; height: 30px; background: var(--color-proteinas); border-radius: 5px; opacity: 0.7;"></div>
+                    </div>
+                    <div style="margin-top: 15px; color: var(--color-proteinas-intenso); font-weight: 500;">
+                        <strong>Ejemplo:</strong> Hemoglobina (4 subunidades)
+                    </div>
+                </div>
+            </div>
+            
+            <div style="background: var(--color-fondo); padding: 20px; border-radius: var(--borde-redondeado-md); margin-top: 30px; text-align: left;">
+                <h4 style="color: var(--color-proteinas-intenso); margin-bottom: 10px;">Dogma Central de la Estructura Proteica</h4>
+                <p style="margin: 0; display: flex; align-items: center; justify-content: center; gap: 20px; flex-wrap: wrap;">
+                    <span>ADN → <strong>Secuencia</strong> → <strong>Estructura</strong> → <strong>Función</strong></span>
+                    <span style="color: var(--color-proteinas); font-weight: bold;">"La secuencia determina la estructura, y la estructura determina la función"</span>
+                </p>
+            </div>
+        </div>
+
+        <!-- Visualización 3D -->
+        <div class="visualizacion-3d animacion-aparecer">
+            <h2>Arquitectura Tridimensional</h2>
+            <p style="text-align: center; margin-bottom: 20px; color: rgba(255, 255, 255, 0.9);">
+                Las proteínas adoptan formas tridimensionales complejas que determinan su función. 
+                Como los edificios de Ítaca, cada proteína tiene una arquitectura única.
+            </p>
+            
+            <div class="modelo-3d">
+                <div class="estructura-3d">
+                    <div class="helice-alfa"></div>
+                    <div class="hoja-beta"></div>
+                </div>
+            </div>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-top: 30px;">
+                <div style="background: rgba(255, 255, 255, 0.1); padding: 15px; border-radius: var(--borde-redondeado-sm);">
+                    <h4 style="color: white; margin-bottom: 10px;">α-Hélice</h4>
+                    <p style="color: rgba(255, 255, 255, 0.9); font-size: 0.9rem;">
+                        Estructura helicoidal estabilizada por puentes de hidrógeno entre el grupo -C=O de un aminoácido y el -N-H del cuarto siguiente.
+                    </p>
+                </div>
+                
+                <div style="background: rgba(255, 255, 255, 0.1); padding: 15px; border-radius: var(--borde-redondeado-sm);">
+                    <h4 style="color: white; margin-bottom: 10px;">β-Lámina Plegada</h4>
+                    <p style="color: rgba(255, 255, 255, 0.9); font-size: 0.9rem;">
+                        Estructura en zigzag donde cadenas adyacentes (paralelas o antiparalelas) se unen por puentes de hidrógeno.
+                    </p>
+                </div>
+                
+                <div style="background: rgba(255, 255, 255, 0.1); padding: 15px; border-radius: var(--borde-redondeado-sm);">
+                    <h4 style="color: white; margin-bottom: 10px;">Dominios Proteicos</h4>
+                    <p style="color: rgba(255, 255, 255, 0.9); font-size: 0.9rem;">
+                        Unidades estructurales y funcionales discretas dentro de una proteína, que a menudo realizan funciones específicas.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Funciones de Proteínas -->
+        <div class="funciones-proteinas animacion-aparecer">
+            <h2>Funciones de las Proteínas: Los Oficios de Ítaca</h2>
+            <p style="text-align: center; margin-bottom: 20px;">
+                Cada función proteica es como un oficio esencial en la ciudad de Ítaca. Sin estos trabajadores moleculares, la vida celular sería imposible.
+            </p>
+            
+            <div class="grid-funciones">
+                <div class="funcion">
+                    <h3><div class="icono-funcion">🏗️</div> Estructural</h3>
+                    <p>Proporcionan soporte y forma a células y tejidos. Constituyen el citoesqueleto y matrices extracelulares.</p>
+                    <div style="background: rgba(33, 150, 243, 0.1); padding: 10px; border-radius: var(--borde-redondeado-sm); margin-top: 10px;">
+                        <strong>Ejemplos:</strong> Colágeno, queratina, actina, tubulina
+                    </div>
+                </div>
+                
+                <div class="funcion">
+                    <h3><div class="icono-funcion">⚡</div> Enzimática</h3>
+                    <p>Catalizan reacciones químicas, acelerándolas millones de veces. Son biocatalizadores específicos.</p>
+                    <div style="background: rgba(33, 150, 243, 0.1); padding: 10px; border-radius: var(--borde-redondeado-sm); margin-top: 10px;">
+                        <strong>Ejemplos:</strong> Amilasa, ADN polimerasa, catalasa
+                    </div>
+                </div>
+                
+                <div class="funcion">
+                    <h3><div class="icono-funcion">🚢</div> Transporte</h3>
+                    <p>Transportan sustancias a través de membranas o en fluidos corporales. Algunas son específicas.</p>
+                    <div style="background: rgba(33, 150, 243, 0.1); padding: 10px; border-radius: var(--borde-redondeado-sm); margin-top: 10px;">
+                        <strong>Ejemplos:</strong> Hemoglobina (O₂), albumina (ácidos grasos), GLUT (glucosa)
+                    </div>
+                </div>
+                
+                <div class="funcion">
+                    <h3><div class="icono-funcion">🛡️</div> Defensa</h3>
+                    <p>Protegen contra patógenos y sustancias extrañas. Incluyen anticuerpos y proteínas del complemento.</p>
+                    <div style="background: rgba(33, 150, 243, 0.1); padding: 10px; border-radius: var(--borde-redondeado-sm); margin-top: 10px;">
+                        <strong>Ejemplos:</strong> Inmunoglobulinas, interferón, fibrinógeno
+                    </div>
+                </div>
+                
+                <div class="funcion">
+                    <h3><div class="icono-funcion">📨</div> Reguladora</h3>
+                    <p>Controlan procesos celulares como expresión génica, división celular y metabolismo.</p>
+                    <div style="background: rgba(33, 150, 243, 0.1); padding: 10px; border-radius: var(--borde-redondeado-sm); margin-top: 10px;">
+                        <strong>Ejemplos:</strong> Hormonas (insulina), factores de transcripción
+                    </div>
+                </div>
+                
+                <div class="funcion">
+                    <h3><div class="icono-funcion">💪</div> Contráctil</h3>
+                    <p>Permiten el movimiento celular y muscular. Interactúan para generar fuerza.</p>
+                    <div style="background: rgba(33, 150, 243, 0.1); padding: 10px; border-radius: var(--borde-redondeado-sm); margin-top: 10px;">
+                        <strong>Ejemplos:</strong> Actina, miosina, dineína, cinesina
+                    </div>
+                </div>
+                
+                <div class="funcion">
+                    <h3><div class="icono-funcion">🥄</div> Nutricional</h3>
+                    <p>Reserva de aminoácidos para el desarrollo embrionario o situaciones de necesidad.</p>
+                    <div style="background: rgba(33, 150, 243, 0.1); padding: 10px; border-radius: var(--borde-redondeado-sm); margin-top: 10px;">
+                        <strong>Ejemplos:</strong> Ovoalbúmina (huevo), caseína (leche)
+                    </div>
+                </div>
+                
+                <div class="funcion">
+                    <h3><div class="icono-funcion">📶</div> Receptora</h3>
+                    <p>Reciben señales químicas y transmiten la información al interior celular.</p>
+                    <div style="background: rgba(33, 150, 243, 0.1); padding: 10px; border-radius: var(--borde-redondeado-sm); margin-top: 10px;">
+                        <strong>Ejemplos:</strong> Receptores de membrana, rodopsina
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Desnaturalización -->
+        <div class="desnaturalizacion animacion-aparecer">
+            <h2>Desnaturalización Proteica: El Colapso del Palacio</h2>
+            <p style="text-align: center; margin-bottom: 20px;">
+                Así como el palacio de Ítaca puede derrumbarse, las proteínas pueden perder su estructura nativa (desnaturalizarse) 
+                y con ello, su función biológica.
+            </p>
+            
+            <div class="proceso-desnaturalizacion">
+                <div class="estado nativa">
+                    <h4>Proteína Nativa</h4>
+                    <p>Estructura tridimensional funcional. Forma activa biológicamente.</p>
+                    <div style="margin-top: 15px;">
+                        <div style="width: 60px; height: 60px; background: var(--color-proteinas); margin: 0 auto; border-radius: 10px; opacity: 0.7;"></div>
+                    </div>
+                </div>
+                
+                <div class="flecha-proceso">→</div>
+                
+                <div class="estado desnaturalizada">
+                    <h4>Proteína Desnaturalizada</h4>
+                    <p>Pérdida de estructura terciaria/secundaria. Pérdida de función biológica.</p>
+                    <div style="margin-top: 15px;">
+                        <div style="width: 60px; height: 60px; background: var(--color-metabolismo); margin: 0 auto; border-radius: 50%; opacity: 0.7;"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-top: 30px;">
+                <div style="background: rgba(244, 67, 54, 0.1); padding: 15px; border-radius: var(--borde-redondeado-sm); border-left: 4px solid var(--color-metabolismo);">
+                    <h4 style="color: var(--color-metabolismo); margin-bottom: 10px;">Causas de Desnaturalización</h4>
+                    <ul style="margin-left: 20px; font-size: 0.9rem;">
+                        <li><strong>Temperatura:</strong> Calor rompe interacciones débiles</li>
+                        <li><strong>pH extremo:</strong> Altera cargas de grupos ionizables</li>
+                        <li><strong>Solventes orgánicos:</strong> Alteran interacciones hidrofóbicas</li>
+                        <li><strong>Agentes químicos:</strong> Urea, detergentes, metales pesados</li>
+                    </ul>
+                </div>
+                
+                <div style="background: rgba(33, 150, 243, 0.1); padding: 15px; border-radius: var(--borde-redondeado-sm); border-left: 4px solid var(--color-proteinas);">
+                    <h4 style="color: var(--color-proteinas); margin-bottom: 10px;">Características</h4>
+                    <ul style="margin-left: 20px; font-size: 0.9rem;">
+                        <li><strong>Irreversible generalmente:</strong> Excepto algunas (ribonucleasa)</li>
+                        <li><strong>Pérdida de solubilidad:</strong> Agregación por zonas hidrofóbicas</li>
+                        <li><strong>No afecta estructura primaria:</strong> Enlaces peptídicos intactos</li>
+                        <li><strong>Ejemplo común:</strong> Cocción de un huevo (ovoalbúmina)</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div style="background: rgba(0, 0, 0, 0.05); padding: 20px; border-radius: var(--borde-redondeado-md); margin-top: 30px; text-align: center;">
+                <p style="margin: 0; font-style: italic;">
+                    "La desnaturalización es como derretir un castillo de cera: la materia prima sigue ahí, 
+                    pero la estructura organizada que le daba función ha desaparecido."
+                </p>
+            </div>
+        </div>
+
+        <!-- Desafíos de Ulises -->
+        <div class="desafios-ulises animacion-aparecer">
+            <h2>Los Desafíos de Ulises en la Tierra de las Proteínas</h2>
+            <p style="text-align: center; margin-bottom: 30px; color: rgba(255, 255, 255, 0.9);">
+                Para demostrar que has dominado las proteínas y puedes continuar hacia el Archipiélago de los Ácidos Nucleicos, resuelve estos desafíos.
+            </p>
+            
+            <div class="desafio">
+                <h3 style="color: white; margin-bottom: 10px;">Desafío 1: Los Ladrillos Esenciales</h3>
+                <p style="color: rgba(255, 255, 255, 0.9);">
+                    ¿Qué características comparten todos los aminoácidos proteinogénicos y cuál es la única diferencia entre ellos?
+                </p>
+                <button class="btn-viaje siguiente" onclick="mostrarRespuesta(1)" style="margin-top: 10px; background: rgba(255, 255, 255, 0.2);">
+                    <span>🔑 Ver Respuesta</span>
+                </button>
+                <div class="respuesta-desafio" id="respuesta-1">
+                    <strong>Respuesta:</strong>
+                    <p style="margin-top: 10px;">
+                        Todos los aminoácidos proteinogénicos comparten: <br>
+                        1) Un grupo amino (-NH₂) <br>
+                        2) Un grupo carboxilo (-COOH) <br>
+                        3) Un átomo de hidrógeno <br>
+                        4) Un carbono α quiral (excepto glicina) <br><br>
+                        
+                        La única diferencia entre ellos es su <strong>cadena lateral o grupo R</strong>, que determina sus propiedades químicas (polaridad, carga, tamaño, etc.) y cómo interactuarán en la proteína.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="desafio">
+                <h3 style="color: white; margin-bottom: 10px;">Desafío 2: La Arquitectura del Palacio</h3>
+                <p style="color: rgba(255, 255, 255, 0.9);">
+                    Explica la diferencia entre estructura secundaria y terciaria de las proteínas, mencionando los tipos de interacciones que las estabilizan.
+                </p>
+                <button class="btn-viaje siguiente" onclick="mostrarRespuesta(2)" style="margin-top: 10px; background: rgba(255, 255, 255, 0.2);">
+                    <span>🔑 Ver Respuesta</span>
+                </button>
+                <div class="respuesta-desafio" id="respuesta-2">
+                    <strong>Respuesta:</strong>
+                    <p style="margin-top: 10px;">
+                        <strong>Estructura secundaria:</strong> Patrones locales de plegamiento (α-hélice y β-lámina) estabilizados principalmente por <strong>puentes de hidrógeno</strong> entre los grupos -C=O y -N-H del esqueleto peptídico.<br><br>
+                        
+                        <strong>Estructura terciaria:</strong> Plegamiento tridimensional completo de una cadena polipeptídica, estabilizado por:<br>
+                        1) <strong>Interacciones hidrofóbicas</strong> (principal fuerza)<br>
+                        2) <strong>Puentes de hidrógeno</strong> (entre cadenas laterales)<br>
+                        3) <strong>Interacciones iónicas</strong> (entre grupos con carga)<br>
+                        4) <strong>Puentes disulfuro</strong> (covalentes, entre cisteínas)<br>
+                        5) <strong>Fuerzas de van der Waals</strong>
+                    </p>
+                </div>
+            </div>
+            
+            <div class="desafio">
+                <h3 style="color: white; margin-bottom: 10px;">Desafío 3: El Misterio de la Especificidad</h3>
+                <p style="color: rgba(255, 255, 255, 0.9);">
+                    ¿Por qué la desnaturalización de una proteína generalmente causa la pérdida de su función biológica?
+                </p>
+                <button class="btn-viaje siguiente" onclick="mostrarRespuesta(3)" style="margin-top: 10px; background: rgba(255, 255, 255, 0.2);">
+                    <span>🔑 Ver Respuesta</span>
+                </button>
+                <div class="respuesta-desafio" id="respuesta-3">
+                    <strong>Respuesta:</strong>
+                    <p style="margin-top: 10px;">
+                        Porque la función de una proteína depende críticamente de su <strong>estructura tridimensional nativa</strong> (conformación). La desnaturalización:<br><br>
+                        
+                        1) <strong>Altera el sitio activo</strong> de enzimas, impidiendo el reconocimiento y unión del sustrato.<br>
+                        2) <strong>Cambia las propiedades de superficie</strong> necesarias para interacciones específicas.<br>
+                        3) <strong>Expone regiones hidrofóbicas</strong> que normalmente están en el interior, causando agregación.<br>
+                        4) <strong>Destruye la complementariedad estructural</strong> necesaria para funciones como transporte, reconocimiento o señalización.<br><br>
+                        
+                        "La estructura determina la función" - sin la estructura correcta, la proteína no puede realizar su trabajo específico.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navegación -->
+        <div class="navegacion-viaje animacion-aparecer">
+            <button class="btn-viaje anterior" onclick="irALipidos()">
+                <span>🌊</span> Volver al Mar de los Lípidos
+            </button>
+            
+            <button class="btn-viaje siguiente" onclick="siguienteIsla()">
+                <span>⚓</span> Navegar al Archipiélago de los Ácidos Nucleicos
+            </button>
+        </div>
+
+    </div>
+
+    <script>
+        // Modo oscuro/claro
+        const botonModo = document.getElementById('botonModo');
+        const body = document.body;
+
+        if(localStorage.getItem('temaOdisea') === 'oscuro') {
+            body.classList.add('modo-oscuro');
+            botonModo.textContent = '☀️ Modo Día';
+        }
+
+        botonModo.addEventListener('click', () => {
+            body.classList.toggle('modo-oscuro');
+            
+            if(body.classList.contains('modo-oscuro')){
+                botonModo.textContent = '☀️ Modo Día';
+                localStorage.setItem('temaOdisea', 'oscuro');
+            } else {
+                botonModo.textContent = '🌙 Modo Noche';
+                localStorage.setItem('temaOdisea', 'claro');
+            }
+        });
+
+        // Mostrar/ocultar respuestas de desafíos
+        function mostrarRespuesta(numero) {
+            const respuesta = document.getElementById(`respuesta-${numero}`);
+            const boton = event.target.closest('button');
+            
+            respuesta.classList.toggle('mostrar');
+            
+            if (respuesta.classList.contains('mostrar')) {
+                boton.innerHTML = '<span>🙈 Ocultar Respuesta</span>';
+            } else {
+                boton.innerHTML = '<span>🔑 Ver Respuesta</span>';
+            }
+        }
+
+        // Navegación entre islas
+        function siguienteIsla() {
+            // Marcar progreso
+            localStorage.setItem('progresoOdisea', 'nucleicos');
+            
+            // Animación de transición
+            document.body.style.opacity = '0.7';
+            document.body.style.transition = 'opacity 0.5s';
+            
+            // Mostrar mensaje
+            alert("¡Excelente! Has dominado la Tierra de las Proteínas.\n\nUlises zarpa hacia el próximo desafío: el Archipiélago de los Ácidos Nucleicos, donde descubrirás los secretos del ADN y ARN, los planos maestros de la vida.");
+            
+            // Simular redirección
+            setTimeout(() => {
+                // En una implementación completa, esto redirigiría a nucleicos.html
+                window.location.href = "nucleicos.html";
+                document.body.style.opacity = '1';
+            }, 1000);
+        }
+
+        function irALipidos() {
+            // Redirigir a la isla anterior
+            setTimeout(() => {
+                window.location.href = "lipidos.html";
+            }, 500);
+        }
+
+        // Animación del modelo 3D
+        const estructura3d = document.querySelector('.estructura-3d');
+        
+        // Hacer que el modelo 3D gire al pasar el mouse
+        if (estructura3d) {
+            estructura3d.addEventListener('mouseenter', () => {
+                estructura3d.style.animationPlayState = 'paused';
+            });
+            
+            estructura3d.addEventListener('mouseleave', () => {
+                estructura3d.style.animationPlayState = 'running';
+            });
+        }
+
+        // Inicialización
+        document.addEventListener('DOMContentLoaded', function() {
+            // Añadir clase de animación a elementos con delay
+            const elementos = document.querySelectorAll('.animacion-aparecer');
+            elementos.forEach((elemento, index) => {
+                elemento.style.animationDelay = `${index * 0.2}s`;
+            });
+            
+            // Verificar progreso previo
+            const progreso = localStorage.getItem('progresoOdisea');
+            if (progreso) {
+                // Actualizar mapa del viaje según progreso
+                const etapas = document.querySelectorAll('.etapa');
+                etapas.forEach(etapa => {
+                    etapa.classList.remove('activa', 'completada');
+                });
+                
+                // Marcar etapas completadas
+                const etapasOrden = ['carbohidratos', 'lipidos', 'proteinas', 'nucleicos', 'metabolismo'];
+                const indiceProgreso = etapasOrden.indexOf(progreso);
+                
+                etapasOrden.forEach((etapa, index) => {
+                    const elementoEtapa = document.querySelector(`.etapa.${etapa}`);
+                    if (index < indiceProgreso) {
+                        elementoEtapa.classList.add('completada');
+                    } else if (index === indiceProgreso) {
+                        elementoEtapa.classList.add('activa');
+                    }
+                });
+            }
+            
+            // Mostrar construcción de proteína
+            setTimeout(() => {
+                const construccion = document.querySelector('.construccion-proteina');
+                if (construccion) {
+                    construccion.style.display = 'block';
+                }
+            }, 1000);
+        });
+    </script>
+
+  <script defer src="/assets/site-shell.js"></script>
+</body>
+</html>

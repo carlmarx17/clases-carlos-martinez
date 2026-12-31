@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trigonometría - El Arte de los Triángulos</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --color-primario: #3498db;
+            --color-secundario: #2980b9;
+            --color-terciario: #8e44ad;
+            --color-fondo: #f4f7f6;
+            --color-texto: #2c3e50;
+            --color-blanco: #ffffff;
+            --color-gris-claro: #ecf0f1;
+            --color-rojo: #e74c3c;
+            --color-amarillo: #f1c40f;
+            --sombra: 0 4px 12px rgba(0,0,0,0.1);
+            --transition: all 0.3s ease;
+        }
+
+        .dark-mode {
+            --color-fondo: #0f172a;
+            --color-texto: #e2e8f0;
+            --color-blanco: #1e293b;
+            --color-gris-claro: #334155;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--color-fondo);
+            color: var(--color-texto);
+            line-height: 1.6;
+            transition: var(--transition);
+        }
+
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+        /* --- NAVBAR --- */
+        .navbar {
+            background-color: var(--color-blanco);
+            padding: 1rem 0;
+            position: sticky; top: 0; z-index: 1000;
+            box-shadow: var(--sombra);
+        }
+
+        .navbar .container { display: flex; justify-content: space-between; align-items: center; }
+
+        .logo { font-weight: bold; font-size: 1.4rem; color: var(--color-primario); text-decoration: none; display: flex; align-items: center; gap: 10px; }
+
+        .dark-mode-toggle { background: none; border: none; cursor: pointer; font-size: 1.5rem; }
+
+        /* --- HERO --- */
+        .hero {
+            background: linear-gradient(135deg, var(--color-primario), var(--color-terciario));
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+            border-radius: 0 0 50px 50px;
+            margin-bottom: 40px;
+        }
+
+        .hero h1 { font-size: 3rem; margin-bottom: 10px; }
+
+        /* --- CARDS --- */
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-bottom: 40px; }
+
+        .card {
+            background: var(--color-blanco);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: var(--sombra);
+            transition: var(--transition);
+            border-top: 5px solid var(--color-primario);
+        }
+
+        .card:hover { transform: translateY(-5px); }
+
+        .card h3 { color: var(--color-primario); margin-bottom: 15px; display: flex; align-items: center; gap: 10px; }
+
+        /* --- FORMULAS --- */
+        .formula-box {
+            background: var(--color-gris-claro);
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        /* --- HUMOR BOX --- */
+        .humor-box {
+            background: rgba(142, 68, 173, 0.1);
+            border-left: 5px solid var(--color-terciario);
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 0 15px 15px 0;
+            font-style: italic;
+        }
+
+        /* --- SIMULADOR SIMPLE --- */
+        .calc-tool {
+            background: var(--color-blanco);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: var(--sombra);
+            text-align: center;
+        }
+
+        input {
+            padding: 10px;
+            border-radius: 8px;
+            border: 2px solid var(--color-gris-claro);
+            width: 80px;
+            margin: 10px;
+        }
+
+        .btn {
+            background: var(--color-primario);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* --- FOOTER --- */
+        footer { text-align: center; padding: 40px 0; color: var(--color-gris-medio); }
+    </style>
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/assets/site-shell.css">
+  <meta name="site-route" content="/guias-estudio/matematicas-segundaria/trigonometria">
+  <meta name="site-category" content="Matemáticas">
+  <meta name="site-label" content="Trigonometria">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="container">
+            <a href="#" class="logo">📐 Trigonometría 101</a>
+            <button class="dark-mode-toggle" id="darkModeToggle">🌙</button>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="container">
+            <h1>Triángulos y Círculos</h1>
+            <p>Porque medir montañas a pie es demasiado cansado.</p>
+        </div>
+    </header>
+
+    <div class="container">
+        
+        <div class="grid">
+            <div class="card">
+                <h3><i class="fas fa-play"></i> Las Funciones</h3>
+                <p>Todo se basa en la relación entre los lados de un triángulo rectángulo y un ángulo θ.</p>
+                <div class="formula-box">Sen(θ) = Opuesto / Hipotenusa</div>
+                <div class="formula-box">Cos(θ) = Adyacente / Hipotenusa</div>
+                <div class="formula-box">Tan(θ) = Opuesto / Adyacente</div>
+                <p><small>Truco: <strong>SOH CAH TOA</strong> (Parece nombre de volcán, pero salva vidas).</small></p>
+            </div>
+
+            <div class="card">
+                <h3><i class="fas fa-circle-notch"></i> El Círculo Unitario</h3>
+                <p>Un círculo de radio r=1 donde los puntos son (cos θ, sen θ).</p>
+                <div class="humor-box">
+                    "Si el radio no es 1, ya no es unitario. Es solo un círculo con problemas de ego." ⭕
+                </div>
+                <p>Es la clave para entender por qué las funciones trigonométricas son periódicas.</p>
+            </div>
+        </div>
+
+        <section class="card" style="margin-bottom: 40px; text-align: center;">
+            <h3>El Triángulo Rectángulo Sagrado</h3>
+            
+            <p style="margin-top: 15px;">Sin este triángulo, la arquitectura moderna sería básicamente un montón de chozas chuecas.</p>
+        </section>
+
+        <div class="grid">
+            <div class="card">
+                <h3><i class="fas fa-infinity"></i> Identidad Pitagórica</h3>
+                <p>La relación más famosa de la historia (después de Romeo y Julieta):</p>
+                <div class="formula-box">sen²(θ) + cos²(θ) = 1</div>
+                <p>Funciona siempre. No importa qué tan grande sea el ángulo, el resultado siempre será la unidad.</p>
+            </div>
+
+            <div class="card">
+                <h3><i class="fas fa-skull"></i> El Lado Oscuro</h3>
+                <p>Hiparco de Nicea creó la primera tabla de cuerdas. Lo hizo sin calculadora, sin Excel y probablemente sin café.</p>
+                <div class="humor-box">
+                    "Dato: La trigonometría se usaba para navegar barcos. Si te equivocabas en un coseno, terminabas en una isla desierta comiendo cocos." 🥥
+                </div>
+            </div>
+        </div>
+
+        <section class="calc-tool">
+            <h3>Calculadora de Seno Rápida</h3>
+            <p>Ingresa un ángulo en grados:</p>
+            <input type="number" id="angleInput" placeholder="45">
+            <button class="btn" onclick="calculateSin()">Calcular Seno</button>
+            <div id="calcResult" style="margin-top: 20px; font-weight: bold; font-size: 1.2rem; color: var(--color-terciario);"></div>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2025 - El rincón del Físico que sabe que π es casi 3.</p>
+    </footer>
+
+    <script>
+        // MODO OSCURO
+        const toggleBtn = document.getElementById('darkModeToggle');
+        toggleBtn.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            toggleBtn.textContent = document.body.classList.contains('dark-mode') ? '☀️' : '🌙';
+        });
+
+        // CALCULO SIMPLE
+        function calculateSin() {
+            const angle = document.getElementById('angleInput').value;
+            if(angle === "") return;
+            const radians = angle * (Math.PI / 180);
+            const result = Math.sin(radians).toFixed(4);
+            document.getElementById('calcResult').innerHTML = `Sen(${angle}°) ≈ ${result}`;
+        }
+    </script>
+
+  <script defer src="/assets/site-shell.js"></script>
+</body>
+</html>

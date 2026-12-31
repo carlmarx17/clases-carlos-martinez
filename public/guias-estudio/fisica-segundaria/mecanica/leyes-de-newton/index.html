@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mundo Físico · Leyes de Newton (Flashcards + Quiz)</title>
+    <!-- Tailwind (solo utilidades) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fuente elegante -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { font-family: 'Outfit', sans-serif; }
+        body {
+            background: #f8fafc;
+            transition: background 0.3s;
+        }
+        /* Estilo de flashcards con efecto 3D */
+        .flashcard {
+            background-color: transparent;
+            width: 100%;
+            height: 200px;
+            perspective: 1000px;
+        }
+        .flashcard-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+            border-radius: 1rem;
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.1);
+        }
+        .flashcard:hover .flashcard-inner {
+            transform: rotateY(180deg);
+        }
+        .flashcard-front, .flashcard-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        .flashcard-front {
+            background: white;
+            border: 2px solid #0077b6;
+            color: #1e293b;
+        }
+        .flashcard-back {
+            background: #0077b6;
+            color: white;
+            transform: rotateY(180deg);
+        }
+        /* Estilo para las tarjetas de leyes */
+        .law-card {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            box-shadow: 0 20px 35px -10px rgba(0,119,182,0.15);
+            border-left: 8px solid #ffb703;
+            transition: all 0.3s;
+        }
+        .law-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 30px 45px -10px rgba(0,119,182,0.25);
+        }
+        /* Contenedor de video responsivo */
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 */
+            height: 0;
+            overflow: hidden;
+            border-radius: 1.5rem;
+            box-shadow: 0 20px 35px -8px rgba(0,0,0,0.2);
+        }
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        /* Botón de quiz */
+        .quiz-option {
+            transition: all 0.2s;
+            border: 2px solid #e2e8f0;
+            border-radius: 1rem;
+            padding: 0.75rem 1rem;
+            margin-bottom: 0.75rem;
+            cursor: pointer;
+        }
+        .quiz-option:hover {
+            background: #f1f5f9;
+            border-color: #0077b6;
+        }
+        .quiz-option.selected {
+            background: #0077b6;
+            color: white;
+            border-color: #0077b6;
+        }
+        .feedback {
+            margin-top: 1rem;
+            padding: 0.75rem;
+            border-radius: 0.75rem;
+            font-weight: 500;
+        }
+        .correct { background: #d1fae5; color: #065f46; border-left: 6px solid #10b981; }
+        .incorrect { background: #fee2e2; color: #991b1b; border-left: 6px solid #ef4444; }
+    </style>
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/assets/site-shell.css">
+  <meta name="site-route" content="/guias-estudio/fisica-segundaria/mecanica/leyes-de-newton">
+  <meta name="site-category" content="Física">
+  <meta name="site-label" content="Leyes de Newton">
+</head>
+<body class="antialiased">
+
+    <!-- Navegación -->
+    <nav class="bg-white shadow-sm sticky top-0 z-50 border-b border-gray-200">
+        <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <div class="bg-[#0077b6] p-2 rounded-lg text-white">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.384-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+                    </svg>
+                </div>
+                <span class="font-bold text-xl tracking-tight text-gray-900">Mundo <span class="text-[#0077b6]">Físico</span></span>
+            </div>
+            <div class="hidden md:flex gap-6 text-sm font-semibold">
+                <a href="#leyes" class="text-gray-500 hover:text-[#0077b6] transition">Leyes</a>
+                <a href="#video" class="text-gray-500 hover:text-[#0077b6] transition">Video</a>
+                <a href="#flashcards" class="text-gray-500 hover:text-[#0077b6] transition">Flashcards</a>
+                <a href="#quiz" class="text-gray-500 hover:text-[#0077b6] transition">Quiz</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-6xl mx-auto px-4 py-8">
+
+        <!-- ===== HERO ===== -->
+        <section class="text-center mb-12">
+            <span class="inline-block px-3 py-1 bg-[#ffb703]/20 text-[#b67100] rounded-full text-sm font-semibold mb-4">🧠 Aprende haciendo</span>
+            <h1 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4 leading-tight">
+                Las 3 Leyes de <span class="text-[#0077b6]">Newton</span>
+            </h1>
+            <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                Flashbacks, ejemplos cotidianos y un quiz para que domines la dinámica de una vez y para siempre.
+            </p>
+        </section>
+
+        <!-- ===== VIDEO DESTACADO (DateunVlog) ===== -->
+        <section id="video" class="mb-20">
+            <div class="bg-gradient-to-br from-[#0077b6] to-[#00b4d8] rounded-3xl p-8 text-white shadow-xl">
+                <div class="grid md:grid-cols-2 gap-8 items-center">
+                    <div>
+                        <span class="text-[#ffb703] font-bold text-sm uppercase tracking-wider">📽️ Video esencial</span>
+                        <h2 class="text-3xl font-bold mt-2 mb-4">Otra forma de ver las leyes de Newton</h2>
+                        <p class="text-white/90 text-lg">
+                            El mismísimo <strong>Date un Vlog</strong> te explica con su estilo único por qué un objeto en reposo... tiende a seguir en el sillón.
+                        </p>
+                        <div class="mt-4 flex items-center gap-2 text-sm bg-white/20 p-3 rounded-2xl w-fit">
+                            <span>🎬</span> Mirá el video completo
+                        </div>
+                    </div>
+                    <div class="video-container">
+                        <!-- ENLACE EXPLÍCITO AL VIDEO DE DATEUNVLOG -->
+                        <iframe src="https://www.youtube.com/embed/m8NBT0SL5CA" 
+                                title="Leyes de Newton - Date un Vlog" 
+                                frameborder="0" 
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                                allowfullscreen>
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== EXPLICACIÓN DE LAS 3 LEYES ===== -->
+        <section id="leyes" class="mb-20">
+            <h2 class="text-3xl font-bold text-center text-gray-800 mb-4">📘 Las tres leyes que gobiernan el movimiento</h2>
+            <p class="text-center text-gray-500 mb-12 max-w-2xl mx-auto">Cada una tiene una traducción al mundo real: la calle, el auto, el deporte.</p>
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Ley 1 -->
+                <div class="law-card">
+                    <span class="text-5xl block mb-3">⚖️</span>
+                    <h3 class="text-2xl font-bold text-[#0077b6] mb-2">1ª Ley · Inercia</h3>
+                    <p class="text-gray-600 mb-3"><span class="font-semibold">Todo cuerpo permanece en reposo o MRU a menos que se le aplique una fuerza.</span></p>
+                    <div class="bg-gray-50 p-3 rounded-xl text-sm">
+                        <span class="font-mono text-[#0077b6]">ΣF = 0 → v = constante</span>
+                    </div>
+                    <p class="text-gray-500 mt-3 text-sm">🛋️ Si estás cómodo en el sofá, necesitas una razón (fuerza) para levantarte.</p>
+                </div>
+                <!-- Ley 2 -->
+                <div class="law-card">
+                    <span class="text-5xl block mb-3">🚀</span>
+                    <h3 class="text-2xl font-bold text-[#0077b6] mb-2">2ª Ley · F = m·a</h3>
+                    <p class="text-gray-600 mb-3"><span class="font-semibold">La aceleración es directamente proporcional a la fuerza neta e inversamente proporcional a la masa.</span></p>
+                    <div class="bg-gray-50 p-3 rounded-xl text-center">
+                        <img src="https://latex.codecogs.com/png.latex?\dpi{150}\huge&space;F=m\cdot&space;a" alt="F=ma" class="h-8 mx-auto">
+                    </div>
+                    <p class="text-gray-500 mt-3 text-sm">🏎️ A la misma fuerza, el auto pequeño acelera más que el camión.</p>
+                </div>
+                <!-- Ley 3 -->
+                <div class="law-card">
+                    <span class="text-5xl block mb-3">🔄</span>
+                    <h3 class="text-2xl font-bold text-[#0077b6] mb-2">3ª Ley · Acción-Reacción</h3>
+                    <p class="text-gray-600 mb-3"><span class="font-semibold">Por cada fuerza de acción, hay otra de reacción igual en módulo y dirección, pero en sentido opuesto.</span></p>
+                    <div class="bg-gray-50 p-3 rounded-xl text-sm text-center">
+                        <span class="font-mono">F₁₂ = – F₂₁</span>
+                    </div>
+                    <p class="text-gray-500 mt-3 text-sm">🦶 Si empujas el suelo hacia atrás, el suelo te empuja hacia adelante (así caminas).</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== FLASHCARDS INTERACTIVAS (giran 3D) ===== -->
+        <section id="flashcards" class="mb-20">
+            <h2 class="text-3xl font-bold text-center text-gray-800 mb-4">🧩 Flashcards · Ponete a prueba</h2>
+            <p class="text-center text-gray-500 mb-12">Pasá el mouse por cada tarjeta para ver la respuesta.</p>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Flashcard 1 -->
+                <div class="flashcard">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front">
+                            <span class="text-6xl mb-2">❓</span>
+                            <h4 class="font-bold text-xl text-[#0077b6]">1ª Ley</h4>
+                            <p class="text-center text-gray-600 mt-2">¿Qué necesita un cuerpo para cambiar su velocidad?</p>
+                        </div>
+                        <div class="flashcard-back">
+                            <span class="text-4xl mb-2">⚡</span>
+                            <p class="text-lg font-semibold">Una fuerza neta externa.</p>
+                            <p class="text-sm mt-2 opacity-90">Sin fuerza, velocidad constante.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Flashcard 2 -->
+                <div class="flashcard">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front">
+                            <span class="text-6xl mb-2">❓</span>
+                            <h4 class="font-bold text-xl text-[#0077b6]">2ª Ley</h4>
+                            <p class="text-center text-gray-600 mt-2">Fórmula que relaciona fuerza, masa y aceleración.</p>
+                        </div>
+                        <div class="flashcard-back">
+                            <span class="text-4xl mb-2">🧮</span>
+                            <p class="text-lg font-semibold">F = m · a</p>
+                            <p class="text-sm mt-2">A más masa, más fuerza para la misma aceleración.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Flashcard 3 -->
+                <div class="flashcard">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front">
+                            <span class="text-6xl mb-2">❓</span>
+                            <h4 class="font-bold text-xl text-[#0077b6]">3ª Ley</h4>
+                            <p class="text-center text-gray-600 mt-2">Ejemplo típico de acción-reacción.</p>
+                        </div>
+                        <div class="flashcard-back">
+                            <span class="text-4xl mb-2">🦶</span>
+                            <p class="text-lg font-semibold">Un pie empuja el suelo, el suelo empuja el pie.</p>
+                            <p class="text-sm mt-2">Nunca actúan sobre el mismo cuerpo.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Flashcard 4 -->
+                <div class="flashcard">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front">
+                            <span class="text-6xl mb-2">❓</span>
+                            <h4 class="font-bold text-xl text-[#0077b6]">Unidad de fuerza</h4>
+                            <p class="text-center text-gray-600 mt-2">¿En qué se mide la fuerza en el SI?</p>
+                        </div>
+                        <div class="flashcard-back">
+                            <span class="text-4xl mb-2">⚖️</span>
+                            <p class="text-lg font-semibold">Newton (N)</p>
+                            <p class="text-sm mt-2">1 N = 1 kg·m/s²</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Flashcard 5 -->
+                <div class="flashcard">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front">
+                            <span class="text-6xl mb-2">❓</span>
+                            <h4 class="font-bold text-xl text-[#0077b6]">Inercia</h4>
+                            <p class="text-center text-gray-600 mt-2">¿Qué propiedad mide la resistencia al cambio de movimiento?</p>
+                        </div>
+                        <div class="flashcard-back">
+                            <span class="text-4xl mb-2">🏋️</span>
+                            <p class="text-lg font-semibold">La masa</p>
+                            <p class="text-sm mt-2">A mayor masa, mayor inercia.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Flashcard 6 -->
+                <div class="flashcard">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front">
+                            <span class="text-6xl mb-2">❓</span>
+                            <h4 class="font-bold text-xl text-[#0077b6]">Par de fuerzas</h4>
+                            <p class="text-center text-gray-600 mt-2">¿Se anulan la acción y la reacción?</p>
+                        </div>
+                        <div class="flashcard-back">
+                            <span class="text-4xl mb-2">🚫</span>
+                            <p class="text-lg font-semibold">No</p>
+                            <p class="text-sm mt-2">Actúan sobre cuerpos distintos, no se anulan.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== QUIZ DE SELECCIÓN MÚLTIPLE ===== -->
+        <section id="quiz" class="mb-20">
+            <h2 class="text-3xl font-bold text-center text-gray-800 mb-4">📝 Quiz: ¿Realmente entendiste?</h2>
+            <p class="text-center text-gray-500 mb-12">Elegí la opción correcta. Te daremos feedback inmediato.</p>
+            <div class="bg-white rounded-3xl shadow-xl p-8 border border-gray-100">
+                <!-- Pregunta 1 -->
+                <div class="mb-10" id="q1">
+                    <h3 class="font-bold text-lg text-gray-800 mb-3">1. Un cuerpo se mueve con velocidad constante. La fuerza neta sobre él es:</h3>
+                    <div class="space-y-2">
+                        <div class="quiz-option" data-question="q1" data-correct="true">
+                            <span class="font-medium">A)</span> Cero
+                        </div>
+                        <div class="quiz-option" data-question="q1" data-correct="false">
+                            <span class="font-medium">B)</span> Constante y en dirección del movimiento
+                        </div>
+                        <div class="quiz-option" data-question="q1" data-correct="false">
+                            <span class="font-medium">C)</span> Creciente
+                        </div>
+                        <div class="quiz-option" data-question="q1" data-correct="false">
+                            <span class="font-medium">D)</span> Igual al peso
+                        </div>
+                    </div>
+                    <div class="feedback hidden"></div>
+                </div>
+                <!-- Pregunta 2 -->
+                <div class="mb-10" id="q2">
+                    <h3 class="font-bold text-lg text-gray-800 mb-3">2. Si duplicas la masa de un objeto y mantienes la misma fuerza neta, la aceleración:</h3>
+                    <div class="space-y-2">
+                        <div class="quiz-option" data-question="q2" data-correct="false">
+                            <span class="font-medium">A)</span> Se duplica
+                        </div>
+                        <div class="quiz-option" data-question="q2" data-correct="true">
+                            <span class="font-medium">B)</span> Se reduce a la mitad
+                        </div>
+                        <div class="quiz-option" data-question="q2" data-correct="false">
+                            <span class="font-medium">C)</span> No cambia
+                        </div>
+                        <div class="quiz-option" data-question="q2" data-correct="false">
+                            <span class="font-medium">D)</span> Se cuadruplica
+                        </div>
+                    </div>
+                    <div class="feedback hidden"></div>
+                </div>
+                <!-- Pregunta 3 -->
+                <div class="mb-10" id="q3">
+                    <h3 class="font-bold text-lg text-gray-800 mb-3">3. Según la tercera ley, cuando un caballo tira de una carreta, la fuerza de reacción es:</h3>
+                    <div class="space-y-2">
+                        <div class="quiz-option" data-question="q3" data-correct="false">
+                            <span class="font-medium">A)</span> La fuerza de la carreta sobre el caballo
+                        </div>
+                        <div class="quiz-option" data-question="q3" data-correct="false">
+                            <span class="font-medium">B)</span> La fricción de las ruedas
+                        </div>
+                        <div class="quiz-option" data-question="q3" data-correct="true">
+                            <span class="font-medium">C)</span> La fuerza del caballo sobre la carreta (pero opuesta)
+                        </div>
+                        <div class="quiz-option" data-question="q3" data-correct="false">
+                            <span class="font-medium">D)</span> El peso de la carreta
+                        </div>
+                    </div>
+                    <div class="feedback hidden"></div>
+                </div>
+                <!-- Pregunta 4 -->
+                <div class="mb-10" id="q4">
+                    <h3 class="font-bold text-lg text-gray-800 mb-3">4. La unidad Newton (N) equivale a:</h3>
+                    <div class="space-y-2">
+                        <div class="quiz-option" data-question="q4" data-correct="false">
+                            <span class="font-medium">A)</span> kg·m/s
+                        </div>
+                        <div class="quiz-option" data-question="q4" data-correct="true">
+                            <span class="font-medium">B)</span> kg·m/s²
+                        </div>
+                        <div class="quiz-option" data-question="q4" data-correct="false">
+                            <span class="font-medium">C)</span> kg·s/m
+                        </div>
+                        <div class="quiz-option" data-question="q4" data-correct="false">
+                            <span class="font-medium">D)</span> kg²·m/s²
+                        </div>
+                    </div>
+                    <div class="feedback hidden"></div>
+                </div>
+                <!-- Pregunta 5 -->
+                <div class="mb-6" id="q5">
+                    <h3 class="font-bold text-lg text-gray-800 mb-3">5. ¿Cuál de los siguientes es un ejemplo de la primera ley de Newton?</h3>
+                    <div class="space-y-2">
+                        <div class="quiz-option" data-question="q5" data-correct="true">
+                            <span class="font-medium">A)</span> Una moneda sobre un naipe: al retirar rápido el naipe, la moneda cae vertical
+                        </div>
+                        <div class="quiz-option" data-question="q5" data-correct="false">
+                            <span class="font-medium">B)</span> Un cohete despegando
+                        </div>
+                        <div class="quiz-option" data-question="q5" data-correct="false">
+                            <span class="font-medium">C)</span> Un auto frenando
+                        </div>
+                        <div class="quiz-option" data-question="q5" data-correct="false">
+                            <span class="font-medium">D)</span> Una manzana cayendo del árbol
+                        </div>
+                    </div>
+                    <div class="feedback hidden"></div>
+                </div>
+
+                <div class="flex justify-center mt-8">
+                    <button id="resetQuiz" class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-3 px-8 rounded-full transition">
+                        🔄 Reiniciar respuestas
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== CONTACTO / FIRMA ===== -->
+        <div class="bg-white rounded-3xl shadow-lg p-8 flex flex-col md:flex-row justify-between items-center gap-6 border-l-8 border-l-[#ffb703] mb-8">
+            <div>
+                <h3 class="text-2xl font-bold text-gray-800">Prof. Carlos Martínez Sibaja</h3>
+                <p class="text-gray-500">Física vivencial · Aprende con todo el cuerpo</p>
+            </div>
+            <div class="flex gap-4">
+                <span class="bg-gray-100 px-5 py-3 rounded-full text-gray-700 flex items-center gap-2">
+                    ✉️ carlossibaja644@gmail.com
+                </span>
+                <span class="bg-gray-100 px-5 py-3 rounded-full text-gray-700 flex items-center gap-2">
+                    📱 +57 310 3106954
+                </span>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="py-10 text-center text-gray-400 border-t border-gray-200">
+        <p>🧲 Mundo Físico · Leyes de Newton · 2025 · Prof. Carlos Martínez</p>
+        <p class="text-xs mt-2">Video: "Otra forma de ver las leyes de NEWTON" por Date un Vlog (YouTube)</p>
+    </footer>
+
+    <!-- ===== JAVASCRIPT para el quiz (selección y feedback) ===== -->
+    <script>
+        // Selección de opciones y feedback
+        const options = document.querySelectorAll('.quiz-option');
+        
+        // Remover selección previa y agregar clase 'selected' al hacer clic
+        options.forEach(opt => {
+            opt.addEventListener('click', function() {
+                const questionDiv = this.closest('div[id^="q"]') || this.closest('.mb-10') || this.closest('.mb-6');
+                const allOptions = questionDiv.querySelectorAll('.quiz-option');
+                allOptions.forEach(o => o.classList.remove('selected'));
+                this.classList.add('selected');
+                
+                // Mostrar feedback
+                const feedback = questionDiv.querySelector('.feedback');
+                const isCorrect = this.getAttribute('data-correct') === 'true';
+                
+                feedback.classList.remove('hidden', 'correct', 'incorrect');
+                if (isCorrect) {
+                    feedback.classList.add('correct');
+                    feedback.innerHTML = '✅ ¡Correcto! ' + getExplanation(questionDiv.id, this.textContent.trim());
+                } else {
+                    feedback.classList.add('incorrect');
+                    feedback.innerHTML = '❌ Incorrecto. ' + getCorrectAnswer(questionDiv.id);
+                }
+            });
+        });
+
+        // Resetear todas las selecciones
+        document.getElementById('resetQuiz').addEventListener('click', function() {
+            const allQuestions = document.querySelectorAll('[id^="q"]');
+            allQuestions.forEach(q => {
+                q.querySelectorAll('.quiz-option').forEach(o => o.classList.remove('selected'));
+                const feedback = q.querySelector('.feedback');
+                feedback.classList.add('hidden');
+            });
+        });
+
+        // Mensajes de ayuda
+        function getExplanation(questionId, selectedText) {
+            const explanations = {
+                q1: 'Primera ley: si la velocidad es constante, la fuerza neta es cero.',
+                q2: 'De F = m·a, si m se duplica y F es constante, a se divide entre 2.',
+                q3: 'La reacción es la fuerza que la carreta ejerce sobre el caballo (opuesta).',
+                q4: '1 N = 1 kg·m/s².',
+                q5: 'La moneda tiende a seguir en reposo (inercia).'
+            };
+            return explanations[questionId] || '';
+        }
+
+        function getCorrectAnswer(questionId) {
+            const correctTexts = {
+                q1: 'La respuesta correcta es A) Cero.',
+                q2: 'La respuesta correcta es B) Se reduce a la mitad.',
+                q3: 'La respuesta correcta es C) La fuerza del caballo sobre la carreta (pero opuesta).',
+                q4: 'La respuesta correcta es B) kg·m/s².',
+                q5: 'La respuesta correcta es A) La moneda sobre el naipe.'
+            };
+            return correctTexts[questionId] || '';
+        }
+
+        // Activar la opción de teclado y deseleccionar al cambiar
+    </script>
+
+    <!-- Estilos adicionales para modo oscuro si se desea (opcional) -->
+    <style>
+        /* Mejora estética para la fórmula LaTeX (ya incluida) */
+        .video-container iframe {
+            border: none;
+        }
+        @media (max-width: 640px) {
+            .flashcard { height: 180px; }
+        }
+    </style>
+
+  <script defer src="/assets/site-shell.js"></script>
+</body>
+</html>

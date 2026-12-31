@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mundo Proporción | Prof. Carlos Alberto Martinez</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: #f3f7fa;
+            scroll-behavior: smooth;
+        }
+        .card-shadow {
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+        }
+        .ratio-item {
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .ratio-item:hover {
+            transform: scale(1.15);
+        }
+        .rule-of-three-box {
+            background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+        }
+        .step-pill {
+            background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+        }
+    </style>
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/assets/site-shell.css">
+  <meta name="site-route" content="/guias-estudio/matematicas-segundaria/aritmetica/proporciones-y-razones">
+  <meta name="site-category" content="Matemáticas">
+  <meta name="site-label" content="Proporciones y razones">
+</head>
+<body class="text-slate-800">
+
+    <!-- Navegación -->
+    <nav class="bg-white border-b border-slate-200 sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <div class="bg-indigo-600 p-2 rounded-lg text-white">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z" />
+                    </svg>
+                </div>
+                <span class="font-bold text-xl tracking-tight">Mundo <span class="text-indigo-600">Proporción</span></span>
+            </div>
+            <div class="hidden md:flex gap-6 text-sm font-semibold">
+                <a href="#explorador" class="text-slate-500 hover:text-indigo-600 transition">Razones</a>
+                <a href="#regla-de-tres" class="text-slate-500 hover:text-indigo-600 transition">Proporciones</a>
+                <a href="#ejemplos" class="text-slate-500 hover:text-indigo-600 transition">Ejemplos</a>
+                <a href="#practica" class="text-slate-500 hover:text-indigo-600 transition">Práctica</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-6xl mx-auto px-4 py-8">
+        
+        <!-- Hero Section -->
+        <section class="mb-12 flex flex-col md:flex-row items-center gap-10">
+            <div class="flex-1 text-center md:text-left">
+                <span class="inline-block px-3 py-1 bg-indigo-100 text-indigo-700 rounded-full text-xs font-bold mb-4 uppercase tracking-widest">Aritmética Aplicada</span>
+                <h1 class="text-4xl md:text-5xl font-bold mb-4 text-slate-900 leading-tight">
+                    Descubre el equilibrio de las <span class="text-indigo-600">Proporciones</span>
+                </h1>
+                <p class="text-lg text-slate-600 mb-6">
+                    Aprende a comparar cantidades y resolver problemas de la vida cotidiana con el <strong>Prof. Carlos Martinez</strong>.
+                </p>
+                <div class="flex flex-wrap justify-center md:justify-start gap-4">
+                    <a href="#regla-de-tres" class="px-6 py-3 bg-indigo-600 text-white rounded-xl font-bold hover:bg-indigo-700 transition shadow-lg shadow-indigo-200">Resolver Proporción</a>
+                    <a href="#explorador" class="px-6 py-3 bg-white border-2 border-slate-200 text-slate-700 rounded-xl font-bold hover:bg-slate-50 transition">Ver Razones</a>
+                </div>
+            </div>
+            <div class="flex-1 w-full max-w-sm">
+                <div class="bg-indigo-600 p-8 rounded-[2.5rem] text-white relative overflow-hidden shadow-2xl">
+                    <div class="absolute top-0 right-0 -mr-8 -mt-8 w-32 h-32 bg-indigo-500 rounded-full opacity-50"></div>
+                    <div class="relative z-10">
+                        <div class="text-xs font-bold uppercase tracking-widest opacity-80 mb-2">Definición de Razón</div>
+                        <div class="text-3xl font-bold mb-4">A : B</div>
+                        <p class="text-indigo-100 text-sm leading-relaxed mb-4">
+                            Es la comparación entre dos cantidades mediante un cociente. Nos dice cuántas veces un número contiene a otro.
+                        </p>
+                        <div class="bg-indigo-700/50 p-3 rounded-xl border border-indigo-400/30">
+                            <span class="font-bold italic">Ejemplo:</span> 2 de cada 3 estudiantes prefieren las matemáticas.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Explorador de Razones -->
+        <section id="explorador" class="mb-16 bg-white rounded-3xl p-6 md:p-10 card-shadow border border-slate-100">
+            <div class="flex flex-col lg:flex-row gap-10 items-center">
+                <div class="w-full lg:w-1/2">
+                    <h2 class="text-2xl font-bold mb-4 flex items-center gap-2">
+                        Explorador Visual de Razones
+                    </h2>
+                    <p class="text-slate-500 mb-8">Compara dos grupos de elementos y observa cómo cambia su relación numérica.</p>
+                    
+                    <div class="space-y-6">
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <label class="text-sm font-bold text-slate-700">Grupo A (Rojos)</label>
+                                <span id="val-a" class="font-bold text-red-600">4</span>
+                            </div>
+                            <input type="range" id="input-a" min="1" max="12" value="4" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-red-500">
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <label class="text-sm font-bold text-slate-700">Grupo B (Azules)</label>
+                                <span id="val-b" class="font-bold text-blue-600">6</span>
+                            </div>
+                            <input type="range" id="input-b" min="1" max="12" value="6" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-blue-500">
+                        </div>
+                    </div>
+
+                    <div class="mt-10 p-6 bg-slate-50 rounded-2xl border border-slate-100">
+                        <div class="grid grid-cols-2 gap-4 text-center">
+                            <div>
+                                <div class="text-xs font-bold text-slate-400 uppercase mb-1">Razón Directa</div>
+                                <div id="res-razon" class="text-2xl font-bold text-slate-800">4 : 6</div>
+                            </div>
+                            <div>
+                                <div class="text-xs font-bold text-slate-400 uppercase mb-1">Simplificada</div>
+                                <div id="res-simple" class="text-2xl font-bold text-indigo-600">2 : 3</div>
+                            </div>
+                        </div>
+                        <p id="res-texto" class="text-center text-sm text-slate-500 mt-4 italic">Por cada 2 rojos hay 3 azules.</p>
+                    </div>
+                </div>
+
+                <div class="w-full lg:w-1/2 bg-slate-50 rounded-2xl p-6 flex flex-col gap-6 items-center justify-center min-h-[300px]">
+                    <div id="container-a" class="flex flex-wrap justify-center gap-3"></div>
+                    <div class="w-full h-px bg-slate-200 max-w-xs"></div>
+                    <div id="container-b" class="flex flex-wrap justify-center gap-3"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Calculadora de Proporciones (Regla de Tres) -->
+        <section id="regla-de-tres" class="mb-16">
+            <div class="text-center mb-10">
+                <h2 class="text-3xl font-bold mb-2">La Regla de Tres Simple</h2>
+                <p class="text-slate-500">Si tres valores son conocidos, ¡podemos encontrar el cuarto!</p>
+            </div>
+
+            <div class="max-w-4xl mx-auto bg-white rounded-[2rem] overflow-hidden card-shadow border border-slate-100">
+                <div class="grid md:grid-cols-2">
+                    <div class="p-8 md:p-10 rule-of-three-box">
+                        <h3 class="font-bold text-lg mb-6 flex items-center gap-2">
+                            <span class="w-2 h-6 bg-indigo-600 rounded-full"></span>
+                            Calculadora de $x$
+                        </h3>
+                        
+                        <div class="grid grid-cols-5 gap-4 items-center">
+                            <!-- Fila 1 -->
+                            <div class="col-span-2">
+                                <input type="number" id="p-a" value="10" class="w-full p-3 bg-white border-2 border-slate-100 rounded-xl text-center font-bold text-indigo-600 focus:border-indigo-500 outline-none transition">
+                            </div>
+                            <div class="text-center font-bold text-slate-400">es a</div>
+                            <div class="col-span-2">
+                                <input type="number" id="p-b" value="20" class="w-full p-3 bg-white border-2 border-slate-100 rounded-xl text-center font-bold text-indigo-600 focus:border-indigo-500 outline-none transition">
+                            </div>
+
+                            <!-- Separador -->
+                            <div class="col-span-5 flex items-center gap-4 py-2">
+                                <div class="flex-1 h-px bg-slate-100"></div>
+                                <div class="text-xs font-bold text-slate-300">COMO</div>
+                                <div class="flex-1 h-px bg-slate-100"></div>
+                            </div>
+
+                            <!-- Fila 2 -->
+                            <div class="col-span-2">
+                                <input type="number" id="p-c" value="5" class="w-full p-3 bg-white border-2 border-slate-100 rounded-xl text-center font-bold text-indigo-600 focus:border-indigo-500 outline-none transition">
+                            </div>
+                            <div class="text-center font-bold text-slate-400">es a</div>
+                            <div class="col-span-2">
+                                <div class="w-full p-3 bg-indigo-50 border-2 border-indigo-200 rounded-xl text-center font-bold text-indigo-700">X</div>
+                            </div>
+                        </div>
+
+                        <button onclick="resolverProporcion()" class="w-full mt-8 py-4 bg-indigo-600 text-white rounded-2xl font-bold hover:bg-indigo-700 transition shadow-lg shadow-indigo-100">
+                            Encontrar valor de X
+                        </button>
+                    </div>
+
+                    <div id="p-resultado-box" class="p-8 md:p-10 bg-indigo-50 flex flex-col justify-center">
+                        <div id="p-instruccion" class="text-center">
+                            <div class="w-16 h-16 bg-white rounded-2xl flex items-center justify-center mx-auto mb-4 text-indigo-600 shadow-sm">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                </svg>
+                            </div>
+                            <p class="text-indigo-900 font-bold">Ingresa los valores y haz clic en calcular para ver el procedimiento paso a paso.</p>
+                        </div>
+
+                        <div id="p-procedimiento" class="hidden space-y-4">
+                            <div class="text-center mb-6">
+                                <div class="text-xs font-bold text-indigo-400 uppercase tracking-widest mb-1">Resultado Final</div>
+                                <div class="text-5xl font-bold text-indigo-700" id="res-x">10</div>
+                            </div>
+                            
+                            <div class="space-y-3">
+                                <div class="flex items-center gap-3">
+                                    <div class="step-pill w-6 h-6 rounded-full flex items-center justify-center text-[10px] text-white font-bold shrink-0">1</div>
+                                    <p class="text-sm text-indigo-900">Multiplicamos en cruz: <span class="font-bold" id="step-1">20 × 5</span></p>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <div class="step-pill w-6 h-6 rounded-full flex items-center justify-center text-[10px] text-white font-bold shrink-0">2</div>
+                                    <p class="text-sm text-indigo-900">Dividimos por el restante: <span class="font-bold" id="step-2">... ÷ 10</span></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ejemplos y Práctica -->
+        <section class="grid md:grid-cols-2 gap-8 mb-16">
+            <!-- Ejemplos -->
+            <div id="ejemplos">
+                <h3 class="text-2xl font-bold mb-6 flex items-center gap-2">
+                    <span class="text-orange-500">💡</span> Aplicaciones Reales
+                </h3>
+                <div class="space-y-4">
+                    <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm">
+                        <div class="font-bold text-slate-800 mb-1">La Receta</div>
+                        <p class="text-sm text-slate-500">Si 4 personas necesitan 200g de harina, ¿cuánto necesitan 10 personas? La proporción nos ayuda a ajustar las cantidades exactas.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm">
+                        <div class="font-bold text-slate-800 mb-1">El Mapa</div>
+                        <p class="text-sm text-slate-500">Si 1 cm en el papel equivale a 50 km reales, la proporción permite calcular distancias reales midiendo el mapa.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm">
+                        <div class="font-bold text-slate-800 mb-1">Velocidad</div>
+                        <p class="text-sm text-slate-500">Si un auto recorre 120 km en 2 horas, ¿cuánto recorrerá en 5 horas a la misma velocidad?</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Zona de Práctica -->
+            <div id="practica">
+                <h3 class="text-2xl font-bold mb-6 flex items-center gap-2">
+                    <span class="text-green-500">🎯</span> Ejercicios de Práctica
+                </h3>
+                <div class="space-y-4">
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 flex flex-col sm:flex-row justify-between items-center gap-4">
+                        <p class="text-slate-700 text-sm">Si 3 lápices cuestan $1.500, ¿cuánto cuestan 9 lápices?</p>
+                        <button onclick="this.textContent = '$4.500'; this.classList.add('bg-green-600', 'text-white')" class="shrink-0 px-4 py-2 bg-slate-100 text-slate-600 rounded-xl text-xs font-bold hover:bg-slate-200 transition">Revelar</button>
+                    </div>
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 flex flex-col sm:flex-row justify-between items-center gap-4">
+                        <p class="text-slate-700 text-sm">En una mezcla hay 2 tazas de agua por 5 de jugo. ¿Cuántas de agua para 15 de jugo?</p>
+                        <button onclick="this.textContent = '6 tazas'; this.classList.add('bg-green-600', 'text-white')" class="shrink-0 px-4 py-2 bg-slate-100 text-slate-600 rounded-xl text-xs font-bold hover:bg-slate-200 transition">Revelar</button>
+                    </div>
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 flex flex-col sm:flex-row justify-between items-center gap-4">
+                        <p class="text-slate-700 text-sm">Simplifica la razón 20 : 50</p>
+                        <button onclick="this.textContent = '2 : 5'; this.classList.add('bg-green-600', 'text-white')" class="shrink-0 px-4 py-2 bg-slate-100 text-slate-600 rounded-xl text-xs font-bold hover:bg-slate-200 transition">Revelar</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer / Contacto -->
+        <section class="bg-slate-900 text-white rounded-[3rem] p-8 md:p-12 relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-64 h-64 bg-indigo-600/10 rounded-full -mr-32 -mt-32"></div>
+            <div class="relative z-10 flex flex-col md:flex-row justify-between items-center gap-10">
+                <div class="text-center md:text-left">
+                    <h2 class="text-3xl font-bold mb-4">¿Quieres profundizar en el tema?</h2>
+                    <p class="text-slate-400 max-w-md">El profesor Carlos Martinez ofrece asesorías especializadas para estudiantes que desean mejorar sus habilidades matemáticas.</p>
+                </div>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full md:w-auto">
+                    <div class="bg-white/5 border border-white/10 p-5 rounded-3xl backdrop-blur-sm">
+                        <div class="text-[10px] text-indigo-400 font-bold uppercase tracking-widest mb-1">Docente</div>
+                        <div class="font-bold">Prof. Carlos A. Martinez</div>
+                    </div>
+                    <div class="bg-white/5 border border-white/10 p-5 rounded-3xl backdrop-blur-sm">
+                        <div class="text-[10px] text-green-400 font-bold uppercase tracking-widest mb-1">WhatsApp</div>
+                        <div class="font-bold text-lg">3103106954</div>
+                    </div>
+                    <div class="bg-indigo-600 p-5 rounded-3xl sm:col-span-2 flex items-center justify-between">
+                        <div>
+                            <div class="text-[10px] text-indigo-200 font-bold uppercase tracking-widest mb-1">Email de contacto</div>
+                            <div class="font-bold truncate">carlossibaja644@gmail.com</div>
+                        </div>
+                        <a href="mailto:carlossibaja644@gmail.com" class="bg-white text-indigo-600 p-2 rounded-xl">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                                <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z" />
+                                <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="py-12 text-center text-slate-400 text-sm">
+        <p>&copy; 2024 - Material Didáctico - Desarrollado para el Profesor Carlos Alberto Martinez Sibaja</p>
+    </footer>
+
+    <script>
+        // Utilidad MCD
+        function mcd(a, b) {
+            return b ? mcd(b, a % b) : a;
+        }
+
+        // --- EXPLORADOR DE RAZONES ---
+        const inputA = document.getElementById('input-a');
+        const inputB = document.getElementById('input-b');
+        const displayA = document.getElementById('val-a');
+        const displayB = document.getElementById('val-b');
+        const resRazon = document.getElementById('res-razon');
+        const resSimple = document.getElementById('res-simple');
+        const resTexto = document.getElementById('res-texto');
+        const containerA = document.getElementById('container-a');
+        const containerB = document.getElementById('container-b');
+
+        function updateExplorador() {
+            const a = parseInt(inputA.value);
+            const b = parseInt(inputB.value);
+            
+            displayA.textContent = a;
+            displayB.textContent = b;
+            resRazon.textContent = `${a} : ${b}`;
+            
+            const divisor = mcd(a, b);
+            const sa = a / divisor;
+            const sb = b / divisor;
+            resSimple.textContent = `${sa} : ${sb}`;
+            resTexto.textContent = `Por cada ${sa} ${sa === 1 ? 'rojo' : 'rojos'} hay ${sb} ${sb === 1 ? 'azul' : 'azules'}.`;
+
+            // Dibujar iconos
+            containerA.innerHTML = '';
+            for(let i=0; i<a; i++) {
+                const div = document.createElement('div');
+                div.className = 'ratio-item w-8 h-8 md:w-10 md:h-10 bg-red-500 rounded-lg shadow-sm flex items-center justify-center text-white font-bold';
+                div.innerHTML = '🍎';
+                containerA.appendChild(div);
+            }
+            
+            containerB.innerHTML = '';
+            for(let i=0; i<b; i++) {
+                const div = document.createElement('div');
+                div.className = 'ratio-item w-8 h-8 md:w-10 md:h-10 bg-blue-500 rounded-lg shadow-sm flex items-center justify-center text-white font-bold';
+                div.innerHTML = '🫐';
+                containerB.appendChild(div);
+            }
+        }
+
+        inputA.addEventListener('input', updateExplorador);
+        inputB.addEventListener('input', updateExplorador);
+
+        // --- RESOLVER PROPORCIÓN ---
+        function resolverProporcion() {
+            const a = parseFloat(document.getElementById('p-a').value);
+            const b = parseFloat(document.getElementById('p-b').value);
+            const c = parseFloat(document.getElementById('p-c').value);
+            
+            if(isNaN(a) || isNaN(b) || isNaN(c) || a === 0) return;
+
+            const x = (b * c) / a;
+            
+            document.getElementById('p-instruccion').classList.add('hidden');
+            const proc = document.getElementById('p-procedimiento');
+            proc.classList.remove('hidden');
+            
+            document.getElementById('res-x').textContent = x % 1 === 0 ? x : x.toFixed(2);
+            document.getElementById('step-1').textContent = `${b} × ${c} = ${b*c}`;
+            document.getElementById('step-2').textContent = `${b*c} ÷ ${a}`;
+        }
+
+        // Inicio
+        window.onload = updateExplorador;
+    </script>
+
+  <script defer src="/assets/site-shell.js"></script>
+</body>
+</html>

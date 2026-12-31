@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matchmaker Atómico | Taller de Estructuras de Lewis</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- MathJax para fórmulas químicas -->
+    
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: #fdf2f8;
+            scroll-behavior: smooth;
+        }
+        .card-shadow {
+            box-shadow: 0 10px 25px -5px rgba(219, 39, 119, 0.1), 0 8px 10px -6px rgba(219, 39, 119, 0.1);
+        }
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        .theory-block {
+            border-left: 4px solid #db2777;
+            padding-left: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .solution-hint {
+            display: none;
+        }
+        details[open] .solution-hint {
+            display: block;
+        }
+        .toxic-bond {
+            text-decoration: underline wavy #ef4444;
+        }
+    </style>
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/assets/site-shell.css">
+  <meta name="site-route" content="/guias-estudio/quimica-segundaria/estructuras-de-lewis">
+  <meta name="site-category" content="Química">
+  <meta name="site-label" content="Estructuras de lewis">
+</head>
+<body class="text-slate-800">
+
+    <!-- Navegación -->
+    <nav class="bg-white/90 backdrop-blur-md border-b border-pink-100 sticky top-0 z-50 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <div class="bg-pink-600 p-2 rounded-lg text-white">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.384-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+                    </svg>
+                </div>
+                <span class="font-bold text-xl tracking-tight">Matchmaker <span class="text-pink-600">Atómico</span></span>
+            </div>
+            <div class="hidden lg:flex gap-6 text-sm font-semibold">
+                <a href="#fundamentos" class="text-slate-500 hover:text-pink-600 transition">Fundamentos</a>
+                <a href="#enlaces" class="text-slate-500 hover:text-pink-600 transition">Tipos de Enlace</a>
+                <a href="#analisis" class="text-slate-500 hover:text-pink-600 transition">Análisis</a>
+                <a href="#desafios" class="text-slate-500 hover:text-pink-600 transition">Desafíos</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-5xl mx-auto px-4 py-12">
+        
+        <!-- Hero del Taller -->
+        <header class="mb-16 text-center">
+            <span class="px-4 py-1.5 bg-pink-100 text-pink-700 rounded-full text-xs font-bold uppercase tracking-widest mb-4 inline-block">Grado Octavo | Taller Evaluativo</span>
+            <h1 class="text-4xl md:text-5xl font-black text-slate-900 mb-4">Estructuras de Lewis y <br><span class="text-pink-600 text-6xl">Relaciones Atómicas</span></h1>
+            <p class="text-lg text-slate-600 max-w-2xl mx-auto">Practica cómo los átomos comparten su "amor" (electrones) para alcanzar la estabilidad suprema.</p>
+        </header>
+
+        <!-- PARTE 1: FUNDAMENTOS (Resueltos Teóricos) -->
+        <section id="fundamentos" class="mb-20">
+            <div class="flex items-center gap-3 mb-8">
+                <div class="w-10 h-10 bg-pink-600 rounded-full flex items-center justify-center text-white font-bold">1</div>
+                <h2 class="text-2xl font-bold text-slate-900">Parte 1: Fundamentos Teóricos</h2>
+            </div>
+
+            <div class="grid gap-6">
+                <!-- Pregunta 1 -->
+                <div class="bg-white p-6 rounded-3xl card-shadow border border-pink-50">
+                    <h3 class="font-bold text-pink-600 mb-3">1. ¿Qué es la Regla del Octeto y por qué es importante?</h3>
+                    <p class="text-slate-600 leading-relaxed">
+                        Es la tendencia de los átomos a completar <strong>8 electrones</strong> en su último nivel de energía (como los Gases Nobles). Es vital porque al tener su "casa llena", el átomo alcanza la <strong>máxima estabilidad energética</strong>, dejando de ser reactivo y "encontrando la paz".
+                    </p>
+                </div>
+
+                <!-- Pregunta 2 -->
+                <div class="bg-white p-6 rounded-3xl card-shadow border border-pink-50">
+                    <h3 class="font-bold text-pink-600 mb-3">2. ¿Cómo determinar los puntos de Lewis con la Tabla Periódica?</h3>
+                    <p class="text-slate-600 leading-relaxed">
+                        ¡Es muy fácil! El número de electrones de valencia (los puntos) coincide con el <strong>número del grupo</strong> (en la nomenclatura A). 
+                        <br><span class="text-xs bg-slate-100 p-1 rounded mt-2 inline-block">Ejemplo: Grupo IA = 1 punto | Grupo IVA = 4 puntos.</span>
+                    </p>
+                </div>
+
+                <!-- Pregunta 4 -->
+                <div class="bg-white p-6 rounded-3xl card-shadow border border-pink-50">
+                    <h3 class="font-bold text-pink-600 mb-3">4. Enlaces Covalentes Polares vs Apolares</h3>
+                    <div class="grid md:grid-cols-2 gap-4 mt-2">
+                        <div class="p-4 bg-pink-50 rounded-2xl">
+                            <h4 class="font-bold text-pink-700 text-sm">Covalente Polar</h4>
+                            <p class="text-xs text-slate-600">Los electrones se comparten de forma <strong>desigual</strong>. Uno de los átomos es más "codicioso" (electronegativo).<br><strong>Ejemplos:</strong> \(H_2O\), \(HCl\).</p>
+                        </div>
+                        <div class="p-4 bg-slate-50 rounded-2xl">
+                            <h4 class="font-bold text-slate-700 text-sm">Covalente Apolar</h4>
+                            <p class="text-xs text-slate-600">Los electrones se comparten de forma <strong>equitativa</strong>. Los átomos tienen fuerza similar.<br><strong>Ejemplos:</strong> \(O_2\), \(CH_4\), \(Cl_2\).</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PARTE 2, 3 y 4: EJERCICIOS DE ENLACES (Guía de Cupido) -->
+        <section id="enlaces" class="mb-20">
+            <div class="flex items-center gap-3 mb-8">
+                <div class="w-10 h-10 bg-pink-600 rounded-full flex items-center justify-center text-white font-bold">2</div>
+                <h2 class="text-2xl font-bold text-slate-900">Ejercicios de Construcción de Parejas</h2>
+            </div>
+
+            <div class="space-y-12">
+                <!-- Simples -->
+                <div>
+                    <h3 class="text-pink-600 font-bold mb-4 uppercase text-xs tracking-widest">Relaciones Simples (1 Par compartido)</h3>
+                    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+                        <div class="bg-white p-4 rounded-2xl border border-slate-100 card-shadow">
+                            <div class="text-xl font-bold text-center mb-2">\(H_2\)</div>
+                            <details class="text-[10px] text-slate-500 italic">
+                                <summary class="cursor-pointer text-pink-500 font-bold not-italic">Guía de Cupido</summary>
+                                <p class="mt-2">Cada H pone 1 electrón. Se unen con una línea: H—H. Cumplen regla del dueto (2e⁻).</p>
+                            </details>
+                        </div>
+                        <div class="bg-white p-4 rounded-2xl border border-slate-100 card-shadow">
+                            <div class="text-xl font-bold text-center mb-2">\(Cl_2\)</div>
+                            <details class="text-[10px] text-slate-500 italic">
+                                <summary class="cursor-pointer text-pink-500 font-bold not-italic">Guía de Cupido</summary>
+                                <p class="mt-2">Cada Cl tiene 7e⁻. Comparten 1 par central. No olvides dibujar los 6e⁻ libres de cada uno.</p>
+                            </details>
+                        </div>
+                        <div class="bg-white p-4 rounded-2xl border border-slate-100 card-shadow">
+                            <div class="text-xl font-bold text-center mb-2">\(CH_4\)</div>
+                            <details class="text-[10px] text-slate-500 italic">
+                                <summary class="cursor-pointer text-pink-500 font-bold not-italic">Guía de Cupido</summary>
+                                <p class="mt-2">C en el centro (4e⁻). 4 Hidrógenos alrededor. Cada H forma un enlace simple con C.</p>
+                            </details>
+                        </div>
+                        <div class="bg-white p-4 rounded-2xl border border-slate-100 card-shadow">
+                            <div class="text-xl font-bold text-center mb-2">\(NH_3\)</div>
+                            <details class="text-[10px] text-slate-500 italic">
+                                <summary class="cursor-pointer text-pink-500 font-bold not-italic">Guía de Cupido</summary>
+                                <p class="mt-2">N tiene 5e⁻. Usa 3 para unirse a los H. ¡Cuidado! Al N le queda un <strong>par libre</strong> arriba.</p>
+                            </details>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dobles -->
+                <div>
+                    <h3 class="text-rose-600 font-bold mb-4 uppercase text-xs tracking-widest">Compromisos Dobles (2 Pares compartidos)</h3>
+                    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+                        <div class="bg-white p-4 rounded-2xl border border-slate-100 card-shadow">
+                            <div class="text-xl font-bold text-center mb-2">\(O_2\)</div>
+                            <details class="text-[10px] text-slate-500 italic">
+                                <summary class="cursor-pointer text-rose-500 font-bold not-italic">Guía de Cupido</summary>
+                                <p class="mt-2">Dos pares de electrones entre los oxígenos: O=O. Cada uno conserva 4 electrones libres.</p>
+                            </details>
+                        </div>
+                        <div class="bg-white p-4 rounded-2xl border border-slate-100 card-shadow">
+                            <div class="text-xl font-bold text-center mb-2">\(CO_2\)</div>
+                            <details class="text-[10px] text-slate-500 italic">
+                                <summary class="cursor-pointer text-rose-500 font-bold not-italic">Guía de Cupido</summary>
+                                <p class="mt-2">C en el centro. Doble enlace hacia la izquierda y doble hacia la derecha: O=C=O.</p>
+                            </details>
+                        </div>
+                        <div class="bg-white p-4 rounded-2xl border border-slate-100 card-shadow">
+                            <div class="text-xl font-bold text-center mb-2">\(C_2H_4\)</div>
+                            <details class="text-[10px] text-slate-500 italic">
+                                <summary class="cursor-pointer text-rose-500 font-bold not-italic">Guía de Cupido</summary>
+                                <p class="mt-2">Doble enlace entre los dos Carbonos. Los H se reparten (2 en cada C) con enlaces simples.</p>
+                            </details>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Triples -->
+                <div>
+                    <h3 class="text-purple-600 font-bold mb-4 uppercase text-xs tracking-widest">Uniones Inseparables (3 Pares compartidos)</h3>
+                    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <div class="bg-white p-4 rounded-2xl border border-slate-100 card-shadow">
+                            <div class="text-xl font-bold text-center mb-2">\(N_2\)</div>
+                            <details class="text-[10px] text-slate-500 italic">
+                                <summary class="cursor-pointer text-purple-500 font-bold not-italic">Guía de Cupido</summary>
+                                <p class="mt-2">Tres líneas entre los N. Cada N queda con un par de electrones solitarios.</p>
+                            </details>
+                        </div>
+                        <div class="bg-white p-4 rounded-2xl border border-slate-100 card-shadow">
+                            <div class="text-xl font-bold text-center mb-2">\(C_2H_2\)</div>
+                            <details class="text-[10px] text-slate-500 italic">
+                                <summary class="cursor-pointer text-purple-500 font-bold not-italic">Guía de Cupido</summary>
+                                <p class="mt-2">Triple enlace entre Carbonos (C≡C). Un H en cada extremo unido por enlace simple.</p>
+                            </details>
+                        </div>
+                        <div class="bg-white p-4 rounded-2xl border border-slate-100 card-shadow">
+                            <div class="text-xl font-bold text-center mb-2">\(CH_3CN\)</div>
+                            <details class="text-[10px] text-slate-500 italic">
+                                <summary class="cursor-pointer text-purple-500 font-bold not-italic">Guía de Cupido</summary>
+                                <p class="mt-2">C-C simple. El segundo C tiene triple enlace con el N (\(C \equiv N\)).</p>
+                            </details>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PARTE 5: ANÁLISIS (Resuelto) -->
+        <section id="analisis" class="mb-20 bg-slate-900 rounded-[3rem] p-10 text-white shadow-2xl relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-64 h-64 bg-pink-600 rounded-full opacity-10 blur-3xl"></div>
+            
+            <h2 class="text-3xl font-bold mb-10 flex items-center gap-4">
+                <span class="text-pink-500">🧪</span> Parte 5: Análisis Profundo
+            </h2>
+
+            <div class="space-y-8">
+                <div>
+                    <h3 class="font-bold text-pink-400 mb-2">¿Cuál enlace es más fuerte: \(F_2\) o \(N_2\)?</h3>
+                    <p class="text-slate-300 text-sm">
+                        El enlace de <strong>\(N_2\) es mucho más fuerte</strong>. ¿Por qué? Porque es un enlace <strong>triple</strong> (comparte 3 pares), mientras que el del \(F_2\) es <strong>simple</strong>. Romper tres cuerdas es más difícil que romper una sola.
+                    </p>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="bg-white/5 p-4 rounded-2xl border border-white/10">
+                        <span class="block text-xs font-bold text-pink-500 mb-1">Enlace en \(HCl\)</span>
+                        <p class="font-bold">Covalente Polar</p>
+                    </div>
+                    <div class="bg-white/5 p-4 rounded-2xl border border-white/10">
+                        <span class="block text-xs font-bold text-pink-500 mb-1">Enlace en \(KF\)</span>
+                        <p class="font-bold">Iónico</p>
+                    </div>
+                    <div class="bg-white/5 p-4 rounded-2xl border border-white/10">
+                        <span class="block text-xs font-bold text-pink-500 mb-1">Enlace C-C en Etano</span>
+                        <p class="font-bold">Covalente Puro (Apolar)</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PARTE 6: DESAFÍOS (Errores de la Imagen) -->
+        <section id="desafios" class="mb-20">
+            <div class="flex items-center gap-3 mb-8">
+                <div class="w-10 h-10 bg-pink-600 rounded-full flex items-center justify-center text-white font-bold">6</div>
+                <h2 class="text-2xl font-bold text-slate-900">Parte 6: Detectando Relaciones Tóxicas</h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6">
+                <!-- Caso A -->
+                <div class="bg-white p-6 rounded-3xl card-shadow border border-pink-50">
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="text-2xl font-mono text-red-500">H — C ≡ N</span>
+                        <span class="bg-red-100 text-red-700 text-[10px] px-2 py-1 rounded-full font-bold">¡ERROR!</span>
+                    </div>
+                    <p class="text-xs text-slate-600 mb-4 italic">"¿Cuál es el problema aquí?"</p>
+                    <div class="p-3 bg-pink-50 rounded-xl text-xs text-pink-800">
+                        <strong>Diagnóstico:</strong> Al Nitrógeno le falta su <strong>par de electrones libre</strong>. Sin ellos, el N solo tendría 6 electrones en su entorno, no 8.
+                    </div>
+                </div>
+
+                <!-- Caso B -->
+                <div class="bg-white p-6 rounded-3xl card-shadow border border-pink-50">
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="text-2xl font-mono text-red-500">H — C ≡ C ═ H</span>
+                        <span class="bg-red-100 text-red-700 text-[10px] px-2 py-1 rounded-full font-bold">¡ERROR!</span>
+                    </div>
+                    <p class="text-xs text-slate-600 mb-4 italic">"Demasiado amor para el Hidrógeno..."</p>
+                    <div class="p-3 bg-pink-50 rounded-xl text-xs text-pink-800">
+                        <strong>Diagnóstico:</strong> ¡El Hidrógeno NUNCA puede formar enlaces dobles! Solo tiene capacidad para 2 electrones (1 enlace simple).
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-white border-t border-pink-100 py-12 text-center">
+        <div class="max-w-6xl mx-auto px-4">
+            <p class="text-slate-400 text-sm italic">"Donde hay química, hay estabilidad."</p>
+            <p class="text-slate-500 text-xs mt-4 uppercase font-bold tracking-widest">&copy; 2026 Material Educativo para Octavo Grado</p>
+        </div>
+    </footer>
+
+
+  <script defer src="/assets/site-shell.js"></script>
+</body>
+</html>

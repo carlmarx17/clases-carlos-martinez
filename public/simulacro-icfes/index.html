@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulacro Matemáticas - Salomé</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Configuración e Integración de MathJax para estética de ecuaciones -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
+            svg: {
+                fontCache: 'global'
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+        }
+        .option-btn {
+            transition: all 0.2s ease-in-out;
+        }
+        .option-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        /* Ocultar barra de desplazamiento manteniendo la funcionalidad */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        
+        /* Ajuste para que las ecuaciones se vean más grandes y nítidas */
+        .mjx-chtml {
+            font-size: 115% !important;
+        }
+    </style>
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/assets/site-shell.css">
+  <meta name="site-route" content="/simulacro-icfes">
+  <meta name="site-category" content="Zona de Alumnos">
+  <meta name="site-label" content="Simulacro ICFES de Matemáticas">
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-indigo-200 selection:text-indigo-900">
+
+    <!-- Navbar -->
+    <nav class="bg-white shadow-sm px-6 py-4 flex justify-between items-center sticky top-0 z-10">
+        <div class="flex items-center space-x-2">
+            <svg class="w-8 h-8 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
+            <h1 class="text-xl font-bold text-gray-800">Simulacro <span class="text-indigo-600">Saber 11</span></h1>
+        </div>
+        <div id="timer-container" class="hidden items-center bg-indigo-50 text-indigo-700 px-4 py-2 rounded-full font-bold shadow-sm border border-indigo-100">
+            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+            <span id="timer">01:00:00</span>
+        </div>
+    </nav>
+
+    <main class="flex-grow flex items-center justify-center p-4">
+        
+        <!-- PANTALLA DE INICIO -->
+        <div id="screen-start" class="max-w-2xl w-full bg-white rounded-2xl shadow-xl overflow-hidden transform transition-all">
+            <div class="bg-gradient-to-r from-indigo-500 to-purple-600 p-8 text-center">
+                <h2 class="text-3xl font-extrabold text-white mb-2">¡Hola, Salomé! 👋</h2>
+                <p class="text-indigo-100 text-lg">Simulacro General + Trigonometría</p>
+            </div>
+            <div class="p-8">
+                <div class="space-y-4 text-gray-600 mb-8">
+                    <p class="flex items-center"><svg class="w-5 h-5 text-green-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg> <strong>25 preguntas</strong> (Mayoría del cuadernillo original + Trigonometría básica).</p>
+                    <p class="flex items-center"><svg class="w-5 h-5 text-green-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg> Tienes exactamente <strong>1 hora (60 minutos)</strong> para completarlo.</p>
+                    <p class="flex items-center"><svg class="w-5 h-5 text-green-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg> Estética mejorada para leer fórmulas de manera profesional.</p>
+                </div>
+                <button onclick="startExam()" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-4 rounded-xl shadow-lg transition-colors text-lg flex justify-center items-center">
+                    Comenzar Simulacro
+                    <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- PANTALLA DEL EXAMEN -->
+        <div id="screen-exam" class="hidden max-w-5xl w-full">
+            <!-- Progress Bar -->
+            <div class="mb-6">
+                <div class="flex justify-between items-end mb-2">
+                    <span class="text-sm font-bold text-gray-500 uppercase tracking-wider">Progreso</span>
+                    <span id="progress-text" class="text-sm font-bold text-indigo-600">1 / 25</span>
+                </div>
+                <div class="w-full bg-gray-200 rounded-full h-2.5">
+                    <div id="progress-bar" class="bg-indigo-600 h-2.5 rounded-full transition-all duration-300" style="width: 4%"></div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-xl overflow-hidden flex flex-col md:flex-row min-h-[450px]">
+                
+                <!-- Navegación lateral de preguntas (Grid) -->
+                <div class="bg-gray-50 border-r border-gray-100 p-4 md:w-64 hidden md:block overflow-y-auto no-scrollbar max-h-[600px]">
+                    <h3 class="font-bold text-gray-700 mb-4 text-sm uppercase">Preguntas</h3>
+                    <div class="grid grid-cols-4 gap-2" id="question-grid">
+                        <!-- Generado por JS -->
+                    </div>
+                </div>
+
+                <!-- Contenido de la pregunta -->
+                <div class="p-6 md:p-10 flex-grow flex flex-col">
+                    <div class="flex-grow">
+                        <h2 class="text-xl md:text-2xl font-semibold text-gray-800 mb-8 leading-relaxed" id="question-text">
+                            Cargando pregunta...
+                        </h2>
+                        <div class="space-y-4" id="options-container">
+                            <!-- Opciones generadas por JS -->
+                        </div>
+                    </div>
+                    
+                    <!-- Controles de navegación inferiores -->
+                    <div class="mt-10 pt-6 border-t border-gray-100 flex justify-between items-center">
+                        <button onclick="prevQuestion()" id="btn-prev" class="px-5 py-2.5 rounded-lg border border-gray-300 text-gray-700 font-semibold hover:bg-gray-50 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center">
+                            <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                            Anterior
+                        </button>
+                        
+                        <button onclick="finishExamPrompt()" id="btn-finish" class="hidden px-6 py-2.5 rounded-lg bg-green-500 text-white font-bold hover:bg-green-600 shadow-md transition-colors">
+                            Finalizar Prueba
+                        </button>
+
+                        <button onclick="nextQuestion()" id="btn-next" class="px-5 py-2.5 rounded-lg bg-indigo-600 text-white font-semibold hover:bg-indigo-700 shadow-md transition-colors flex items-center">
+                            Siguiente
+                            <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Grid Móvil (Solo en celulares) -->
+            <div class="mt-4 bg-white p-4 rounded-xl shadow-md md:hidden">
+                <div class="flex overflow-x-auto space-x-2 pb-2 no-scrollbar" id="question-grid-mobile">
+                    <!-- Generado por JS -->
+                </div>
+            </div>
+        </div>
+
+        <!-- PANTALLA DE RESULTADOS -->
+        <div id="screen-results" class="hidden max-w-2xl w-full bg-white rounded-2xl shadow-xl overflow-hidden transform transition-all text-center">
+            <div id="result-header" class="bg-gradient-to-r p-8">
+                <!-- Color del header generado por JS según puntaje -->
+                <h2 id="result-title" class="text-4xl font-extrabold text-white mb-2">¡Simulacro Finalizado!</h2>
+                <p class="text-white opacity-90 text-lg">Aquí están tus resultados, Salomé.</p>
+            </div>
+            <div class="p-8">
+                <div class="flex justify-center mb-6">
+                    <div class="relative w-40 h-40 flex items-center justify-center rounded-full border-8 border-gray-100">
+                        <div id="score-circle" class="absolute inset-0 rounded-full border-8 border-indigo-500 border-t-transparent animate-spin" style="animation-duration: 2s; animation-iteration-count: 1;"></div>
+                        <div class="text-center z-10 bg-white w-full h-full rounded-full flex flex-col items-center justify-center">
+                            <span id="score-text" class="text-4xl font-black text-gray-800">0/25</span>
+                            <span class="text-sm font-bold text-gray-500 uppercase">Correctas</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <h3 id="score-message" class="text-2xl font-bold text-gray-800 mb-4">¡Gran esfuerzo!</h3>
+                <p class="text-gray-600 mb-8 max-w-md mx-auto">La práctica hace al maestro. Revisa tus respuestas para entender tus fortalezas en razonamiento y trigonometría.</p>
+                
+                <button onclick="showReview()" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-4 rounded-xl shadow-lg transition-colors text-lg flex justify-center items-center">
+                    Revisar Respuestas
+                    <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"></path></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- PANTALLA DE REVISIÓN -->
+        <div id="screen-review" class="hidden max-w-4xl w-full">
+            <div class="bg-white rounded-2xl shadow-xl p-6 mb-6 flex justify-between items-center sticky top-20 z-10">
+                <h2 class="text-2xl font-bold text-gray-800">Revisión de tu examen</h2>
+                <button onclick="location.reload()" class="px-4 py-2 bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold rounded-lg transition-colors">
+                    Volver al inicio
+                </button>
+            </div>
+            <div id="review-container" class="space-y-6">
+                <!-- Respuestas inyectadas por JS -->
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Modal Confirmación Finalizar -->
+    <div id="modal-finish" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-6 text-center shadow-2xl">
+            <div class="w-16 h-16 bg-yellow-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                <svg class="w-8 h-8 text-yellow-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+            </div>
+            <h3 class="text-xl font-bold text-gray-800 mb-2">¿Segura, Salomé?</h3>
+            <p class="text-gray-600 mb-6" id="unanswered-warning">¿Deseas finalizar el simulacro y ver tus resultados?</p>
+            <div class="flex space-x-3">
+                <button onclick="closeModal()" class="flex-1 py-3 px-4 bg-gray-100 text-gray-700 font-bold rounded-xl hover:bg-gray-200 transition-colors">Cancelar</button>
+                <button onclick="finishExam()" class="flex-1 py-3 px-4 bg-indigo-600 text-white font-bold rounded-xl hover:bg-indigo-700 transition-colors">Finalizar</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data del Examen: Mayoría del documento original + Trigonometría básica ICFES
+        const questionsData = [
+            {
+                q: "Un jugador de tenis registra en su carrera un porcentaje de $84,8\\%$ de partidos ganados. Por tanto, es posible que el jugador haya ganado:",
+                options: ["$848$ de $10.000$ partidos.", "$84$ de $848$ partidos.", "$100$ de $848$ partidos.", "$848$ de $1.000$ partidos."],
+                ans: 3
+            },
+            {
+                q: "Si se quiere saber cuánto dinero se ahorró al comprar un artículo que costaba $\\$125.000$ y tenía un descuento del $25\\%$, ¿cuál de los siguientes procedimientos permite calcular este valor?",
+                options: ["$0,75 \\times 125.000$", "$1,25 \\times 125.000$", "$\\frac{125.000 \\times 25}{100}$", "$\\frac{125.000 \\times 125}{100}$"],
+                ans: 2
+            },
+            {
+                q: "En un estudio de basuras, varios países reciclan los siguientes porcentajes: $14\\%$, $5\\%$, $15\\%$, $17\\%$, $2\\%$, $13\\%$, $10\\%$ y $8\\%$. Un experto afirma que la situación preocupa, pues de los países estudiados, solamente los que superan o igualan el $15\\%$ cumplen el requisito ideal. ¿Cuántos países cumplen?",
+                options: ["$1$ país.", "$2$ países.", "$5$ países.", "$6$ países."],
+                ans: 1
+            },
+            {
+                q: "Un analista calcula la población de un país dividiendo la basura total producida ($28.800\\text{ Toneladas/día}$) entre la producción de basura por persona ($0,65\\text{ Kg/día}$). El cálculo es incorrecto principalmente porque:",
+                options: ["Es necesario tener en cuenta el porcentaje de reciclaje de la tabla.", "Es necesario realizar un cambio de unidades (Toneladas a Kg) para que sea correcto.", "No es posible estimar la población con esos datos.", "La operación adecuada para hallar población total es la multiplicación."],
+                ans: 1
+            },
+            {
+                q: "Una persona con $\\$173.000$ debe comprar un dispositivo externo y uno interno. Memorias internas: 1GB ($\\$2.000$), 2GB ($\\$10.000$), 4GB ($\\$12.000$), 8GB ($\\$22.000$). Dispositivos externos: 2GB ($\\$120.000$), 4GB ($\\$150.000$), 8GB ($\\$170.000$), 16GB ($\\$180.000$), 32GB ($\\$195.000$). ¿Cuál es la capacidad máxima total de almacenamiento que podrá adquirir?",
+                options: ["$9\\text{ GB}$", "$12\\text{ GB}$", "$16\\text{ GB}$", "$40\\text{ GB}$"],
+                ans: 0
+            },
+            {
+                q: "Una fábrica tiene empleados divididos por estrato: $7$ de estrato bajo, $20$ de estrato medio y $5$ de estrato alto. Para un proyecto necesitan formar grupos de $3$ trabajadores, que tengan exactamente uno de cada estrato. El número de grupos posibles se halla calculando:",
+                options: ["$7 \\times 20 \\times 5$", "$7 + 20 + 5$", "$(7 \\times 20) + 5$", "$7 \\times (20 + 5)$"],
+                ans: 0
+            },
+            {
+                q: "El nivel máximo de alcohol permitido al conducir es $0,5\\text{ g/L}$, equivalente a $400\\text{ mL}$ de vino. Si una prueba de alcoholemia marca el mismo nivel para $750\\text{ mL}$ de cerveza que para $500\\text{ mL}$ de vino, ¿cuál es la cantidad de cerveza equivalente a la máxima permitida de vino?",
+                options: ["$300\\text{ mL}$", "$200\\text{ mL}$", "$750\\text{ mL}$", "$600\\text{ mL}$"],
+                ans: 3
+            },
+            {
+                q: "Un empresario compra un apartamento de $\\$80.000.000$ (intereses incluidos). Le ofrecen pagarlo en cuotas mensuales de igual valor: $50$ cuotas de $\\$1.600.000$, $40$ de $\\$2.000.000$, o $20$ de $\\$4.000.000$. Es correcto afirmar que:",
+                options: ["El empresario paga más dinero del valor total del apartamento dependiendo de la cantidad de cuotas.", "De manera proporcional, a mayor cantidad de cuotas, menor valor se pagará en cada una de ellas.", "El empresario paga solo el valor de la deuda únicamente cuando elige el menor número de cuotas.", "De manera proporcional, a mayor valor pagado por cuota, más tiempo se tardará en pagar la deuda."],
+                ans: 1
+            },
+            {
+                q: "Dos vidrios iguales de forma cuadrada, cada uno de área $X\\text{ cm}^2$, se ponen juntos borde a borde formando una ventana rectangular. Una persona afirma que el resultado es una ventana de área $2X\\text{ cm}^2$. Esta afirmación es:",
+                options: ["Falsa, pues el área de la ventana resultante sigue siendo $X^2\\text{ cm}^2$.", "Cierta, pues la ventana resultante tiene un lado de medida $2X$.", "Cierta, pues basta sumar el área de los dos vidrios ($X + X = 2X$).", "Falsa, pues se desconocen las dimensiones exactas para dar un área total."],
+                ans: 2
+            },
+            {
+                q: "Para construir una cerca alrededor de un terreno rectangular, se tomaron las siguientes medidas erróneas: Medida del ancho = $20\\text{ m}$. Medida del perímetro = $5\\text{ m}$. Estas medidas son lógicamente incorrectas porque:",
+                options: ["El perímetro es la suma de todos los lados y, por tanto, debe ser mayor que cada uno de estos.", "Significaría que los cuatro lados son exactamente iguales formando un cuadrado.", "No se conoce la longitud del largo y, por tanto, es imposible hablar de perímetro.", "Al elevar el perímetro al cuadrado, no se obtiene el valor del ancho."],
+                ans: 0
+            },
+            {
+                q: "Un potrero tiene forma rectangular y las longitudes de sus lados están en relación $2:1$. Si el mayor de los lados mide $20\\text{ m}$, el valor del área de este terreno es:",
+                options: ["$30\\text{ m}^2$", "$60\\text{ m}^2$", "$200\\text{ m}^2$", "$400\\text{ m}^2$"],
+                ans: 2
+            },
+            {
+                q: "Para cuatro empresas de servicios públicos (ESP), se estimó la eficiencia de reclamos atendidos antes de 24 horas: Energía ($2$ de cada $3$), Acueducto ($5$ de cada $6$), Telefonía ($9$ de cada $10$), Gas ($3$ de cada $5$). Es más probable que un reclamo que NO fue atendido a tiempo provenga de:",
+                options: ["Energía.", "Acueducto.", "Telefonía.", "Gas."],
+                ans: 3
+            },
+            {
+                q: "La probabilidad de elegir una mujer en un grupo de $35$ personas donde hay $30$ hombres, es igual a la probabilidad de escoger al azar un número par del conjunto $G=\\{3,5,7,8,9,11,13\\}$. Esta afirmación es verdadera porque:",
+                options: ["El tamaño del grupo de personas y el número de elementos del conjunto G son múltiplos de $7$.", "Es posible obtener un subgrupo del conjunto mayor que cumpla la regla.", "La proporción de números pares en el conjunto G ($\\frac{1}{7}$) es la misma que de mujeres en las $35$ personas.", "La proporción de mujeres es un múltiplo de la proporción de números pares."],
+                ans: 2
+            },
+            {
+                q: "En una bolsa opaca hay $18$ bolas: $3$ rojas, $3$ negras y $12$ blancas. Una persona afirma que al sacar una bola al azar, los tres colores tienen la misma probabilidad de salir. Esta afirmación es:",
+                options: ["Correcta, pues el número total de bolas de cada color no importa para la probabilidad.", "Falsa, pues no se sabe con certeza el número total de bolas en la bolsa.", "Incorrecta, pues hay un color (blanco) que tiene más bolas que los otros, dándole más probabilidad.", "Verdadera, pues las bolas están repartidas dentro del mismo espacio."],
+                ans: 2
+            },
+            {
+                q: "Se lanzan cuatro fichas (cada una con dos caras). Una ficha es azul/azul, otra es blanca/blanca y las otras dos son azul/blanca. ¿Cuál de los siguientes eventos es IMPOSIBLE que ocurra al lanzarlas?",
+                options: ["Obtener dos caras azules y dos caras blancas.", "Obtener una cara azul y tres caras blancas.", "Obtener tres caras azules y una cara blanca.", "Obtener cuatro caras azules y cero caras blancas."],
+                ans: 3
+            },
+            {
+                q: "Para transportarse, Juan, Pedro, Luis, Carmen y Orlando viajan en un auto de $5$ puestos (incluido el conductor). Solo Juan sabe conducir, así que siempre maneja. Si todos los días los demás pasajeros se sientan en un orden diferente, ¿cuántos días pasarán para que se repita el orden del primer día?",
+                options: ["$24$ días.", "$120$ días.", "$10$ días.", "$15$ días."],
+                ans: 0
+            },
+            {
+                q: "Una persona adquirió un plan de celular con $210$ minutos para su mismo operador. En caso de llamar a otro operador, se descontarán dos minutos del plan por cada minuto hablado. ¿Cuál de las siguientes combinaciones de llamadas NO excede el plan?",
+                options: ["$110$ min al mismo operador y $45$ min a diferente operador.", "$200$ min al mismo operador y $10$ min a diferente operador.", "$60$ min al mismo operador y $80$ min a diferente operador.", "$105$ min al mismo operador y $105$ min a diferente operador."],
+                ans: 0
+            },
+            {
+                q: "Se quiere llenar una piscina rectangular de $4\\text{ m}$ de ancho, $6\\text{ m}$ de profundidad y $2\\text{ m}$ de altura. Se cuenta con un camión que trae una reserva de $24\\text{ m}^3$ de agua. ¿Por qué las medidas propuestas resultan insuficientes para llenar la piscina con esa sola reserva?",
+                options: ["Porque para llenarla se requiere usar el volumen total de la reserva sin sobrar.", "Porque el volumen de la piscina ($48\\text{ m}^3$) requiere el doble del volumen de la reserva actual.", "Porque la piscina necesitaría la mitad de la reserva para quedar al tope.", "Porque se requiere apenas la tercera parte de la reserva para la altura pedida."],
+                ans: 1
+            },
+            {
+                q: "En un experimento, $10$ mariposas tuvieron estas horas de vida: $408, 384, 336, 312, 360, 360, 384, 312, 336$ y $360$. El promedio fue $355,2$ horas y la mediana $360$ horas. Según esto, es correcto afirmar que:",
+                options: ["Más de la mitad de las mariposas viven menos que el promedio.", "Más de la mitad de las mariposas viven más que el promedio ($355,2$).", "Menos de la mitad de las mariposas viven más del promedio.", "Exactamente la mitad de las mariposas viven más del promedio."],
+                ans: 1
+            },
+            {
+                q: "Los promedios de matemáticas de cuatro cursos fueron: Año actual ($C1:65, C2:45, C3:53, C4:54$). Año anterior ($C1:63, C2:61, C3:50, C4:53$). Alguien afirma que hubo un aumento global en el puntaje de todos los estudiantes respecto al año anterior. La afirmación es:",
+                options: ["Correcta, ya que el promedio de la mayoría de los cursos aumentó.", "Incorrecta, ya que la suma de los promedios totales en el año anterior es superior al año actual.", "Correcta, ya que al observar todos, el mayor puntaje ($65$) ocurrió en el año actual.", "Incorrecta, ya que es estrictamente obligatorio tener la nota de cada estudiante para comparar."],
+                ans: 1
+            },
+            {
+                q: "Una empresa tiene una utilidad de $100$ unidades el primer mes. Para el mes $n$, la utilidad $U_n$ está dada por la expresión: $U_n = 100(1 + 0,2)^{n-1}$. De acuerdo con esto, es verdadero afirmar que la utilidad de la empresa:",
+                options: ["Se multiplica por $1,02$ cada mes consecutivo.", "Aumenta mensualmente de manera fija en $20$ unidades.", "Se multiplica por $0,02$ respecto al mes inmediatamente anterior.", "Aumenta un $20\\%$ respecto al valor obtenido en el mes anterior."],
+                ans: 3
+            },
+            {
+                q: "Para calcular su presupuesto semanal universitario (Lunes a Viernes), un estudiante sumó sus gastos diarios: Transporte $\\$3.000$, Almuerzo $\\$6.000$ y Fotocopias $\\$2.000$. Luego dividió el total entre $5$ días: $\\frac{3000+6000+2000}{5}$. Este cálculo es un error. El procedimiento correcto es:",
+                options: ["No debe sumar, sino dividir individualmente.", "No debe dividir entre $5$, sino multiplicar por $5$.", "No debe hacer nada, el procedimiento inicial es el indicado para promedios.", "Debe sumar los gastos diarios y aumentarle $5$ unidades al final."],
+                ans: 1
+            },
+            {
+                q: "Una escalera de $10\\text{ m}$ de longitud está apoyada contra una pared vertical formando un ángulo de $30^{\\circ}$ con el suelo horizontal. ¿Cuál de las siguientes expresiones matemáticas permite calcular correctamente la altura a la que la escalera toca la pared?",
+                options: [
+                    "$10 \\times \\sin(30^{\\circ})$",
+                    "$10 \\times \\cos(30^{\\circ})$",
+                    "$\\frac{10}{\\sin(30^{\\circ})}$",
+                    "$\\frac{10}{\\cos(30^{\\circ})}$"
+                ],
+                ans: 0
+            },
+            {
+                q: "Desde lo alto de un faro de $40\\text{ m}$ de altura se observa un barco en el mar con un ángulo de depresión de $45^{\\circ}$. Teniendo en cuenta que $\\tan(45^{\\circ}) = 1$, ¿a qué distancia exacta de la base del faro se encuentra el barco?",
+                options: [
+                    "$20\\text{ m}$",
+                    "$40\\text{ m}$",
+                    "$80\\text{ m}$",
+                    "$40\\sqrt{2}\\text{ m}$"
+                ],
+                ans: 1
+            },
+            {
+                q: "En un triángulo rectángulo, el seno de uno de sus ángulos agudos $\\alpha$ es $\\frac{3}{5}$. Teniendo en cuenta la identidad trigonométrica fundamental $\\sin^2(\\alpha) + \\cos^2(\\alpha) = 1$, ¿cuál es el valor del coseno de ese mismo ángulo $\\alpha$?",
+                options: [
+                    "$\\frac{4}{5}$",
+                    "$\\frac{5}{3}$",
+                    "$\\frac{2}{5}$",
+                    "$\\frac{5}{4}$"
+                ],
+                ans: 0
+            }
+        ];
+
+        // Estado de la aplicación
+        let currentQuestion = 0;
+        const totalQuestions = questionsData.length;
+        let userAnswers = new Array(totalQuestions).fill(null);
+        let timeRemaining = 3600; // 60 minutos en segundos
+        let timerInterval;
+
+        // Referencias al DOM
+        const elTimer = document.getElementById('timer');
+        const elQuestionText = document.getElementById('question-text');
+        const elOptionsContainer = document.getElementById('options-container');
+        const elProgressText = document.getElementById('progress-text');
+        const elProgressBar = document.getElementById('progress-bar');
+        const elBtnPrev = document.getElementById('btn-prev');
+        const elBtnNext = document.getElementById('btn-next');
+        const elBtnFinish = document.getElementById('btn-finish');
+        const gridContainer = document.getElementById('question-grid');
+        const gridMobileContainer = document.getElementById('question-grid-mobile');
+
+        // Formatear Tiempo
+        function formatTime(seconds) {
+            const h = Math.floor(seconds / 3600);
+            const m = Math.floor((seconds % 3600) / 60);
+            const s = seconds % 60;
+            return `${h.toString().padStart(2, '0')}:${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+        }
+
+        // Iniciar Simulacro
+        function startExam() {
+            document.getElementById('screen-start').classList.add('hidden');
+            document.getElementById('screen-exam').classList.remove('hidden');
+            document.getElementById('timer-container').classList.remove('hidden');
+            document.getElementById('timer-container').classList.add('flex');
+            
+            buildGrids();
+            renderQuestion();
+            
+            timerInterval = setInterval(() => {
+                timeRemaining--;
+                elTimer.textContent = formatTime(timeRemaining);
+                
+                if(timeRemaining <= 300) { // Menos de 5 minutos, poner rojo
+                    elTimer.parentElement.classList.remove('bg-indigo-50', 'text-indigo-700');
+                    elTimer.parentElement.classList.add('bg-red-50', 'text-red-600', 'animate-pulse');
+                }
+
+                if(timeRemaining <= 0) {
+                    clearInterval(timerInterval);
+                    finishExam();
+                }
+            }, 1000);
+        }
+
+        // Generar grilla de números de pregunta
+        function buildGrids() {
+            gridContainer.innerHTML = '';
+            gridMobileContainer.innerHTML = '';
+            
+            for(let i = 0; i < totalQuestions; i++) {
+                // Desktop
+                const btn = document.createElement('button');
+                btn.className = `w-10 h-10 rounded-lg font-bold text-sm transition-colors border ${getGridBtnClass(i)}`;
+                btn.textContent = i + 1;
+                btn.onclick = () => goToQuestion(i);
+                btn.id = `grid-btn-${i}`;
+                gridContainer.appendChild(btn);
+
+                // Mobile
+                const btnMob = document.createElement('button');
+                btnMob.className = `flex-shrink-0 w-10 h-10 rounded-lg font-bold text-sm transition-colors border ${getGridBtnClass(i)}`;
+                btnMob.textContent = i + 1;
+                btnMob.onclick = () => goToQuestion(i);
+                btnMob.id = `grid-mob-btn-${i}`;
+                gridMobileContainer.appendChild(btnMob);
+            }
+        }
+
+        function getGridBtnClass(index) {
+            if (currentQuestion === index) {
+                return 'bg-indigo-600 text-white border-indigo-600 ring-2 ring-indigo-300';
+            } else if (userAnswers[index] !== null) {
+                return 'bg-indigo-100 text-indigo-700 border-indigo-200';
+            } else {
+                return 'bg-white text-gray-500 border-gray-200 hover:bg-gray-100';
+            }
+        }
+
+        function updateGridsUI() {
+            for(let i = 0; i < totalQuestions; i++) {
+                const btn = document.getElementById(`grid-btn-${i}`);
+                const btnMob = document.getElementById(`grid-mob-btn-${i}`);
+                if(btn) btn.className = `w-10 h-10 rounded-lg font-bold text-sm transition-colors border ${getGridBtnClass(i)}`;
+                if(btnMob) btnMob.className = `flex-shrink-0 w-10 h-10 rounded-lg font-bold text-sm transition-colors border ${getGridBtnClass(i)}`;
+            }
+            // Centrar botón móvil en el scroll
+            const btnMobActive = document.getElementById(`grid-mob-btn-${currentQuestion}`);
+            if(btnMobActive) {
+                btnMobActive.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+            }
+        }
+
+        // Mostrar Pregunta Actual
+        function renderQuestion() {
+            const data = questionsData[currentQuestion];
+            elQuestionText.innerHTML = `<span class="text-indigo-600 mr-2">${currentQuestion + 1}.</span> ${data.q}`;
+            
+            elOptionsContainer.innerHTML = '';
+            const letters = ['A', 'B', 'C', 'D'];
+            
+            data.options.forEach((opt, index) => {
+                const isSelected = userAnswers[currentQuestion] === index;
+                const btn = document.createElement('button');
+                btn.className = `option-btn w-full text-left p-4 rounded-xl border-2 transition-all flex items-center group ${isSelected ? 'border-indigo-500 bg-indigo-50' : 'border-gray-200 hover:border-indigo-300 hover:bg-gray-50 bg-white'}`;
+                
+                btn.onclick = () => selectOption(index);
+                
+                btn.innerHTML = `
+                    <div class="${isSelected ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-gray-100 text-gray-600 border-gray-200 group-hover:bg-indigo-100 group-hover:text-indigo-600'} w-8 h-8 rounded-full border flex items-center justify-center font-bold mr-4 flex-shrink-0 transition-colors text-lg">
+                        ${letters[index]}
+                    </div>
+                    <span class="${isSelected ? 'text-indigo-900 font-semibold' : 'text-gray-700'} text-lg leading-relaxed">${opt}</span>
+                `;
+                elOptionsContainer.appendChild(btn);
+            });
+
+            // Actualizar progreso
+            elProgressText.textContent = `${currentQuestion + 1} / ${totalQuestions}`;
+            elProgressBar.style.width = `${((currentQuestion + 1) / totalQuestions) * 100}%`;
+
+            // Botones inferior
+            elBtnPrev.disabled = currentQuestion === 0;
+            
+            if (currentQuestion === totalQuestions - 1) {
+                elBtnNext.classList.add('hidden');
+                elBtnFinish.classList.remove('hidden');
+            } else {
+                elBtnNext.classList.remove('hidden');
+                elBtnFinish.classList.add('hidden');
+            }
+
+            updateGridsUI();
+
+            // Renderizar Ecuaciones (MathJax)
+            if (window.MathJax) {
+                MathJax.typesetPromise([elQuestionText, elOptionsContainer]).catch((err) => console.log(err.message));
+            }
+        }
+
+        function selectOption(index) {
+            userAnswers[currentQuestion] = index;
+            renderQuestion(); // Re-render to show selection
+            
+            // Avanzar automáticamente si no es la última pregunta y hay un ligero delay
+            if (currentQuestion < totalQuestions - 1) {
+                setTimeout(() => {
+                    nextQuestion();
+                }, 400);
+            }
+        }
+
+        function nextQuestion() {
+            if (currentQuestion < totalQuestions - 1) {
+                currentQuestion++;
+                renderQuestion();
+            }
+        }
+
+        function prevQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                renderQuestion();
+            }
+        }
+
+        function goToQuestion(index) {
+            currentQuestion = index;
+            renderQuestion();
+        }
+
+        // Modal de finalización
+        function finishExamPrompt() {
+            const unanswered = userAnswers.filter(a => a === null).length;
+            const warningText = document.getElementById('unanswered-warning');
+            if (unanswered > 0) {
+                warningText.innerHTML = `Te faltan <strong>${unanswered}</strong> preguntas por responder. ¿Estás segura de finalizar ahora?`;
+            } else {
+                warningText.textContent = "Has respondido todas las preguntas. ¿Deseas finalizar el simulacro y ver tus resultados?";
+            }
+            document.getElementById('modal-finish').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('modal-finish').classList.add('hidden');
+        }
+
+        // Calcular Score y Finalizar
+        function finishExam() {
+            clearInterval(timerInterval);
+            document.getElementById('modal-finish').classList.add('hidden');
+            document.getElementById('screen-exam').classList.add('hidden');
+            document.getElementById('timer-container').classList.add('hidden');
+            
+            let score = 0;
+            userAnswers.forEach((ans, index) => {
+                if (ans === questionsData[index].ans) {
+                    score++;
+                }
+            });
+
+            // Pintar Resultados
+            const resultScreen = document.getElementById('screen-results');
+            resultScreen.classList.remove('hidden');
+            
+            document.getElementById('score-text').textContent = `${score}/${totalQuestions}`;
+            
+            const header = document.getElementById('result-header');
+            const msg = document.getElementById('score-message');
+            
+            const percentage = (score / totalQuestions) * 100;
+            
+            if (percentage >= 80) {
+                header.className = "bg-gradient-to-r from-green-400 to-emerald-600 p-8";
+                msg.textContent = "¡Excelente trabajo, Salomé! 🌟";
+            } else if (percentage >= 60) {
+                header.className = "bg-gradient-to-r from-blue-400 to-indigo-600 p-8";
+                msg.textContent = "¡Muy bien, Salomé! Sigue así. 👍";
+            } else {
+                header.className = "bg-gradient-to-r from-yellow-400 to-orange-500 p-8";
+                msg.textContent = "¡Buen esfuerzo! Hay que repasar un poco más las ecuaciones. 💪";
+            }
+            
+            // Animación CSS del anillo (truco simulando completación)
+            setTimeout(() => {
+                document.getElementById('score-circle').style.borderTopColor = 'transparent';
+                document.getElementById('score-circle').classList.remove('animate-spin');
+                document.getElementById('score-circle').style.transform = `rotate(${(percentage/100)*360}deg)`;
+            }, 2000);
+        }
+
+        // Mostrar revisión de preguntas
+        function showReview() {
+            document.getElementById('screen-results').classList.add('hidden');
+            document.getElementById('screen-review').classList.remove('hidden');
+            
+            const container = document.getElementById('review-container');
+            container.innerHTML = '';
+            
+            const letters = ['A', 'B', 'C', 'D'];
+
+            questionsData.forEach((data, index) => {
+                const userAns = userAnswers[index];
+                const isCorrect = userAns === data.ans;
+                const isUnanswered = userAns === null;
+
+                let cardHtml = `
+                <div class="bg-white rounded-xl shadow-sm border ${isUnanswered ? 'border-gray-300' : (isCorrect ? 'border-green-300' : 'border-red-300')} p-6 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 p-2 rounded-bl-lg ${isUnanswered ? 'bg-gray-100 text-gray-500' : (isCorrect ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700')} font-bold text-xs">
+                        ${isUnanswered ? 'SIN RESPONDER' : (isCorrect ? 'CORRECTO' : 'INCORRECTO')}
+                    </div>
+                    <h3 class="font-bold text-gray-800 mb-4 pr-20 text-lg leading-relaxed"><span class="text-gray-400 mr-2">${index + 1}.</span>${data.q}</h3>
+                    <div class="space-y-3">
+                `;
+
+                data.options.forEach((opt, oIndex) => {
+                    let optClass = "bg-gray-50 border border-gray-200 text-gray-600";
+                    let icon = "";
+
+                    if (oIndex === data.ans) {
+                        optClass = "bg-green-50 border-green-500 text-green-800 font-semibold ring-1 ring-green-500";
+                        icon = `<svg class="w-5 h-5 text-green-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>`;
+                    } else if (oIndex === userAns && !isCorrect) {
+                        optClass = "bg-red-50 border-red-400 text-red-800 opacity-80";
+                        icon = `<svg class="w-5 h-5 text-red-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>`;
+                    }
+
+                    cardHtml += `
+                        <div class="p-4 rounded-lg flex items-center justify-between ${optClass}">
+                            <div class="flex items-center">
+                                <span class="w-7 h-7 rounded-md flex items-center justify-center font-bold text-sm bg-white border mr-4 opacity-80 flex-shrink-0">${letters[oIndex]}</span>
+                                <span class="text-base">${opt}</span>
+                            </div>
+                            ${icon}
+                        </div>
+                    `;
+                });
+
+                cardHtml += `</div></div>`;
+                container.innerHTML += cardHtml;
+            });
+
+            // Renderizar Ecuaciones en la revisión
+            if (window.MathJax) {
+                MathJax.typesetPromise([container]).catch((err) => console.log(err.message));
+            }
+        }
+    </script>
+
+  <script defer src="/assets/site-shell.js"></script>
+</body>
+</html>

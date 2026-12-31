@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Álgebra Lineal | Sistemas de Ecuaciones Lineales</title>
+    <style>
+        /* --- VARIABLES ÁLGEBRA LINEAL --- */
+        :root {
+            --color-matematico: #4361ee;
+            --color-matematico-claro: #4895ef;
+            --color-matematico-intenso: #3a0ca3;
+            --color-vector: #f9c74f;
+            --color-vector-intenso: #ffd500;
+            --color-matriz: #7209b7;
+            --color-transformacion: #4cc9f0;
+            --color-sistema: #f72585;
+            --color-determinante: #f8961e;
+            --color-solucion: #4ade80;
+            --color-aplicacion: #06d6a0;
+            --color-fondo: #f8f9fa;
+            --color-texto: #212529;
+            --color-blanco: #ffffff;
+            --color-gris: #6c757d;
+            --color-gris-claro: #e9ecef;
+            
+            /* Gradientes */
+            --gradiente-matematico: linear-gradient(135deg, var(--color-matematico), var(--color-matriz));
+            --gradiente-vector: linear-gradient(135deg, var(--color-vector), var(--color-vector-intenso));
+            --gradiente-matriz: linear-gradient(135deg, var(--color-matriz), var(--color-matematico-claro));
+            --gradiente-sistema: linear-gradient(135deg, var(--color-sistema), var(--color-matriz));
+            --gradiente-solucion: linear-gradient(135deg, var(--color-solucion), var(--color-aplicacion));
+            
+            /* Sombras */
+            --sombra-suave: 0 5px 15px rgba(67, 97, 238, 0.1);
+            --sombra-media: 0 8px 25px rgba(67, 97, 238, 0.15);
+            --sombra-fuerte: 0 12px 30px rgba(67, 97, 238, 0.2);
+            
+            /* Bordes */
+            --borde-redondeado-lg: 18px;
+            --borde-redondeado-md: 12px;
+            --borde-redondeado-sm: 8px;
+            
+            /* Transiciones */
+            --transicion: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .modo-oscuro {
+            --color-matematico: #5a7dff;
+            --color-matematico-claro: #6a8eff;
+            --color-matematico-intenso: #7d9eff;
+            --color-vector: #ffd95a;
+            --color-matriz: #9d4edd;
+            --color-transformacion: #56cfe1;
+            --color-sistema: #ff5d8f;
+            --color-determinante: #ffaa5a;
+            --color-solucion: #6bffb8;
+            --color-aplicacion: #06d6a0;
+            --color-fondo: #121212;
+            --color-texto: #e0e0e0;
+            --color-blanco: #1e1e1e;
+            --color-gris: #a0a0a0;
+            --color-gris-claro: #2d2d2d;
+            
+            --sombra-suave: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        /* --- ESTILOS BASE --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', 'Inter', system-ui, sans-serif;
+            background-color: var(--color-fondo);
+            color: var(--color-texto);
+            line-height: 1.6;
+            transition: background-color 0.5s ease, color 0.5s ease;
+            min-height: 100vh;
+        }
+
+        .contenedor {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px 40px;
+        }
+
+        /* --- NAVBAR --- */
+        .navbar {
+            background-color: var(--color-blanco);
+            padding: 15px 30px;
+            border-radius: 50px;
+            margin: 20px auto;
+            box-shadow: var(--sombra-media);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1100px;
+            position: sticky;
+            top: 20px;
+            z-index: 1000;
+        }
+
+        .logo { 
+            font-size: 1.5rem; 
+            font-weight: 800; 
+            color: var(--color-sistema); 
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo:hover { text-decoration: none; }
+        
+        .boton-modo {
+            background: var(--color-gris-claro);
+            border: none;
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            color: var(--color-texto);
+            font-weight: bold;
+            transition: var(--transicion);
+        }
+        
+        .boton-modo:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--sombra-suave);
+        }
+
+        .boton-volver {
+            background: var(--color-gris-claro);
+            border: none;
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            color: var(--color-texto);
+            font-weight: bold;
+            transition: var(--transicion);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.9rem;
+        }
+        
+        .boton-volver:hover {
+            background: var(--color-sistema);
+            color: white;
+        }
+
+        /* --- HERO --- */
+        .hero {
+            background: var(--gradiente-sistema);
+            color: white;
+            padding: 80px 20px;
+            border-radius: var(--borde-redondeado-lg);
+            text-align: center;
+            margin-bottom: 50px;
+            box-shadow: var(--sombra-fuerte);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url('https://latex.codecogs.com/svg.latex?\Large&space;\begin{cases}&space;ax&plus;by&space;=&space;c&space;\\&space;dx&plus;ey&space;=&space;f&space;\end{cases}');
+            background-size: 300px;
+            background-repeat: repeat;
+            opacity: 0.1;
+        }
+
+        .hero h1 { 
+            font-size: 3rem; 
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* --- ANIMACIÓN PEDAGÓGICA --- */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animacion-pedagogica {
+            animation: fadeInUp 0.6s ease forwards;
+            opacity: 0;
+        }
+
+        .animacion-pedagogica:nth-child(2) { animation-delay: 0.1s; }
+        .animacion-pedagogica:nth-child(3) { animation-delay: 0.2s; }
+        .animacion-pedagogica:nth-child(4) { animation-delay: 0.3s; }
+        .animacion-pedagogica:nth-child(5) { animation-delay: 0.4s; }
+
+        /* --- ECUACIONES MEJORADAS --- */
+        .formula-img {
+            vertical-align: middle;
+            max-width: 100%;
+            height: auto;
+            filter: none;
+            transition: filter 0.3s ease;
+        }
+
+        .modo-oscuro .formula-img {
+            filter: invert(1);
+        }
+
+        .contenedor-formula {
+            background: var(--color-blanco);
+            padding: 25px;
+            border-radius: var(--borde-redondeado-md);
+            margin: 20px 0;
+            box-shadow: var(--sombra-suave);
+            text-align: center;
+            border-left: 5px solid var(--color-matematico);
+            overflow-x: auto;
+            position: relative;
+        }
+
+        .contenedor-formula.sistema { border-left-color: var(--color-sistema); }
+        .contenedor-formula.solucion { border-left-color: var(--color-solucion); }
+        .contenedor-formula.aplicacion { border-left-color: var(--color-aplicacion); }
+
+        /* --- TARJETAS --- */
+        .grid-2 { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); 
+            gap: 30px; 
+            margin-bottom: 50px; 
+        }
+        
+        .grid-3 { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+            gap: 25px; 
+            margin-bottom: 50px; 
+        }
+        
+        .tarjeta {
+            background: var(--color-blanco);
+            padding: 30px;
+            border-radius: var(--borde-redondeado-lg);
+            box-shadow: var(--sombra-suave);
+            transition: var(--transicion);
+            border-top: 5px solid var(--color-matematico);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .tarjeta:hover { 
+            transform: translateY(-5px); 
+            box-shadow: var(--sombra-media); 
+        }
+        
+        .tarjeta.sistema { border-top-color: var(--color-sistema); }
+        .tarjeta.solucion { border-top-color: var(--color-solucion); }
+        .tarjeta.aplicacion { border-top-color: var(--color-aplicacion); }
+
+        .etiqueta {
+            background: var(--color-matematico);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+        .etiqueta.sistema { background: var(--color-sistema); color: white; }
+        .etiqueta.solucion { background: var(--color-solucion); color: #333; }
+        .etiqueta.aplicacion { background: var(--color-aplicacion); color: #333; }
+
+        /* --- VISUALIZACIÓN SISTEMAS --- */
+        .sistema-visual {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 30px 0;
+            padding: 25px;
+            background: var(--color-blanco);
+            border-radius: var(--borde-redondeado-lg);
+            box-shadow: var(--sombra-suave);
+        }
+        
+        .ecuacion-linea {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 10px 0;
+            font-size: 1.2rem;
+        }
+        
+        .variable {
+            color: var(--color-sistema);
+            font-weight: bold;
+        }
+        
+        .coeficiente {
+            background: var(--color-gris-claro);
+            padding: 2px 10px;
+            border-radius: var(--borde-redondeado-sm);
+            font-family: monospace;
+        }
+        
+        /* --- SIMULADOR INTERACTIVO --- */
+        .simulador {
+            background: var(--color-blanco);
+            border-radius: var(--borde-redondeado-lg);
+            padding: 30px;
+            margin: 40px 0;
+            box-shadow: var(--sombra-media);
+            border-left: 5px solid var(--color-sistema);
+        }
+        
+        .controles-simulador {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .control-grupo {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        
+        .control-grupo label {
+            font-weight: bold;
+            color: var(--color-sistema);
+        }
+        
+        .control-input {
+            padding: 10px;
+            border: 2px solid var(--color-gris-claro);
+            border-radius: var(--borde-redondeado-sm);
+            font-size: 1rem;
+            background: var(--color-blanco);
+            color: var(--color-texto);
+            transition: var(--transicion);
+        }
+        
+        .control-input:focus {
+            outline: none;
+            border-color: var(--color-sistema);
+            box-shadow: 0 0 0 3px rgba(247, 37, 133, 0.2);
+        }
+        
+        .boton-simulador {
+            background: var(--color-sistema);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 15px;
+            transition: var(--transicion);
+            width: 100%;
+        }
+        
+        .boton-simulador:hover {
+            background: var(--color-matematico-intenso);
+            transform: translateY(-2px);
+        }
+        
+        .visualizacion-solucion {
+            margin-top: 30px;
+            padding: 20px;
+            background: var(--color-gris-claro);
+            border-radius: var(--borde-redondeado-md);
+            display: none;
+        }
+        
+        /* --- PASO A PASO --- */
+        .paso-a-paso {
+            counter-reset: paso;
+            margin: 30px 0;
+        }
+        
+        .paso {
+            position: relative;
+            margin-bottom: 20px;
+            padding: 20px 20px 20px 60px;
+            background: var(--color-blanco);
+            border-radius: var(--borde-redondeado-md);
+            box-shadow: var(--sombra-suave);
+            border-left: 4px solid var(--color-sistema);
+        }
+        
+        .paso::before {
+            counter-increment: paso;
+            content: "Paso " counter(paso);
+            position: absolute;
+            left: 15px;
+            top: 15px;
+            background: var(--color-sistema);
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+        
+        /* --- APLICACIONES VISUALES --- */
+        .aplicacion-visual {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin: 20px 0;
+            padding: 20px;
+            background: var(--color-blanco);
+            border-radius: var(--borde-redondeado-md);
+            box-shadow: var(--sombra-suave);
+        }
+        
+        .icono-aplicacion {
+            font-size: 2.5rem;
+            flex-shrink: 0;
+        }
+        
+        /* --- PROGRESO PEDAGÓGICO --- */
+        .progreso-pedagogico {
+            display: flex;
+            justify-content: space-between;
+            margin: 30px 0;
+            position: relative;
+        }
+        
+        .progreso-pedagogico::before {
+            content: "";
+            position: absolute;
+            top: 20px;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--color-gris-claro);
+            z-index: 1;
+        }
+        
+        .etapa-progreso {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+            width: 25%;
+        }
+        
+        .punto-progreso {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--color-gris-claro);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 10px;
+            font-weight: bold;
+            transition: var(--transicion);
+        }
+        
+        .etapa-progreso.activa .punto-progreso {
+            background: var(--color-sistema);
+            color: white;
+            transform: scale(1.1);
+        }
+        
+        .etapa-progreso.completada .punto-progreso {
+            background: var(--color-solucion);
+            color: white;
+        }
+        
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .grid-2, .grid-3 { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 2rem; }
+            .navbar { flex-direction: column; gap: 15px; align-items: stretch; }
+            .botones-nav { display: flex; justify-content: space-between; }
+            .aplicacion-visual { flex-direction: column; text-align: center; }
+        }
+    </style>
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/assets/site-shell.css">
+  <meta name="site-route" content="/guias-estudio/matematicas-universitarias/algebra-lineal/sistemas-de-ecuaciones-lineales">
+  <meta name="site-category" content="Matemáticas">
+  <meta name="site-label" content="Sistemas de Ecuaciones Lineales">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">
+            <span>⟵</span>
+            <span>Sistemas de Ecuaciones</span>
+        </div>
+        <div class="botones-nav">
+            <a href="/" class="boton-volver">🏠 Principal</a>
+            <button class="boton-modo" id="botonModo">🌙 Modo Noche</button>
+        </div>
+    </nav>
+
+    <div class="contenedor">
+        
+        <header class="hero">
+            <h1>Sistemas de Ecuaciones Lineales</h1>
+            <p>Descubre cómo resolver problemas del mundo real mediante la intersección de múltiples condiciones lineales</p>
+        </header>
+
+        <div class="progreso-pedagogico">
+            <div class="etapa-progreso activa" id="etapa1">
+                <div class="punto-progreso">1</div>
+                <span>Conceptos</span>
+            </div>
+            <div class="etapa-progreso" id="etapa2">
+                <div class="punto-progreso">2</div>
+                <span>Métodos</span>
+            </div>
+            <div class="etapa-progreso" id="etapa3">
+                <div class="punto-progreso">3</div>
+                <span>Ejemplos</span>
+            </div>
+            <div class="etapa-progreso" id="etapa4">
+                <div class="punto-progreso">4</div>
+                <span>Aplicaciones</span>
+            </div>
+        </div>
+
+        <h2 style="color: var(--color-sistema); margin-bottom: 20px; text-align: center;" class="animacion-pedagogica">1. ¿Qué es un Sistema de Ecuaciones Lineales?</h2>
+        
+        <div class="grid-2 animacion-pedagogica">
+            <div class="tarjeta sistema">
+                <span class="etiqueta sistema">Definición</span>
+                <h3>Conjunto de ecuaciones lineales</h3>
+                <p>Un sistema de ecuaciones lineales es un conjunto de dos o más ecuaciones con las mismas variables que deben satisfacerse simultáneamente.</p>
+                
+                <div class="sistema-visual" style="margin: 20px 0;">
+                    <div class="ecuacion-linea">
+                        <span class="coeficiente">2</span><span class="variable">x</span> 
+                        <span>+</span> 
+                        <span class="coeficiente">3</span><span class="variable">y</span> 
+                        <span>=</span> 
+                        <span class="coeficiente">8</span>
+                    </div>
+                    <div class="ecuacion-linea">
+                        <span class="coeficiente">1</span><span class="variable">x</span> 
+                        <span>-</span> 
+                        <span class="coeficiente">2</span><span class="variable">y</span> 
+                        <span>=</span> 
+                        <span class="coeficiente">-1</span>
+                    </div>
+                </div>
+                
+                <p><strong>Solución:</strong> Los valores de las variables que hacen verdaderas todas las ecuaciones simultáneamente.</p>
+            </div>
+
+            <div class="tarjeta">
+                <span class="etiqueta">Representación</span>
+                <h3>Forma matricial</h3>
+                <p>Todo sistema de ecuaciones lineales puede expresarse en forma matricial compacta:</p>
+                
+                <div class="contenedor-formula sistema">
+                    <img src="https://latex.codecogs.com/svg.latex?\huge&space;A\vec{x}&space;=&space;\vec{b}" 
+                         alt="Ax = b" class="formula-img">
+                </div>
+                
+                <p>Donde:</p>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li><strong>A</strong> es la matriz de coeficientes</li>
+                    <li><strong>x</strong> es el vector de incógnitas</li>
+                    <li><strong>b</strong> es el vector de términos independientes</li>
+                </ul>
+            </div>
+        </div>
+
+        <h2 style="color: var(--color-sistema); margin-bottom: 20px; text-align: center;" class="animacion-pedagogica">2. Clasificación de Sistemas</h2>
+        
+        <div class="grid-3 animacion-pedagogica">
+            <div class="tarjeta solucion">
+                <span class="etiqueta solucion">Compatible</span>
+                <h3>Sistema Compatible Determinado</h3>
+                <p>Tiene una <strong>única solución</strong>. Las ecuaciones representan rectas/planos que se intersecan en un solo punto.</p>
+                
+                <div style="text-align: center; margin-top: 15px;">
+                    <img src="https://latex.codecogs.com/svg.latex?\large&space;\begin{cases}&space;2x&plus;3y&space;=&space;8&space;\\&space;x-2y&space;=&space;-1&space;\end{cases}&space;\Rightarrow&space;(x,y)=(1,2)" 
+                         class="formula-img">
+                </div>
+                
+                <div style="background: var(--color-solucion); color: #333; padding: 10px; border-radius: var(--borde-redondeado-sm); margin-top: 15px; text-align: center;">
+                    <strong>Solución única: (1, 2)</strong>
+                </div>
+            </div>
+
+            <div class="tarjeta">
+                <span class="etiqueta">Compatible</span>
+                <h3>Sistema Compatible Indeterminado</h3>
+                <p>Tiene <strong>infinitas soluciones</strong>. Las ecuaciones representan la misma recta/plano (son linealmente dependientes).</p>
+                
+                <div style="text-align: center; margin-top: 15px;">
+                    <img src="https://latex.codecogs.com/svg.latex?\large&space;\begin{cases}&space;2x&plus;4y&space;=&space;6&space;\\&space;x&plus;2y&space;=&space;3&space;\end{cases}&space;\Rightarrow&space;\text{Infinitas&space;soluciones}" 
+                         class="formula-img">
+                </div>
+                
+                <div style="background: #ffd166; color: #333; padding: 10px; border-radius: var(--borde-redondeado-sm); margin-top: 15px; text-align: center;">
+                    <strong>Solución: Familia de soluciones</strong>
+                </div>
+            </div>
+
+            <div class="tarjeta sistema">
+                <span class="etiqueta sistema">Incompatible</span>
+                <h3>Sistema Incompatible</h3>
+                <p><strong>No tiene solución</strong>. Las ecuaciones representan rectas/planos paralelos que nunca se intersecan.</p>
+                
+                <div style="text-align: center; margin-top: 15px;">
+                    <img src="https://latex.codecogs.com/svg.latex?\large&space;\begin{cases}&space;2x&plus;3y&space;=&space;8&space;\\&space;2x&plus;3y&space;=&space;10&space;\end{cases}&space;\Rightarrow&space;\text{Sin&space;solución}" 
+                         class="formula-img">
+                </div>
+                
+                <div style="background: #ef476f; color: white; padding: 10px; border-radius: var(--borde-redondeado-sm); margin-top: 15px; text-align: center;">
+                    <strong>No existe solución</strong>
+                </div>
+            </div>
+        </div>
+
+        <h2 style="color: var(--color-sistema); margin-bottom: 20px; text-align: center;" class="animacion-pedagogica">3. Métodos de Resolución</h2>
+        
+        <div class="simulador animacion-pedagogica">
+            <h3>🔧 Simulador Interactivo: Resuelve tu propio sistema 2×2</h3>
+            <p>Introduce los coeficientes de un sistema de dos ecuaciones con dos incógnitas y visualiza la solución paso a paso.</p>
+            
+            <div class="controles-simulador">
+                <div class="control-grupo">
+                    <label>Ecuación 1: a₁x + b₁y = c₁</label>
+                    <div style="display: flex; gap: 10px;">
+                        <input type="number" id="a1" class="control-input" value="2" placeholder="a₁">
+                        <input type="number" id="b1" class="control-input" value="3" placeholder="b₁">
+                        <input type="number" id="c1" class="control-input" value="8" placeholder="c₁">
+                    </div>
+                </div>
+                
+                <div class="control-grupo">
+                    <label>Ecuación 2: a₂x + b₂y = c₂</label>
+                    <div style="display: flex; gap: 10px;">
+                        <input type="number" id="a2" class="control-input" value="1" placeholder="a₂">
+                        <input type="number" id="b2" class="control-input" value="-2" placeholder="b₂">
+                        <input type="number" id="c2" class="control-input" value="-1" placeholder="c₂">
+                    </div>
+                </div>
+                
+                <div class="control-grupo">
+                    <label>Método de solución</label>
+                    <select id="metodoSolucion" class="control-input">
+                        <option value="sustitucion">Sustitución</option>
+                        <option value="eliminacion">Eliminación</option>
+                        <option value="igualacion">Igualación</option>
+                        <option value="cramer">Regla de Cramer</option>
+                        <option value="matricial">Matricial (A⁻¹b)</option>
+                    </select>
+                </div>
+            </div>
+            
+            <button class="boton-simulador" id="resolverSistema">Resolver Sistema</button>
+            
+            <div class="visualizacion-solucion" id="visualizacionSolucion">
+                <!-- La solución aparecerá aquí -->
+            </div>
+        </div>
+
+        <div class="paso-a-paso animacion-pedagogica">
+            <div class="paso">
+                <h4>Método de Sustitución</h4>
+                <p>1. Despeja una variable en una ecuación.</p>
+                <p>2. Sustituye esa expresión en la otra ecuación.</p>
+                <p>3. Resuelve la ecuación resultante para la otra variable.</p>
+                <p>4. Sustituye el valor encontrado para hallar la primera variable.</p>
+            </div>
+            
+            <div class="paso">
+                <h4>Método de Eliminación (Reducción)</h4>
+                <p>1. Multiplica las ecuaciones por constantes para igualar coeficientes.</p>
+                <p>2. Suma o resta las ecuaciones para eliminar una variable.</p>
+                <p>3. Resuelve la ecuación resultante.</p>
+                <p>4. Sustituye el valor encontrado en una ecuación original.</p>
+            </div>
+            
+            <div class="paso">
+                <h4>Regla de Cramer (para 2×2)</h4>
+                <p>Para el sistema:</p>
+                <img src="https://latex.codecogs.com/svg.latex?\large&space;\begin{cases}&space;a_1x&plus;b_1y&space;=&space;c_1&space;\\&space;a_2x&plus;b_2y&space;=&space;c_2&space;\end{cases}" class="formula-img">
+                <p style="margin-top: 10px;">La solución es:</p>
+                <img src="https://latex.codecogs.com/svg.latex?\large&space;x&space;=&space;\frac{\begin{vmatrix}&space;c_1&space;&&space;b_1&space;\\&space;c_2&space;&&space;b_2&space;\end{vmatrix}}{\begin{vmatrix}&space;a_1&space;&&space;b_1&space;\\&space;a_2&space;&&space;b_2&space;\end{vmatrix}},\quad&space;y&space;=&space;\frac{\begin{vmatrix}&space;a_1&space;&&space;c_1&space;\\&space;a_2&space;&&space;c_2&space;\end{vmatrix}}{\begin{vmatrix}&space;a_1&space;&&space;b_1&space;\\&space;a_2&space;&&space;b_2&space;\end{vmatrix}}" class="formula-img">
+            </div>
+        </div>
+
+        <h2 style="color: var(--color-aplicacion); margin-bottom: 20px; text-align: center;" class="animacion-pedagogica">4. Aplicaciones del Mundo Real</h2>
+        
+        <div class="grid-2 animacion-pedagogica">
+            <div class="tarjeta aplicacion">
+                <span class="etiqueta aplicacion">Ingeniería</span>
+                <h3>⚙️ Análisis de Circuitos Eléctricos</h3>
+                
+                <div class="aplicacion-visual">
+                    <div class="icono-aplicacion">🔋</div>
+                    <div>
+                        <p>En análisis de circuitos, las leyes de Kirchhoff generan sistemas de ecuaciones lineales:</p>
+                        <ul style="margin-left: 20px; margin-top: 10px;">
+                            <li>Ley de corrientes: Suma de corrientes en un nodo = 0</li>
+                            <li>Ley de voltajes: Suma de voltajes en una malla = 0</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 15px; text-align: center;">
+                    <img src="https://latex.codecogs.com/svg.latex?\large&space;\begin{cases}&space;I_1&space;-&space;I_2&space;-&space;I_3&space;=&space;0&space;\\&space;R_1I_1&space;&plus;&space;R_2I_2&space;=&space;V&space;\\&space;R_2I_2&space;-&space;R_3I_3&space;=&space;0&space;\end{cases}" 
+                         class="formula-img">
+                </div>
+            </div>
+
+            <div class="tarjeta aplicacion">
+                <span class="etiqueta aplicacion">Economía</span>
+                <h3>📈 Modelos de Oferta y Demanda</h3>
+                
+                <div class="aplicacion-visual">
+                    <div class="icono-aplicacion">💰</div>
+                    <div>
+                        <p>El equilibrio de mercado ocurre cuando la oferta iguala a la demanda:</p>
+                        <ul style="margin-left: 20px; margin-top: 10px;">
+                            <li>Función de demanda: P = a - bQ</li>
+                            <li>Función de oferta: P = c + dQ</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 15px; text-align: center;">
+                    <img src="https://latex.codecogs.com/svg.latex?\large&space;\begin{cases}&space;P&space;=&space;a&space;-&space;bQ&space;\\&space;P&space;=&space;c&space;&plus;&space;dQ&space;\end{cases}&space;\Rightarrow&space;(P^*,&space;Q^*)" 
+                         class="formula-img">
+                </div>
+                
+                <p style="margin-top: 10px; font-size: 0.9rem; color: var(--color-gris);">
+                    Donde P* es el precio de equilibrio y Q* la cantidad de equilibrio.
+                </p>
+            </div>
+        </div>
+        
+        <div class="grid-2 animacion-pedagogica">
+            <div class="tarjeta aplicacion">
+                <span class="etiqueta aplicacion">Química</span>
+                <h3>🧪 Balanceo de Ecuaciones Químicas</h3>
+                
+                <div class="aplicacion-visual">
+                    <div class="icono-aplicacion">⚗️</div>
+                    <div>
+                        <p>Para balancear una ecuación química, se igualan átomos de cada elemento en reactivos y productos:</p>
+                        <p><strong>Ejemplo:</strong> Combustión del metano</p>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 15px; text-align: center;">
+                    <img src="https://latex.codecogs.com/svg.latex?\large&space;a\,CH_4&space;&plus;&space;b\,O_2&space;\rightarrow&space;c\,CO_2&space;&plus;&space;d\,H_2O" 
+                         class="formula-img">
+                </div>
+                
+                <div style="margin-top: 10px; text-align: center;">
+                    <img src="https://latex.codecogs.com/svg.latex?\large&space;\begin{cases}&space;C:&space;a&space;=&space;c&space;\\&space;H:&space;4a&space;=&space;2d&space;\\&space;O:&space;2b&space;=&space;2c&space;&plus;&space;d&space;\end{cases}&space;\Rightarrow&space;(a,b,c,d)=(1,2,1,2)" 
+                         class="formula-img">
+                </div>
+            </div>
+
+            <div class="tarjeta aplicacion">
+                <span class="etiqueta aplicacion">Informática</span>
+                <h3>🤖 Sistemas de Recomendación</h3>
+                
+                <div class="aplicacion-visual">
+                    <div class="icono-aplicacion">📱</div>
+                    <div>
+                        <p>Plataformas como Netflix y Amazon usan sistemas de ecuaciones para recomendaciones:</p>
+                        <ul style="margin-left: 20px; margin-top: 10px;">
+                            <li>Filtrado colaborativo</li>
+                            <li>Descomposición de matrices</li>
+                            <li>Mínimos cuadrados</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 15px; text-align: center;">
+                    <img src="https://latex.codecogs.com/svg.latex?\large&space;R&space;\approx&space;P&space;\times&space;Q^T" 
+                         class="formula-img">
+                </div>
+                
+                <p style="margin-top: 10px; font-size: 0.9rem; color: var(--color-gris);">
+                    Donde R es la matriz de calificaciones, P representa usuarios y Q representa ítems.
+                </p>
+            </div>
+        </div>
+
+        <h2 style="color: var(--color-sistema); margin-bottom: 20px; text-align: center;" class="animacion-pedagogica">5. Ejemplo Completo: Problema de Mezclas</h2>
+        
+        <div class="ejercicio-completo animacion-pedagogica" style="background: var(--color-blanco); border-radius: var(--borde-redondeado-lg); padding: 30px; margin: 30px 0; box-shadow: var(--sombra-media);">
+            <h3>🧪 Problema: Mezclas en una fábrica de productos químicos</h3>
+            <p><strong>Enunciado:</strong> Una fábrica produce dos tipos de solución química. La solución A contiene 40% de ácido nítrico y 60% de agua. La solución B contiene 20% de ácido nítrico y 80% de agua. Se necesitan 100 litros de una solución que contenga exactamente 30% de ácido nítrico. ¿Cuántos litros de cada solución se deben mezclar?</p>
+            
+            <div class="paso-a-paso" style="margin-top: 20px;">
+                <div class="paso">
+                    <h4>Paso 1: Definir variables</h4>
+                    <p>Sea <strong>x</strong> = litros de solución A</p>
+                    <p>Sea <strong>y</strong> = litros de solución B</p>
+                </div>
+                
+                <div class="paso">
+                    <h4>Paso 2: Plantear ecuaciones</h4>
+                    <p><strong>Ecuación 1 (volumen total):</strong> x + y = 100</p>
+                    <p><strong>Ecuación 2 (ácido nítrico):</strong> 0.40x + 0.20y = 0.30 × 100 = 30</p>
+                </div>
+                
+                <div class="paso">
+                    <h4>Paso 3: Resolver el sistema</h4>
+                    <p>De la primera ecuación: y = 100 - x</p>
+                    <p>Sustituyendo en la segunda: 0.40x + 0.20(100 - x) = 30</p>
+                    <p>0.40x + 20 - 0.20x = 30</p>
+                    <p>0.20x = 10</p>
+                    <p>x = 50</p>
+                    <p>Entonces: y = 100 - 50 = 50</p>
+                </div>
+                
+                <div class="paso">
+                    <h4>Paso 4: Verificar solución</h4>
+                    <p>Volumen total: 50 + 50 = 100 ✓</p>
+                    <p>Ácido nítrico: 0.40×50 + 0.20×50 = 20 + 10 = 30 ✓</p>
+                </div>
+            </div>
+            
+            <div style="background: var(--gradiente-solucion); color: white; padding: 20px; border-radius: var(--borde-redondeado-md); margin-top: 20px; text-align: center;">
+                <h4>✅ Solución:</h4>
+                <p>Se deben mezclar <strong>50 litros de solución A</strong> y <strong>50 litros de solución B</strong>.</p>
+            </div>
+        </div>
+
+        <div class="recursos-adicionales animacion-pedagogica" style="background: var(--color-blanco); border-radius: var(--borde-redondeado-lg); padding: 30px; margin: 30px 0; box-shadow: var(--sombra-media);">
+            <h3 style="color: var(--color-sistema); margin-bottom: 20px;">📚 Resumen Pedagógico</h3>
+            
+            <div class="grid-3">
+                <div style="text-align: center;">
+                    <div style="font-size: 2.5rem; margin-bottom: 10px;">📐</div>
+                    <h4>Interpretación Geométrica</h4>
+                    <p>En 2D: Cada ecuación representa una recta. La solución es el punto de intersección.</p>
+                </div>
+                
+                <div style="text-align: center;">
+                    <div style="font-size: 2.5rem; margin-bottom: 10px;">🔍</div>
+                    <h4>Determinante Clave</h4>
+                    <p>Para sistema 2×2: Si det(A) ≠ 0 → Solución única. Si det(A) = 0 → Infinitas o ninguna.</p>
+                </div>
+                
+                <div style="text-align: center;">
+                    <div style="font-size: 2.5rem; margin-bottom: 10px;">⚡</div>
+                    <h4>Método Recomendado</h4>
+                    <p>Para sistemas pequeños: Sustitución o eliminación. Para sistemas grandes: Métodos matriciales.</p>
+                </div>
+            </div>
+            
+            <div style="margin-top: 30px; text-align: center;">
+                <button class="boton-simulador" id="practicarMas" style="width: auto; padding: 12px 30px;">🧠 Practicar con más ejercicios</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Modo oscuro/claro
+        const botonModo = document.getElementById('botonModo');
+        const body = document.body;
+
+        if(localStorage.getItem('tema') === 'oscuro') {
+            body.classList.add('modo-oscuro');
+            botonModo.textContent = '☀️ Modo Día';
+        }
+
+        botonModo.addEventListener('click', () => {
+            body.classList.toggle('modo-oscuro');
+            
+            if(body.classList.contains('modo-oscuro')){
+                botonModo.textContent = '☀️ Modo Día';
+                localStorage.setItem('tema', 'oscuro');
+            } else {
+                botonModo.textContent = '🌙 Modo Noche';
+                localStorage.setItem('tema', 'claro');
+            }
+        });
+
+        // Simulador de sistemas de ecuaciones
+        const resolverBtn = document.getElementById('resolverSistema');
+        const visualizacionSolucion = document.getElementById('visualizacionSolucion');
+        
+        resolverBtn.addEventListener('click', function() {
+            // Obtener valores de los inputs
+            const a1 = parseFloat(document.getElementById('a1').value) || 0;
+            const b1 = parseFloat(document.getElementById('b1').value) || 0;
+            const c1 = parseFloat(document.getElementById('c1').value) || 0;
+            const a2 = parseFloat(document.getElementById('a2').value) || 0;
+            const b2 = parseFloat(document.getElementById('b2').value) || 0;
+            const c2 = parseFloat(document.getElementById('c2').value) || 0;
+            const metodo = document.getElementById('metodoSolucion').value;
+            
+            // Calcular solución usando determinante (regla de Cramer)
+            const determinante = (a1 * b2) - (b1 * a2);
+            let solucionHTML = '';
+            
+            if (determinante !== 0) {
+                const x = ((c1 * b2) - (b1 * c2)) / determinante;
+                const y = ((a1 * c2) - (c1 * a2)) / determinante;
+                
+                // Actualizar etapas de progreso
+                actualizarProgreso(2);
+                
+                // Generar solución según método seleccionado
+                solucionHTML = `
+                    <h4>✅ Sistema Compatible Determinado</h4>
+                    <div style="display: flex; align-items: center; justify-content: center; gap: 20px; margin: 20px 0;">
+                        <div style="font-size: 1.2rem;">
+                            <strong>Solución única:</strong>
+                        </div>
+                        <div style="font-size: 2rem; font-weight: bold; color: var(--color-sistema);">
+                            x = ${x.toFixed(2)}, y = ${y.toFixed(2)}
+                        </div>
+                    </div>
+                    
+                    <div style="background: var(--color-blanco); padding: 15px; border-radius: var(--borde-redondeado-sm); margin-top: 15px;">
+                        <p><strong>Comprobación:</strong></p>
+                        <p>Ecuación 1: ${a1}(${x.toFixed(2)}) + ${b1}(${y.toFixed(2)}) = ${(a1*x + b1*y).toFixed(2)} ≈ ${c1}</p>
+                        <p>Ecuación 2: ${a2}(${x.toFixed(2)}) + ${b2}(${y.toFixed(2)}) = ${(a2*x + b2*y).toFixed(2)} ≈ ${c2}</p>
+                    </div>
+                `;
+                
+                // Añadir explicación del método seleccionado
+                solucionHTML += `<div style="margin-top: 20px;"><strong>Resuelto por ${getNombreMetodo(metodo)}:</strong> ${getExplicacionMetodo(metodo, a1, b1, c1, a2, b2, c2, x, y)}</div>`;
+                
+            } else {
+                // Verificar si es incompatible o indeterminado
+                const proporcionalidad1 = (a1 !== 0 && a2 !== 0) ? a1 / a2 : 0;
+                const proporcionalidad2 = (b1 !== 0 && b2 !== 0) ? b1 / b2 : 0;
+                const proporcionalidad3 = (c1 !== 0 && c2 !== 0) ? c1 / c2 : 0;
+                
+                if (proporcionalidad1 === proporcionalidad2 && proporcionalidad1 === proporcionalidad3) {
+                    solucionHTML = `
+                        <h4>🔄 Sistema Compatible Indeterminado</h4>
+                        <p>Las ecuaciones son proporcionales, representan la misma recta.</p>
+                        <p><strong>Infinitas soluciones:</strong> Cualquier punto de la recta ${a1}x + ${b1}y = ${c1} es solución.</p>
+                    `;
+                } else {
+                    solucionHTML = `
+                        <h4>❌ Sistema Incompatible</h4>
+                        <p>Las ecuaciones representan rectas paralelas que no se intersecan.</p>
+                        <p><strong>No existe solución:</strong> El sistema no tiene puntos en común.</p>
+                    `;
+                }
+            }
+            
+            visualizacionSolucion.innerHTML = solucionHTML;
+            visualizacionSolucion.style.display = 'block';
+            
+            // Animar la aparición
+            visualizacionSolucion.style.animation = 'fadeInUp 0.6s ease forwards';
+        });
+
+        // Funciones auxiliares para el simulador
+        function getNombreMetodo(metodo) {
+            const metodos = {
+                sustitucion: 'Sustitución',
+                eliminacion: 'Eliminación',
+                igualacion: 'Igualación',
+                cramer: 'Regla de Cramer',
+                matricial: 'Método Matricial'
+            };
+            return metodos[metodo] || 'Regla de Cramer';
+        }
+        
+        function getExplicacionMetodo(metodo, a1, b1, c1, a2, b2, c2, x, y) {
+            const explicaciones = {
+                sustitucion: `Se despeja una variable en una ecuación y se sustituye en la otra.`,
+                eliminacion: `Se multiplican las ecuaciones para igualar coeficientes y se suman/restan para eliminar una variable.`,
+                igualacion: `Se despeja la misma variable en ambas ecuaciones y se igualan las expresiones.`,
+                cramer: `Se calculan determinantes: x = det([${c1}, ${b1}; ${c2}, ${b2}]) / det([${a1}, ${b1}; ${a2}, ${b2}]) = ${((c1*b2 - b1*c2)/(a1*b2 - b1*a2)).toFixed(2)}`,
+                matricial: `Se expresa como A·[x; y] = [${c1}; ${c2}], entonces [x; y] = A⁻¹·[${c1}; ${c2}]`
+            };
+            return explicaciones[metodo] || 'Se aplicó la regla de Cramer usando determinantes.';
+        }
+
+        // Sistema de progreso pedagógico
+        function actualizarProgreso(etapa) {
+            // Marcar etapas como completadas
+            for (let i = 1; i <= etapa; i++) {
+                const etapaElement = document.getElementById(`etapa${i}`);
+                etapaElement.classList.add('completada');
+                if (i < etapa) etapaElement.classList.remove('activa');
+            }
+            
+            // Marcar etapa actual como activa
+            if (etapa < 4) {
+                const etapaActual = document.getElementById(`etapa${etapa + 1}`);
+                const etapas = document.querySelectorAll('.etapa-progreso');
+                etapas.forEach(e => e.classList.remove('activa'));
+                etapaActual.classList.add('activa');
+            }
+            
+            // Guardar progreso en localStorage
+            localStorage.setItem('progresoSistemas', etapa);
+        }
+        
+        // Inicializar progreso al cargar
+        document.addEventListener('DOMContentLoaded', function() {
+            const progresoActual = parseInt(localStorage.getItem('progresoSistemas')) || 1;
+            actualizarProgreso(progresoActual);
+            
+            // Activar animaciones
+            const elementosAnimados = document.querySelectorAll('.animacion-pedagogica');
+            elementosAnimados.forEach((el, index) => {
+                el.style.animationDelay = `${index * 0.1}s`;
+            });
+            
+            // Configurar botón de practicar más
+            document.getElementById('practicarMas').addEventListener('click', function() {
+                // Generar sistema aleatorio
+                const a1 = Math.floor(Math.random() * 10) - 5;
+                const b1 = Math.floor(Math.random() * 10) - 5;
+                const c1 = a1 * 2 + b1 * 3; // Para asegurar solución
+                const a2 = Math.floor(Math.random() * 10) - 5;
+                const b2 = Math.floor(Math.random() * 10) - 5;
+                const c2 = a2 * 2 + b2 * 3; // Misma solución (2,3)
+                
+                document.getElementById('a1').value = a1;
+                document.getElementById('b1').value = b1;
+                document.getElementById('c1').value = c1;
+                document.getElementById('a2').value = a2;
+                document.getElementById('b2').value = b2;
+                document.getElementById('c2').value = c2;
+                
+                // Resolver automáticamente
+                setTimeout(() => {
+                    document.getElementById('resolverSistema').click();
+                }, 300);
+                
+                // Actualizar progreso
+                actualizarProgreso(3);
+            });
+            
+            // Mejorar visualización de fórmulas
+            const formulas = document.querySelectorAll('.formula-img');
+            formulas.forEach(formula => {
+                const alt = formula.getAttribute('alt') || 'Fórmula matemática';
+                formula.setAttribute('title', alt);
+                formula.style.margin = '5px 0';
+            });
+        });
+
+        // Efecto de scroll para animaciones
+        let animacionesActivadas = false;
+        
+        function activarAnimacionesScroll() {
+            if (animacionesActivadas) return;
+            
+            const elementos = document.querySelectorAll('.animacion-pedagogica');
+            const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            const windowHeight = window.innerHeight;
+            
+            elementos.forEach(elemento => {
+                const elementTop = elemento.getBoundingClientRect().top + scrollTop;
+                
+                if (scrollTop + windowHeight > elementTop + 100) {
+                    elemento.style.animationPlayState = 'running';
+                    elemento.style.opacity = '1';
+                }
+            });
+            
+            // Verificar si todas las animaciones se activaron
+            if (document.querySelectorAll('.animacion-pedagogica[style*="opacity: 1"]').length === elementos.length) {
+                animacionesActivadas = true;
+            }
+        }
+        
+        window.addEventListener('scroll', activarAnimacionesScroll);
+        window.addEventListener('load', activarAnimacionesScroll);
+    </script>
+
+  <script defer src="/assets/site-shell.js"></script>
+</body>
+</html>

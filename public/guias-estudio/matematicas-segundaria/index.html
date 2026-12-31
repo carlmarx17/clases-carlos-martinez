@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matemáticas Secundaria - Guía Completa</title>
+    <style>
+        :root {
+            --color-primario: #004a99;
+            --color-secundario: #007bff;
+            --color-matematicas: #ff6b6b;
+            --color-fondo: #f8f9fa;
+            --color-texto: #333333;
+            --color-blanco: #ffffff;
+            --color-gris-oscuro: #212529;
+            --color-gris-medio: #6c757d;
+            --color-gris-claro: #e9ecef;
+            --sombra-suave: 0 4px 6px rgba(0,0,0,0.1);
+            --sombra-media: 0 8px 16px rgba(0,0,0,0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--color-fondo);
+            color: var(--color-texto);
+            line-height: 1.8;
+        }
+
+        /* Navbar */
+        .navbar {
+            background-color: var(--color-blanco);
+            box-shadow: var(--sombra-suave);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .navbar .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--color-primario);
+            text-decoration: none;
+        }
+
+        .navbar .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background-color: var(--color-secundario);
+            color: var(--color-blanco);
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .navbar .back-btn:hover {
+            background-color: var(--color-primario);
+            transform: translateX(-3px);
+        }
+
+        /* Header de la guía */
+        .guide-header {
+            background: linear-gradient(135deg, var(--color-matematicas) 0%, #ff8787 100%);
+            color: var(--color-blanco);
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .guide-header .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .guide-header h1 {
+            color: var(--color-blanco);
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .guide-header .meta {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+            opacity: 0.95;
+        }
+
+        .guide-header .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Botones de descarga destacados */
+        .download-section {
+            background-color: var(--color-blanco);
+            padding: 40px 20px;
+            box-shadow: var(--sombra-suave);
+        }
+
+        .download-section .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn-download {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 15px 30px;
+            background-color: var(--color-matematicas);
+            color: var(--color-blanco);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+        }
+
+        .btn-download:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 107, 107, 0.4);
+        }
+
+        .btn-download.secondary {
+            background-color: var(--color-secundario);
+            box-shadow: 0 4px 15px rgba(0, 123, 255, 0.3);
+        }
+
+        .btn-download.secondary:hover {
+            box-shadow: 0 6px 20px rgba(0, 123, 255, 0.4);
+        }
+
+        /* Contenido principal */
+        .main-content {
+            max-width: 900px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+
+        .content-section {
+            background-color: var(--color-blanco);
+            padding: 40px;
+            margin-bottom: 30px;
+            border-radius: 15px;
+            box-shadow: var(--sombra-suave);
+        }
+
+        .content-section h2 {
+            color: var(--color-matematicas);
+            font-size: 2rem;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid var(--color-gris-claro);
+        }
+
+        .content-section h3 {
+            color: var(--color-primario);
+            font-size: 1.5rem;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+
+        .content-section h4 {
+            color: var(--color-gris-oscuro);
+            font-size: 1.2rem;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+
+        .content-section p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        .content-section ul, .content-section ol {
+            margin-left: 30px;
+            margin-bottom: 20px;
+        }
+
+        .content-section li {
+            margin-bottom: 10px;
+        }
+
+        /* Cajas de información */
+        .info-box {
+            background-color: #e7f3ff;
+            border-left: 4px solid var(--color-secundario);
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 8px;
+        }
+
+        .info-box.warning {
+            background-color: #fff4e6;
+            border-left-color: #ff8800;
+        }
+
+        .info-box.success {
+            background-color: #e8f5e9;
+            border-left-color: #4caf50;
+        }
+
+        .info-box h4 {
+            margin-top: 0;
+            margin-bottom: 10px;
+        }
+
+        /* Fórmulas */
+        .formula-box {
+            background-color: var(--color-gris-claro);
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            text-align: center;
+            font-family: 'Courier New', monospace;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        /* Ejemplos */
+        .example-box {
+            background-color: #f9f9f9;
+            border: 2px solid var(--color-gris-claro);
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 10px;
+        }
+
+        .example-box h4 {
+            color: var(--color-matematicas);
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+
+        /* Tabla de contenidos */
+        .toc {
+            background-color: var(--color-fondo);
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+
+        .toc h3 {
+            margin-top: 0;
+            margin-bottom: 15px;
+            color: var(--color-primario);
+        }
+
+        .toc ul {
+            list-style: none;
+            margin-left: 0;
+        }
+
+        .toc li {
+            margin-bottom: 8px;
+        }
+
+        .toc a {
+            color: var(--color-texto);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .toc a:hover {
+            color: var(--color-matematicas);
+        }
+
+        /* Recursos adicionales */
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .resource-card {
+            background-color: var(--color-fondo);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .resource-card:hover {
+            border-color: var(--color-matematicas);
+            transform: translateY(-5px);
+        }
+
+        .resource-card .icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .resource-card h4 {
+            margin-bottom: 10px;
+            margin-top: 0;
+        }
+
+        .resource-card a {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 8px 20px;
+            background-color: var(--color-matematicas);
+            color: var(--color-blanco);
+            text-decoration: none;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .resource-card a:hover {
+            transform: scale(1.05);
+        }
+
+        /* Footer */
+        .footer {
+            background-color: var(--color-gris-oscuro);
+            color: var(--color-blanco);
+            padding: 40px 20px;
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        .footer .cta {
+            margin-bottom: 20px;
+        }
+
+        .footer .cta h3 {
+            color: var(--color-blanco);
+            margin-bottom: 15px;
+        }
+
+        .footer .contact-info {
+            margin-top: 20px;
+            opacity: 0.9;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .guide-header h1 {
+                font-size: 2rem;
+            }
+
+            .content-section {
+                padding: 25px 20px;
+            }
+
+            .content-section h2 {
+                font-size: 1.5rem;
+            }
+
+            .download-section .container {
+                flex-direction: column;
+            }
+
+            .btn-download {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/assets/site-shell.css">
+  <meta name="site-route" content="/guias-estudio/matematicas-segundaria">
+  <meta name="site-category" content="Matemáticas">
+  <meta name="site-label" content="Matematicas Segundaria">
+</head>
+<body>
+    <!-- Navbar -->
+    <header class="navbar">
+        <div class="container">
+            <a href="/" class="logo">👨🏽‍🏫 Carlos Martínez</a>
+            <a href="/guias-estudio/" class="back-btn">← Volver a Guías</a>
+        </div>
+    </header>
+
+    <!-- Header de la Guía -->
+    <section class="guide-header">
+        <div class="container">
+            <h1>📐 Matemáticas - Secundaria</h1>
+            <p>Guía completa de estudio con conceptos, fórmulas y ejercicios resueltos</p>
+            <div class="meta">
+                <div class="meta-item">
+                    <span>📚</span>
+                    <span>Nivel: Secundaria</span>
+                </div>
+                <div class="meta-item">
+                    <span>⏱️</span>
+                    <span>Tiempo estimado: 4-6 horas</span>
+                </div>
+                <div class="meta-item">
+                    <span>📄</span>
+                    <span>25 páginas</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Botones de descarga -->
+    <section class="download-section">
+        <div class="container">
+            <a href="https://tu-enlace-drive.com/matematicas-secundaria.pdf" class="btn-download" download>
+                📥 Descargar Guía en PDF
+            </a>
+            <a href="#contenido" class="btn-download secondary">
+                📖 Leer en Línea
+            </a>
+        </div>
+    </section>
+
+    <!-- Contenido Principal -->
+    <main class="main-content">
+        <!-- Tabla de Contenidos -->
+        <div class="content-section">
+            <div class="toc">
+                <h3>📑 Contenido de esta Guía</h3>
+                <ul>
+                    <li><a href="#aritmetica">1. Aritmética</a></li>
+                    <li><a href="#algebra">2. Álgebra Básica</a></li>
+                    <li><a href="#geometria">3. Geometría</a></li>
+                    <li><a href="#trigonometria">4. Trigonometría</a></li>
+                    <li><a href="#ejercicios">5. Ejercicios Prácticos</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Sección 1: Aritmética -->
+        <div class="content-section" id="aritmetica">
+            <h2>1. Aritmética</h2>
+            
+            <h3>1.1 Números Enteros y Racionales</h3>
+            <p>Los números enteros incluyen todos los números positivos, negativos y el cero. Son fundamentales para realizar operaciones básicas en matemáticas.</p>
+            
+            <div class="info-box">
+                <h4>💡 Concepto Clave</h4>
+                <p>Los números racionales son aquellos que pueden expresarse como una fracción a/b, donde a y b son números enteros y b ≠ 0.</p>
+            </div>
+
+            <h4>Propiedades de los números enteros:</h4>
+            <ul>
+                <li><strong>Propiedad conmutativa:</strong> a + b = b + a</li>
+                <li><strong>Propiedad asociativa:</strong> (a + b) + c = a + (b + c)</li>
+                <li><strong>Elemento neutro:</strong> a + 0 = a</li>
+                <li><strong>Elemento opuesto:</strong> a + (-a) = 0</li>
+            </ul>
+
+            <div class="example-box">
+                <h4>📝 Ejemplo 1: Operaciones con enteros</h4>
+                <p><strong>Problema:</strong> Calcular (-5) + 8 - (-3)</p>
+                <p><strong>Solución:</strong></p>
+                <p>Paso 1: (-5) + 8 - (-3)</p>
+                <p>Paso 2: (-5) + 8 + 3</p>
+                <p>Paso 3: 3 + 3</p>
+                <p><strong>Respuesta:</strong> 6</p>
+            </div>
+
+            <h3>1.2 Fracciones y Decimales</h3>
+            <p>Las fracciones representan partes de un todo. Pueden convertirse a decimales mediante división.</p>
+
+            <div class="formula-box">
+                Fracción a decimal: a/b = a ÷ b
+            </div>
+
+            <h4>Operaciones con fracciones:</h4>
+            <ul>
+                <li><strong>Suma:</strong> a/b + c/d = (ad + bc) / bd</li>
+                <li><strong>Resta:</strong> a/b - c/d = (ad - bc) / bd</li>
+                <li><strong>Multiplicación:</strong> a/b × c/d = (ac) / (bd)</li>
+                <li><strong>División:</strong> a/b ÷ c/d = (ad) / (bc)</li>
+            </ul>
+
+            <div class="example-box">
+                <h4>📝 Ejemplo 2: Suma de fracciones</h4>
+                <p><strong>Problema:</strong> Calcular 2/3 + 1/4</p>
+                <p><strong>Solución:</strong></p>
+                <p>Paso 1: Encontrar el MCM de 3 y 4 = 12</p>
+                <p>Paso 2: (2×4)/(3×4) + (1×3)/(4×3)</p>
+                <p>Paso 3: 8/12 + 3/12</p>
+                <p>Paso 4: 11/12</p>
+                <p><strong>Respuesta:</strong> 11/12</p>
+            </div>
+
+            <h3>1.3 Porcentajes</h3>
+            <p>Un porcentaje representa una cantidad como fracción de 100.</p>
+
+            <div class="formula-box">
+                Porcentaje: x% = x/100
+            </div>
+
+            <div class="info-box warning">
+                <h4>⚠️ Importante</h4>
+                <p>Para calcular el porcentaje de una cantidad, multiplica la cantidad por el porcentaje dividido entre 100.</p>
+            </div>
+        </div>
+
+        <!-- Sección 2: Álgebra Básica -->
+        <div class="content-section" id="algebra">
+            <h2>2. Álgebra Básica</h2>
+            
+            <h3>2.1 Expresiones Algebraicas</h3>
+            <p>Una expresión algebraica es una combinación de números, variables y operaciones matemáticas.</p>
+
+            <h4>Términos importantes:</h4>
+            <ul>
+                <li><strong>Variable:</strong> Símbolo que representa un número desconocido (x, y, z)</li>
+                <li><strong>Coeficiente:</strong> Número que multiplica a la variable</li>
+                <li><strong>Término:</strong> Producto de un coeficiente y variables</li>
+                <li><strong>Término semejante:</strong> Términos con las mismas variables y exponentes</li>
+            </ul>
+
+            <div class="example-box">
+                <h4>📝 Ejemplo 3: Simplificación de expresiones</h4>
+                <p><strong>Problema:</strong> Simplificar 3x + 5x - 2x</p>
+                <p><strong>Solución:</strong></p>
+                <p>Paso 1: Identificar términos semejantes (todos tienen x)</p>
+                <p>Paso 2: Sumar/restar coeficientes: (3 + 5 - 2)x</p>
+                <p><strong>Respuesta:</strong> 6x</p>
+            </div>
+
+            <h3>2.2 Ecuaciones de Primer Grado</h3>
+            <p>Una ecuación de primer grado es una igualdad que contiene una variable elevada a la primera potencia.</p>
+
+            <div class="formula-box">
+                Forma general: ax + b = 0
+            </div>
+
+            <h4>Pasos para resolver ecuaciones:</h4>
+            <ol>
+                <li>Simplificar ambos lados de la ecuación</li>
+                <li>Agrupar términos con variables a un lado</li>
+                <li>Agrupar términos constantes al otro lado</li>
+                <li>Despejar la variable</li>
+            </ol>
+
+            <div class="example-box">
+                <h4>📝 Ejemplo 4: Resolver ecuación</h4>
+                <p><strong>Problema:</strong> Resolver 3x + 5 = 14</p>
+                <p><strong>Solución:</strong></p>
+                <p>Paso 1: 3x + 5 = 14</p>
+                <p>Paso 2: 3x = 14 - 5</p>
+                <p>Paso 3: 3x = 9</p>
+                <p>Paso 4: x = 9/3</p>
+                <p><strong>Respuesta:</strong> x = 3</p>
+            </div>
+
+            <h3>2.3 Productos Notables</h3>
+            <p>Son productos de expresiones algebraicas que siguen patrones específicos y pueden resolverse rápidamente.</p>
+
+            <h4>Principales productos notables:</h4>
+            
+            <div class="formula-box">
+                (a + b)² = a² + 2ab + b²
+            </div>
+
+            <div class="formula-box">
+                (a - b)² = a² - 2ab + b²
+            </div>
+
+            <div class="formula-box">
+                (a + b)(a - b) = a² - b²
+            </div>
+
+            <div class="info-box success">
+                <h4>✅ Consejo de Estudio</h4>
+                <p>Memoriza estos productos notables. Te ahorrarán mucho tiempo en exámenes y te ayudarán a factorizar más rápido.</p>
+            </div>
+        </div>
+
+        <!-- Sección 3: Geometría -->
+        <div class="content-section" id="geometria">
+            <h2>3. Geometría</h2>
+            
+            <h3>3.1 Figuras Planas</h3>
+            
+            <h4>Triángulos</h4>
+            <p>Un triángulo es un polígono de tres lados. La suma de sus ángulos internos siempre es 180°.</p>
+
+            <div class="formula-box">
+                Área = (base × altura) / 2
+            </div>
+
+            <h4>Tipos de triángulos:</h4>
+            <ul>
+                <li><strong>Por sus lados:</strong> Equilátero, Isósceles, Escaleno</li>
+                <li><strong>Por sus ángulos:</strong> Rectángulo, Obtusángulo, Acutángulo</li>
+            </ul>
+
+            <h4>Cuadriláteros</h4>
+            <p>Polígonos de cuatro lados. La suma de sus ángulos internos es 360°.</p>
+
+            <div class="formula-box">
+                Área del rectángulo = base × altura
+            </div>
+
+            <div class="formula-box">
+                Área del cuadrado = lado²
+            </div>
+
+            <h3>3.2 Teorema de Pitágoras</h3>
+            <p>En todo triángulo rectángulo, el cuadrado de la hipotenusa es igual a la suma de los cuadrados de los catetos.</p>
+
+            <div class="formula-box">
+                c² = a² + b²
+            </div>
+
+            <div class="example-box">
+                <h4>📝 Ejemplo 5: Aplicación del Teorema de Pitágoras</h4>
+                <p><strong>Problema:</strong> Un triángulo rectángulo tiene catetos de 3 cm y 4 cm. ¿Cuál es la longitud de la hipotenusa?</p>
+                <p><strong>Solución:</strong></p>
+                <p>Paso 1: c² = 3² + 4²</p>
+                <p>Paso 2: c² = 9 + 16</p>
+                <p>Paso 3: c² = 25</p>
+                <p>Paso 4: c = √25</p>
+                <p><strong>Respuesta:</strong> c = 5 cm</p>
+            </div>
+
+            <h3>3.3 Circunferencia y Círculo</h3>
+            <p>La circunferencia es el conjunto de puntos equidistantes de un punto llamado centro.</p>
+
+            <div class="formula-box">
+                Perímetro = 2πr
+            </div>
+
+            <div class="formula-box">
+                Área = πr²
+            </div>
+
+            <div class="info-box">
+                <h4>💡 Dato importante</h4>
+                <p>π (pi) es aproximadamente 3.14159. En la mayoría de problemas puedes usar π ≈ 3.14</p>
+            </div>
+        </div>
+
+        <!-- Recursos Adicionales -->
+        <div class="content-section">
+            <h2>📚 Recursos Adicionales</h2>
+            <p>Complementa tu estudio con estos recursos:</p>
+            
+            <div class="resources-grid">
+                <div class="resource-card">
+                    <div class="icon">📝</div>
+                    <h4>Ejercicios Extra</h4>
+                    <p>Más de 50 ejercicios resueltos paso a paso</p>
+                    <a href="https://tu-enlace.com/ejercicios">Descargar</a>
+                </div>
+                
+                <div class="resource-card">
+                    <div class="icon">🎥</div>
+                    <h4>Video Tutoriales</h4>
+                    <p>Explicaciones en video de cada tema</p>
+                    <a href="https://tu-enlace.com/videos">Ver Videos</a>
+                </div>
+                
+                <div class="resource-card">
+                    <div class="icon">📊</div>
+                    <h4>Formulario</h4>
+                    <p>Todas las fórmulas en un solo lugar</p>
+                    <a href="https://tu-enlace.com/formulas">Descargar</a>
+                </div>
+                
+                <div class="resource-card">
+                    <div class="icon">✅</div>
+                    <h4>Examen de Práctica</h4>
+                    <p>Evalúa tu conocimiento</p>
+                    <a href="https://tu-enlace.com/examen">Descargar</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- CTA de Contacto -->
+        <div class="content-section" style="text-align: center; background: linear-gradient(135deg, #ff6b6b 0%, #ff8787 100%); color: white;">
+            <h2 style="color: white;">¿Necesitas Ayuda Personalizada?</h2>
+            <p style="font-size: 1.1rem; margin-bottom: 25px;">Agenda una tutoría conmigo para resolver tus dudas y profundizar en estos temas</p>
+            <a href="mailto:carlossibaja644@gmail.com" class="btn-download secondary" style="background-color: white; color: #ff6b6b;">
+                ✉️ Contactar al Tutor
+            </a>
+            <p style="margin-top: 20px; opacity: 0.9;">📱 WhatsApp: +57 310 310 6954</p>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="cta">
+            <h3>Carlos Martínez - Físico y Tutor de Ciencias</h3>
+            <p>8 años de experiencia | Estudiante de Maestría en Astronomía</p>
+        </div>
+        <div class="contact-info">
+            <p>Email: carlossibaja644@gmail.com | Tel: +57 310 310 6954</p>
+            <p style="margin-top: 15px;">&copy; 2025 Carlos Martínez. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll para enlaces internos
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+
+  <script defer src="/assets/site-shell.js"></script>
+</body>
+</html>

@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Climatología Mágica | Estudio Avanzado de Macondo</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Lora:wght@400;500;700&display=swap" rel="stylesheet">
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        :root {
+            --oro: #d4af37;
+            --selva: #145a32;
+            --agua: #2e86c1;
+            --nube: #85929e;
+            --pergamino: #fdfaf0;
+            --texto: #1c2833;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Lora', serif; background-color: var(--pergamino); color: var(--texto); line-height: 1.8; }
+
+        header {
+            background: var(--selva);
+            padding: 30px 0;
+            position: fixed; width: 100%; top: 0; z-index: 1000;
+            border-bottom: 5px solid var(--oro);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+        .nav-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 0 20px; }
+        .logo { font-family: 'Playfair Display'; color: var(--oro); font-size: 2rem; text-decoration: none; font-style: italic; }
+        nav a { color: white; text-decoration: none; margin-left: 30px; font-weight: 500; font-size: 0.85rem; letter-spacing: 2px; text-transform: uppercase; transition: 0.3s; }
+        nav a:hover { color: var(--oro); }
+
+        .hero {
+            height: 90vh;
+            background: linear-gradient(rgba(20, 90, 50, 0.7), rgba(28, 40, 51, 0.9)), 
+                        url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover; display: flex; align-items: center; justify-content: center; text-align: center; color: white;
+        }
+        .hero-content h1 { font-family: 'Playfair Display'; font-size: 5rem; margin-bottom: 20px; text-shadow: 2px 2px 10px rgba(0,0,0,0.5); }
+        .hero-content p { font-size: 1.8rem; max-width: 900px; margin: 0 auto; font-style: italic; opacity: 0.9; }
+
+        section { padding: 100px 20px; max-width: 1200px; margin: 0 auto; }
+        .section-title { font-family: 'Playfair Display'; text-align: center; font-size: 3.2rem; margin-bottom: 60px; color: var(--selva); position: relative; }
+        .section-title::after { content: "❦"; display: block; font-size: 2rem; color: var(--oro); margin-top: 10px; }
+
+        /* --- Conceptos de Meteorología --- */
+        .concept-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 40px; }
+        .concept-card { background: white; padding: 40px; border-radius: 2px; border: 1px solid #e5e8e8; box-shadow: 15px 15px 0px var(--oro); transition: 0.3s; }
+        .concept-card h3 { font-family: 'Playfair Display'; color: var(--selva); font-size: 1.8rem; margin-bottom: 20px; border-bottom: 2px solid var(--oro); display: inline-block; }
+        .math-box { background: #f8f9f9; padding: 15px; border-radius: 5px; margin: 15px 0; font-size: 1.1rem; border-left: 4px solid var(--agua); }
+
+        /* --- Estación Meteorológica --- */
+        #simulador { background: var(--texto); color: white; border-radius: 20px; padding: 50px; margin: 60px 0; }
+        .display-meteo { display: grid; grid-template-columns: 1fr 350px; gap: 40px; }
+        .canvas-macondo { 
+            background: #000; height: 500px; border-radius: 10px; position: relative; overflow: hidden;
+            border: 3px solid var(--oro);
+        }
+        .controls-panel { background: rgba(255,255,255,0.05); padding: 30px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.1); }
+        .control-group { margin-bottom: 25px; }
+        label { display: block; margin-bottom: 10px; color: var(--oro); font-family: 'Playfair Display'; font-size: 1.2rem; }
+        input[type="range"] { width: 100%; accent-color: var(--oro); }
+
+        /* --- Recursos --- */
+        .recursos-container { display: grid; grid-template-columns: repeat(2, 1fr); gap: 40px; margin-top: 50px; }
+        .recurso-box { background: white; padding: 35px; border-left: 8px solid var(--selva); }
+        .recurso-box i { font-size: 2.5rem; color: var(--oro); margin-bottom: 20px; }
+
+        footer { background: var(--selva); color: white; text-align: center; padding: 80px 0; border-top: 10px solid var(--oro); }
+
+        @media (max-width: 900px) { .display-meteo, .recursos-container { grid-template-columns: 1fr; } .hero-content h1 { font-size: 3rem; } }
+    </style>
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/assets/site-shell.css">
+  <meta name="site-route" content="/guias-estudio/biologia-segundaria/ecologia/metrologia-macondo">
+  <meta name="site-category" content="Biología">
+  <meta name="site-label" content="Metrologia Macondo">
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">Macondo_Meteo</a>
+            <nav>
+                <a href="#teoria">Física del Diluvio</a>
+                <a href="#patrones">Patrones</a>
+                <a href="#simulador">Estación</a>
+                <a href="#recursos">Recursos</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Climatología del Olvido</h1>
+            <p>"Lo que antes era un paraíso de espejismos se convirtió en un pantano de nostalgias bajo el agua."</p>
+        </div>
+    </section>
+
+    <section id="teoria">
+        <h2 class="section-title">La Física detrás de la Leyenda</h2>
+        <div class="concept-grid">
+            
+            <div class="concept-card">
+                <h3>Saturación y Latencia</h3>
+                <p>El diluvio de Macondo representa un estado de **saturación higroscópica** extrema. La humedad relativa (\(HR\)) se mantuvo en un 100% teórico, eliminando la capacidad de evaporación del sudor y la ropa.</p>
+                <div class="math-box">
+                    $$HR = \frac{e}{e_s} \times 100\%$$
+                </div>
+                <p>Donde \(e\) es la presión de vapor real y \(e_s\) la de saturación. En Macondo, \(e \approx e_s\) durante 4 años.</p>
+            </div>
+
+            <div class="concept-card">
+                <h3>Convección Tropical</h3>
+                <p>Antes de la lluvia, Macondo sufría de "calor de horno". Esto se debe a la **convección adiabática**: el aire caliente asciende, se expande y se enfría, pero al estar atrapado por la Sierra Nevada, crea una burbuja de calor estático.</p>
+                <div class="math-box">
+                    $$\frac{dT}{dz} = -\Gamma$$
+                </div>
+                <p>El gradiente térmico (\(\Gamma\)) define la inestabilidad de las mariposas amarillas al volar.</p>
+            </div>
+
+            <div class="concept-card">
+                <h3>Dinámica de Vórtices</h3>
+                <p>El viento final que destruye la estirpe de los Buendía no es un aire común; es un **vórtice ciclónico de escala mesosférica**. La energía cinética del viento (\(E_k\)) se concentró para cumplir la profecía de Melquíades.</p>
+                <div class="math-box">
+                    $$E_k = \frac{1}{2} \rho v^2$$
+                </div>
+                <p>A mayor densidad del aire saturado (\(\rho\)), mayor poder destructivo del viento.</p>
+            </div>
+
+        </div>
+    </section>
+
+    
+
+    <section id="patrones" style="background: #f9f9f9;">
+        <h2 class="section-title">Patrones Atmosféricos</h2>
+        <div class="concept-grid">
+            <div style="flex: 1;">
+                <h3>Zona de Convergencia Intertropical (ZCIT)</h3>
+                <p>Macondo se encuentra en el cinturón de bajas presiones donde convergen los vientos alisios del NE y SE. Este patrón causa:</p>
+                <ul style="margin: 20px 0; padding-left: 20px;">
+                    <li><strong>Ascenso Masivo de Aire:</strong> Formación de nubes Cumulonimbus gigantes.</li>
+                    <li><strong>Calmas Ecuatoriales:</strong> Periodos de ausencia de viento que preceden a las tragedias.</li>
+                    <li><strong>Precipitación Convectiva:</strong> Lluvias intensas de gota gruesa y cálida.</li>
+                </ul>
+                <p>En la novela, la ZCIT parece haberse "estancado" sobre la casa de Úrsula Iguarán por voluntad de los manuscritos.</p>
+            </div>
+            <div style="flex: 1;">
+                
+                <p style="text-align: center; font-style: italic; font-size: 0.9rem; margin-top: 10px;">Mecanismo de formación de las lluvias torrenciales en el trópico.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="simulador">
+        <h2 class="section-title" style="color: var(--oro);">Estación Meteorológica de Macondo</h2>
+        <div class="display-meteo">
+            <div class="canvas-macondo" id="macondoScreen">
+                <div id="sunEfect" style="position: absolute; width: 120px; height: 120px; background: radial-gradient(#f39c12, transparent); border-radius: 50%; top: 30px; right: 40px; filter: blur(10px); transition: 1s;"></div>
+                
+                <div style="position: absolute; bottom: 0; width: 100%; height: 80px; background: #0b5345; opacity: 0.8;"></div>
+                
+                <div id="mist" style="position: absolute; width: 100%; height: 100%; background: white; opacity: 0; transition: 2s; pointer-events: none;"></div>
+                
+                <div id="rainContainer"></div>
+            </div>
+
+            <div class="controls-panel">
+                <div class="control-group">
+                    <label>Presión Atmosférica (Baja = Lluvia)</label>
+                    <input type="range" id="pressRange" min="950" max="1020" value="1013">
+                    <span id="pressVal">1013 hPa</span>
+                </div>
+                
+                <div class="control-group">
+                    <label>Humedad Relativa (%)</label>
+                    <input type="range" id="humRange" min="40" max="100" value="60">
+                    <span id="humVal">60%</span>
+                </div>
+
+                <div class="control-group">
+                    <label>Velocidad del Viento (Destino)</label>
+                    <input type="range" id="windRange" min="0" max="150" value="10">
+                    <span id="windVal">10 km/h</span>
+                </div>
+
+                <div style="margin-top: 30px; padding: 20px; background: rgba(212, 175, 55, 0.1); border: 1px solid var(--oro); color: var(--oro);">
+                    <strong>Diagnóstico Melquíades:</strong><br>
+                    <span id="diagnosis">Cielo despejado. Se ven gitanos a lo lejos.</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="recursos">
+        <h2 class="section-title">Recursos Pedagógicos</h2>
+        <div class="recursos-container">
+            <div class="recurso-box">
+                <i class="fas fa-microscope"></i>
+                <h3>Guía de Fenómenos</h3>
+                <p>Aprende a diferenciar un frente frío de una lluvia convectiva utilizando pasajes de la novela como casos de estudio.</p>
+                <a href="#" style="color:var(--selva); font-weight:bold; text-decoration:none;">Descargar Guía PDF</a>
+            </div>
+            <div class="recurso-box">
+                <i class="fas fa-chart-line"></i>
+                <h3>Laboratorio de Datos</h3>
+                <p>Gráficos de pluviosidad comparativos entre la costa caribe real y los "cuatro años de lluvia" ficticios.</p>
+                <a href="#" style="color:var(--selva); font-weight:bold; text-decoration:none;">Explorar Datos</a>
+            </div>
+            <div class="recurso-box">
+                <i class="fas fa-question-circle"></i>
+                <h3>Cuestionarios</h3>
+                <p>Evalúa tus conocimientos: ¿Qué ley física explica por qué el hielo parecía quemar a los niños de Macondo?</p>
+                <a href="#" style="color:var(--selva); font-weight:bold; text-decoration:none;">Ir al Quiz</a>
+            </div>
+            <div class="recurso-box">
+                <i class="fas fa-comments"></i>
+                <h3>Foro de Discusión</h3>
+                <p>Debate sobre la "Climatología Psicológica": ¿Influye el clima en la soledad de los personajes?</p>
+                <a href="#" style="color:var(--selva); font-weight:bold; text-decoration:none;">Unirse al Debate</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Tutorías de Ciencias Macondinas - Carlos Martínez</p>
+            <p style="margin-top: 15px; font-style: italic; opacity: 0.8;">"El mundo era tan reciente, que muchas cosas carecían de nombre, y para mencionarlas había que señalarlas con el dedo."</p>
+        </div>
+    </footer>
+
+    <script>
+        const pressIn = document.getElementById('pressRange');
+        const humIn = document.getElementById('humRange');
+        const windIn = document.getElementById('windRange');
+        const rainCont = document.getElementById('rainContainer');
+        const mist = document.getElementById('mist');
+        const sun = document.getElementById('sunEfect');
+        const diag = document.getElementById('diagnosis');
+
+        function updateSimulation() {
+            const P = pressIn.value;
+            const H = humIn.value;
+            const V = windIn.value;
+
+            document.getElementById('pressVal').innerText = P + " hPa";
+            document.getElementById('humVal').innerText = H + "%";
+            document.getElementById('windVal').innerText = V + " km/h";
+
+            // Lógica de Lluvia
+            rainCont.innerHTML = '';
+            if (P < 990 || H > 90) {
+                const drops = (1013 - P) * 2 + (H - 80) * 3;
+                for(let i=0; i < drops; i++) {
+                    const d = document.createElement('div');
+                    d.style.position = 'absolute';
+                    d.style.width = '2px';
+                    d.style.height = '15px';
+                    d.style.background = 'rgba(255,255,255,0.4)';
+                    d.style.left = Math.random() * 100 + "%";
+                    d.style.top = Math.random() * 100 + "%";
+                    d.style.animation = `rainFall ${0.5 + Math.random()}s linear infinite`;
+                    rainCont.appendChild(d);
+                }
+                mist.style.opacity = H / 200;
+                sun.style.opacity = 0.2;
+                diag.innerText = "Diluvio detectado. La ropa se pudre en el cuerpo.";
+            } else {
+                mist.style.opacity = 0;
+                sun.style.opacity = 1;
+                diag.innerText = "Cielo despejado. Se ven gitanos a lo lejos.";
+            }
+
+            // Efecto de Ciclón Final
+            if (V > 120) {
+                document.getElementById('macondoScreen').style.animation = "shake 0.2s infinite";
+                diag.innerText = "¡ADVERTENCIA! El viento está borrando a Macondo de la faz de la tierra.";
+            } else {
+                document.getElementById('macondoScreen').style.animation = "none";
+            }
+        }
+
+        // Animación de lluvia en CSS
+        const s = document.createElement('style');
+        s.innerHTML = `
+            @keyframes rainFall { to { transform: translateY(500px); } }
+            @keyframes shake { 0% { transform: translate(1px, 1px); } 50% { transform: translate(-1px, -1px); } 100% { transform: translate(1px, -1px); } }
+        `;
+        document.head.appendChild(s);
+
+        [pressIn, humIn, windIn].forEach(el => el.addEventListener('input', updateSimulation));
+        updateSimulation();
+    </script>
+
+  <script defer src="/assets/site-shell.js"></script>
+</body>
+</html>

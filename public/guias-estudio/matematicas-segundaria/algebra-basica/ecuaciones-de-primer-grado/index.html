@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ecuaciones de 1er Grado | Aprende Fácil</title>
+    <style>
+        :root {
+            /* Paleta Pedagógica (Azul/Naranja - Calma y Atención) */
+            --color-principal: #4361ee;       /* Azul fiable */
+            --color-secundario: #3f37c9;
+            --color-acento: #f72585;          /* Rosa para resaltar incógnita */
+            --color-balanza: #f8961e;         /* Naranja para la analogía */
+            --color-pasos: #4cc9f0;           /* Cian para pasos */
+            --color-exito: #06d6a0;           /* Verde para soluciones */
+            --color-error: #ef476f;           /* Rojo para errores */
+            --color-fondo: #f8f9fa;
+            --color-texto: #2b2d42;
+            --color-blanco: #ffffff;
+            --color-gris-claro: #e9ecef;
+            
+            --gradiente-principal: linear-gradient(135deg, var(--color-principal), var(--color-secundario));
+            --sombra-suave: 0 5px 15px rgba(67, 97, 238, 0.1);
+            --sombra-media: 0 8px 25px rgba(67, 97, 238, 0.15);
+            --sombra-fuerte: 0 12px 30px rgba(67, 97, 238, 0.2);
+            --radio-borde: 20px;
+            --transicion: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .modo-oscuro {
+            --color-principal: #4cc9f0;
+            --color-secundario: #4895ef;
+            --color-acento: #ff5d8f;
+            --color-fondo: #121212;
+            --color-texto: #e0e0e0;
+            --color-blanco: #1e1e1e;
+            --color-gris-claro: #2d2d2d;
+            --sombra-suave: 0 5px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Nunito', 'Segoe UI', sans-serif;
+            background-color: var(--color-fondo);
+            color: var(--color-texto);
+            line-height: 1.6;
+            overflow-x: hidden;
+            transition: var(--transicion);
+        }
+
+        .contenedor { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+
+        /* --- Animaciones --- */
+        @keyframes flotar { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+        @keyframes aparecer { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes latido { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+
+        .animacion-entrada { animation: aparecer 0.8s ease-out forwards; opacity: 0; }
+        .animacion-entrada.visible { opacity: 1; }
+
+        /* --- Navbar --- */
+        .navbar {
+            background-color: var(--color-blanco);
+            padding: 15px 30px;
+            border-radius: 50px;
+            margin: 20px auto;
+            box-shadow: var(--sombra-suave);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1000px;
+            position: sticky;
+            top: 20px;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.4rem; font-weight: 800; color: var(--color-principal); text-decoration: none;
+            display: flex; align-items: center; gap: 8px;
+        }
+        
+        .btn-whatsapp-nav {
+            background-color: #25d366; color: white; padding: 8px 16px; border-radius: 20px;
+            text-decoration: none; font-weight: bold; font-size: 0.9rem; display: flex; align-items: center; gap: 5px;
+            transition: var(--transicion);
+        }
+        .btn-whatsapp-nav:hover { transform: scale(1.05); box-shadow: 0 5px 15px rgba(37, 211, 102, 0.3); }
+
+        /* --- Hero Section --- */
+        .hero {
+            background: var(--gradiente-principal);
+            color: white;
+            padding: 60px 20px;
+            border-radius: var(--radio-borde);
+            text-align: center;
+            margin-bottom: 50px;
+            box-shadow: var(--sombra-fuerte);
+            position: relative; overflow: hidden;
+        }
+
+        .hero h1 { font-size: 2.5rem; margin-bottom: 10px; }
+        .hero p { font-size: 1.1rem; opacity: 0.9; max-width: 600px; margin: 0 auto 30px; }
+        
+        .caja-incognita {
+            background: rgba(255,255,255,0.2); display: inline-block; padding: 10px 20px;
+            border-radius: 10px; font-size: 1.5rem; font-family: monospace;
+            animation: flotar 3s infinite ease-in-out;
+        }
+        .x-resaltada { color: var(--color-acento); font-weight: bold; }
+
+        /* --- Tarjetas Conceptuales --- */
+        .grid-2 { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+            gap: 25px; 
+            margin-bottom: 40px; 
+        }
+        
+        .tarjeta {
+            background: var(--color-blanco); padding: 30px; border-radius: var(--radio-borde);
+            box-shadow: var(--sombra-suave); border-top: 5px solid var(--color-principal);
+            transition: var(--transicion);
+        }
+        .tarjeta:hover { transform: translateY(-5px); box-shadow: var(--sombra-fuerte); }
+        .tarjeta.balanza { border-top-color: var(--color-balanza); }
+        .tarjeta.pasos { border-top-color: var(--color-pasos); }
+        .tarjeta.ejemplos { border-top-color: var(--color-exito); }
+        .tarjeta.errores { border-top-color: var(--color-error); }
+
+        .icono-grande { font-size: 2.5rem; margin-bottom: 15px; display: block; text-align: center; }
+
+        /* --- VISUALIZADOR DE BALANZA (Pedagógico) --- */
+        .visualizador-container {
+            background: var(--color-blanco); border-radius: var(--radio-borde);
+            padding: 40px 20px; margin: 40px 0; border: 2px solid var(--color-gris-claro);
+            box-shadow: var(--sombra-media);
+        }
+
+        .canvas-balanza {
+            width: 100%; height: 300px; background-color: var(--color-fondo);
+            border-radius: 15px; margin-bottom: 20px; cursor: pointer;
+        }
+
+        .controles-balanza {
+            display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 20px;
+        }
+
+        .btn-operacion {
+            background: var(--color-blanco); border: 2px solid var(--color-principal); color: var(--color-principal);
+            padding: 10px 20px; border-radius: 10px; font-weight: bold; cursor: pointer; transition: var(--transicion);
+        }
+        .btn-operacion:hover { background: var(--color-principal); color: white; }
+
+        .ecuacion-display {
+            font-size: 2rem; text-align: center; margin-bottom: 20px; font-family: monospace; color: var(--color-texto);
+        }
+
+        /* --- Sección de Pasos Detallados --- */
+        .seccion-pasos {
+            margin: 60px 0;
+        }
+
+        .pasos-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .paso-individual {
+            background: var(--color-blanco);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: var(--sombra-suave);
+            text-align: center;
+            transition: var(--transicion);
+            border-left: 5px solid var(--color-pasos);
+        }
+
+        .paso-individual:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--sombra-media);
+        }
+
+        .numero-paso {
+            background: var(--color-pasos);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin: 0 auto 15px;
+            font-size: 1.2rem;
+        }
+
+        /* --- Tabla de Operaciones Inversas --- */
+        .tabla-operaciones {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 30px 0;
+            background: var(--color-blanco);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--sombra-suave);
+        }
+
+        .tabla-operaciones th {
+            background: var(--color-principal);
+            color: white;
+            padding: 15px;
+            text-align: left;
+        }
+
+        .tabla-operaciones td {
+            padding: 15px;
+            border-bottom: 1px solid var(--color-gris-claro);
+        }
+
+        .tabla-operaciones tr:last-child td {
+            border-bottom: none;
+        }
+
+        .tabla-operaciones tr:hover {
+            background-color: rgba(67, 97, 238, 0.05);
+        }
+
+        /* --- Ejemplos Interactivos --- */
+        .ejemplos-container {
+            margin: 60px 0;
+        }
+
+        .ejemplo-caso {
+            background: var(--color-blanco);
+            padding: 30px;
+            border-radius: var(--radio-borde);
+            margin-bottom: 30px;
+            box-shadow: var(--sombra-suave);
+            border-left: 5px solid var(--color-exito);
+        }
+
+        .ejemplo-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .ejemplo-icono {
+            font-size: 2rem;
+        }
+
+        .ejemplo-ecuacion {
+            font-family: monospace;
+            font-size: 1.4rem;
+            background: var(--color-fondo);
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .paso-ejemplo {
+            margin-bottom: 15px;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .paso-ejemplo::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--color-exito);
+            font-weight: bold;
+        }
+
+        /* --- Calculadora de Ecuaciones --- */
+        .calculadora-ecuaciones {
+            background: var(--color-blanco);
+            padding: 40px;
+            border-radius: var(--radio-borde);
+            margin: 60px 0;
+            box-shadow: var(--sombra-media);
+        }
+
+        .input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .input-group input {
+            flex: 1;
+            min-width: 200px;
+            padding: 12px 15px;
+            border: 2px solid var(--color-gris-claro);
+            border-radius: 10px;
+            font-size: 1rem;
+            background: var(--color-blanco);
+            color: var(--color-texto);
+            transition: var(--transicion);
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: var(--color-principal);
+        }
+
+        .btn-calcular {
+            background: var(--color-exito);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: var(--transicion);
+        }
+
+        .btn-calcular:hover {
+            background: #05c28f;
+            transform: translateY(-2px);
+        }
+
+        .resultado-calculadora {
+            background: var(--color-fondo);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            display: none;
+        }
+
+        .resultado-calculadora.mostrar {
+            display: block;
+            animation: aparecer 0.5s ease-out;
+        }
+
+        /* --- Publicidad Integrada --- */
+        .publicidad-box {
+            background: linear-gradient(135deg, #ff9f1c, #ffbf69);
+            color: #333; padding: 40px; border-radius: var(--radio-borde);
+            text-align: center; margin: 60px 0; box-shadow: var(--sombra-fuerte);
+        }
+        .btn-cta {
+            background: white; color: #333; padding: 15px 35px; border-radius: 50px;
+            text-decoration: none; font-weight: 800; display: inline-block; margin-top: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1); transition: var(--transicion);
+        }
+        .btn-cta:hover { transform: scale(1.05); background: #fff; box-shadow: 0 8px 20px rgba(0,0,0,0.15); }
+
+        /* --- Sección de Errores Comunes --- */
+        .errores-container {
+            margin: 60px 0;
+        }
+
+        .error-item {
+            background: var(--color-blanco);
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            box-shadow: var(--sombra-suave);
+            border-left: 5px solid var(--color-error);
+        }
+
+        .error-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .error-icono {
+            font-size: 1.5rem;
+            color: var(--color-error);
+        }
+
+        /* --- Footer --- */
+        .footer {
+            text-align: center; padding: 60px 20px; margin-top: 50px;
+            background: var(--color-blanco); border-top: 1px solid var(--color-gris-claro);
+        }
+        .link-footer { 
+            color: var(--color-principal); 
+            font-weight: bold; 
+            text-decoration: none;
+            transition: var(--transicion);
+        }
+        .link-footer:hover {
+            color: var(--color-acento);
+        }
+
+        /* --- Responsive --- */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            .navbar { flex-direction: column; gap: 10px; padding: 15px; }
+            .btn-whatsapp-nav { margin-top: 10px; }
+            .input-group { flex-direction: column; }
+            .input-group input { min-width: 100%; }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 { font-size: 1.8rem; }
+            .hero p { font-size: 1rem; }
+            .caja-incognita { font-size: 1.2rem; }
+            .controles-balanza { flex-direction: column; }
+            .btn-operacion { width: 100%; }
+        }
+    </style>
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/assets/site-shell.css">
+  <meta name="site-route" content="/guias-estudio/matematicas-segundaria/algebra-basica/ecuaciones-de-primer-grado">
+  <meta name="site-category" content="Matemáticas">
+  <meta name="site-label" content="Ecuaciones de primer grado">
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="#" class="logo">
+            <span>⚖️</span> Ecuaciones Fáciles
+        </a>
+        <div style="display: flex; gap: 15px; align-items: center;">
+            <a href="https://wa.link/3zyxd2" target="_blank" class="btn-whatsapp-nav">
+                <span>👨‍🏫</span> Profe Carlos
+            </a>
+            <button id="botonModo" style="background:none; border:none; font-size:1.2rem; cursor:pointer;">🌙</button>
+        </div>
+    </nav>
+
+    <div class="contenedor">
+        
+        <header class="hero animacion-entrada">
+            <h1>Domina las Ecuaciones Lineales</h1>
+            <p>La puerta de entrada al álgebra. Aprende desde cero con ejemplos claros y práctica interactiva.</p>
+            <div class="caja-incognita">
+                2<span class="x-resaltada">x</span> + 4 = 10
+            </div>
+            <p style="margin-top: 20px; font-size: 0.9rem; opacity: 0.8;">
+                🔍 La incógnita (x) es como un tesoro escondido. ¡Vamos a descubrirlo!
+            </p>
+            <a href="https://wa.link/3zyxd2" target="_blank" class="btn-cta" style="margin-top: 30px; font-size: 0.9rem; padding: 12px 30px; background: rgba(255,255,255,0.9);">
+                🆘 ¿Me ayudas a resolver mi tarea?
+            </a>
+        </header>
+
+        <!-- CONCEPTOS BÁSICOS -->
+        <div class="grid-2">
+            <div class="tarjeta balanza animacion-entrada">
+                <span class="icono-grande">⚖️</span>
+                <h3>La Analogía de la Balanza</h3>
+                <p>Imagina que una ecuación es una balanza perfectamente equilibrada. Todo lo que hagas en un lado, debes hacerlo en el otro para mantener el equilibrio.</p>
+                <div style="margin-top: 15px; padding: 15px; background: rgba(248, 150, 30, 0.1); border-radius: 10px;">
+                    <p style="font-weight: bold; color: var(--color-balanza); margin-bottom: 5px;">Regla de Oro:</p>
+                    <p style="font-size: 0.9rem;">"Misma operación en ambos lados"</p>
+                </div>
+            </div>
+            
+            <div class="tarjeta animacion-entrada">
+                <span class="icono-grande">🎯</span>
+                <h3>El Objetivo Final</h3>
+                <p>Queremos aislar la variable (x) para descubrir su valor. Esto se logra eliminando los números que la acompañan en orden inverso a las operaciones.</p>
+                <div style="margin-top: 15px; padding: 10px; background: var(--color-fondo); border-radius: 8px;">
+                    <p style="font-size: 0.9rem;"><strong>Orden de despeje:</strong></p>
+                    <ol style="margin-left: 20px; font-size: 0.9rem;">
+                        <li>Eliminar lo que suma/resta</li>
+                        <li>Eliminar lo que multiplica/divide</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+
+        <!-- TABLA DE OPERACIONES INVERSAS -->
+        <div class="animacion-entrada">
+            <h2 style="text-align: center; margin-bottom: 20px; color: var(--color-principal);">Operaciones Inversas</h2>
+            <p style="text-align: center; margin-bottom: 30px; max-width: 700px; margin-left: auto; margin-right: auto;">
+                Para despejar x, usamos la operación contraria a la que está afectándola.
+            </p>
+            
+            <table class="tabla-operaciones">
+                <thead>
+                    <tr>
+                        <th>Operación Original</th>
+                        <th>Operación Inversa</th>
+                        <th>Ejemplo</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Suma (+) →</td>
+                        <td>← Resta (-)</td>
+                        <td>x + 5 = 8 → x = 8 - 5</td>
+                    </tr>
+                    <tr>
+                        <td>Resta (-) →</td>
+                        <td>← Suma (+)</td>
+                        <td>x - 3 = 7 → x = 7 + 3</td>
+                    </tr>
+                    <tr>
+                        <td>Multiplicación (×) →</td>
+                        <td>← División (÷)</td>
+                        <td>3x = 15 → x = 15 ÷ 3</td>
+                    </tr>
+                    <tr>
+                        <td>División (÷) →</td>
+                        <td>← Multiplicación (×)</td>
+                        <td>x ÷ 4 = 2 → x = 2 × 4</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- VISUALIZADOR INTERACTIVO -->
+        <div class="visualizador-container animacion-entrada">
+            <h3 style="text-align: center; margin-bottom: 10px; color: var(--color-principal);">Laboratorio de Ecuaciones</h3>
+            <p style="text-align: center; margin-bottom: 20px; font-size: 0.9rem; color: var(--color-gris-medio);">
+                Resuelve: <strong id="ecuacion-texto">2x + 4 = 10</strong>. Haz clic en los botones para equilibrar la balanza.
+            </p>
+            
+            <div class="ecuacion-display" id="display-ecuacion">
+                2<span class="x-resaltada">x</span> + 4 = 10
+            </div>
+
+            <div class="canvas-balanza">
+                <canvas id="canvasBalanza"></canvas>
+            </div>
+
+            <div class="controles-balanza" id="controles">
+                <button class="btn-operacion" onclick="operar('restar', 4)">Restar 4 (-4)</button>
+                <button class="btn-operacion" onclick="operar('dividir', 2)">Dividir entre 2 (÷2)</button>
+                <button class="btn-operacion" onclick="reiniciar()" style="border-color: var(--color-error); color: var(--color-error);">Reiniciar ↺</button>
+            </div>
+            
+            <p id="mensaje-feedback" style="text-align: center; margin-top: 15px; font-weight: bold; color: var(--color-acento); min-height: 25px;"></p>
+        </div>
+
+        <!-- PASOS DETALLADOS -->
+        <section class="seccion-pasos animacion-entrada">
+            <h2 style="text-align: center; margin-bottom: 20px; color: var(--color-principal);">Pasos para Resolver Ecuaciones</h2>
+            
+            <div class="pasos-container">
+                <div class="paso-individual">
+                    <div class="numero-paso">1</div>
+                    <h4>Identificar la Incógnita</h4>
+                    <p>Localiza la letra (generalmente x) que representa el valor desconocido.</p>
+                </div>
+                
+                <div class="paso-individual">
+                    <div class="numero-paso">2</div>
+                    <h4>Simplificar Ambos Lados</h4>
+                    <p>Realiza operaciones en cada lado por separado (sumar términos semejantes).</p>
+                </div>
+                
+                <div class="paso-individual">
+                    <div class="numero-paso">3</div>
+                    <h4>Mover Términos</h4>
+                    <p>Lleva los términos con x a un lado y los números al otro, cambiando su signo.</p>
+                </div>
+                
+                <div class="paso-individual">
+                    <div class="numero-paso">4</div>
+                    <h4>Despejar la Incógnita</h4>
+                    <p>Aplica la operación inversa para dejar sola a la x.</p>
+                </div>
+                
+                <div class="paso-individual">
+                    <div class="numero-paso">5</div>
+                    <h4>Comprobar la Solución</h4>
+                    <p>Sustituye el valor obtenido en la ecuación original para verificar.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- EJEMPLOS PRÁCTICOS -->
+        <section class="ejemplos-container animacion-entrada">
+            <h2 style="text-align: center; margin-bottom: 20px; color: var(--color-principal);">Ejemplos Resueltos Paso a Paso</h2>
+            
+            <div class="ejemplo-caso">
+                <div class="ejemplo-header">
+                    <div class="ejemplo-icono">📝</div>
+                    <div>
+                        <h3>Ejemplo 1: Ecuación Simple</h3>
+                        <p style="color: var(--color-gris-medio); font-size: 0.9rem;">x + 7 = 12</p>
+                    </div>
+                </div>
+                
+                <div class="paso-ejemplo">
+                    <strong>Paso 1:</strong> Identificamos la operación que afecta a x (suma de 7)
+                </div>
+                
+                <div class="paso-ejemplo">
+                    <strong>Paso 2:</strong> Aplicamos la operación inversa (restar 7 en ambos lados)
+                </div>
+                
+                <div class="ejemplo-ecuacion">
+                    x + 7 - 7 = 12 - 7
+                </div>
+                
+                <div class="paso-ejemplo">
+                    <strong>Paso 3:</strong> Simplificamos
+                </div>
+                
+                <div class="ejemplo-ecuacion">
+                    x = 5
+                </div>
+                
+                <div style="margin-top: 20px; padding: 15px; background: rgba(6, 214, 160, 0.1); border-radius: 10px;">
+                    <p style="font-weight: bold; color: var(--color-exito);">Comprobación:</p>
+                    <p>5 + 7 = 12 ✓</p>
+                </div>
+            </div>
+            
+            <div class="ejemplo-caso">
+                <div class="ejemplo-header">
+                    <div class="ejemplo-icono">📝</div>
+                    <div>
+                        <h3>Ejemplo 2: Ecuación con Coeficiente</h3>
+                        <p style="color: var(--color-gris-medio); font-size: 0.9rem;">3x - 5 = 13</p>
+                    </div>
+                </div>
+                
+                <div class="paso-ejemplo">
+                    <strong>Paso 1:</strong> Movemos el -5 al otro lado cambiando su signo
+                </div>
+                
+                <div class="ejemplo-ecuacion">
+                    3x = 13 + 5
+                </div>
+                
+                <div class="paso-ejemplo">
+                    <strong>Paso 2:</strong> Simplificamos
+                </div>
+                
+                <div class="ejemplo-ecuacion">
+                    3x = 18
+                </div>
+                
+                <div class="paso-ejemplo">
+                    <strong>Paso 3:</strong> Dividimos ambos lados entre 3
+                </div>
+                
+                <div class="ejemplo-ecuacion">
+                    x = 18 ÷ 3
+                </div>
+                
+                <div class="ejemplo-ecuacion">
+                    x = 6
+                </div>
+            </div>
+        </section>
+
+        <!-- CALCULADORA DE ECUACIONES -->
+        <section class="calculadora-ecuaciones animacion-entrada">
+            <h2 style="text-align: center; margin-bottom: 20px; color: var(--color-principal);">Calculadora de Ecuaciones</h2>
+            <p style="text-align: center; margin-bottom: 30px;">Introduce los coeficientes de tu ecuación y obtén la solución paso a paso.</p>
+            
+            <div style="text-align: center; margin-bottom: 30px;">
+                <div style="display: inline-block; background: var(--color-fondo); padding: 20px; border-radius: 15px;">
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <input type="number" id="coefA" placeholder="a" style="width: 60px; text-align: center;" value="2">
+                        <span>x</span>
+                        <span>+</span>
+                        <input type="number" id="coefB" placeholder="b" style="width: 60px; text-align: center;" value="4">
+                        <span>=</span>
+                        <input type="number" id="coefC" placeholder="c" style="width: 60px; text-align: center;" value="10">
+                    </div>
+                    <p style="margin-top: 10px; font-size: 0.9rem; color: var(--color-gris-medio);">
+                        Formato: ax + b = c
+                    </p>
+                </div>
+            </div>
+            
+            <div style="text-align: center;">
+                <button class="btn-calcular" onclick="calcularEcuacion()">
+                    <span>🧮</span> Calcular Solución
+                </button>
+            </div>
+            
+            <div class="resultado-calculadora" id="resultadoCalculadora">
+                <!-- Aquí se mostrará el resultado -->
+            </div>
+        </section>
+
+        <!-- ERRORES COMUNES -->
+        <section class="errores-container animacion-entrada">
+            <h2 style="text-align: center; margin-bottom: 20px; color: var(--color-principal);">Errores Comunes a Evitar</h2>
+            
+            <div class="error-item">
+                <div class="error-header">
+                    <div class="error-icono">❌</div>
+                    <h3>No Aplicar a Ambos Lados</h3>
+                </div>
+                <p>Si restas un número del lado izquierdo, <strong>debes restarlo también del derecho</strong>. Olvidar esto rompe el equilibrio.</p>
+                <p style="margin-top: 10px; font-size: 0.9rem; color: var(--color-error);">
+                    <strong>Ejemplo incorrecto:</strong> 2x + 4 = 10 → 2x = 10
+                </p>
+            </div>
+            
+            <div class="error-item">
+                <div class="error-header">
+                    <div class="error-icono">❌</div>
+                    <h3>Confundir Signos al Mover Términos</h3>
+                </div>
+                <p>Al pasar un término al otro lado, <strong>su signo cambia</strong> (+ se convierte en -, y viceversa).</p>
+                <p style="margin-top: 10px; font-size: 0.9rem; color: var(--color-error);">
+                    <strong>Ejemplo incorrecto:</strong> x - 5 = 3 → x = 3 - 5
+                </p>
+            </div>
+            
+            <div class="error-item">
+                <div class="error-header">
+                    <div class="error-icono">❌</div>
+                    <h3>No Comprobar la Solución</h3>
+                </div>
+                <p>Siempre verifica sustituyendo el valor obtenido en la ecuación original. Esto detecta errores de cálculo.</p>
+                <p style="margin-top: 10px; font-size: 0.9rem; color: var(--color-error);">
+                    Si obtienes x = 3, comprueba: ¿2(3) + 4 = 10?
+                </p>
+            </div>
+        </section>
+
+        <!-- PUBLICIDAD INTEGRADA -->
+        <div class="publicidad-box animacion-entrada">
+            <h2 style="margin-bottom: 15px;">¿Te trabaste en un ejercicio difícil?</h2>
+            <p style="max-width: 700px; margin: 0 auto 20px;">
+                A veces un video o una explicación personalizada vale más que mil intentos. 
+                Con clases individuales aprendes a tu ritmo y resuelves tus dudas específicas.
+            </p>
+            
+            <div style="display: flex; justify-content: center; gap: 20px; margin-top: 20px; flex-wrap: wrap;">
+                <div style="background: rgba(255,255,255,0.3); padding: 15px; border-radius: 10px; min-width: 200px;">
+                    <div style="font-size: 1.5rem; margin-bottom: 10px;">✅</div>
+                    <p style="font-weight: bold; margin-bottom: 5px;">Clases Personalizadas</p>
+                    <p style="font-size: 0.9rem;">A tu ritmo y horario</p>
+                </div>
+                
+                <div style="background: rgba(255,255,255,0.3); padding: 15px; border-radius: 10px; min-width: 200px;">
+                    <div style="font-size: 1.5rem; margin-bottom: 10px;">✅</div>
+                    <p style="font-weight: bold; margin-bottom: 5px;">Material Exclusivo</p>
+                    <p style="font-size: 0.9rem;">Ejercicios y explicaciones</p>
+                </div>
+                
+                <div style="background: rgba(255,255,255,0.3); padding: 15px; border-radius: 10px; min-width: 200px;">
+                    <div style="font-size: 1.5rem; margin-bottom: 10px;">✅</div>
+                    <p style="font-weight: bold; margin-bottom: 5px;">Soporte 24/7</p>
+                    <p style="font-size: 0.9rem;">Dudas por WhatsApp</p>
+                </div>
+            </div>
+            
+            <div style="margin-top: 30px;">
+                <a href="https://wa.link/3zyxd2" target="_blank" class="btn-cta">
+                    💬 Agendar clase con el Profe Carlos
+                </a>
+                <p style="margin-top: 15px; font-size: 0.9rem; opacity: 0.8;">
+                    Primera clase de diagnóstico gratuita
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+    <footer class="footer">
+        <h3 style="margin-bottom: 20px; color: var(--color-principal);">Ecuaciones Fáciles</h3>
+        <p style="max-width: 600px; margin: 0 auto 20px;">
+            Hecho con 💙 para que las matemáticas sean accesibles para todos. 
+            Domina los fundamentos y abre las puertas al álgebra avanzada.
+        </p>
+        
+        <div style="margin: 30px 0;">
+            <a href="https://wa.link/3zyxd2" class="link-footer" target="_blank" style="display: inline-flex; align-items: center; gap: 8px;">
+                <span>📱</span> Escríbeme al WhatsApp
+            </a>
+        </div>
+        
+        <p style="font-size: 0.8rem; margin-top: 20px; opacity: 0.6;">
+            Profesor Carlos Martínez | Físico y tutor de matemáticas | Bogotá, Colombia<br>
+            © 2025 Ecuaciones Fáciles. Todos los derechos reservados.
+        </p>
+    </footer>
+
+    <script>
+        // --- MODO OSCURO ---
+        const btnModo = document.getElementById('botonModo');
+        btnModo.addEventListener('click', () => {
+            document.body.classList.toggle('modo-oscuro');
+            btnModo.textContent = document.body.classList.contains('modo-oscuro') ? '☀️' : '🌙';
+            dibujarBalanza(); // Redibujar para ajustar colores
+        });
+
+        // --- ANIMACIONES SCROLL ---
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) entry.target.classList.add('visible');
+            });
+        });
+        document.querySelectorAll('.animacion-entrada').forEach(el => observer.observe(el));
+
+        // --- LÓGICA DEL JUEGO (BALANZA) ---
+        // Estado inicial de la ecuación: 2x + 4 = 10
+        let estado = {
+            coeficienteX: 2,
+            constanteIzq: 4,
+            constanteDer: 10,
+            paso: 0 // 0: inicio, 1: restado, 2: dividido (resuelto)
+        };
+
+        const canvas = document.getElementById('canvasBalanza');
+        const ctx = canvas.getContext('2d');
+        const display = document.getElementById('display-ecuacion');
+        const feedback = document.getElementById('mensaje-feedback');
+
+        function ajustarCanvas() {
+            canvas.width = canvas.parentElement.offsetWidth;
+            canvas.height = canvas.parentElement.offsetHeight;
+        }
+
+        function dibujarBalanza() {
+            ajustarCanvas();
+            const w = canvas.width;
+            const h = canvas.height;
+            const cx = w / 2;
+            const cy = h / 2 + 40;
+
+            ctx.clearRect(0, 0, w, h);
+
+            // Colores según modo
+            const colorLinea = document.body.classList.contains('modo-oscuro') ? '#fff' : '#333';
+            const colorCaja = '#f72585'; // Rosa para X
+            const colorPeso = '#4cc9f0'; // Azul para números
+
+            // Dibujar base balanza
+            ctx.beginPath();
+            ctx.moveTo(cx, cy);
+            ctx.lineTo(cx - 20, h - 20);
+            ctx.lineTo(cx + 20, h - 20);
+            ctx.fillStyle = colorLinea;
+            ctx.fill();
+
+            // Dibujar brazo balanza (siempre recto porque asumimos igualdad)
+            ctx.strokeStyle = colorLinea;
+            ctx.lineWidth = 4;
+            ctx.beginPath();
+            ctx.moveTo(cx - 120, cy);
+            ctx.lineTo(cx + 120, cy);
+            ctx.stroke();
+
+            // Dibujar Platos
+            ctx.beginPath();
+            ctx.arc(cx - 120, cy + 30, 40, 0, Math.PI, false); // Plato Izq
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.moveTo(cx - 120, cy); ctx.lineTo(cx - 120, cy + 30); ctx.stroke(); // Cuerda Izq
+
+            ctx.beginPath();
+            ctx.arc(cx + 120, cy + 30, 40, 0, Math.PI, false); // Plato Der
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.moveTo(cx + 120, cy); ctx.lineTo(cx + 120, cy + 30); ctx.stroke(); // Cuerda Der
+
+            // DIBUJAR ELEMENTOS (X y Números)
+            
+            // Lado Izquierdo (Coeficiente X + Constante)
+            let startX = cx - 140;
+            let startY = cy + 10;
+            
+            // Dibujar Cajas X
+            ctx.fillStyle = colorCaja;
+            for(let i=0; i<estado.coeficienteX; i++) {
+                ctx.fillRect(startX + (i*25), startY - 20, 20, 20);
+                ctx.fillStyle = 'white';
+                ctx.font = '12px Arial';
+                ctx.fillText('x', startX + (i*25) + 6, startY - 5);
+                ctx.fillStyle = colorCaja;
+            }
+
+            // Dibujar Pesas Constantes (Bolitas)
+            ctx.fillStyle = colorPeso;
+            for(let i=0; i<estado.constanteIzq; i++) {
+                ctx.beginPath();
+                ctx.arc(startX + (i*10) + 5, startY + 10, 4, 0, Math.PI*2);
+                ctx.fill();
+            }
+
+            // Lado Derecho (Solo Constante)
+            let startXDer = cx + 100;
+            ctx.fillStyle = colorPeso;
+            // Agrupar visualmente las pesas derechas
+            for(let i=0; i<estado.constanteDer; i++) {
+                let row = Math.floor(i / 5);
+                let col = i % 5;
+                ctx.beginPath();
+                ctx.arc(startXDer + (col*10), startY - (row*10) + 15, 4, 0, Math.PI*2);
+                ctx.fill();
+            }
+        }
+
+        function operar(tipo, valor) {
+            feedback.style.opacity = 0;
+            
+            if (tipo === 'restar') {
+                if (estado.paso === 0) {
+                    // Correcto: Restar 4 a ambos lados
+                    estado.constanteIzq -= 4;
+                    estado.constanteDer -= 4;
+                    estado.paso = 1;
+                    display.innerHTML = `2<span class="x-resaltada">x</span> = 6`;
+                    feedback.textContent = "¡Bien! Quitaste 4 de ambos lados. La balanza sigue equilibrada.";
+                    feedback.style.color = "#06d6a0";
+                } else {
+                    feedback.textContent = "Hmm, ese no es el paso lógico ahora.";
+                    feedback.style.color = "#ef476f";
+                }
+            } else if (tipo === 'dividir') {
+                if (estado.paso === 1) {
+                    // Correcto: Dividir entre 2
+                    estado.coeficienteX /= 2;
+                    estado.constanteDer /= 2;
+                    estado.paso = 2; // Fin
+                    display.innerHTML = `<span class="x-resaltada">x</span> = 3`;
+                    feedback.innerHTML = "¡Excelente! Repartiste entre 2. <br> <a href='https://wa.link/3zyxd2' target='_blank' style='color:var(--color-principal); text-decoration: underline;'>¿Quieres más ejercicios? Escríbeme.</a>";
+                    feedback.style.color = "#06d6a0";
+                    lanzarConfeti();
+                } else if (estado.paso === 0) {
+                     feedback.textContent = "Primero quita los números que suman, es más fácil.";
+                     feedback.style.color = "#ef476f";
+                }
+            }
+            
+            feedback.style.opacity = 1;
+            dibujarBalanza();
+        }
+
+        function reiniciar() {
+            estado = { coeficienteX: 2, constanteIzq: 4, constanteDer: 10, paso: 0 };
+            display.innerHTML = `2<span class="x-resaltada">x</span> + 4 = 10`;
+            feedback.textContent = "";
+            dibujarBalanza();
+        }
+
+        function lanzarConfeti() {
+            // Simulación simple visual
+            const colores = ['#f72585', '#4cc9f0', '#f8961e'];
+            for(let i=0; i<30; i++){
+                setTimeout(() => {
+                    const x = Math.random() * canvas.width;
+                    const y = Math.random() * canvas.height;
+                    const size = Math.random() * 5 + 2;
+                    ctx.fillStyle = colores[Math.floor(Math.random()*colores.length)];
+                    ctx.fillRect(x,y,size,size);
+                }, i*20);
+            }
+        }
+
+        // --- CALCULADORA DE ECUACIONES ---
+        function calcularEcuacion() {
+            const a = parseFloat(document.getElementById('coefA').value);
+            const b = parseFloat(document.getElementById('coefB').value);
+            const c = parseFloat(document.getElementById('coefC').value);
+            
+            const resultadoDiv = document.getElementById('resultadoCalculadora');
+            
+            if (isNaN(a) || isNaN(b) || isNaN(c)) {
+                resultadoDiv.innerHTML = `
+                    <div style="color: #ef476f; font-weight: bold;">
+                        ⚠️ Por favor, ingresa valores numéricos válidos en todos los campos.
+                    </div>
+                `;
+                resultadoDiv.classList.add('mostrar');
+                return;
+            }
+            
+            if (a === 0) {
+                resultadoDiv.innerHTML = `
+                    <div style="color: #ef476f; font-weight: bold;">
+                        ⚠️ El coeficiente de x no puede ser 0. Esto no sería una ecuación de primer grado.
+                    </div>
+                `;
+                resultadoDiv.classList.add('mostrar');
+                return;
+            }
+            
+            // Calcular solución
+            const x = (c - b) / a;
+            
+            // Generar explicación paso a paso
+            let explicacion = `
+                <h3 style="margin-bottom: 15px; color: var(--color-principal);">Solución para ${a}x ${b >= 0 ? '+' : ''} ${b} = ${c}</h3>
+                
+                <div style="margin-bottom: 15px;">
+                    <strong>Paso 1:</strong> Restar ${b} en ambos lados<br>
+                    ${a}x + ${b} - ${b} = ${c} - ${b}<br>
+                    ${a}x = ${c - b}
+                </div>
+                
+                <div style="margin-bottom: 15px;">
+                    <strong>Paso 2:</strong> Dividir ambos lados entre ${a}<br>
+                    ${a}x ÷ ${a} = ${c - b} ÷ ${a}<br>
+                    x = ${x.toFixed(2)}
+                </div>
+                
+                <div style="background: rgba(6, 214, 160, 0.1); padding: 15px; border-radius: 10px;">
+                    <strong style="color: var(--color-exito);">Solución:</strong><br>
+                    <span style="font-size: 1.5rem; font-weight: bold;">x = ${x.toFixed(2)}</span>
+                </div>
+                
+                <div style="margin-top: 15px; padding: 10px; background: var(--color-fondo); border-radius: 8px;">
+                    <strong>Comprobación:</strong><br>
+                    Sustituimos x = ${x.toFixed(2)} en la ecuación original:<br>
+                    ${a}(${x.toFixed(2)}) ${b >= 0 ? '+' : ''} ${b} = ${(a*x + b).toFixed(2)} ≈ ${c} ✓
+                </div>
+            `;
+            
+            resultadoDiv.innerHTML = explicacion;
+            resultadoDiv.classList.add('mostrar');
+        }
+
+        window.addEventListener('resize', dibujarBalanza);
+        window.onload = dibujarBalanza;
+
+    </script>
+
+  <script defer src="/assets/site-shell.js"></script>
+</body>
+</html>

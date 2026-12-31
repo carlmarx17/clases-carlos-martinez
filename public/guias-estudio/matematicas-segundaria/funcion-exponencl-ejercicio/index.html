@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apuntes para Emi 🌊 | Función Exponencial</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fuente 'Outfit' -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Iconos de Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- MathJax para fórmulas bonitas -->
+    
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']]
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <!-- Chart.js para la gráfica del Punto A -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: #f0f8ff; /* Fondo azul agua muy clarito */
+            scroll-behavior: smooth;
+            /* Patrón de ondas/cuadrícula suave */
+            background-image: linear-gradient(#bae6fd 1px, transparent 1px), linear-gradient(90deg, #bae6fd 1px, transparent 1px);
+            background-size: 20px 20px;
+            background-position: center top;
+        }
+        .card-shadow {
+            box-shadow: 0 10px 25px -5px rgba(14, 165, 233, 0.15), 0 8px 10px -6px rgba(14, 165, 233, 0.1);
+        }
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        .step-card {
+            transition: all 0.3s ease;
+        }
+        .step-card:hover {
+            transform: translateY(-2px);
+            border-color: #7dd3fc; /* hover cyan-300 */
+        }
+    </style>
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/assets/site-shell.css">
+  <meta name="site-route" content="/guias-estudio/matematicas-segundaria/funcion-exponencl-ejercicio">
+  <meta name="site-category" content="Matemáticas">
+  <meta name="site-label" content="Funcion Exponencl ejercicio">
+</head>
+<body class="text-slate-800 antialiased min-h-screen pb-12">
+
+    <!-- Navegación -->
+    <nav class="bg-white border-b border-cyan-100 sticky top-0 z-50 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <div class="bg-cyan-500 p-2 rounded-lg text-white">
+                    <i data-lucide="waves" class="w-6 h-6"></i>
+                </div>
+                <span class="font-bold text-xl tracking-tight">Apuntes para <span class="text-cyan-600">Emi</span></span>
+            </div>
+            <div class="hidden md:flex gap-6 text-sm font-bold text-slate-500">
+                <a href="#parte-a" class="hover:text-cyan-600 transition">a) Ecuación y Gráfica</a>
+                <a href="#parte-b" class="hover:text-cyan-600 transition">b) Profundidades</a>
+                <a href="#parte-c" class="hover:text-cyan-600 transition">c) ¿David tiene razón?</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-4xl mx-auto px-4 py-12">
+        
+        <!-- Hero Section -->
+        <section class="mb-16 text-center md:text-left flex flex-col md:flex-row items-center gap-8">
+            <div class="flex-1">
+                <span class="inline-block px-3 py-1 bg-cyan-100 text-cyan-800 rounded-full text-sm font-bold mb-4 flex items-center gap-2 w-max">
+                    <i data-lucide="sun" class="w-4 h-4"></i> Misión: Dominar la luz bajo el agua
+                </span>
+                <h1 class="text-4xl md:text-5xl font-bold mb-4 text-slate-900 leading-tight">
+                    Funciones Exponenciales <span class="text-cyan-500">paso a pasito</span>
+                </h1>
+                
+                <!-- El problema -->
+                <div class="bg-white p-5 rounded-2xl card-shadow border-l-4 border-cyan-400 mb-6">
+                    <p class="text-slate-700 font-medium italic">
+                        "La intensidad de la luz disminuye en agua clara aproximadamente un 11% por cada metro de profundidad."
+                    </p>
+                </div>
+
+                <div class="flex flex-wrap justify-center md:justify-start gap-4">
+                    <a href="#parte-a" class="px-6 py-3 bg-cyan-500 text-white rounded-xl font-bold hover:bg-cyan-600 transition shadow-lg shadow-cyan-200">¡A bucear en la solución!</a>
+                </div>
+            </div>
+            
+            <!-- Tarjeta Flotante: Tip clave -->
+            <div class="flex-1 max-w-sm animate-float hidden md:block">
+                <div class="bg-gradient-to-br from-cyan-500 to-blue-600 p-6 rounded-3xl card-shadow text-white relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-white rounded-full opacity-10 blur-2xl -mr-10 -mt-10"></div>
+                    <div class="flex justify-between items-center mb-4 relative z-10">
+                        <span class="font-bold uppercase text-xs tracking-wider text-cyan-100">Secreto Matemático</span>
+                        <div class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center font-bold backdrop-blur-sm"><i data-lucide="lightbulb" class="w-5 h-5 text-yellow-300"></i></div>
+                    </div>
+                    <div class="text-center py-4 relative z-10">
+                        <span class="text-xl font-bold">Si pierdes 11%, ¡te quedas con 89%!</span>
+                        <p class="text-sm text-cyan-50 mt-2">En problemas de disminución, siempre piensa en <strong>lo que queda</strong>. 100% - 11% = 89% (que en decimal es 0.89).</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="space-y-12">
+
+            <!-- PARTE A -->
+            <section id="parte-a" class="bg-white rounded-3xl p-6 md:p-10 card-shadow border border-slate-100 ring-4 ring-cyan-50 relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-cyan-400 to-blue-500"></div>
+                
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="bg-cyan-100 p-3 rounded-xl">
+                        <i data-lucide="pen-tool" class="w-6 h-6 text-cyan-600"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl font-bold text-slate-900">a) Ecuación y Gráfica</h2>
+                        <p class="text-slate-500 text-sm">Creando nuestra fórmula</p>
+                    </div>
+                </div>
+
+                <div class="space-y-4">
+                    <h3 class="font-bold text-lg text-slate-800 flex items-center gap-2 mb-4">
+                        <span class="bg-cyan-100 text-cyan-600 p-1 rounded"><i data-lucide="footprints" class="w-4 h-4"></i></span> 
+                        ¿Cómo armamos la ecuación, Emi?
+                    </h3>
+
+                    <!-- Explicación Ecuación -->
+                    <div class="step-card bg-white rounded-2xl p-5 border border-slate-200 relative shadow-sm ml-4">
+                        <div class="absolute -left-4 -top-3 bg-cyan-500 text-white w-8 h-8 rounded-full flex items-center justify-center font-bold shadow-md ring-4 ring-white">1</div>
+                        <p class="mb-3 text-slate-700">
+                            La fórmula general de una función exponencial es <strong>$$ f(x) = a \cdot b^x $$</strong>
+                        </p>
+                        <ul class="space-y-3 text-slate-700 ml-4 mb-4 list-none">
+                            <li>💧 <strong>$a$ (Valor inicial):</strong> Imaginemos que en la superficie tenemos el 100% de la luz. Así que $a = 100$.</li>
+                            <li>💧 <strong>$b$ (Factor de crecimiento/decrecimiento):</strong> Como vimos en el "secreto", si pierde 11%, conserva el 89%. Así que $b = 0.89$.</li>
+                            <li>💧 <strong>$x$:</strong> Es la profundidad en metros.</li>
+                        </ul>
+                        <div class="mt-4 text-center bg-cyan-50 py-4 rounded-xl font-mono text-xl text-slate-800 border border-cyan-200 shadow-inner">
+                            $$ I(x) = 100 \cdot (0.89)^x $$
+                        </div>
+                        <p class="text-center text-sm text-slate-500 mt-2">I(x) = Intensidad de la luz (%) a una profundidad de "x" metros.</p>
+                    </div>
+
+                    <!-- Gráfica -->
+                    <div class="step-card bg-white rounded-2xl p-5 border border-slate-200 relative shadow-sm ml-4 mt-6">
+                        <div class="absolute -left-4 -top-3 bg-cyan-500 text-white w-8 h-8 rounded-full flex items-center justify-center font-bold shadow-md ring-4 ring-white">2</div>
+                        <p class="mb-4 text-slate-700 font-bold">¡Y aquí tienes la gráfica!</p>
+                        <p class="text-sm text-slate-500 mb-4">Puedes pasar el ratón o el dedo por la línea azul para ver exactamente cuánta luz queda en cada metro. Nota cómo va bajando como un tobogán suave, ¡nunca llega a tocar el cero absoluto rápido!</p>
+                        
+                        <!-- Contenedor del Canvas para Chart.js -->
+                        <div class="relative w-full h-80 bg-slate-50 rounded-xl border border-slate-200 p-2">
+                            <canvas id="lightChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PARTE B -->
+            <section id="parte-b" class="bg-white rounded-3xl p-6 md:p-10 card-shadow border border-slate-100 ring-4 ring-blue-50 relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-blue-400 to-indigo-500"></div>
+                
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="bg-blue-100 p-3 rounded-xl">
+                        <i data-lucide="arrow-down-to-line" class="w-6 h-6 text-blue-600"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl font-bold text-slate-900">b) ¿A qué profundidad?</h2>
+                        <p class="text-slate-500 text-sm">Calculando el 90%, 50% y 10%</p>
+                    </div>
+                </div>
+
+                <div class="bg-indigo-50 rounded-2xl p-5 mb-8 border border-indigo-100 text-slate-700 text-sm">
+                    <strong>¡Atención aquí! 🚨</strong> Ahora sabemos la Intensidad y nos piden la profundidad ($x$). Como la $x$ está atrapada arriba como un exponente, tendremos que usar nuestro rescatista oficial: <strong>El Logaritmo ($\ln$)</strong>.
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-6">
+                    <!-- 90% -->
+                    <div class="step-card bg-white rounded-2xl p-5 border border-slate-200 shadow-sm relative pt-8">
+                        <div class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-blue-100 text-blue-800 font-bold px-4 py-1 rounded-full border border-blue-200">
+                            Para el 90%
+                        </div>
+                        <div class="text-sm text-slate-600 space-y-3">
+                            <p>Planteamos la ecuación:</p>
+                            <div class="font-mono text-center text-slate-800 bg-slate-50 py-2 rounded">$$ 90 = 100 \cdot 0.89^x $$</div>
+                            <p>Pasamos el 100 a dividir (90/100 = 0.9):</p>
+                            <div class="font-mono text-center text-slate-800 bg-slate-50 py-2 rounded">$$ 0.9 = 0.89^x $$</div>
+                            <p>Aplicamos $\ln$ para "bajar" la $x$:</p>
+                            <div class="font-mono text-center text-slate-800 bg-slate-50 py-2 rounded">$$ \ln(0.9) = x \cdot \ln(0.89) $$</div>
+                            <div class="font-mono text-center text-slate-800 bg-slate-50 py-2 rounded">$$ x = \frac{\ln(0.9)}{\ln(0.89)} $$</div>
+                            <div class="text-center font-bold text-lg text-blue-600 pt-2 border-t border-slate-100">
+                                $x \approx 0.90 \text{ m}$
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 50% -->
+                    <div class="step-card bg-white rounded-2xl p-5 border border-slate-200 shadow-sm relative pt-8">
+                        <div class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-indigo-100 text-indigo-800 font-bold px-4 py-1 rounded-full border border-indigo-200">
+                            Para el 50%
+                        </div>
+                        <div class="text-sm text-slate-600 space-y-3">
+                            <p>Mismo proceso. Planteamos:</p>
+                            <div class="font-mono text-center text-slate-800 bg-slate-50 py-2 rounded">$$ 50 = 100 \cdot 0.89^x $$</div>
+                            <p>Dividimos (50/100 = 0.5):</p>
+                            <div class="font-mono text-center text-slate-800 bg-slate-50 py-2 rounded">$$ 0.5 = 0.89^x $$</div>
+                            <p>Aplicamos nuestro rescatista $\ln$:</p>
+                            <div class="font-mono text-center text-slate-800 bg-slate-50 py-2 rounded">$$ \ln(0.5) = x \cdot \ln(0.89) $$</div>
+                            <div class="font-mono text-center text-slate-800 bg-slate-50 py-2 rounded">$$ x = \frac{\ln(0.5)}{\ln(0.89)} $$</div>
+                            <div class="text-center font-bold text-lg text-indigo-600 pt-2 border-t border-slate-100">
+                                $x \approx 5.95 \text{ m}$
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 10% -->
+                    <div class="step-card bg-white rounded-2xl p-5 border border-slate-200 shadow-sm relative pt-8">
+                        <div class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-slate-800 text-white font-bold px-4 py-1 rounded-full border border-slate-700">
+                            Para el 10%
+                        </div>
+                        <div class="text-sm text-slate-600 space-y-3">
+                            <p>A esta profundidad casi no hay luz:</p>
+                            <div class="font-mono text-center text-slate-800 bg-slate-50 py-2 rounded">$$ 10 = 100 \cdot 0.89^x $$</div>
+                            <p>Dividimos (10/100 = 0.1):</p>
+                            <div class="font-mono text-center text-slate-800 bg-slate-50 py-2 rounded">$$ 0.1 = 0.89^x $$</div>
+                            <p>Aplicamos $\ln$:</p>
+                            <div class="font-mono text-center text-slate-800 bg-slate-50 py-2 rounded">$$ \ln(0.1) = x \cdot \ln(0.89) $$</div>
+                            <div class="font-mono text-center text-slate-800 bg-slate-50 py-2 rounded">$$ x = \frac{\ln(0.1)}{\ln(0.89)} $$</div>
+                            <div class="text-center font-bold text-lg text-slate-800 pt-2 border-t border-slate-100">
+                                $x \approx 19.75 \text{ m}$
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <p class="text-center text-slate-500 text-sm mt-6 italic">
+                    ¡Vuelve a la gráfica de arriba y busca estos metros (eje X) para comprobar que la línea sí cruza por el 90, 50 y 10 en el eje Y!
+                </p>
+                
+                <div class="mt-6 text-center">
+                    <button onclick="marcarEntendido(this)" class="px-6 py-2 bg-white text-blue-600 border-2 border-blue-200 rounded-xl font-bold hover:border-blue-400 hover:bg-blue-50 transition inline-flex items-center justify-center gap-2">
+                        <i data-lucide="check-circle-2" class="w-5 h-5"></i> ¡Logaritmos dominados!
+                    </button>
+                </div>
+            </section>
+
+            <!-- PARTE C -->
+            <section id="parte-c" class="bg-white rounded-3xl p-6 md:p-10 card-shadow border border-slate-100 ring-4 ring-rose-50 relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-rose-400 to-orange-400"></div>
+                
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="bg-rose-100 p-3 rounded-xl">
+                        <i data-lucide="message-square" class="w-6 h-6 text-rose-600"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl font-bold text-slate-900">c) ¿Tiene razón David?</h2>
+                        <p class="text-slate-500 text-sm">"Disminuye un 22% cada 2 metros"</p>
+                    </div>
+                </div>
+
+                <div class="flex flex-col md:flex-row gap-6 items-center">
+                    <div class="md:w-1/3">
+                        <img src="https://api.dicebear.com/7.x/notionists/svg?seed=David&backgroundColor=ffe4e6" alt="Avatar de David" class="w-32 h-32 rounded-full mx-auto border-4 border-rose-100 shadow-md">
+                        <p class="text-center font-bold text-slate-700 mt-3">David dice:</p>
+                        <p class="text-center text-sm text-slate-500 italic">"11% en el primer metro + 11% en el segundo metro = 22% en dos metros. ¡Es obvio!"</p>
+                    </div>
+                    
+                    <div class="md:w-2/3 space-y-4">
+                        <div class="bg-rose-50 rounded-2xl p-5 border border-rose-100 relative">
+                            <h3 class="font-bold text-rose-700 mb-2 flex items-center gap-2">
+                                <i data-lucide="x-circle" class="w-5 h-5"></i> ¡Falso! David cayó en una trampa común.
+                            </h3>
+                            <p class="text-slate-700 text-sm mb-3">
+                                Emi, en las funciones exponenciales <strong>los porcentajes no se suman de forma directa</strong>, porque el descuento se hace sobre lo que va quedando, no sobre el original.
+                            </p>
+                            <p class="text-slate-700 text-sm font-semibold mb-2">Vamos a comprobarlo matemáticamente para 2 metros ($x=2$):</p>
+                            
+                            <div class="font-mono text-center text-slate-800 bg-white py-3 rounded-xl border border-rose-200">
+                                $$ I(2) = 100 \cdot (0.89)^2 $$
+                                $$ I(2) = 100 \cdot (0.7921) = 79.21\% $$
+                            </div>
+                            
+                            <p class="text-slate-700 text-sm mt-3">
+                                Si a los 2 metros nos queda el <strong>79.21%</strong> de la luz, significa que se perdió:
+                            </p>
+                            <div class="text-center font-bold text-rose-600 mt-2 text-lg">
+                                100% - 79.21% = 20.79%
+                            </div>
+                            <p class="text-slate-700 text-sm mt-3">
+                                <strong>Justificación:</strong> La intensidad disminuye un 20.79% cada 2 metros, no un 22%. David se equivocó porque el segundo 11% se le resta al 89% que quedaba (que es una cantidad menor), no al 100% inicial.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-8 text-center border-t border-slate-100 pt-6">
+                    <button onclick="marcarEntendido(this)" class="px-6 py-2 bg-white text-rose-600 border-2 border-rose-200 rounded-xl font-bold hover:border-rose-400 hover:bg-rose-50 transition inline-flex items-center justify-center gap-2">
+                        <i data-lucide="check-circle-2" class="w-5 h-5"></i> ¡David estaba equivocado!
+                    </button>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-cyan-100 py-8 text-center text-slate-500 text-sm font-medium">
+        <p>Hecho con ❤️ para que saques un 10 en tu tarea, Emi.</p>
+        <p class="mt-1">¡Tú puedes con las matemáticas y con todo!</p>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Inicializar los iconos de Lucide
+        lucide.createIcons();
+
+        // Función para los botones interactivos
+        function marcarEntendido(btn) {
+            btn.innerHTML = `<i data-lucide="heart" class="w-5 h-5 fill-current text-emerald-500 border-emerald-500"></i> ¡Genial! Eres muy inteligente`;
+            btn.className = "px-6 py-2 bg-emerald-50 text-emerald-700 border-2 border-emerald-300 rounded-xl font-bold cursor-default inline-flex items-center justify-center gap-2 transition-all";
+            btn.onclick = null;
+            lucide.createIcons(); 
+            
+            btn.style.transform = "scale(1.05)";
+            setTimeout(() => {
+                btn.style.transform = "scale(1)";
+            }, 200);
+        }
+
+        // --- CÓDIGO PARA LA GRÁFICA DE CHART.JS ---
+        document.addEventListener('DOMContentLoaded', function() {
+            const ctx = document.getElementById('lightChart').getContext('2d');
+            
+            // Generar datos para X (profundidad de 0 a 30 metros) e Y (intensidad)
+            const xValues = [];
+            const yValues = [];
+            
+            for(let i = 0; i <= 30; i++) {
+                xValues.push(i);
+                // I(x) = 100 * (0.89)^x
+                yValues.push((100 * Math.pow(0.89, i)).toFixed(2)); 
+            }
+
+            const lightChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: xValues,
+                    datasets: [{
+                        label: 'Intensidad de la luz (%)',
+                        data: yValues,
+                        borderColor: '#06b6d4', // cyan-500
+                        backgroundColor: 'rgba(6, 182, 212, 0.2)',
+                        borderWidth: 3,
+                        pointBackgroundColor: '#fff',
+                        pointBorderColor: '#0ea5e9', // sky-500
+                        pointRadius: 3,
+                        pointHoverRadius: 6,
+                        fill: true,
+                        tension: 0.4 // Hace la curva suave
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false // Ocultamos la leyenda para que se vea más limpia
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return context.parsed.y + '% de luz';
+                                },
+                                title: function(context) {
+                                    return 'Profundidad: ' + context[0].label + ' m';
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            title: {
+                                display: true,
+                                text: 'Profundidad en metros (x)',
+                                font: {
+                                    family: "'Outfit', sans-serif",
+                                    weight: 'bold'
+                                }
+                            }
+                        },
+                        y: {
+                            title: {
+                                display: true,
+                                text: 'Intensidad (%)',
+                                font: {
+                                    family: "'Outfit', sans-serif",
+                                    weight: 'bold'
+                                }
+                            },
+                            min: 0,
+                            max: 100
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+
+  <script defer src="/assets/site-shell.js"></script>
+</body>
+</html>

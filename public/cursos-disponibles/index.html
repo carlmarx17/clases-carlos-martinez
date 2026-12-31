@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carlos Martinez Academy | Ciencias & Idiomas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #0f172a; color: #f8fafc; }
+        .glass-card { background: rgba(30, 41, 59, 0.5); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.05); transition: all 0.3s ease; }
+        .glass-card:hover { transform: translateY(-5px); border-color: rgba(255, 255, 255, 0.2); }
+        .hero-gradient { background: radial-gradient(circle at top right, #1e1b4b 0%, #0f172a 60%); }
+    </style>
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/assets/site-shell.css">
+  <meta name="site-route" content="/cursos-disponibles">
+  <meta name="site-category" content="Cursos">
+  <meta name="site-label" content="Cursos Disponibles">
+</head>
+<body class="selection:bg-indigo-500/30 selection:text-indigo-200">
+
+    <!-- Navbar -->
+    <nav class="sticky top-0 z-50 bg-slate-900/90 backdrop-blur-md border-b border-slate-800 py-4 px-6">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="font-bold text-xl tracking-tight text-white flex items-center gap-2">
+                <span class="text-indigo-500 text-2xl">⚡</span> C.MARTINEZ<span class="text-slate-500 font-normal">.ACADEMY</span>
+            </div>
+            <div class="hidden md:flex space-x-6 text-sm font-medium text-slate-400">
+                <a href="#ciencias" class="hover:text-white transition-colors">Ciencias</a>
+                <a href="#ingles" class="hover:text-white transition-colors">Idiomas</a>
+                <a href="#nosotros" class="hover:text-white transition-colors">Nosotros</a>
+            </div>
+            <a href="https://wa.me/573103106954" target="_blank" class="bg-indigo-600 hover:bg-indigo-500 text-white px-5 py-2 rounded-full text-sm font-bold transition-all shadow-lg shadow-indigo-900/50">
+                Contacto Directo
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="py-24 px-6 hero-gradient relative overflow-hidden text-center">
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[500px] bg-indigo-500/10 rounded-full blur-[100px] -z-10"></div>
+        
+        <div class="max-w-4xl mx-auto space-y-6">
+            <div class="inline-flex items-center space-x-2 bg-slate-800/50 text-indigo-300 px-4 py-1.5 rounded-full border border-indigo-500/20 text-xs font-semibold tracking-wide uppercase">
+                <span>🚀 Inscripciones Abiertas 2026</span>
+            </div>
+            <h1 class="text-5xl md:text-7xl font-extrabold text-white leading-tight tracking-tight">
+                Formando a la próxima generación de <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-cyan-400">Líderes y Científicos.</span>
+            </h1>
+            <p class="text-lg text-slate-400 max-w-2xl mx-auto leading-relaxed">
+                Una academia digital donde la ciencia aplicada y el inglés de alto impacto se encuentran. Metodología práctica dirigida por Carlos Martinez.
+            </p>
+        </div>
+    </header>
+
+    <!-- Main Course Grid -->
+    <main class="py-16 px-6 max-w-7xl mx-auto space-y-24">
+
+        <!-- Section: Ciencias & Tecnología -->
+        <section id="ciencias">
+            <div class="flex items-center gap-4 mb-12">
+                <div class="h-px bg-slate-700 flex-1"></div>
+                <h2 class="text-2xl font-bold text-slate-200 uppercase tracking-widest flex items-center gap-2">
+                    <span class="text-3xl">⚛️</span> Área de Ciencias
+                </h2>
+                <div class="h-px bg-slate-700 flex-1"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                
+                <!-- Card: Niños (Science Bootcamp) -->
+                <div class="glass-card rounded-3xl p-8 relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 bg-indigo-600 text-white text-[10px] font-bold px-4 py-1 rounded-bl-xl">10 - 15 AÑOS</div>
+                    <div class="mb-6 bg-indigo-900/30 w-16 h-16 rounded-2xl flex items-center justify-center text-3xl border border-indigo-500/30">
+                        🚀
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-2 group-hover:text-indigo-400 transition-colors">Bootcamp de Ciencias</h3>
+                    <p class="text-slate-400 text-sm mb-6 h-12">
+                        Física, Química y Matemáticas con simuladores y experimentos. Adiós a la memoria, hola a la diversión.
+                    </p>
+                    <ul class="text-sm text-slate-500 mb-8 space-y-2">
+                        <li class="flex items-center gap-2">✓ Simuladores Interactivos</li>
+                        <li class="flex items-center gap-2">✓ Proyectos Prácticos</li>
+                        <li class="flex items-center gap-2 text-emerald-400">✓ $70.000 COP / 8 Sesiones</li>
+                    </ul>
+                    <a href="https://wa.me/573103106954?text=Info%20Ciencias%20Niños" class="block w-full bg-slate-800 hover:bg-indigo-600 text-center py-3 rounded-xl font-bold transition-all border border-slate-700">Ver Detalles</a>
+                </div>
+
+                <!-- Card: Universitarios (Academic Mastery) -->
+                <div class="glass-card rounded-3xl p-8 relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 bg-teal-600 text-white text-[10px] font-bold px-4 py-1 rounded-bl-xl">UNIVERSITARIOS</div>
+                    <div class="mb-6 bg-teal-900/30 w-16 h-16 rounded-2xl flex items-center justify-center text-3xl border border-teal-500/30">
+                        ⚡
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-2 group-hover:text-teal-400 transition-colors">Aceleración Universitaria</h3>
+                    <p class="text-slate-400 text-sm mb-6 h-12">
+                        Domina Python Científico, LaTeX y cálculo avanzado. Herramientas reales para aprobar materias filtro.
+                    </p>
+                    <ul class="text-sm text-slate-500 mb-8 space-y-2">
+                        <li class="flex items-center gap-2">✓ Python & LaTeX</li>
+                        <li class="flex items-center gap-2">✓ Resolución de Parciales</li>
+                        <li class="flex items-center gap-2 text-emerald-400">✓ $90.000 COP / 8 Sesiones</li>
+                    </ul>
+                    <a href="https://wa.me/573103106954?text=Info%20Universitarios" class="block w-full bg-slate-800 hover:bg-teal-600 text-center py-3 rounded-xl font-bold transition-all border border-slate-700">Ver Detalles</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Idiomas (English) -->
+        <section id="ingles">
+            <div class="flex items-center gap-4 mb-12">
+                <div class="h-px bg-slate-700 flex-1"></div>
+                <h2 class="text-2xl font-bold text-slate-200 uppercase tracking-widest flex items-center gap-2">
+                    <span class="text-3xl">🌎</span> Área de Idiomas
+                </h2>
+                <div class="h-px bg-slate-700 flex-1"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                
+                <!-- Card: Inglés Niños -->
+                <div class="glass-card rounded-3xl p-8 relative overflow-hidden group border-orange-500/20 hover:border-orange-500/50">
+                    <div class="absolute top-0 right-0 bg-orange-500 text-white text-[10px] font-bold px-4 py-1 rounded-bl-xl">NIÑOS & JÓVENES</div>
+                    <div class="mb-6 bg-orange-900/30 w-16 h-16 rounded-2xl flex items-center justify-center text-3xl border border-orange-500/30">
+                        🦊
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-2 group-hover:text-orange-400 transition-colors">English Explorers</h3>
+                    <p class="text-slate-400 text-sm mb-6 h-12">
+                        Aprendizaje natural a través de juegos, historias y conversación. Sin gramática aburrida, pura interacción.
+                    </p>
+                    <ul class="text-sm text-slate-500 mb-8 space-y-2">
+                        <li class="flex items-center gap-2">✓ Gamificación</li>
+                        <li class="flex items-center gap-2">✓ Club de Conversación</li>
+                        <li class="flex items-center gap-2 text-emerald-400">✓ $100.000 COP / Mensual</li>
+                    </ul>
+                    <a href="https://wa.me/573103106954?text=Info%20Ingles%20Niños" class="block w-full bg-slate-800 hover:bg-orange-500 text-center py-3 rounded-xl font-bold transition-all border border-slate-700">Ver Detalles</a>
+                </div>
+
+                <!-- Card: Inglés Negocios -->
+                <div class="glass-card rounded-3xl p-8 relative overflow-hidden group border-blue-500/20 hover:border-blue-500/50">
+                    <div class="absolute top-0 right-0 bg-blue-600 text-white text-[10px] font-bold px-4 py-1 rounded-bl-xl">PROFESIONALES</div>
+                    <div class="mb-6 bg-blue-900/30 w-16 h-16 rounded-2xl flex items-center justify-center text-3xl border border-blue-500/30">
+                        💼
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-2 group-hover:text-blue-400 transition-colors">Business English</h3>
+                    <p class="text-slate-400 text-sm mb-6 h-12">
+                        Inglés para reuniones, emails y liderazgo. Enfocado en fluidez profesional y vocabulario corporativo.
+                    </p>
+                    <ul class="text-sm text-slate-500 mb-8 space-y-2">
+                        <li class="flex items-center gap-2">✓ Roleplay de Negocios</li>
+                        <li class="flex items-center gap-2">✓ Pitch & Presentation</li>
+                        <li class="flex items-center gap-2 text-emerald-400">✓ $165.000 COP / Mensual</li>
+                    </ul>
+                    <a href="https://wa.me/573103106954?text=Info%20Ingles%20Negocios" class="block w-full bg-slate-800 hover:bg-blue-600 text-center py-3 rounded-xl font-bold transition-all border border-slate-700">Ver Detalles</a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- About / Footer -->
+    <footer id="nosotros" class="bg-slate-900 border-t border-slate-800 pt-16 pb-8 px-6">
+        <div class="max-w-4xl mx-auto text-center">
+            <div class="flex justify-center mb-6">
+                 <img src="https://ui-avatars.com/api/?name=Carlos+Martinez&background=1e293b&color=6366f1&size=128" alt="Carlos Martinez" class="w-20 h-20 rounded-full border-2 border-indigo-500/50">
+            </div>
+            <h2 class="text-2xl font-bold text-white mb-2">Carlos Martinez</h2>
+            <p class="text-indigo-400 text-xs font-bold uppercase tracking-widest mb-6">Director Académico</p>
+            <p class="text-slate-400 mb-8 max-w-lg mx-auto">
+                "Nuestra misión es simple: Eliminar la frustración del aprendizaje. Ya sea ciencia o idiomas, la clave está en la metodología práctica y el uso de herramientas modernas."
+            </p>
+            
+            <div class="flex justify-center gap-4 mb-12">
+                <a href="mailto:infocursos@clasescarlosmartinez.site" class="text-slate-400 hover:text-white transition-colors text-sm">
+                    ✉️ infocursos@clasescarlosmartinez.site
+                </a>
+                <a href="https://wa.me/573103106954" class="text-slate-400 hover:text-white transition-colors text-sm">
+                    📱 +57 310 310 6954
+                </a>
+            </div>
+            
+            <p class="text-slate-600 text-xs">
+                © 2026 Carlos Martinez Academy. Todos los derechos reservados.
+            </p>
+        </div>
+    </footer>
+
+
+  <script defer src="/assets/site-shell.js"></script>
+</body>
+</html>

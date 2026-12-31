@@ -1,0 +1,1911 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leyes de Mendel - Genética Divertida</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --color-primario: #2ecc71;
+            --color-secundario: #27ae60;
+            --color-terciario: #16a085;
+            --color-fondo: #f0f9f4;
+            --color-texto: #2c3e50;
+            --color-blanco: #ffffff;
+            --color-gris-oscuro: #34495e;
+            --color-gris-medio: #7f8c8d;
+            --color-gris-claro: #ecf0f1;
+            --color-amarillo: #f39c12;
+            --color-rojo: #e74c3c;
+            --color-morado: #9b59b6;
+            --color-azul: #3498db;
+            --color-naranja: #e67e22;
+            --color-rosa: #e84393;
+            
+            --sombra-suave: 0 4px 12px rgba(0,0,0,0.08);
+            --sombra-media: 0 6px 20px rgba(0,0,0,0.12);
+            --sombra-fuerte: 0 10px 30px rgba(0,0,0,0.15);
+            --transition: all 0.3s ease;
+            --borde-redondeado: 20px;
+        }
+
+        .dark-mode {
+            --color-fondo: #1a1a2e;
+            --color-texto: #eaeaea;
+            --color-blanco: #16213e;
+            --color-gris-oscuro: #f8f9fa;
+            --color-gris-medio: #95a5a6;
+            --color-gris-claro: #2c3e50;
+            --sombra-suave: 0 4px 12px rgba(0,0,0,0.25);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+            background-color: var(--color-fondo);
+            color: var(--color-texto);
+            line-height: 1.7;
+            transition: var(--transition);
+            overflow-x: hidden;
+        }
+
+        .container { 
+            max-width: 1400px; 
+            margin: 0 auto; 
+            padding: 0 20px; 
+        }
+
+        /* --- NAVBAR MEJORADA --- */
+        .navbar {
+            background-color: var(--color-blanco);
+            box-shadow: var(--sombra-media);
+            padding: 1rem 0;
+            position: sticky; 
+            top: 0; 
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            background-color: rgba(255,255,255,0.97);
+            border-bottom: 3px solid var(--color-primario);
+        }
+
+        .dark-mode .navbar {
+            background-color: rgba(22, 33, 62, 0.97);
+        }
+        
+        .navbar .container { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+        }
+        
+        .navbar .logo { 
+            font-size: 1.8rem; 
+            font-weight: 900; 
+            color: var(--color-texto);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transition: var(--transition);
+        }
+        
+        .navbar .logo:hover { 
+            color: var(--color-primario);
+            transform: translateY(-2px);
+        }
+        
+        .logo-icon {
+            background: linear-gradient(135deg, var(--color-primario) 0%, var(--color-terciario) 100%);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 10px rgba(46, 204, 113, 0.4);
+        }
+        
+        .nav-menu {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+        
+        .nav-link {
+            text-decoration: none;
+            color: var(--color-texto);
+            font-weight: 600;
+            padding: 8px 15px;
+            border-radius: 25px;
+            transition: var(--transition);
+            position: relative;
+        }
+        
+        .nav-link:hover {
+            background-color: var(--color-primario);
+            color: white;
+            transform: translateY(-3px);
+        }
+        
+        .dark-mode-toggle { 
+            background: none; 
+            border: none; 
+            cursor: pointer; 
+            font-size: 1.5rem; 
+            padding: 10px;
+            border-radius: 50%;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            background-color: var(--color-gris-claro);
+        }
+        
+        .dark-mode-toggle:hover {
+            background-color: var(--color-primario);
+            color: white;
+            transform: rotate(30deg) scale(1.1);
+        }
+
+        /* --- HERO SECTION MEJORADA --- */
+        .hero {
+            background: linear-gradient(135deg, var(--color-primario) 0%, var(--color-secundario) 50%, var(--color-terciario) 100%);
+            color: white;
+            padding: 120px 0 80px;
+            margin-bottom: 60px;
+            position: relative;
+            overflow: hidden;
+            border-radius: 0 0 40px 40px;
+            text-align: center;
+        }
+
+        .hero::before, .hero::after {
+            content: "";
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+        }
+
+        .hero::before {
+            top: -150px;
+            left: -100px;
+        }
+
+        .hero::after {
+            bottom: -150px;
+            right: -100px;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            font-weight: 900;
+            line-height: 1.2;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            background: linear-gradient(to right, white, #ffeb3b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            margin-bottom: 40px;
+            opacity: 0.95;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 50px;
+            flex-wrap: wrap;
+        }
+
+        .stat {
+            background: rgba(255,255,255,0.2);
+            padding: 20px 30px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 900;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        /* --- SECCIONES DE CONTENIDO MEJORADAS --- */
+        .content-section {
+            background-color: var(--color-blanco);
+            border-radius: var(--borde-redondeado); 
+            padding: 50px; 
+            margin-bottom: 60px;
+            box-shadow: var(--sombra-suave);
+            transition: var(--transition);
+            border: 1px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .content-section:hover {
+            box-shadow: var(--sombra-media);
+            border-color: rgba(46, 204, 113, 0.3);
+            transform: translateY(-5px);
+        }
+        
+        .section-title {
+            color: var(--color-primario); 
+            padding-bottom: 20px; 
+            margin-bottom: 40px; 
+            font-size: 2.2rem;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100px;
+            height: 5px;
+            background: linear-gradient(90deg, var(--color-primario) 0%, var(--color-terciario) 100%);
+            border-radius: 3px;
+        }
+
+        /* --- BIOGRAFÍA EXTENDIDA --- */
+        .biography-timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .timeline-item {
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+        }
+
+        .timeline-year {
+            background: var(--color-primario);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: bold;
+            min-width: 120px;
+            text-align: center;
+            flex-shrink: 0;
+        }
+
+        .timeline-content {
+            background: var(--color-gris-claro);
+            padding: 20px;
+            border-radius: 15px;
+            flex-grow: 1;
+        }
+
+        /* --- LEYES CARDS MEJORADAS --- */
+        .laws-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            margin: 40px 0;
+        }
+
+        .law-card {
+            background: var(--color-blanco);
+            border-radius: 20px;
+            padding: 40px 30px;
+            box-shadow: var(--sombra-suave);
+            transition: var(--transition);
+            border: 3px solid transparent;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .law-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 8px;
+            background: linear-gradient(90deg, var(--color-primario), var(--color-terciario));
+        }
+
+        .law-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: var(--sombra-fuerte);
+            border-color: var(--color-primario);
+        }
+
+        .law-number {
+            background: linear-gradient(135deg, var(--color-primario), var(--color-terciario));
+            color: white;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            font-weight: 900;
+            margin: 0 auto 25px;
+            box-shadow: 0 8px 20px rgba(46, 204, 113, 0.4);
+            position: relative;
+            z-index: 1;
+        }
+
+        .law-title {
+            color: var(--color-primario);
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: 800;
+        }
+
+        .law-description {
+            text-align: center;
+            line-height: 1.8;
+            margin-bottom: 25px;
+            font-size: 1.1rem;
+        }
+
+        .law-example {
+            background: var(--color-gris-claro);
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: auto;
+            font-style: italic;
+        }
+
+        /* --- CUADRO DE PUNNETT MEJORADO --- */
+        .punnett-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin: 40px 0;
+        }
+
+        @media (max-width: 992px) {
+            .punnett-section {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .punnett-container {
+            padding: 30px;
+            background: linear-gradient(135deg, rgba(46, 204, 113, 0.05), rgba(22, 160, 133, 0.05));
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .punnett-controls {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .punnett-control {
+            padding: 10px 20px;
+            background: var(--color-blanco);
+            border: 2px solid var(--color-primario);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: bold;
+        }
+
+        .punnett-control:hover, .punnett-control.active {
+            background: var(--color-primario);
+            color: white;
+        }
+
+        .punnett-square {
+            display: grid;
+            grid-template-columns: 60px repeat(2, 100px);
+            grid-template-rows: 60px repeat(2, 100px);
+            gap: 8px;
+            background: var(--color-gris-claro);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: var(--sombra-media);
+        }
+
+        .punnett-cell {
+            background: var(--color-blanco);
+            border: 3px solid var(--color-primario);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            font-weight: bold;
+            border-radius: 10px;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .punnett-cell span { 
+            font-size: 0.8rem; 
+            font-weight: normal; 
+            margin-top: 5px;
+            color: var(--color-gris-medio);
+        }
+
+        .punnett-cell:hover {
+            background: var(--color-primario);
+            color: white;
+            transform: scale(1.1);
+            z-index: 10;
+            box-shadow: 0 5px 15px rgba(46, 204, 113, 0.4);
+        }
+
+        .punnett-header {
+            background: linear-gradient(135deg, var(--color-primario), var(--color-terciario));
+            color: white;
+            font-weight: bold;
+        }
+
+        .punnett-empty { 
+            background: transparent; 
+            border: none; 
+            cursor: default;
+        }
+
+        /* --- SIMULADOR GENÉTICO MEJORADO --- */
+        .genetics-simulator {
+            background: var(--color-blanco);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: var(--sombra-media);
+            margin: 40px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .simulator-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .simulator-title {
+            font-size: 1.8rem;
+            color: var(--color-primario);
+        }
+
+        .simulator-tabs {
+            display: flex;
+            gap: 10px;
+        }
+
+        .simulator-tab {
+            padding: 10px 20px;
+            background: var(--color-gris-claro);
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: var(--transition);
+        }
+
+        .simulator-tab:hover, .simulator-tab.active {
+            background: var(--color-primario);
+            color: white;
+        }
+
+        .controls-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .control-group { 
+            display: flex; 
+            flex-direction: column; 
+            gap: 12px; 
+        }
+
+        .control-label {
+            font-weight: bold;
+            color: var(--color-primario);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.1rem;
+        }
+
+        .control-label i {
+            font-size: 1.3rem;
+        }
+
+        .control-select, .control-input {
+            padding: 15px;
+            border: 2px solid var(--color-primario);
+            border-radius: 10px;
+            background: var(--color-blanco);
+            color: var(--color-texto);
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .control-select:focus, .control-input:focus {
+            outline: none;
+            border-color: var(--color-terciario);
+            box-shadow: 0 0 0 3px rgba(46, 204, 113, 0.2);
+        }
+
+        .action-btn {
+            padding: 18px 40px;
+            background: linear-gradient(135deg, var(--color-primario), var(--color-terciario));
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 800;
+            font-size: 1.2rem;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            justify-content: center;
+            box-shadow: 0 8px 20px rgba(46, 204, 113, 0.4);
+            width: fit-content;
+            margin: 30px auto;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .action-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 12px 25px rgba(46, 204, 113, 0.5);
+        }
+
+        .results-display {
+            margin-top: 40px;
+            padding: 30px;
+            background: linear-gradient(135deg, rgba(46, 204, 113, 0.1), rgba(22, 160, 133, 0.1));
+            border-radius: 15px;
+            border: 2px dashed var(--color-primario);
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .results-title {
+            text-align: center;
+            color: var(--color-primario);
+            margin-bottom: 25px;
+            font-size: 1.5rem;
+        }
+
+        .result-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .stat-card {
+            background: var(--color-blanco);
+            padding: 25px 20px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: var(--sombra-suave);
+            transition: var(--transition);
+            border: 2px solid transparent;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--color-primario);
+            box-shadow: var(--sombra-media);
+        }
+
+        .stat-value { 
+            font-size: 2.5rem; 
+            font-weight: 900; 
+            color: var(--color-primario); 
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--color-gris-medio);
+            font-weight: bold;
+        }
+
+        /* --- HUMOR NEGRO BOXES MEJORADAS --- */
+        .humor-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .humor-box {
+            background: linear-gradient(135deg, var(--color-morado), var(--color-rosa));
+            border-radius: 20px;
+            padding: 30px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(155, 89, 182, 0.3);
+        }
+
+        .humor-box:nth-child(2n) {
+            background: linear-gradient(135deg, var(--color-naranja), var(--color-amarillo));
+        }
+
+        .humor-box:nth-child(3n) {
+            background: linear-gradient(135deg, var(--color-azul), var(--color-primario));
+        }
+
+        .humor-icon {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 3rem;
+            opacity: 0.3;
+        }
+
+        .humor-title { 
+            font-size: 1.5rem; 
+            font-weight: 800; 
+            margin-bottom: 15px; 
+            text-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .humor-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* --- QUIZ MEJORADO --- */
+        .quiz-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin: 40px 0;
+        }
+
+        @media (max-width: 992px) {
+            .quiz-section {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .quiz-card {
+            background: var(--color-blanco);
+            border-radius: 20px;
+            padding: 35px;
+            box-shadow: var(--sombra-suave);
+            transition: var(--transition);
+            border: 2px solid transparent;
+        }
+
+        .quiz-card:hover {
+            border-color: var(--color-primario);
+            transform: translateY(-5px);
+            box-shadow: var(--sombra-media);
+        }
+
+        .quiz-question {
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 25px;
+            color: var(--color-texto);
+        }
+
+        .quiz-options { 
+            display: flex; 
+            flex-direction: column; 
+            gap: 15px; 
+            margin-top: 15px; 
+        }
+
+        .quiz-option {
+            padding: 18px 20px;
+            background: var(--color-gris-claro);
+            border-radius: 12px;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: var(--transition);
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .quiz-option:hover { 
+            border-color: var(--color-primario); 
+            background: rgba(46, 204, 113, 0.1); 
+            transform: translateX(10px);
+        }
+        
+        .quiz-option.correct { 
+            background: #d4edda; 
+            border-color: #28a745; 
+            color: #155724;
+        }
+        
+        .quiz-option.wrong { 
+            background: #f8d7da; 
+            border-color: #dc3545; 
+            color: #721c24;
+        }
+
+        .quiz-feedback {
+            margin-top: 25px;
+            padding: 15px;
+            border-radius: 10px;
+            font-weight: bold;
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .quiz-score {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--color-primario);
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        /* --- EJEMPLOS HUMANOS --- */
+        .human-examples {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .example-card {
+            background: var(--color-blanco);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: var(--sombra-suave);
+            transition: var(--transition);
+            border-top: 5px solid var(--color-primario);
+        }
+
+        .example-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--sombra-media);
+        }
+
+        .example-icon {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--color-primario);
+        }
+
+        .example-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: var(--color-texto);
+        }
+
+        /* --- GLOSARIO --- */
+        .glossary-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 40px 0;
+        }
+
+        .glossary-term {
+            background: var(--color-gris-claro);
+            padding: 20px;
+            border-radius: 15px;
+            transition: var(--transition);
+            border-left: 5px solid var(--color-primario);
+        }
+
+        .glossary-term:hover {
+            background: var(--color-blanco);
+            box-shadow: var(--sombra-suave);
+            transform: translateY(-5px);
+        }
+
+        .term-name {
+            font-weight: bold;
+            color: var(--color-primario);
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        /* --- FOOTER --- */
+        .footer {
+            background: var(--color-gris-oscuro);
+            color: white;
+            padding: 60px 0 30px;
+            margin-top: 80px;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h3 {
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+            color: var(--color-primario);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: var(--color-gris-medio);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--color-primario);
+            padding-left: 10px;
+        }
+
+        .footer-bottom {
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.9rem;
+            color: var(--color-gris-medio);
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.8rem; }
+            .hero p { font-size: 1.2rem; }
+            .navbar .container { flex-direction: column; gap: 20px; }
+            .nav-menu { flex-wrap: wrap; justify-content: center; }
+            .content-section { padding: 30px; }
+            .punnett-square { 
+                grid-template-columns: 50px repeat(2, 80px); 
+                grid-template-rows: 50px repeat(2, 80px); 
+            }
+            .stat-number { font-size: 2rem; }
+            .hero-stats { gap: 20px; }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 { font-size: 2.2rem; }
+            .section-title { font-size: 1.8rem; }
+            .law-card { padding: 30px 20px; }
+            .laws-container { grid-template-columns: 1fr; }
+        }
+    </style>
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/assets/site-shell.css">
+  <meta name="site-route" content="/guias-estudio/biologia-segundaria/genetica/leyes-de-mendel">
+  <meta name="site-category" content="Biología">
+  <meta name="site-label" content="Leyes de Mendel">
+</head>
+<body>
+    <header class="navbar">
+        <div class="container">
+            <a href="#" class="logo">
+                <div class="logo-icon">🧬</div>
+                <span>Genética Mendeliana</span>
+            </a>
+            <ul class="nav-menu">
+                <li><a href="#leyes" class="nav-link">Leyes</a></li>
+                <li><a href="#simulador" class="nav-link">Simulador</a></li>
+                <li><a href="#ejemplos" class="nav-link">Ejemplos</a></li>
+                <li><a href="#quiz" class="nav-link">Quiz</a></li>
+                <li><a href="#glosario" class="nav-link">Glosario</a></li>
+            </ul>
+            <button class="dark-mode-toggle" id="darkModeToggle">
+                <span id="darkModeIcon">🌙</span>
+            </button>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Leyes de Mendel: Guisantes y Genética 🧬</h1>
+                <p>Descubre los secretos de la herencia genética mientras Mendel cultivaba guisantes... y mucha paciencia. Porque la genética no es solo ADN, ¡es también sentido del humor!</p>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <span class="stat-number">8</span>
+                        <span class="stat-label">Años experimentando</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">28,000</span>
+                        <span class="stat-label">Plantas de guisantes</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">3</span>
+                        <span class="stat-label">Leyes fundamentales</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">34</span>
+                        <span class="stat-label">Años ignorado</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="container">
+        <!-- SECCIÓN BIOGRAFÍA EXTENDIDA -->
+        <section class="content-section">
+            <h2 class="section-title"><i class="fas fa-user-tie"></i> Gregor Mendel: El Monje de los Guisantes</h2>
+            <div class="mendel-character" style="text-align: center; margin: 30px 0;">
+                <div style="font-size: 6rem; margin-bottom: 20px;">🧑‍🌾</div>
+                <p style="font-style: italic; font-size: 1.2rem;">"Pasé 8 años mirando guisantes. No, no había TikTok, pero había mucho aburrimiento y descubrimientos revolucionarios."</p>
+            </div>
+            <p>Gregor Mendel (1822-1884) fue un monje agustino que descubrió los principios básicos de la herencia genética. Sus experimentos con más de 28,000 plantas de guisantes sentaron las bases de la genética moderna, aunque su trabajo fue ignorado durante 34 años.</p>
+            
+            <div class="biography-timeline">
+                <div class="timeline-item">
+                    <div class="timeline-year">1822</div>
+                    <div class="timeline-content">
+                        <strong>Nacimiento en Heinzendorf</strong>
+                        <p>Johann Mendel nace en una familia campesina. Nadie imaginaba que sería el padre de la genética.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">1843</div>
+                    <div class="timeline-content">
+                        <strong>Ingresa al monasterio</strong>
+                        <p>Toma el nombre de Gregor y empieza a estudiar ciencia, aunque suspende el examen para profesor dos veces.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">1856-1863</div>
+                    <div class="timeline-content">
+                        <strong>Los años de los guisantes</strong>
+                        <p>Cultiva y cruza meticulosamente 28,000 plantas de guisantes. Descubre las leyes de la herencia pero nadie le hace caso.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">1900</div>
+                    <div class="timeline-content">
+                        <strong>Redescubrimiento</strong>
+                        <p>Tres científicos redescubren su trabajo 16 años después de su muerte. Finalmente recibe el crédito que merecía.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN LEYES DE MENDEL -->
+        <section id="leyes" class="content-section">
+            <h2 class="section-title"><i class="fas fa-book"></i> Las Tres Leyes de Mendel</h2>
+            <p style="margin-bottom: 30px;">Mendel estableció tres principios fundamentales que explican cómo se transmiten los caracteres hereditarios. Aquí los presentamos con humor y claridad:</p>
+            
+            <div class="laws-container">
+                <div class="law-card">
+                    <div class="law-number">1</div>
+                    <h3 class="law-title">Ley de la Uniformidad</h3>
+                    <p class="law-description">Cuando cruzas dos razas puras para un carácter (AA x aa), toda la primera generación (F1) es idéntica (Aa). El rasgo dominante se impone como un dictador genético.</p>
+                    <div style="text-align: center; font-weight: bold; font-size: 1.3rem; margin: 20px 0;">AA × aa → <span style="color: var(--color-primario);">Aa (100%)</span></div>
+                    <div class="law-example">
+                        <strong>Ejemplo en humanos:</strong> Si un padre tiene ojos marrones puros (BB) y otro azules puros (bb), todos los hijos tendrán ojos marrones (Bb).
+                    </div>
+                </div>
+                <div class="law-card">
+                    <div class="law-number">2</div>
+                    <h3 class="law-title">Ley de la Segregación</h3>
+                    <p class="law-description">Los alelos se separan durante la formación de gametos. En la segunda generación (F2), reaparece el rasgo recesivo que parecía haber desaparecido. ¡Sorpresa genética!</p>
+                    <div style="text-align: center; font-weight: bold; font-size: 1.3rem; margin: 20px 0;">Aa × Aa → <span style="color: var(--color-primario);">1AA : 2Aa : 1aa</span></div>
+                    <div class="law-example">
+                        <strong>Ejemplo en humanos:</strong> Dos padres con ojos marrones heterocigotos (Bb) pueden tener un hijo con ojos azules (bb).
+                    </div>
+                </div>
+                <div class="law-card">
+                    <div class="law-number">3</div>
+                    <h3 class="law-title">Ley de la Independencia</h3>
+                    <p class="law-description">Diferentes rasgos se heredan independientemente. El color de los ojos no está relacionado con la capacidad de enrollar la lengua. Son como roommates genéticos.</p>
+                    <div style="text-align: center; font-weight: bold; font-size: 1.3rem; margin: 20px 0;">AaBb × AaBb → <span style="color: var(--color-primario);">9:3:3:1</span></div>
+                    <div class="law-example">
+                        <strong>Ejemplo en humanos:</strong> El color del pelo y el grupo sanguíneo se heredan de forma independiente (excepto en genes ligados).
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN CUADRO DE PUNNETT -->
+        <section class="content-section">
+            <h2 class="section-title"><i class="fas fa-table"></i> El Cuadro de Punnett</h2>
+            <p>Reginald Punnett inventó este cuadro para visualizar las combinaciones genéticas posibles. Es como el Tinder de los genes.</p>
+            
+            <div class="punnett-section">
+                <div class="punnett-container">
+                    <h3 style="color: var(--color-primario); margin-bottom: 20px;">Cruce Monohíbrido (Aa × Aa)</h3>
+                    <div class="punnett-controls">
+                        <button class="punnett-control active" onclick="changePunnettType('mono')">1 Rasgo</button>
+                        <button class="punnett-control" onclick="changePunnettType('di')">2 Rasgos</button>
+                    </div>
+                    <div id="monohybrid-punnett" class="punnett-square">
+                        <div class="punnett-cell punnett-empty"></div>
+                        <div class="punnett-cell punnett-header">A</div>
+                        <div class="punnett-cell punnett-header">a</div>
+                        <div class="punnett-cell punnett-header">A</div>
+                        <div class="punnett-cell">AA <span>Hom. Dom.</span></div>
+                        <div class="punnett-cell">Aa <span>Het. Dom.</span></div>
+                        <div class="punnett-cell punnett-header">a</div>
+                        <div class="punnett-cell">Aa <span>Het. Dom.</span></div>
+                        <div class="punnett-cell" style="color: var(--color-rojo); background-color: rgba(231, 76, 60, 0.1);">aa <span>Hom. Rec.</span></div>
+                    </div>
+                    <div style="text-align: center; margin-top: 30px;">
+                        <h4 style="color: var(--color-primario);">Resultados Fenotípicos:</h4>
+                        <div style="display: flex; justify-content: center; gap: 30px; margin-top: 15px; flex-wrap: wrap;">
+                            <div><span style="font-weight: bold;">75%</span> Dominante (Verde)</div>
+                            <div><span style="font-weight: bold; color: var(--color-rojo);">25%</span> Recesivo (Amarillo)</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="punnett-container">
+                    <h3 style="color: var(--color-primario); margin-bottom: 20px;">Cruce Dihíbrido (AaBb × AaBb)</h3>
+                    <div id="dihybrid-punnett" class="punnett-square" style="display: none; grid-template-columns: 60px repeat(4, 70px); grid-template-rows: 60px repeat(4, 70px);">
+                        <!-- Se llenará con JavaScript -->
+                    </div>
+                    <div id="dihybrid-results" style="text-align: center; margin-top: 30px; display: none;">
+                        <h4 style="color: var(--color-primario);">Proporción Fenotípica:</h4>
+                        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 15px;">
+                            <div>9/16 <span style="color: var(--color-primario);">(56.25%)</span> Dominante en ambos</div>
+                            <div>3/16 <span style="color: var(--color-naranja);">(18.75%)</span> Dominante en A, Recesivo en B</div>
+                            <div>3/16 <span style="color: var(--color-azul);">(18.75%)</span> Recesivo en A, Dominante en B</div>
+                            <div>1/16 <span style="color: var(--color-rojo);">(6.25%)</span> Recesivo en ambos</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN SIMULADOR GENÉTICO -->
+        <section id="simulador" class="content-section">
+            <h2 class="section-title"><i class="fas fa-flask"></i> Simulador de Genética Mendeliana</h2>
+            <p>Experimenta con diferentes combinaciones genéticas y descubre qué sucede cuando los genes se mezclan. ¡Crea tus propios guisantes virtuales!</p>
+            
+            <div class="genetics-simulator">
+                <div class="simulator-header">
+                    <div class="simulator-title">Laboratorio de Guisantes Virtuales</div>
+                    <div class="simulator-tabs">
+                        <button class="simulator-tab active" onclick="changeSimulatorTab('mono')">1 Carácter</button>
+                        <button class="simulator-tab" onclick="changeSimulatorTab('di')">2 Caracteres</button>
+                        <button class="simulator-tab" onclick="changeSimulatorTab('human')">Ejemplos Humanos</button>
+                    </div>
+                </div>
+                
+                <!-- Simulador Monohíbrido -->
+                <div id="monohybrid-simulator">
+                    <div class="controls-grid">
+                        <div class="control-group">
+                            <label class="control-label"><i class="fas fa-mars"></i> Padre (Genotipo):</label>
+                            <select id="parent1-mono" class="control-select">
+                                <option value="AA">AA (Homocigoto Dominante)</option>
+                                <option value="Aa" selected>Aa (Heterocigoto)</option>
+                                <option value="aa">aa (Homocigoto Recesivo)</option>
+                            </select>
+                        </div>
+                        <div class="control-group">
+                            <label class="control-label"><i class="fas fa-venus"></i> Madre (Genotipo):</label>
+                            <select id="parent2-mono" class="control-select">
+                                <option value="AA">AA (Homocigoto Dominante)</option>
+                                <option value="Aa" selected>Aa (Heterocigoto)</option>
+                                <option value="aa">aa (Homocigoto Recesivo)</option>
+                            </select>
+                        </div>
+                        <div class="control-group">
+                            <label class="control-label"><i class="fas fa-leaf"></i> Carácter:</label>
+                            <select id="trait-mono" class="control-select">
+                                <option value="color">Color del guisante</option>
+                                <option value="texture">Textura del guisante</option>
+                                <option value="height">Altura de la planta</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Simulador Dihíbrido -->
+                <div id="dihybrid-simulator" style="display: none;">
+                    <div class="controls-grid">
+                        <div class="control-group">
+                            <label class="control-label"><i class="fas fa-mars"></i> Padre (Genotipo):</label>
+                            <select id="parent1-di" class="control-select">
+                                <option value="AABB">AABB (Doble Dominante)</option>
+                                <option value="AaBb" selected>AaBb (Doble Heterocigoto)</option>
+                                <option value="aabb">aabb (Doble Recesivo)</option>
+                            </select>
+                        </div>
+                        <div class="control-group">
+                            <label class="control-label"><i class="fas fa-venus"></i> Madre (Genotipo):</label>
+                            <select id="parent2-di" class="control-select">
+                                <option value="AABB">AABB (Doble Dominante)</option>
+                                <option value="AaBb" selected>AaBb (Doble Heterocigoto)</option>
+                                <option value="aabb">aabb (Doble Recesivo)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Simulador Ejemplos Humanos -->
+                <div id="human-simulator" style="display: none;">
+                    <div class="controls-grid">
+                        <div class="control-group">
+                            <label class="control-label"><i class="fas fa-user"></i> Rasgo Humano:</label>
+                            <select id="human-trait" class="control-select">
+                                <option value="earwax">Tipo de cerumen</option>
+                                <option value="tongue">Capacidad de enrollar lengua</option>
+                                <option value="widow">Pico de viuda</option>
+                                <option value="blood">Grupo sanguíneo ABO</option>
+                            </select>
+                        </div>
+                        <div class="control-group">
+                            <label class="control-label"><i class="fas fa-mars"></i> Genotipo Padre:</label>
+                            <select id="parent1-human" class="control-select">
+                                <!-- Se llenará dinámicamente -->
+                            </select>
+                        </div>
+                        <div class="control-group">
+                            <label class="control-label"><i class="fas fa-venus"></i> Genotipo Madre:</label>
+                            <select id="parent2-human" class="control-select">
+                                <!-- Se llenará dinámicamente -->
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="action-btn" onclick="simulateGenetics()">
+                    <i class="fas fa-vial"></i> Realizar Cruzamiento
+                </button>
+                
+                <div id="results" class="results-display">
+                    <h3 class="results-title">Resultados del Cruzamiento</h3>
+                    <div id="results-description"></div>
+                    <div class="result-stats" id="stats-container"></div>
+                    <div id="offspring-visualization" style="margin-top: 30px; text-align: center;"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN HUMOR GENÉTICO -->
+        <section class="content-section">
+            <h2 class="section-title"><i class="fas fa-laugh-squint"></i> Humor Genético</h2>
+            <p>La genética puede ser complicada, pero el humor ayuda a digerirla. Aquí algunas perlas de sabiduría (y sarcasmo) genético:</p>
+            
+            <div class="humor-container">
+                <div class="humor-box">
+                    <div class="humor-icon">🧬</div>
+                    <div class="humor-content">
+                        <div class="humor-title">Cuando suspendes Genética</div>
+                        <p>"Si tus padres no tenían hijos, es probable que tú tampoco los tengas." - Ley de Mendel sobre la desesperación estudiantil</p>
+                    </div>
+                </div>
+                <div class="humor-box">
+                    <div class="humor-icon">🫛</div>
+                    <div class="humor-content">
+                        <div class="humor-title">Sobre los guisantes de Mendel</div>
+                        <p>"Pasé 8 años contando guisantes. Hoy tendría 2 millones de seguidores en TikTok mostrando mis 'satisfying videos' de clasificación."</p>
+                    </div>
+                </div>
+                <div class="humor-box">
+                    <div class="humor-icon">👨‍🔬</div>
+                    <div class="humor-content">
+                        <div class="humor-title">Sobre el reconocimiento</div>
+                        <p>"Mi trabajo fue ignorado 34 años. Hoy un youtuber hace un video mediocre y tiene un millón de visitas en un día. Los tiempos han cambiado."</p>
+                    </div>
+                </div>
+                <div class="humor-box">
+                    <div class="humor-icon">🧪</div>
+                    <div class="humor-content">
+                        <div class="humor-title">Sobre la herencia</div>
+                        <p>"Lo único que heredé de mi padre fue su deuda estudiantil. Gracias, genética."</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN EJEMPLOS HUMANOS -->
+        <section id="ejemplos" class="content-section">
+            <h2 class="section-title"><i class="fas fa-users"></i> Ejemplos de Herencia en Humanos</h2>
+            <p>Las leyes de Mendel no solo aplican a guisantes. Estos son algunos ejemplos de herencia mendeliana en humanos:</p>
+            
+            <div class="human-examples">
+                <div class="example-card">
+                    <div class="example-icon">👁️</div>
+                    <div class="example-title">Color de Ojos</div>
+                    <p>El color marrón (B) es dominante sobre el azul (b). Dos padres con ojos marrones heterocigotos (Bb) tienen un 25% de probabilidad de tener un hijo con ojos azules (bb).</p>
+                    <div style="margin-top: 15px; padding: 10px; background: var(--color-gris-claro); border-radius: 10px; font-size: 0.9rem;">
+                        <strong>Genética:</strong> Bb × Bb → 1BB:2Bb:1bb
+                    </div>
+                </div>
+                <div class="example-card">
+                    <div class="example-icon">👅</div>
+                    <div class="example-title">Lengua Enrollable</div>
+                    <p>La capacidad de enrollar la lengua (R) es dominante sobre no poder hacerlo (r). Aproximadamente el 65-81% de las personas pueden hacerlo.</p>
+                    <div style="margin-top: 15px; padding: 10px; background: var(--color-gris-claro); border-radius: 10px; font-size: 0.9rem;">
+                        <strong>Curiosidad:</strong> Algunos estudios sugieren que también influye el ambiente.
+                    </div>
+                </div>
+                <div class="example-card">
+                    <div class="example-icon">🩸</div>
+                    <div class="example-title">Grupo Sanguíneo ABO</div>
+                    <p>Un ejemplo de alelos múltiples. A y B son codominantes, O es recesivo. Un padre A (AO) y uno B (BO) pueden tener un hijo O (OO).</p>
+                    <div style="margin-top: 15px; padding: 10px; background: var(--color-gris-claro); border-radius: 10px; font-size: 0.9rem;">
+                        <strong>Compatibilidad:</strong> O- es donante universal, AB+ es receptor universal.
+                    </div>
+                </div>
+                <div class="example-card">
+                    <div class="example-icon">👂</div>
+                    <div class="example-title">Tipo de Cerumen</div>
+                    <p>Cerumen húmedo (W) es dominante sobre seco (w). Más común en europeos y africanos el húmedo, en asiáticos el seco.</p>
+                    <div style="margin-top: 15px; padding: 10px; background: var(--color-gris-claro); border-radius: 10px; font-size: 0.9rem;">
+                        <strong>Dato curioso:</strong> El tipo de cerumen está relacionado con la producción de sudor.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN QUIZ -->
+        <section id="quiz" class="content-section">
+            <h2 class="section-title"><i class="fas fa-question-circle"></i> Mendel Exam: ¿Eres un Genio Genético?</h2>
+            <p>Pon a prueba tus conocimientos sobre las leyes de Mendel con este quiz. ¡Cuidado con las respuestas trampa!</p>
+            
+            <div class="quiz-section">
+                <div class="quiz-card">
+                    <div class="quiz-question">1. Si cruzas un guisante Aa con otro aa, ¿qué porcentaje de la descendencia mostrará el fenotipo recesivo?</div>
+                    <div class="quiz-options">
+                        <div class="quiz-option" onclick="checkAnswer(this, false, 1)">
+                            <span>A</span> 0% - Todos son verdes como Hulk.
+                        </div>
+                        <div class="quiz-option" onclick="checkAnswer(this, true, 1)">
+                            <span>B</span> 50% - Mitad y mitad, como el café bien mezclado.
+                        </div>
+                        <div class="quiz-option" onclick="checkAnswer(this, false, 1)">
+                            <span>C</span> 25% - Uno de cada cuatro, como las temporadas buenas de tu serie favorita.
+                        </div>
+                        <div class="quiz-option" onclick="checkAnswer(this, false, 1)">
+                            <span>D</span> 100% - Si fuera así, Mendel se habría ahorrado muchos guisantes.
+                        </div>
+                    </div>
+                    <div id="feedback-1" class="quiz-feedback"></div>
+                </div>
+                
+                <div class="quiz-card">
+                    <div class="quiz-question">2. Mendel trabajó principalmente con guisantes porque:</div>
+                    <div class="quiz-options">
+                        <div class="quiz-option" onclick="checkAnswer(this, false, 2)">
+                            <span>A</span> Eran baratos y fáciles de encontrar en el mercado.
+                        </div>
+                        <div class="quiz-option" onclick="checkAnswer(this, false, 2)">
+                            <span>B</span> Le encantaba la sopa de guisantes.
+                        </div>
+                        <div class="quiz-option" onclick="checkAnswer(this, true, 2)">
+                            <span>C</span> Tenían características claramente distinguibles y eran fáciles de cruzar.
+                        </div>
+                        <div class="quiz-option" onclick="checkAnswer(this, false, 2)">
+                            <span>D</span> Los conejos de laboratorio se comían los guisantes de otras plantas.
+                        </div>
+                    </div>
+                    <div id="feedback-2" class="quiz-feedback"></div>
+                </div>
+            </div>
+            
+            <div class="quiz-section">
+                <div class="quiz-card">
+                    <div class="quiz-question">3. En un cruce dihíbrido AaBb × AaBb, ¿cuál es la probabilidad de obtener un individuo doble recesivo (aabb)?</div>
+                    <div class="quiz-options">
+                        <div class="quiz-option" onclick="checkAnswer(this, false, 3)">
+                            <span>A</span> 1/4 (25%)
+                        </div>
+                        <div class="quiz-option" onclick="checkAnswer(this, false, 3)">
+                            <span>B</span> 1/8 (12.5%)
+                        </div>
+                        <div class="quiz-option" onclick="checkAnswer(this, true, 3)">
+                            <span>C</span> 1/16 (6.25%)
+                        </div>
+                        <div class="quiz-option" onclick="checkAnswer(this, false, 3)">
+                            <span>D</span> 1/32 (3.125%)
+                        </div>
+                    </div>
+                    <div id="feedback-3" class="quiz-feedback"></div>
+                </div>
+                
+                <div class="quiz-card">
+                    <div class="quiz-question">4. ¿Por qué el trabajo de Mendel fue ignorado durante 34 años?</div>
+                    <div class="quiz-options">
+                        <div class="quiz-option" onclick="checkAnswer(this, false, 4)">
+                            <span>A</span> Porque publicó en una revista de jardinería en lugar de ciencia.
+                        </div>
+                        <div class="quiz-option" onclick="checkAnswer(this, true, 4)">
+                            <span>B</span> Porque sus conceptos eran muy avanzados para su tiempo y no se comprendieron.
+                        </div>
+                        <div class="quiz-option" onclick="checkAnswer(this, false, 4)">
+                            <span>C</span> Porque había un científico más famoso que le robó el crédito.
+                        </div>
+                        <div class="quiz-option" onclick="checkAnswer(this, false, 4)">
+                            <span>D</span> Porque no tenía redes sociales para promocionar su trabajo.
+                        </div>
+                    </div>
+                    <div id="feedback-4" class="quiz-feedback"></div>
+                </div>
+            </div>
+            
+            <div class="quiz-score" id="quiz-score">Puntuación: 0/4</div>
+        </section>
+
+        <!-- SECCIÓN GLOSARIO -->
+        <section id="glosario" class="content-section">
+            <h2 class="section-title"><i class="fas fa-book-open"></i> Glosario Genético</h2>
+            <p>Terminología básica para no perderte en el mundo de la genética mendeliana:</p>
+            
+            <div class="glossary-container">
+                <div class="glossary-term">
+                    <div class="term-name">Alelo</div>
+                    <div>Versión diferente de un gen. Ejemplo: el alelo para ojos marrones y el alelo para ojos azules.</div>
+                </div>
+                <div class="glossary-term">
+                    <div class="term-name">Genotipo</div>
+                    <div>Combinación de alelos que posee un organismo. Ejemplo: BB, Bb o bb para color de ojos.</div>
+                </div>
+                <div class="glossary-term">
+                    <div class="term-name">Fenotipo</div>
+                    <div>Característica observable resultante del genotipo. Ejemplo: ojos marrones o azules.</div>
+                </div>
+                <div class="glossary-term">
+                    <div class="term-name">Homocigoto</div>
+                    <div>Individuo con dos alelos iguales para un gen. Ejemplo: BB (homocigoto dominante) o bb (homocigoto recesivo).</div>
+                </div>
+                <div class="glossary-term">
+                    <div class="term-name">Heterocigoto</div>
+                    <div>Individuo con dos alelos diferentes para un gen. Ejemplo: Bb.</div>
+                </div>
+                <div class="glossary-term">
+                    <div class="term-name">Dominante</div>
+                    <div>Alelo que se expresa aunque haya solo una copia. Se representa con letra mayúscula (B).</div>
+                </div>
+                <div class="glossary-term">
+                    <div class="term-name">Recesivo</div>
+                    <div>Alelo que solo se expresa si hay dos copias. Se representa con letra minúscula (b).</div>
+                </div>
+                <div class="glossary-term">
+                    <div class="term-name">Gameto</div>
+                    <div>Célula sexual (óvulo o espermatozoide) que contiene la mitad de la información genética.</div>
+                </div>
+                <div class="glossary-term">
+                    <div class="term-name">Cuadro de Punnett</div>
+                    <div>Herramienta para predecir las probabilidades de los genotipos de la descendencia.</div>
+                </div>
+                <div class="glossary-term">
+                    <div class="term-name">F1 y F2</div>
+                    <div>Primera generación filial (hijos) y segunda generación filial (nietos) en un cruzamiento.</div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Genética Mendeliana</h3>
+                    <p>Una introducción divertida y educativa a las leyes de Mendel y los principios de la herencia genética.</p>
+                    <div style="margin-top: 20px; font-size: 2rem;">
+                        🧬 🫛 👨‍🔬
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Enlaces Rápidos</h3>
+                    <ul class="footer-links">
+                        <li><a href="#leyes">Las Tres Leyes</a></li>
+                        <li><a href="#simulador">Simulador Genético</a></li>
+                        <li><a href="#ejemplos">Ejemplos Humanos</a></li>
+                        <li><a href="#quiz">Quiz Mendeliano</a></li>
+                        <li><a href="#glosario">Glosario</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Recursos Adicionales</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Biografía completa de Mendel</a></li>
+                        <li><a href="#">Experimentos originales</a></li>
+                        <li><a href="#">Genética moderna</a></li>
+                        <li><a href="#">Herencia no mendeliana</a></li>
+                        <li><a href="#">Proyectos de genética para estudiantes</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2023 Genética Mendeliana - Una producción educativa con humor | "La paciencia es una virtud, pero la posteridad es lenta" - Mendel (probablemente)</p>
+                <p style="margin-top: 10px; font-size: 0.8rem;">Este sitio es educativo. No use guisantes reales sin supervisión de un adulto.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Dark Mode Toggle
+        const toggleBtn = document.getElementById('darkModeToggle');
+        const icon = document.getElementById('darkModeIcon');
+        toggleBtn.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            icon.textContent = document.body.classList.contains('dark-mode') ? '☀️' : '🌙';
+            localStorage.setItem('darkMode', document.body.classList.contains('dark-mode'));
+        });
+
+        // Cargar preferencia de modo oscuro
+        if (localStorage.getItem('darkMode') === 'true') {
+            document.body.classList.add('dark-mode');
+            icon.textContent = '☀️';
+        }
+
+        // Cambiar tipo de cuadro de Punnett
+        function changePunnettType(type) {
+            const monoBtn = document.querySelector('.punnett-controls button:nth-child(1)');
+            const diBtn = document.querySelector('.punnett-controls button:nth-child(2)');
+            const monoPunnett = document.getElementById('monohybrid-punnett');
+            const diPunnett = document.getElementById('dihybrid-punnett');
+            const diResults = document.getElementById('dihybrid-results');
+            
+            if (type === 'mono') {
+                monoBtn.classList.add('active');
+                diBtn.classList.remove('active');
+                monoPunnett.style.display = 'grid';
+                diPunnett.style.display = 'none';
+                diResults.style.display = 'none';
+            } else {
+                monoBtn.classList.remove('active');
+                diBtn.classList.add('active');
+                monoPunnett.style.display = 'none';
+                diPunnett.style.display = 'grid';
+                diResults.style.display = 'block';
+                generateDihybridPunnett();
+            }
+        }
+
+        // Generar cuadro de Punnett dihíbrido
+        function generateDihybridPunnett() {
+            const gametes = ['AB', 'Ab', 'aB', 'ab'];
+            const container = document.getElementById('dihybrid-punnett');
+            container.innerHTML = '';
+            
+            // Encabezados
+            container.appendChild(createPunnettCell('', 'punnett-empty'));
+            gametes.forEach(g => container.appendChild(createPunnettCell(g, 'punnett-header')));
+            
+            // Filas
+            for (let i = 0; i < 4; i++) {
+                container.appendChild(createPunnettCell(gametes[i], 'punnett-header'));
+                for (let j = 0; j < 4; j++) {
+                    const genotype = gametes[i][0] + gametes[j][0] + gametes[i][1] + gametes[j][1];
+                    const sortedGenotype = genotype.split('').sort().join('');
+                    const phenotype = getDihybridPhenotype(sortedGenotype);
+                    container.appendChild(createPunnettCell(sortedGenotype, 'punnett-cell', phenotype));
+                }
+            }
+        }
+
+        function createPunnettCell(content, className, tooltip = '') {
+            const div = document.createElement('div');
+            div.className = className;
+            div.innerHTML = content;
+            if (tooltip) {
+                div.title = tooltip;
+            }
+            return div;
+        }
+
+        function getDihybridPhenotype(genotype) {
+            if (genotype.includes('aa') && genotype.includes('bb')) return 'Recesivo en ambos';
+            if (genotype.includes('aa')) return 'Recesivo en A, Dominante en B';
+            if (genotype.includes('bb')) return 'Dominante en A, Recesivo en B';
+            return 'Dominante en ambos';
+        }
+
+        // Cambiar pestañas del simulador
+        function changeSimulatorTab(tab) {
+            const tabs = document.querySelectorAll('.simulator-tab');
+            tabs.forEach(t => t.classList.remove('active'));
+            
+            const monoSim = document.getElementById('monohybrid-simulator');
+            const diSim = document.getElementById('dihybrid-simulator');
+            const humanSim = document.getElementById('human-simulator');
+            
+            monoSim.style.display = 'none';
+            diSim.style.display = 'none';
+            humanSim.style.display = 'none';
+            
+            if (tab === 'mono') {
+                document.querySelector('.simulator-tab:nth-child(1)').classList.add('active');
+                monoSim.style.display = 'block';
+            } else if (tab === 'di') {
+                document.querySelector('.simulator-tab:nth-child(2)').classList.add('active');
+                diSim.style.display = 'block';
+            } else {
+                document.querySelector('.simulator-tab:nth-child(3)').classList.add('active');
+                humanSim.style.display = 'block';
+                setupHumanSimulator();
+            }
+        }
+
+        // Configurar simulador humano
+        function setupHumanSimulator() {
+            const traitSelect = document.getElementById('human-trait');
+            const parent1Select = document.getElementById('parent1-human');
+            const parent2Select = document.getElementById('parent2-human');
+            
+            const options = {
+                earwax: [
+                    {value: 'WW', text: 'WW (Cerumen húmedo homocigoto)'},
+                    {value: 'Ww', text: 'Ww (Cerumen húmedo heterocigoto)'},
+                    {value: 'ww', text: 'ww (Cerumen seco)'}
+                ],
+                tongue: [
+                    {value: 'RR', text: 'RR (Enrolla lengua homocigoto)'},
+                    {value: 'Rr', text: 'Rr (Enrolla lengua heterocigoto)'},
+                    {value: 'rr', text: 'rr (No enrolla lengua)'}
+                ],
+                widow: [
+                    {value: 'WW', text: 'WW (Pico de viuda homocigoto)'},
+                    {value: 'Ww', text: 'Ww (Pico de viuda heterocigoto)'},
+                    {value: 'ww', text: 'ww (Sin pico de viuda)'}
+                ],
+                blood: [
+                    {value: 'AA', text: 'AA (Grupo A homocigoto)'},
+                    {value: 'AO', text: 'AO (Grupo A heterocigoto)'},
+                    {value: 'BB', text: 'BB (Grupo B homocigoto)'},
+                    {value: 'BO', text: 'BO (Grupo B heterocigoto)'},
+                    {value: 'AB', text: 'AB (Grupo AB)'},
+                    {value: 'OO', text: 'OO (Grupo O)'}
+                ]
+            };
+            
+            const selectedTrait = traitSelect.value;
+            const traitOptions = options[selectedTrait];
+            
+            parent1Select.innerHTML = '';
+            parent2Select.innerHTML = '';
+            
+            traitOptions.forEach(option => {
+                parent1Select.add(new Option(option.text, option.value));
+                parent2Select.add(new Option(option.text, option.value));
+            });
+            
+            parent1Select.value = traitOptions[1]?.value || traitOptions[0]?.value;
+            parent2Select.value = traitOptions[1]?.value || traitOptions[0]?.value;
+        }
+
+        // Simulador de Genética mejorado
+        function simulateGenetics() {
+            const activeTab = document.querySelector('.simulator-tab.active').textContent;
+            let resultsDescription = '';
+            let statsHTML = '';
+            
+            if (activeTab.includes('1')) {
+                // Simulación monohíbrida
+                const p1 = document.getElementById('parent1-mono').value;
+                const p2 = document.getElementById('parent2-mono').value;
+                const trait = document.getElementById('trait-mono').value;
+                
+                const combinations = getMonohybridCombinations(p1, p2);
+                const counts = countGenotypes(combinations);
+                
+                resultsDescription = `<p>Cruce: <strong>${p1}</strong> × <strong>${p2}</strong> para ${getTraitName(trait)}</p>`;
+                statsHTML = generateStatsHTML(counts, 'mono');
+                
+            } else if (activeTab.includes('2')) {
+                // Simulación dihíbrida
+                const p1 = document.getElementById('parent1-di').value;
+                const p2 = document.getElementById('parent2-di').value;
+                
+                const combinations = getDihybridCombinations(p1, p2);
+                const counts = countGenotypes(combinations);
+                
+                resultsDescription = `<p>Cruce dihíbrido: <strong>${p1}</strong> × <strong>${p2}</strong></p>`;
+                statsHTML = generateStatsHTML(counts, 'di');
+                
+            } else {
+                // Simulación humana
+                const trait = document.getElementById('human-trait').value;
+                const p1 = document.getElementById('parent1-human').value;
+                const p2 = document.getElementById('parent2-human').value;
+                
+                const combinations = getHumanCombinations(p1, p2, trait);
+                const counts = countGenotypes(combinations);
+                
+                resultsDescription = `<p>Cruce humano para ${getHumanTraitName(trait)}: <strong>${p1}</strong> × <strong>${p2}</strong></p>`;
+                statsHTML = generateStatsHTML(counts, 'human', trait);
+            }
+            
+            // Mostrar resultados
+            const resultsDiv = document.getElementById('results');
+            const descriptionDiv = document.getElementById('results-description');
+            const statsContainer = document.getElementById('stats-container');
+            const offspringViz = document.getElementById('offspring-visualization');
+            
+            descriptionDiv.innerHTML = resultsDescription;
+            statsContainer.innerHTML = statsHTML;
+            
+            // Generar visualización de descendencia
+            offspringViz.innerHTML = generateOffspringVisualization();
+            
+            resultsDiv.style.display = 'block';
+            resultsDiv.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Funciones auxiliares para el simulador
+        function getMonohybridCombinations(p1, p2) {
+            const gametes1 = p1.split('');
+            const gametes2 = p2.split('');
+            const combinations = [];
+            
+            gametes1.forEach(g1 => {
+                gametes2.forEach(g2 => {
+                    let combo = [g1, g2].sort().join('');
+                    combinations.push(combo);
+                });
+            });
+            
+            return combinations;
+        }
+
+        function getDihybridCombinations(p1, p2) {
+            // Simplificado para este ejemplo
+            return ['AABB', 'AABb', 'AAbb', 'AaBB', 'AaBb', 'Aabb', 'aaBB', 'aaBb', 'aabb'];
+        }
+
+        function getHumanCombinations(p1, p2, trait) {
+            // Simplificado para este ejemplo
+            if (trait === 'blood') {
+                return ['AA', 'AO', 'BB', 'BO', 'AB', 'OO'];
+            } else {
+                return ['WW', 'Ww', 'ww'];
+            }
+        }
+
+        function countGenotypes(combinations) {
+            const counts = {};
+            combinations.forEach(genotype => {
+                counts[genotype] = (counts[genotype] || 0) + 1;
+            });
+            return counts;
+        }
+
+        function generateStatsHTML(counts, type, trait = '') {
+            let total = Object.values(counts).reduce((a, b) => a + b, 0);
+            let html = '';
+            
+            for (const [genotype, count] of Object.entries(counts)) {
+                const percentage = ((count / total) * 100).toFixed(1);
+                let phenotype = getPhenotype(genotype, type, trait);
+                
+                html += `
+                    <div class="stat-card">
+                        <div class="stat-value">${percentage}%</div>
+                        <div style="font-weight:bold; font-size:1.2rem;">${genotype}</div>
+                        <div class="stat-label">${phenotype}</div>
+                        <div style="font-size:0.8rem; margin-top:5px;">${count}/${total}</div>
+                    </div>
+                `;
+            }
+            
+            return html;
+        }
+
+        function getPhenotype(genotype, type, trait) {
+            if (type === 'human' && trait === 'blood') {
+                const bloodTypes = {
+                    'AA': 'Grupo A', 'AO': 'Grupo A',
+                    'BB': 'Grupo B', 'BO': 'Grupo B',
+                    'AB': 'Grupo AB', 'OO': 'Grupo O'
+                };
+                return bloodTypes[genotype] || 'Desconocido';
+            }
+            
+            if (genotype === genotype.toLowerCase()) {
+                return 'Homocigoto Recesivo';
+            } else if (genotype === genotype.toUpperCase()) {
+                return 'Homocigoto Dominante';
+            } else {
+                return 'Heterocigoto';
+            }
+        }
+
+        function getTraitName(trait) {
+            const names = {
+                'color': 'color del guisante',
+                'texture': 'textura del guisante',
+                'height': 'altura de la planta'
+            };
+            return names[trait] || trait;
+        }
+
+        function getHumanTraitName(trait) {
+            const names = {
+                'earwax': 'tipo de cerumen',
+                'tongue': 'capacidad de enrollar lengua',
+                'widow': 'pico de viuda',
+                'blood': 'grupo sanguíneo ABO'
+            };
+            return names[trait] || trait;
+        }
+
+        function generateOffspringVisualization() {
+            const peas = ['🟢', '🟡'];
+            let html = '<div style="margin-top: 20px;"><h4>Descendencia Simulada:</h4><div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 15px;">';
+            
+            for (let i = 0; i < 16; i++) {
+                const randomPea = Math.random() > 0.25 ? peas[0] : peas[1];
+                html += `<div style="font-size: 2rem;">${randomPea}</div>`;
+            }
+            
+            html += '</div><p style="margin-top: 10px; font-size: 0.9rem;">🟢 = Dominante | 🟡 = Recesivo</p></div>';
+            return html;
+        }
+
+        // Sistema de Quiz
+        let quizScore = 0;
+        const totalQuestions = 4;
+        
+        function checkAnswer(element, isCorrect, questionNum) {
+            const options = element.parentElement.querySelectorAll('.quiz-option');
+            const feedback = document.getElementById(`feedback-${questionNum}`);
+            
+            // Deshabilitar todas las opciones
+            options.forEach(opt => {
+                opt.style.pointerEvents = 'none';
+            });
+            
+            // Marcar respuesta correcta/incorrecta
+            if (isCorrect) {
+                element.classList.add('correct');
+                feedback.textContent = "✅ ¡Correcto! Mendel estaría orgulloso de ti. 🫛";
+                feedback.style.color = "var(--color-primario)";
+                feedback.style.background = "rgba(46, 204, 113, 0.1)";
+                quizScore++;
+            } else {
+                element.classList.add('wrong');
+                feedback.textContent = "❌ Incorrecto. Repasa el cuadro de Punnett, pecador/a genético.";
+                feedback.style.color = "var(--color-rojo)";
+                feedback.style.background = "rgba(231, 76, 60, 0.1)";
+                
+                // Mostrar la opción correcta
+                options.forEach(opt => {
+                    if (opt.onclick && opt.onclick.toString().includes('true')) {
+                        opt.classList.add('correct');
+                    }
+                });
+            }
+            
+            feedback.style.display = 'block';
+            
+            // Actualizar puntuación
+            document.getElementById('quiz-score').textContent = `Puntuación: ${quizScore}/${totalQuestions}`;
+            
+            // Mostrar mensaje final si se han respondido todas
+            const answeredQuestions = document.querySelectorAll('.quiz-feedback[style*="display: block"]').length;
+            if (answeredQuestions === totalQuestions) {
+                setTimeout(() => {
+                    let message = '';
+                    if (quizScore === totalQuestions) {
+                        message = '🎉 ¡Perfecto! Eres un genio genético. Mendel te habría contratado como asistente.';
+                    } else if (quizScore >= totalQuestions/2) {
+                        message = '👍 Buen trabajo. Con un poco más de estudio dominarás la genética.';
+                    } else {
+                        message = '📚 Necesitas repasar las leyes de Mendel. ¡No te rindas!';
+                    }
+                    
+                    const finalMessage = document.createElement('div');
+                    finalMessage.style.cssText = 'margin-top: 30px; padding: 20px; background: var(--color-primario); color: white; border-radius: 15px; text-align: center; font-weight: bold;';
+                    finalMessage.innerHTML = `<h3>Resultado Final</h3><p>${message}</p><p>Puntuación: ${quizScore}/${totalQuestions} (${(quizScore/totalQuestions*100).toFixed(0)}%)</p>`;
+                    
+                    document.querySelector('#quiz .quiz-section:last-child').after(finalMessage);
+                }, 500);
+            }
+        }
+
+        // Inicializar página
+        document.addEventListener('DOMContentLoaded', () => {
+            // Generar cuadro de Punnett dihíbrido
+            generateDihybridPunnett();
+            
+            // Configurar eventos para el simulador humano
+            document.getElementById('human-trait').addEventListener('change', setupHumanSimulator);
+            
+            // Configurar navegación suave
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href').substring(1);
+                    const targetElement = document.getElementById(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 100,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            
+            // Animación de elementos al hacer scroll
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -100px 0px'
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+            
+            // Observar elementos para animación
+            document.querySelectorAll('.law-card, .example-card, .humor-box, .quiz-card').forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(30px)';
+                el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(el);
+            });
+        });
+
+        // Configurar el simulador humano inicialmente
+        setupHumanSimulator();
+    </script>
+
+  <script defer src="/assets/site-shell.js"></script>
+</body>
+</html>

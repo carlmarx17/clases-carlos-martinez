@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tratado de Ciencias Forenses | Sherlock Holmes Edition</title>
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,700;1,900&family=Special+Elite&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --pergamino: #f4e4bc;
+            --tinta: #2c1810;
+            --sangre: #660000;
+            --oro: #b8860b;
+            --papel-oscuro: #e8d5a7;
+            --borde-clasico: 2px solid var(--tinta);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: #1a1a1a;
+            background-image: url('https://www.transparenttextures.com/patterns/dark-leather.png');
+            color: var(--tinta);
+            font-family: 'EB Garamond', serif;
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        /* --- CONTENEDOR TIPO LIBRO --- */
+        .libro {
+            max-width: 1100px;
+            margin: 0 auto;
+            background-color: var(--pergamino);
+            background-image: url('https://www.transparenttextures.com/patterns/old-map.png');
+            padding: 60px;
+            box-shadow: 0 0 50px rgba(0,0,0,0.8), inset 0 0 100px rgba(0,0,0,0.1);
+            border-radius: 5px;
+            border: 20px solid #3d2b1f;
+            position: relative;
+        }
+
+        /* --- DECORACIONES VICTORIANAS --- */
+        .libro::before {
+            content: "";
+            position: absolute;
+            top: 10px; left: 10px; right: 10px; bottom: 10px;
+            border: 1px solid rgba(44, 24, 16, 0.2);
+            pointer-events: none;
+        }
+
+        header {
+            text-align: center;
+            border-bottom: 3px double var(--tinta);
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+        }
+
+        .header-top { font-family: 'Special Elite', cursive; text-transform: uppercase; letter-spacing: 4px; font-size: 0.9rem; }
+        h1 { font-family: 'Playfair Display', serif; font-size: 3.5rem; color: var(--sangre); margin: 10px 0; }
+        .subtitulo { font-style: italic; font-size: 1.4rem; color: var(--tinta); }
+
+        /* --- IMAGEN PRINCIPAL (DRIVE) --- */
+        .hero-image-container {
+            width: 100%;
+            height: 450px;
+            border: 5px solid var(--tinta);
+            margin: 30px 0;
+            overflow: hidden;
+            position: relative;
+            background: #000;
+        }
+
+        .hero-image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: sepia(0.5) contrast(1.2);
+            opacity: 0.8;
+        }
+
+        .caption {
+            background: var(--tinta);
+            color: var(--pergamino);
+            padding: 10px;
+            font-family: 'Special Elite', cursive;
+            font-size: 0.8rem;
+            text-align: center;
+        }
+
+        /* --- SECCIÓN CONCEPTUAL EXTENSA --- */
+        .seccion { margin-bottom: 50px; }
+        
+        .titulo-seccion {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            border-bottom: 1px solid var(--tinta);
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .columnas {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            text-align: justify;
+        }
+
+        .dropcap {
+            float: left;
+            font-size: 4rem;
+            line-height: 0.8;
+            margin-right: 10px;
+            font-family: 'Playfair Display', serif;
+            color: var(--sangre);
+        }
+
+        /* --- LAS 7 REGLAS DE ORO --- */
+        .reglas-oro {
+            background: rgba(0,0,0,0.05);
+            padding: 30px;
+            border-left: 10px solid var(--oro);
+            margin: 30px 0;
+        }
+
+        .reglas-oro h3 { font-family: 'Special Elite', cursive; margin-bottom: 15px; }
+        .reglas-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px; }
+        .regla-card { border: 1px solid var(--tinta); padding: 10px; text-align: center; background: var(--papel-oscuro); }
+
+        /* --- GRID DE DISCIPLINAS --- */
+        .disciplinas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .card-forense {
+            background: var(--papel-oscuro);
+            border: 1px solid var(--tinta);
+            padding: 20px;
+            position: relative;
+            transition: transform 0.3s;
+        }
+
+        .card-forense:hover { transform: translateY(-5px); }
+
+        .img-drive-small {
+            width: 100%;
+            height: 180px;
+            background: #222;
+            margin-bottom: 15px;
+            border: 1px solid var(--tinta);
+            object-fit: cover;
+        }
+
+        /* --- ELEMENTOS DE DISEÑO --- */
+        .sello-cera {
+            width: 80px;
+            height: 80px;
+            background: var(--sangre);
+            border-radius: 50%;
+            position: absolute;
+            bottom: -40px;
+            right: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--oro);
+            font-weight: bold;
+            box-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+            transform: rotate(-15deg);
+            border: 2px solid #4a0000;
+            z-index: 10;
+        }
+
+        /* --- LABORATORIO INTERACTIVO --- */
+        .lab-box {
+            background: #1a1a1a;
+            color: #00ff00;
+            padding: 20px;
+            font-family: 'Courier New', monospace;
+            border: 5px double var(--oro);
+            margin-top: 20px;
+        }
+
+        .canvas-container {
+            width: 100%;
+            height: 300px;
+            background: #000;
+            cursor: crosshair;
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        /* --- BOTONES --- */
+        .btn-victoriano {
+            background: var(--tinta);
+            color: var(--pergamino);
+            border: none;
+            padding: 10px 20px;
+            font-family: 'Special Elite', cursive;
+            cursor: pointer;
+            text-transform: uppercase;
+            margin-top: 10px;
+        }
+
+        .btn-victoriano:hover { background: var(--sangre); }
+
+        @media (max-width: 800px) {
+            .columnas { grid-template-columns: 1fr; }
+            .libro { padding: 20px; }
+        }
+    </style>
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/assets/site-shell.css">
+  <meta name="site-route" content="/mundos-literarios-excusive/sherlock">
+  <meta name="site-category" content="Mundos Literarios">
+  <meta name="site-label" content="Sherlock">
+</head>
+<body>
+
+    <article class="libro">
+        <header>
+            <p class="header-top">Confidencial - Scotland Yard Yard - División de Investigación</p>
+            <h1>Ciencias Forenses</h1>
+            <p class="subtitulo">Manual de Procedimientos y el Arte de la Deducción Lógica</p>
+        </header>
+
+        <!-- ESPACIO PARA IMAGEN DE DRIVE PRINCIPAL -->
+        <div class="hero-image-container">
+            <!-- REEMPLAZAR ID EN SRC SI ES NECESARIO -->
+            <img src="https://lh3.googleusercontent.com/d/1ABGDy6ZxYZxosrVxpbaEcbu0yPSliusm" alt="Escena del Crimen Victoriana">
+            <div class="caption">Fig. I: Evidencia recolectada en el callejón de Whitechapel - Archivo 221B</div>
+        </div>
+
+        <section class="seccion">
+            <div class="titulo-seccion">📜 I. El Principio de Intercambio</div>
+            <div class="columnas">
+                <p>
+                    <span class="dropcap">E</span>n el ámbito de la criminalística moderna, debemos honrar el postulado del Dr. Edmond Locard. Este principio dicta que es imposible que un criminal actúe, especialmente en la tensión de un acto delictivo, sin dejar rastros de su presencia. "Todo contacto deja un rastro". Ya sea un filamento de lana, una partícula de polvo o una huella invisible, el investigador debe poseer la agudeza visual para hallarlo.
+                </p>
+                <p>
+                    La <b>Criminalística de Campo</b> es la disciplina que emplea métodos y técnicas destinadas a observar, fijar, proteger y conservar el lugar de los hechos. No confundir con la Criminología, que busca el "por qué"; nosotros buscamos el "cómo" y el "quién" a través de la evidencia material.
+                </p>
+            </div>
+        </section>
+
+        <section class="reglas-oro">
+            <h3>🔍 Las Siete Reglas de Oro</h3>
+            <p style="margin-bottom: 15px; font-style: italic;">Todo investigador debe responder estas interrogantes ante una escena:</p>
+            <div class="reglas-grid">
+                <div class="regla-card"><b>¿QUÉ?</b><br><small>Sucedió</small></div>
+                <div class="regla-card"><b>¿QUIÉN?</b><br><small>Es la víctima/autor</small></div>
+                <div class="regla-card"><b>¿CUÁNDO?</b><br><small>Cronotanatodiagnóstico</small></div>
+                <div class="regla-card"><b>¿DÓNDE?</b><br><small>Lugar de hallazgo</small></div>
+                <div class="regla-card"><b>¿CÓMO?</b><br><small>Mecánica de hechos</small></div>
+                <div class="regla-card"><b>¿CON QUÉ?</b><br><small>Agente vulnerante</small></div>
+                <div class="regla-card"><b>¿POR QUÉ?</b><br><small>Móvil del crimen</small></div>
+            </div>
+        </section>
+
+        <section class="seccion">
+            <div class="titulo-seccion">🧪 II. Especialidades Forenses</div>
+            <div class="disciplinas-grid">
+                
+                <!-- CARD 1: LOFOSCOPIA -->
+                <div class="card-forense">
+                    <!-- Espacio Imagen Drive -->
+                    <img src="https://lh3.googleusercontent.com/d/1ABGDy6ZxYZxosrVxpbaEcbu0yPSliusm" class="img-drive-small" alt="Lofoscopia">
+                    <h4 style="color: var(--sangre)">Lofoscopia</h4>
+                    <p><small>Estudio de los dibujos lineales que se presentan en las caras y en los bordes de las manos y pies. Se divide en dactiloscopia (dedos), quiroscopia (palmas) y pelmatoscopia (plantas).</small></p>
+                </div>
+
+                <!-- CARD 2: TANATOLOGÍA -->
+                <div class="card-forense">
+                    <img src="https://lh3.googleusercontent.com/d/1ABGDy6ZxYZxosrVxpbaEcbu0yPSliusm" class="img-drive-small" alt="Tanatología">
+                    <h4 style="color: var(--sangre)">Tanatología</h4>
+                    <p><small>Estudio de los fenómenos de la muerte. Analizamos la <i>Lividez Cadavérica</i> (manchas purpúreas) y la <i>Rigidez</i> para determinar el tiempo preciso del deceso.</small></p>
+                </div>
+
+                <!-- CARD 3: BALÍSTICA -->
+                <div class="card-forense">
+                    <img src="https://lh3.googleusercontent.com/d/1ABGDy6ZxYZxosrVxpbaEcbu0yPSliusm" class="img-drive-small" alt="Balística">
+                    <h4 style="color: var(--sangre)">Balística Forense</h4>
+                    <p><small>Estudia los proyectiles y los efectos que producen. La balística <i>identificativa</i> analiza las marcas únicas producidas por el ánima del cañón en el casquillo.</small></p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- LABORATORIO INTERACTIVO (LUMINOL) -->
+        <section class="seccion">
+            <div class="titulo-seccion">🕯️ III. Laboratorio de Reactivos</div>
+            <p>Utilice la lámpara de Wood para revelar fluidos invisibles al ojo humano en este espécimen de tela.</p>
+            <div class="lab-box">
+                <div class="canvas-container" id="labContainer">
+                    <canvas id="forensicCanvas"></canvas>
+                    <div style="position: absolute; bottom: 10px; right: 10px; pointer-events: none; color: #0f0; font-size: 0.7rem;">
+                        REVELADO QUÍMICO ACTIVO
+                    </div>
+                </div>
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <div>
+                        <b>Sustancia:</b> LUMINOL (C<sub>8</sub>H<sub>7</sub>N<sub>3</sub>O<sub>2</sub>)<br>
+                        <b>Reacción:</b> Quimioluminiscencia con hierro
+                    </div>
+                    <button class="btn-victoriano" onclick="resetLab()">Limpiar Muestra</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="seccion">
+            <div class="titulo-seccion">🔍 IV. Cadena de Custodia</div>
+            <p>
+                No basta con hallar la prueba; hay que garantizar su integridad. La <b>Cadena de Custodia</b> es el sistema de control y registro que se aplica al indicio, evidencia o muestra, desde su localización hasta su valoración por los encargados de administrar justicia. Cualquier ruptura en este protocolo invalida el razonamiento deductivo más brillante ante el tribunal.
+            </p>
+        </section>
+
+        <footer style="margin-top: 100px; text-align: center; font-family: 'Special Elite'; border-top: 1px dashed var(--tinta); padding-top: 20px;">
+            <p>Propiedad de B.S. Investigation Bureau</p>
+            <p>Consultor: Carlos Sibaja - 221B Baker St.</p>
+            <div class="sello-cera">SH</div>
+        </footer>
+    </article>
+
+    <script>
+        // --- LOGICA DEL LABORATORIO DE REVELADO ---
+        const canvas = document.getElementById('forensicCanvas');
+        const ctx = canvas.getContext('2d');
+        const container = document.getElementById('labContainer');
+        
+        let bloodSpots = [];
+
+        function initLab() {
+            canvas.width = container.clientWidth;
+            canvas.height = container.clientHeight;
+            
+            // Crear rastros "invisibles"
+            bloodSpots = [];
+            for(let i=0; i<8; i++) {
+                bloodSpots.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    size: Math.random() * 40 + 20,
+                    opacity: 0
+                });
+            }
+            drawStatic();
+        }
+
+        function drawStatic() {
+            ctx.fillStyle = '#050505';
+            ctx.fillRect(0,0, canvas.width, canvas.height);
+            // Efecto de ruido de tela antigua
+            for(let i=0; i<1000; i++) {
+                ctx.fillStyle = `rgba(255,255,255,0.02)`;
+                ctx.fillRect(Math.random()*canvas.width, Math.random()*canvas.height, 1, 1);
+            }
+        }
+
+        function resetLab() {
+            initLab();
+        }
+
+        container.addEventListener('mousemove', (e) => {
+            const rect = container.getBoundingClientRect();
+            const mouseX = e.clientX - rect.left;
+            const mouseY = e.clientY - rect.top;
+
+            drawStatic();
+
+            // Dibujar círculo de "linterna"
+            ctx.save();
+            ctx.beginPath();
+            ctx.arc(mouseX, mouseY, 70, 0, Math.PI*2);
+            ctx.clip();
+
+            // Mostrar sangre bajo la luz
+            bloodSpots.forEach(spot => {
+                const dist = Math.hypot(mouseX - spot.x, mouseY - spot.y);
+                if(dist < 100) {
+                    const gradient = ctx.createRadialGradient(spot.x, spot.y, 0, spot.x, spot.y, spot.size);
+                    gradient.addColorStop(0, 'rgba(0, 255, 255, 0.6)');
+                    gradient.addColorStop(1, 'transparent');
+                    ctx.fillStyle = gradient;
+                    ctx.beginPath();
+                    ctx.arc(spot.x, spot.y, spot.size, 0, Math.PI*2);
+                    ctx.fill();
+                }
+            });
+            ctx.restore();
+
+            // Dibujar el aro de la linterna
+            ctx.strokeStyle = 'rgba(0, 255, 255, 0.2)';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.arc(mouseX, mouseY, 70, 0, Math.PI*2);
+            ctx.stroke();
+        });
+
+        window.onload = initLab;
+        window.onresize = initLab;
+    </script>
+
+  <script defer src="/assets/site-shell.js"></script>
+</body>
+</html>

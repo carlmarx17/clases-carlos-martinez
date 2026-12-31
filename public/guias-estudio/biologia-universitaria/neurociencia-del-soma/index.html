@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neurociencia del Soma | Condicionamiento vs Aprendizaje</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        :root {
+            --clinico-bg: #0b0e14;
+            --soma-cyan: #00f2ff;
+            --alfa-gold: #ffcc00;
+            --eps-red: #ff4d4d;
+            --text-gray: #a0a0a0;
+            --glass: rgba(255, 255, 255, 0.05);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Rajdhani', sans-serif; background-color: var(--clinico-bg); color: #fff; line-height: 1.6; }
+
+        header {
+            background: rgba(11, 14, 20, 0.95);
+            padding: 15px 0;
+            position: fixed; width: 100%; top: 0; z-index: 1000;
+            border-bottom: 2px solid var(--soma-cyan);
+            box-shadow: 0 0 20px var(--soma-cyan);
+        }
+        .nav-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 0 20px; }
+        .logo { font-family: 'Share Tech Mono'; color: var(--soma-cyan); font-size: 1.8rem; text-decoration: none; text-shadow: 0 0 10px var(--soma-cyan); }
+        nav a { color: var(--text-gray); text-decoration: none; margin-left: 25px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; transition: 0.3s; }
+        nav a:hover { color: var(--soma-cyan); }
+
+        .hero {
+            height: 80vh;
+            background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), 
+                        url('https://images.unsplash.com/photo-1559757175-5700dde675bc?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover; display: flex; align-items: center; justify-content: center; text-align: center;
+        }
+        .hero-content h1 { font-size: 4.5rem; color: var(--soma-cyan); text-transform: uppercase; margin-bottom: 10px; }
+        .hero-content p { font-size: 1.5rem; color: var(--alfa-gold); font-family: 'Share Tech Mono'; }
+
+        section { padding: 100px 20px; max-width: 1100px; margin: 0 auto; }
+        .section-title { font-size: 3rem; text-align: center; margin-bottom: 50px; color: var(--soma-cyan); border-bottom: 1px solid var(--glass); display: inline-block; width: 100%; }
+
+        /* --- Cartas de Teoría --- */
+        .grid-teoria { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; }
+        .card { background: var(--glass); padding: 35px; border-radius: 15px; border: 1px solid rgba(0, 242, 255, 0.2); transition: 0.4s; }
+        .card:hover { transform: scale(1.02); background: rgba(0, 242, 255, 0.05); }
+        .card h3 { color: var(--alfa-gold); margin-bottom: 20px; font-size: 1.8rem; }
+        .math-box { background: rgba(0,0,0,0.4); padding: 15px; border-radius: 5px; color: var(--soma-cyan); font-family: 'Share Tech Mono'; margin: 15px 0; }
+
+        /* --- Simulador Neuroquímico --- */
+        #simulador-soma { background: #161b22; padding: 50px; border-radius: 20px; border: 1px solid var(--soma-cyan); margin: 60px 0; }
+        .lab-ui { display: grid; grid-template-columns: 1fr 350px; gap: 40px; }
+        .brain-visual { background: #000; height: 400px; border-radius: 10px; position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+        .neuron { position: absolute; width: 100px; height: 100px; border: 2px solid var(--soma-cyan); border-radius: 50%; box-shadow: 0 0 20px var(--soma-cyan); transition: 0.5s; }
+        .impulse { position: absolute; width: 10px; height: 10px; background: #fff; border-radius: 50%; box-shadow: 0 0 15px #fff; }
+
+        .controls { background: var(--glass); padding: 25px; border-radius: 10px; }
+        .controls h4 { color: var(--soma-cyan); margin-bottom: 20px; }
+        input[type="range"] { width: 100%; accent-color: var(--soma-cyan); margin: 15px 0; }
+
+        /* --- Quiz Seccion --- */
+        #centro-evaluacion { background: #f0f0f0; color: #111; padding: 60px; border-radius: 20px; margin-top: 50px; }
+        .quiz-container { max-width: 700px; margin: 0 auto; }
+        .question { font-size: 1.4rem; font-weight: 700; margin-bottom: 25px; }
+        .option { display: block; width: 100%; padding: 15px; background: #fff; border: 2px solid #ddd; margin-bottom: 10px; border-radius: 8px; cursor: pointer; text-align: left; font-family: 'Rajdhani'; font-weight: 600; font-size: 1.1rem; transition: 0.2s; }
+        .option:hover { border-color: var(--soma-cyan); background: #f9f9f9; }
+        .correct { background: #d4edda !important; border-color: #28a745 !important; }
+        .incorrect { background: #f8d7da !important; border-color: #dc3545 !important; }
+
+        footer { background: #05070a; text-align: center; padding: 60px 0; border-top: 2px solid var(--soma-cyan); color: var(--text-gray); }
+
+        @media (max-width: 850px) { .lab-ui { grid-template-columns: 1fr; } .hero-content h1 { font-size: 2.8rem; } }
+    </style>
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/assets/site-shell.css">
+  <meta name="site-route" content="/guias-estudio/biologia-universitaria/neurociencia-del-soma">
+  <meta name="site-category" content="Biología">
+  <meta name="site-label" content="Neurociencia del Soma">
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">SOMA_LAB v2.6</a>
+            <nav>
+                <a href="#biologia">Bio-Soma</a>
+                <a href="#aprendizaje">Plástico vs Condicionado</a>
+                <a href="#simulador">Simulador</a>
+                <a href="#centro-evaluacion">Evaluación</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Neurociencia del Soma</h1>
+            <p>"Un gramo de soma cura diez sentimientos melancólicos."</p>
+        </div>
+    </section>
+
+    <section id="biologia">
+        <h2 class="section-title">La Doble Naturaleza del Soma</h2>
+        <div class="grid-teoria">
+            <div class="card">
+                <h3>El Soma como Droga (Novela)</h3>
+                <p>En el Mundo Estado, el Soma es el agente de control definitivo. Actúa inundando el sistema de recompensa con agonistas de serotonina y dopamina, anulando la **Potenciación a Largo Plazo (LTP)** necesaria para el pensamiento crítico.</p>
+                <p style="margin-top:10px; color: var(--eps-red);">*Resultado: Estabilidad social a costa de la neuroplasticidad.*</p>
+            </div>
+            <div class="card">
+                <h3>El Soma como Biología (Real)</h3>
+                <p>En neurociencia, el **Soma** es el cuerpo celular de la neurona. Es el centro metabólico donde se decide si un estímulo se convierte en aprendizaje o se descarta.</p>
+                <div class="math-box">
+                    $$\sum V_{sinapsis} \geq V_{umbral} \implies \text{Potencial de Acción}$$
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="aprendizaje">
+        <h2 class="section-title">Hipnopedia vs Aprendizaje Real</h2>
+        <div class="grid-teoria">
+            <div class="card" style="border-color: var(--alfa-gold);">
+                <h3>Condicionamiento Operante</h3>
+                <p>Huxley describe el uso de descargas eléctricas y ruido para condicionar a los niños. Esto es **Neurociencia del Pavor**: una sobreestimulación de la amígdala para crear una vía sináptica de rechazo permanente.</p>
+            </div>
+            <div class="card" style="border-color: var(--soma-cyan);">
+                <h3>Plasticidad Hebbiana</h3>
+                <p>El aprendizaje real requiere "neuronas que se disparan juntas para conectarse". A diferencia de la hipnopedia (aprendizaje pasivo), el aprendizaje activo fortalece la mielinización.</p>
+                <div class="math-box">
+                    $$\Delta w_{ij} = \eta \cdot x_i \cdot x_j$$
+                </div>
+                <p>Regla de Hebb: La fuerza de la conexión (\(w\)) depende de la actividad simultánea.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="simulador">
+        <h2 class="section-title">Simulador de Sinapsis Macondina</h2>
+        <div id="simulador-soma">
+            <div class="lab-ui">
+                <div class="brain-visual" id="brainContainer">
+                    <div class="neuron" id="neuronA" style="left: 20%;"></div>
+                    <div class="neuron" id="neuronB" style="right: 20%;"></div>
+                </div>
+                <div class="controls">
+                    <h4>Consola de Condicionamiento</h4>
+                    <label>Dosis de Soma (Serotonina/Dopamina)</label>
+                    <input type="range" id="somaLevel" min="0" max="100" value="10">
+                    
+                    <label>Frecuencia de Repetición (Hipnopedia)</label>
+                    <input type="range" id="repeatLevel" min="1" max="100" value="5">
+
+                    <div style="margin-top: 30px; padding: 15px; background: rgba(0,0,0,0.3); border-left: 3px solid var(--alfa-gold);">
+                        <strong>Estado de Plasticidad:</strong><br>
+                        <span id="neuroState">Cerebro en estado de aprendizaje óptimo.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="recursos">
+        <h2 class="section-title">Recursos del Estado Mundial</h2>
+        <div class="grid-teoria">
+            <div class="card">
+                <i class="fas fa-dna" style="font-size: 2rem; color: var(--soma-cyan);"></i>
+                <h3>Guías de Mielinización</h3>
+                <p>Documentos sobre cómo el ejercicio físico (Push/Pull/Legs) mejora la neurogénesis en el hipocampo.</p>
+            </div>
+            <div class="card">
+                <i class="fas fa-brain" style="font-size: 2rem; color: var(--soma-cyan);"></i>
+                <h3>Laboratorio de Neurotransmisión</h3>
+                <p>Simulador avanzado de canales iónicos de sodio y potasio.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="centro-evaluacion">
+        <h2 class="section-title" style="color: #111;">Centro de Clasificación: Test de Aptitud</h2>
+        <div class="quiz-container">
+            <div id="quiz-block">
+                <p class="question" id="q-text">¿Por qué la hipnopedia no es un aprendizaje neuroplástico real en la novela?</p>
+                <div id="options-block">
+                    </div>
+                <p id="quiz-feedback" style="margin-top: 20px; font-weight: 700;"></p>
+                <button onclick="resetQuiz()" id="reset-btn" style="display:none; margin-top:20px; padding: 10px 20px; background: var(--clinico-bg); color: white; border: none; border-radius: 5px; cursor: pointer;">Siguiente Pregunta</button>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Soma_Lab | Dr. Carlos Martínez - Jerónimo Neuro-Systems</p>
+            <p style="font-size: 0.8rem; margin-top: 10px;">"Comunidad, Identidad, Estabilidad" | Conceptos de Neurociencia Aplicada.</p>
+        </div>
+    </footer>
+
+    <script>
+        // --- LOGICA DEL SIMULADOR ---
+        const somaSlider = document.getElementById('somaLevel');
+        const repeatSlider = document.getElementById('repeatLevel');
+        const neuroState = document.getElementById('neuroState');
+        const container = document.getElementById('brainContainer');
+
+        function createImpulse() {
+            const impulse = document.createElement('div');
+            impulse.className = 'impulse';
+            impulse.style.left = "25%";
+            impulse.style.top = "50%";
+            container.appendChild(impulse);
+
+            const soma = somaSlider.value;
+            const speed = 2 - (soma / 100); // Soma al máximo ralentiza la sinapsis
+
+            impulse.animate([
+                { left: '25%', opacity: 1 },
+                { left: '75%', opacity: 1 }
+            ], {
+                duration: speed * 1000,
+                easing: 'linear'
+            }).onfinish = () => impulse.remove();
+        }
+
+        setInterval(() => {
+            const freq = 2000 / (repeatSlider.value / 10);
+            createImpulse();
+        }, 1000);
+
+        somaSlider.oninput = function() {
+            if(this.value > 80) {
+                neuroState.innerText = "ALERTA: Sobredosis de Soma. Plasticidad anulada. Estado de éxtasis pasivo.";
+                neuroState.style.color = "var(--eps-red)";
+            } else {
+                neuroState.innerText = "Cerebro en estado de aprendizaje óptimo.";
+                neuroState.style.color = "var(--alfa-gold)";
+            }
+        };
+
+        // --- LOGICA DEL QUIZ ---
+        const quizData = [
+            {
+                q: "¿Qué efecto neuroquímico produce el Soma en la novela?",
+                o: ["Inhibe la dopamina para causar tristeza.", "Actúa como agonista de la serotonina eliminando el estrés.", "Fortalece las conexiones en la corteza prefrontal.", "Produce neurogénesis acelerada."],
+                c: 1
+            },
+            {
+                q: "Según la regla de Hebb aplicada al aprendizaje:",
+                o: ["El Soma es necesario para aprender.", "Las neuronas que disparan juntas, se conectan.", "La hipnopedia es la mejor forma de plasticidad.", "El cerebro no puede cambiar después de nacer."],
+                c: 1
+            }
+        ];
+
+        let currentQ = 0;
+
+        function loadQuiz() {
+            const data = quizData[currentQ];
+            document.getElementById('q-text').innerText = data.q;
+            const optionsBox = document.getElementById('options-block');
+            optionsBox.innerHTML = '';
+            
+            data.o.forEach((opt, i) => {
+                const btn = document.createElement('button');
+                btn.className = 'option';
+                btn.innerText = opt;
+                btn.onclick = () => checkAnswer(i, data.c, btn);
+                optionsBox.appendChild(btn);
+            });
+        }
+
+        function checkAnswer(selected, correct, btn) {
+            const feedback = document.getElementById('quiz-feedback');
+            const options = document.querySelectorAll('.option');
+            options.forEach(o => o.disabled = true);
+
+            if(selected === correct) {
+                btn.classList.add('correct');
+                feedback.innerText = "¡Clasificación ALFA! Has comprendido la base neuroquímica.";
+                feedback.style.color = "#28a745";
+            } else {
+                btn.classList.add('incorrect');
+                options[correct].classList.add('correct');
+                feedback.innerText = "Clasificación EPSILON. Revisa los conceptos de sinapsis.";
+                feedback.style.color = "#dc3545";
+            }
+            document.getElementById('reset-btn').style.display = 'block';
+        }
+
+        function resetQuiz() {
+            currentQ = (currentQ + 1) % quizData.length;
+            document.getElementById('quiz-feedback').innerText = '';
+            document.getElementById('reset-btn').style.display = 'none';
+            loadQuiz();
+        }
+
+        loadQuiz();
+    </script>
+
+  <script defer src="/assets/site-shell.js"></script>
+</body>
+</html>

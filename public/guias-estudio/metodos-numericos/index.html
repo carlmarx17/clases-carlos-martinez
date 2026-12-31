@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Métodos Numéricos | Prof. Carlos Martínez</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: #f8fafc;
+            scroll-behavior: smooth;
+        }
+        .card-shadow {
+            box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+        .card-shadow:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px -5px rgba(0, 0, 0, 0.1);
+        }
+        .gradient-text {
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            background-image: linear-gradient(to right, #2563eb, #7c3aed);
+        }
+        .video-placeholder {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+        }
+        .tab-active {
+            border-bottom: 2px solid #2563eb;
+            color: #2563eb;
+            background-color: white;
+        }
+        .quiz-option {
+            transition: all 0.2s;
+        }
+        .quiz-option:hover {
+            transform: translateX(5px);
+        }
+        .correct-answer {
+            background-color: #d1fae5 !important;
+            border-color: #10b981 !important;
+        }
+        .wrong-answer {
+            background-color: #fee2e2 !important;
+            border-color: #ef4444 !important;
+        }
+    </style>
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/assets/site-shell.css">
+  <meta name="site-route" content="/guias-estudio/metodos-numericos">
+  <meta name="site-category" content="Métodos Numéricos">
+  <meta name="site-label" content="Metodos Numericos">
+</head>
+<body class="text-slate-700">
+
+    <!-- Navbar -->
+    <nav class="bg-white/80 backdrop-blur-md border-b border-slate-200 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <div class="bg-gradient-to-tr from-blue-600 to-violet-600 p-2 rounded-lg text-white">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                    </svg>
+                </div>
+                <span class="font-bold text-xl tracking-tight text-slate-800">Métodos<span class="text-blue-600">Numéricos</span></span>
+            </div>
+            <div class="hidden md:flex gap-6 text-sm font-semibold">
+                <a href="#newton" class="hover:text-blue-600 transition">Newton-Raphson</a>
+                <a href="#runge-kutta" class="hover:text-blue-600 transition">Runge-Kutta</a>
+                <a href="#diferencias-finitas" class="hover:text-blue-600 transition">Diferencias Finitas</a>
+                <a href="#integracion" class="hover:text-blue-600 transition">Integración</a>
+                <a href="#otros-metodos" class="hover:text-blue-600 transition">Otros Métodos</a>
+                <a href="#ejercicios" class="hover:text-blue-600 transition">Ejercicios</a>
+                <a href="#contacto" class="px-4 py-2 bg-blue-600 text-white rounded-full hover:bg-blue-700 transition">Contacto</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-4 py-10">
+
+        <!-- Header -->
+        <header class="text-center mb-16 max-w-3xl mx-auto">
+            <h1 class="text-4xl md:text-6xl font-bold mb-6 text-slate-900 leading-tight">
+                Resolviendo lo <br>
+                <span class="gradient-text">Imposible Analíticamente</span>
+            </h1>
+            <p class="text-lg text-slate-500 mb-8">
+                Guía completa de métodos numéricos: algoritmos para encontrar soluciones aproximadas a problemas matemáticos complejos. Con el <strong>Profesor Carlos Martínez</strong>.
+            </p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="/guias-estudio/metodos-numericos" target="_blank" class="px-6 py-3 bg-blue-600 text-white rounded-xl font-bold hover:bg-blue-700 transition shadow-lg shadow-blue-200 flex items-center gap-2">
+                    <span>Ver Guía Completa</span>
+                </a>
+                <a href="#video-clase" class="px-6 py-3 bg-slate-800 text-white rounded-xl font-bold hover:bg-slate-700 transition shadow-lg flex items-center gap-2">
+                    <span>Video Introducción</span>
+                </a>
+            </div>
+        </header>
+
+        <!-- Sección de Video -->
+        <section id="video-clase" class="mb-20">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center mb-6">
+                    <h2 class="text-3xl font-bold text-slate-800">Clase en Video: Introducción a Métodos Numéricos</h2>
+                    <p class="text-slate-500 text-sm">Conceptos clave y aplicaciones de los métodos numéricos en ingeniería y ciencias.</p>
+                </div>
+                <!-- CONTENEDOR DE VIDEO (placeholder con enlace a video introductorio) -->
+                <div class="video-placeholder aspect-video rounded-3xl overflow-hidden shadow-2xl border-8 border-white relative group">
+                    <iframe class="absolute inset-0 w-full h-full z-10" 
+                            src="https://www.youtube.com/embed/ukETiHMn3zE?si=vD1PlDUiJfT9QftJ" 
+                            title="Video introductorio a métodos numéricos" 
+                            frameborder="0" 
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                            allowfullscreen>
+                    </iframe>
+                </div>
+                <div class="text-center mt-4">
+                    <p class="text-sm text-slate-500">Video: ¿Qué son y para qué sirven los métodos numéricos?</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección: Importancia de los Métodos Numéricos (similar a la de proporcionalidad) -->
+        <section class="mb-20">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-slate-800">La Herramienta del Cálculo Moderno</h2>
+                <p class="text-slate-500 max-w-2xl mx-auto">Los métodos numéricos nos permiten aproximar soluciones donde los métodos analíticos fallan. Son la base de los simuladores por computadora.</p>
+            </div>
+            
+            <div class="bg-gradient-to-r from-blue-50 to-purple-50 rounded-3xl p-8 mb-12 border border-blue-100">
+                <h3 class="text-2xl font-bold text-slate-800 mb-4">¿Por qué son cruciales en la actualidad?</h3>
+                <p class="text-slate-600 mb-6">
+                    Desde predecir el clima hasta diseñar un avión, los métodos numéricos están en el corazón de la simulación computacional. 
+                    Nos permiten resolver ecuaciones diferenciales, optimizar sistemas y encontrar raíces de ecuaciones imposibles de despejar.
+                </p>
+                <div class="grid md:grid-cols-4 gap-6">
+                    <a href="/guias-estudio/metodos-numericos/metodo-newton-rapson" 
+                       target="_blank"
+                       class="bg-white p-5 rounded-2xl card-shadow hover:shadow-xl transition-all duration-300">
+                        <div class="text-blue-600 mb-3">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" /></svg>
+                        </div>
+                        <h4 class="font-bold text-slate-800 mb-2">Newton-Raphson</h4>
+                        <p class="text-sm text-slate-500">Encuentra raíces de ecuaciones de forma iterativa.</p>
+                    </a>
+                    
+                    <a href="/guias-estudio/metodos-numericos/runge-kuta" 
+                       target="_blank"
+                       class="bg-white p-5 rounded-2xl card-shadow hover:shadow-xl transition-all duration-300">
+                        <div class="text-purple-600 mb-3">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
+                        </div>
+                        <h4 class="font-bold text-slate-800 mb-2">Runge-Kutta</h4>
+                        <p class="text-sm text-slate-500">Solución numérica de ecuaciones diferenciales.</p>
+                    </a>
+                    
+                    <a href="/guias-estudio/metodos-numericos/diferencias-finitas" 
+                       target="_blank"
+                       class="bg-white p-5 rounded-2xl card-shadow hover:shadow-xl transition-all duration-300">
+                        <div class="text-green-600 mb-3">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2 1 3 3 3h10c2 0 3-1 3-3V7c0-2-1-3-3-3H7c-2 0-3 1-3 3z" /></svg>
+                        </div>
+                        <h4 class="font-bold text-slate-800 mb-2">Diferencias Finitas</h4>
+                        <p class="text-sm text-slate-500">Aproximación de derivadas para resolver EDP.</p>
+                    </a>
+
+                    <a href="/guias-estudio/metodos-numericos/integracion-numerica" 
+                       target="_blank"
+                       class="bg-white p-5 rounded-2xl card-shadow hover:shadow-xl transition-all duration-300">
+                        <div class="text-orange-600 mb-3">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" /></svg>
+                        </div>
+                        <h4 class="font-bold text-slate-800 mb-2">Integración Numérica</h4>
+                        <p class="text-sm text-slate-500">Aproxima integrales definidas (Regla del trapecio, Simpson).</p>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección 1: Método de Newton-Raphson (inspirada en sección de proporcionalidad) -->
+        <section id="newton" class="mb-20">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-slate-800">1. Método de Newton-Raphson</h2>
+                <p class="text-slate-500 max-w-2xl mx-auto">Encontrar raíces de funciones de manera eficiente. Un algoritmo iterativo de convergencia rápida.</p>
+            </div>
+            
+            <div class="grid lg:grid-cols-2 gap-10">
+                <!-- Explicación y Fórmula -->
+                <div class="bg-white p-8 rounded-3xl card-shadow border border-slate-100 relative overflow-hidden group">
+                    <div class="absolute top-4 right-4 bg-blue-100 text-blue-800 text-xs font-bold px-3 py-1 rounded-full">
+                        Convergencia Rápida
+                    </div>
+                    <h3 class="text-2xl font-bold text-slate-800 mb-4">Idea Fundamental</h3>
+                    <p class="text-slate-500 text-sm mb-6">Aproximamos la función por su recta tangente y encontramos donde esta cruza el eje X. Repetimos hasta acercarnos a la raíz.</p>
+                    
+                    <div class="flex flex-col md:flex-row gap-6 items-center">
+                        <div class="w-full md:w-1/2 bg-slate-50 p-4 rounded-xl">
+                            <p class="text-center text-lg font-mono font-bold text-blue-600 mb-2">Fórmula de Iteración</p>
+                            <p class="text-center text-2xl font-bold text-slate-800">\( x_{n+1} = x_n - \frac{f(x_n)}{f'(x_n)} \)</p>
+                        </div>
+                        <div class="w-full md:w-1/2 space-y-3">
+                            <div class="p-3 bg-blue-50 rounded-lg">
+                                <h4 class="font-bold text-blue-800 text-xs mb-1">Requisitos</h4>
+                                <ul class="text-xs list-disc list-inside text-slate-600">
+                                    <li>Función derivable</li>
+                                    <li>Derivada no nula cerca de la raíz</li>
+                                    <li>Un valor inicial cercano</li>
+                                </ul>
+                            </div>
+                            <div class="p-3 bg-blue-50/50 rounded-lg">
+                                <h4 class="font-bold text-blue-800 text-xs mb-1">Ejemplo</h4>
+                                <p class="text-xs text-slate-600">\( f(x) = x^2 - 2 \), raíz en \( \sqrt{2} \approx 1.4142 \)</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-6 pt-6 border-t border-slate-100">
+                        <a href="/guias-estudio/metodos-numericos/metodo-newton-rapson" 
+                           target="_blank"
+                           class="inline-flex items-center text-sm font-bold text-blue-600 hover:text-blue-800">
+                            Ver guía completa de Newton-Raphson →
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Representación Gráfica simple -->
+                <div class="bg-white p-8 rounded-3xl card-shadow border border-slate-100">
+                    <h3 class="text-xl font-bold text-slate-800 mb-4">Interpretación Geométrica</h3>
+                    <svg viewBox="0 0 300 180" class="w-full bg-slate-50 rounded-lg p-2">
+                        <!-- Ejes -->
+                        <line x1="20" y1="160" x2="280" y2="160" stroke="#cbd5e1" stroke-width="2"/>
+                        <line x1="20" y1="160" x2="20" y2="20" stroke="#cbd5e1" stroke-width="2"/>
+                        <!-- Función f(x) = (x-1.5)^2 - 0.5 (una parábola) -->
+                        <path d="M 40 140 Q 100 80, 160 40 Q 220 40, 250 100" fill="none" stroke="#2563eb" stroke-width="3"/>
+                        <!-- Tangente en x0=2 -->
+                        <line x1="140" y1="100" x2="200" y2="180" stroke="#f97316" stroke-width="2" stroke-dasharray="5,3"/>
+                        <circle cx="170" cy="130" r="4" fill="#2563eb" />
+                        <text x="175" y="120" font-size="10" fill="#2563eb">x₀</text>
+                        <circle cx="100" cy="70" r="4" fill="#f97316" />
+                        <text x="80" y="60" font-size="10" fill="#f97316">x₁</text>
+                        <text x="50" y="40" font-size="8" fill="#64748b">f(x)</text>
+                    </svg>
+                    <p class="text-sm text-slate-500 text-center mt-4">Partiendo de x₀, la tangente nos lleva a un punto x₁ más cercano a la raíz.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección 2: Métodos de Runge-Kutta (inspirada en sección de energía) -->
+        <section id="runge-kutta" class="mb-20">
+            <div class="bg-slate-900 rounded-[2.5rem] p-8 md:p-12 text-white relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-96 h-96 bg-purple-600/30 rounded-full blur-3xl -mr-20 -mt-20"></div>
+                <div class="absolute bottom-0 left-0 w-96 h-96 bg-blue-600/30 rounded-full blur-3xl -ml-20 -mb-20"></div>
+                <div class="relative z-10 flex flex-col md:flex-row gap-12 items-center">
+                    <div class="md:w-2/5">
+                        <h2 class="text-3xl font-bold mb-4">Runge-Kutta: El Rey de las EDO</h2>
+                        <p class="text-slate-300 mb-6">
+                            El método de <strong>Runge-Kutta de orden 4 (RK4)</strong> es el estándar industrial para resolver ecuaciones diferenciales ordinarias (EDO) numéricamente.
+                            <br><br>
+                            Equilibrio perfecto entre precisión y costo computacional.
+                        </p>
+                        <div class="p-4 bg-slate-800/50 rounded-xl border border-slate-700 text-center mt-6">
+                            <p class="text-lg md:text-xl font-mono font-bold text-yellow-400">\( y_{n+1} = y_n + \frac{1}{6}(k_1+2k_2+2k_3+k_4) \)</p>
+                            <p class="text-sm text-slate-400 mt-2">Fórmula del método RK4</p>
+                        </div>
+                    </div>
+                    <div class="md:w-3/5 w-full space-y-8">
+                        <div class="bg-slate-800/50 p-6 rounded-2xl border border-slate-700">
+                            <h4 class="font-bold mb-4 text-blue-400 flex items-center">
+                                <div class="w-3 h-3 bg-blue-500 rounded-full mr-3"></div>
+                                Cálculo de los coeficientes (para un paso \(h\))
+                            </h4>
+                            <div class="grid grid-cols-2 gap-4 text-sm">
+                                <div class="p-2 bg-slate-700 rounded">\(k_1 = h \cdot f(t_n, y_n)\)</div>
+                                <div class="p-2 bg-slate-700 rounded">\(k_2 = h \cdot f(t_n + \frac{h}{2}, y_n + \frac{k_1}{2})\)</div>
+                                <div class="p-2 bg-slate-700 rounded">\(k_3 = h \cdot f(t_n + \frac{h}{2}, y_n + \frac{k_2}{2})\)</div>
+                                <div class="p-2 bg-slate-700 rounded">\(k_4 = h \cdot f(t_n + h, y_n + k_3)\)</div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-slate-800/50 p-6 rounded-2xl border border-slate-700">
+                            <h4 class="font-bold mb-4 text-green-400 flex items-center">
+                                <div class="w-3 h-3 bg-green-500 rounded-full mr-3"></div>
+                                Aplicación Clásica: Péndulo Amortiguado
+                            </h4>
+                            <p class="text-sm text-slate-400">Ecuación: \( \frac{d^2\theta}{dt^2} + b\frac{d\theta}{dt} + c\sin(\theta) = 0 \)</p>
+                            <p class="text-sm text-slate-400 mt-2">RK4 permite simular su movimiento paso a paso.</p>
+                        </div>
+                        
+                        <div class="text-center mt-6">
+                            <a href="/guias-estudio/metodos-numericos/runge-kuta" 
+                               target="_blank"
+                               class="inline-flex items-center px-5 py-3 bg-gradient-to-r from-yellow-600 to-orange-600 text-white rounded-xl font-bold hover:opacity-90 transition">
+                                <span>Profundizar en Runge-Kutta</span>
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 ml-2" viewBox="0 0 20 20" fill="currentColor">
+                                    <path fill-rule="evenodd" d="M12.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-2.293-2.293a1 1 0 010-1.414z" clip-rule="evenodd" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección 3: Diferencias Finitas (inspirada en sección de vectores, con tabla y ejemplos) -->
+        <section id="diferencias-finitas" class="mb-20">
+            <div class="text-center mb-10">
+                <h2 class="text-3xl font-bold mb-2 text-slate-800">2. Método de Diferencias Finitas</h2>
+                <p class="text-slate-500 max-w-2xl mx-auto">Aproximación de derivadas convirtiendo ecuaciones diferenciales en sistemas de ecuaciones algebraicas.</p>
+                <div class="mt-4">
+                    <a href="/guias-estudio/metodos-numericos/diferencias-finitas" 
+                       target="_blank"
+                       class="inline-flex items-center text-sm font-bold text-blue-600 hover:text-blue-800">
+                        Ver guía completa de Diferencias Finitas →
+                    </a>
+                </div>
+            </div>
+
+            <!-- Explicación y Fórmulas -->
+            <div class="grid md:grid-cols-3 gap-6 mb-16">
+                <div class="bg-white p-6 rounded-2xl card-shadow border-t-4 border-blue-400">
+                    <h4 class="font-bold text-lg mb-3 text-blue-800">Diferencia hacia adelante</h4>
+                    <p class="text-center text-xl font-mono mb-2">\( f'(x_i) \approx \frac{f_{i+1} - f_i}{h} \)</p>
+                    <p class="text-xs text-slate-500">Error \(O(h)\)</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl card-shadow border-t-4 border-purple-400">
+                    <h4 class="font-bold text-lg mb-3 text-purple-800">Diferencia hacia atrás</h4>
+                    <p class="text-center text-xl font-mono mb-2">\( f'(x_i) \approx \frac{f_i - f_{i-1}}{h} \)</p>
+                    <p class="text-xs text-slate-500">Error \(O(h)\)</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl card-shadow border-t-4 border-green-400">
+                    <h4 class="font-bold text-lg mb-3 text-green-800">Diferencia centrada</h4>
+                    <p class="text-center text-xl font-mono mb-2">\( f'(x_i) \approx \frac{f_{i+1} - f_{i-1}}{2h} \)</p>
+                    <p class="text-xs text-slate-500">Error \(O(h^2)\)</p>
+                </div>
+            </div>
+
+            <!-- Ejemplo de malla 1D -->
+            <div class="max-w-4xl mx-auto bg-white rounded-3xl p-8 card-shadow border border-slate-100 mb-12">
+                <h3 class="text-xl font-bold mb-6 text-center text-slate-800">Discretización en una malla</h3>
+                <div class="flex flex-col items-center">
+                    <svg viewBox="0 0 400 60" class="w-full max-w-2xl">
+                        <!-- Línea de puntos -->
+                        <line x1="30" y1="30" x2="370" y2="30" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="5,3"/>
+                        <!-- Puntos de la malla -->
+                        <circle cx="50" cy="30" r="5" fill="#2563eb" />
+                        <circle cx="130" cy="30" r="5" fill="#2563eb" />
+                        <circle cx="210" cy="30" r="5" fill="#2563eb" />
+                        <circle cx="290" cy="30" r="5" fill="#2563eb" />
+                        <circle cx="370" cy="30" r="5" fill="#2563eb" />
+                        <!-- Etiquetas -->
+                        <text x="40" y="50" font-size="12" fill="#2563eb">x₀</text>
+                        <text x="120" y="50" font-size="12" fill="#2563eb">x₁</text>
+                        <text x="200" y="50" font-size="12" fill="#2563eb">x₂</text>
+                        <text x="280" y="50" font-size="12" fill="#2563eb">x₃</text>
+                        <text x="360" y="50" font-size="12" fill="#2563eb">x₄</text>
+                        <!-- Flecha paso h -->
+                        <line x1="50" y1="20" x2="130" y2="20" stroke="#f97316" stroke-width="2"/>
+                        <text x="75" y="15" font-size="12" fill="#f97316">h</text>
+                    </svg>
+                    <p class="text-sm text-slate-500 mt-4">La función se evalúa en puntos discretos \(x_i\) separados por un paso \(h\). Las derivadas se aproximan usando los valores en estos puntos.</p>
+                </div>
+            </div>
+
+            <!-- Tabla de aplicaciones -->
+            <div class="max-w-4xl mx-auto bg-white rounded-3xl p-8 card-shadow border border-slate-100">
+                <h3 class="text-xl font-bold mb-6 text-center">Aplicaciones en Ecuaciones Diferenciales</h3>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm text-left">
+                        <thead class="bg-slate-50 text-slate-500 uppercase text-xs">
+                            <tr><th class="px-4 py-3">Tipo de EDP</th><th class="px-4 py-3">Ejemplo Físico</th><th class="px-4 py-3">Discretización</th></tr>
+                        </thead>
+                        <tbody class="divide-y">
+                            <tr><td class="px-4 py-3 font-medium">Ecuación de Laplace</td><td class="px-4 py-3">Potencial eléctrico</td><td class="px-4 py-3">\( \nabla^2 u = 0 \)</td></tr>
+                            <tr><td class="px-4 py-3 font-medium">Ecuación de Calor</td><td class="px-4 py-3">Difusión térmica</td><td class="px-4 py-3">\( u_t = \alpha u_{xx} \)</td></tr>
+                            <tr><td class="px-4 py-3 font-medium">Ecuación de Onda</td><td class="px-4 py-3">Vibraciones</td><td class="px-4 py-3">\( u_{tt} = c^2 u_{xx} \)</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección 4: Integración Numérica -->
+        <section id="integracion" class="mb-20">
+            <div class="bg-gradient-to-br from-indigo-50 to-white p-8 rounded-3xl border border-indigo-100">
+                <div class="text-center mb-10">
+                    <h2 class="text-3xl font-bold mb-2 text-slate-800">3. Integración Numérica</h2>
+                    <p class="text-slate-500 max-w-2xl mx-auto">Aproximar el valor de una integral definida cuando no se puede integrar de forma analítica.</p>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-8">
+                    <!-- Regla del Trapecio -->
+                    <div class="bg-white p-6 rounded-2xl card-shadow">
+                        <h4 class="font-bold text-lg mb-3 flex items-center"><span class="w-6 h-6 bg-blue-100 text-blue-600 rounded-full inline-flex items-center justify-center text-sm mr-2">1</span> Regla del Trapecio</h4>
+                        <p class="text-center text-lg font-mono mb-2">\( \int_a^b f(x)dx \approx \frac{h}{2}[f(x_0)+f(x_n)] \)</p>
+                        <p class="text-xs text-slate-500">para un solo intervalo</p>
+                        <p class="text-center text-lg font-mono mt-4">\( \int_a^b f(x)dx \approx \frac{h}{2}[f(x_0)+2\sum_{i=1}^{n-1}f(x_i)+f(x_n)] \)</p>
+                        <p class="text-xs text-slate-500 mt-2">Regla compuesta (n intervalos, h=(b-a)/n)</p>
+                    </div>
+                    <!-- Regla de Simpson -->
+                    <div class="bg-white p-6 rounded-2xl card-shadow">
+                        <h4 class="font-bold text-lg mb-3 flex items-center"><span class="w-6 h-6 bg-purple-100 text-purple-600 rounded-full inline-flex items-center justify-center text-sm mr-2">2</span> Regla de Simpson 1/3</h4>
+                        <p class="text-center text-lg font-mono mb-2">\( \int_a^b f(x)dx \approx \frac{h}{3}[f(x_0)+4\sum_{i impar}f(x_i)+2\sum_{i par}f(x_i)+f(x_n)] \)</p>
+                        <p class="text-xs text-slate-500">Requiere n par. Error \(O(h^4)\)</p>
+                    </div>
+                    <!-- Cuadratura Gaussiana -->
+                    <div class="bg-white p-6 rounded-2xl card-shadow">
+                        <h4 class="font-bold text-lg mb-3 flex items-center"><span class="w-6 h-6 bg-green-100 text-green-600 rounded-full inline-flex items-center justify-center text-sm mr-2">3</span> Cuadratura Gaussiana</h4>
+                        <p class="text-sm text-slate-600 mb-2">Máxima precisión con el menor número de evaluaciones. Ej: Gauss-Legendre.</p>
+                        <p class="text-center text-sm font-mono">\( \int_{-1}^1 f(x)dx \approx \sum_{i=1}^n w_i f(x_i) \)</p>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-10">
+                    <a href="/guias-estudio/metodos-numericos/integracion-numerica" 
+                       target="_blank"
+                       class="inline-flex items-center px-6 py-3 bg-indigo-600 text-white rounded-xl font-bold hover:bg-indigo-700 transition">
+                        <span>Ver más sobre Integración Numérica</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 ml-2" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M12.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-2.293-2.293a1 1 0 010-1.414z" clip-rule="evenodd" /></svg>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección: Otros Métodos Numéricos Importantes (sugeridos) -->
+        <section id="otros-metodos" class="mb-20">
+            <div class="bg-white p-8 rounded-3xl shadow-sm border border-slate-200">
+                <h2 class="text-3xl font-bold mb-6 text-center text-slate-800">+ Métodos Numéricos Esenciales</h2>
+                <p class="text-center text-slate-500 mb-10">Además de los métodos principales, estos son fundamentales en cualquier curso de métodos numéricos.</p>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="p-5 bg-gradient-to-br from-orange-50 to-amber-50 rounded-2xl border border-orange-100">
+                        <div class="text-3xl mb-3">🔍</div>
+                        <h4 class="font-bold text-lg">Método de Bisección</h4>
+                        <p class="text-xs text-slate-600 mt-1">Búsqueda de raíces por intervalo medio. Simple y robusto.</p>
+                    </div>
+                    <div class="p-5 bg-gradient-to-br from-lime-50 to-green-50 rounded-2xl border border-lime-100">
+                        <div class="text-3xl mb-3">📈</div>
+                        <h4 class="font-bold text-lg">Método de la Secante</h4>
+                        <p class="text-xs text-slate-600 mt-1">Similar a Newton, pero sin necesidad de derivada.</p>
+                    </div>
+                    <div class="p-5 bg-gradient-to-br from-cyan-50 to-blue-50 rounded-2xl border border-cyan-100">
+                        <div class="text-3xl mb-3">🧮</div>
+                        <h4 class="font-bold text-lg">Eliminación de Gauss</h4>
+                        <p class="text-xs text-slate-600 mt-1">Resolver sistemas de ecuaciones lineales.</p>
+                    </div>
+                    <div class="p-5 bg-gradient-to-br from-rose-50 to-pink-50 rounded-2xl border border-rose-100">
+                        <div class="text-3xl mb-3">🔄</div>
+                        <h4 class="font-bold text-lg">Gauss-Seidel</h4>
+                        <p class="text-xs text-slate-600 mt-1">Método iterativo para sistemas lineales.</p>
+                    </div>
+                    <div class="p-5 bg-gradient-to-br from-violet-50 to-purple-50 rounded-2xl border border-violet-100">
+                        <div class="text-3xl mb-3">📊</div>
+                        <h4 class="font-bold text-lg">Interpolación de Lagrange</h4>
+                        <p class="text-xs text-slate-600 mt-1">Encontrar un polinomio que pase por puntos dados.</p>
+                    </div>
+                    <div class="p-5 bg-gradient-to-br from-yellow-50 to-amber-50 rounded-2xl border border-yellow-100">
+                        <div class="text-3xl mb-3">📉</div>
+                        <h4 class="font-bold text-lg">Mínimos Cuadrados</h4>
+                        <p class="text-xs text-slate-600 mt-1">Ajuste de curvas a datos experimentales.</p>
+                    </div>
+                    <div class="p-5 bg-gradient-to-br from-teal-50 to-emerald-50 rounded-2xl border border-teal-100">
+                        <div class="text-3xl mb-3">⚡</div>
+                        <h4 class="font-bold text-lg">Método de Euler</h4>
+                        <p class="text-xs text-slate-600 mt-1">El más simple para EDO, base de Runge-Kutta.</p>
+                    </div>
+                    <div class="p-5 bg-gradient-to-br from-slate-50 to-gray-100 rounded-2xl border border-slate-200">
+                        <div class="text-3xl mb-3">🎯</div>
+                        <h4 class="font-bold text-lg">Método de Taylor</h4>
+                        <p class="text-xs text-slate-600 mt-1">Aproximación de funciones mediante series.</p>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-8">
+                    <a href="/guias-estudio/metodos-numericos" target="_blank" class="text-blue-600 font-bold hover:underline">Explorar todos los métodos en la web del profesor →</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ejercicios Resueltos y de Selección Múltiple -->
+        <section id="ejercicios" class="mb-20">
+            <h2 class="text-3xl font-bold mb-8 text-center text-slate-800">Ejercicios Resueltos y Práctica</h2>
+            
+            <!-- Tabs para ejercicios resueltos -->
+            <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm mb-12">
+                <div class="flex border-b border-slate-200 bg-slate-50 overflow-x-auto">
+                    <button onclick="switchTab('ex-newton')" id="tab-ex-newton" class="flex-1 py-4 px-4 text-sm font-bold whitespace-nowrap tab-active">Newton-Raphson</button>
+                    <button onclick="switchTab('ex-rk')" id="tab-ex-rk" class="flex-1 py-4 px-4 text-sm font-bold whitespace-nowrap text-slate-500">Runge-Kutta</button>
+                    <button onclick="switchTab('ex-df')" id="tab-ex-df" class="flex-1 py-4 px-4 text-sm font-bold whitespace-nowrap text-slate-500">Diferencias Finitas</button>
+                </div>
+
+                <!-- Contenido Tab Newton-Raphson -->
+                <div id="content-ex-newton" class="p-8">
+                    <h3 class="text-xl font-bold mb-4">Problema: Raíz de \(f(x) = x^3 - 2x - 5\)</h3>
+                    <p class="text-slate-600 mb-4">Encontrar una raíz real partiendo de \(x_0 = 2\).</p>
+                    <div class="grid md:grid-cols-3 gap-4">
+                        <div class="bg-blue-50 p-4 rounded-xl"><span class="text-xs font-bold text-blue-500 uppercase">Datos</span><p class="text-sm">x₀ = 2, f(x)=x³-2x-5, f'(x)=3x²-2</p></div>
+                        <div class="bg-blue-50 p-4 rounded-xl"><span class="text-xs font-bold text-blue-500 uppercase">Iteración 1</span><p class="text-sm font-mono">x₁ = 2 - (8-4-5)/(12-2) = 2 - (-1)/10 = 2.1</p></div>
+                        <div class="bg-blue-100 p-4 rounded-xl border border-blue-200 font-bold"><span class="text-xs font-bold text-blue-600 uppercase">Raíz aprox.</span><p class="text-xl">x ≈ 2.0946</p></div>
+                    </div>
+                    <div class="mt-6 p-4 bg-slate-50 rounded-lg">
+                        <p class="text-sm text-slate-600">Continuando: x₂ = 2.1 - (2.1³-2·2.1-5)/(3·2.1²-2) ≈ 2.0947. Rápidamente converge.</p>
+                    </div>
+                </div>
+
+                <!-- Contenido Tab Runge-Kutta -->
+                <div id="content-ex-rk" class="p-8 hidden">
+                    <h3 class="text-xl font-bold mb-4">Problema: EDO \(y' = y - t^2 + 1\), y(0)=0.5</h3>
+                    <p class="text-slate-600 mb-4">Aproximar y(0.2) con un paso h=0.2 usando RK4.</p>
+                    <div class="p-4 bg-purple-50 rounded-xl">
+                        <p class="text-sm font-mono">k₁ = h·f(t₀, y₀) = 0.2·(0.5 - 0 + 1) = 0.3</p>
+                        <p class="text-sm font-mono mt-1">k₂ = h·f(t₀+0.1, y₀+0.15) = 0.2·(0.65 - 0.01 + 1) = 0.328</p>
+                        <p class="text-sm font-mono mt-1">k₃ = h·f(t₀+0.1, y₀+0.164) = 0.2·(0.664 - 0.01 + 1) = 0.3308</p>
+                        <p class="text-sm font-mono mt-1">k₄ = h·f(t₀+0.2, y₀+0.3308) = 0.2·(0.8308 - 0.04 + 1) = 0.35816</p>
+                        <p class="text-sm font-bold mt-2">y(0.2) ≈ y₀ + (k₁+2k₂+2k₃+k₄)/6 = 0.5 + (0.3+0.656+0.6616+0.35816)/6 ≈ 0.8293</p>
+                    </div>
+                </div>
+
+                <!-- Contenido Tab Diferencias Finitas -->
+                <div id="content-ex-df" class="p-8 hidden">
+                    <h3 class="text-xl font-bold mb-4">Problema: Aproximar \(f'(2)\) para \(f(x)=ln(x)\) con h=0.1</h3>
+                    <p class="text-slate-600 mb-4">Usando diferencia centrada:</p>
+                    <div class="grid md:grid-cols-3 gap-4">
+                        <div class="bg-green-50 p-4 rounded-xl"><span class="text-xs font-bold text-green-500 uppercase">Adelante</span><p class="text-sm">(ln(2.1)-ln(2))/0.1 ≈ (0.7419-0.6931)/0.1 = 0.488</p></div>
+                        <div class="bg-green-50 p-4 rounded-xl"><span class="text-xs font-bold text-green-500 uppercase">Atrás</span><p class="text-sm">(ln(2)-ln(1.9))/0.1 ≈ (0.6931-0.6419)/0.1 = 0.512</p></div>
+                        <div class="bg-green-100 p-4 rounded-xl border border-green-200"><span class="text-xs font-bold text-green-600 uppercase">Centrada</span><p class="text-sm font-bold">(ln(2.1)-ln(1.9))/(0.2) ≈ (0.7419-0.6419)/0.2 = 0.5</p></div>
+                    </div>
+                    <p class="mt-4 text-sm">Valor exacto: f'(2)=1/2=0.5. La centrada da el valor exacto (en este caso por ser función lineal en ln, pero en general es más precisa).</p>
+                </div>
+            </div>
+
+            <!-- Ejercicios de Selección Múltiple -->
+            <div class="max-w-4xl mx-auto">
+                <h3 class="text-2xl font-bold mb-6 text-center text-slate-800">Pon a prueba tus conocimientos</h3>
+                <div class="grid md:grid-cols-2 gap-6 mb-8">
+                    <!-- Pregunta 1 -->
+                    <div class="bg-white p-6 rounded-2xl card-shadow border border-slate-200">
+                        <div class="flex items-start mb-4"><div class="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center mr-4"><span class="text-blue-600 font-bold">1</span></div><h4 class="font-bold">El método de Newton-Raphson requiere:</h4></div>
+                        <div class="space-y-3 ml-12">
+                            <label class="flex items-center p-3 rounded-lg border hover:bg-slate-50 cursor-pointer"><input type="radio" name="mcq1" class="mr-3" value="wrong"><span>Que la función sea lineal</span></label>
+                            <label class="flex items-center p-3 rounded-lg border hover:bg-slate-50 cursor-pointer"><input type="radio" name="mcq1" class="mr-3" value="correct"><span>Evaluar la derivada de la función</span></label>
+                            <label class="flex items-center p-3 rounded-lg border hover:bg-slate-50 cursor-pointer"><input type="radio" name="mcq1" class="mr-3" value="wrong"><span>Solo un intervalo inicial</span></label>
+                        </div>
+                        <div class="mt-4 ml-12 hidden" id="answerMCQ1"></div>
+                    </div>
+                    <!-- Pregunta 2 -->
+                    <div class="bg-white p-6 rounded-2xl card-shadow border border-slate-200">
+                        <div class="flex items-start mb-4"><div class="w-8 h-8 bg-purple-100 rounded-lg flex items-center justify-center mr-4"><span class="text-purple-600 font-bold">2</span></div><h4 class="font-bold">El método de Runge-Kutta de orden 4:</h4></div>
+                        <div class="space-y-3 ml-12">
+                            <label class="flex items-center p-3 rounded-lg border hover:bg-slate-50 cursor-pointer"><input type="radio" name="mcq2" class="mr-3" value="wrong"><span>Es un método para resolver sistemas lineales</span></label>
+                            <label class="flex items-center p-3 rounded-lg border hover:bg-slate-50 cursor-pointer"><input type="radio" name="mcq2" class="mr-3" value="wrong"><span>Aproxima integrales</span></label>
+                            <label class="flex items-center p-3 rounded-lg border hover:bg-slate-50 cursor-pointer"><input type="radio" name="mcq2" class="mr-3" value="correct"><span>Resuelve ecuaciones diferenciales ordinarias</span></label>
+                        </div>
+                        <div class="mt-4 ml-12 hidden" id="answerMCQ2"></div>
+                    </div>
+                </div>
+                <div class="text-center">
+                    <button onclick="checkMCQAnswers()" class="px-6 py-3 bg-blue-600 text-white rounded-xl font-bold hover:bg-blue-700 transition shadow-lg">Verificar Respuestas</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section (idéntico al original) -->
+        <section id="contacto" class="mb-12">
+            <div class="bg-white rounded-3xl p-8 md:p-12 shadow-xl border border-slate-100 text-center max-w-3xl mx-auto relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500"></div>
+                <h2 class="text-3xl font-bold mb-2 text-slate-800">Contacto con el Profesor</h2>
+                <p class="text-slate-500 mb-8 font-medium">Profesor Carlos Martínez - Resolución de dudas y asesorías.</p>
+                
+                <div class="flex flex-col md:flex-row justify-center gap-6">
+                    <!-- Whatsapp -->
+                    <a href="https://wa.me/573103106954" target="_blank" class="group flex items-center justify-center gap-4 p-5 rounded-2xl bg-green-50 border border-green-100 hover:bg-green-100 transition duration-300 w-full">
+                        <div class="bg-green-500 text-white p-3 rounded-full group-hover:scale-110 transition duration-300">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-8.68-2.031-9.67-.272-.099-.47-.149-.669-.149-.198 0-.42.001-.643.001-.223 0-.583.084-.89.421-.307.337-1.178 1.152-1.178 2.81 0 1.658 1.207 3.26 1.375 3.483.169.223 2.376 3.628 5.757 5.087 2.26 1.054 2.718.844 3.214.794.495-.05 1.583-.647 1.806-1.272.223-.625.223-1.161.156-1.272z"/></svg>
+                        </div>
+                        <div class="text-left"><span class="block text-xs font-bold text-green-600 uppercase tracking-wider">Enviar mensaje</span><span class="block text-lg font-bold text-slate-800">310 310 6954</span></div>
+                    </a>
+                    <!-- Email -->
+                    <a href="mailto:carlossibaja644@gmail.com" class="group flex items-center justify-center gap-4 p-5 rounded-2xl bg-blue-50 border border-blue-100 hover:bg-blue-100 transition duration-300 w-full">
+                        <div class="bg-blue-500 text-white p-3 rounded-full group-hover:scale-110 transition duration-300">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
+                        </div>
+                        <div class="text-left overflow-hidden"><span class="block text-xs font-bold text-blue-600 uppercase tracking-wider">Escríbeme</span><span class="block text-sm font-bold text-slate-800 truncate">carlossibaja644@gmail.com</span></div>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-slate-900 py-12 border-t border-slate-800 text-center">
+        <h3 class="text-white font-bold text-xl mb-4">Métodos Numéricos Interactivos</h3>
+        <a href="/" class="text-blue-400 hover:text-white transition text-sm">Web del Profesor Carlos Martínez</a>
+        <p class="mt-8 text-slate-600 text-xs tracking-widest">&copy; 2026 PROF. CARLOS MARTÍNEZ - TODOS LOS DERECHOS RESERVADOS</p>
+    </footer>
+
+    <script>
+        // Tab switching para ejercicios resueltos
+        function switchTab(tabId) {
+            const contents = ['ex-newton', 'ex-rk', 'ex-df'];
+            contents.forEach(id => {
+                document.getElementById('content-' + id)?.classList.add('hidden');
+            });
+            document.getElementById('content-' + tabId).classList.remove('hidden');
+            
+            const tabs = ['tab-ex-newton', 'tab-ex-rk', 'tab-ex-df'];
+            tabs.forEach(id => {
+                const btn = document.getElementById(id);
+                if (btn) {
+                    btn.classList.remove('tab-active', 'text-blue-600');
+                    btn.classList.add('text-slate-500');
+                }
+            });
+            const activeBtn = document.getElementById('tab-' + tabId);
+            if (activeBtn) {
+                activeBtn.classList.add('tab-active', 'text-blue-600');
+                activeBtn.classList.remove('text-slate-500');
+            }
+        }
+
+        // Verificación de respuestas MCQ (simple)
+        function checkMCQAnswers() {
+            // Pregunta 1
+            const ans1 = document.querySelector('input[name="mcq1"]:checked');
+            const div1 = document.getElementById('answerMCQ1');
+            if (ans1) {
+                div1.classList.remove('hidden');
+                div1.innerHTML = ans1.value === 'correct' ? 
+                    '<div class="p-3 bg-green-50 rounded-lg border border-green-200"><p class="text-sm text-green-700 font-bold">¡Correcto! Newton-Raphson necesita la derivada.</p></div>' :
+                    '<div class="p-3 bg-red-50 rounded-lg border border-red-200"><p class="text-sm text-red-700 font-bold">Incorrecto. La respuesta correcta es: evaluar la derivada.</p></div>';
+            }
+            // Pregunta 2
+            const ans2 = document.querySelector('input[name="mcq2"]:checked');
+            const div2 = document.getElementById('answerMCQ2');
+            if (ans2) {
+                div2.classList.remove('hidden');
+                div2.innerHTML = ans2.value === 'correct' ? 
+                    '<div class="p-3 bg-green-50 rounded-lg border border-green-200"><p class="text-sm text-green-700 font-bold">¡Correcto! RK4 resuelve EDO.</p></div>' :
+                    '<div class="p-3 bg-red-50 rounded-lg border border-red-200"><p class="text-sm text-red-700 font-bold">Incorrecto. La respuesta correcta es: Resuelve ecuaciones diferenciales ordinarias.</p></div>';
+            }
+        }
+
+        // Pequeña función para el quiz de vectores (no usado aquí, pero por compatibilidad)
+        function checkQuizAnswer() {}
+        function resetQuiz() {}
+    </script>
+
+  <script defer src="/assets/site-shell.js"></script>
+</body>
+</html>

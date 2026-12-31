@@ -1,0 +1,1501 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cálculo Integral Interactivo | Matemáticas Avanzadas</title>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* --- Variables Estilo "Matemático" --- */
+        :root {
+            --paper-bg: #f5f9ff;       /* Fondo azul claro */
+            --ink-color: #1a237e;      /* Azul oscuro */
+            --accent-gold: #ff9800;    /* Naranja matemático */
+            --accent-green: #4caf50;   /* Verde éxito */
+            --accent-blue: #2196f3;    /* Azul integral */
+            --accent-red: #f44336;     /* Rojo error */
+            --accent-purple: #9c27b0;  /* Púrpura derivadas */
+            --highlight: #e3f2fd;      /* Resaltador azul suave */
+            --radius: 12px;
+            --shadow: 0 6px 15px rgba(26, 35, 126, 0.1);
+            
+            /* Colores para tipos de integrales */
+            --indefinida-color: #4caf50;
+            --definida-color: #2196f3;
+            --tecnica-color: #ff9800;
+            --aplicacion-color: #9c27b0;
+            --impropias-color: #f44336;
+        }
+
+        /* --- Reset y Base --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background-color: var(--paper-bg);
+            color: var(--ink-color);
+            line-height: 1.7;
+            background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%232196f3' fill-opacity='0.05'%3E%3Cpath d='M50 50c0-5.523 4.477-10 10-10s10 4.477 10 10-4.477 10-10 10c0 5.523-4.477 10-10 10s-10-4.477-10-10 4.477-10 10-10zM10 10c0-5.523 4.477-10 10-10s10 4.477 10 10-4.477 10-10 10c0 5.523-4.477 10-10 10S0 25.523 0 20s4.477-10 10-10zm10 8c4.418 0 8-3.582 8-8s-3.582-8-8-8-8 3.582-8 8 3.582 8 8 8zm40 40c4.418 0 8-3.582 8-8s-3.582-8-8-8-8 3.582-8 8 3.582 8 8 8z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+        h1, h2, h3 {
+            font-family: 'Merriweather', serif;
+            color: var(--ink-color);
+        }
+
+        /* --- Navbar --- */
+        nav {
+            background: white;
+            border-bottom: 3px solid var(--accent-blue);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow);
+        }
+
+        nav .container { display: flex; justify-content: space-between; align-items: center; }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent-blue);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--ink-color);
+            margin-left: 20px;
+            font-weight: 600;
+            transition: color 0.3s;
+            padding: 5px 10px;
+            border-radius: 5px;
+        }
+        .nav-links a:hover { 
+            color: var(--accent-blue); 
+            background: var(--highlight);
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            text-align: center;
+            padding: 60px 0 40px;
+        }
+
+        .hero h1 { 
+            font-size: 3rem; 
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero p { 
+            font-size: 1.2rem; 
+            max-width: 700px; 
+            margin: 0 auto 20px; 
+            opacity: 0.8; 
+        }
+        
+        .math-badge {
+            display: inline-block;
+            background: var(--accent-blue);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        /* --- Panel de Controles --- */
+        .controls-panel {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+            margin-bottom: 30px;
+            border: 1px solid #e0e0e0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .category-selector {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .category-btn {
+            background: var(--paper-bg);
+            border: 2px solid #ddd;
+            padding: 12px;
+            border-radius: 10px;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .category-btn:hover { border-color: var(--accent-blue); background: var(--highlight); }
+        
+        .category-btn.active {
+            border-color: var(--accent-blue);
+            background: var(--highlight);
+            transform: scale(1.02);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        .category-btn .indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        /* --- Galería de Temas --- */
+        .gallery-section {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            border: 1px solid #ddd;
+            margin-bottom: 50px;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .topic-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            border: 2px solid transparent;
+            transition: all 0.3s;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .topic-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-blue);
+            box-shadow: 0 10px 25px rgba(33, 150, 243, 0.1);
+        }
+
+        .topic-card.active {
+            border-color: var(--accent-gold);
+            background: #fffaf0;
+            box-shadow: 0 0 0 3px rgba(255, 152, 0, 0.1);
+        }
+
+        .topic-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            font-size: 2rem;
+            color: white;
+        }
+
+        .topic-name {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--ink-color);
+        }
+
+        .topic-description {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .topic-status {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+
+        .coming-soon {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: var(--accent-red);
+            color: white;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 0.7rem;
+            font-weight: bold;
+        }
+
+        /* --- Panel de Información Detallada --- */
+        .info-panel {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            border: 1px solid #ddd;
+            margin-bottom: 50px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .visualization-display {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            border: 3px solid var(--accent-blue);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .formula-display {
+            font-family: 'Cambria', 'Times New Roman', serif;
+            font-size: 2.5rem;
+            margin: 20px 0;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+            min-height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .graph-container {
+            width: 100%;
+            height: 200px;
+            margin: 20px 0;
+            background: white;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .graph-canvas {
+            width: 100%;
+            height: 100%;
+        }
+
+        .legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.8rem;
+        }
+
+        .legend-color {
+            width: 15px;
+            height: 15px;
+            border-radius: 3px;
+        }
+
+        .properties-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .property-box {
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 4px solid var(--accent-blue);
+        }
+
+        .property-box h4 {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 5px;
+        }
+
+        .property-box p {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .examples-list {
+            grid-column: span 2;
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid var(--accent-green);
+        }
+
+        .examples-list h4 {
+            font-size: 1rem;
+            color: var(--accent-green);
+            margin-bottom: 10px;
+        }
+
+        .examples-list ul {
+            list-style-type: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .examples-list li {
+            background: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            border: 1px solid #ddd;
+            font-family: 'Courier New', monospace;
+        }
+
+        /* --- Simulador de Integrales --- */
+        .integral-simulator {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            border: 1px solid #ddd;
+            margin-bottom: 50px;
+        }
+
+        .simulator-container {
+            background: #f9f9f9;
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 300px;
+        }
+
+        .simulator-visualization {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        .integral-input {
+            padding: 15px;
+            background: white;
+            border-radius: 10px;
+            border: 2px solid #ddd;
+            text-align: center;
+            min-width: 200px;
+            font-size: 1.2rem;
+            font-family: 'Cambria', 'Times New Roman', serif;
+        }
+
+        .integral-arrow {
+            font-size: 2rem;
+            color: var(--accent-blue);
+            font-weight: bold;
+        }
+
+        .integral-result {
+            padding: 15px;
+            background: white;
+            border-radius: 10px;
+            border: 2px solid #ddd;
+            text-align: center;
+            min-width: 200px;
+            font-size: 1.2rem;
+            font-family: 'Cambria', 'Times New Roman', serif;
+            min-height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .simulator-controls {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .simulator-btn {
+            background: var(--accent-blue);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .simulator-btn:hover {
+            background: var(--accent-purple);
+            transform: translateY(-3px);
+        }
+
+        /* --- Footer --- */
+        .footer {
+            text-align: center;
+            padding: 40px;
+            border-top: 2px solid var(--accent-blue);
+            background: white;
+            margin-top: 40px;
+        }
+
+        .footer h3 {
+            margin-bottom: 15px;
+            color: var(--accent-blue);
+        }
+
+        .tutor-btn {
+            margin-top: 15px; 
+            padding: 12px 30px; 
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            border: none; 
+            border-radius: 5px; 
+            cursor: pointer; 
+            color: white; 
+            font-weight: bold;
+            font-size: 1rem;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .tutor-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(37, 211, 102, 0.4);
+            background: linear-gradient(135deg, #128C7E, #25D366);
+        }
+
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #25D366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+            z-index: 1000;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            background: #128C7E;
+        }
+
+        /* Responsive */
+        @media (max-width: 1100px) {
+            .info-panel {
+                grid-template-columns: 1fr;
+            }
+            
+            .formula-display {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+            .controls-panel { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+            .properties-grid { grid-template-columns: 1fr; }
+            .gallery-grid { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
+            .simulator-visualization { flex-direction: column; }
+            .formula-display { font-size: 1.5rem; padding: 15px; }
+            
+            .mobile-menu-btn {
+                display: block;
+                background: none;
+                border: none;
+                font-size: 1.5rem;
+                cursor: pointer;
+            }
+        }
+
+        /* Animación para gráficos */
+        @keyframes drawGraph {
+            0% { stroke-dashoffset: 1000; }
+            100% { stroke-dashoffset: 0; }
+        }
+
+        .drawing {
+            animation: drawGraph 2s ease-out forwards;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+        }
+
+        .loading {
+            opacity: 0.7;
+            pointer-events: none;
+        }
+    </style>
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/assets/site-shell.css">
+  <meta name="site-route" content="/guias-estudio/matematicas-universitarias/calculo-integral">
+  <meta name="site-category" content="Matemáticas">
+  <meta name="site-label" content="Calculo Integral">
+</head>
+<body>
+    <!-- Botón flotante de WhatsApp -->
+    <a href="https://wa.link/3zyxd2" target="_blank" class="whatsapp-float" title="Contactar por WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <nav>
+        <div class="container">
+            <a href="#" class="logo"><i class="fas fa-calculator"></i> Cálculo Integral</a>
+            <button class="mobile-menu-btn" onclick="toggleMenu()">☰</button>
+            <div class="nav-links" id="navLinks">
+                <a href="#temas">Temas</a>
+                <a href="#informacion">Información</a>
+                <a href="#simulador">Simulador</a>
+                <a href="#clases">Clases</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <section class="hero">
+            <span class="math-badge">Matemáticas Avanzadas</span>
+            <h1>El Arte de la Integración</h1>
+            <p>Domina el cálculo integral, desde las técnicas básicas hasta aplicaciones avanzadas en física, ingeniería y ciencias. Aprende a calcular áreas, volúmenes y mucho más.</p>
+        </section>
+
+        <section id="temas">
+            <h2 style="text-align: center; margin-bottom: 20px;"><i class="fas fa-book-open"></i> Temas de Cálculo Integral</h2>
+            <div class="controls-panel">
+                <div class="category-selector">
+                    <div class="category-btn active" onclick="setCategory('todos')">
+                        <span class="indicator" style="background: #4caf50;"></span>
+                        <span>Todos los Temas</span>
+                    </div>
+                    <div class="category-btn" onclick="setCategory('basicos')">
+                        <span class="indicator" style="background: #2196f3;"></span>
+                        <span>Conceptos Básicos</span>
+                    </div>
+                    <div class="category-btn" onclick="setCategory('tecnicas')">
+                        <span class="indicator" style="background: #ff9800;"></span>
+                        <span>Técnicas de Integración</span>
+                    </div>
+                </div>
+                
+                <div class="category-selector">
+                    <div class="category-btn" onclick="setCategory('aplicaciones')">
+                        <span class="indicator" style="background: #9c27b0;"></span>
+                        <span>Aplicaciones</span>
+                    </div>
+                    <div class="category-btn" onclick="setCategory('avanzados')">
+                        <span class="indicator" style="background: #f44336;"></span>
+                        <span>Temas Avanzados</span>
+                    </div>
+                    <div class="category-btn" onclick="setCategory('futuro')">
+                        <span class="indicator" style="background: #9e9e9e;"></span>
+                        <span>Próximamente</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="gallery-section">
+                <div class="gallery-grid" id="topicsGrid">
+                    <!-- Los temas se generan con JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <section class="info-panel" id="informacion">
+            <div class="visualization-display">
+                <h3 style="margin-bottom: 15px; color: var(--accent-blue);" id="topicTitle">Integral Indefinida</h3>
+                
+                <div class="formula-display" id="formulaDisplay">
+                    ∫ f(x) dx = F(x) + C
+                </div>
+                
+                <div class="graph-container">
+                    <canvas id="graphCanvas" class="graph-canvas"></canvas>
+                </div>
+                
+                <div class="legend">
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: #2196f3;"></div>
+                        <span>Función f(x)</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: #4caf50;"></div>
+                        <span>Área bajo la curva</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: #ff9800;"></div>
+                        <span>Antiderivada F(x)</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="properties-grid">
+                <div class="property-box">
+                    <h4>Definición</h4>
+                    <p id="definition">Operación inversa de la derivación</p>
+                </div>
+                <div class="property-box">
+                    <h4>Notación</h4>
+                    <p id="notation">∫ f(x) dx</p>
+                </div>
+                <div class="property-box">
+                    <h4>Constante de Integración</h4>
+                    <p id="constant">C (siempre presente)</p>
+                </div>
+                <div class="property-box">
+                    <h4>Propiedad Fundamental</h4>
+                    <p id="property">Linealidad: ∫[af(x)+bg(x)]dx = a∫f(x)dx + b∫g(x)dx</p>
+                </div>
+                <div class="property-box">
+                    <h4>Dificultad</h4>
+                    <p id="difficulty">Media</p>
+                </div>
+                <div class="property-box">
+                    <h4>Aplicaciones Comunes</h4>
+                    <p id="commonUses">Cálculo de áreas, volúmenes</p>
+                </div>
+                
+                <div class="examples-list">
+                    <h4>Ejemplos de Integrales</h4>
+                    <ul id="examplesList">
+                        <li>∫ x² dx = x³/3 + C</li>
+                        <li>∫ sin(x) dx = -cos(x) + C</li>
+                        <li>∫ e^x dx = e^x + C</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="integral-simulator" id="simulador">
+            <h2 style="text-align: center; margin-bottom: 20px;"><i class="fas fa-cogs"></i> Simulador de Integrales</h2>
+            <p style="text-align: center; margin-bottom: 20px; max-width: 800px; margin-left: auto; margin-right: auto;">
+                Practica la resolución de integrales con este simulador interactivo. Escribe una función y observa cómo se calcula su integral.
+            </p>
+            
+            <div class="simulator-container">
+                <div class="simulator-visualization">
+                    <div class="integral-input" id="functionInput">∫ x² dx</div>
+                    
+                    <div class="integral-arrow">→</div>
+                    
+                    <div class="integral-result" id="integralResult">x³/3 + C</div>
+                </div>
+                
+                <div style="margin-top: 20px; text-align: center;">
+                    <h4 id="simulationName">Integral Indefinida Simple</h4>
+                    <p id="simulationDescription" style="max-width: 600px; margin: 10px auto;">
+                        La integral de x elevado a n es x^(n+1)/(n+1), para n ≠ -1. No olvides la constante de integración C.
+                    </p>
+                </div>
+                
+                <div class="simulator-controls">
+                    <select id="integralType" style="padding: 10px; border-radius: 5px; border: 1px solid #ddd;">
+                        <option value="indefinida">Integral Indefinida</option>
+                        <option value="definida">Integral Definida</option>
+                        <option value="sustitucion">Integración por Sustitución</option>
+                        <option value="partes">Integración por Partes</option>
+                    </select>
+                    
+                    <input type="text" id="customFunction" placeholder="Ej: x^2 + 3x" style="padding: 10px; border-radius: 5px; border: 1px solid #ddd;">
+                    
+                    <button class="simulator-btn" onclick="calculateIntegral()">Calcular Integral</button>
+                    <button class="simulator-btn" onclick="resetSimulator()" style="background: #666;">Reiniciar</button>
+                </div>
+                
+                <div style="margin-top: 30px; background: #e8f5e9; padding: 15px; border-radius: 10px; width: 100%; max-width: 600px;">
+                    <h4 style="color: #2e7d32; margin-bottom: 10px;">Paso a paso:</h4>
+                    <ol id="stepByStep" style="text-align: left; padding-left: 20px; font-size: 0.9rem;">
+                        <li>Identificamos la función: f(x) = x²</li>
+                        <li>Aplicamos la regla de la potencia: ∫ xⁿ dx = xⁿ⁺¹/(n+1) + C</li>
+                        <li>Para n=2: ∫ x² dx = x²⁺¹/(2+1) + C = x³/3 + C</li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer class="footer" id="clases">
+        <div class="container">
+            <h3>¿Necesitas ayuda con Cálculo Integral?</h3>
+            <p style="max-width: 600px; margin: 0 auto 20px;">
+                Domina las integrales, técnicas de integración y aplicaciones del cálculo integral con clases personalizadas. 
+                Ideal para estudiantes de ingeniería, matemáticas, física y ciencias económicas.
+            </p>
+            <a href="https://wa.link/3zyxd2" target="_blank" class="tutor-btn">
+                <i class="fab fa-whatsapp"></i> Contactar por WhatsApp
+            </a>
+            <p style="margin-top: 30px; font-size: 0.8rem; opacity: 0.6;">
+                © 2025 Matemáticas Interactivas | Material educativo para nivel universitario
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // --- Datos de los Temas de Cálculo Integral ---
+        const calculusTopics = [
+            {
+                id: 1,
+                name: "Integral Indefinida",
+                formula: "∫ f(x) dx = F(x) + C",
+                category: "basicos",
+                definition: "Operación inversa de la derivación. Encuentra la función original dada su derivada.",
+                notation: "∫ f(x) dx",
+                constant: "C (constante de integración)",
+                property: "Linealidad: ∫[af(x)+bg(x)]dx = a∫f(x)dx + b∫g(x)dx",
+                difficulty: "Media",
+                commonUses: "Cálculo de antiderivadas, ecuaciones diferenciales simples",
+                examples: ["∫ x² dx = x³/3 + C", "∫ sin(x) dx = -cos(x) + C", "∫ e^x dx = e^x + C", "∫ 1/x dx = ln|x| + C"],
+                color: "#4caf50",
+                icon: "∫",
+                functionType: "polynomial",
+                graph: {
+                    type: "indefinite",
+                    function: "x^2",
+                    antiderivative: "x^3/3"
+                }
+            },
+            {
+                id: 2,
+                name: "Integral Definida",
+                formula: "∫<sub>a</sub><sup>b</sup> f(x) dx = F(b) - F(a)",
+                category: "basicos",
+                definition: "Calcula el área neta bajo la curva de una función entre dos puntos a y b.",
+                notation: "∫<sub>a</sub><sup>b</sup> f(x) dx",
+                constant: "No aplica (resultado numérico)",
+                property: "Teorema Fundamental del Cálculo: ∫<sub>a</sub><sup>b</sup> f(x) dx = F(b) - F(a)",
+                difficulty: "Media",
+                commonUses: "Cálculo de áreas, valores promedio, trabajo en física",
+                examples: ["∫<sub>0</sub><sup>1</sup> x² dx = 1/3", "∫<sub>0</sub><sup>π</sup> sin(x) dx = 2", "∫<sub>1</sub><sup>e</sup> 1/x dx = 1"],
+                color: "#2196f3",
+                icon: "∫<sup>b</sup><sub>a</sub>",
+                functionType: "area",
+                graph: {
+                    type: "definite",
+                    function: "x^2",
+                    a: 0,
+                    b: 2
+                }
+            },
+            {
+                id: 3,
+                name: "Integración por Sustitución",
+                formula: "∫ f(g(x))·g'(x) dx = ∫ f(u) du",
+                category: "tecnicas",
+                definition: "Técnica que simplifica integrales cambiando la variable de integración.",
+                notation: "u = g(x), du = g'(x) dx",
+                constant: "C (constante de integración)",
+                property: "Inversa de la regla de la cadena para derivadas",
+                difficulty: "Media-Alta",
+                commonUses: "Integrales con funciones compuestas, integrales trigonométricas",
+                examples: ["∫ 2x·e^(x²) dx = e^(x²) + C", "∫ cos(3x) dx = (1/3)sin(3x) + C", "∫ x√(x²+1) dx = (1/3)(x²+1)^(3/2) + C"],
+                color: "#ff9800",
+                icon: "u-sub",
+                functionType: "substitution",
+                graph: {
+                    type: "substitution",
+                    original: "2x·e^(x^2)",
+                    substituted: "e^u"
+                }
+            },
+            {
+                id: 4,
+                name: "Integración por Partes",
+                formula: "∫ u dv = uv - ∫ v du",
+                category: "tecnicas",
+                definition: "Técnica basada en la regla del producto para derivadas, útil para productos de funciones.",
+                notation: "∫ u dv = uv - ∫ v du",
+                constant: "C (constante de integración)",
+                property: "Derivada del producto: d(uv) = u dv + v du",
+                difficulty: "Alta",
+                commonUses: "Integrales de productos (x·e^x, ln(x), etc.), funciones trascendentes",
+                examples: ["∫ x·e^x dx = e^x(x-1) + C", "∫ ln(x) dx = x·ln(x) - x + C", "∫ x·sin(x) dx = sin(x) - x·cos(x) + C"],
+                color: "#ff9800",
+                icon: "∫ u dv",
+                functionType: "parts",
+                graph: {
+                    type: "parts",
+                    u: "x",
+                    dv: "e^x dx"
+                }
+            },
+            {
+                id: 5,
+                name: "Área bajo la curva",
+                formula: "A = ∫<sub>a</sub><sup>b</sup> |f(x)| dx",
+                category: "aplicaciones",
+                definition: "Aplicación geométrica de la integral definida para calcular el área entre la curva y el eje x.",
+                notation: "A = ∫<sub>a</sub><sup>b</sup> f(x) dx (si f(x) ≥ 0)",
+                constant: "Unidades cuadradas",
+                property: "Área neta vs área total: neta considera signo, total usa valor absoluto",
+                difficulty: "Media",
+                commonUses: "Cálculo de áreas irregulares, probabilidades (área bajo curva de densidad)",
+                examples: ["Área bajo y=x² de 0 a 1: 1/3", "Área entre y=sin(x) y eje x de 0 a π: 2", "Área entre dos curvas: ∫[f(x)-g(x)]dx"],
+                color: "#9c27b0",
+                icon: "A = ∫",
+                functionType: "area",
+                graph: {
+                    type: "area",
+                    function: "x^2",
+                    a: 0,
+                    b: 1
+                }
+            },
+            {
+                id: 6,
+                name: "Volúmenes de revolución",
+                formula: "V = π ∫<sub>a</sub><sup>b</sup> [f(x)]² dx",
+                category: "aplicaciones",
+                definition: "Cálculo del volumen generado al rotar una curva alrededor de un eje (método del disco).",
+                notation: "V = π ∫<sub>a</sub><sup>b</sup> [R(x)]² dx",
+                constant: "Unidades cúbicas",
+                property: "Métodos: discos, arandelas, capas cilíndricas",
+                difficulty: "Alta",
+                commonUses: "Diseño de recipientes, cálculo de volúmenes de sólidos complejos",
+                examples: ["Volumen de esfera: (4/3)πr³", "Volumen de cono: (1/3)πr²h", "Volumen al rotar y=√x de 0 a 1: π/2"],
+                color: "#9c27b0",
+                icon: "V = π∫",
+                functionType: "volume",
+                graph: {
+                    type: "volume",
+                    function: "sqrt(x)",
+                    a: 0,
+                    b: 1
+                }
+            },
+            {
+                id: 7,
+                name: "Integrales Impropias",
+                formula: "∫<sub>a</sub><sup>∞</sup> f(x) dx = lim<sub>b→∞</sub> ∫<sub>a</sub><sup>b</sup> f(x) dx",
+                category: "avanzados",
+                definition: "Integrales con límites infinitos o discontinuidades infinitas en el intervalo.",
+                notation: "∫<sub>a</sub><sup>∞</sup> f(x) dx",
+                constant: "Puede converger o divergir",
+                property: "Convergencia: la integral tiene valor finito",
+                difficulty: "Alta",
+                commonUses: "Probabilidades (distribuciones), transformadas, análisis asintótico",
+                examples: ["∫<sub>1</sub><sup>∞</sup> 1/x² dx = 1", "∫<sub>0</sub><sup>∞</sup> e^(-x) dx = 1", "∫<sub>0</sub><sup>1</sup> 1/√x dx = 2"],
+                color: "#f44336",
+                icon: "∫<sub>∞</sub>",
+                functionType: "improper",
+                graph: {
+                    type: "improper",
+                    function: "1/x^2",
+                    a: 1,
+                    b: Infinity
+                }
+            },
+            {
+                id: 8,
+                name: "Integrales Trigonométricas",
+                formula: "∫ sin(x) dx = -cos(x) + C",
+                category: "tecnicas",
+                definition: "Integrales que involucran funciones trigonométricas, requieren identidades para simplificar.",
+                notation: "∫ sin<sup>m</sup>(x) cos<sup>n</sup>(x) dx",
+                constant: "C (constante de integración)",
+                property: "Uso de identidades: sen²x+cos²x=1, fórmulas de ángulo doble",
+                difficulty: "Media-Alta",
+                commonUses: "Física de ondas, ingeniería eléctrica, procesamiento de señales",
+                examples: ["∫ sin²(x) dx = x/2 - sin(2x)/4 + C", "∫ tan(x) dx = -ln|cos(x)| + C", "∫ sec²(x) dx = tan(x) + C"],
+                color: "#ff9800",
+                icon: "sin ∫",
+                functionType: "trigonometric",
+                graph: {
+                    type: "trigonometric",
+                    function: "sin(x)"
+                }
+            },
+            {
+                id: 9,
+                name: "Aplicaciones Físicas",
+                formula: "W = ∫<sub>a</sub><sup>b</sup> F(x) dx",
+                category: "aplicaciones",
+                definition: "Uso de integrales en física para calcular trabajo, centro de masa, presión, etc.",
+                notation: "Depende de la aplicación",
+                constant: "Unidades físicas apropiadas",
+                property: "Integral como acumulación de cantidades infinitesimales",
+                difficulty: "Alta",
+                commonUses: "Trabajo en mecánica, centro de masa, presión hidrostática, momentos de inercia",
+                examples: ["Trabajo: W = ∫ F dx", "Centro de masa: x̄ = (∫ x·dm) / M", "Presión: P = ρg ∫ profundidad·área"],
+                color: "#9c27b0",
+                icon: "F = ∫",
+                functionType: "physics",
+                graph: {
+                    type: "physics",
+                    function: "force"
+                }
+            },
+            {
+                id: 10,
+                name: "Integración Numérica",
+                formula: "∫<sub>a</sub><sup>b</sup> f(x) dx ≈ ∑ wᵢ f(xᵢ)",
+                category: "avanzados",
+                definition: "Métodos aproximados para calcular integrales cuando no hay antiderivada elemental.",
+                notation: "Métodos: Trapecios, Simpson, Monte Carlo",
+                constant: "Error de aproximación",
+                property: "Precisión depende del método y número de subdivisiones",
+                difficulty: "Media-Alta",
+                commonUses: "Integrales de funciones sin primitiva elemental, análisis numérico",
+                examples: ["Regla del trapecio", "Regla de Simpson 1/3", "Método de Romberg", "Monte Carlo"],
+                color: "#f44336",
+                icon: "≈ ∫",
+                functionType: "numeric",
+                graph: {
+                    type: "numeric",
+                    function: "e^(-x^2)"
+                }
+            },
+            {
+                id: 11,
+                name: "Cambio de Variable",
+                formula: "∫ f(x) dx = ∫ f(g(t))·g'(t) dt",
+                category: "tecnicas",
+                definition: "Generalización de la sustitución, útil para integrales con raíces o formas específicas.",
+                notation: "x = g(t), dx = g'(t) dt",
+                constant: "C (constante de integración)",
+                property: "Inversa de la regla de la cadena en múltiples variables",
+                difficulty: "Alta",
+                commonUses: "Integrales con raíces cuadradas, formas cuadráticas completas",
+                examples: ["∫ √(a²-x²) dx (sust. trigonométrica)", "∫ 1/(x²+a²) dx = (1/a)arctan(x/a) + C", "∫ dx/√(x²±a²)"],
+                color: "#ff9800",
+                icon: "x→t",
+                functionType: "change",
+                graph: {
+                    type: "change",
+                    function: "sqrt(1-x^2)"
+                }
+            },
+            {
+                id: 12,
+                name: "Series e Integrales",
+                formula: "∫ f(x) dx = ∫ [∑ aₙxⁿ] dx = ∑ aₙ ∫ xⁿ dx",
+                category: "avanzados",
+                definition: "Integración término a término de series de potencias, útil para funciones no elementales.",
+                notation: "∫ [∑ aₙxⁿ] dx = ∑ [aₙ/(n+1)] xⁿ⁺¹ + C",
+                constant: "C (constante de integración)",
+                property: "Intercambio de integral y serie (bajo condiciones de convergencia)",
+                difficulty: "Alta",
+                commonUses: "Funciones especiales, integrales de funciones sin primitiva elemental",
+                examples: ["∫ e^(-x²) dx (serie)", "∫ sin(x)/x dx (serie)", "∫ ln(1+x)/x dx (serie)"],
+                color: "#f44336",
+                icon: "∑ ∫",
+                status: "coming-soon",
+                functionType: "series",
+                graph: {
+                    type: "series",
+                    function: "e^(-x^2)"
+                }
+            }
+        ];
+
+        // Variables globales
+        let selectedTopic = calculusTopics[0];
+        let currentCategory = 'todos';
+        let currentIntegralType = 'indefinida';
+
+        // --- Inicialización ---
+        document.addEventListener('DOMContentLoaded', function() {
+            generateTopicsGallery();
+            drawGraph();
+            updateTopicInfo();
+            setupSimulator();
+            setupEventListeners();
+            
+            // Mostrar mensaje de bienvenida
+            setTimeout(() => {
+                console.log("✅ Cálculo Integral Interactivo cargado correctamente");
+            }, 500);
+        });
+
+        // --- Generar Galería de Temas ---
+        function generateTopicsGallery() {
+            const galleryGrid = document.getElementById('topicsGrid');
+            galleryGrid.innerHTML = '';
+            
+            // Filtrar temas por categoría
+            let filteredTopics = calculusTopics;
+            if (currentCategory !== 'todos') {
+                if (currentCategory === 'futuro') {
+                    filteredTopics = calculusTopics.filter(topic => topic.status === 'coming-soon');
+                } else {
+                    filteredTopics = calculusTopics.filter(topic => topic.category === currentCategory);
+                }
+            }
+            
+            // Crear tarjetas para cada tema
+            filteredTopics.forEach(topic => {
+                const card = document.createElement('div');
+                card.className = 'topic-card';
+                if (topic.id === selectedTopic.id) {
+                    card.classList.add('active');
+                }
+                
+                card.setAttribute('data-id', topic.id);
+                card.innerHTML = `
+                    ${topic.status === 'coming-soon' ? '<span class="coming-soon">PRÓXIMAMENTE</span>' : ''}
+                    <div class="topic-icon" style="background: ${topic.color};">
+                        <span style="font-size: 1.5rem;">${topic.icon}</span>
+                    </div>
+                    <div class="topic-name">${topic.name}</div>
+                    <div class="topic-description">${topic.definition.substring(0, 80)}...</div>
+                    <div class="topic-status" style="background: ${topic.color}; color: white;">
+                        ${getCategoryName(topic.category)}
+                    </div>
+                `;
+                
+                if (topic.status !== 'coming-soon') {
+                    card.addEventListener('click', () => selectTopic(topic.id));
+                } else {
+                    card.style.opacity = '0.8';
+                    card.style.cursor = 'default';
+                }
+                
+                galleryGrid.appendChild(card);
+            });
+        }
+
+        // --- Dibujar Gráfico ---
+        function drawGraph() {
+            const canvas = document.getElementById('graphCanvas');
+            if (!canvas) return;
+            
+            const ctx = canvas.getContext('2d');
+            canvas.width = canvas.parentElement.clientWidth;
+            canvas.height = canvas.parentElement.clientHeight;
+            
+            // Limpiar canvas
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            // Dibujar ejes
+            ctx.beginPath();
+            ctx.moveTo(50, canvas.height / 2);
+            ctx.lineTo(canvas.width - 50, canvas.height / 2);
+            ctx.strokeStyle = '#333';
+            ctx.lineWidth = 1;
+            ctx.stroke();
+            
+            ctx.beginPath();
+            ctx.moveTo(canvas.width / 2, canvas.height - 50);
+            ctx.lineTo(canvas.width / 2, 50);
+            ctx.strokeStyle = '#333';
+            ctx.lineWidth = 1;
+            ctx.stroke();
+            
+            // Dibujar función según el tema seleccionado
+            const topic = selectedTopic;
+            
+            // Ajustar escala
+            const scaleX = 30;
+            const scaleY = 30;
+            const offsetX = canvas.width / 2;
+            const offsetY = canvas.height / 2;
+            
+            // Dibujar área bajo la curva para integrales definidas
+            if (topic.graph.type === 'definite' || topic.graph.type === 'area') {
+                const a = topic.graph.a || 0;
+                const b = topic.graph.b || 2;
+                
+                ctx.beginPath();
+                for (let x = a; x <= b; x += 0.05) {
+                    const y = Math.pow(x, 2); // f(x) = x^2
+                    const canvasX = offsetX + x * scaleX;
+                    const canvasY = offsetY - y * scaleY;
+                    
+                    if (x === a) {
+                        ctx.moveTo(canvasX, canvasY);
+                    } else {
+                        ctx.lineTo(canvasX, canvasY);
+                    }
+                }
+                // Completar área
+                ctx.lineTo(offsetX + b * scaleX, offsetY);
+                ctx.lineTo(offsetX + a * scaleX, offsetY);
+                ctx.closePath();
+                
+                ctx.fillStyle = 'rgba(76, 175, 80, 0.3)';
+                ctx.fill();
+            }
+            
+            // Dibujar función principal (f(x) = x^2)
+            ctx.beginPath();
+            ctx.strokeStyle = '#2196f3';
+            ctx.lineWidth = 3;
+            
+            for (let x = -4; x <= 4; x += 0.1) {
+                const y = Math.pow(x, 2);
+                const canvasX = offsetX + x * scaleX;
+                const canvasY = offsetY - y * scaleY;
+                
+                if (x === -4) {
+                    ctx.moveTo(canvasX, canvasY);
+                } else {
+                    ctx.lineTo(canvasX, canvasY);
+                }
+            }
+            ctx.stroke();
+            
+            // Dibujar antiderivada (F(x) = x^3/3)
+            ctx.beginPath();
+            ctx.strokeStyle = '#ff9800';
+            ctx.lineWidth = 2;
+            ctx.setLineDash([5, 5]);
+            
+            for (let x = -3; x <= 3; x += 0.1) {
+                const y = Math.pow(x, 3) / 3;
+                const canvasX = offsetX + x * scaleX;
+                const canvasY = offsetY - y * scaleY;
+                
+                if (x === -3) {
+                    ctx.moveTo(canvasX, canvasY);
+                } else {
+                    ctx.lineTo(canvasX, canvasY);
+                }
+            }
+            ctx.stroke();
+            ctx.setLineDash([]);
+            
+            // Etiquetas
+            ctx.fillStyle = '#333';
+            ctx.font = '12px Arial';
+            ctx.fillText('x', canvas.width - 30, canvas.height / 2 - 10);
+            ctx.fillText('y', canvas.width / 2 + 10, 30);
+            ctx.fillText('0', canvas.width / 2 + 5, canvas.height / 2 + 15);
+        }
+
+        // --- Seleccionar Tema ---
+        function selectTopic(topicId) {
+            selectedTopic = calculusTopics.find(t => t.id === topicId);
+            
+            // Actualizar UI
+            updateTopicInfo();
+            drawGraph();
+            generateTopicsGallery(); // Para actualizar el resaltado
+            
+            // Actualizar simulador según el tema
+            updateSimulator();
+        }
+
+        // --- Actualizar Información del Tema ---
+        function updateTopicInfo() {
+            document.getElementById('topicTitle').textContent = selectedTopic.name;
+            document.getElementById('formulaDisplay').innerHTML = selectedTopic.formula;
+            document.getElementById('definition').textContent = selectedTopic.definition;
+            document.getElementById('notation').innerHTML = selectedTopic.notation;
+            document.getElementById('constant').textContent = selectedTopic.constant;
+            document.getElementById('property').textContent = selectedTopic.property;
+            document.getElementById('difficulty').textContent = selectedTopic.difficulty;
+            document.getElementById('commonUses').textContent = selectedTopic.commonUses;
+            
+            // Actualizar ejemplos
+            const examplesList = document.getElementById('examplesList');
+            examplesList.innerHTML = '';
+            selectedTopic.examples.forEach(example => {
+                const li = document.createElement('li');
+                li.innerHTML = example;
+                examplesList.appendChild(li);
+            });
+        }
+
+        // --- Configurar Categoría ---
+        function setCategory(category) {
+            currentCategory = category;
+            
+            // Actualizar botones
+            document.querySelectorAll('.category-btn').forEach(btn => btn.classList.remove('active'));
+            event.currentTarget.classList.add('active');
+            
+            // Regenerar galería
+            generateTopicsGallery();
+        }
+
+        // --- Funciones Auxiliares ---
+        function getCategoryName(category) {
+            const names = {
+                'basicos': 'Conceptos Básicos',
+                'tecnicas': 'Técnicas de Integración',
+                'aplicaciones': 'Aplicaciones',
+                'avanzados': 'Temas Avanzados',
+                'futuro': 'Próximamente'
+            };
+            return names[category] || category;
+        }
+
+        // --- Simulador de Integrales ---
+        function setupSimulator() {
+            updateSimulator();
+        }
+
+        function updateSimulator() {
+            // Configurar el simulador según el tema seleccionado
+            const integralType = document.getElementById('integralType').value;
+            currentIntegralType = integralType;
+            
+            switch(integralType) {
+                case 'indefinida':
+                    document.getElementById('simulationName').textContent = 'Integral Indefinida';
+                    document.getElementById('simulationDescription').textContent = 'Encuentra la antiderivada de la función. No olvides la constante de integración C.';
+                    document.getElementById('functionInput').textContent = '∫ x² dx';
+                    document.getElementById('integralResult').textContent = 'x³/3 + C';
+                    updateStepByStep('x^2');
+                    break;
+                    
+                case 'definida':
+                    document.getElementById('simulationName').textContent = 'Integral Definida';
+                    document.getElementById('simulationDescription').textContent = 'Calcula el área bajo la curva entre los límites de integración.';
+                    document.getElementById('functionInput').textContent = '∫₀¹ x² dx';
+                    document.getElementById('integralResult').textContent = '1/3';
+                    updateStepByStep('definite');
+                    break;
+                    
+                case 'sustitucion':
+                    document.getElementById('simulationName').textContent = 'Integración por Sustitución';
+                    document.getElementById('simulationDescription').textContent = 'Cambia la variable para simplificar la integral. Usa u = g(x).';
+                    document.getElementById('functionInput').textContent = '∫ 2x·e^(x²) dx';
+                    document.getElementById('integralResult').textContent = 'e^(x²) + C';
+                    updateStepByStep('substitution');
+                    break;
+                    
+                case 'partes':
+                    document.getElementById('simulationName').textContent = 'Integración por Partes';
+                    document.getElementById('simulationDescription').textContent = 'Aplica la fórmula ∫ u dv = uv - ∫ v du. Elige u y dv cuidadosamente.';
+                    document.getElementById('functionInput').textContent = '∫ x·e^x dx';
+                    document.getElementById('integralResult').textContent = 'e^x(x-1) + C';
+                    updateStepByStep('parts');
+                    break;
+            }
+        }
+
+        function updateStepByStep(type) {
+            const stepList = document.getElementById('stepByStep');
+            
+            switch(type) {
+                case 'x^2':
+                    stepList.innerHTML = `
+                        <li>Identificamos la función: f(x) = x²</li>
+                        <li>Aplicamos la regla de la potencia: ∫ xⁿ dx = xⁿ⁺¹/(n+1) + C</li>
+                        <li>Para n=2: ∫ x² dx = x²⁺¹/(2+1) + C = x³/3 + C</li>
+                        <li>Verificamos derivando: d/dx [x³/3 + C] = x² ✓</li>
+                    `;
+                    break;
+                    
+                case 'definite':
+                    stepList.innerHTML = `
+                        <li>Identificamos la función y límites: ∫₀¹ x² dx</li>
+                        <li>Encontramos la antiderivada: F(x) = x³/3</li>
+                        <li>Aplicamos el Teorema Fundamental: F(1) - F(0)</li>
+                        <li>Calculamos: (1³/3) - (0³/3) = 1/3 - 0 = 1/3</li>
+                    `;
+                    break;
+                    
+                case 'substitution':
+                    stepList.innerHTML = `
+                        <li>Identificamos la función: ∫ 2x·e^(x²) dx</li>
+                        <li>Hacemos sustitución: u = x², du = 2x dx</li>
+                        <li>Reescribimos: ∫ e^u du</li>
+                        <li>Integramos: e^u + C</li>
+                        <li>Sustituimos de vuelta: e^(x²) + C</li>
+                    `;
+                    break;
+                    
+                case 'parts':
+                    stepList.innerHTML = `
+                        <li>Identificamos la función: ∫ x·e^x dx</li>
+                        <li>Elegimos: u = x, dv = e^x dx</li>
+                        <li>Calculamos: du = dx, v = e^x</li>
+                        <li>Aplicamos fórmula: uv - ∫ v du = x·e^x - ∫ e^x dx</li>
+                        <li>Resolvemos: x·e^x - e^x + C = e^x(x-1) + C</li>
+                    `;
+                    break;
+                    
+                default:
+                    stepList.innerHTML = `
+                        <li>Escribe una función en el campo de texto</li>
+                        <li>Selecciona el tipo de integral</li>
+                        <li>Haz clic en "Calcular Integral"</li>
+                        <li>Observa los pasos de solución detallados</li>
+                    `;
+            }
+        }
+
+        function calculateIntegral() {
+            const functionInput = document.getElementById('customFunction').value.trim();
+            const integralType = document.getElementById('integralType').value;
+            
+            // Si no hay función personalizada, usar la predeterminada
+            let func = functionInput || 'x^2';
+            
+            // Animación
+            const resultBox = document.getElementById('integralResult');
+            const arrow = document.querySelector('.integral-arrow');
+            
+            resultBox.style.transition = 'all 0.5s';
+            resultBox.style.transform = 'scale(1.1)';
+            resultBox.style.backgroundColor = '#e8f5e9';
+            arrow.style.transform = 'rotate(180deg)';
+            arrow.style.transition = 'transform 1s';
+            arrow.style.color = '#4caf50';
+            
+            // Calcular resultado según la función y tipo
+            let result = '';
+            
+            if (func === 'x^2' || func === 'x²') {
+                result = integralType === 'definida' ? '1/3' : 'x³/3 + C';
+                updateStepByStep('x^2');
+            } else if (func.includes('e^(x^2)') || func.includes('e^(x²)')) {
+                result = 'e^(x²) + C';
+                updateStepByStep('substitution');
+            } else if (func === 'x·e^x' || func === 'x*e^x') {
+                result = 'e^x(x-1) + C';
+                updateStepByStep('parts');
+            } else if (func === 'sin(x)') {
+                result = integralType === 'definida' ? '2' : '-cos(x) + C';
+                updateStepByStep('definite');
+            } else {
+                // Resultado genérico para funciones no reconocidas
+                result = `∫ ${func} dx`;
+                stepList.innerHTML = `
+                    <li>Función ingresada: ${func}</li>
+                    <li>Reconociendo patrón de integración...</li>
+                    <li>Aplicando técnica apropiada...</li>
+                    <li>Resultado: Consulta tablas de integrales o usa software especializado</li>
+                `;
+            }
+            
+            setTimeout(() => {
+                resultBox.textContent = result;
+                resultBox.style.transform = 'scale(1)';
+                arrow.style.transform = 'rotate(0deg)';
+                arrow.style.color = '#2196f3';
+                
+                // Mostrar mensaje
+                if (functionInput) {
+                    alert(`¡Integral calculada!\n∫ ${func} dx = ${result}`);
+                }
+            }, 800);
+        }
+
+        function resetSimulator() {
+            document.getElementById('customFunction').value = '';
+            updateSimulator();
+            
+            // Restaurar animaciones
+            const resultBox = document.getElementById('integralResult');
+            resultBox.style.backgroundColor = 'white';
+        }
+
+        // --- Menu Móvil ---
+        function toggleMenu() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+        }
+
+        // --- Configurar Event Listeners ---
+        function setupEventListeners() {
+            // Selector de tipo de integral
+            document.getElementById('integralType').addEventListener('change', updateSimulator);
+            
+            // Enter en el campo de función
+            document.getElementById('customFunction').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    calculateIntegral();
+                }
+            });
+            
+            // Smooth scroll para navegación
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    if(this.getAttribute('href') === '#') return;
+                    
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    
+                    if(targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                        
+                        // Cerrar menú móvil si está abierto
+                        if (window.innerWidth <= 768) {
+                            document.getElementById('navLinks').style.display = 'none';
+                        }
+                    }
+                });
+            });
+            
+            // Redibujar gráfico al cambiar tamaño de ventana
+            window.addEventListener('resize', function() {
+                drawGraph();
+                
+                // Ajustar menú en resize
+                if (window.innerWidth > 768) {
+                    document.getElementById('navLinks').style.display = 'flex';
+                } else {
+                    document.getElementById('navLinks').style.display = 'none';
+                }
+            });
+            
+            // Inicializar menú móvil
+            if (window.innerWidth <= 768) {
+                document.getElementById('navLinks').style.display = 'none';
+            }
+        }
+    </script>
+
+  <script defer src="/assets/site-shell.js"></script>
+</body>
+</html>

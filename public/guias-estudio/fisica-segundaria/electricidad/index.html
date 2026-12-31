@@ -1,0 +1,1881 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Electricidad | Descubre la Energía que Mueve el Mundo</title>
+    <style>
+        /* --- VARIABLES ELÉCTRICAS --- */
+        :root {
+            --color-electrico: #4361ee; /* Azul eléctrico principal */
+            --color-electrico-claro: #4895ef; /* Azul claro para acentos */
+            --color-electrico-intenso: #3a0ca3; /* Azul intenso */
+            --color-amarillo-electrico: #f9c74f; /* Amarillo para chispas */
+            --color-amarillo-intenso: #ffd500; /* Amarillo brillante */
+            --color-purpura: #7209b7; /* Púrpura para voltaje */
+            --color-verde: #4cc9f0; /* Verde para circuitos */
+            --color-rojo-electrico: #f72585; /* Rojo para peligro/resistencia */
+            --color-fondo: #f8f9fa; /* Fondo claro */
+            --color-texto: #212529; /* Texto oscuro */
+            --color-blanco: #ffffff;
+            --color-gris: #6c757d;
+            --color-gris-claro: #e9ecef;
+            
+            /* Gradientes */
+            --gradiente-electrico: linear-gradient(135deg, var(--color-electrico), var(--color-purpura));
+            --gradiente-amarillo: linear-gradient(135deg, var(--color-amarillo-electrico), var(--color-amarillo-intenso));
+            --gradiente-circuito: linear-gradient(135deg, var(--color-verde), var(--color-electrico-claro));
+            
+            /* Sombras */
+            --sombra-suave: 0 5px 15px rgba(67, 97, 238, 0.1);
+            --sombra-media: 0 8px 25px rgba(67, 97, 238, 0.15);
+            --sombra-fuerte: 0 12px 30px rgba(67, 97, 238, 0.2);
+            --sombra-neon: 0 0 10px rgba(67, 97, 238, 0.3);
+            
+            /* Bordes */
+            --borde-redondeado-xl: 25px;
+            --borde-redondeado-lg: 18px;
+            --borde-redondeado-md: 12px;
+            --borde-redondeado-sm: 8px;
+            
+            /* Transiciones */
+            --transicion: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --transicion-lenta: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .modo-oscuro {
+            --color-electrico: #5a7dff;
+            --color-electrico-claro: #6a8eff;
+            --color-electrico-intenso: #7d9eff;
+            --color-amarillo-electrico: #ffd95a;
+            --color-amarillo-intenso: #ffe066;
+            --color-purpura: #9d4edd;
+            --color-verde: #56cfe1;
+            --color-rojo-electrico: #ff5d8f;
+            --color-fondo: #121212;
+            --color-texto: #e0e0e0;
+            --color-blanco: #1e1e1e;
+            --color-gris: #a0a0a0;
+            --color-gris-claro: #2d2d2d;
+            
+            --sombra-suave: 0 5px 15px rgba(0, 0, 0, 0.3);
+            --sombra-media: 0 8px 25px rgba(0, 0, 0, 0.4);
+            --sombra-fuerte: 0 12px 30px rgba(0, 0, 0, 0.5);
+            --sombra-neon: 0 0 15px rgba(90, 125, 255, 0.4);
+        }
+
+        /* --- BASE MEJORADA --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 100px;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--color-fondo);
+            color: var(--color-texto);
+            line-height: 1.7;
+            transition: var(--transicion-lenta);
+            overflow-x: hidden;
+        }
+
+        .contenedor {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* --- NAVBAR ELÉCTRICA --- */
+        .navbar {
+            background-color: var(--color-blanco);
+            padding: 18px 30px;
+            border-radius: 50px;
+            margin: 20px auto 40px;
+            box-shadow: var(--sombra-media);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 20px;
+            z-index: 1000;
+            transition: var(--transicion);
+            max-width: 1200px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(67, 97, 238, 0.1);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .logo-icono {
+            font-size: 2rem;
+            color: var(--color-electrico);
+            animation: parpadeo 2s infinite;
+        }
+
+        @keyframes parpadeo {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .logo-texto {
+            font-weight: 800;
+            font-size: 1.5rem;
+            background: var(--gradiente-electrico);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .navbar-controles {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .boton-nav {
+            padding: 10px 20px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transicion);
+            border: none;
+            cursor: pointer;
+        }
+
+        .boton-volver {
+            background: var(--gradiente-electrico);
+            color: white;
+            box-shadow: var(--sombra-suave);
+        }
+
+        .boton-modo {
+            background: var(--color-gris-claro);
+            color: var(--color-texto);
+        }
+
+        .boton-nav:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--sombra-fuerte);
+        }
+
+        /* --- HERO SECTION ELÉCTRICA --- */
+        .hero {
+            background: var(--gradiente-electrico);
+            color: white;
+            padding: 80px 40px;
+            border-radius: var(--borde-redondeado-xl);
+            text-align: center;
+            margin-bottom: 60px;
+            box-shadow: var(--sombra-fuerte);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(255, 255, 255, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+            animation: girar 20s infinite linear;
+        }
+
+        @keyframes girar {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .hero-contenido {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
+            line-height: 1.2;
+        }
+
+        .hero h1 span {
+            display: inline-block;
+            animation: chispa 2s infinite;
+        }
+
+        @keyframes chispa {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            opacity: 0.95;
+            font-weight: 300;
+        }
+
+        .hero-estadisticas {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+
+        .estadistica {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            padding: 15px 25px;
+            border-radius: var(--borde-redondeado-lg);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-width: 150px;
+            transition: var(--transicion);
+        }
+
+        .estadistica:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        .estadistica-valor {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--color-amarillo-intenso);
+        }
+
+        .estadistica-etiqueta {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            margin-top: 5px;
+        }
+
+        /* --- ENCABEZADOS DE SECCIÓN --- */
+        .encabezado-seccion {
+            text-align: center;
+            margin: 80px 0 50px;
+            position: relative;
+        }
+
+        .encabezado-seccion h2 {
+            font-size: 2.5rem;
+            display: inline-block;
+            padding: 0 20px 15px;
+            position: relative;
+        }
+
+        .encabezado-seccion h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 4px;
+            background: var(--gradiente-electrico);
+            border-radius: 2px;
+        }
+
+        .encabezado-seccion.amarillo h2::after {
+            background: var(--gradiente-amarillo);
+        }
+
+        .encabezado-seccion.verde h2::after {
+            background: var(--gradiente-circuito);
+        }
+
+        .encabezado-seccion p {
+            color: var(--color-gris);
+            max-width: 600px;
+            margin: 20px auto 0;
+            font-size: 1.1rem;
+        }
+
+        /* --- SISTEMA DE GRID --- */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 35px;
+            margin-bottom: 50px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        /* --- TARJETAS ELÉCTRICAS --- */
+        .tarjeta {
+            background-color: var(--color-blanco);
+            padding: 35px;
+            border-radius: var(--borde-redondeado-lg);
+            box-shadow: var(--sombra-suave);
+            border-top: 5px solid var(--color-electrico);
+            transition: var(--transicion);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tarjeta:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--sombra-fuerte);
+            border-top-color: var(--color-purpura);
+        }
+
+        .tarjeta::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(67, 97, 238, 0.05), rgba(114, 9, 183, 0.05));
+            opacity: 0;
+            transition: var(--transicion);
+        }
+
+        .tarjeta:hover::before {
+            opacity: 1;
+        }
+
+        .tarjeta-amarilla {
+            border-top-color: var(--color-amarillo-electrico);
+        }
+
+        .tarjeta-verde {
+            border-top-color: var(--color-verde);
+        }
+
+        .tarjeta-roja {
+            border-top-color: var(--color-rojo-electrico);
+        }
+
+        .tarjeta h3 {
+            color: var(--color-electrico);
+            margin-bottom: 20px;
+            font-size: 1.6rem;
+            line-height: 1.3;
+            position: relative;
+            z-index: 1;
+        }
+
+        .tarjeta-amarilla h3 {
+            color: var(--color-amarillo-electrico);
+        }
+
+        .tarjeta-verde h3 {
+            color: var(--color-verde);
+        }
+
+        .tarjeta-roja h3 {
+            color: var(--color-rojo-electrico);
+        }
+
+        /* --- ETIQUETAS VIVENCIALES --- */
+        .etiqueta-vivencial {
+            background: var(--gradiente-electrico);
+            color: white;
+            padding: 8px 18px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            display: inline-block;
+            margin-bottom: 25px;
+            letter-spacing: 0.5px;
+            box-shadow: var(--sombra-suave);
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+            text-transform: uppercase;
+        }
+
+        .etiqueta-vivencial::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.6s;
+        }
+
+        .etiqueta-vivencial:hover::before {
+            transform: translateX(100%);
+        }
+
+        .etiqueta-vivencial.amarilla {
+            background: var(--gradiente-amarillo);
+            color: #4a3800;
+        }
+
+        .etiqueta-vivencial.verde {
+            background: var(--gradiente-circuito);
+            color: white;
+        }
+
+        /* --- CONTENEDORES DE FÓRMULAS --- */
+        .contenedor-formula {
+            background: linear-gradient(145deg, var(--color-gris-claro), var(--color-blanco));
+            padding: 25px;
+            border-radius: var(--borde-redondeado-md);
+            margin: 25px 0;
+            box-shadow: var(--sombra-suave);
+            border: 2px solid transparent;
+            background-clip: padding-box;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contenedor-formula::before {
+            content: 'V=IR';
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            font-size: 4rem;
+            opacity: 0.03;
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+            pointer-events: none;
+        }
+
+        .formula-ecuacion {
+            text-align: center;
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--color-electrico);
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            padding: 15px;
+            background-color: rgba(255, 255, 255, 0.7);
+            border-radius: var(--borde-redondeado-sm);
+            border-left: 4px solid var(--color-electrico);
+            transition: var(--transicion);
+        }
+
+        .formula-ecuacion:hover {
+            transform: scale(1.02);
+            border-left-color: var(--color-purpura);
+        }
+
+        .formula-ecuacion.amarilla {
+            color: var(--color-amarillo-electrico);
+            border-left-color: var(--color-amarillo-electrico);
+        }
+
+        .formula-variables {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .variable {
+            background: rgba(67, 97, 238, 0.05);
+            padding: 12px;
+            border-radius: var(--borde-redondeado-sm);
+            border-left: 3px solid var(--color-electrico);
+            font-size: 0.95rem;
+        }
+
+        .variable.amarilla {
+            background: rgba(249, 199, 79, 0.1);
+            border-left-color: var(--color-amarillo-electrico);
+        }
+
+        .variable.verde {
+            background: rgba(76, 201, 240, 0.1);
+            border-left-color: var(--color-verde);
+        }
+
+        .variable strong {
+            color: var(--color-electrico);
+            display: block;
+            margin-bottom: 3px;
+        }
+
+        .variable.amarilla strong {
+            color: var(--color-amarillo-electrico);
+        }
+
+        .variable.verde strong {
+            color: var(--color-verde);
+        }
+
+        /* --- EJERCICIOS INTERACTIVOS --- */
+        .ejercicio-interactivo {
+            background: linear-gradient(145deg, var(--color-blanco), var(--color-gris-claro));
+            border: 2px solid var(--color-electrico-claro);
+            padding: 30px;
+            border-radius: var(--borde-redondeado-lg);
+            margin: 30px 0;
+            box-shadow: var(--sombra-suave);
+            transition: var(--transicion);
+        }
+
+        .ejercicio-interactivo:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--sombra-media);
+        }
+
+        .encabezado-ejercicio {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .icono-ejercicio {
+            font-size: 2rem;
+            background: var(--gradiente-electrico);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .icono-ejercicio.amarillo {
+            background: var(--gradiente-amarillo);
+        }
+
+        .titulo-ejercicio {
+            font-size: 1.4rem;
+            color: var(--color-electrico);
+            margin: 0;
+        }
+
+        .titulo-ejercicio.amarillo {
+            color: var(--color-amarillo-electrico);
+        }
+
+        .enunciado-problema {
+            background: rgba(67, 97, 238, 0.05);
+            padding: 20px;
+            border-radius: var(--borde-redondeado-md);
+            margin-bottom: 25px;
+            border-left: 4px solid var(--color-electrico);
+            font-size: 1.1rem;
+            line-height: 1.7;
+        }
+
+        .enunciado-problema.amarillo {
+            background: rgba(249, 199, 79, 0.1);
+            border-left-color: var(--color-amarillo-electrico);
+        }
+
+        .controles-interactivos {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+
+        .boton-solucion, .boton-reiniciar {
+            padding: 12px 25px;
+            border-radius: 25px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transicion);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .boton-solucion {
+            background: var(--gradiente-electrico);
+            color: white;
+        }
+
+        .boton-solucion:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(67, 97, 238, 0.3);
+        }
+
+        .boton-reiniciar {
+            background: transparent;
+            border: 2px solid var(--color-gris);
+            color: var(--color-texto);
+        }
+
+        .boton-reiniciar:hover {
+            border-color: var(--color-electrico);
+            color: var(--color-electrico);
+            transform: translateY(-3px);
+        }
+
+        .panel-solucion {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            background: linear-gradient(145deg, rgba(67, 97, 238, 0.05), rgba(114, 9, 183, 0.05));
+            border-radius: var(--borde-redondeado-md);
+            margin-top: 20px;
+        }
+
+        .panel-solucion.expandido {
+            max-height: 800px;
+            padding: 25px;
+        }
+
+        .paso-solucion {
+            margin-bottom: 20px;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .paso-solucion::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--color-electrico);
+            font-weight: bold;
+        }
+
+        .respuesta-final {
+            background: var(--gradiente-electrico);
+            color: white;
+            padding: 15px 25px;
+            border-radius: var(--borde-redondeado-md);
+            margin-top: 20px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            text-align: center;
+            animation: aparecer 0.5s ease-out;
+        }
+
+        @keyframes aparecer {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- DIAGRAMAS DE CIRCUITOS --- */
+        .diagrama-circuito {
+            background: var(--color-blanco);
+            padding: 40px;
+            border-radius: var(--borde-redondeado-lg);
+            margin: 40px 0;
+            box-shadow: var(--sombra-suave);
+            text-align: center;
+            position: relative;
+        }
+
+        .circuito-placeholder {
+            background-color: var(--color-fondo);
+            border: 3px dashed var(--color-electrico);
+            border-radius: var(--borde-redondeado-md);
+            padding: 60px 40px;
+            margin: 20px 0;
+            min-height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 20px;
+            position: relative;
+        }
+
+        .elemento-circuito {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 20px;
+            background: var(--color-gris-claro);
+            border-radius: var(--borde-redondeado-sm);
+            margin: 5px;
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+        }
+
+        .bateria {
+            color: var(--color-amarillo-intenso);
+            border: 2px solid var(--color-amarillo-electrico);
+        }
+
+        .resistencia {
+            color: var(--color-rojo-electrico);
+            border: 2px solid var(--color-rojo-electrico);
+        }
+
+        .cable {
+            height: 4px;
+            background: var(--color-gris);
+            flex-grow: 1;
+            min-width: 50px;
+        }
+
+        /* --- EXPERIMENTOS --- */
+        .seccion-experimento {
+            background: linear-gradient(135deg, rgba(255,255,255,0.9), rgba(255,255,255,0.9));
+            border-radius: var(--borde-redondeado-xl);
+            padding: 50px;
+            margin: 60px 0;
+            border: 2px solid var(--color-electrico-claro);
+            box-shadow: var(--sombra-media);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .seccion-experimento::before {
+            content: '⚡';
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 5rem;
+            opacity: 0.05;
+            z-index: 0;
+        }
+
+        .titulo-experimento {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .icono-experimento {
+            font-size: 3rem;
+            animation: flotar 3s ease-in-out infinite;
+        }
+
+        @keyframes flotar {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .titulo-experimento h3 {
+            font-size: 2rem;
+            color: var(--color-electrico);
+            margin: 0;
+        }
+
+        .lista-materiales {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .material {
+            background: var(--color-blanco);
+            padding: 12px 20px;
+            border-radius: 50px;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: var(--sombra-suave);
+            border: 1px solid rgba(0,0,0,0.05);
+            transition: var(--transicion);
+        }
+
+        .material:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--sombra-media);
+        }
+
+        .icono-material {
+            font-size: 1.2rem;
+        }
+
+        .contenedor-pasos {
+            counter-reset: contador-paso;
+            margin: 30px 0;
+        }
+
+        .paso-experimento {
+            background: var(--color-blanco);
+            padding: 25px;
+            border-radius: var(--borde-redondeado-md);
+            margin-bottom: 20px;
+            box-shadow: var(--sombra-suave);
+            border-left: 4px solid var(--color-verde);
+            position: relative;
+            counter-increment: contador-paso;
+            transition: var(--transicion);
+        }
+
+        .paso-experimento:hover {
+            transform: translateX(5px);
+            box-shadow: var(--sombra-media);
+        }
+
+        .paso-experimento::before {
+            content: counter(contador-paso);
+            position: absolute;
+            left: -15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--gradiente-electrico);
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            box-shadow: var(--sombra-suave);
+        }
+
+        .explicacion-fisica {
+            background: linear-gradient(145deg, rgba(67, 97, 238, 0.1), rgba(114, 9, 183, 0.1));
+            padding: 25px;
+            border-radius: var(--borde-redondeado-md);
+            margin-top: 30px;
+            border-left: 4px solid var(--color-purpura);
+        }
+
+        .explicacion-fisica h4 {
+            color: var(--color-electrico);
+            margin-bottom: 15px;
+        }
+
+        /* --- SIMULADOR DE LEY DE OHM --- */
+        .simulador-ohm {
+            background: linear-gradient(145deg, var(--color-blanco), var(--color-gris-claro));
+            border-radius: var(--borde-redondeado-lg);
+            padding: 40px;
+            margin: 50px 0;
+            box-shadow: var(--sombra-media);
+            border: 2px solid var(--color-electrico);
+        }
+
+        .simulador-titulo {
+            text-align: center;
+            color: var(--color-electrico);
+            margin-bottom: 30px;
+            font-size: 1.8rem;
+        }
+
+        .controles-simulador {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .control {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .control label {
+            font-weight: 600;
+            color: var(--color-electrico);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .control input[type="range"] {
+            width: 100%;
+            height: 10px;
+            background: var(--color-gris-claro);
+            border-radius: 5px;
+            outline: none;
+            -webkit-appearance: none;
+        }
+
+        .control input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 20px;
+            height: 20px;
+            background: var(--gradiente-electrico);
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid white;
+            box-shadow: var(--sombra-suave);
+        }
+
+        .valor-numerico {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--color-electrico-intenso);
+            text-align: center;
+            padding: 10px;
+            background: rgba(67, 97, 238, 0.1);
+            border-radius: var(--borde-redondeado-sm);
+        }
+
+        .resultado-simulacion {
+            background: var(--gradiente-electrico);
+            color: white;
+            padding: 25px;
+            border-radius: var(--borde-redondeado-md);
+            margin-top: 30px;
+            text-align: center;
+            font-size: 1.3rem;
+            font-weight: bold;
+            display: none;
+        }
+
+        .resultado-simulacion.mostrar {
+            display: block;
+            animation: aparecer 0.5s ease-out;
+        }
+
+        /* --- DATOS CURIOSOS --- */
+        .datos-curiosos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin: 50px 0;
+        }
+
+        .dato-curioso {
+            background: var(--color-blanco);
+            padding: 25px;
+            border-radius: var(--borde-redondeado-lg);
+            box-shadow: var(--sombra-suave);
+            border: 2px solid transparent;
+            background-clip: padding-box;
+            position: relative;
+            overflow: hidden;
+            transition: var(--transicion);
+        }
+
+        .dato-curioso:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--sombra-media);
+        }
+
+        .dato-curioso::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border-radius: var(--borde-redondeado-lg);
+            padding: 2px;
+            background: var(--gradiente-electrico);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            opacity: 0;
+            transition: var(--transicion);
+        }
+
+        .dato-curioso:hover::before {
+            opacity: 1;
+        }
+
+        .icono-dato {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            display: inline-block;
+            animation: girar 20s linear infinite;
+        }
+
+        @keyframes girar {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .dato-curioso h4 {
+            color: var(--color-electrico);
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+
+        /* --- RESUMEN DE FÓRMULAS --- */
+        .resumen-formulas {
+            background: linear-gradient(145deg, var(--color-blanco), var(--color-gris-claro));
+            border-radius: var(--borde-redondeado-lg);
+            padding: 40px;
+            margin: 60px 0;
+            box-shadow: var(--sombra-media);
+            border: 2px solid var(--color-electrico);
+        }
+
+        .resumen-formulas h3 {
+            text-align: center;
+            color: var(--color-electrico);
+            margin-bottom: 30px;
+            font-size: 2rem;
+        }
+
+        .grid-formulas {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .formula-resumen {
+            background: var(--color-blanco);
+            padding: 20px;
+            border-radius: var(--borde-redondeado-md);
+            text-align: center;
+            box-shadow: var(--sombra-suave);
+            transition: var(--transicion);
+        }
+
+        .formula-resumen:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--sombra-media);
+        }
+
+        .formula-resumen .formula {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--color-electrico);
+            margin-bottom: 10px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .formula-resumen .descripcion {
+            font-size: 0.9rem;
+            color: var(--color-gris);
+        }
+
+        /* --- BOTÓN DE SCROLL --- */
+        .boton-scroll {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--gradiente-electrico);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transicion);
+            box-shadow: var(--sombra-fuerte);
+            font-size: 1.5rem;
+            z-index: 999;
+            border: none;
+        }
+
+        .boton-scroll.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .boton-scroll:hover {
+            transform: translateY(-5px) scale(1.1);
+        }
+
+        /* --- ANIMACIONES DE ENTRADA --- */
+        @keyframes deslizarArriba {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animacion-entrada {
+            animation: deslizarArriba 0.8s ease-out forwards;
+        }
+
+        .retraso-1 { animation-delay: 0.1s; }
+        .retraso-2 { animation-delay: 0.2s; }
+        .retraso-3 { animation-delay: 0.3s; }
+        .retraso-4 { animation-delay: 0.4s; }
+        .retraso-5 { animation-delay: 0.5s; }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .hero p { font-size: 1.1rem; }
+            .encabezado-seccion h2 { font-size: 2rem; }
+            .grid-2, .grid-3 { grid-template-columns: 1fr; }
+            .navbar { flex-direction: column; gap: 15px; padding: 20px; }
+            .navbar-controles { width: 100%; justify-content: center; }
+            .hero-estadisticas { gap: 15px; }
+            .estadistica { min-width: 120px; padding: 12px 15px; }
+            .estadistica-valor { font-size: 1.5rem; }
+            .seccion-experimento { padding: 30px 20px; }
+            .formula-ecuacion { font-size: 1.5rem; }
+            .simulador-ohm { padding: 25px 20px; }
+        }
+
+        @media (max-width: 480px) {
+            .hero { padding: 50px 20px; }
+            .hero h1 { font-size: 2rem; }
+            .contenedor { padding: 15px; }
+            .tarjeta, .ejercicio-interactivo { padding: 25px 20px; }
+            .boton-nav { padding: 8px 15px; font-size: 0.9rem; }
+        }
+    </style>
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/assets/site-shell.css">
+  <meta name="site-route" content="/guias-estudio/fisica-segundaria/electricidad">
+  <meta name="site-category" content="Física">
+  <meta name="site-label" content="Electricidad">
+</head>
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar animacion-entrada">
+        <a href="#" class="logo">
+            <span class="logo-icono">⚡</span>
+            <span class="logo-texto">Electricidad</span>
+        </a>
+        <div class="navbar-controles">
+            <a href="/guias-estudio/fisica-segundaria/" class="boton-nav boton-volver">
+                <span>←</span>
+                <span>Volver a Física</span>
+            </a>
+            <button class="boton-nav boton-modo" id="botonModo">
+                <span>🌙</span>
+                <span>Modo Noche</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header class="hero animacion-entrada">
+        <div class="hero-contenido">
+            <h1><span>⚡</span> Electricidad <span>⚡</span></h1>
+            <p>Descubre la energía invisible que ilumina nuestras ciudades, mueve nuestros dispositivos y hace latir nuestros corazones. ¡Domina los secretos de los electrones!</p>
+            
+            <div class="hero-estadisticas">
+                <div class="estadistica retraso-1">
+                    <div class="estadistica-valor">1.6×10⁻¹⁹ C</div>
+                    <div class="estadistica-etiqueta">Carga del electrón</div>
+                </div>
+                <div class="estadistica retraso-2">
+                    <div class="estadistica-valor">3×10⁸ m/s</div>
+                    <div class="estadistica-etiqueta">Velocidad electrones</div>
+                </div>
+                <div class="estadistica retraso-3">
+                    <div class="estadistica-valor">230 V</div>
+                    <div class="estadistica-etiqueta">Tensión hogar (ES)</div>
+                </div>
+                <div class="estadistica retraso-4">
+                    <div class="estadistica-valor">50 Hz</div>
+                    <div class="estadistica-etiqueta">Frecuencia red (ES)</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="contenedor">
+        
+        <!-- SECCIÓN 1: LA NATURALEZA DE LA ELECTRICIDAD -->
+        <div class="encabezado-seccion animacion-entrada">
+            <h2>1. ¿Qué es la Electricidad?</h2>
+            <p>Electrones en movimiento: la base de todo lo eléctrico</p>
+        </div>
+        
+        <div class="grid-2">
+            <div class="tarjeta animacion-entrada retraso-1">
+                <span class="etiqueta-vivencial">⚛️ A Nivel Atómico</span>
+                <h3>Carga Eléctrica</h3>
+                <p>Todo está hecho de átomos, y estos tienen partículas cargadas: <strong>protones (+) y electrones (-)</strong>. Normalmente están balanceados, pero cuando se desbalancean... ¡tenemos electricidad!</p>
+                
+                <div class="contenedor-formula">
+                    <div class="formula-ecuacion">q = n · e</div>
+                    <div class="formula-variables">
+                        <div class="variable">
+                            <strong>q</strong> Carga total (Coulombs)
+                        </div>
+                        <div class="variable">
+                            <strong>n</strong> Número de electrones
+                        </div>
+                        <div class="variable">
+                            <strong>e</strong> Carga elemental (1.6×10⁻¹⁹ C)
+                        </div>
+                    </div>
+                    <div style="text-align: center; margin-top: 15px; font-size: 0.9rem; color: var(--color-gris);">
+                        La carga eléctrica está cuantizada: siempre es múltiplo de la carga del electrón
+                    </div>
+                </div>
+                
+                <div style="margin-top: 20px; padding: 15px; background: rgba(67, 97, 238, 0.05); border-radius: var(--borde-redondeado-sm);">
+                    <strong>💡 Analogía:</strong> Imagina que los electrones son personas en un concierto. Cuando todos se mueven ordenadamente en una dirección, tenemos corriente eléctrica. Cuando se empujan unos contra otros sin moverse, tenemos voltaje (tensión).
+                </div>
+            </div>
+
+            <div class="tarjeta animacion-entrada retraso-2">
+                <span class="etiqueta-vivencial amarilla">🔋 Tipos de Electricidad</span>
+                <h3>Estática vs. Corriente</h3>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px;">
+                    <div style="text-align: center;">
+                        <div style="font-size: 2.5rem; margin-bottom: 10px;">⚡</div>
+                        <div style="font-weight: bold; color: var(--color-electrico);">Estática</div>
+                        <div style="font-size: 0.9rem; margin-top: 5px;">
+                            Carga en reposo<br>
+                            <em>Ejemplo: frotar un globo</em>
+                        </div>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="font-size: 2.5rem; margin-bottom: 10px;">🔌</div>
+                        <div style="font-weight: bold; color: var(--color-amarillo-electrico);">Corriente</div>
+                        <div style="font-size: 0.9rem; margin-top: 5px;">
+                            Carga en movimiento<br>
+                            <em>Ejemplo: enchufar un teléfono</em>
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 25px;">
+                    <h4 style="color: var(--color-purpura); margin-bottom: 10px;">⚡ Experiencia: Electricidad Estática</h4>
+                    <p><strong>Materiales:</strong> Un globo y tu cabello (o un trozo de lana)</p>
+                    <p><strong>Procedimiento:</strong> Frota el globo en tu cabello durante 30 segundos, luego acércalo a la pared. ¡Se pegará!</p>
+                    <p><strong>Explicación:</strong> Al frotar, los electrones saltan de tu cabello al globo, dejando tu cabello con carga positiva (+) y el globo con carga negativa (-). La pared (neutra) atrae al globo cargado.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECCIÓN 2: LA LEY DE OHM -->
+        <div class="encabezado-seccion animacion-entrada retraso-1">
+            <h2 class="amarillo">2. La Ley de Ohm</h2>
+            <p>La relación fundamental que gobierna los circuitos eléctricos</p>
+        </div>
+
+        <div class="grid-2">
+            <div class="tarjeta tarjeta-amarilla animacion-entrada retraso-2">
+                <span class="etiqueta-vivencial amarilla">💧 Analogía Hidráulica</span>
+                <h3>Voltaje, Corriente y Resistencia</h3>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 15px; margin: 20px 0; text-align: center;">
+                    <div>
+                        <div style="font-size: 2rem; color: var(--color-purpura);">⚡</div>
+                        <div style="font-weight: bold;">Voltaje (V)</div>
+                        <div style="font-size: 0.8rem;">"Presión eléctrica"</div>
+                        <div style="font-size: 0.7rem; margin-top: 5px;">Unidad: Voltios (V)</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 2rem; color: var(--color-electrico);">🌀</div>
+                        <div style="font-weight: bold;">Corriente (I)</div>
+                        <div style="font-size: 0.8rem;">"Caudal eléctrico"</div>
+                        <div style="font-size: 0.7rem; margin-top: 5px;">Unidad: Amperios (A)</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 2rem; color: var(--color-rojo-electrico);">🛑</div>
+                        <div style="font-weight: bold;">Resistencia (R)</div>
+                        <div style="font-size: 0.8rem;">"Obstrucción"</div>
+                        <div style="font-size: 0.7rem; margin-top: 5px;">Unidad: Ohmios (Ω)</div>
+                    </div>
+                </div>
+                
+                <div class="contenedor-formula">
+                    <div class="formula-ecuacion amarilla">V = I × R</div>
+                    <div class="formula-variables">
+                        <div class="variable amarilla">
+                            <strong>V</strong> Voltaje o diferencia de potencial (V)
+                        </div>
+                        <div class="variable amarilla">
+                            <strong>I</strong> Intensidad de corriente (A)
+                        </div>
+                        <div class="variable amarilla">
+                            <strong>R</strong> Resistencia eléctrica (Ω)
+                        </div>
+                    </div>
+                    <div style="text-align: center; margin-top: 15px; font-size: 0.9rem; color: var(--color-gris);">
+                        El voltaje es igual a la corriente multiplicada por la resistencia
+                    </div>
+                </div>
+            </div>
+
+            <div class="ejercicio-interactivo animacion-entrada retraso-3">
+                <div class="encabezado-ejercicio">
+                    <div class="icono-ejercicio amarillo">🔍</div>
+                    <div>
+                        <h3 class="titulo-ejercicio amarillo">Ejercicio: Calculando con la Ley de Ohm</h3>
+                        <p style="color: var(--color-gris); font-size: 0.95rem;">Aplica la fórmula en un caso práctico</p>
+                    </div>
+                </div>
+                
+                <div class="enunciado-problema amarillo">
+                    <p>Una bombilla LED está conectada a una batería de <strong>9 voltios</strong>. Si por la bombilla circula una corriente de <strong>0.3 amperios</strong>, ¿cuál es la resistencia de la bombilla?</p>
+                </div>
+                
+                <div class="controles-interactivos">
+                    <button class="boton-solucion" onclick="mostrarSolucion('solucion1')">
+                        <span>🧮</span>
+                        <span>Resolver</span>
+                    </button>
+                    <button class="boton-reiniciar" onclick="ocultarSolucion('solucion1')">
+                        <span>🔄</span>
+                        <span>Ocultar</span>
+                    </button>
+                </div>
+                
+                <div class="panel-solucion" id="solucion1">
+                    <div class="paso-solucion">
+                        <strong>Paso 1: Identificar la fórmula</strong><br>
+                        Usamos la Ley de Ohm: V = I × R
+                    </div>
+                    
+                    <div class="paso-solucion">
+                        <strong>Paso 2: Despejar la incógnita</strong><br>
+                        Nos piden R, así que: R = V ÷ I
+                    </div>
+                    
+                    <div class="paso-solucion">
+                        <strong>Paso 3: Sustituir valores</strong><br>
+                        R = 9 V ÷ 0.3 A
+                    </div>
+                    
+                    <div class="paso-solucion">
+                        <strong>Paso 4: Calcular</strong><br>
+                        9 ÷ 0.3 = 30
+                    </div>
+                    
+                    <div class="respuesta-final">
+                        <strong>Respuesta:</strong> La resistencia de la bombilla es de 30 Ω
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SIMULADOR DE LEY DE OHM -->
+        <div class="simulador-ohm animacion-entrada retraso-4">
+            <h3 class="simulador-titulo">🎮 Simulador Interactivo: Ley de Ohm</h3>
+            <p style="text-align: center; margin-bottom: 25px; color: var(--color-gris);">Ajusta los valores y observa cómo cambian las otras variables</p>
+            
+            <div class="controles-simulador">
+                <div class="control">
+                    <label for="voltaje">
+                        <span>⚡</span>
+                        <span>Voltaje (V):</span>
+                    </label>
+                    <input type="range" id="voltaje" min="1" max="100" value="12">
+                    <div class="valor-numerico" id="valorVoltaje">12 V</div>
+                </div>
+                
+                <div class="control">
+                    <label for="corriente">
+                        <span>🌀</span>
+                        <span>Corriente (I):</span>
+                    </label>
+                    <input type="range" id="corriente" min="0.1" max="10" step="0.1" value="0.5">
+                    <div class="valor-numerico" id="valorCorriente">0.5 A</div>
+                </div>
+                
+                <div class="control">
+                    <label for="resistencia">
+                        <span>🛑</span>
+                        <span>Resistencia (R):</span>
+                    </label>
+                    <input type="range" id="resistencia" min="1" max="100" value="24">
+                    <div class="valor-numerico" id="valorResistencia">24 Ω</div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 20px;">
+                <button class="boton-solucion" onclick="calcularOhm()" style="padding: 15px 30px;">
+                    <span>⚡</span>
+                    <span>Calcular con Ley de Ohm</span>
+                </button>
+            </div>
+            
+            <div class="resultado-simulacion" id="resultadoOhm"></div>
+        </div>
+
+        <!-- SECCIÓN 3: CIRCUITOS ELÉCTRICOS -->
+        <div class="encabezado-seccion animacion-entrada retraso-1">
+            <h2 class="verde">3. Circuitos Eléctricos</h2>
+            <p>Caminos por donde viajan los electrones</p>
+        </div>
+
+        <div class="diagrama-circuito animacion-entrada retraso-2">
+            <h3 style="color: var(--color-verde); margin-bottom: 20px;">Diagrama de Circuito Básico</h3>
+            
+            <div class="circuito-placeholder">
+                <div style="display: flex; align-items: center; margin-bottom: 20px;">
+                    <div class="elemento-circuito bateria">Batería 9V</div>
+                    <div class="cable"></div>
+                    <div class="elemento-circuito resistencia">Resistencia 100Ω</div>
+                    <div class="cable"></div>
+                    <div class="elemento-circuito">Bombilla LED</div>
+                </div>
+                
+                <div style="display: flex; align-items: center; margin-top: 20px;">
+                    <div class="cable" style="min-width: 200px;"></div>
+                </div>
+                
+                <div style="font-size: 0.9rem; color: var(--color-gris); margin-top: 20px;">
+                    <strong>💡 Elementos de un circuito:</strong> Fuente de energía + Conductores + Carga + Interruptor
+                </div>
+            </div>
+        </div>
+
+        <div class="grid-2">
+            <div class="tarjeta tarjeta-verde animacion-entrada retraso-3">
+                <span class="etiqueta-vivencial verde">🔗 Circuito en Serie</span>
+                <h3>Un Solo Camino</h3>
+                <p>Los componentes están conectados uno tras otro, formando una sola ruta para la corriente. Como las luces de un árbol de Navidad antiguo.</p>
+                
+                <div class="contenedor-formula">
+                    <div class="formula-ecuacion" style="color: var(--color-verde);">R<sub>total</sub> = R₁ + R₂ + R₃</div>
+                    <div style="text-align: center; margin-top: 10px; font-size: 0.9rem; color: var(--color-gris);">
+                        La resistencia total es la suma de todas las resistencias
+                    </div>
+                </div>
+                
+                <div style="margin-top: 20px; padding: 15px; background: rgba(76, 201, 240, 0.1); border-radius: var(--borde-redondeado-sm);">
+                    <strong>Características:</strong>
+                    <ul style="margin-top: 10px; margin-left: 20px; font-size: 0.9rem;">
+                        <li>Misma corriente en todos los componentes</li>
+                        <li>Voltaje se divide entre componentes</li>
+                        <li>Si un componente falla, todo el circuito se apaga</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="tarjeta tarjeta-verde animacion-entrada retraso-4">
+                <span class="etiqueta-vivencial verde">🔀 Circuito en Paralelo</span>
+                <h3>Múltiples Caminos</h3>
+                <p>Los componentes están conectados en ramas separadas. Como los enchufes de una casa: cada aparato funciona independientemente.</p>
+                
+                <div class="contenedor-formula">
+                    <div class="formula-ecuacion" style="color: var(--color-verde);">1/R<sub>total</sub> = 1/R₁ + 1/R₂ + 1/R₃</div>
+                    <div style="text-align: center; margin-top: 10px; font-size: 0.9rem; color: var(--color-gris);">
+                        El inverso de la resistencia total es la suma de los inversos
+                    </div>
+                </div>
+                
+                <div style="margin-top: 20px; padding: 15px; background: rgba(76, 201, 240, 0.1); border-radius: var(--borde-redondeado-sm);">
+                    <strong>Características:</strong>
+                    <ul style="margin-top: 10px; margin-left: 20px; font-size: 0.9rem;">
+                        <li>Mismo voltaje en todos los componentes</li>
+                        <li>Corriente se divide entre ramas</li>
+                        <li>Si un componente falla, los demás siguen funcionando</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- EXPERIMENTO CASERO -->
+        <div class="seccion-experimento animacion-entrada retraso-5">
+            <div class="titulo-experimento">
+                <div class="icono-experimento">🧪</div>
+                <h3>Experimento: Circuito Simple con Pila y Bombilla</h3>
+            </div>
+            
+            <p>Construye tu primer circuito eléctrico con materiales que probablemente tengas en casa. ¡Aprende haciendo!</p>
+            
+            <div class="lista-materiales">
+                <div class="material">
+                    <span class="icono-material">🔋</span>
+                    <span>Pila de 9V (o 2 pilas AA)</span>
+                </div>
+                <div class="material">
+                    <span class="icono-material">💡</span>
+                    <span>Bombilla pequeña (3V o 6V)</span>
+                </div>
+                <div class="material">
+                    <span class="icono-material">🧵</span>
+                    <span>Cables (pueden ser clips metálicos desdoblados)</span>
+                </div>
+                <div class="material">
+                    <span class="icono-material">📎</span>
+                    <span>Cinta aislante o pegamento</span>
+                </div>
+            </div>
+            
+            <div class="contenedor-pasos">
+                <div class="paso-experimento">
+                    <strong>Paso 1: Preparar los cables</strong><br>
+                    Si usas clips, desdóblalos hasta que queden rectos. Si tienes cable eléctrico, pela unos 2 cm de cada extremo.
+                </div>
+                
+                <div class="paso-experimento">
+                    <strong>Paso 2: Conectar la bombilla</strong><br>
+                    Enrolla un extremo de un cable alrededor de la base metálica de la bombilla. Asegúralo con cinta aislante.
+                </div>
+                
+                <div class="paso-experimento">
+                    <strong>Paso 3: Conectar la pila</strong><br>
+                    Conecta el otro extremo del cable al polo negativo (-) de la pila. Toma un segundo cable y conéctalo al polo positivo (+).
+                </div>
+                
+                <div class="paso-experimento">
+                    <strong>Paso 4: Completar el circuito</strong><br>
+                    Conecta el extremo libre del segundo cable a la parte lateral de la bombilla. ¡Debería encenderse!
+                </div>
+                
+                <div class="paso-experimento">
+                    <strong>Paso 5: Experimentar</strong><br>
+                    Desconecta un cable. ¿Qué pasa? Vuelve a conectar. Prueba con otra bombilla. ¿Cambia el brillo?
+                </div>
+            </div>
+            
+            <div class="explicacion-fisica">
+                <h4>🔬 ¿Qué está ocurriendo físicamente?</h4>
+                <p>Estás creando un <strong>circuito cerrado</strong> que permite el flujo de electrones:</p>
+                <ol style="margin-left: 20px; margin-top: 10px;">
+                    <li>La pila proporciona energía (voltaje) que "empuja" a los electrones.</li>
+                    <li>Los electrones fluyen desde el polo negativo al positivo a través del cable.</li>
+                    <li>Al pasar por la bombilla, los electrones encuentran resistencia, lo que genera calor y luz.</li>
+                    <li>Si interrumpes el circuito (desconectas un cable), el flujo se detiene y la luz se apaga.</li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- SECCIÓN 4: ENERGÍA Y POTENCIA ELÉCTRICA -->
+        <div class="encabezado-seccion animacion-entrada">
+            <h2>4. Energía y Potencia Eléctrica</h2>
+            <p>¿Cuánto consume tu teléfono? ¿Cuánto cuesta cargarlo?</p>
+        </div>
+
+        <div class="grid-2">
+            <div class="tarjeta animacion-entrada retraso-1">
+                <span class="etiqueta-vivencial">💡 Potencia Eléctrica</span>
+                <h3>La Fórmula de la Potencia</h3>
+                <p>La potencia (P) mide cuánta energía eléctrica se transforma en otro tipo de energía (luz, calor, movimiento) por segundo.</p>
+                
+                <div class="contenedor-formula">
+                    <div class="formula-ecuacion">P = V × I</div>
+                    <div class="formula-variables">
+                        <div class="variable">
+                            <strong>P</strong> Potencia (Watts, W)
+                        </div>
+                        <div class="variable">
+                            <strong>V</strong> Voltaje (Voltios, V)
+                        </div>
+                        <div class="variable">
+                            <strong>I</strong> Corriente (Amperios, A)
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 25px;">
+                    <h4 style="color: var(--color-purpura); margin-bottom: 10px;">📊 Consumos Típicos</h4>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 15px;">
+                        <div style="text-align: center;">
+                            <div style="font-size: 1.8rem; color: var(--color-electrico);">💡</div>
+                            <div style="font-size: 0.9rem;">Bombilla LED: 9W</div>
+                        </div>
+                        <div style="text-align: center;">
+                            <div style="font-size: 1.8rem; color: var(--color-electrico);">📱</div>
+                            <div style="font-size: 0.9rem;">Cargador móvil: 18W</div>
+                        </div>
+                        <div style="text-align: center;">
+                            <div style="font-size: 1.8rem; color: var(--color-electrico);">💻</div>
+                            <div style="font-size: 0.9rem;">Portátil: 65W</div>
+                        </div>
+                        <div style="text-align: center;">
+                            <div style="font-size: 1.8rem; color: var(--color-electrico);">🌀</div>
+                            <div style="font-size: 0.9rem;">Microondas: 1000W</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ejercicio-interactivo animacion-entrada retraso-2">
+                <div class="encabezado-ejercicio">
+                    <div class="icono-ejercicio">💰</div>
+                    <div>
+                        <h3 class="titulo-ejercicio">Calculando el Coste de Energía</h3>
+                        <p style="color: var(--color-gris); font-size: 0.95rem;">¿Cuánto cuesta dejar el cargador enchufado?</p>
+                    </div>
+                </div>
+                
+                <div class="enunciado-problema">
+                    <p>Tu cargador de móvil tiene una potencia de <strong>18W</strong>. Si el precio de la electricidad es <strong>0.15 €/kWh</strong> y lo dejas enchufado <strong>24 horas al día durante un mes</strong> (30 días), ¿cuánto cuesta?</p>
+                    <p style="margin-top: 10px; font-size: 0.95rem; color: var(--color-gris);"><em>Pista: Primero calcula la energía consumida (E = P × t), luego el coste.</em></p>
+                </div>
+                
+                <div class="controles-interactivos">
+                    <button class="boton-solucion" onclick="mostrarSolucion('solucion2')">
+                        <span>🧮</span>
+                        <span>Calcular Coste</span>
+                    </button>
+                    <button class="boton-reiniciar" onclick="ocultarSolucion('solucion2')">
+                        <span>🔄</span>
+                        <span>Ocultar</span>
+                    </button>
+                </div>
+                
+                <div class="panel-solucion" id="solucion2">
+                    <div class="paso-solucion">
+                        <strong>Paso 1: Convertir potencia a kW</strong><br>
+                        18 W = 0.018 kW
+                    </div>
+                    
+                    <div class="paso-solucion">
+                        <strong>Paso 2: Calcular tiempo total</strong><br>
+                        24 horas/día × 30 días = 720 horas
+                    </div>
+                    
+                    <div class="paso-solucion">
+                        <strong>Paso 3: Calcular energía consumida</strong><br>
+                        E = P × t = 0.018 kW × 720 h = 12.96 kWh
+                    </div>
+                    
+                    <div class="paso-solucion">
+                        <strong>Paso 4: Calcular coste</strong><br>
+                        Coste = Energía × Precio = 12.96 kWh × 0.15 €/kWh = 1.944 €
+                    </div>
+                    
+                    <div class="respuesta-final">
+                        <strong>Respuesta:</strong> Dejar el cargador enchufado 24/7 cuesta aproximadamente 1.94 € al mes
+                    </div>
+                    
+                    <div style="margin-top: 20px; font-size: 0.9rem; color: var(--color-gris);">
+                        <strong>💡 Conclusión:</strong> ¡No cuesta tanto como pensabas! Pero multiplicado por todos los dispositivos que dejamos en standby, la suma puede ser significativa.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- DATOS CURIOSOS -->
+        <div class="encabezado-seccion animacion-entrada retraso-1">
+            <h2>5. Datos Eléctricos Sorprendentes</h2>
+            <p>La electricidad en números y curiosidades</p>
+        </div>
+
+        <div class="datos-curiosos">
+            <div class="dato-curioso animacion-entrada retraso-1">
+                <div class="icono-dato">⚡</div>
+                <h4>Velocidad de los Electrones</h4>
+                <p>Aunque la electricidad viaja casi a la velocidad de la luz (300,000 km/s), ¡los electrones individuales se mueven muy lentamente! En un cable de cobre, avanzan solo unos 0.1 mm/s.</p>
+            </div>
+            
+            <div class="dato-curioso animacion-entrada retraso-2">
+                <div class="icono-dato">🧠</div>
+                <h4>Electricidad en el Cuerpo</h4>
+                <p>Tu cerebro funciona con electricidad: las neuronas se comunican mediante impulsos eléctricos de apenas 0.07 voltios. ¡Tu cuerpo es un circuito eléctrico viviente!</p>
+            </div>
+            
+            <div class="dato-curioso animacion-entrada retraso-3">
+                <div class="icono-dato">🌩️</div>
+                <h4>Rayos</h4>
+                <p>Un rayo puede alcanzar 1,000 millones de voltios y 200,000 amperios. La temperatura del aire alrededor alcanza 30,000°C (5 veces más caliente que la superficie del Sol).</p>
+            </div>
+            
+            <div class="dato-curioso animacion-entrada retraso-4">
+                <div class="icono-dato">🔋</div>
+                <h4>Pila Más Antigua</h4>
+                <p>La "Batería de Bagdad", de 2,000 años de antigüedad, podría haber sido una pila primitiva que producía 1-2 voltios. ¿Electricidad en la antigüedad?</p>
+            </div>
+        </div>
+
+        <!-- RESUMEN DE FÓRMULAS -->
+        <div class="resumen-formulas animacion-entrada">
+            <h3>📚 Resumen de Fórmulas Clave</h3>
+            
+            <div class="grid-formulas">
+                <div class="formula-resumen">
+                    <div class="formula">V = I × R</div>
+                    <div class="descripcion">Ley de Ohm</div>
+                </div>
+                
+                <div class="formula-resumen">
+                    <div class="formula">P = V × I</div>
+                    <div class="descripcion">Potencia eléctrica</div>
+                </div>
+                
+                <div class="formula-resumen">
+                    <div class="formula">E = P × t</div>
+                    <div class="descripcion">Energía consumida</div>
+                </div>
+                
+                <div class="formula-resumen">
+                    <div class="formula">R<sub>serie</sub> = R₁+R₂+...</div>
+                    <div class="descripcion">Resistencias en serie</div>
+                </div>
+                
+                <div class="formula-resumen">
+                    <div class="formula">1/R<sub>par</sub> = 1/R₁+1/R₂+...</div>
+                    <div class="descripcion">Resistencias en paralelo</div>
+                </div>
+                
+                <div class="formula-resumen">
+                    <div class="formula">q = n × e</div>
+                    <div class="descripcion">Carga eléctrica</div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- BOTÓN DE SCROLL -->
+    <button class="boton-scroll" id="botonScroll" onclick="irArriba()" aria-label="Volver arriba">
+        ↑
+    </button>
+
+    <script>
+        // Modo oscuro/claro
+        const botonModo = document.getElementById('botonModo');
+        const body = document.body;
+        
+        // Cargar preferencia guardada
+        if(localStorage.getItem('tema') === 'oscuro') {
+            body.classList.add('modo-oscuro');
+            actualizarBotonModo(true);
+        }
+
+        botonModo.addEventListener('click', () => {
+            body.classList.toggle('modo-oscuro');
+            const esModoOscuro = body.classList.contains('modo-oscuro');
+            localStorage.setItem('tema', esModoOscuro ? 'oscuro' : 'claro');
+            actualizarBotonModo(esModoOscuro);
+        });
+
+        function actualizarBotonModo(esModoOscuro) {
+            const icono = botonModo.querySelector('span:first-child');
+            const texto = botonModo.querySelector('span:last-child');
+            
+            if(esModoOscuro) {
+                icono.textContent = '☀️';
+                texto.textContent = 'Modo Día';
+            } else {
+                icono.textContent = '🌙';
+                texto.textContent = 'Modo Noche';
+            }
+        }
+
+        // Soluciones interactivas
+        function mostrarSolucion(id) {
+            const panel = document.getElementById(id);
+            panel.classList.add('expandido');
+        }
+
+        function ocultarSolucion(id) {
+            const panel = document.getElementById(id);
+            panel.classList.remove('expandido');
+        }
+
+        // Simulador de Ley de Ohm
+        const voltajeSlider = document.getElementById('voltaje');
+        const corrienteSlider = document.getElementById('corriente');
+        const resistenciaSlider = document.getElementById('resistencia');
+        
+        const valorVoltaje = document.getElementById('valorVoltaje');
+        const valorCorriente = document.getElementById('valorCorriente');
+        const valorResistencia = document.getElementById('valorResistencia');
+        
+        // Actualizar valores al mover sliders
+        voltajeSlider.addEventListener('input', function() {
+            valorVoltaje.textContent = this.value + ' V';
+        });
+        
+        corrienteSlider.addEventListener('input', function() {
+            valorCorriente.textContent = this.value + ' A';
+        });
+        
+        resistenciaSlider.addEventListener('input', function() {
+            valorResistencia.textContent = this.value + ' Ω';
+        });
+        
+        function calcularOhm() {
+            const v = parseFloat(voltajeSlider.value);
+            const i = parseFloat(corrienteSlider.value);
+            const r = parseFloat(resistenciaSlider.value);
+            
+            // Calcular según la ley de Ohm
+            const resultado = document.getElementById('resultadoOhm');
+            
+            // Verificar consistencia
+            const vCalculado = i * r;
+            const diferencia = Math.abs(v - vCalculado);
+            
+            if (diferencia < 0.1) {
+                resultado.innerHTML = `✅ ¡Correcto! V = I × R<br>${v} V = ${i} A × ${r} Ω`;
+            } else {
+                resultado.innerHTML = `⚠️ Revisa los valores:<br>Según V = I × R debería ser:<br>${i} A × ${r} Ω = ${vCalculado.toFixed(1)} V<br>Pero tienes ${v} V`;
+            }
+            
+            resultado.classList.add('mostrar');
+        }
+
+        // Botón de scroll
+        const botonScroll = document.getElementById('botonScroll');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 500) {
+                botonScroll.classList.add('visible');
+            } else {
+                botonScroll.classList.remove('visible');
+            }
+        });
+
+        function irArriba() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
+        // Animaciones de entrada con Intersection Observer
+        const opcionesObserver = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entradas) => {
+            entradas.forEach(entrada => {
+                if (entrada.isIntersecting) {
+                    entrada.target.classList.add('animacion-entrada');
+                }
+            });
+        }, opcionesObserver);
+
+        // Observar elementos para animaciones
+        document.querySelectorAll('.tarjeta, .ejercicio-interactivo, .seccion-experimento, .diagrama-circuito, .dato-curioso, .encabezado-seccion, .simulador-ohm').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Efecto de chispa en elementos eléctricos
+        document.querySelectorAll('.logo-icono, .estadistica-valor, .icono-ejercicio').forEach(el => {
+            el.addEventListener('mouseenter', function() {
+                this.style.animation = 'parpadeo 0.5s infinite';
+                setTimeout(() => {
+                    this.style.animation = 'parpadeo 2s infinite';
+                }, 500);
+            });
+        });
+
+        // Inicializar valores del simulador
+        function actualizarSimulador() {
+            valorVoltaje.textContent = voltajeSlider.value + ' V';
+            valorCorriente.textContent = corrienteSlider.value + ' A';
+            valorResistencia.textContent = resistenciaSlider.value + ' Ω';
+        }
+
+        // Inicializar al cargar
+        window.addEventListener('load', function() {
+            actualizarSimulador();
+            console.log('⚡ Guía de Electricidad cargada');
+            console.log('📚 Nivel: Secundaria / Bachillerato');
+            console.log('💡 Consejo: ¡Prueba los experimentos con supervisión adulta!');
+        });
+    </script>
+
+  <script defer src="/assets/site-shell.js"></script>
+</body>
+</html>

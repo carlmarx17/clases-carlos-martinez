@@ -1,0 +1,1538 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutorías de Ciencias - Carlos Martínez</title>
+    <!-- SEO Básico -->
+    <meta name="description" content="Tutorías personalizadas de Matemáticas, Física y Química con Carlos Martínez. Cursos online, guías de estudio y preparación universitaria.">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <style>
+        /* --- Variables de Color Mejoradas --- */
+        :root {
+            --color-primario: #1a365d;
+            --color-secundario: #3182ce;
+            --color-acento: #4299e1;
+            --color-acento-2: #63b3ed;
+            --color-fondo: #f7fafc;
+            --color-texto: #2d3748;
+            --color-blanco: #ffffff;
+            --color-gris-oscuro: #2d3748;
+            --color-gris-medio: #718096;
+            --color-gris-claro: #e2e8f0;
+            --color-exito: #48bb78;
+            --color-purpura: #805ad5;
+            --sombra-suave: 0 4px 6px rgba(0, 0, 0, 0.07);
+            --sombra-media: 0 10px 25px rgba(0, 0, 0, 0.1);
+            --sombra-intensa: 0 20px 40px rgba(0, 0, 0, 0.15);
+            --gradiente-primario: linear-gradient(135deg, #1a365d 0%, #3182ce 100%);
+            --gradiente-secundario: linear-gradient(135deg, #4299e1 0%, #63b3ed 100%);
+            --gradiente-recursos: linear-gradient(135deg, #2c5282 0%, #2b6cb0 100%);
+        }
+
+        /* --- Reset y Estilos Base Mejorados --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--color-fondo);
+            color: var(--color-texto);
+            line-height: 1.7;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            line-height: 1.3;
+            margin-bottom: 1rem;
+        }
+
+        h1 { font-size: 3.5rem; }
+        h2 { font-size: 2.8rem; }
+        h3 { font-size: 2.2rem; }
+        h4 { font-size: 1.5rem; }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 100px 0;
+            position: relative;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--gradiente-secundario);
+            border-radius: 2px;
+        }
+
+        /* --- Navbar Mejorada --- */
+        .navbar {
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: var(--sombra-suave);
+            padding: 1.2rem 0;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+        }
+
+        .navbar.scrolled {
+            padding: 0.8rem 0;
+            box-shadow: var(--sombra-media);
+        }
+
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar .logo {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--color-primario);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: transform 0.3s ease;
+        }
+
+        .navbar .logo:hover {
+            transform: translateY(-2px);
+        }
+
+        .logo-icon {
+            background: var(--gradiente-primario);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .navbar nav ul {
+            list-style: none;
+            display: flex;
+            gap: 35px;
+        }
+
+        .navbar nav a {
+            text-decoration: none;
+            color: var(--color-gris-oscuro);
+            font-weight: 500;
+            font-size: 1.05rem;
+            position: relative;
+            padding: 5px 0;
+            transition: color 0.3s ease;
+        }
+
+        .navbar nav a:before {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            bottom: 0;
+            left: 0;
+            background: var(--gradiente-secundario);
+            border-radius: 1.5px;
+            transition: width 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+        }
+
+        .navbar nav a:hover {
+            color: var(--color-secundario);
+        }
+
+        .navbar nav a:hover:before {
+            width: 100%;
+        }
+
+        .navbar nav a.active {
+            color: var(--color-secundario);
+        }
+
+        .navbar nav a.active:before {
+            width: 100%;
+        }
+
+        /* --- Menú Mobile Mejorado --- */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 6px;
+            z-index: 1001;
+        }
+
+        .menu-toggle span {
+            width: 30px;
+            height: 3px;
+            background-color: var(--color-primario);
+            border-radius: 3px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+        }
+
+        .menu-toggle.active span:nth-child(1) {
+            transform: rotate(45deg) translate(6px, 6px);
+        }
+
+        .menu-toggle.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .menu-toggle.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -7px);
+        }
+
+        /* --- Hero Section Mejorada --- */
+        .hero {
+            background: var(--gradiente-primario);
+            color: var(--color-blanco);
+            min-height: 90vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 120px 20px 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.05) 0%, transparent 50%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+        }
+
+        .hero h1 {
+            color: var(--color-blanco);
+            font-size: 3.8rem;
+            margin-bottom: 25px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            margin-bottom: 40px;
+            opacity: 0.9;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            animation: fadeInUp 0.8s ease-out 0.2s backwards;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            animation: fadeInUp 0.8s ease-out 0.4s backwards;
+        }
+
+        /* --- Botones Mejorados --- */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: var(--gradiente-secundario);
+            color: var(--color-blanco);
+            padding: 16px 36px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.05rem;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+            box-shadow: 0 6px 20px rgba(49, 130, 206, 0.3);
+            border: none;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.7s;
+        }
+
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(49, 130, 206, 0.4);
+        }
+
+        .btn:hover:before {
+            left: 100%;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--color-blanco);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.5);
+        }
+
+        .btn-icon {
+            font-size: 1.2rem;
+        }
+        
+        /* --- NUEVA SECCIÓN: Recursos Digitales --- */
+        .recursos {
+            background-color: var(--color-blanco);
+            padding: 80px 0;
+            margin-top: -50px; /* Overlap effect */
+            position: relative;
+            z-index: 10;
+        }
+        
+        .recursos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .recurso-card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: var(--sombra-media);
+            border-left: 5px solid var(--color-secundario);
+            transition: transform 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .recurso-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .recurso-card.purple-border {
+            border-left-color: var(--color-purpura);
+        }
+        
+        .recurso-card.green-border {
+            border-left-color: var(--color-exito);
+        }
+
+        .recurso-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .recurso-icon {
+            font-size: 2rem;
+            color: var(--color-secundario);
+        }
+        
+        .recurso-card.purple-border .recurso-icon { color: var(--color-purpura); }
+        .recurso-card.green-border .recurso-icon { color: var(--color-exito); }
+
+        .recurso-card h4 {
+            margin: 0;
+            font-size: 1.3rem;
+            color: var(--color-primario);
+        }
+
+        .recurso-card p {
+            color: var(--color-gris-medio);
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+        }
+
+        .btn-link {
+            color: var(--color-secundario);
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: gap 0.3s ease;
+        }
+        
+        .recurso-card.purple-border .btn-link { color: var(--color-purpura); }
+        .recurso-card.green-border .btn-link { color: var(--color-exito); }
+
+        .btn-link:hover {
+            gap: 10px;
+        }
+
+        /* --- Sección Servicios Mejorada --- */
+        .servicios {
+            background-color: var(--color-fondo);
+        }
+
+        .servicios-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 35px;
+            margin-top: 40px;
+        }
+
+        .servicio-card {
+            background-color: var(--color-blanco);
+            padding: 40px 30px;
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+            border: 1px solid var(--color-gris-claro);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .servicio-card:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradiente-secundario);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.5s ease;
+        }
+
+        .servicio-card:hover {
+            transform: translateY(-15px);
+            box-shadow: var(--sombra-intensa);
+        }
+
+        .servicio-card:hover:before {
+            transform: scaleX(1);
+        }
+
+        .servicio-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--gradiente-secundario);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            font-size: 2.2rem;
+            color: var(--color-blanco);
+            box-shadow: 0 8px 20px rgba(49, 130, 206, 0.2);
+            transition: transform 0.4s ease;
+        }
+
+        .servicio-card:hover .servicio-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .servicio-card h4 {
+            margin-bottom: 15px;
+            color: var(--color-primario);
+        }
+
+        .servicio-card p {
+            color: var(--color-gris-medio);
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .servicio-features {
+            list-style: none;
+            text-align: left;
+            margin-top: 20px;
+        }
+
+        .servicio-features li {
+            padding: 8px 0;
+            color: var(--color-gris-medio);
+            border-bottom: 1px dashed var(--color-gris-claro);
+        }
+
+        .servicio-features li:last-child {
+            border-bottom: none;
+        }
+
+        .servicio-features li i {
+            color: var(--color-exito);
+            margin-right: 10px;
+        }
+
+        /* --- Sección Sobre Mí Mejorada --- */
+        .sobre-mi {
+            background-color: var(--color-blanco);
+        }
+
+        .sobre-mi-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            margin-top: 40px;
+        }
+
+        .sobre-mi-imagen {
+            width: 100%;
+            height: 500px;
+            background: var(--gradiente-primario);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10rem;
+            color: var(--color-blanco);
+            box-shadow: var(--sombra-intensa);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .sobre-mi-imagen:before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+        }
+
+        .sobre-mi-texto h3 {
+            margin-bottom: 25px;
+            color: var(--color-primario);
+        }
+
+        .sobre-mi-texto p {
+            margin-bottom: 25px;
+            color: var(--color-gris-medio);
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+
+        .sobre-mi-details {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .detail-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .detail-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--gradiente-secundario);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.3rem;
+        }
+
+        .detail-text h5 {
+            font-size: 1rem;
+            color: var(--color-gris-medio);
+            margin-bottom: 5px;
+        }
+
+        .detail-text p {
+            margin: 0;
+            font-weight: 600;
+            color: var(--color-primario);
+        }
+
+        /* --- Sección Contacto Mejorada --- */
+        .contacto {
+            background-color: var(--color-fondo);
+        }
+
+        .contacto-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: start;
+        }
+
+        .contacto-info {
+            background: var(--gradiente-primario);
+            padding: 40px;
+            border-radius: 20px;
+            color: white;
+            box-shadow: var(--sombra-media);
+        }
+
+        .contacto-info h3 {
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .info-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .info-text h5 {
+            color: white;
+            margin-bottom: 5px;
+        }
+
+        .info-text p {
+            opacity: 0.9;
+        }
+        
+        .info-text p.email-text {
+            word-break: break-all;
+            font-size: 0.9rem;
+        }
+
+        .social-contact {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .social-contact a {
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.3rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-contact a:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-3px);
+        }
+
+        .contacto-form {
+            background-color: var(--color-blanco);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: var(--sombra-suave);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: var(--color-gris-oscuro);
+            font-size: 1rem;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 16px 20px;
+            border: 2px solid var(--color-gris-claro);
+            border-radius: 12px;
+            font-size: 1rem;
+            font-family: 'Roboto', sans-serif;
+            transition: all 0.3s ease;
+            background-color: white;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--color-secundario);
+            box-shadow: 0 0 0 3px rgba(49, 130, 206, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        /* --- Footer Mejorado --- */
+        .footer {
+            background-color: var(--color-gris-oscuro);
+            color: var(--color-blanco);
+            padding: 60px 0 30px;
+            position: relative;
+        }
+
+        .footer:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradiente-secundario);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h4 {
+            color: white;
+            margin-bottom: 25px;
+            font-size: 1.4rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: color 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-links a:hover {
+            color: var(--color-acento);
+            transform: translateX(5px);
+        }
+
+        .footer-links i {
+            font-size: 0.9rem;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* --- Modal de Confirmación --- */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-content {
+            background-color: white;
+            padding: 50px;
+            border-radius: 20px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            box-shadow: var(--sombra-intensa);
+            transform: translateY(20px);
+            transition: transform 0.4s ease;
+        }
+
+        .modal.active .modal-content {
+            transform: translateY(0);
+        }
+
+        .modal-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--gradiente-secundario);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: white;
+            margin: 0 auto 25px;
+        }
+
+        .modal h3 {
+            color: var(--color-primario);
+            margin-bottom: 15px;
+        }
+
+        .modal p {
+            color: var(--color-gris-medio);
+            margin-bottom: 25px;
+        }
+
+        /* --- Modal de Error --- */
+        .modal-error .modal-icon {
+            background: linear-gradient(135deg, #e53e3e 0%, #c53030 100%);
+        }
+
+        /* --- Animaciones Mejoradas --- */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        /* --- Responsive Mejorado --- */
+        @media (max-width: 992px) {
+            h1 { font-size: 2.8rem; }
+            h2 { font-size: 2.3rem; }
+            
+            .sobre-mi-content,
+            .contacto-content {
+                grid-template-columns: 1fr;
+                gap: 50px;
+            }
+            
+            .sobre-mi-imagen {
+                height: 400px;
+                order: -1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar nav {
+                display: none;
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 280px;
+                height: 100vh;
+                background-color: white;
+                box-shadow: var(--sombra-intensa);
+                padding: 100px 30px 30px;
+                transition: right 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+                z-index: 1000;
+            }
+
+            .navbar nav.active {
+                display: block;
+                right: 0;
+            }
+
+            .navbar nav ul {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .menu-toggle {
+                display: flex;
+            }
+
+            .hero {
+                min-height: auto;
+                padding: 140px 20px 80px;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.2rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+
+            .sobre-mi-details {
+                grid-template-columns: 1fr;
+            }
+
+            .servicios-grid, .recursos-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 { font-size: 2.2rem; }
+            h2 { font-size: 1.8rem; }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .sobre-mi-imagen {
+                height: 300px;
+                font-size: 7rem;
+            }
+            
+            .contacto-info,
+            .contacto-form {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/assets/site-shell.css">
+  <meta name="site-route" content="/principal">
+  <meta name="site-category" content="Inicio">
+  <meta name="site-label" content="Principal">
+</head>
+<body>
+    <!-- Navbar -->
+    <header class="navbar">
+        <div class="container">
+            <a href="#" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                Carlos Martínez
+            </a>
+            <div class="menu-toggle" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#inicio" class="active">Inicio</a></li>
+                    <li><a href="#recursos">Recursos</a></li>
+                    <li><a href="#servicios">Servicios</a></li>
+                    <li><a href="#sobre-mi">Sobre Mí</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="inicio">
+        <div class="hero-content">
+            <h1>Tutorías de Ciencias Personalizadas</h1>
+            <p>Aprende Matemáticas, Física, Química y más con un tutor experimentado. Clases online o presenciales adaptadas a tu ritmo y necesidades específicas.</p>
+            <div class="hero-buttons">
+                <a href="#contacto" class="btn">
+                    <i class="fas fa-calendar-check btn-icon"></i>
+                    Reserva tu Clase Gratis
+                </a>
+                <a href="#servicios" class="btn btn-secondary">
+                    <i class="fas fa-book-open btn-icon"></i>
+                    Ver Servicios
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- NUEVA SECCIÓN: Recursos Académicos -->
+    <section class="recursos" id="recursos">
+        <div class="container">
+            <div class="recursos-grid">
+                <!-- Card 1: Cursos -->
+                <div class="recurso-card">
+                    <div>
+                        <div class="recurso-header">
+                            <i class="fas fa-laptop-code recurso-icon"></i>
+                            <h4>Nuevos Cursos</h4>
+                        </div>
+                        <p>Descubre nuestra oferta académica actualizada para el 2026. Programas intensivos de ciencias y programación.</p>
+                    </div>
+                    <a href="/cursos-disponibles" target="_blank" rel="noopener noreferrer" class="btn-link">
+                        Ver Cursos Disponibles <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <!-- Card 2: Guías -->
+                <div class="recurso-card green-border">
+                    <div>
+                        <div class="recurso-header">
+                            <i class="fas fa-file-alt recurso-icon"></i>
+                            <h4>Guías de Estudio</h4>
+                        </div>
+                        <p>Accede a material exclusivo, explicaciones paso a paso de álgebra, trigonometría y ciencias.</p>
+                    </div>
+                    <a href="/guias-estudio" target="_blank" rel="noopener noreferrer" class="btn-link">
+                        Descargar Guías <i class="fas fa-download"></i>
+                    </a>
+                </div>
+
+                <!-- Card 3: Mundos Literarios -->
+                <div class="recurso-card purple-border">
+                    <div>
+                        <div class="recurso-header">
+                            <i class="fas fa-globe-americas recurso-icon"></i>
+                            <h4>Mundos Literarios</h4>
+                        </div>
+                        <p>Explora contenido exclusivo y sumérgete en nuevas formas de aprendizaje a través de la narrativa.</p>
+                    </div>
+                    <a href="/mundos-literarios-excusive" target="_blank" rel="noopener noreferrer" class="btn-link">
+                        Explorar Mundos <i class="fas fa-rocket"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Servicios -->
+    <section class="servicios" id="servicios">
+        <div class="container">
+            <h2 class="section-title">Mis Servicios</h2>
+            <div class="servicios-grid">
+                <div class="servicio-card">
+                    <div class="servicio-icon">
+                        <i class="fas fa-calculator"></i>
+                    </div>
+                    <h4>Matemáticas</h4>
+                    <p>Álgebra, cálculo, geometría y estadística. Desde nivel básico hasta preparación universitaria.</p>
+                    <ul class="servicio-features">
+                        <li><i class="fas fa-check"></i> Tutorías personalizadas</li>
+                        <li><i class="fas fa-check"></i> Resolución de problemas</li>
+                        <li><i class="fas fa-check"></i> Preparación para exámenes</li>
+                    </ul>
+                </div>
+                <div class="servicio-card">
+                    <div class="servicio-icon">
+                        <i class="fas fa-atom"></i>
+                    </div>
+                    <h4>Física</h4>
+                    <p>Mecánica, termodinámica, electromagnetismo y más. Teoría y práctica con ejemplos reales.</p>
+                    <ul class="servicio-features">
+                        <li><i class="fas fa-check"></i> Demostraciones prácticas</li>
+                        <li><i class="fas fa-check"></i> Simulaciones interactivas</li>
+                        <li><i class="fas fa-check"></i> Laboratorio virtual</li>
+                    </ul>
+                </div>
+                <div class="servicio-card">
+                    <div class="servicio-icon">
+                        <i class="fas fa-flask"></i>
+                    </div>
+                    <h4>Química</h4>
+                    <p>Química orgánica, inorgánica y analítica. Preparación para exámenes y trabajos prácticos.</p>
+                    <ul class="servicio-features">
+                        <li><i class="fas fa-check"></i> Reacciones químicas</li>
+                        <li><i class="fas fa-check"></i> Balanceo de ecuaciones</li>
+                        <li><i class="fas fa-check"></i> Análisis de compuestos</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sobre Mí -->
+    <section class="sobre-mi" id="sobre-mi">
+        <div class="container">
+            <h2 class="section-title">Sobre Mí</h2>
+            <div class="sobre-mi-content">
+                <div class="sobre-mi-texto">
+                    <h3>Carlos Martínez</h3>
+                    <p>Soy físico con 8 años de experiencia ayudando a estudiantes a alcanzar sus metas académicas. Actualmente curso la Maestría en Astronomía y cuento con diplomados en enseñanza que respaldan mi compromiso con la educación de calidad.</p>
+                    <p>Mi metodología se basa en entender las necesidades individuales de cada alumno y adaptar las clases para que sean efectivas, dinámicas y motivadoras. Creo en hacer la ciencia accesible y fascinante para todos.</p>
+                    
+                    <div class="sobre-mi-details">
+                        <div class="detail-item">
+                            <div class="detail-icon">
+                                <i class="fas fa-user-graduate"></i>
+                            </div>
+                            <div class="detail-text">
+                                <h5>Formación</h5>
+                                <p>Físico | Maestría en Astronomía</p>
+                            </div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="detail-text">
+                                <h5>Experiencia</h5>
+                                <p>8+ años como tutor</p>
+                            </div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-icon">
+                                <i class="fas fa-chalkboard-teacher"></i>
+                            </div>
+                            <div class="detail-text">
+                                <h5>Método</h5>
+                                <p>Personalizado y adaptable</p>
+                            </div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-icon">
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <div class="detail-text">
+                                <h5>Especialidad</h5>
+                                <p>Ciencias exactas</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="sobre-mi-imagen">
+                    <i class="fas fa-user-tie"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacto -->
+    <section class="contacto" id="contacto">
+        <div class="container">
+            <h2 class="section-title">Contáctame</h2>
+            <div class="contacto-content">
+                <div class="contacto-info">
+                    <h3>Información de Contacto</h3>
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="info-text">
+                            <h5>Email Corporativo</h5>
+                            <p class="email-text">infocursos@clasescarlosmartinez.site</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div class="info-text">
+                            <h5>Teléfono / WhatsApp</h5>
+                            <p>+57 310 310 6954</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="info-text">
+                            <h5>Ubicación</h5>
+                            <p>Clases online y presenciales en Bogotá, Colombia</p>
+                        </div>
+                    </div>
+                    
+                    <div class="social-contact">
+                        <a href="#" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.linkedin.com/in/carlos-alberto-martinez-sibaja-748b072bb/" title="LinkedIn" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="https://wa.me/573103106954" title="WhatsApp" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                
+                <form class="contacto-form" id="contactForm">
+                    <div class="form-group">
+                        <label for="nombre">Nombre Completo *</label>
+                        <input type="text" id="nombre" name="nombre" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="telefono">Teléfono</label>
+                        <input type="tel" id="telefono" name="telefono">
+                    </div>
+                    <div class="form-group">
+                        <label for="materia">Materia de Interés *</label>
+                        <select id="materia" name="materia" required>
+                            <option value="">Selecciona una materia</option>
+                            <option value="matematicas">Matemáticas</option>
+                            <option value="fisica">Física</option>
+                            <option value="quimica">Química</option>
+                            <option value="otra">Otra</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="mensaje">Mensaje *</label>
+                        <textarea id="mensaje" name="mensaje" placeholder="Describe qué tipo de ayuda necesitas..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn" style="width: 100%;">
+                        <i class="fas fa-paper-plane btn-icon"></i>
+                        Enviar Mensaje
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h4>Carlos Martínez</h4>
+                    <p>Tutorías de ciencias personalizadas para estudiantes de todos los niveles. Comprometido con tu éxito académico.</p>
+                </div>
+                <div class="footer-column">
+                    <h4>Enlaces Rápidos</h4>
+                    <ul class="footer-links">
+                        <li><a href="#inicio"><i class="fas fa-chevron-right"></i> Inicio</a></li>
+                        <li><a href="#recursos"><i class="fas fa-chevron-right"></i> Recursos</a></li>
+                        <li><a href="#servicios"><i class="fas fa-chevron-right"></i> Servicios</a></li>
+                        <li><a href="#sobre-mi"><i class="fas fa-chevron-right"></i> Sobre Mí</a></li>
+                        <li><a href="#contacto"><i class="fas fa-chevron-right"></i> Contacto</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Contacto</h4>
+                    <ul class="footer-links">
+                        <li><a href="mailto:infocursos@clasescarlosmartinez.site"><i class="fas fa-envelope"></i> infocursos@clasescarlosmartinez.site</a></li>
+                        <li><a href="tel:+573103106954"><i class="fas fa-phone"></i> +57 310 310 6954</a></li>
+                        <li><a href="https://wa.me/573103106954" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i> WhatsApp</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Carlos Martínez - Tutorías de Ciencias. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal de Confirmación -->
+    <div class="modal" id="confirmationModal">
+        <div class="modal-content">
+            <div class="modal-icon">
+                <i class="fas fa-check"></i>
+            </div>
+            <h3>¡Mensaje Enviado!</h3>
+            <p>Gracias por contactarme. Te responderé en menos de 24 horas.</p>
+            <button class="btn" onclick="closeModal()">
+                <i class="fas fa-times btn-icon"></i>
+                Cerrar
+            </button>
+        </div>
+    </div>
+
+    <!-- Modal de Error -->
+    <div class="modal modal-error" id="errorModal">
+        <div class="modal-content">
+            <div class="modal-icon">
+                <i class="fas fa-exclamation-triangle"></i>
+            </div>
+            <h3>Error al Enviar</h3>
+            <p id="errorMessage">Hubo un problema al enviar tu mensaje. Por favor, intenta nuevamente.</p>
+            <button class="btn" onclick="closeErrorModal()">
+                <i class="fas fa-times btn-icon"></i>
+                Cerrar
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Inicializar EmailJS
+        (function() {
+            emailjs.init("rpJQgG9n_1cC-TO1U");
+        })();
+
+        // Efecto scroll en navbar
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+            
+            // Actualizar enlace activo
+            updateActiveLink();
+        });
+
+        // Toggle menú móvil
+        function toggleMenu() {
+            const nav = document.querySelector('.navbar nav');
+            const menuToggle = document.querySelector('.menu-toggle');
+            nav.classList.toggle('active');
+            menuToggle.classList.toggle('active');
+        }
+
+        // Smooth scroll para enlaces
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const target = document.querySelector(targetId);
+                if (target) {
+                    // Cerrar menú móvil si está abierto
+                    document.querySelector('.navbar nav').classList.remove('active');
+                    document.querySelector('.menu-toggle').classList.remove('active');
+                    
+                    // Scroll suave
+                    window.scrollTo({
+                        top: target.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Actualizar enlace activo
+                    updateActiveLink();
+                }
+            });
+        });
+
+        // Actualizar enlace activo
+        function updateActiveLink() {
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('.navbar nav a');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= sectionTop && scrollY < sectionTop + sectionHeight) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        }
+
+        // Modal functions
+        function showModal() {
+            const modal = document.getElementById('confirmationModal');
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('confirmationModal');
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        function showErrorModal(message) {
+            const modal = document.getElementById('errorModal');
+            const errorMessage = document.getElementById('errorMessage');
+            if (message) {
+                errorMessage.textContent = message;
+            }
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeErrorModal() {
+            const modal = document.getElementById('errorModal');
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Cerrar modales al hacer clic fuera
+        document.getElementById('confirmationModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        document.getElementById('errorModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeErrorModal();
+            }
+        });
+
+        // Manejo del formulario con EmailJS
+        document.getElementById('contactForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            
+            // Validación básica
+            const nombre = document.getElementById('nombre').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const materia = document.getElementById('materia').value;
+            const mensaje = document.getElementById('mensaje').value.trim();
+            
+            if (!nombre || !email || !materia || !mensaje) {
+                showErrorModal('Por favor, completa todos los campos obligatorios (*)');
+                return;
+            }
+            
+            // Validar email
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                showErrorModal('Por favor, ingresa un email válido');
+                return;
+            }
+            
+            // Mostrar estado de carga
+            const submitBtn = this.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Enviando...';
+            submitBtn.disabled = true;
+            
+            // Preparar datos para EmailJS
+            const templateParams = {
+                nombre: nombre,
+                email: email,
+                telefono: document.getElementById('telefono').value.trim(),
+                materia: materia,
+                mensaje: mensaje,
+                fecha: new Date().toLocaleString('es-CO', {
+                    timeZone: 'America/Bogota',
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                })
+            };
+            
+            // Enviar email usando EmailJS
+            emailjs.send('service_kpy79fu', 'template_7d4bgzv', templateParams)
+                .then(function(response) {
+                    console.log('SUCCESS!', response.status, response.text);
+                    showModal();
+                    document.getElementById('contactForm').reset();
+                    
+                    if (typeof gtag !== 'undefined') {
+                        gtag('event', 'form_submission', {
+                            'event_category': 'Contacto',
+                            'event_label': 'Formulario de contacto enviado'
+                        });
+                    }
+                })
+                .catch(function(error) {
+                    console.log('FAILED...', error);
+                    let errorMessage = 'Hubo un error al enviar el mensaje. ';
+                    errorMessage += 'Por favor, intenta nuevamente o contáctame directamente por WhatsApp.';
+                    showErrorModal(errorMessage);
+                })
+                .finally(function() {
+                    submitBtn.innerHTML = originalText;
+                    submitBtn.disabled = false;
+                });
+        });
+
+        // Animación de entrada para las cards
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observar elementos para animación
+        document.querySelectorAll('.servicio-card, .recurso-card, .sobre-mi-content > *, .contacto-content > *').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+
+        // Inicializar active link
+        updateActiveLink();
+
+        console.log('Página de tutorías cargada correctamente');
+    </script>
+
+  <script defer src="/assets/site-shell.js"></script>
+</body>
+</html>

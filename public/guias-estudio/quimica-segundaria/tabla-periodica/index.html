@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tabla Periódica Interactiva | Química Elemental</title>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        /* --- Variables Estilo "Laboratorio Químico" --- */
+        :root {
+            --paper-bg: #fdfbf7;       /* Color papel antiguo */
+            --ink-color: #2c3e50;      /* Azul tinta oscuro */
+            --accent-gold: #d4a017;    /* Dorado latón */
+            --accent-blue: #1565c0;    /* Azul químico */
+            --accent-red: #c62828;     /* Rojo reactivo */
+            --highlight: #e3f2fd;      /* Resaltador azul suave */
+            --radius: 12px;
+            --shadow: 0 6px 15px rgba(44, 62, 80, 0.1);
+            
+            /* Colores para categorías de elementos */
+            --metal-alkali: #ff9800;     /* Metales alcalinos */
+            --metal-alkaline: #ffc107;   /* Metales alcalinotérreos */
+            --transition: #f44336;       /* Metales de transición */
+            --metal-basic: #9e9e9e;      /* Metales básicos */
+            --metalloid: #4caf50;        /* Metaloides */
+            --nonmetal: #2196f3;         /* No metales */
+            --halogen: #9c27b0;         /* Halógenos */
+            --noble: #00bcd4;           /* Gases nobles */
+            --lanthanide: #673ab7;      /* Lantánidos */
+            --actinide: #e91e63;        /* Actínidos */
+        }
+
+        /* --- Reset y Base --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background-color: var(--paper-bg);
+            color: var(--ink-color);
+            line-height: 1.7;
+            background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%231565c0' fill-opacity='0.05'%3E%3Cpath d='M50 50c0-5.523 4.477-10 10-10s10 4.477 10 10-4.477 10-10 10c0 5.523-4.477 10-10 10s-10-4.477-10-10 4.477-10 10-10zM10 10c0-5.523 4.477-10 10-10s10 4.477 10 10-4.477 10-10 10c0 5.523-4.477 10-10 10S0 25.523 0 20s4.477-10 10-10zm10 8c4.418 0 8-3.582 8-8s-3.582-8-8-8-8 3.582-8 8 3.582 8 8 8zm40 40c4.418 0 8-3.582 8-8s-3.582-8-8-8-8 3.582-8 8 3.582 8 8 8z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+        h1, h2, h3 {
+            font-family: 'Merriweather', serif;
+            color: var(--ink-color);
+        }
+
+        /* --- Navbar --- */
+        nav {
+            background: white;
+            border-bottom: 3px solid var(--accent-blue);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow);
+        }
+
+        nav .container { display: flex; justify-content: space-between; align-items: center; }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent-blue);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--ink-color);
+            margin-left: 20px;
+            font-weight: 600;
+            transition: color 0.3s;
+            padding: 5px 10px;
+            border-radius: 5px;
+        }
+        .nav-links a:hover { 
+            color: var(--accent-blue); 
+            background: var(--highlight);
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            text-align: center;
+            padding: 60px 0 40px;
+        }
+
+        .hero h1 { 
+            font-size: 3rem; 
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, var(--accent-blue), var(--accent-red));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero p { 
+            font-size: 1.2rem; 
+            max-width: 700px; 
+            margin: 0 auto 20px; 
+            opacity: 0.8; 
+        }
+        
+        .periodic-badge {
+            display: inline-block;
+            background: var(--accent-blue);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        /* --- Panel de Controles --- */
+        .controls-panel {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+            margin-bottom: 30px;
+            border: 1px solid #e0e0e0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .property-selector {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .property-btn {
+            background: var(--paper-bg);
+            border: 2px solid #ddd;
+            padding: 12px;
+            border-radius: 10px;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .property-btn:hover { border-color: var(--accent-blue); background: var(--highlight); }
+        
+        .property-btn.active {
+            border-color: var(--accent-blue);
+            background: var(--highlight);
+            transform: scale(1.02);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        .property-btn .indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        /* --- La Tabla Periódica --- */
+        .periodic-table-section {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            border: 1px solid #ddd;
+            margin-bottom: 50px;
+            overflow-x: auto;
+        }
+
+        .table-grid {
+            display: grid;
+            grid-template-columns: repeat(18, 1fr);
+            grid-template-rows: repeat(10, 1fr);
+            gap: 4px;
+            min-width: 1000px;
+            margin-bottom: 20px;
+        }
+
+        .element-cell {
+            background: #f5f5f5;
+            border-radius: 8px;
+            padding: 8px 5px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            position: relative;
+            min-height: 70px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border: 2px solid transparent;
+            user-select: none;
+        }
+
+        .element-cell:hover {
+            transform: translateY(-3px) scale(1.05);
+            z-index: 10;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .element-cell.active {
+            border-color: var(--accent-gold);
+            box-shadow: 0 0 0 3px rgba(212, 160, 23, 0.2);
+            z-index: 5;
+        }
+
+        .element-number {
+            font-size: 0.7rem;
+            position: absolute;
+            top: 3px;
+            left: 5px;
+            color: #666;
+            font-weight: bold;
+        }
+
+        .element-symbol {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 3px;
+        }
+
+        .element-name {
+            font-size: 0.6rem;
+            opacity: 0.8;
+            margin-bottom: 3px;
+        }
+
+        .element-mass {
+            font-size: 0.6rem;
+            opacity: 0.7;
+        }
+
+        /* Colores por categoría */
+        .metal-alkali { background-color: color-mix(in srgb, var(--metal-alkali) 80%, white 20%); }
+        .metal-alkaline { background-color: color-mix(in srgb, var(--metal-alkaline) 80%, white 20%); }
+        .transition-metal { background-color: color-mix(in srgb, var(--transition) 80%, white 20%); }
+        .basic-metal { background-color: color-mix(in srgb, var(--metal-basic) 80%, white 20%); }
+        .metalloid { background-color: color-mix(in srgb, var(--metalloid) 80%, white 20%); }
+        .nonmetal { background-color: color-mix(in srgb, var(--nonmetal) 80%, white 20%); }
+        .halogen { background-color: color-mix(in srgb, var(--halogen) 80%, white 20%); }
+        .noble-gas { background-color: color-mix(in srgb, var(--noble) 80%, white 20%); }
+        .lanthanide { background-color: color-mix(in srgb, var(--lanthanide) 80%, white 20%); }
+        .actinide { background-color: color-mix(in srgb, var(--actinide) 80%, white 20%); }
+
+        /* --- Panel de Información del Elemento --- */
+        .element-info {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            border: 1px solid #ddd;
+            margin-bottom: 50px;
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 30px;
+            align-items: center;
+            min-height: 300px;
+        }
+
+        .element-display {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            border: 3px solid var(--accent-blue);
+        }
+
+        .display-symbol {
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .display-number {
+            font-size: 1.5rem;
+            color: var(--accent-blue);
+            font-weight: bold;
+        }
+
+        .display-name {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+
+        .display-category {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        .properties-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .property-box {
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 4px solid var(--accent-blue);
+        }
+
+        .property-box h4 {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 5px;
+        }
+
+        .property-box p {
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        /* --- Gráfico de Propiedades Periódicas --- */
+        .graph-section {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            border: 1px solid #ddd;
+            margin-bottom: 50px;
+        }
+
+        .graph-container {
+            height: 300px;
+            position: relative;
+            margin-top: 20px;
+            background: #f9f9f9;
+            border-radius: 10px;
+            padding: 20px;
+            overflow: hidden;
+        }
+
+        canvas {
+            width: 100%;
+            height: 100%;
+        }
+
+        /* --- Leyenda de Categorías --- */
+        .legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 20px;
+            padding: 15px;
+            background: #f9f9f9;
+            border-radius: 10px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.8rem;
+        }
+
+        .legend-color {
+            width: 15px;
+            height: 15px;
+            border-radius: 3px;
+        }
+
+        /* --- Footer --- */
+        .footer {
+            text-align: center;
+            padding: 40px;
+            border-top: 2px solid var(--accent-blue);
+            background: white;
+            margin-top: 40px;
+        }
+
+        .footer h3 {
+            margin-bottom: 15px;
+            color: var(--accent-blue);
+        }
+
+        .tutor-btn {
+            margin-top: 15px; 
+            padding: 12px 30px; 
+            background: var(--accent-blue); 
+            border: none; 
+            border-radius: 5px; 
+            cursor: pointer; 
+            color: white; 
+            font-weight: bold;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .tutor-btn:hover {
+            background: var(--accent-red);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(21, 101, 192, 0.3);
+        }
+
+        /* Responsive */
+        @media (max-width: 1100px) {
+            .table-grid {
+                min-width: 800px;
+            }
+            
+            .element-info {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+            .controls-panel { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+            .properties-grid { grid-template-columns: 1fr; }
+            .element-cell { min-height: 60px; padding: 5px 3px; }
+            .element-symbol { font-size: 1rem; }
+            .element-name { font-size: 0.5rem; }
+        }
+
+        /* Animación para elementos seleccionados */
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(212, 160, 23, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(212, 160, 23, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(212, 160, 23, 0); }
+        }
+
+        .pulse {
+            animation: pulse 1.5s infinite;
+        }
+    </style>
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/assets/site-shell.css">
+  <meta name="site-route" content="/guias-estudio/quimica-segundaria/tabla-periodica">
+  <meta name="site-category" content="Química">
+  <meta name="site-label" content="Tabla Periodica">
+</head>
+<body>
+
+    <nav>
+        <div class="container">
+            <a href="#" class="logo">⚗️ Tabla Periódica Interactiva</a>
+            <div class="nav-links">
+                <a href="#tabla">Tabla</a>
+                <a href="#propiedades">Propiedades</a>
+                <a href="#graficos">Gráficos</a>
+                <a href="#clases">Clases</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <section class="hero">
+            <span class="periodic-badge">Química Fundamental</span>
+            <h1>El Mapa de los Elementos</h1>
+            <p>Descubre el lenguaje secreto del universo: 118 elementos organizados según sus propiedades. Desde el hidrógeno hasta el oganesón, explora cómo se construye todo lo que nos rodea.</p>
+        </section>
+
+        <section id="propiedades">
+            <h2 style="text-align: center; margin-bottom: 20px;">🔍 Explorar Propiedades Periódicas</h2>
+            <div class="controls-panel">
+                <div class="property-selector">
+                    <div class="property-btn active" onclick="setProperty('electronegativity')">
+                        <span class="indicator" style="background: #ff5722;"></span>
+                        <span>Electronegatividad</span>
+                    </div>
+                    <div class="property-btn" onclick="setProperty('atomicRadius')">
+                        <span class="indicator" style="background: #2196f3;"></span>
+                        <span>Radio Atómico</span>
+                    </div>
+                    <div class="property-btn" onclick="setProperty('ionizationEnergy')">
+                        <span class="indicator" style="background: #4caf50;"></span>
+                        <span>Energía de Ionización</span>
+                    </div>
+                    <div class="property-btn" onclick="setProperty('electronAffinity')">
+                        <span class="indicator" style="background: #9c27b0;"></span>
+                        <span>Afinidad Electrónica</span>
+                    </div>
+                </div>
+                
+                <div class="property-selector">
+                    <div class="property-btn" onclick="setProperty('meltingPoint')">
+                        <span class="indicator" style="background: #ff9800;"></span>
+                        <span>Punto de Fusión</span>
+                    </div>
+                    <div class="property-btn" onclick="setProperty('boilingPoint')">
+                        <span class="indicator" style="background: #f44336;"></span>
+                        <span>Punto de Ebullición</span>
+                    </div>
+                    <div class="property-btn" onclick="setProperty('density')">
+                        <span class="indicator" style="background: #795548;"></span>
+                        <span>Densidad</span>
+                    </div>
+                    <div class="property-btn" onclick="setProperty('yearDiscovered')">
+                        <span class="indicator" style="background: #607d8b;"></span>
+                        <span>Año de Descubrimiento</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="periodic-table-section" id="tabla">
+            <h2 style="text-align: center; margin-bottom: 20px;">🗺️ Tabla Periódica de los Elementos</h2>
+            <div class="table-grid" id="periodicTable">
+                <!-- La tabla se genera con JavaScript -->
+            </div>
+            
+            <div class="legend">
+                <div class="legend-item">
+                    <div class="legend-color metal-alkali"></div>
+                    <span>Metales Alcalinos</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color metal-alkaline"></div>
+                    <span>Alcalinotérreos</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color transition-metal"></div>
+                    <span>Metales de Transición</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color basic-metal"></div>
+                    <span>Metales Básicos</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color metalloid"></div>
+                    <span>Metaloides</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color nonmetal"></div>
+                    <span>No Metales</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color halogen"></div>
+                    <span>Halógenos</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color noble-gas"></div>
+                    <span>Gases Nobles</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color lanthanide"></div>
+                    <span>Lantánidos</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color actinide"></div>
+                    <span>Actínidos</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="element-info" id="elementInfo">
+            <div class="element-display">
+                <div class="display-symbol" id="elementSymbol">H</div>
+                <div class="display-number" id="elementNumber">1</div>
+                <div class="display-name" id="elementName">Hidrógeno</div>
+                <div class="display-category" id="elementCategory" style="background: #e3f2fd; color: #1565c0;">No Metal</div>
+            </div>
+            
+            <div class="properties-grid">
+                <div class="property-box">
+                    <h4>Masa Atómica</h4>
+                    <p id="atomicMass">1.008</p>
+                </div>
+                <div class="property-box">
+                    <h4>Electronegatividad</h4>
+                    <p id="electronegativity">2.20</p>
+                </div>
+                <div class="property-box">
+                    <h4>Radio Atómico</h4>
+                    <p id="atomicRadius">53 pm</p>
+                </div>
+                <div class="property-box">
+                    <h4>Punto de Fusión</h4>
+                    <p id="meltingPoint">-259.1 °C</p>
+                </div>
+                <div class="property-box">
+                    <h4>Punto de Ebullición</h4>
+                    <p id="boilingPoint">-252.9 °C</p>
+                </div>
+                <div class="property-box">
+                    <h4>Estado a 20°C</h4>
+                    <p id="state">Gas</p>
+                </div>
+                <div class="property-box">
+                    <h4>Año de Descubrimiento</h4>
+                    <p id="year">1766</p>
+                </div>
+                <div class="property-box">
+                    <h4>Descubridor</h4>
+                    <p id="discoverer">Henry Cavendish</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="graph-section" id="graficos">
+            <h2 style="text-align: center; margin-bottom: 20px;">📈 Tendencias Periódicas</h2>
+            <p style="text-align: center; margin-bottom: 20px; max-width: 800px; margin-left: auto; margin-right: auto;">
+                Observa cómo varían las propiedades de los elementos a lo largo de la tabla periódica. 
+                <span id="propertyDescription">La electronegatividad aumenta hacia la derecha y hacia arriba en la tabla periódica.</span>
+            </p>
+            
+            <div class="graph-container">
+                <canvas id="propertyGraph"></canvas>
+            </div>
+            
+            <div style="text-align: center; margin-top: 15px;">
+                <button onclick="togglePeriod()" class="tutor-btn" style="padding: 8px 20px; font-size: 0.9rem;">
+                    <span id="periodLabel">Mostrar por Períodos</span>
+                </button>
+            </div>
+        </section>
+    </div>
+
+    <footer class="footer" id="clases">
+        <div class="container">
+            <h3>¿Necesitas ayuda con Química?</h3>
+            <p style="max-width: 600px; margin: 0 auto 20px;">
+                Domina la tabla periódica, enlace químico, estequiometría y más con clases personalizadas. 
+                Ideal para estudiantes de secundaria y primeros años de universidad.
+            </p>
+            <button class="tutor-btn">Contactar Tutor de Química</button>
+            <p style="margin-top: 30px; font-size: 0.8rem; opacity: 0.6;">
+                © 2025 Laboratorio de Química Interactiva | Datos basados en la Tabla Periódica de IUPAC
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // --- Datos de los Elementos (simplificados) ---
+        const elements = [
+            // Período 1
+            { number: 1, symbol: "H", name: "Hidrógeno", mass: 1.008, category: "nonmetal", 
+              electronegativity: 2.20, atomicRadius: 53, ionization: 1312, electronAffinity: 73,
+              melting: -259.1, boiling: -252.9, density: 0.0899, year: 1766, discoverer: "Henry Cavendish", state: "Gas" },
+            
+            { number: 2, symbol: "He", name: "Helio", mass: 4.0026, category: "noble-gas", 
+              electronegativity: null, atomicRadius: 31, ionization: 2372, electronAffinity: 0,
+              melting: -272.2, boiling: -268.9, density: 0.1785, year: 1868, discoverer: "Pierre Janssen", state: "Gas" },
+            
+            // Período 2
+            { number: 3, symbol: "Li", name: "Litio", mass: 6.94, category: "metal-alkali", 
+              electronegativity: 0.98, atomicRadius: 152, ionization: 520, electronAffinity: 60,
+              melting: 180.5, boiling: 1342, density: 0.534, year: 1817, discoverer: "Johan August Arfwedson", state: "Sólido" },
+            
+            { number: 4, symbol: "Be", name: "Berilio", mass: 9.0122, category: "metal-alkaline", 
+              electronegativity: 1.57, atomicRadius: 112, ionization: 899, electronAffinity: 0,
+              melting: 1287, boiling: 2470, density: 1.85, year: 1798, discoverer: "Louis Nicolas Vauquelin", state: "Sólido" },
+            
+            { number: 5, symbol: "B", name: "Boro", mass: 10.81, category: "metalloid", 
+              electronegativity: 2.04, atomicRadius: 85, ionization: 801, electronAffinity: 27,
+              melting: 2075, boiling: 4000, density: 2.34, year: 1808, discoverer: "Louis-Josef Gay-Lussac", state: "Sólido" },
+            
+            { number: 6, symbol: "C", name: "Carbono", mass: 12.011, category: "nonmetal", 
+              electronegativity: 2.55, atomicRadius: 70, ionization: 1086, electronAffinity: 153,
+              melting: 3550, boiling: 4827, density: 2.267, year: "Antigüedad", discoverer: "Desconocido", state: "Sólido" },
+            
+            { number: 7, symbol: "N", name: "Nitrógeno", mass: 14.007, category: "nonmetal", 
+              electronegativity: 3.04, atomicRadius: 65, ionization: 1402, electronAffinity: 7,
+              melting: -210.1, boiling: -195.8, density: 1.251, year: 1772, discoverer: "Daniel Rutherford", state: "Gas" },
+            
+            { number: 8, symbol: "O", name: "Oxígeno", mass: 15.999, category: "nonmetal", 
+              electronegativity: 3.44, atomicRadius: 60, ionization: 1314, electronAffinity: 141,
+              melting: -218.8, boiling: -183, density: 1.429, year: 1774, discoverer: "Joseph Priestley", state: "Gas" },
+            
+            { number: 9, symbol: "F", name: "Flúor", mass: 18.998, category: "halogen", 
+              electronegativity: 3.98, atomicRadius: 50, ionization: 1681, electronAffinity: 328,
+              melting: -219.6, boiling: -188.1, density: 1.696, year: 1886, discoverer: "Henri Moissan", state: "Gas" },
+            
+            { number: 10, symbol: "Ne", name: "Neón", mass: 20.180, category: "noble-gas", 
+              electronegativity: null, atomicRadius: 38, ionization: 2081, electronAffinity: 0,
+              melting: -248.6, boiling: -246.1, density: 0.9002, year: 1898, discoverer: "William Ramsay", state: "Gas" },
+            
+            // Período 3 (ejemplos)
+            { number: 11, symbol: "Na", name: "Sodio", mass: 22.990, category: "metal-alkali", 
+              electronegativity: 0.93, atomicRadius: 186, ionization: 496, electronAffinity: 53,
+              melting: 97.8, boiling: 883, density: 0.968, year: 1807, discoverer: "Humphry Davy", state: "Sólido" },
+            
+            { number: 12, symbol: "Mg", name: "Magnesio", mass: 24.305, category: "metal-alkaline", 
+              electronegativity: 1.31, atomicRadius: 160, ionization: 738, electronAffinity: 0,
+              melting: 650, boiling: 1090, density: 1.738, year: 1755, discoverer: "Joseph Black", state: "Sólido" },
+            
+            { number: 13, symbol: "Al", name: "Aluminio", mass: 26.982, category: "basic-metal", 
+              electronegativity: 1.61, atomicRadius: 143, ionization: 577, electronAffinity: 43,
+              melting: 660.3, boiling: 2519, density: 2.70, year: 1825, discoverer: "Hans Christian Ørsted", state: "Sólido" },
+            
+            { number: 14, symbol: "Si", name: "Silicio", mass: 28.085, category: "metalloid", 
+              electronegativity: 1.90, atomicRadius: 111, ionization: 786, electronAffinity: 134,
+              melting: 1414, boiling: 3265, density: 2.3296, year: 1824, discoverer: "Jöns Jacob Berzelius", state: "Sólido" },
+            
+            { number: 15, symbol: "P", name: "Fósforo", mass: 30.974, category: "nonmetal", 
+              electronegativity: 2.19, atomicRadius: 98, ionization: 1012, electronAffinity: 72,
+              melting: 44.2, boiling: 280.5, density: 1.82, year: 1669, discoverer: "Hennig Brand", state: "Sólido" },
+            
+            { number: 16, symbol: "S", name: "Azufre", mass: 32.06, category: "nonmetal", 
+              electronegativity: 2.58, atomicRadius: 88, ionization: 1000, electronAffinity: 200,
+              melting: 115.2, boiling: 444.6, density: 2.067, year: "Antigüedad", discoverer: "Desconocido", state: "Sólido" },
+            
+            { number: 17, symbol: "Cl", name: "Cloro", mass: 35.45, category: "halogen", 
+              electronegativity: 3.16, atomicRadius: 79, ionization: 1251, electronAffinity: 349,
+              melting: -101.5, boiling: -34.0, density: 3.2, year: 1774, discoverer: "Carl Wilhelm Scheele", state: "Gas" },
+            
+            { number: 18, symbol: "Ar", name: "Argón", mass: 39.948, category: "noble-gas", 
+              electronegativity: null, atomicRadius: 71, ionization: 1520, electronAffinity: 0,
+              melting: -189.3, boiling: -185.9, density: 1.784, year: 1894, discoverer: "Lord Rayleigh", state: "Gas" },
+            
+            // Metal de transición (ejemplo)
+            { number: 26, symbol: "Fe", name: "Hierro", mass: 55.845, category: "transition-metal", 
+              electronegativity: 1.83, atomicRadius: 126, ionization: 762, electronAffinity: 16,
+              melting: 1538, boiling: 2861, density: 7.874, year: "Antigüedad", discoverer: "Desconocido", state: "Sólido" },
+            
+            // Lantánido (ejemplo)
+            { number: 57, symbol: "La", name: "Lantano", mass: 138.91, category: "lanthanide", 
+              electronegativity: 1.10, atomicRadius: 195, ionization: 538, electronAffinity: 50,
+              melting: 920, boiling: 3464, density: 6.15, year: 1839, discoverer: "Carl Gustaf Mosander", state: "Sólido" },
+            
+            // Actínido (ejemplo)
+            { number: 92, symbol: "U", name: "Uranio", mass: 238.03, category: "actinide", 
+              electronegativity: 1.38, atomicRadius: 156, ionization: 597, electronAffinity: 0,
+              melting: 1135, boiling: 4131, density: 19.1, year: 1789, discoverer: "Martin Heinrich Klaproth", state: "Sólido" },
+        ];
+
+        // Configuración de la tabla periódica (posición en la cuadrícula 18x10)
+        const elementPositions = {
+            1: {x: 1, y: 1}, 2: {x: 18, y: 1},
+            3: {x: 1, y: 2}, 4: {x: 2, y: 2},
+            5: {x: 13, y: 2}, 6: {x: 14, y: 2},
+            7: {x: 15, y: 2}, 8: {x: 16, y: 2},
+            9: {x: 17, y: 2}, 10: {x: 18, y: 2},
+            11: {x: 1, y: 3}, 12: {x: 2, y: 3},
+            13: {x: 13, y: 3}, 14: {x: 14, y: 3},
+            15: {x: 15, y: 3}, 16: {x: 16, y: 3},
+            17: {x: 17, y: 3}, 18: {x: 18, y: 3},
+            26: {x: 8, y: 4},  // Hierro en posición aproximada
+            57: {x: 3, y: 9},  // Lantano
+            92: {x: 3, y: 10}, // Uranio
+        };
+
+        // Variables globales
+        let selectedElement = elements[0]; // Comienza con Hidrógeno
+        let currentProperty = 'electronegativity';
+        let showByGroups = true;
+        const propertyDescriptions = {
+            electronegativity: "La electronegatividad aumenta hacia la derecha y hacia arriba en la tabla periódica. Los no metales son más electronegativos.",
+            atomicRadius: "El radio atómico aumenta hacia abajo y hacia la izquierda. Los átomos más grandes están en la parte inferior izquierda.",
+            ionizationEnergy: "La energía de ionización aumenta hacia la derecha y hacia arriba. Los gases nobles tienen la energía de ionización más alta.",
+            electronAffinity: "La afinidad electrónica es más negativa para los halógenos, que ganan electrones fácilmente.",
+            meltingPoint: "Los puntos de fusión más altos se encuentran en los metales de transición, especialmente el tungsteno y el renio.",
+            boilingPoint: "Similar al punto de fusión, los metales de transición tienen puntos de ebullición muy altos.",
+            density: "Los metales de transición son densos, especialmente el osmio e iridio. Los gases nobles son los menos densos.",
+            yearDiscovered: "Los elementos conocidos desde la antigüedad están en el centro, mientras que los sintéticos están al final."
+        };
+
+        // --- Inicialización ---
+        document.addEventListener('DOMContentLoaded', function() {
+            generatePeriodicTable();
+            updateElementInfo();
+            drawGraph();
+            setupEventListeners();
+        });
+
+        // --- Generar Tabla Periódica ---
+        function generatePeriodicTable() {
+            const tableGrid = document.getElementById('periodicTable');
+            tableGrid.innerHTML = '';
+            
+            // Crear 18 columnas x 10 filas
+            for (let row = 1; row <= 10; row++) {
+                for (let col = 1; col <= 18; col++) {
+                    const cell = document.createElement('div');
+                    cell.className = 'element-cell empty';
+                    cell.style.gridColumn = col;
+                    cell.style.gridRow = row;
+                    
+                    // Buscar si hay un elemento en esta posición
+                    const element = findElementAtPosition(col, row);
+                    
+                    if (element) {
+                        cell.className = `element-cell ${element.category}`;
+                        cell.innerHTML = `
+                            <div class="element-number">${element.number}</div>
+                            <div class="element-symbol">${element.symbol}</div>
+                            <div class="element-name">${element.name}</div>
+                            <div class="element-mass">${element.mass.toFixed(2)}</div>
+                        `;
+                        
+                        cell.addEventListener('click', () => selectElement(element));
+                        cell.setAttribute('data-number', element.number);
+                        
+                        // Resaltar elemento seleccionado
+                        if (element.number === selectedElement.number) {
+                            cell.classList.add('active');
+                            cell.classList.add('pulse');
+                        }
+                    } else {
+                        // Celda vacía
+                        cell.innerHTML = '';
+                        cell.style.visibility = 'hidden';
+                    }
+                    
+                    tableGrid.appendChild(cell);
+                }
+            }
+        }
+
+        function findElementAtPosition(x, y) {
+            for (const element of elements) {
+                const pos = elementPositions[element.number];
+                if (pos && pos.x === x && pos.y === y) {
+                    return element;
+                }
+            }
+            return null;
+        }
+
+        // --- Seleccionar Elemento ---
+        function selectElement(element) {
+            selectedElement = element;
+            
+            // Actualizar UI
+            updateElementInfo();
+            generatePeriodicTable(); // Para actualizar el resaltado
+            drawGraph();
+            
+            // Agregar animación de pulso
+            const selectedCell = document.querySelector(`[data-number="${element.number}"]`);
+            if (selectedCell) {
+                selectedCell.classList.add('pulse');
+                setTimeout(() => selectedCell.classList.remove('pulse'), 1500);
+            }
+        }
+
+        // --- Actualizar Panel de Información ---
+        function updateElementInfo() {
+            document.getElementById('elementSymbol').textContent = selectedElement.symbol;
+            document.getElementById('elementNumber').textContent = selectedElement.number;
+            document.getElementById('elementName').textContent = selectedElement.name;
+            document.getElementById('atomicMass').textContent = selectedElement.mass.toFixed(3);
+            
+            const electronegativity = selectedElement.electronegativity !== null 
+                ? selectedElement.electronegativity.toFixed(2) 
+                : "—";
+            document.getElementById('electronegativity').textContent = electronegativity;
+            
+            document.getElementById('atomicRadius').textContent = `${selectedElement.atomicRadius} pm`;
+            document.getElementById('meltingPoint').textContent = `${selectedElement.meltingPoint} °C`;
+            document.getElementById('boilingPoint').textContent = `${selectedElement.boilingPoint} °C`;
+            document.getElementById('state').textContent = selectedElement.state;
+            document.getElementById('year').textContent = selectedElement.year;
+            document.getElementById('discoverer').textContent = selectedElement.discoverer;
+            
+            // Categoría
+            const categoryElement = document.getElementById('elementCategory');
+            categoryElement.textContent = getCategoryName(selectedElement.category);
+            
+            // Color según categoría
+            const categoryColors = {
+                'nonmetal': '#2196f3',
+                'noble-gas': '#00bcd4',
+                'metal-alkali': '#ff9800',
+                'metal-alkaline': '#ffc107',
+                'metalloid': '#4caf50',
+                'halogen': '#9c27b0',
+                'transition-metal': '#f44336',
+                'basic-metal': '#9e9e9e',
+                'lanthanide': '#673ab7',
+                'actinide': '#e91e63'
+            };
+            
+            categoryElement.style.background = colorMix(categoryColors[selectedElement.category], 20);
+            categoryElement.style.color = categoryColors[selectedElement.category];
+        }
+
+        function getCategoryName(category) {
+            const names = {
+                'nonmetal': 'No Metal',
+                'noble-gas': 'Gas Noble',
+                'metal-alkali': 'Metal Alcalino',
+                'metal-alkaline': 'Alcalinotérreo',
+                'metalloid': 'Metaloide',
+                'halogen': 'Halógeno',
+                'transition-metal': 'Metal de Transición',
+                'basic-metal': 'Metal Básico',
+                'lanthanide': 'Lantánido',
+                'actinide': 'Actínido'
+            };
+            return names[category] || category;
+        }
+
+        // --- Configurar Propiedad a Visualizar ---
+        function setProperty(property) {
+            currentProperty = property;
+            
+            // Actualizar botones
+            document.querySelectorAll('.property-btn').forEach(btn => btn.classList.remove('active'));
+            event.currentTarget.classList.add('active');
+            
+            // Actualizar descripción
+            document.getElementById('propertyDescription').textContent = propertyDescriptions[property];
+            
+            // Redibujar gráfico
+            drawGraph();
+        }
+
+        // --- Dibujar Gráfico de Propiedades ---
+        function drawGraph() {
+            const canvas = document.getElementById('propertyGraph');
+            const ctx = canvas.getContext('2d');
+            
+            // Ajustar tamaño del canvas
+            canvas.width = canvas.parentElement.clientWidth * 2;
+            canvas.height = canvas.parentElement.clientHeight * 2;
+            
+            // Limpiar canvas
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            // Obtener datos para el gráfico
+            const data = getPropertyData();
+            
+            // Configurar gráfico
+            const padding = 50;
+            const graphWidth = canvas.width - 2 * padding;
+            const graphHeight = canvas.height - 2 * padding;
+            
+            // Eje X
+            ctx.beginPath();
+            ctx.moveTo(padding, canvas.height - padding);
+            ctx.lineTo(canvas.width - padding, canvas.height - padding);
+            ctx.strokeStyle = '#333';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+            
+            // Eje Y
+            ctx.beginPath();
+            ctx.moveTo(padding, padding);
+            ctx.lineTo(padding, canvas.height - padding);
+            ctx.strokeStyle = '#333';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+            
+            // Títulos
+            ctx.fillStyle = '#333';
+            ctx.font = '16px "Open Sans"';
+            ctx.textAlign = 'center';
+            ctx.fillText(getPropertyLabel(currentProperty), canvas.width / 2, canvas.height - 10);
+            
+            ctx.save();
+            ctx.translate(15, canvas.height / 2);
+            ctx.rotate(-Math.PI / 2);
+            ctx.textAlign = 'center';
+            ctx.fillText(showByGroups ? 'Grupo' : 'Período', 0, 0);
+            ctx.restore();
+            
+            // Dibujar datos
+            const barWidth = graphWidth / data.length;
+            const maxValue = Math.max(...data.map(d => d.value));
+            
+            data.forEach((item, index) => {
+                const x = padding + index * barWidth + barWidth / 2;
+                const barHeight = (item.value / maxValue) * graphHeight * 0.8;
+                const y = canvas.height - padding - barHeight;
+                
+                // Color según categoría
+                let barColor = '#2196f3';
+                if (item.element) {
+                    barColor = getCategoryColor(item.element.category);
+                }
+                
+                // Dibujar barra
+                ctx.fillStyle = barColor;
+                ctx.fillRect(x - barWidth/2 + 2, y, barWidth - 4, barHeight);
+                
+                // Resaltar elemento seleccionado
+                if (item.element && item.element.number === selectedElement.number) {
+                    ctx.strokeStyle = '#d4a017';
+                    ctx.lineWidth = 3;
+                    ctx.strokeRect(x - barWidth/2 + 2, y, barWidth - 4, barHeight);
+                    
+                    // Etiqueta
+                    ctx.fillStyle = '#d4a017';
+                    ctx.font = 'bold 14px "Open Sans"';
+                    ctx.fillText(item.element.symbol, x, y - 10);
+                }
+                
+                // Etiqueta del eje X
+                ctx.fillStyle = '#666';
+                ctx.font = '12px "Open Sans"';
+                ctx.textAlign = 'center';
+                ctx.fillText(item.label, x, canvas.height - padding + 20);
+            });
+            
+            // Leyenda de color si es por grupo
+            if (showByGroups && currentProperty !== 'yearDiscovered') {
+                drawColorLegend(ctx, canvas);
+            }
+        }
+
+        function getPropertyData() {
+            const groups = showByGroups ? 
+                [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18] : 
+                [1, 2, 3, 4, 5, 6, 7];
+            
+            return groups.map(group => {
+                // Encontrar elementos representativos para este grupo/período
+                let element = null;
+                let value = 0;
+                
+                if (showByGroups) {
+                    // Buscar elemento representativo del grupo
+                    element = elements.find(e => {
+                        const pos = elementPositions[e.number];
+                        return pos && pos.x === group && pos.y <= 7; // Solo períodos principales
+                    });
+                } else {
+                    // Buscar elemento representativo del período
+                    element = elements.find(e => {
+                        const pos = elementPositions[e.number];
+                        return pos && pos.y === group && pos.x <= 18;
+                    });
+                }
+                
+                if (element) {
+                    switch(currentProperty) {
+                        case 'electronegativity':
+                            value = element.electronegativity || 0;
+                            break;
+                        case 'atomicRadius':
+                            value = element.atomicRadius;
+                            break;
+                        case 'ionizationEnergy':
+                            value = element.ionization;
+                            break;
+                        case 'electronAffinity':
+                            value = element.electronAffinity;
+                            break;
+                        case 'meltingPoint':
+                            value = Math.abs(element.meltingPoint);
+                            break;
+                        case 'boilingPoint':
+                            value = Math.abs(element.boilingPoint);
+                            break;
+                        case 'density':
+                            value = element.density;
+                            break;
+                        case 'yearDiscovered':
+                            value = typeof element.year === 'number' ? element.year : 2023;
+                            break;
+                    }
+                }
+                
+                return {
+                    label: showByGroups ? `Grupo ${group}` : `Período ${group}`,
+                    value: value,
+                    element: element
+                };
+            });
+        }
+
+        function getPropertyLabel(property) {
+            const labels = {
+                'electronegativity': 'Electronegatividad (Pauling)',
+                'atomicRadius': 'Radio Atómico (pm)',
+                'ionizationEnergy': 'Energía de Ionización (kJ/mol)',
+                'electronAffinity': 'Afinidad Electrónica (kJ/mol)',
+                'meltingPoint': 'Punto de Fusión (°C)',
+                'boilingPoint': 'Punto de Ebullición (°C)',
+                'density': 'Densidad (g/cm³)',
+                'yearDiscovered': 'Año de Descubrimiento'
+            };
+            return labels[property] || property;
+        }
+
+        function getCategoryColor(category) {
+            const colors = {
+                'nonmetal': '#2196f3',
+                'noble-gas': '#00bcd4',
+                'metal-alkali': '#ff9800',
+                'metal-alkaline': '#ffc107',
+                'metalloid': '#4caf50',
+                'halogen': '#9c27b0',
+                'transition-metal': '#f44336',
+                'basic-metal': '#9e9e9e',
+                'lanthanide': '#673ab7',
+                'actinide': '#e91e63'
+            };
+            return colors[category] || '#cccccc';
+        }
+
+        function drawColorLegend(ctx, canvas) {
+            const categories = ['metal-alkali', 'metal-alkaline', 'transition-metal', 'basic-metal', 
+                               'metalloid', 'nonmetal', 'halogen', 'noble-gas'];
+            
+            const startX = canvas.width - 180;
+            const startY = 50;
+            
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
+            ctx.fillRect(startX - 10, startY - 10, 170, categories.length * 20 + 20);
+            
+            ctx.strokeStyle = '#ddd';
+            ctx.lineWidth = 1;
+            ctx.strokeRect(startX - 10, startY - 10, 170, categories.length * 20 + 20);
+            
+            ctx.font = '12px "Open Sans"';
+            ctx.textAlign = 'left';
+            ctx.fillStyle = '#333';
+            ctx.fillText('Leyenda:', startX, startY + 5);
+            
+            categories.forEach((category, index) => {
+                const y = startY + 25 + index * 20;
+                
+                ctx.fillStyle = getCategoryColor(category);
+                ctx.fillRect(startX, y, 15, 15);
+                
+                ctx.fillStyle = '#333';
+                ctx.fillText(getCategoryName(category), startX + 25, y + 12);
+            });
+        }
+
+        function togglePeriod() {
+            showByGroups = !showByGroups;
+            document.getElementById('periodLabel').textContent = 
+                showByGroups ? 'Mostrar por Períodos' : 'Mostrar por Grupos';
+            drawGraph();
+        }
+
+        function colorMix(color, percent) {
+            // Mezclar color con blanco
+            const r = parseInt(color.slice(1, 3), 16);
+            const g = parseInt(color.slice(3, 5), 16);
+            const b = parseInt(color.slice(5, 7), 16);
+            
+            const newR = Math.round(r + (255 - r) * (percent / 100));
+            const newG = Math.round(g + (255 - g) * (percent / 100));
+            const newB = Math.round(b + (255 - b) * (percent / 100));
+            
+            return `rgb(${newR}, ${newG}, ${newB})`;
+        }
+
+        function setupEventListeners() {
+            // Botón de tutor
+            document.querySelector('.tutor-btn').addEventListener('click', function() {
+                alert('¡Excelente elección! La química es fascinante. Contáctame en carlos@tutorquimica.com para programar una clase.');
+            });
+            
+            // Responsividad del gráfico
+            window.addEventListener('resize', drawGraph);
+        }
+    </script>
+
+  <script defer src="/assets/site-shell.js"></script>
+</body>
+</html>

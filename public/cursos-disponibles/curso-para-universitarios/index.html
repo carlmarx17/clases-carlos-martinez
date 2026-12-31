@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diferenciación Numérica: Guía Maestra | C. Martinez</title>
+    
+    <!-- Fuentes y Librerías -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+    
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <style>
+        :root {
+            --bg-deep: #020617;
+            --glass-bg: rgba(15, 23, 42, 0.6);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --accent: #2dd4bf; /* Teal-400 */
+            --accent-glow: rgba(45, 212, 191, 0.3);
+        }
+
+        body { 
+            font-family: 'Outfit', sans-serif; 
+            background-color: var(--bg-deep); 
+            color: #e2e8f0; 
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(45, 212, 191, 0.05) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(99, 102, 241, 0.05) 0%, transparent 40%);
+        }
+
+        .font-code { font-family: 'Fira Code', monospace; }
+
+        /* Glassmorphism Cards */
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 1.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .glass-card:hover {
+            border-color: rgba(45, 212, 191, 0.3);
+            box-shadow: 0 0 30px var(--accent-glow);
+        }
+
+        /* Math Blocks */
+        .math-display {
+            background: #0f172a;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            border-left: 4px solid var(--accent);
+            margin: 1.5rem 0;
+            overflow-x: auto;
+            box-shadow: inset 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        /* Syntax Highlighting Sim */
+        .token-kw { color: #f472b6; } /* Pink */
+        .token-fn { color: #60a5fa; } /* Blue */
+        .token-str { color: #facc15; } /* Yellow */
+        .token-num { color: #a78bfa; } /* Purple */
+        .token-com { color: #64748b; font-style: italic; } /* Gray */
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-deep); }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+        .step-marker {
+            width: 2.5rem; height: 2.5rem;
+            background: rgba(45, 212, 191, 0.1);
+            border: 1px solid var(--accent);
+            color: var(--accent);
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 50%;
+            font-weight: bold;
+            font-family: 'Fira Code', monospace;
+        }
+    </style>
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/assets/site-shell.css">
+  <meta name="site-route" content="/cursos-disponibles/curso-para-universitarios">
+  <meta name="site-category" content="Cursos">
+  <meta name="site-label" content="Curso Universitario — Diferenciación Numérica">
+</head>
+<body class="selection:bg-teal-500/30 selection:text-teal-200">
+
+    <!-- Navegación Lateral Fija (Desktop) -->
+    <div class="fixed left-0 top-0 h-full w-20 hidden lg:flex flex-col items-center py-8 border-r border-slate-800 bg-slate-950/50 backdrop-blur-md z-50">
+        <div class="font-bold text-2xl text-teal-400 mb-12">Σ</div>
+        <div class="flex-1 flex flex-col gap-8 w-full px-4">
+            <a href="#intro" class="nav-icon group relative flex justify-center">
+                <div class="text-slate-500 group-hover:text-teal-400 transition text-xl">00</div>
+                <span class="absolute left-14 bg-slate-800 px-2 py-1 rounded text-xs opacity-0 group-hover:opacity-100 transition whitespace-nowrap border border-slate-700 pointer-events-none">Inicio</span>
+            </a>
+            <a href="#teoria" class="nav-icon group relative flex justify-center">
+                <div class="text-slate-500 group-hover:text-teal-400 transition text-xl">01</div>
+                <span class="absolute left-14 bg-slate-800 px-2 py-1 rounded text-xs opacity-0 group-hover:opacity-100 transition whitespace-nowrap border border-slate-700 pointer-events-none">Teoría 1D</span>
+            </a>
+            <a href="#multi" class="nav-icon group relative flex justify-center">
+                <div class="text-slate-500 group-hover:text-teal-400 transition text-xl">02</div>
+                <span class="absolute left-14 bg-slate-800 px-2 py-1 rounded text-xs opacity-0 group-hover:opacity-100 transition whitespace-nowrap border border-slate-700 pointer-events-none">Multivariable</span>
+            </a>
+            <a href="#codigo" class="nav-icon group relative flex justify-center">
+                <div class="text-slate-500 group-hover:text-teal-400 transition text-xl">03</div>
+                <span class="absolute left-14 bg-slate-800 px-2 py-1 rounded text-xs opacity-0 group-hover:opacity-100 transition whitespace-nowrap border border-slate-700 pointer-events-none">Python</span>
+            </a>
+            <a href="#lab" class="nav-icon group relative flex justify-center">
+                <div class="text-teal-400 transition text-xl animate-pulse">04</div>
+                <span class="absolute left-14 bg-slate-800 px-2 py-1 rounded text-xs opacity-0 group-hover:opacity-100 transition whitespace-nowrap border border-slate-700 pointer-events-none">Laboratorio</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Contenido Principal -->
+    <main class="lg:pl-20">
+        
+        <!-- HERO SECTION -->
+        <section id="intro" class="min-h-screen flex items-center justify-center px-6 relative overflow-hidden">
+            <!-- Background Elements -->
+            <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-teal-500/10 rounded-full blur-[120px]"></div>
+            <div class="absolute bottom-0 left-0 w-[500px] h-[500px] bg-indigo-500/10 rounded-full blur-[120px]"></div>
+
+            <div class="max-w-5xl w-full z-10">
+                <div class="flex items-center gap-3 mb-6">
+                    <span class="px-3 py-1 rounded-full border border-teal-500/30 bg-teal-500/10 text-teal-400 text-xs font-bold uppercase tracking-widest font-code">
+                        Maestría en Astronomía
+                    </span>
+                    <span class="h-px w-10 bg-slate-700"></span>
+                    <span class="text-slate-500 text-xs uppercase tracking-widest">Protocolo David Eberly</span>
+                </div>
+                
+                <h1 class="text-5xl md:text-7xl lg:text-8xl font-black text-white leading-tight mb-8">
+                    El Arte del <br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-teal-400 to-indigo-400">Cálculo Discreto</span>
+                </h1>
+                
+                <p class="text-xl text-slate-400 max-w-2xl leading-relaxed mb-12 border-l-4 border-slate-700 pl-6">
+                    En el cosmos no existen las curvas perfectas, solo puntos de datos. Esta guía interactiva te enseñará a <strong>reconstruir la física continua</strong> a partir de observaciones discretas utilizando álgebra lineal, tensores y Python.
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <a href="#teoria" class="glass-card p-6 flex flex-col hover:-translate-y-1 transition group">
+                        <span class="text-4xl mb-4 group-hover:scale-110 transition duration-500">📐</span>
+                        <h3 class="font-bold text-white mb-2">Fundamentos 1D</h3>
+                        <p class="text-sm text-slate-400">Derivación desde Taylor hasta el sistema de Vandermonde.</p>
+                    </a>
+                    <a href="#multi" class="glass-card p-6 flex flex-col hover:-translate-y-1 transition group">
+                        <span class="text-4xl mb-4 group-hover:scale-110 transition duration-500">🧊</span>
+                        <h3 class="font-bold text-white mb-2">Mundo N-Dimensional</h3>
+                        <p class="text-sm text-slate-400">Productos tensoriales para mallas 2D y 3D.</p>
+                    </a>
+                    <a href="#codigo" class="glass-card p-6 flex flex-col hover:-translate-y-1 transition group">
+                        <span class="text-4xl mb-4 group-hover:scale-110 transition duration-500">🐍</span>
+                        <h3 class="font-bold text-white mb-2">Python Core</h3>
+                        <p class="text-sm text-slate-400">Implementación optimizada para simulaciones.</p>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 1: TEORÍA FUNDAMENTAL -->
+        <section id="teoria" class="py-32 px-6 border-t border-slate-800">
+            <div class="max-w-5xl mx-auto">
+                <div class="flex items-end gap-4 mb-16">
+                    <h2 class="text-4xl md:text-5xl font-bold text-white">01. La Mecánica del Método</h2>
+                    <span class="text-teal-500/50 font-code text-xl">/univariate_derivation</span>
+                </div>
+
+                <div class="space-y-24">
+                    <!-- Paso 1: Taylor -->
+                    <div class="flex gap-8">
+                        <div class="flex-none pt-2">
+                            <div class="step-marker">A</div>
+                        </div>
+                        <div class="space-y-6 w-full">
+                            <h3 class="text-2xl font-bold text-teal-400">La Expansión Formal</h3>
+                            <p class="text-slate-400 leading-relaxed">
+                                El punto de partida es la Serie de Taylor. Para cualquier nodo desplazado \(x + ih\) (donde \(i\) es un entero y \(h\) el paso), la función se puede escribir como una suma infinita de sus derivadas en \(x\).
+                            </p>
+                            <div class="math-display">
+                                $$F(x+ih) = \sum_{k=0}^{\infty} \frac{(ih)^k}{k!} F^{(k)}(x)$$
+                            </div>
+                            <div class="glass-card p-6 bg-slate-900/50 border border-slate-700">
+                                <p class="text-sm text-slate-400 font-code mb-2">// INTERPRETACIÓN FÍSICA</p>
+                                <p class="text-slate-300">
+                                    "El valor futuro = Valor actual + Velocidad\(\times\)tiempo + Aceleración\(\times\)tiempo\(^2\)/2 + ..." <br>
+                                    Aquí, el "tiempo" es el desplazamiento \(ih\).
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Paso 2: La Combinación Lineal -->
+                    <div class="flex gap-8">
+                        <div class="flex-none pt-2">
+                            <div class="step-marker">B</div>
+                        </div>
+                        <div class="space-y-6 w-full">
+                            <h3 class="text-2xl font-bold text-teal-400">El Planteamiento del Stencil</h3>
+                            <p class="text-slate-400 leading-relaxed">
+                                No podemos calcular la derivada exacta usando infinitos términos. En su lugar, proponemos una aproximación usando una <strong>suma ponderada</strong> de \(N\) vecinos. Definimos coeficientes incógnita \(C_i\) tal que:
+                            </p>
+                            <div class="math-display">
+                                $$\frac{h^m}{m!} F^{(m)}(x) \approx \sum_{i=i_{min}}^{i_{max}} C_i F(x+ih)$$
+                            </div>
+                            <p class="text-slate-400">
+                                Ahora, sustituimos la expansión de Taylor (Paso A) dentro de esta suma:
+                            </p>
+                            <div class="math-display">
+                                $$\sum_{i=i_{min}}^{i_{max}} C_i \left[ \sum_{k=0}^{\infty} \frac{i^k h^k}{k!} F^{(k)}(x) \right] = \sum_{k=0}^{\infty} \left( \sum_{i=i_{min}}^{i_{max}} i^k C_i \right) \frac{h^k}{k!} F^{(k)}(x)$$
+                            </div>
+                            <p class="text-sm text-slate-500 italic">
+                                Nota cómo hemos intercambiado el orden de las sumas. Ahora tenemos agrupados los coeficientes que multiplican a cada derivada \(F^{(k)}(x)\).
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Paso 3: El Sistema de Ecuaciones -->
+                    <div class="flex gap-8">
+                        <div class="flex-none pt-2">
+                            <div class="step-marker">C</div>
+                        </div>
+                        <div class="space-y-6 w-full">
+                            <h3 class="text-2xl font-bold text-teal-400">Anulación Sistemática (Vandermonde)</h3>
+                            <p class="text-slate-400 leading-relaxed">
+                                Para que la ecuación anterior sea cierta, necesitamos "matar" todos los términos que no sean la derivada que buscamos \(F^{(m)}\). Esto impone condiciones estrictas sobre la suma interna \(\sum i^k C_i\):
+                            </p>
+                            
+                            <div class="grid md:grid-cols-2 gap-6 my-6">
+                                <div class="glass-card p-6 border-l-4 border-pink-500">
+                                    <h4 class="font-bold text-pink-400 mb-2">Caso \(k \neq m\)</h4>
+                                    <p class="text-sm text-slate-300">Queremos que estos términos desaparezcan.</p>
+                                    <div class="mt-2 text-xl font-code text-white">$$\sum i^k C_i = 0$$</div>
+                                </div>
+                                <div class="glass-card p-6 border-l-4 border-emerald-500">
+                                    <h4 class="font-bold text-emerald-400 mb-2">Caso \(k = m\)</h4>
+                                    <p class="text-sm text-slate-300">Queremos preservar esta derivada con peso 1.</p>
+                                    <div class="mt-2 text-xl font-code text-white">$$\sum i^m C_i = 1$$</div>
+                                </div>
+                            </div>
+
+                            <p class="text-slate-400">
+                                Esto genera un sistema lineal de la forma \(\mathbf{W}\mathbf{C} = \mathbf{e}\), donde \(\mathbf{W}\) es una matriz de Vandermonde:
+                            </p>
+                            <div class="math-display">
+                                $$\begin{bmatrix} 
+                                1 & 1 & \dots & 1 \\
+                                i_{min} & i_{min}+1 & \dots & i_{max} \\
+                                i_{min}^2 & (i_{min}+1)^2 & \dots & i_{max}^2 \\
+                                \vdots & \vdots & \ddots & \vdots
+                                \end{bmatrix}
+                                \begin{bmatrix} C_{i_{min}} \\ \vdots \\ C_{i_{max}} \end{bmatrix} =
+                                \begin{bmatrix} 0 \\ \vdots \\ 1 \\ \vdots \\ 0 \end{bmatrix}$$
+                            </div>
+                            <p class="text-slate-400">
+                                Al resolver para \(C\), obtenemos los pesos exactos. Finalmente, despejamos \(F^{(m)}(x)\):
+                            </p>
+                            <div class="math-display">
+                                $$F^{(m)}(x) \approx \frac{m!}{h^m} \sum_{i=i_{min}}^{i_{max}} C_i F(x+ih)$$
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 2: MULTIVARIABLE -->
+        <section id="multi" class="py-32 px-6 border-t border-slate-800 bg-slate-900/30">
+            <div class="max-w-5xl mx-auto">
+                <div class="flex items-end gap-4 mb-16">
+                    <h2 class="text-4xl md:text-5xl font-bold text-white">02. El Universo Multidimensional</h2>
+                    <span class="text-indigo-400/50 font-code text-xl">/tensor_products</span>
+                </div>
+
+                <div class="space-y-16">
+                    <!-- Intro -->
+                    <div class="grid lg:grid-cols-2 gap-12">
+                        <div class="space-y-6">
+                            <p class="text-slate-400 leading-relaxed text-lg">
+                                En astrofísica, trabajamos con campos escalares \(\rho(x,y,z)\) (densidad) o vectoriales \(\vec{v}(x,y,z)\). Necesitamos derivadas parciales cruzadas como \(\frac{\partial^2 F}{\partial x \partial y}\).
+                            </p>
+                            <p class="text-slate-400 leading-relaxed">
+                                Eberly demuestra que no es necesario derivar nuevas fórmulas desde cero. Podemos usar el <strong>Producto Tensorial</strong> de los coeficientes 1D que ya calculamos.
+                            </p>
+                        </div>
+                        <div class="glass-card p-8 flex items-center justify-center">
+                            <div class="text-center">
+                                <h4 class="text-teal-400 font-bold mb-4 font-code text-xl">TEOREMA DEL PRODUCTO</h4>
+                                <div class="math-display bg-transparent border-none shadow-none p-0">
+                                    $$C_{xy} = C_x \otimes C_y$$
+                                </div>
+                                <p class="text-slate-500 text-sm mt-4">"El stencil 2D es la multiplicación externa de los vectores 1D."</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Deducción 2D -->
+                    <div class="glass-card p-10 border-l-4 border-indigo-500">
+                        <h3 class="text-2xl font-bold text-white mb-6">Aproximación Bivariada (2D)</h3>
+                        <p class="text-slate-400 mb-6">
+                            Para una derivada de orden \((m_1, m_2)\) en una función \(F(x_1, x_2)\) con pasos de malla \(h_1, h_2\):
+                        </p>
+                        <div class="math-display">
+                            $$F^{(m_1, m_2)} \approx \left(\frac{m_1!}{h_1^{m_1}}\frac{m_2!}{h_2^{m_2}}\right) \sum_{i_1} \sum_{i_2} \left( C_{1, i_1} \cdot C_{2, i_2} \right) F(x_1 + i_1 h_1, x_2 + i_2 h_2)$$
+                        </div>
+                        
+                        <div class="mt-8 grid md:grid-cols-2 gap-8">
+                            <div>
+                                <h4 class="text-indigo-400 font-bold mb-2 font-code text-sm">¿QUÉ SIGNIFICA ESTO?</h4>
+                                <p class="text-slate-400 text-sm">
+                                    Significa que si tienes un vector de coeficientes para la derivada en X (ej: \([-0.5, 0, 0.5]\)) y otro para Y, el "filtro" 2D es simplemente la multiplicación de cada elemento de X por cada elemento de Y.
+                                </p>
+                            </div>
+                            <div class="relative bg-slate-900 rounded-xl p-4 border border-slate-700">
+                                <p class="text-xs text-slate-500 font-code mb-2">PYTHON REPRESENTATION:</p>
+                                <code class="text-teal-300 font-code text-sm">
+                                    stencil_2d = np.outer(coeffs_x, coeffs_y)
+                                </code>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Visualización Laplaciano -->
+                    <div class="relative glass-card p-12 flex flex-col items-center justify-center overflow-hidden">
+                        <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/graphy.png')] opacity-5"></div>
+                        <h4 class="text-white font-bold mb-8 uppercase tracking-widest text-sm">Ejemplo: El Laplaciano Discreto (\(\nabla^2\))</h4>
+                        
+                        <div class="relative grid grid-cols-3 gap-3">
+                            <!-- Fila 1 -->
+                            <div class="w-20 h-20 rounded bg-slate-800 border border-slate-700 flex items-center justify-center text-slate-600 font-code">0</div>
+                            <div class="w-20 h-20 rounded bg-indigo-900/40 border border-indigo-500/50 flex flex-col items-center justify-center">
+                                <span class="text-indigo-300 font-bold font-code text-xl">1</span>
+                                <span class="text-[10px] text-indigo-400/50">Top</span>
+                            </div>
+                            <div class="w-20 h-20 rounded bg-slate-800 border border-slate-700 flex items-center justify-center text-slate-600 font-code">0</div>
+                            
+                            <!-- Fila 2 -->
+                            <div class="w-20 h-20 rounded bg-indigo-900/40 border border-indigo-500/50 flex flex-col items-center justify-center">
+                                <span class="text-indigo-300 font-bold font-code text-xl">1</span>
+                                <span class="text-[10px] text-indigo-400/50">Left</span>
+                            </div>
+                            <div class="w-20 h-20 rounded bg-teal-500 shadow-[0_0_40px_#2dd4bf] flex flex-col items-center justify-center scale-110 z-10">
+                                <span class="text-slate-900 font-black font-code text-3xl">-4</span>
+                                <span class="text-[10px] text-slate-800 font-bold">Center</span>
+                            </div>
+                            <div class="w-20 h-20 rounded bg-indigo-900/40 border border-indigo-500/50 flex flex-col items-center justify-center">
+                                <span class="text-indigo-300 font-bold font-code text-xl">1</span>
+                                <span class="text-[10px] text-indigo-400/50">Right</span>
+                            </div>
+                            
+                            <!-- Fila 3 -->
+                            <div class="w-20 h-20 rounded bg-slate-800 border border-slate-700 flex items-center justify-center text-slate-600 font-code">0</div>
+                            <div class="w-20 h-20 rounded bg-indigo-900/40 border border-indigo-500/50 flex flex-col items-center justify-center">
+                                <span class="text-indigo-300 font-bold font-code text-xl">1</span>
+                                <span class="text-[10px] text-indigo-400/50">Bottom</span>
+                            </div>
+                            <div class="w-20 h-20 rounded bg-slate-800 border border-slate-700 flex items-center justify-center text-slate-600 font-code">0</div>
+                        </div>
+                        <p class="mt-8 text-slate-400 text-sm italic">
+                            El Laplaciano es la suma de la 2da derivada en X y la 2da derivada en Y. <br>
+                            \(\text{Stencil}(\nabla^2) = (\text{Stencil}_{XX} \otimes I) + (I \otimes \text{Stencil}_{YY})\)
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 2: MULTIVARIABLE -->
+        <section id="multi" class="py-32 px-6 border-t border-slate-800 bg-slate-900/30">
+            <div class="max-w-5xl mx-auto">
+                <div class="flex items-end gap-4 mb-16">
+                    <h2 class="text-4xl md:text-5xl font-bold text-white">02. El Universo Multidimensional</h2>
+                    <span class="text-indigo-400/50 font-code text-xl">/tensor_products</span>
+                </div>
+
+                <div class="grid lg:grid-cols-2 gap-12">
+                    <div class="space-y-8">
+                        <p class="text-slate-400 leading-relaxed text-lg">
+                            En astronomía (imágenes CCD, simulaciones 3D), las derivadas no son líneas, son planos o volúmenes. Eberly demuestra que no necesitamos reinventar la rueda:
+                        </p>
+                        <div class="glass-card p-8">
+                            <h4 class="text-teal-400 font-bold mb-4 font-code">TEOREMA DEL PRODUCTO TENSORIAL</h4>
+                            <p class="text-slate-300 text-sm mb-4">
+                                Un stencil en N-dimensiones es simplemente el <strong>producto exterior</strong> de stencils 1D.
+                            </p>
+                            <div class="math-display text-center">
+                                $$K_{2D} = C_x \otimes C_y$$
+                                $$K_{3D} = C_x \otimes C_y \otimes C_z$$
+                            </div>
+                        </div>
+                        <p class="text-slate-500 text-sm">
+                            Ejemplo: Para obtener el Laplaciano \(\nabla^2 = \partial_{xx} + \partial_{yy}\), sumamos el stencil de segunda derivada en X con el de Y.
+                        </p>
+                    </div>
+
+                    <!-- Visualización 2D -->
+                    <div class="relative glass-card p-8 flex items-center justify-center overflow-hidden">
+                        <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/graphy.png')] opacity-10"></div>
+                        
+                        <div class="relative grid grid-cols-3 gap-2">
+                            <!-- Fila 1 -->
+                            <div class="w-16 h-16 rounded bg-slate-800 border border-slate-700 flex items-center justify-center text-slate-600 font-code text-xs">0</div>
+                            <div class="w-16 h-16 rounded bg-indigo-900/50 border border-indigo-500/50 flex items-center justify-center text-indigo-300 font-bold font-code">1</div>
+                            <div class="w-16 h-16 rounded bg-slate-800 border border-slate-700 flex items-center justify-center text-slate-600 font-code text-xs">0</div>
+                            
+                            <!-- Fila 2 -->
+                            <div class="w-16 h-16 rounded bg-indigo-900/50 border border-indigo-500/50 flex items-center justify-center text-indigo-300 font-bold font-code">1</div>
+                            <div class="w-16 h-16 rounded bg-teal-500 shadow-[0_0_30px_#2dd4bf] flex items-center justify-center text-slate-900 font-bold font-code text-lg">-4</div>
+                            <div class="w-16 h-16 rounded bg-indigo-900/50 border border-indigo-500/50 flex items-center justify-center text-indigo-300 font-bold font-code">1</div>
+                            
+                            <!-- Fila 3 -->
+                            <div class="w-16 h-16 rounded bg-slate-800 border border-slate-700 flex items-center justify-center text-slate-600 font-code text-xs">0</div>
+                            <div class="w-16 h-16 rounded bg-indigo-900/50 border border-indigo-500/50 flex items-center justify-center text-indigo-300 font-bold font-code">1</div>
+                            <div class="w-16 h-16 rounded bg-slate-800 border border-slate-700 flex items-center justify-center text-slate-600 font-code text-xs">0</div>
+                        </div>
+                        <div class="absolute bottom-4 text-xs text-teal-400 font-code tracking-widest">LAPLACIANO 5-PUNTOS</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 3: IMPLEMENTACIÓN PYTHON -->
+        <section id="codigo" class="py-32 px-6 border-t border-slate-800">
+            <div class="max-w-5xl mx-auto">
+                <div class="flex items-end gap-4 mb-16">
+                    <h2 class="text-4xl md:text-5xl font-bold text-white">03. Implementación Astro-Python</h2>
+                    <span class="text-yellow-400/50 font-code text-xl">/src</span>
+                </div>
+
+                <div class="glass-card overflow-hidden">
+                    <div class="bg-slate-900 px-6 py-3 border-b border-slate-700 flex justify-between items-center">
+                        <div class="flex gap-2">
+                            <div class="w-3 h-3 rounded-full bg-red-500 opacity-50"></div>
+                            <div class="w-3 h-3 rounded-full bg-yellow-500 opacity-50"></div>
+                            <div class="w-3 h-3 rounded-full bg-green-500 opacity-50"></div>
+                        </div>
+                        <span class="text-xs text-slate-500 font-code">numerical_kernel.py</span>
+                    </div>
+                    <div class="p-8 overflow-x-auto">
+<pre class="font-code text-sm leading-relaxed text-slate-300">
+<span class="token-kw">import</span> numpy <span class="token-kw">as</span> np
+<span class="token-kw">from</span> scipy.linalg <span class="token-kw">import</span> solve
+
+<span class="token-com"># --- 1D ENGINE: Basado en Eberly (pág 3) ---</span>
+<span class="token-kw">def</span> <span class="token-fn">get_stencil_1d</span>(offsets, m):
+    <span class="token-str">"""
+    Calcula los coeficientes C_i para la derivada de orden m
+    usando los puntos definidos en offsets (ej: [-1, 0, 1]).
+    """</span>
+    N = <span class="token-fn">len</span>(offsets)
+    W = np.<span class="token-fn">zeros</span>((N, N))
+    e = np.<span class="token-fn">zeros</span>(N)
+    
+    <span class="token-com"># Construcción de Matriz Vandermonde W</span>
+    <span class="token-kw">for</span> k <span class="token-kw">in</span> <span class="token-fn">range</span>(N):
+        W[k] = np.<span class="token-fn">power</span>(offsets, k)
+        
+    <span class="token-com"># Vector objetivo e (aislar derivada m)</span>
+    e[m] = <span class="token-num">1.0</span>
+    
+    <span class="token-com"># Solución del sistema WC = e</span>
+    coeffs = <span class="token-fn">solve</span>(W, e)
+    
+    <span class="token-com"># Ajuste factorial (Taylor tiene un m!)</span>
+    <span class="token-kw">return</span> coeffs * np.math.<span class="token-fn">factorial</span>(m)
+
+<span class="token-com"># --- N-DIM ENGINE: Producto Tensorial ---</span>
+<span class="token-kw">def</span> <span class="token-fn">get_stencil_nd</span>(*stencils_1d):
+    <span class="token-str">"""
+    Genera el stencil N-dimensional multiplicando stencils 1D.
+    Uso: get_stencil_nd(cx, cy) para 2D.
+    """</span>
+    result = stencils_1d[<span class="token-num">0</span>]
+    <span class="token-kw">for</span> s <span class="token-kw">in</span> stencils_1d[<span class="token-num">1</span>:]:
+        result = np.<span class="token-fn">multiply</span>.<span class="token-fn">outer</span>(result, s)
+    <span class="token-kw">return</span> result
+
+<span class="token-com"># --- EJEMPLO DE USO ---</span>
+<span class="token-kw">if</span> __name__ == <span class="token-str">"__main__"</span>:
+    offsets = np.<span class="token-fn">array</span>([<span class="token-num">-1</span>, <span class="token-num">0</span>, <span class="token-num">1</span>])
+    c_x = <span class="token-fn">get_stencil_1d</span>(offsets, <span class="token-num">1</span>) <span class="token-com"># 1ra derivada</span>
+    c_y = <span class="token-fn">get_stencil_1d</span>(offsets, <span class="token-num">1</span>)
+    
+    <span class="token-com"># Operador de derivada cruzada d^2/dxdy</span>
+    cross_derivative_stencil = <span class="token-fn">get_stencil_nd</span>(c_x, c_y)
+    <span class="token-fn">print</span>(cross_derivative_stencil)
+</pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 4: LABORATORIO INTERACTIVO -->
+        <section id="lab" class="py-32 px-6 border-t border-slate-800 bg-black">
+            <div class="max-w-6xl mx-auto">
+                <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
+                    <div>
+                        <h2 class="text-4xl md:text-5xl font-bold text-white mb-2">04. Laboratorio de Convergencia</h2>
+                        <p class="text-slate-400">Experimenta cómo el tamaño del paso \(h\) afecta el error de truncamiento.</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <span class="px-3 py-1 rounded bg-slate-800 text-xs text-slate-400 font-code">Funcion: sin(x)</span>
+                        <span class="px-3 py-1 rounded bg-slate-800 text-xs text-slate-400 font-code">Punto: x=1</span>
+                    </div>
+                </div>
+
+                <div class="grid lg:grid-cols-12 gap-8">
+                    <!-- Controles -->
+                    <div class="lg:col-span-4 space-y-8">
+                        <div class="glass-card p-8">
+                            <label class="block text-teal-400 text-xs font-bold uppercase tracking-widest mb-6 font-code">Resolución de Malla (h)</label>
+                            <input type="range" id="h-slider" min="1" max="100" value="50" class="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-teal-400">
+                            <div class="flex justify-between mt-4 font-code text-xs text-slate-500">
+                                <span>Fina (0.01)</span>
+                                <span id="h-display" class="text-white font-bold">h = 0.50</span>
+                                <span>Gruesa (1.0)</span>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="glass-card p-6 text-center">
+                                <div class="text-xs text-slate-500 uppercase tracking-widest mb-2 font-code">Valor Real</div>
+                                <div class="text-2xl font-bold text-white font-code">0.5403</div>
+                            </div>
+                            <div class="glass-card p-6 text-center border-teal-500/30">
+                                <div class="text-xs text-teal-500 uppercase tracking-widest mb-2 font-code">Aproximado</div>
+                                <div id="approx-val" class="text-2xl font-bold text-teal-400 font-code">--</div>
+                            </div>
+                        </div>
+
+                        <div class="glass-card p-6 text-center bg-red-900/10 border-red-500/20">
+                            <div class="text-xs text-red-400 uppercase tracking-widest mb-2 font-code">Error Absoluto</div>
+                            <div id="error-val" class="text-3xl font-bold text-red-500 font-code">--</div>
+                        </div>
+
+                        <div class="flex flex-col gap-2">
+                            <button onclick="setMethod('forward')" id="btn-fwd" class="px-4 py-3 rounded-lg bg-slate-800 text-slate-400 text-sm font-code text-left hover:bg-slate-700 transition border border-transparent">
+                                <span class="text-pink-400">Forward Difference</span> (Orden 1)
+                            </button>
+                            <button onclick="setMethod('central')" id="btn-cen" class="px-4 py-3 rounded-lg bg-teal-500/10 text-teal-400 text-sm font-code text-left border border-teal-500/50 shadow-[0_0_15px_rgba(45,212,191,0.2)]">
+                                <span class="text-teal-400">Central Difference</span> (Orden 2)
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Gráfico -->
+                    <div class="lg:col-span-8 glass-card p-6 flex flex-col">
+                        <canvas id="errorChart" class="w-full flex-1"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer Académico -->
+    <footer class="py-20 border-t border-slate-900 bg-[#010409] text-center">
+        <div class="max-w-4xl mx-auto px-6">
+            <h4 class="text-2xl font-bold text-white mb-2 tracking-tight">Carlos Alberto Martínez Sibaja</h4>
+            <p class="text-teal-500 text-xs font-bold uppercase tracking-[0.3em] mb-12">Maestría en Astronomía · Computación Científica</p>
+            
+            <div class="flex justify-center gap-12 text-slate-500 text-sm font-code mb-12">
+                <span class="flex items-center gap-2 hover:text-teal-400 transition cursor-pointer">
+                    <span class="text-lg">📱</span> 310 310 6954
+                </span>
+                <span class="flex items-center gap-2 hover:text-teal-400 transition cursor-pointer">
+                    <span class="text-lg">📧</span> carlossibaja644@gmail.com
+                </span>
+            </div>
+            
+            <div class="h-px w-24 bg-slate-800 mx-auto mb-8"></div>
+            <p class="text-slate-600 text-xs uppercase tracking-widest">
+                Desarrollado como material de referencia avanzado basado en el trabajo de David Eberly. <br>
+                Bogotá, Colombia. 2026.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Lógica del Laboratorio -->
+    <script>
+        let currentMethod = 'central';
+        const trueVal = Math.cos(1); // Derivada de sin(x) en x=1
+        const slider = document.getElementById('h-slider');
+        const displayH = document.getElementById('h-display');
+        const displayApprox = document.getElementById('approx-val');
+        const displayError = document.getElementById('error-val');
+        
+        // Chart Setup
+        const ctx = document.getElementById('errorChart').getContext('2d');
+        Chart.defaults.color = '#64748b';
+        Chart.defaults.font.family = "'Fira Code', monospace";
+        
+        let chart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: [],
+                datasets: [{
+                    label: 'Convergencia del Error',
+                    data: [],
+                    borderColor: '#2dd4bf',
+                    backgroundColor: 'rgba(45, 212, 191, 0.1)',
+                    borderWidth: 2,
+                    pointBackgroundColor: '#0f172a',
+                    pointBorderColor: '#2dd4bf',
+                    fill: true,
+                    tension: 0.4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    x: { 
+                        title: { display: true, text: 'Tamaño del paso (h)' },
+                        grid: { color: '#1e293b' }
+                    },
+                    y: { 
+                        title: { display: true, text: 'Log(Error)' },
+                        type: 'logarithmic',
+                        grid: { color: '#1e293b' }
+                    }
+                },
+                plugins: {
+                    legend: { display: false }
+                }
+            }
+        });
+
+        function calculate() {
+            const h = slider.value / 100;
+            displayH.innerText = `h = ${h.toFixed(2)}`;
+            
+            let approx;
+            if (currentMethod === 'forward') {
+                approx = (Math.sin(1 + h) - Math.sin(1)) / h;
+            } else {
+                approx = (Math.sin(1 + h) - Math.sin(1 - h)) / (2 * h);
+            }
+            
+            displayApprox.innerText = approx.toFixed(6);
+            const error = Math.abs(trueVal - approx);
+            displayError.innerText = error.toExponential(4);
+
+            updateChart();
+        }
+
+        function updateChart() {
+            const dataPoints = [];
+            const labels = [];
+            
+            // Generar curva de convergencia
+            for(let i=1; i<=100; i+=5) {
+                let h_step = i/100;
+                labels.push(h_step.toFixed(2));
+                
+                let val;
+                if (currentMethod === 'forward') {
+                    val = (Math.sin(1 + h_step) - Math.sin(1)) / h_step;
+                } else {
+                    val = (Math.sin(1 + h_step) - Math.sin(1 - h_step)) / (2 * h_step);
+                }
+                dataPoints.push(Math.abs(trueVal - val));
+            }
+            
+            chart.data.labels = labels;
+            chart.data.datasets[0].data = dataPoints;
+            chart.update();
+        }
+
+        function setMethod(method) {
+            currentMethod = method;
+            // UI Update
+            document.getElementById('btn-fwd').className = method === 'forward' 
+                ? "px-4 py-3 rounded-lg bg-pink-500/10 text-pink-400 text-sm font-code text-left border border-pink-500/50 shadow-[0_0_15px_rgba(244,114,182,0.2)]"
+                : "px-4 py-3 rounded-lg bg-slate-800 text-slate-400 text-sm font-code text-left hover:bg-slate-700 transition border border-transparent";
+            
+            document.getElementById('btn-cen').className = method === 'central'
+                ? "px-4 py-3 rounded-lg bg-teal-500/10 text-teal-400 text-sm font-code text-left border border-teal-500/50 shadow-[0_0_15px_rgba(45,212,191,0.2)]"
+                : "px-4 py-3 rounded-lg bg-slate-800 text-slate-400 text-sm font-code text-left hover:bg-slate-700 transition border border-transparent";
+            
+            // Update chart color based on method
+            chart.data.datasets[0].borderColor = method === 'forward' ? '#f472b6' : '#2dd4bf';
+            chart.data.datasets[0].backgroundColor = method === 'forward' ? 'rgba(244, 114, 182, 0.1)' : 'rgba(45, 212, 191, 0.1)';
+            chart.data.datasets[0].pointBorderColor = method === 'forward' ? '#f472b6' : '#2dd4bf';
+
+            calculate();
+        }
+
+        slider.addEventListener('input', calculate);
+        
+        // Init
+        calculate();
+    </script>
+
+  <script defer src="/assets/site-shell.js"></script>
+</body>
+</html>

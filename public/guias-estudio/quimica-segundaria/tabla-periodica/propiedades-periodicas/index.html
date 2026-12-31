@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mundo Tabla Periódica | Prof. Carlos Alberto Martinez</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        dark: {
+                            bg: '#0f172a',
+                            card: '#1e293b',
+                            border: '#334155'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Outfit', sans-serif;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        .trend-arrow {
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .card-shadow {
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        .dark .card-shadow {
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+        }
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        .step-number {
+            background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+        }
+        .element-card {
+            transition: all 0.3s ease;
+        }
+        .element-card:hover {
+            transform: translateY(-5px);
+            border-color: #6366f1;
+        }
+        .mjx-chtml { font-size: 120% !important; }
+    </style>
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/assets/site-shell.css">
+  <meta name="site-route" content="/guias-estudio/quimica-segundaria/tabla-periodica/propiedades-periodicas">
+  <meta name="site-category" content="Química">
+  <meta name="site-label" content="Propiedades periodicas">
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-dark-bg dark:text-slate-200">
+
+    <!-- Navegación -->
+    <nav class="bg-white border-b border-slate-200 sticky top-0 z-50 dark:bg-dark-card dark:border-dark-border">
+        <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <div class="bg-indigo-600 p-2 rounded-lg text-white">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86 1.404l-1.304 1.14a2 2 0 00-.516 2.122l.52 1.326a2 2 0 002.346 1.106l2.392-.472a2 2 0 001.061-.548l1.57-1.571a2 2 0 000-2.828l-1.57-1.571z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A10.003 10.003 0 0012 3c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04L5.87 18.1m6.13-10.4V4" />
+                    </svg>
+                </div>
+                <span class="font-bold text-xl tracking-tight dark:text-white">Mundo <span class="text-indigo-600">Tabla Periódica</span></span>
+            </div>
+            
+            <div class="flex items-center gap-6">
+                <div class="hidden md:flex gap-6 text-sm font-semibold">
+                    <a href="#coulomb" class="text-slate-500 hover:text-indigo-600 dark:text-slate-400 dark:hover:text-indigo-400 transition">Justificación</a>
+                    <a href="#visualizador" class="text-slate-500 hover:text-indigo-600 dark:text-slate-400 dark:hover:text-indigo-400 transition">Tendencias</a>
+                    <a href="#practica" class="text-slate-500 hover:text-indigo-600 dark:text-slate-400 dark:hover:text-indigo-400 transition">Simulacro ICFES</a>
+                </div>
+                
+                <button id="theme-toggle" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-yellow-400 transition-all hover:scale-110">
+                    <svg id="theme-toggle-dark-icon" class="hidden w-6 h-6" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
+                    <svg id="theme-toggle-light-icon" class="hidden w-6 h-6" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.707.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.464 5.05l-.707-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path></svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-6xl mx-auto px-4 py-8">
+        
+        <!-- Hero Section -->
+        <section class="mb-12 text-center md:text-left flex flex-col md:flex-row items-center gap-8">
+            <div class="flex-1">
+                <span class="inline-block px-3 py-1 bg-indigo-100 text-indigo-700 dark:bg-indigo-900/30 dark:text-indigo-400 rounded-full text-sm font-semibold mb-4">Mundo Química</span>
+                <h1 class="text-4xl md:text-5xl font-bold mb-4 text-slate-900 dark:text-white leading-tight">
+                    Propiedades <span class="text-indigo-600">Periódicas</span> con Rigor Físico
+                </h1>
+                <p class="text-lg text-slate-600 dark:text-slate-400 mb-6">
+                    Material desarrollado por el <strong>Prof. Carlos Alberto Martinez Sibaja</strong>. Entiende el "por qué" de la química a través de la física.
+                </p>
+                <div class="flex flex-wrap justify-center md:justify-start gap-4">
+                    <a href="#coulomb" class="px-6 py-3 bg-indigo-600 text-white rounded-xl font-bold hover:bg-indigo-700 transition shadow-lg shadow-indigo-200 dark:shadow-none">Justificación Física</a>
+                    <a href="#practica" class="px-6 py-3 bg-white border-2 border-slate-200 text-slate-700 rounded-xl font-bold hover:bg-slate-50 dark:bg-dark-card dark:border-dark-border dark:text-slate-300 transition">Simulacro ICFES</a>
+                </div>
+            </div>
+            <div class="flex-1 max-w-sm animate-float">
+                <div class="bg-white p-6 rounded-3xl card-shadow border border-indigo-50 dark:bg-dark-card dark:border-dark-border">
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="font-bold text-slate-400 uppercase text-xs tracking-wider">Ley de Coulomb</span>
+                        <div class="w-10 h-10 bg-indigo-100 rounded-full flex items-center justify-center text-indigo-600 font-bold dark:bg-indigo-900/30 dark:text-indigo-400">F</div>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="p-4 bg-indigo-50 rounded-2xl border-l-4 border-indigo-500 dark:bg-indigo-900/20">
+                            <p class="text-sm font-medium italic text-slate-600 dark:text-slate-400">"A mayor carga en el núcleo y menor distancia, más fuerte es la atracción sobre los electrones."</p>
+                        </div>
+                        <div class="text-center py-2">
+                            <span class="text-xl font-bold text-indigo-600">$$F = k_e \frac{q_1 q_2}{r^2}$$</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN: JUSTIFICACIÓN FÍSICA -->
+        <section id="coulomb" class="mb-16 bg-white rounded-3xl p-8 md:p-12 card-shadow border border-slate-100 dark:bg-dark-card dark:border-dark-border">
+            <h2 class="text-3xl font-bold mb-6 flex items-center gap-3 dark:text-white">
+                <span class="text-indigo-600">⚛️</span> El Corazón de la Propiedad: Ley de Coulomb
+            </h2>
+            <div class="grid lg:grid-cols-2 gap-12">
+                <div class="space-y-6">
+                    <p class="text-slate-600 dark:text-slate-400">Todas las tendencias que ves en la tabla periódica se explican por la **atracción electrostática** entre el núcleo (positivo) y los electrones (negativos). La ley de Coulomb nos dice:</p>
+                    <div class="p-6 bg-slate-50 dark:bg-slate-900 rounded-2xl border-l-8 border-indigo-500">
+                        <p class="text-2xl font-bold text-center mb-4 text-indigo-600 dark:text-indigo-400">
+                            $$F \propto \frac{Z_{eff}}{r^2}$$
+                        </p>
+                        <ul class="text-sm space-y-2 text-slate-700 dark:text-slate-300">
+                            <li><strong>F:</strong> Fuerza de atracción sobre el electrón de valencia.</li>
+                            <li><strong>Zeff:</strong> Carga Nuclear Efectiva (cuántos protones "siente" realmente el electrón).</li>
+                            <li><strong>r:</strong> Radio atómico (distancia del núcleo al electrón).</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="bg-indigo-50 dark:bg-indigo-900/10 p-8 rounded-3xl border border-indigo-100 dark:border-indigo-900/50">
+                    <h3 class="font-bold text-xl mb-4 text-indigo-700 dark:text-indigo-300">¿Por qué cambia el Radio?</h3>
+                    <div class="space-y-4 text-sm text-slate-600 dark:text-slate-400">
+                        <p><strong>En un Periodo:</strong> Al aumentar el número atómico (Z), hay más protones tirando de los electrones. Como la distancia (r) es similar, la fuerza (F) aumenta y "comprime" el átomo. ¡Por eso los átomos de la derecha son más pequeños!</p>
+                        <hr class="border-indigo-100 dark:border-indigo-900/30">
+                        <p><strong>En un Grupo:</strong> Al bajar, se añaden capas de energía. Esto aumenta mucho la distancia (r). Según la ley de Coulomb, como la distancia está al cuadrado y en el denominador, la fuerza de atracción cae drásticamente, haciendo al átomo más grande y sus electrones más fáciles de quitar.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Visualizador Interactivo -->
+        <section id="visualizador" class="mb-16">
+            <div class="bg-white rounded-3xl p-6 md:p-10 card-shadow border border-slate-100 dark:bg-dark-card dark:border-dark-border">
+                <div class="flex flex-col lg:flex-row gap-10">
+                    <div class="w-full lg:w-1/2">
+                        <h2 class="text-2xl font-bold mb-2 flex items-center gap-2 dark:text-white">Explorador de Tendencias</h2>
+                        <p class="text-slate-500 dark:text-slate-400 mb-6">Visualiza cómo la fuerza de Coulomb altera las propiedades.</p>
+                        
+                        <div class="grid grid-cols-1 gap-3 mb-8">
+                            <button onclick="updateTrend('radio')" class="trend-btn flex items-center justify-between p-4 rounded-2xl border-2 border-indigo-500 bg-indigo-50 dark:bg-indigo-900/20 text-indigo-700 dark:text-indigo-300 font-bold transition">
+                                Radio Atómico <span>← ↓</span>
+                            </button>
+                            <button onclick="updateTrend('electro')" class="trend-btn flex items-center justify-between p-4 rounded-2xl border-2 border-slate-100 dark:border-slate-800 text-slate-600 dark:text-slate-400 font-bold hover:border-indigo-400 transition">
+                                Electronegatividad <span>→ ↑</span>
+                            </button>
+                            <button onclick="updateTrend('ion')" class="trend-btn flex items-center justify-between p-4 rounded-2xl border-2 border-slate-100 dark:border-slate-800 text-slate-600 dark:text-slate-400 font-bold hover:border-indigo-400 transition">
+                                Energía de Ionización <span>→ ↑</span>
+                            </button>
+                        </div>
+                        <div id="prop-desc" class="bg-slate-50 p-6 rounded-2xl dark:bg-slate-800">
+                            <h4 class="font-bold text-slate-900 dark:text-white mb-2">Radio Atómico</h4>
+                            <p class="text-sm text-slate-600 dark:text-slate-400">Es inversamente proporcional a la fuerza de atracción nuclear. Aumenta al bajar en un grupo porque el aumento de capas predomina sobre la carga nuclear.</p>
+                        </div>
+                    </div>
+                    <div class="w-full lg:w-1/2 flex flex-col items-center justify-center">
+                        <div class="relative w-full aspect-video bg-slate-100 dark:bg-slate-900 rounded-2xl border-2 border-slate-200 dark:border-slate-800 overflow-hidden p-8 flex items-center justify-center">
+                            <div id="arrow-h" class="trend-arrow absolute top-4 left-1/2 -translate-x-1/2 w-3/4 h-2 bg-indigo-500 rounded-full flex items-center justify-start">
+                                <div class="w-3 h-3 bg-indigo-500 rotate-45 -ml-1"></div>
+                            </div>
+                            <div id="arrow-v" class="trend-arrow absolute left-4 top-1/2 -translate-y-1/2 w-2 h-3/4 bg-indigo-500 rounded-full flex items-center justify-end flex-col">
+                                <div class="w-3 h-3 bg-indigo-500 rotate-45 -mb-1"></div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-4xl md:text-5xl font-bold text-slate-300 dark:text-slate-700 select-none">TABLA PERIÓDICA</div>
+                                <div class="mt-4 text-indigo-600 dark:text-indigo-400 font-bold text-lg" id="trend-label">Aumenta hacia la Izquierda y Abajo</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SIMULACRO ICFES -->
+        <section id="practica" class="mb-16">
+            <div class="text-center mb-10">
+                <h2 class="text-3xl font-bold mb-2 dark:text-white">Simulacro Tipo ICFES</h2>
+                <p class="text-slate-500 dark:text-slate-400">Preguntas de selección múltiple con única respuesta, basadas en análisis de datos.</p>
+            </div>
+            
+            <div class="space-y-6 max-w-4xl mx-auto">
+                <!-- Pregunta 1 -->
+                <div class="bg-white p-8 rounded-3xl border border-slate-200 dark:bg-dark-card dark:border-dark-border shadow-sm">
+                    <div class="flex gap-4 mb-4">
+                        <span class="bg-indigo-600 text-white w-8 h-8 rounded-full flex items-center justify-center font-bold flex-shrink-0">1</span>
+                        <p class="text-slate-700 dark:text-slate-200 font-semibold">Considere dos elementos: X (Z=11) y Y (Z=17). Ambos se encuentran en el periodo 3. De acuerdo con la ley de Coulomb, ¿cuál de las siguientes afirmaciones es correcta sobre su radio atómico?</p>
+                    </div>
+                    <div class="grid grid-cols-1 gap-3 ml-12">
+                        <button onclick="revealIcfes(this, false, 'Incorrecto. El elemento Y tiene más protones, por lo que atrae con más fuerza sus electrones.')" class="icfes-opt p-4 text-left border rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 transition text-sm">A. El radio de X es menor que el de Y porque X tiene menos electrones.</button>
+                        <button onclick="revealIcfes(this, true, '¡Correcto! Y tiene mayor carga nuclear (más protones), lo que aumenta la fuerza de atracción y reduce el radio.')" class="icfes-opt p-4 text-left border rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 transition text-sm">B. El radio de Y es menor que el de X debido a una mayor carga nuclear efectiva.</button>
+                        <button onclick="revealIcfes(this, false, 'Falso. El radio atómico NO es igual para elementos de un mismo periodo.')" class="icfes-opt p-4 text-left border rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 transition text-sm">C. Ambos tienen el mismo radio porque tienen el mismo número de niveles de energía.</button>
+                        <button onclick="revealIcfes(this, false, 'El radio aumenta hacia la izquierda, no hacia la derecha.')" class="icfes-opt p-4 text-left border rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 transition text-sm">D. El radio de Y es mayor porque tiene más niveles de energía ocupados.</button>
+                    </div>
+                    <div class="feedback mt-4 ml-12 hidden text-sm font-bold"></div>
+                </div>
+
+                <!-- Pregunta 2 -->
+                <div class="bg-white p-8 rounded-3xl border border-slate-200 dark:bg-dark-card dark:border-dark-border shadow-sm">
+                    <div class="flex gap-4 mb-4">
+                        <span class="bg-indigo-600 text-white w-8 h-8 rounded-full flex items-center justify-center font-bold flex-shrink-0">2</span>
+                        <p class="text-slate-700 dark:text-slate-200 font-semibold">La energía de ionización es la energía mínima requerida para remover un electrón de un átomo neutro en estado gaseoso. Al bajar en el grupo de los metales alcalinos (Li, Na, K, Rb), esta energía disminuye principalmente porque:</p>
+                    </div>
+                    <div class="grid grid-cols-1 gap-3 ml-12">
+                        <button onclick="revealIcfes(this, false, 'Al contrario, el núcleo es más positivo al bajar.')" class="icfes-opt p-4 text-left border rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 transition text-sm">A. El núcleo se vuelve menos positivo y atrae menos a los electrones.</button>
+                        <button onclick="revealIcfes(this, true, '¡Correcto! Según Coulomb, al aumentar la distancia (r), la fuerza (F) disminuye drásticamente, facilitando la remoción del electrón.')" class="icfes-opt p-4 text-left border rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 transition text-sm">B. El aumento en el radio atómico debilita la fuerza de atracción núcleo-electrón.</button>
+                        <button onclick="revealIcfes(this, false, 'El efecto pantalla aumenta, no disminuye.')" class="icfes-opt p-4 text-left border rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 transition text-sm">C. El efecto pantalla disminuye, permitiendo que el núcleo atraiga más fuerte.</button>
+                        <button onclick="revealIcfes(this, false, 'La masa atómica no influye en la atracción electrostática núcleo-electrón.')" class="icfes-opt p-4 text-left border rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 transition text-sm">D. La masa atómica aumenta, lo que genera inestabilidad en el orbital S.</button>
+                    </div>
+                    <div class="feedback mt-4 ml-12 hidden text-sm font-bold"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Información de Contacto -->
+        <section class="bg-slate-900 text-white rounded-3xl p-8 md:p-12 overflow-hidden relative border border-slate-800">
+            <div class="absolute -bottom-10 -right-10 w-40 h-40 bg-indigo-600 rounded-full opacity-20"></div>
+            <div class="relative z-10 flex flex-col md:flex-row justify-between items-start md:items-center gap-8">
+                <div class="max-w-md">
+                    <h2 class="text-3xl font-bold mb-2 text-indigo-400">Prof. Carlos Alberto Martinez Sibaja</h2>
+                    <p class="text-slate-400">Liderando la enseñanza de las ciencias con rigor y claridad. Tutorías especializadas para bachillerato y preparación universitaria.</p>
+                </div>
+                <div class="space-y-4 w-full md:w-auto">
+                    <div class="flex items-center gap-4 bg-slate-800 p-4 rounded-2xl border border-slate-700">
+                        <div class="w-10 h-10 bg-indigo-500/10 text-indigo-400 rounded-full flex items-center justify-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                            </svg>
+                        </div>
+                        <a href="mailto:carlossibaja644@gmail.com" class="text-sm font-bold hover:text-indigo-400 transition">carlossibaja644@gmail.com</a>
+                    </div>
+                    <div class="flex items-center gap-4 bg-slate-800 p-4 rounded-2xl border border-slate-700">
+                        <div class="w-10 h-10 bg-green-500/10 text-green-400 rounded-full flex items-center justify-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                            </svg>
+                        </div>
+                        <span class="text-sm font-bold">Cel: 3103106954</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="py-12 text-center text-slate-400 text-sm">
+        <p>&copy; 2026 - Guía Interactiva de Propiedades Periódicas - Prof. Carlos Alberto Martinez Sibaja</p>
+    </footer>
+
+    <script>
+        // Lógica de Modo Noche
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const darkIcon = document.getElementById('theme-toggle-dark-icon');
+        const lightIcon = document.getElementById('theme-toggle-light-icon');
+
+        function toggleTheme() {
+            if (document.documentElement.classList.contains('dark')) {
+                document.documentElement.classList.remove('dark');
+                localStorage.setItem('theme', 'light');
+                darkIcon.classList.remove('hidden');
+                lightIcon.classList.add('hidden');
+            } else {
+                document.documentElement.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+                darkIcon.classList.add('hidden');
+                lightIcon.classList.remove('hidden');
+            }
+        }
+
+        if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+            lightIcon.classList.remove('hidden');
+        } else {
+            document.documentElement.classList.remove('dark');
+            darkIcon.classList.remove('hidden');
+        }
+
+        themeToggleBtn.addEventListener('click', toggleTheme);
+
+        // Lógica de Tendencias
+        function updateTrend(prop) {
+            const arrowH = document.getElementById('arrow-h');
+            const arrowV = document.getElementById('arrow-v');
+            const label = document.getElementById('trend-label');
+            const desc = document.getElementById('prop-desc');
+            const btns = document.querySelectorAll('.trend-btn');
+            
+            btns.forEach(btn => btn.classList.remove('border-indigo-500', 'bg-indigo-50', 'dark:bg-indigo-900/20', 'text-indigo-700', 'dark:text-indigo-300'));
+            btns.forEach(btn => btn.classList.add('border-slate-100', 'dark:border-slate-800', 'text-slate-600', 'dark:text-slate-400'));
+
+            if(prop === 'radio') {
+                arrowH.style.justifyContent = 'flex-start';
+                arrowH.querySelector('div').style.transform = 'rotate(-135deg)';
+                arrowV.style.justifyContent = 'flex-end';
+                arrowV.querySelector('div').style.transform = 'rotate(45deg)';
+                label.textContent = "Aumenta hacia la Izquierda y Abajo";
+                desc.innerHTML = '<h4 class="font-bold text-slate-900 dark:text-white mb-2">Radio Atómico</h4><p class="text-sm text-slate-600 dark:text-slate-400">Es inversamente proporcional a la fuerza nuclear efectiva. Al bajar en un grupo, el aumento de capas (r) hace que la fuerza de Coulomb sea más débil.</p>';
+            } else {
+                arrowH.style.justifyContent = 'flex-end';
+                arrowH.querySelector('div').style.transform = 'rotate(45deg)';
+                arrowV.style.justifyContent = 'flex-start';
+                arrowV.querySelector('div').style.transform = 'rotate(-135deg)';
+                label.textContent = "Aumenta hacia la Derecha y Arriba";
+                if(prop === 'electro') {
+                    desc.innerHTML = '<h4 class="font-bold text-slate-900 dark:text-white mb-2">Electronegatividad</h4><p class="text-sm text-slate-600 dark:text-slate-400">Capacidad de atraer electrones. A mayor carga nuclear y menor radio, la fuerza de Coulomb es mayor sobre electrones externos.</p>';
+                } else {
+                    desc.innerHTML = '<h4 class="font-bold text-slate-900 dark:text-white mb-2">Energía de Ionización</h4><p class="text-sm text-slate-600 dark:text-slate-400">Dificultad para arrancar un electrón. Es mayor donde la atracción del núcleo es más intensa (átomos pequeños y con mucha carga).</p>';
+                }
+            }
+        }
+
+        // Lógica Simulacro ICFES
+        function revealIcfes(btn, isCorrect, explanation) {
+            const container = btn.closest('.bg-white');
+            const feedback = container.querySelector('.feedback');
+            const options = container.querySelectorAll('.icfes-opt');
+
+            options.forEach(opt => {
+                opt.disabled = true;
+                opt.classList.remove('border-indigo-500', 'bg-slate-50');
+                opt.classList.add('opacity-50', 'border-slate-200');
+            });
+
+            btn.classList.remove('opacity-50');
+            btn.classList.add(isCorrect ? 'border-green-500' : 'border-red-500');
+            btn.classList.add(isCorrect ? 'bg-green-50' : 'bg-red-50');
+            if(document.documentElement.classList.contains('dark')) {
+                btn.classList.add(isCorrect ? 'dark:bg-green-900/20' : 'dark:bg-red-900/20');
+            }
+
+            feedback.textContent = explanation;
+            feedback.classList.remove('hidden');
+            feedback.classList.add(isCorrect ? 'text-green-600' : 'text-red-600');
+        }
+    </script>
+
+  <script defer src="/assets/site-shell.js"></script>
+</body>
+</html>

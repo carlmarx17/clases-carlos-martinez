@@ -1,0 +1,1649 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Límites y Continuidad | Guía Interactiva</title>
+    <style>
+        /* --- VARIABLES LÍMITES Y CONTINUIDAD --- */
+        :root {
+            --color-limite: #4361ee;
+            --color-limite-claro: #4895ef;
+            --color-limite-intenso: #3a0ca3;
+            --color-continuidad: #f9c74f;
+            --color-continuidad-intenso: #ffd500;
+            --color-discontinuidad: #7209b7;
+            --color-teorema: #4cc9f0;
+            --color-aplicacion: #f72585;
+            --color-fondo: #f8f9fa;
+            --color-texto: #212529;
+            --color-blanco: #ffffff;
+            --color-gris: #6c757d;
+            --color-gris-claro: #e9ecef;
+            
+            /* Gradientes */
+            --gradiente-limite: linear-gradient(135deg, var(--color-limite), var(--color-discontinuidad));
+            --gradiente-continuidad: linear-gradient(135deg, var(--color-continuidad), var(--color-continuidad-intenso));
+            --gradiente-discontinuidad: linear-gradient(135deg, var(--color-discontinuidad), var(--color-limite-claro));
+            --gradiente-aplicacion: linear-gradient(135deg, var(--color-aplicacion), var(--color-discontinuidad));
+            
+            /* Sombras */
+            --sombra-suave: 0 5px 15px rgba(67, 97, 238, 0.1);
+            --sombra-media: 0 8px 25px rgba(67, 97, 238, 0.15);
+            --sombra-fuerte: 0 12px 30px rgba(67, 97, 238, 0.2);
+            
+            /* Bordes */
+            --borde-redondeado-xl: 25px;
+            --borde-redondeado-lg: 18px;
+            --borde-redondeado-md: 12px;
+            --borde-redondeado-sm: 8px;
+            
+            /* Transiciones */
+            --transicion: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --transicion-lenta: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .modo-oscuro {
+            --color-limite: #5a7dff;
+            --color-limite-claro: #6a8eff;
+            --color-limite-intenso: #7d9eff;
+            --color-continuidad: #ffd95a;
+            --color-discontinuidad: #9d4edd;
+            --color-teorema: #56cfe1;
+            --color-aplicacion: #ff5d8f;
+            --color-fondo: #121212;
+            --color-texto: #e0e0e0;
+            --color-blanco: #1e1e1e;
+            --color-gris: #a0a0a0;
+            --color-gris-claro: #2d2d2d;
+            
+            --sombra-suave: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        /* --- ESTILOS BASE --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', 'Inter', system-ui, sans-serif;
+            background-color: var(--color-fondo);
+            color: var(--color-texto);
+            line-height: 1.6;
+            transition: background-color 0.5s ease, color 0.5s ease;
+            overflow-x: hidden;
+        }
+
+        .contenedor {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* --- ANIMACIONES --- */
+        @keyframes deslizarArriba {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes aparecer {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes latido {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes flotar {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes parpadeo {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .animacion-entrada {
+            animation: deslizarArriba 0.8s ease-out forwards;
+            opacity: 0;
+        }
+
+        .animacion-entrada.visible {
+            opacity: 1;
+        }
+
+        .retraso-1 { animation-delay: 0.1s; }
+        .retraso-2 { animation-delay: 0.2s; }
+        .retraso-3 { animation-delay: 0.3s; }
+        .retraso-4 { animation-delay: 0.4s; }
+
+        /* --- NAVBAR --- */
+        .navbar {
+            background-color: var(--color-blanco);
+            padding: 15px 30px;
+            border-radius: 50px;
+            margin: 20px auto;
+            box-shadow: var(--sombra-media);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1100px;
+            position: sticky;
+            top: 20px;
+            z-index: 1000;
+            animation: deslizarArriba 0.5s ease-out;
+        }
+
+        .logo { 
+            font-size: 1.5rem; 
+            font-weight: 800; 
+            color: var(--color-limite); 
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icono {
+            animation: flotar 3s ease-in-out infinite;
+        }
+        
+        .boton-modo {
+            background: var(--color-gris-claro);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            color: var(--color-texto);
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transicion);
+        }
+
+        .boton-modo:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--sombra-suave);
+        }
+
+        /* --- HERO --- */
+        .hero {
+            background: var(--gradiente-limite);
+            color: white;
+            padding: 80px 20px;
+            border-radius: var(--borde-redondeado-xl);
+            text-align: center;
+            margin-bottom: 50px;
+            box-shadow: var(--sombra-fuerte);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(255, 255, 255, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+            animation: flotar 20s infinite linear;
+        }
+
+        .hero-contenido {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 { 
+            font-size: 3rem; 
+            margin-bottom: 15px;
+            animation: latido 3s infinite;
+        }
+
+        .hero-estadisticas {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .estadistica {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            padding: 15px 25px;
+            border-radius: var(--borde-redondeado-lg);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            min-width: 120px;
+            transition: var(--transicion);
+        }
+
+        .estadistica:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        .estadistica-valor {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--color-continuidad-intenso);
+        }
+
+        .estadistica-etiqueta {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            margin-top: 5px;
+        }
+
+        /* --- ECUACIONES MEJORADAS (LATEX IMG) --- */
+        .formula-img {
+            vertical-align: middle;
+            max-width: 100%;
+            height: auto;
+            filter: none;
+            transition: var(--transicion);
+        }
+
+        /* TRUCO PARA MODO OSCURO: INVERTIR COLORES DE LA IMAGEN */
+        .modo-oscuro .formula-img {
+            filter: invert(1);
+        }
+
+        .contenedor-formula {
+            background: var(--color-blanco);
+            padding: 25px;
+            border-radius: var(--borde-redondeado-md);
+            margin: 20px 0;
+            box-shadow: var(--sombra-suave);
+            text-align: center;
+            border-left: 5px solid var(--color-limite);
+            overflow-x: auto;
+            transition: var(--transicion);
+        }
+
+        .contenedor-formula:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--sombra-media);
+        }
+
+        .contenedor-formula.limite { border-left-color: var(--color-limite); }
+        .contenedor-formula.continuidad { border-left-color: var(--color-continuidad); }
+        .contenedor-formula.discontinuidad { border-left-color: var(--color-discontinuidad); }
+        .contenedor-formula.aplicacion { border-left-color: var(--color-aplicacion); }
+
+        /* --- TARJETAS --- */
+        .grid-2 { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); 
+            gap: 30px; 
+            margin-bottom: 50px; 
+        }
+        
+        .grid-3 { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+            gap: 25px; 
+            margin-bottom: 50px; 
+        }
+        
+        .tarjeta {
+            background: var(--color-blanco);
+            padding: 30px;
+            border-radius: var(--borde-redondeado-lg);
+            box-shadow: var(--sombra-suave);
+            transition: var(--transicion);
+            border-top: 5px solid var(--color-limite);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .tarjeta::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(67, 97, 238, 0.05), rgba(114, 9, 183, 0.05));
+            opacity: 0;
+            transition: var(--transicion);
+        }
+        
+        .tarjeta:hover::before {
+            opacity: 1;
+        }
+        
+        .tarjeta:hover { 
+            transform: translateY(-10px); 
+            box-shadow: var(--sombra-media); 
+        }
+        
+        .tarjeta.limite { border-top-color: var(--color-limite); }
+        .tarjeta.continuidad { border-top-color: var(--color-continuidad); }
+        .tarjeta.discontinuidad { border-top-color: var(--color-discontinuidad); }
+        .tarjeta.teorema { border-top-color: var(--color-teorema); }
+
+        .etiqueta {
+            background: var(--color-limite);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            display: inline-block;
+            margin-bottom: 15px;
+            transition: var(--transicion);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .etiqueta::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.6s;
+        }
+
+        .etiqueta:hover::before {
+            transform: translateX(100%);
+        }
+
+        .etiqueta.limite { background: var(--color-limite); color: white; }
+        .etiqueta.continuidad { background: var(--color-continuidad); color: #333; }
+        .etiqueta.discontinuidad { background: var(--color-discontinuidad); color: white; }
+        .etiqueta.teorema { background: var(--color-teorema); color: #333; }
+
+        /* --- TABLA --- */
+        .tabla-contenedor {
+            overflow-x: auto;
+            background: var(--color-blanco);
+            border-radius: var(--borde-redondeado-lg);
+            padding: 20px;
+            box-shadow: var(--sombra-suave);
+            margin: 30px 0;
+            transition: var(--transicion);
+        }
+
+        .tabla-contenedor:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--sombra-media);
+        }
+        
+        table { width: 100%; border-collapse: collapse; }
+        th { background: var(--gradiente-limite); color: white; padding: 15px; text-align: left; }
+        td { padding: 15px; border-bottom: 1px solid var(--color-gris-claro); transition: var(--transicion); }
+        tr:hover td { background-color: rgba(67, 97, 238, 0.05); }
+
+        /* --- EJERCICIO INTERACTIVO --- */
+        .ejercicio-interactivo {
+            background: var(--color-blanco);
+            border-radius: var(--borde-redondeado-lg);
+            padding: 30px;
+            margin: 40px 0;
+            box-shadow: var(--sombra-media);
+            border-left: 5px solid var(--color-limite);
+            transition: var(--transicion);
+        }
+
+        .ejercicio-interactivo:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--sombra-fuerte);
+        }
+
+        .encabezado-ejercicio {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .icono-ejercicio {
+            font-size: 2rem;
+            background: var(--gradiente-limite);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            animation: flotar 3s ease-in-out infinite;
+        }
+
+        .titulo-ejercicio {
+            font-size: 1.4rem;
+            color: var(--color-limite);
+            margin: 0;
+        }
+
+        .enunciado-problema {
+            background: rgba(67, 97, 238, 0.05);
+            padding: 20px;
+            border-radius: var(--borde-redondeado-md);
+            margin-bottom: 25px;
+            border-left: 4px solid var(--color-limite);
+            font-size: 1.1rem;
+            line-height: 1.7;
+        }
+
+        .controles-interactivos {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+
+        .boton-solucion, .boton-reiniciar {
+            padding: 12px 25px;
+            border-radius: 25px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transicion);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .boton-solucion {
+            background: var(--gradiente-limite);
+            color: white;
+        }
+
+        .boton-solucion:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(67, 97, 238, 0.3);
+        }
+
+        .boton-reiniciar {
+            background: transparent;
+            border: 2px solid var(--color-gris);
+            color: var(--color-texto);
+        }
+
+        .boton-reiniciar:hover {
+            border-color: var(--color-limite);
+            color: var(--color-limite);
+            transform: translateY(-3px);
+        }
+
+        .panel-solucion {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            background: linear-gradient(145deg, rgba(67, 97, 238, 0.05), rgba(114, 9, 183, 0.05));
+            border-radius: var(--borde-redondeado-md);
+            margin-top: 20px;
+        }
+
+        .panel-solucion.expandido {
+            max-height: 800px;
+            padding: 25px;
+        }
+
+        .paso-solucion {
+            margin-bottom: 20px;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .paso-solucion::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--color-limite);
+            font-weight: bold;
+        }
+
+        .respuesta-final {
+            background: var(--gradiente-limite);
+            color: white;
+            padding: 15px 25px;
+            border-radius: var(--borde-redondeado-md);
+            margin-top: 20px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            text-align: center;
+            animation: aparecer 0.5s ease-out;
+        }
+
+        /* --- SIMULADOR DE LÍMITES --- */
+        .simulador-limites {
+            background: linear-gradient(145deg, var(--color-blanco), var(--color-gris-claro));
+            border-radius: var(--borde-redondeado-lg);
+            padding: 40px;
+            margin: 50px 0;
+            box-shadow: var(--sombra-media);
+            border: 2px solid var(--color-limite);
+            transition: var(--transicion);
+        }
+
+        .simulador-limites:hover {
+            transform: translateY(-5px);
+        }
+
+        .simulador-titulo {
+            text-align: center;
+            color: var(--color-limite);
+            margin-bottom: 30px;
+            font-size: 1.8rem;
+        }
+
+        .controles-simulador {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .control {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .control label {
+            font-weight: 600;
+            color: var(--color-limite);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .control select, .control input {
+            padding: 12px 15px;
+            border: 2px solid var(--color-gris-claro);
+            border-radius: var(--borde-redondeado-sm);
+            font-size: 1rem;
+            transition: var(--transicion);
+            background-color: var(--color-blanco);
+        }
+
+        .control select:focus, .control input:focus {
+            outline: none;
+            border-color: var(--color-limite);
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.1);
+        }
+
+        .resultado-simulacion {
+            background: var(--gradiente-limite);
+            color: white;
+            padding: 25px;
+            border-radius: var(--borde-redondeado-md);
+            margin-top: 30px;
+            text-align: center;
+            font-size: 1.3rem;
+            font-weight: bold;
+            display: none;
+        }
+
+        .resultado-simulacion.mostrar {
+            display: block;
+            animation: aparecer 0.5s ease-out;
+        }
+
+        /* --- VISUALIZADOR DE CONTINUIDAD --- */
+        .visualizador-continuidad {
+            background: linear-gradient(145deg, var(--color-blanco), var(--color-gris-claro));
+            border-radius: var(--borde-redondeado-lg);
+            padding: 40px;
+            margin: 50px 0;
+            box-shadow: var(--sombra-media);
+            border: 2px solid var(--color-continuidad);
+            transition: var(--transicion);
+        }
+
+        .visualizador-continuidad:hover {
+            transform: translateY(-5px);
+        }
+
+        .visualizador-titulo {
+            text-align: center;
+            color: var(--color-continuidad);
+            margin-bottom: 30px;
+            font-size: 1.8rem;
+        }
+
+        .canvas-contenedor {
+            width: 100%;
+            height: 300px;
+            background-color: var(--color-blanco);
+            border-radius: var(--borde-redondeado-md);
+            border: 2px solid var(--color-gris-claro);
+            margin: 20px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        #graficoContinuidad {
+            width: 100%;
+            height: 100%;
+        }
+
+        .leyenda-grafico {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .item-leyenda {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+        }
+
+        .color-leyenda {
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+        }
+
+        .color-limite { background-color: var(--color-limite); }
+        .color-continuidad { background-color: var(--color-continuidad); }
+        .color-discontinuidad { background-color: var(--color-discontinuidad); }
+
+        /* --- BOTÓN DE SCROLL --- */
+        .boton-scroll {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--gradiente-limite);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transicion);
+            box-shadow: var(--sombra-fuerte);
+            font-size: 1.5rem;
+            z-index: 999;
+            border: none;
+        }
+
+        .boton-scroll.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .boton-scroll:hover {
+            transform: translateY(-5px) scale(1.1);
+        }
+
+        /* --- TIPOS DE DISCONTINUIDAD --- */
+        .discontinuidad-tipo {
+            padding: 20px;
+            border-radius: var(--borde-redondeado-md);
+            margin: 15px 0;
+            border-left: 5px solid;
+        }
+
+        .discontinuidad-evitable {
+            border-left-color: #4cc9f0;
+            background-color: rgba(76, 201, 240, 0.1);
+        }
+
+        .discontinuidad-salto {
+            border-left-color: #f72585;
+            background-color: rgba(247, 37, 133, 0.1);
+        }
+
+        .discontinuidad-infinita {
+            border-left-color: #7209b7;
+            background-color: rgba(114, 9, 183, 0.1);
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .grid-2, .grid-3 { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 2rem; }
+            .hero-estadisticas { gap: 10px; }
+            .estadistica { min-width: 100px; padding: 12px 15px; }
+            .estadistica-valor { font-size: 1.5rem; }
+            .navbar { flex-direction: column; gap: 15px; }
+        }
+    </style>
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/assets/site-shell.css">
+  <meta name="site-route" content="/guias-estudio/matematicas-universitarias/calculo-diferencial/limites-y-continuidad">
+  <meta name="site-category" content="Matemáticas">
+  <meta name="site-label" content="Limites y continuidad">
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="#" class="logo">
+            <span class="logo-icono">lim</span>
+            <span>Límites y Continuidad</span>
+        </a>
+        <button class="boton-modo" id="botonModo">
+            <span>🌙</span>
+            <span>Modo Noche</span>
+        </button>
+    </nav>
+
+    <div class="contenedor">
+        
+        <header class="hero animacion-entrada">
+            <div class="hero-contenido">
+                <h1>Límites y Continuidad</h1>
+                <p>El estudio del comportamiento de funciones en puntos críticos y su conexión sin interrupciones.</p>
+                
+                <div class="hero-estadisticas">
+                    <div class="estadistica retraso-1">
+                        <div class="estadistica-valor">lim</div>
+                        <div class="estadistica-etiqueta">Notación de límite</div>
+                    </div>
+                    <div class="estadistica retraso-2">
+                        <div class="estadistica-valor">3</div>
+                        <div class="estadistica-etiqueta">Condiciones continuidad</div>
+                    </div>
+                    <div class="estadistica retraso-3">
+                        <div class="estadistica-valor">0/0</div>
+                        <div class="estadistica-etiqueta">Indeterminación</div>
+                    </div>
+                    <div class="estadistica retraso-4">
+                        <div class="estadistica-valor">ε-δ</div>
+                        <div class="estadistica-etiqueta">Definición formal</div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <h2 style="color: var(--color-limite); margin-bottom: 20px; text-align: center;" class="animacion-entrada">1. Concepto de Límite</h2>
+        
+        <div class="grid-2">
+            <div class="tarjeta limite animacion-entrada retraso-1">
+                <span class="etiqueta limite">Definición Intuitiva</span>
+                <h3>¿Qué es un Límite?</h3>
+                <p>El límite de una función f(x) cuando x tiende a un valor "a" es el valor al que se aproxima f(x) a medida que x se acerca arbitrariamente a "a", sin necesariamente alcanzarlo.</p>
+                
+                <div class="contenedor-formula limite">
+                    <img src="https://latex.codecogs.com/svg.latex?\huge&space;\lim_{x&space;\to&space;a}&space;f(x)&space;=&space;L" 
+                         alt="Limite f(x) = L" class="formula-img">
+                </div>
+                <p style="text-align: center; font-size: 0.9rem; color: var(--color-gris);">"Cuando x se aproxima a a, f(x) se aproxima a L"</p>
+            </div>
+
+            <div class="tarjeta animacion-entrada retraso-2">
+                <span class="etiqueta">Límites Laterales</span>
+                <h3>Aproximación por la Izquierda y Derecha</h3>
+                
+                <div style="margin-top: 20px;">
+                    <p><strong>Límite por la izquierda:</strong></p>
+                    <img src="https://latex.codecogs.com/svg.latex?\Large&space;\lim_{x\to&space;a^{-}}&space;f(x)" 
+                         class="formula-img" style="margin: 10px 0;">
+                    
+                    <hr style="border: 0; border-top: 1px solid var(--color-gris-claro); margin: 15px 0;">
+                    
+                    <p><strong>Límite por la derecha:</strong></p>
+                    <img src="https://latex.codecogs.com/svg.latex?\Large&space;\lim_{x\to&space;a^{+}}&space;f(x)" 
+                         class="formula-img" style="margin: 10px 0;">
+                </div>
+                <p>El límite existe si y solo si ambos límites laterales existen y son iguales.</p>
+            </div>
+        </div>
+
+        <!-- SIMULADOR DE LÍMITES -->
+        <div class="simulador-limites animacion-entrada">
+            <h3 class="simulador-titulo">🧮 Simulador de Límites</h3>
+            <p style="text-align: center; margin-bottom: 25px; color: var(--color-gris);">Explora diferentes tipos de límites y sus resultados</p>
+            
+            <div class="controles-simulador">
+                <div class="control">
+                    <label for="tipoLimite">
+                        <span>🔢</span>
+                        <span>Tipo de Límite:</span>
+                    </label>
+                    <select id="tipoLimite">
+                        <option value="finito">Límite Finito</option>
+                        <option value="infinito">Límite Infinito</option>
+                        <option value="indeterminado">Indeterminación 0/0</option>
+                        <option value="laterales">Límites Laterales</option>
+                    </select>
+                </div>
+                
+                <div class="control">
+                    <label for="funcionLimite">
+                        <span>𝑓(𝑥)</span>
+                        <span>Función:</span>
+                    </label>
+                    <select id="funcionLimite">
+                        <option value="x^2">x²</option>
+                        <option value="1/x">1/x</option>
+                        <option value="(x^2-4)/(x-2)">(x²-4)/(x-2)</option>
+                        <option value="|x|/x">|x|/x</option>
+                        <option value="sin(x)/x">sen(x)/x</option>
+                    </select>
+                </div>
+                
+                <div class="control">
+                    <label for="valorLimite">
+                        <span>→</span>
+                        <span>Valor de x:</span>
+                    </label>
+                    <select id="valorLimite">
+                        <option value="2">2</option>
+                        <option value="0">0</option>
+                        <option value="infinito">∞</option>
+                        <option value="2_izq">2⁻ (izquierda)</option>
+                        <option value="2_der">2⁺ (derecha)</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 20px;">
+                <button class="boton-solucion" onclick="calcularLimite()" style="padding: 15px 30px;">
+                    <span>🧮</span>
+                    <span>Calcular Límite</span>
+                </button>
+            </div>
+            
+            <div class="resultado-simulacion" id="resultadoLimite"></div>
+        </div>
+
+        <h2 style="color: var(--color-continuidad); margin-bottom: 20px; text-align: center;" class="animacion-entrada">2. Continuidad de Funciones</h2>
+
+        <div class="grid-2">
+            <div class="tarjeta continuidad animacion-entrada retraso-1">
+                <span class="etiqueta continuidad">Definición Formal</span>
+                <h3>¿Cuándo es continua una función?</h3>
+                <p>Una función f(x) es continua en un punto x = a si se cumplen tres condiciones:</p>
+                
+                <ol style="margin-left: 20px; margin-top: 15px;">
+                    <li>f(a) está definida</li>
+                    <li>lim f(x) cuando x→a existe</li>
+                    <li>lim f(x) cuando x→a = f(a)</li>
+                </ol>
+                
+                <div class="contenedor-formula continuidad">
+                    <img src="https://latex.codecogs.com/svg.latex?\huge&space;\lim_{x&space;\to&space;a}&space;f(x)&space;=&space;f(a)" 
+                         alt="Definición de Continuidad" class="formula-img">
+                </div>
+                <p style="text-align: center; font-size: 0.9rem; color: var(--color-gris);">"El límite coincide con el valor de la función"</p>
+            </div>
+
+            <div class="tarjeta animacion-entrada retraso-2">
+                <span class="etiqueta">Tipos de Discontinuidad</span>
+                <h3>Clasificación según el comportamiento</h3>
+                
+                <div style="margin-top: 20px;">
+                    <div class="discontinuidad-tipo discontinuidad-evitable">
+                        <strong>Discontinuidad evitable o removible:</strong>
+                        <p>El límite existe pero no coincide con f(a) o f(a) no está definida.</p>
+                    </div>
+                    
+                    <div class="discontinuidad-tipo discontinuidad-salto">
+                        <strong>Discontinuidad de salto:</strong>
+                        <p>Los límites laterales existen pero son diferentes.</p>
+                    </div>
+                    
+                    <div class="discontinuidad-tipo discontinuidad-infinita">
+                        <strong>Discontinuidad infinita o esencial:</strong>
+                        <p>Al menos uno de los límites laterales es infinito.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- VISUALIZADOR DE CONTINUIDAD -->
+        <div class="visualizador-continuidad animacion-entrada">
+            <h3 class="visualizador-titulo">📈 Visualizador de Continuidad</h3>
+            <p style="text-align: center; margin-bottom: 25px; color: var(--color-gris);">Selecciona una función para visualizar su continuidad</p>
+            
+            <div class="controles-simulador">
+                <div class="control">
+                    <label for="funcionGrafico">
+                        <span>𝑓(𝑥)</span>
+                        <span>Función:</span>
+                    </label>
+                    <select id="funcionGrafico">
+                        <option value="continua">Función Continua (x²)</option>
+                        <option value="discontinua_evitable">Discontinuidad Evitable</option>
+                        <option value="discontinua_salto">Discontinuidad de Salto</option>
+                        <option value="discontinua_infinita">Discontinuidad Infinita</option>
+                    </select>
+                </div>
+                
+                <div class="control">
+                    <label for="puntoAnalisis">
+                        <span>📍</span>
+                        <span>Punto de análisis:</span>
+                    </label>
+                    <input type="range" id="puntoAnalisis" min="-3" max="3" step="0.1" value="0">
+                    <div style="text-align: center; font-size: 0.9rem; margin-top: 5px;">
+                        x = <span id="valorPunto">0</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="canvas-contenedor">
+                <canvas id="graficoContinuidad"></canvas>
+            </div>
+            
+            <div class="leyenda-grafico">
+                <div class="item-leyenda">
+                    <div class="color-leyenda color-limite"></div>
+                    <span>Límite</span>
+                </div>
+                <div class="item-leyenda">
+                    <div class="color-leyenda color-continuidad"></div>
+                    <span>Función continua</span>
+                </div>
+                <div class="item-leyenda">
+                    <div class="color-leyenda color-discontinuidad"></div>
+                    <span>Punto de discontinuidad</span>
+                </div>
+            </div>
+            
+            <div class="resultado-simulacion" id="resultadoContinuidad"></div>
+        </div>
+
+        <h2 style="color: var(--color-limite); margin-bottom: 20px; text-align: center;" class="animacion-entrada">3. Propiedades de Límites</h2>
+        
+        <div class="tabla-contenedor animacion-entrada">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Propiedad</th>
+                        <th>Fórmula (LaTeX)</th>
+                        <th>Ejemplo</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Suma</strong></td>
+                        <td><img src="https://latex.codecogs.com/svg.latex?\large&space;\lim_{x\to&space;a}[f(x)&plus;g(x)]&space;=&space;\lim_{x\to&space;a}f(x)&space;&plus;&space;\lim_{x\to&space;a}g(x)" class="formula-img"></td>
+                        <td><img src="https://latex.codecogs.com/svg.latex?\small&space;\lim_{x\to2}(x^2&plus;x)&space;=&space;4&plus;2&space;=&space;6" class="formula-img"></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Producto</strong></td>
+                        <td><img src="https://latex.codecogs.com/svg.latex?\large&space;\lim_{x\to&space;a}[f(x)\cdot&space;g(x)]&space;=&space;\lim_{x\to&space;a}f(x)\cdot\lim_{x\to&space;a}g(x)" class="formula-img"></td>
+                        <td><img src="https://latex.codecogs.com/svg.latex?\small&space;\lim_{x\to2}(x^2\cdot&space;x)&space;=&space;4\cdot&space;2&space;=&space;8" class="formula-img"></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Cociente</strong></td>
+                        <td><img src="https://latex.codecogs.com/svg.latex?\large&space;\lim_{x\to&space;a}\frac{f(x)}{g(x)}&space;=&space;\frac{\lim_{x\to&space;a}f(x)}{\lim_{x\to&space;a}g(x)}" class="formula-img"></td>
+                        <td><img src="https://latex.codecogs.com/svg.latex?\small&space;\lim_{x\to2}\frac{x^2}{x}&space;=&space;\frac{4}{2}&space;=&space;2" class="formula-img"></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Potencia</strong></td>
+                        <td><img src="https://latex.codecogs.com/svg.latex?\large&space;\lim_{x\to&space;a}[f(x)]^n&space;=&space;[\lim_{x\to&space;a}f(x)]^n" class="formula-img"></td>
+                        <td><img src="https://latex.codecogs.com/svg.latex?\small&space;\lim_{x\to2}(x^2)^2&space;=&space;(4)^2&space;=&space;16" class="formula-img"></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Raíz</strong></td>
+                        <td><img src="https://latex.codecogs.com/svg.latex?\large&space;\lim_{x\to&space;a}\sqrt[n]{f(x)}&space;=&space;\sqrt[n]{\lim_{x\to&space;a}f(x)}" class="formula-img"></td>
+                        <td><img src="https://latex.codecogs.com/svg.latex?\small&space;\lim_{x\to2}\sqrt{x^2}&space;=&space;\sqrt{4}&space;=&space;2" class="formula-img"></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Composición</strong></td>
+                        <td><img src="https://latex.codecogs.com/svg.latex?\large&space;\lim_{x\to&space;a}g(f(x))&space;=&space;g(\lim_{x\to&space;a}f(x))" class="formula-img"></td>
+                        <td><img src="https://latex.codecogs.com/svg.latex?\small&space;\lim_{x\to2}\sin(x^2)&space;=&space;\sin(4)" class="formula-img"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- EJERCICIO INTERACTIVO 1 -->
+        <div class="ejercicio-interactivo animacion-entrada">
+            <div class="encabezado-ejercicio">
+                <div class="icono-ejercicio">🔍</div>
+                <div>
+                    <h3 class="titulo-ejercicio">Ejercicio Interactivo: Cálculo de Límite</h3>
+                    <p style="color: var(--color-gris); font-size: 0.95rem;">Calcula el límite usando propiedades y simplificación</p>
+                </div>
+            </div>
+            
+            <div class="enunciado-problema">
+                <p>Calcula el siguiente límite (indeterminación 0/0):</p>
+                <p style="text-align: center; margin-top: 10px; font-family: 'Cambria', serif;">
+                    <img src="https://latex.codecogs.com/svg.latex?\large&space;\lim_{x\to&space;2}&space;\frac{x^2&space;-&space;4}{x&space;-&space;2}" 
+                         alt="Límite (x^2-4)/(x-2)" class="formula-img">
+                </p>
+            </div>
+            
+            <div class="controles-interactivos">
+                <button class="boton-solucion" onclick="mostrarSolucion('solucion1')">
+                    <span>🧮</span>
+                    <span>Mostrar Solución</span>
+                </button>
+                <button class="boton-reiniciar" onclick="ocultarSolucion('solucion1')">
+                    <span>🔄</span>
+                    <span>Ocultar Solución</span>
+                </button>
+            </div>
+            
+            <div class="panel-solucion" id="solucion1">
+                <div class="paso-solucion">
+                    <strong>Paso 1: Identificar la indeterminación</strong><br>
+                    Al sustituir x = 2 obtenemos: (2² - 4)/(2 - 2) = (4-4)/0 = 0/0
+                </div>
+                
+                <div class="paso-solucion">
+                    <strong>Paso 2: Factorizar el numerador</strong><br>
+                    x² - 4 es una diferencia de cuadrados: (x - 2)(x + 2)
+                </div>
+                
+                <div class="paso-solucion">
+                    <strong>Paso 3: Simplificar la expresión</strong><br>
+                    <img src="https://latex.codecogs.com/svg.latex?\small&space;\frac{x^2&space;-&space;4}{x&space;-&space;2}&space;=&space;\frac{(x-2)(x&plus;2)}{x-2}&space;=&space;x&plus;2" 
+                         alt="Simplificación" class="formula-img">
+                </div>
+                
+                <div class="paso-solucion">
+                    <strong>Paso 4: Calcular el límite de la expresión simplificada</strong><br>
+                    <img src="https://latex.codecogs.com/svg.latex?\small&space;\lim_{x\to&space;2}&space;(x&plus;2)&space;=&space;2&plus;2&space;=&space;4" 
+                         alt="Resultado" class="formula-img">
+                </div>
+                
+                <div class="respuesta-final">
+                    <strong>Respuesta:</strong> El límite es 4
+                </div>
+            </div>
+        </div>
+
+        <h2 style="color: var(--color-teorema); margin-bottom: 20px; text-align: center;" class="animacion-entrada">4. Teoremas Fundamentales</h2>
+        
+        <div class="grid-3">
+            <div class="tarjeta teorema animacion-entrada retraso-1">
+                <span class="etiqueta teorema">Teorema del Sandwich</span>
+                <h3>Teorema de Compresión</h3>
+                
+                <div style="text-align: center; margin: 15px 0;">
+                    <img src="https://latex.codecogs.com/svg.latex?\Large&space;g(x)&space;\leq&space;f(x)&space;\leq&space;h(x)" 
+                         alt="Desigualdad" class="formula-img">
+                </div>
+                
+                <p>Si g(x) ≤ f(x) ≤ h(x) para todo x cerca de a (excepto quizás en a) y</p>
+                <div style="text-align: center; margin: 10px 0;">
+                    <img src="https://latex.codecogs.com/svg.latex?\large&space;\lim_{x\to&space;a}&space;g(x)&space;=&space;\lim_{x\to&space;a}&space;h(x)&space;=&space;L" 
+                         class="formula-img">
+                </div>
+                <p>entonces lim f(x) cuando x→a también es igual a L.</p>
+            </div>
+
+            <div class="tarjeta animacion-entrada retraso-2">
+                <span class="etiqueta">Teorema del Valor Intermedio</span>
+                <h3>Aplicación a funciones continuas</h3>
+                
+                <div style="text-align: center; margin: 15px 0;">
+                    <img src="https://latex.codecogs.com/svg.latex?\Large&space;f(a)&space;<&space;k&space;<&space;f(b)" 
+                         alt="Valor intermedio" class="formula-img">
+                </div>
+                
+                <p>Si f es continua en [a, b] y k es cualquier valor entre f(a) y f(b), entonces existe al menos un c ∈ (a, b) tal que f(c) = k.</p>
+                
+                <div style="margin-top: 15px;">
+                    <p><strong>Aplicación:</strong> Demostrar que una ecuación tiene solución en un intervalo.</p>
+                </div>
+            </div>
+
+            <div class="tarjeta animacion-entrada retraso-3">
+                <span class="etiqueta">Teorema de Bolzano</span>
+                <h3>Caso particular del TVI</h3>
+                
+                <div style="text-align: center; margin: 15px 0;">
+                    <img src="https://latex.codecogs.com/svg.latex?\Large&space;f(a)\cdot&space;f(b)&space;<&space;0" 
+                         alt="Bolzano" class="formula-img">
+                </div>
+                
+                <p>Si f es continua en [a, b] y f(a) y f(b) tienen signos opuestos, entonces existe al menos un c ∈ (a, b) tal que f(c) = 0.</p>
+                
+                <div style="margin-top: 15px;">
+                    <p><strong>Aplicación:</strong> Localizar raíces de ecuaciones.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- EJERCICIO INTERACTIVO 2 -->
+        <div class="ejercicio-interactivo animacion-entrada">
+            <div class="encabezado-ejercicio">
+                <div class="icono-ejercicio">📊</div>
+                <div>
+                    <h3 class="titulo-ejercicio">Análisis de Continuidad</h3>
+                    <p style="color: var(--color-gris); font-size: 0.95rem;">Determina si una función es continua en un punto</p>
+                </div>
+            </div>
+            
+            <div class="enunciado-problema">
+                <p>Analiza la continuidad de la siguiente función en x = 1:</p>
+                <p style="text-align: center; margin-top: 10px; font-family: 'Cambria', serif;">
+                    <img src="https://latex.codecogs.com/svg.latex?\large&space;f(x)&space;=&space;\begin{cases}&space;x^2&space;&plus;&space;1&space;&&space;\text{si}&space;x&space;<&space;1\\&space;3&space;&&space;\text{si}&space;x&space;=&space;1\\&space;2x&space;&&space;\text{si}&space;x&space;>&space;1&space;\end{cases}" 
+                         alt="Función por partes" class="formula-img">
+                </p>
+            </div>
+            
+            <div class="controles-interactivos">
+                <button class="boton-solucion" onclick="mostrarSolucion('solucion2')">
+                    <span>🧮</span>
+                    <span>Mostrar Solución</span>
+                </button>
+                <button class="boton-reiniciar" onclick="ocultarSolucion('solucion2')">
+                    <span>🔄</span>
+                    <span>Ocultar Solución</span>
+                </button>
+            </div>
+            
+            <div class="panel-solucion" id="solucion2">
+                <div class="paso-solucion">
+                    <strong>Paso 1: Verificar si f(1) está definida</strong><br>
+                    Por definición: f(1) = 3 ✓
+                </div>
+                
+                <div class="paso-solucion">
+                    <strong>Paso 2: Calcular límite por la izquierda</strong><br>
+                    <img src="https://latex.codecogs.com/svg.latex?\small&space;\lim_{x\to&space;1^{-}}&space;f(x)&space;=&space;\lim_{x\to&space;1^{-}}&space;(x^2&plus;1)&space;=&space;1^2&plus;1&space;=&space;2" 
+                         alt="Límite por izquierda" class="formula-img">
+                </div>
+                
+                <div class="paso-solucion">
+                    <strong>Paso 3: Calcular límite por la derecha</strong><br>
+                    <img src="https://latex.codecogs.com/svg.latex?\small&space;\lim_{x\to&space;1^{+}}&space;f(x)&space;=&space;\lim_{x\to&space;1^{+}}&space;2x&space;=&space;2\cdot1&space;=&space;2" 
+                         alt="Límite por derecha" class="formula-img">
+                </div>
+                
+                <div class="paso-solucion">
+                    <strong>Paso 4: Verificar si existe el límite</strong><br>
+                    Como lim f(x) por la izquierda = 2 y por la derecha = 2, entonces:<br>
+                    <img src="https://latex.codecogs.com/svg.latex?\small&space;\lim_{x\to&space;1}&space;f(x)&space;=&space;2" 
+                         alt="Límite" class="formula-img">
+                </div>
+                
+                <div class="paso-solucion">
+                    <strong>Paso 5: Comparar límite con f(1)</strong><br>
+                    lim f(x) cuando x→1 = 2, pero f(1) = 3<br>
+                    2 ≠ 3, por lo que NO se cumple la tercera condición
+                </div>
+                
+                <div class="respuesta-final">
+                    <strong>Respuesta:</strong> La función NO es continua en x = 1 (discontinuidad evitable)
+                </div>
+            </div>
+        </div>
+
+        <h2 style="color: var(--color-discontinuidad); margin-bottom: 20px; text-align: center;" class="animacion-entrada">5. Límites Infinitos y al Infinito</h2>
+        
+        <div class="grid-2">
+            <div class="tarjeta animacion-entrada retraso-1">
+                <h3>Límites Infinitos</h3>
+                <p>Cuando los valores de f(x) crecen o decrecen sin límite a medida que x se acerca a a.</p>
+                
+                <div style="text-align: center; margin-top: 15px;">
+                    <img src="https://latex.codecogs.com/svg.latex?\large&space;\lim_{x\to&space;a}&space;f(x)&space;=&space;\infty" class="formula-img">
+                </div>
+                
+                <div style="margin-top: 20px;">
+                    <p><strong>Ejemplos comunes:</strong></p>
+                    <ul style="margin-left: 20px;">
+                        <li><img src="https://latex.codecogs.com/svg.latex?\small&space;\lim_{x\to0}&space;\frac{1}{x^2}&space;=&space;\infty" class="formula-img"></li>
+                        <li><img src="https://latex.codecogs.com/svg.latex?\small&space;\lim_{x\to0^{+}}&space;\frac{1}{x}&space;=&space;\infty" class="formula-img"></li>
+                        <li><img src="https://latex.codecogs.com/svg.latex?\small&space;\lim_{x\to0^{-}}&space;\frac{1}{x}&space;=&space;-\infty" class="formula-img"></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="tarjeta animacion-entrada retraso-2">
+                <h3>Límites al Infinito</h3>
+                <p>Comportamiento de f(x) cuando x crece o decrece sin límite.</p>
+                
+                <div style="text-align: center; margin-top: 15px;">
+                    <img src="https://latex.codecogs.com/svg.latex?\large&space;\lim_{x\to&space;\infty}&space;f(x)&space;=&space;L" class="formula-img">
+                </div>
+                
+                <div style="margin-top: 20px;">
+                    <p><strong>Ejemplos comunes:</strong></p>
+                    <ul style="margin-left: 20px;">
+                        <li><img src="https://latex.codecogs.com/svg.latex?\small&space;\lim_{x\to\infty}&space;\frac{1}{x}&space;=&space;0" class="formula-img"></li>
+                        <li><img src="https://latex.codecogs.com/svg.latex?\small&space;\lim_{x\to\infty}&space;\frac{2x^2&plus;1}{3x^2-2}&space;=&space;\frac{2}{3}" class="formula-img"></li>
+                        <li><img src="https://latex.codecogs.com/svg.latex?\small&space;\lim_{x\to\infty}&space;e^{-x}&space;=&space;0" class="formula-img"></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- EJERCICIO INTERACTIVO 3 -->
+        <div class="ejercicio-interactivo animacion-entrada">
+            <div class="encabezado-ejercicio">
+                <div class="icono-ejercicio">∞</div>
+                <div>
+                    <h3 class="titulo-ejercicio">Límites al Infinito</h3>
+                    <p style="color: var(--color-gris); font-size: 0.95rem;">Calcula límites cuando x tiende a infinito</p>
+                </div>
+            </div>
+            
+            <div class="enunciado-problema">
+                <p>Calcula el siguiente límite:</p>
+                <p style="text-align: center; margin-top: 10px; font-family: 'Cambria', serif;">
+                    <img src="https://latex.codecogs.com/svg.latex?\large&space;\lim_{x\to\infty}&space;\frac{3x^2&space;-&space;2x&space;&plus;&space;5}{2x^2&space;&plus;&space;x&space;-&space;1}" 
+                         alt="Límite al infinito" class="formula-img">
+                </p>
+            </div>
+            
+            <div class="controles-interactivos">
+                <button class="boton-solucion" onclick="mostrarSolucion('solucion3')">
+                    <span>🧮</span>
+                    <span>Mostrar Solución</span>
+                </button>
+                <button class="boton-reiniciar" onclick="ocultarSolucion('solucion3')">
+                    <span>🔄</span>
+                    <span>Ocultar Solución</span>
+                </button>
+            </div>
+            
+            <div class="panel-solucion" id="solucion3">
+                <div class="paso-solucion">
+                    <strong>Paso 1: Identificar la forma</strong><br>
+                    Cuando x→∞, tanto numerador como denominador tienden a ∞ (forma ∞/∞)
+                </div>
+                
+                <div class="paso-solucion">
+                    <strong>Paso 2: Dividir por la mayor potencia de x</strong><br>
+                    La mayor potencia es x². Dividimos numerador y denominador por x²:
+                    <img src="https://latex.codecogs.com/svg.latex?\small&space;\frac{3x^2/x^2&space;-&space;2x/x^2&space;&plus;&space;5/x^2}{2x^2/x^2&space;&plus;&space;x/x^2&space;-&space;1/x^2}&space;=&space;\frac{3&space;-&space;\frac{2}{x}&space;&plus;&space;\frac{5}{x^2}}{2&space;&plus;&space;\frac{1}{x}&space;-&space;\frac{1}{x^2}}" 
+                         alt="Dividir por x^2" class="formula-img">
+                </div>
+                
+                <div class="paso-solucion">
+                    <strong>Paso 3: Aplicar límites a cada término</strong><br>
+                    Cuando x→∞: 2/x → 0, 5/x² → 0, 1/x → 0, 1/x² → 0
+                </div>
+                
+                <div class="paso-solucion">
+                    <strong>Paso 4: Sustituir</strong><br>
+                    <img src="https://latex.codecogs.com/svg.latex?\small&space;\lim_{x\to\infty}&space;\frac{3&space;-&space;\frac{2}{x}&space;&plus;&space;\frac{5}{x^2}}{2&space;&plus;&space;\frac{1}{x}&space;-&space;\frac{1}{x^2}}&space;=&space;\frac{3&space;-&space;0&space;&plus;&space;0}{2&space;&plus;&space;0&space;-&space;0}&space;=&space;\frac{3}{2}" 
+                         alt="Resultado" class="formula-img">
+                </div>
+                
+                <div class="respuesta-final">
+                    <strong>Respuesta:</strong> El límite es 3/2
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- BOTÓN DE SCROLL -->
+    <button class="boton-scroll" id="botonScroll" onclick="irArriba()" aria-label="Volver arriba">
+        ↑
+    </button>
+
+    <script>
+        // Modo oscuro/claro
+        const botonModo = document.getElementById('botonModo');
+        const body = document.body;
+
+        // Verificar preferencia guardada
+        if(localStorage.getItem('tema') === 'oscuro') {
+            body.classList.add('modo-oscuro');
+            actualizarBotonModo(true);
+        }
+
+        botonModo.addEventListener('click', () => {
+            body.classList.toggle('modo-oscuro');
+            
+            if(body.classList.contains('modo-oscuro')){
+                actualizarBotonModo(true);
+                localStorage.setItem('tema', 'oscuro');
+            } else {
+                actualizarBotonModo(false);
+                localStorage.setItem('tema', 'claro');
+            }
+        });
+
+        function actualizarBotonModo(esModoOscuro) {
+            const icono = botonModo.querySelector('span:first-child');
+            const texto = botonModo.querySelector('span:last-child');
+            
+            if(esModoOscuro) {
+                icono.textContent = '☀️';
+                texto.textContent = 'Modo Día';
+            } else {
+                icono.textContent = '🌙';
+                texto.textContent = 'Modo Noche';
+            }
+        }
+
+        // Soluciones interactivas
+        function mostrarSolucion(id) {
+            const panel = document.getElementById(id);
+            panel.classList.add('expandido');
+        }
+
+        function ocultarSolucion(id) {
+            const panel = document.getElementById(id);
+            panel.classList.remove('expandido');
+        }
+
+        // Simulador de Límites
+        function calcularLimite() {
+            const tipo = document.getElementById('tipoLimite').value;
+            const funcion = document.getElementById('funcionLimite').value;
+            const valor = document.getElementById('valorLimite').value;
+            const resultado = document.getElementById('resultadoLimite');
+            
+            let limite = '';
+            let explicacion = '';
+            let funcionMostrar = funcion;
+            
+            switch(funcion) {
+                case 'x^2':
+                    funcionMostrar = 'x²';
+                    if (valor === '2') {
+                        limite = '4';
+                        explicacion = 'lim x² = 2² = 4 cuando x→2';
+                    } else if (valor === '0') {
+                        limite = '0';
+                        explicacion = 'lim x² = 0² = 0 cuando x→0';
+                    }
+                    break;
+                case '1/x':
+                    funcionMostrar = '1/x';
+                    if (valor === '0') {
+                        limite = 'No existe (∞ por la derecha, -∞ por la izquierda)';
+                        explicacion = 'lim 1/x no existe cuando x→0 porque los límites laterales son diferentes';
+                    } else if (valor === '2') {
+                        limite = '0.5';
+                        explicacion = 'lim 1/x = 1/2 = 0.5 cuando x→2';
+                    } else if (valor === 'infinito') {
+                        limite = '0';
+                        explicacion = 'lim 1/x = 0 cuando x→∞';
+                    }
+                    break;
+                case '(x^2-4)/(x-2)':
+                    funcionMostrar = '(x²-4)/(x-2)';
+                    if (valor === '2') {
+                        limite = '4';
+                        explicacion = 'Factorizando: (x-2)(x+2)/(x-2) = x+2 → lim (x+2) = 4 cuando x→2';
+                    }
+                    break;
+                case '|x|/x':
+                    funcionMostrar = '|x|/x';
+                    if (valor === '0') {
+                        limite = 'No existe';
+                        explicacion = 'lim |x|/x = -1 por la izquierda, = 1 por la derecha cuando x→0';
+                    } else if (valor === '2_izq' || valor === '2_der') {
+                        limite = '1';
+                        explicacion = 'Para x>0, |x|/x = x/x = 1';
+                    }
+                    break;
+                case 'sin(x)/x':
+                    funcionMostrar = 'sen(x)/x';
+                    if (valor === '0') {
+                        limite = '1';
+                        explicacion = 'Límite fundamental: lim sen(x)/x = 1 cuando x→0';
+                    }
+                    break;
+            }
+            
+            let tipoTexto = '';
+            switch(tipo) {
+                case 'finito': tipoTexto = 'Límite Finito'; break;
+                case 'infinito': tipoTexto = 'Límite Infinito'; break;
+                case 'indeterminado': tipoTexto = 'Indeterminación 0/0'; break;
+                case 'laterales': tipoTexto = 'Límites Laterales'; break;
+            }
+            
+            let valorMostrar = valor;
+            if (valor === 'infinito') valorMostrar = '∞';
+            if (valor === '2_izq') valorMostrar = '2⁻ (por la izquierda)';
+            if (valor === '2_der') valorMostrar = '2⁺ (por la derecha)';
+            
+            resultado.innerHTML = `
+                <div style="text-align: left;">
+                    <strong>Tipo:</strong> ${tipoTexto}<br>
+                    <strong>Función:</strong> f(x) = ${funcionMostrar}<br>
+                    <strong>Cuando x → ${valorMostrar}:</strong> lim f(x) = ${limite}<br>
+                    <div style="margin-top: 15px; font-size: 1rem;">
+                        📝 ${explicacion}
+                    </div>
+                </div>
+            `;
+            
+            resultado.classList.add('mostrar');
+        }
+
+        // Visualizador de Continuidad (Gráfico)
+        const canvas = document.getElementById('graficoContinuidad');
+        const ctx = canvas.getContext('2d');
+        const puntoAnalisis = document.getElementById('puntoAnalisis');
+        const valorPunto = document.getElementById('valorPunto');
+        const funcionGrafico = document.getElementById('funcionGrafico');
+        const resultadoContinuidad = document.getElementById('resultadoContinuidad');
+        
+        // Configurar tamaño del canvas
+        canvas.width = canvas.offsetWidth;
+        canvas.height = canvas.offsetHeight;
+        
+        // Actualizar valor del punto de análisis
+        puntoAnalisis.addEventListener('input', function() {
+            valorPunto.textContent = this.value;
+            dibujarGrafico();
+        });
+        
+        funcionGrafico.addEventListener('change', dibujarGrafico);
+        
+        function dibujarGrafico() {
+            const ancho = canvas.width;
+            const alto = canvas.height;
+            const puntoX = parseFloat(puntoAnalisis.value);
+            const tipoFuncion = funcionGrafico.value;
+            
+            // Limpiar canvas
+            ctx.clearRect(0, 0, ancho, alto);
+            
+            // Configurar ejes
+            const escalaX = 30; // píxeles por unidad
+            const escalaY = 30;
+            const origenX = ancho / 2;
+            const origenY = alto / 2;
+            
+            // Dibujar ejes
+            ctx.strokeStyle = '#888';
+            ctx.lineWidth = 1;
+            
+            // Eje X
+            ctx.beginPath();
+            ctx.moveTo(0, origenY);
+            ctx.lineTo(ancho, origenY);
+            ctx.stroke();
+            
+            // Eje Y
+            ctx.beginPath();
+            ctx.moveTo(origenX, 0);
+            ctx.lineTo(origenX, alto);
+            ctx.stroke();
+            
+            // Dibujar función según tipo
+            ctx.strokeStyle = getComputedStyle(document.documentElement).getPropertyValue('--color-continuidad');
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            
+            let funcionContinua = true;
+            let mensaje = '';
+            
+            for (let x = -5; x <= 5; x += 0.01) {
+                let y = 0;
+                
+                switch(tipoFuncion) {
+                    case 'continua':
+                        y = x * x; // x²
+                        funcionContinua = true;
+                        mensaje = 'f(x) = x² es continua en todos los puntos';
+                        break;
+                    case 'discontinua_evitable':
+                        if (Math.abs(x - 1) < 0.01) {
+                            // Discontinuidad evitable en x=1
+                            continue;
+                        }
+                        y = (x*x - 1) / (x - 1); // (x²-1)/(x-1) = x+1 para x≠1
+                        funcionContinua = false;
+                        mensaje = 'f(x) = (x²-1)/(x-1) tiene discontinuidad evitable en x=1';
+                        break;
+                    case 'discontinua_salto':
+                        y = x < 1 ? x : x + 2; // Salto en x=1
+                        funcionContinua = false;
+                        mensaje = 'Función con discontinuidad de salto en x=1';
+                        break;
+                    case 'discontinua_infinita':
+                        if (Math.abs(x) < 0.1) continue; // Evitar división por cero
+                        y = 1 / x;
+                        funcionContinua = false;
+                        mensaje = 'f(x) = 1/x tiene discontinuidad infinita en x=0';
+                        break;
+                }
+                
+                const pixelX = origenX + x * escalaX;
+                const pixelY = origenY - y * escalaY;
+                
+                if (x === -5) {
+                    ctx.moveTo(pixelX, pixelY);
+                } else {
+                    ctx.lineTo(pixelX, pixelY);
+                }
+            }
+            
+            ctx.stroke();
+            
+            // Dibujar punto de análisis
+            ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--color-limite');
+            ctx.beginPath();
+            const pixelPuntoX = origenX + puntoX * escalaX;
+            let pixelPuntoY = 0;
+            
+            // Calcular y en el punto según la función
+            switch(tipoFuncion) {
+                case 'continua':
+                    pixelPuntoY = origenY - (puntoX * puntoX) * escalaY;
+                    break;
+                case 'discontinua_evitable':
+                    if (Math.abs(puntoX - 1) < 0.1) {
+                        // Punto de discontinuidad
+                        pixelPuntoY = origenY - 2 * escalaY; // Valor del límite
+                    } else {
+                        pixelPuntoY = origenY - ((puntoX*puntoX - 1) / (puntoX - 1)) * escalaY;
+                    }
+                    break;
+                case 'discontinua_salto':
+                    pixelPuntoY = origenY - (puntoX < 1 ? puntoX : puntoX + 2) * escalaY;
+                    break;
+                case 'discontinua_infinita':
+                    if (Math.abs(puntoX) < 0.1) {
+                        pixelPuntoY = puntoX > 0 ? 0 : alto; // Fuera del canvas
+                    } else {
+                        pixelPuntoY = origenY - (1 / puntoX) * escalaY;
+                    }
+                    break;
+            }
+            
+            if (pixelPuntoY >= 0 && pixelPuntoY <= alto) {
+                ctx.arc(pixelPuntoX, pixelPuntoY, 8, 0, Math.PI * 2);
+                ctx.fill();
+                
+                // Mostrar coordenadas
+                ctx.fillStyle = '#333';
+                ctx.font = '12px Arial';
+                ctx.fillText(`(${puntoX.toFixed(1)}, ${(puntoX*puntoX).toFixed(1)})`, pixelPuntoX + 10, pixelPuntoY - 10);
+            }
+            
+            // Mostrar mensaje de continuidad
+            resultadoContinuidad.innerHTML = `
+                <div style="text-align: left;">
+                    <strong>Análisis en x = ${puntoX.toFixed(1)}:</strong><br>
+                    ${mensaje}<br>
+                    <div style="margin-top: 10px; font-size: 1rem;">
+                        ${funcionContinua ? '✅ Función continua en este punto' : '❌ Función discontinua en este punto'}
+                    </div>
+                </div>
+            `;
+            
+            resultadoContinuidad.classList.add('mostrar');
+        }
+        
+        // Inicializar gráfico
+        window.addEventListener('resize', function() {
+            canvas.width = canvas.offsetWidth;
+            canvas.height = canvas.offsetHeight;
+            dibujarGrafico();
+        });
+        
+        dibujarGrafico();
+
+        // Botón de scroll
+        const botonScroll = document.getElementById('botonScroll');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 500) {
+                botonScroll.classList.add('visible');
+            } else {
+                botonScroll.classList.remove('visible');
+            }
+        });
+
+        function irArriba() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
+        // Animaciones de entrada con Intersection Observer
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        });
+
+        // Observar elementos para animaciones
+        document.querySelectorAll('.animacion-entrada').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Inicializar al cargar
+        window.addEventListener('load', function() {
+            console.log('📐 Guía de Límites y Continuidad cargada');
+            console.log('📚 Incluye: simuladores, ejercicios interactivos, visualizador gráfico');
+            
+            // Mostrar mensaje de bienvenida
+            setTimeout(() => {
+                const resultado = document.getElementById('resultadoLimite');
+                if (resultado) {
+                    resultado.innerHTML = '💡 ¡Prueba los simuladores interactivos y el visualizador gráfico!';
+                    resultado.classList.add('mostrar');
+                    setTimeout(() => {
+                        resultado.classList.remove('mostrar');
+                    }, 3000);
+                }
+            }, 2000);
+        });
+    </script>
+
+  <script defer src="/assets/site-shell.js"></script>
+</body>
+</html>

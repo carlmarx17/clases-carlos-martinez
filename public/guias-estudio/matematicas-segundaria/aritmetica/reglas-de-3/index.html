@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Regla de 3: El Secreto del Universo - Carlos Martinez Clases</title>
+    <!-- Tailwind CSS para diseño rápido y moderno -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Three.js para las animaciones 3D -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <!-- Iconos (Lucide) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #000;
+            color: #fff;
+            overflow-x: hidden;
+            margin: 0;
+        }
+
+        /* Canvas 3D de fondo */
+        #canvas-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.6;
+        }
+
+        /* Scroll Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 1s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Estilos personalizados tipo "Glassmorphism" */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 1rem;
+        }
+
+        .accent-text {
+            color: #4ade80; /* Verde neón */
+            text-shadow: 0 0 10px rgba(74, 222, 128, 0.5);
+        }
+
+        .physics-spring {
+            transition: height 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            background: repeating-linear-gradient(
+                45deg,
+                #4ade80,
+                #4ade80 10px,
+                #22c55e 10px,
+                #22c55e 20px
+            );
+            box-shadow: 0 0 15px #4ade80;
+        }
+
+        /* Enlaces de contacto */
+        .contact-link {
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .contact-link:hover {
+            color: #4ade80;
+            transform: translateX(5px);
+        }
+
+        /* Ocultar barra de scroll pero permitir scroll */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #000; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #333; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #4ade80; 
+        }
+    </style>
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/assets/site-shell.css">
+  <meta name="site-route" content="/guias-estudio/matematicas-segundaria/aritmetica/reglas-de-3">
+  <meta name="site-category" content="Matemáticas">
+  <meta name="site-label" content="Reglas de 3">
+</head>
+<body>
+
+    <!-- Fondo 3D -->
+    <div id="canvas-container"></div>
+
+    <!-- Contenido Principal -->
+    <main class="relative z-10">
+
+        <!-- Sección 1: Hero / Introducción -->
+        <section class="min-h-screen flex flex-col justify-center items-center text-center px-4">
+            <h1 class="text-6xl md:text-8xl font-black mb-6 tracking-tighter reveal">
+                La Regla de <span class="accent-text">3</span>
+            </h1>
+            <p class="text-xl md:text-2xl text-gray-300 max-w-2xl leading-relaxed reveal delay-200">
+                No es solo para calcular descuentos en el súper. <br>
+                Es el algoritmo base con el que <span class="text-white font-bold">Carlos Martinez Clases</span> te enseña a leer el universo.
+            </p>
+            <div class="mt-12 animate-bounce reveal delay-500">
+                <i data-lucide="chevron-down" class="w-10 h-10 text-green-400"></i>
+            </div>
+        </section>
+
+        <!-- Sección 2: La Intuición (Directa) -->
+        <section class="min-h-screen flex items-center justify-center px-4 py-20">
+            <div class="max-w-6xl w-full grid md:grid-cols-2 gap-12 items-center">
+                <div class="reveal">
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="bg-green-500/20 text-green-400 px-3 py-1 rounded-full text-sm font-mono border border-green-500/30">Concepto 01</span>
+                        <h2 class="text-4xl font-bold">Proporcionalidad Directa</h2>
+                    </div>
+                    <p class="text-gray-300 text-lg mb-4">
+                        Imagina que estamos en una clase. Si te digo: 
+                        <br><br>
+                        <em class="text-white border-l-4 border-green-400 pl-4 block">"Si 1 estudiante resuelve 2 problemas, ¿cuántos problemas resuelven 3 estudiantes (al mismo ritmo)?"</em>
+                    </p>
+                    <p class="text-gray-300 text-lg">
+                        Tu cerebro calcula <strong>6 problemas</strong> al instante. Si una variable sube (estudiantes), la otra también sube (problemas). <br>
+                        Esta es la base de la fórmula lineal: <span class="font-mono text-green-400">y = k · x</span>.
+                    </p>
+                </div>
+                <div class="glass-panel p-8 reveal delay-200 border-l-4 border-l-green-500">
+                    <h3 class="text-2xl font-bold mb-4 text-center">Simulador Directo</h3>
+                    <div class="flex justify-between mb-4 text-gray-400 text-sm font-mono">
+                        <span>ESTUDIANTES (X)</span>
+                        <span>PROBLEMAS (Y)</span>
+                    </div>
+                    
+                    <input type="range" id="beer-slider" min="1" max="10" value="1" class="w-full h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer mb-6 accent-green-500">
+                    
+                    <div class="flex justify-between items-center text-3xl font-mono">
+                        <span id="beer-count" class="text-white">1 👤</span>
+                        <span class="text-green-500">➜</span>
+                        <span id="beer-price" class="accent-text">2 📝</span>
+                    </div>
+                    <div class="mt-4 text-center text-sm text-gray-500 font-mono">
+                        Constante (k): 2 problemas/persona
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección 3: La Trampa (Inversa) -->
+        <section class="min-h-screen flex items-center justify-center px-4 py-20 bg-gray-900/40">
+            <div class="max-w-6xl w-full grid md:grid-cols-2 gap-12 items-center">
+                <div class="glass-panel p-8 reveal order-2 md:order-1 border-l-4 border-l-red-500">
+                    <h3 class="text-2xl font-bold mb-4 text-center">Simulador Inverso</h3>
+                    <div class="flex justify-between mb-4 text-gray-400 text-sm font-mono">
+                        <span>PINTORES (X)</span>
+                        <span>TIEMPO (Y)</span>
+                    </div>
+                    
+                    <input type="range" id="inverse-slider" min="1" max="10" value="1" class="w-full h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer mb-6 accent-red-500">
+                    
+                    <div class="flex justify-between items-center text-3xl font-mono">
+                        <span id="painter-count" class="text-white">1 🎨</span>
+                        <span class="text-red-500">➜</span>
+                        <span id="time-display" class="text-red-400">12 h</span>
+                    </div>
+                    <div class="mt-4 text-center text-sm text-gray-500 font-mono">
+                        Constante (k): 12 horas-hombre<br>
+                        (Y = k / X)
+                    </div>
+                </div>
+
+                <div class="reveal order-1 md:order-2">
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="bg-red-500/20 text-red-400 px-3 py-1 rounded-full text-sm font-mono border border-red-500/30">Concepto 02</span>
+                        <h2 class="text-4xl font-bold">¡Cuidado! Proporcionalidad Inversa</h2>
+                    </div>
+                    <p class="text-gray-300 text-lg mb-4">
+                        Aquí es donde muchos fallan en física. No todo sube cuando lo otro sube.
+                        <br><br>
+                        <em class="text-white border-l-4 border-red-400 pl-4 block">"Si 1 pintor tarda 12 horas en pintar una pared, ¿cuánto tardarán 2 pintores?"</em>
+                    </p>
+                    <p class="text-gray-300 text-lg">
+                        ¿6 horas, verdad? <br>
+                        Aquí, si <strong>multiplicas</strong> los trabajadores, <strong>divides</strong> el tiempo. 
+                        En el universo, esto crea ecuaciones curvas como la Ley de Boyle en gases o la Gravedad (que disminuye con la distancia).
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección 4: De la Observación a la Ecuación (Física) -->
+        <section class="min-h-screen bg-gradient-to-b from-transparent via-gray-900 to-transparent flex items-center justify-center px-4 py-20">
+            <div class="max-w-3xl text-center">
+                <h2 class="text-5xl font-bold mb-8 reveal">Hackeando la Realidad</h2>
+                <div class="text-left space-y-6 text-xl text-gray-300 reveal">
+                    <p>
+                        Los físicos no inventan fórmulas, las descubren usando la Regla de 3.
+                        Cuando Isaac Newton o Robert Hooke observaban la naturaleza, buscaban estas relaciones.
+                    </p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-8">
+                        <div class="glass-panel p-4 text-center">
+                            <p class="text-sm text-green-400 mb-2 font-mono">SI ES DIRECTA</p>
+                            <p class="font-bold text-white">A / B = Constante (k)</p>
+                            <p class="text-xs text-gray-500 mt-2">Ej: Ley de Hooke</p>
+                        </div>
+                        <div class="glass-panel p-4 text-center">
+                            <p class="text-sm text-red-400 mb-2 font-mono">SI ES INVERSA</p>
+                            <p class="font-bold text-white">A · B = Constante (k)</p>
+                            <p class="text-xs text-gray-500 mt-2">Ej: Presión vs Volumen</p>
+                        </div>
+                    </div>
+                    <p>
+                        Al despejar esa "Constante" (k), obtenemos la ecuación que nos permite predecir el futuro. Veamos un ejemplo práctico:
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección 5: Laboratorio Interactivo (Ley de Hooke) -->
+        <section class="min-h-screen flex flex-col items-center justify-center px-4 py-20">
+            <h2 class="text-4xl font-bold mb-12 text-center reveal">Ejemplo Real: La Ley del Resorte</h2>
+            
+            <div class="grid md:grid-cols-2 gap-12 w-full max-w-5xl">
+                <!-- Controles y Explicación -->
+                <div class="space-y-6 reveal">
+                    <p class="text-lg text-gray-300">
+                        Si aplicas Fuerza a un resorte, se estira una distancia 'x'.
+                        Si duplicas la fuerza, se duplica el estiramiento. Es una <strong>Regla de 3 Directa</strong>.
+                    </p>
+                    <ul class="list-disc pl-5 text-gray-400 space-y-2">
+                        <li>Fuerza (F) es proporcional a Estiramiento (x).</li>
+                        <li>Matemáticamente: <span class="text-white">F / x = k</span></li>
+                        <li>La Ecuación final: <span class="accent-text text-xl font-bold">F = k · x</span></li>
+                    </ul>
+                    
+                    <div class="glass-panel p-6 mt-6">
+                        <label class="block text-sm font-bold mb-2 flex items-center gap-2">
+                            <i data-lucide="chevrons-right" class="w-4 h-4 text-green-400"></i> Aplica Fuerza (Newtons)
+                        </label>
+                        <input type="range" id="force-slider" min="0" max="100" value="20" class="w-full h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer accent-green-500">
+                        <div class="flex justify-between mt-2 font-mono">
+                            <span>0 N</span>
+                            <span id="force-display" class="accent-text">20 N</span>
+                            <span>100 N</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Visualización Gráfica -->
+                <div class="glass-panel p-8 flex flex-col items-center justify-start h-96 relative reveal delay-200 bg-gray-900 border-t border-t-green-500/50">
+                    <div class="w-full border-t-4 border-gray-500 absolute top-0 left-0"></div>
+                    
+                    <!-- El Resorte Visual -->
+                    <div class="relative w-24 mx-auto mt-0">
+                        <div id="spring-visual" class="physics-spring w-4 mx-auto rounded-b-lg" style="height: 50px;"></div>
+                        
+                        <!-- La Masa / Peso -->
+                        <div id="weight-box" class="w-16 h-16 bg-gray-700 border-2 border-white flex items-center justify-center font-bold text-white mx-auto mt-0 transition-all duration-300 shadow-xl z-10">
+                            M
+                        </div>
+                        
+                        <!-- Flecha de vector -->
+                        <div id="arrow-vector" class="w-1 bg-red-500 mx-auto mt-1 transition-all duration-300" style="height: 20px;"></div>
+                        <span class="text-red-500 text-xs text-center block w-full">Fuerza</span>
+                    </div>
+
+                    <div class="absolute bottom-4 right-4 text-right font-mono text-sm text-gray-400">
+                        Estiramiento (x): <span id="stretch-val" class="text-white">...</span> cm<br>
+                        Constante (k): 0.5 N/cm
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección 6: Footer y Contacto -->
+        <footer class="bg-gray-900 border-t border-gray-800 pt-16 pb-8 px-4 mt-20">
+            <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 mb-12">
+                
+                <!-- Columna Izquierda: Branding -->
+                <div>
+                    <h2 class="text-3xl font-black mb-4 tracking-tighter text-white">
+                        Carlos Martinez <span class="accent-text">Clases</span>
+                    </h2>
+                    <p class="text-gray-400 text-sm max-w-sm mb-6">
+                        Desmitificando las matemáticas y la física. Transformamos conceptos abstractos en conocimiento intuitivo para que entiendas el lenguaje del universo.
+                    </p>
+                    <div class="flex space-x-4">
+                        <!-- Redes Sociales Simuladas -->
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-green-500 hover:text-black transition text-white">
+                            <i data-lucide="facebook" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-green-500 hover:text-black transition text-white">
+                            <i data-lucide="instagram" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-green-500 hover:text-black transition text-white">
+                            <i data-lucide="youtube" class="w-5 h-5"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Columna Derecha: Contacto Específico -->
+                <div class="glass-panel p-8">
+                    <h3 class="text-xl font-bold mb-6 border-b border-gray-700 pb-2">Contáctanos</h3>
+                    <div class="space-y-4">
+                        <a href="mailto:infocursos@clasescarlosmartinez.site" class="contact-link text-gray-300 block">
+                            <i data-lucide="mail" class="text-green-400 w-5 h-5"></i>
+                            <span>infocursos@clasescarlosmartinez.site</span>
+                        </a>
+                        
+                        <a href="https://wa.me/573103106954" target="_blank" class="contact-link text-gray-300 block">
+                            <i data-lucide="phone" class="text-green-400 w-5 h-5"></i>
+                            <span class="font-mono">+57 310 310 6954</span>
+                        </a>
+                        
+                        <div class="mt-6 pt-4 border-t border-gray-700 text-sm text-gray-500">
+                            <p class="flex items-center gap-2">
+                                <i data-lucide="clock" class="w-4 h-4"></i>
+                                Lunes a Viernes: 8:00 AM - 6:00 PM
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Copyright -->
+            <div class="text-center border-t border-gray-800 pt-8 text-gray-600 text-sm flex flex-col md:flex-row justify-center items-center gap-2">
+                <span>&copy; 2024 Contenido propiedad de <strong class="text-gray-400">Carlos Martinez Clases</strong>.</span>
+                <span class="hidden md:inline">|</span>
+                <span>Todos los derechos reservados.</span>
+            </div>
+        </footer>
+
+    </main>
+
+    <!-- Scripts de Lógica y Animación -->
+    <script>
+        // Inicializar Iconos Lucide
+        lucide.createIcons();
+
+        // --- 1. CONFIGURACIÓN THREE.JS (FONDO INTERACTIVO) ---
+        const initThreeJS = () => {
+            const container = document.getElementById('canvas-container');
+            const scene = new THREE.Scene();
+            
+            // Cámara
+            const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            camera.position.z = 50;
+
+            // Renderizador
+            const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            container.appendChild(renderer.domElement);
+
+            // Partículas (Nodos)
+            const geometry = new THREE.BufferGeometry();
+            const count = 350; // Más denso
+            const positions = new Float32Array(count * 3);
+            
+            for(let i = 0; i < count * 3; i++) {
+                positions[i] = (Math.random() - 0.5) * 160; 
+            }
+            
+            geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+            
+            const material = new THREE.PointsMaterial({
+                color: 0x4ade80, // Verde neón
+                size: 0.6,
+                transparent: true,
+                opacity: 0.8
+            });
+
+            const particles = new THREE.Points(geometry, material);
+            scene.add(particles);
+
+            // Líneas de conexión
+            const lineMaterial = new THREE.LineBasicMaterial({
+                color: 0x4ade80,
+                transparent: true,
+                opacity: 0.12
+            });
+            const linesGeometry = new THREE.BufferGeometry();
+            const lines = new THREE.LineSegments(linesGeometry, lineMaterial);
+            scene.add(lines);
+
+            let mouseX = 0;
+            let mouseY = 0;
+            let targetX = 0;
+            let targetY = 0;
+
+            document.addEventListener('mousemove', (event) => {
+                mouseX = (event.clientX - window.innerWidth / 2) * 0.1;
+                mouseY = (event.clientY - window.innerHeight / 2) * 0.1;
+            });
+
+            const animate = () => {
+                requestAnimationFrame(animate);
+
+                targetX = mouseX * 0.05;
+                targetY = mouseY * 0.05;
+
+                particles.rotation.y += 0.0015;
+                particles.rotation.x += (targetY - particles.rotation.x) * 0.05;
+                particles.rotation.y += (targetX - particles.rotation.y) * 0.05;
+
+                lines.rotation.copy(particles.rotation);
+                camera.position.z = 50 + Math.sin(Date.now() * 0.0005) * 5;
+
+                renderer.render(scene, camera);
+            };
+
+            animate();
+
+            window.addEventListener('resize', () => {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+            });
+        };
+
+        // --- 2. LÓGICA DE LA PÁGINA ---
+
+        const setupScrollAnimations = () => {
+            const reveals = document.querySelectorAll('.reveal');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, { threshold: 0.1 });
+            reveals.forEach(el => observer.observe(el));
+        };
+
+        const setupDirectSimulator = () => {
+            const slider = document.getElementById('beer-slider');
+            const countDisplay = document.getElementById('beer-count');
+            const priceDisplay = document.getElementById('beer-price');
+            const unitRate = 2; // Problemas por estudiante
+
+            slider.addEventListener('input', (e) => {
+                const val = e.target.value;
+                countDisplay.innerText = `${val} 👤`;
+                priceDisplay.innerText = `${val * unitRate} 📝`;
+            });
+        };
+
+        const setupInverseSimulator = () => {
+            const slider = document.getElementById('inverse-slider');
+            const painterDisplay = document.getElementById('painter-count');
+            const timeDisplay = document.getElementById('time-display');
+            const totalWork = 12; // 1 pintor tarda 12 horas
+
+            slider.addEventListener('input', (e) => {
+                const val = parseInt(e.target.value);
+                const time = (totalWork / val).toFixed(1);
+                
+                painterDisplay.innerText = `${val} 🎨`;
+                // Mostrar horas completas si es entero, o decimal si no
+                const formattedTime = time.endsWith('.0') ? parseInt(time) : time;
+                timeDisplay.innerText = `${formattedTime} h`;
+            });
+        };
+
+        const setupPhysicsLab = () => {
+            const slider = document.getElementById('force-slider');
+            const display = document.getElementById('force-display');
+            const spring = document.getElementById('spring-visual');
+            const stretchVal = document.getElementById('stretch-val');
+            const vector = document.getElementById('arrow-vector');
+            const k = 0.5;
+
+            slider.addEventListener('input', (e) => {
+                const Force = parseInt(e.target.value);
+                display.innerText = `${Force} N`;
+                
+                const baseHeight = 50; 
+                const stretch = Force * 2.5; 
+                
+                spring.style.height = `${baseHeight + stretch}px`;
+                vector.style.height = `${Force}px`; 
+                stretchVal.innerText = (Force / k).toFixed(1);
+            });
+        };
+
+        window.addEventListener('load', () => {
+            initThreeJS();
+            setupScrollAnimations();
+            setupDirectSimulator();
+            setupInverseSimulator();
+            setupPhysicsLab();
+        });
+
+    </script>
+
+  <script defer src="/assets/site-shell.js"></script>
+</body>
+</html>

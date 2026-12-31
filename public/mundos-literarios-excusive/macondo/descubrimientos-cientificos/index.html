@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Laboratorio de Melquíades | Tutorías Carlos Sibaja</title>
+    
+    <!-- Tipografías de Google -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Space+Grotesk:wght@300;500;700&family=Special+Elite&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome para iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- MathJax para Fórmulas Científicas/Alquímicas -->
+    
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    
+    <style>
+        :root {
+            --primary: #d4af37; /* Oro Alquímico */
+            --primary-glow: rgba(212, 175, 55, 0.4);
+            --secondary: #8e44ad; /* Púrpura Sabiduría */
+            --accent: #e67e22; /* Óxido/Fuego */
+            --bg-dark: #0a0a0d;
+            --card-bg: rgba(25, 25, 30, 0.85);
+            --card-border: rgba(212, 175, 55, 0.2);
+            --text-main: #f0f0f5;
+            --text-dim: #aaaaaa;
+            --radius: 24px;
+            --font-magic: 'Special Elite', cursive;
+            --shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* --- Fondo de Polvo de Oro Animado Mejorado --- */
+        #goldfield {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            background: radial-gradient(ellipse at center, #1a1a2e 0%, #050508 100%);
+        }
+
+        .contenedor { max-width: 1100px; margin: 0 auto; padding: 30px 20px; }
+
+        /* --- Hero Mejorado --- */
+        .hero {
+            height: 75vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, rgba(212, 175, 55, 0.1) 0%, transparent 70%);
+            z-index: -1;
+        }
+
+        .hero h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(2.8rem, 9vw, 5.5rem);
+            font-weight: 800;
+            background: linear-gradient(to bottom, #fff 30%, var(--primary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 15px;
+            letter-spacing: -1px;
+            text-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero p {
+            font-family: var(--font-magic);
+            color: var(--primary);
+            font-size: 1.4rem;
+            letter-spacing: 3px;
+            margin-bottom: 25px;
+        }
+
+        .hero-subtitle {
+            max-width: 700px;
+            font-size: 1.2rem;
+            color: var(--text-dim);
+            font-weight: 300;
+            line-height: 1.6;
+        }
+
+        /* --- Tarjetas Glass Mejoradas --- */
+        .tarjeta {
+            background: linear-gradient(145deg, rgba(30, 30, 35, 0.9), rgba(20, 20, 25, 0.95));
+            backdrop-filter: blur(15px);
+            border: 1px solid var(--card-border);
+            padding: 50px;
+            border-radius: var(--radius);
+            margin-bottom: 80px;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .tarjeta:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
+        }
+
+        .tarjeta::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+        }
+
+        h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.5rem;
+            color: white;
+            margin-bottom: 35px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        h2 span {
+            color: var(--primary);
+            background: rgba(212, 175, 55, 0.1);
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: 700;
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+        }
+
+        /* --- Citas del Libro --- */
+        .cita-libro {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), rgba(142, 68, 173, 0.1));
+            border-left: 5px solid var(--primary);
+            padding: 30px;
+            border-radius: 16px;
+            margin: 30px 0;
+            font-family: var(--font-magic);
+            font-size: 1.1rem;
+            line-height: 1.8;
+            position: relative;
+            font-style: italic;
+        }
+
+        .cita-libro::before {
+            content: '"';
+            position: absolute;
+            top: -10px;
+            left: 15px;
+            font-size: 4rem;
+            color: rgba(212, 175, 55, 0.3);
+            font-family: serif;
+        }
+
+        .cita-autor {
+            text-align: right;
+            margin-top: 15px;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        /* --- Video Frame Mejorado --- */
+        .video-frame {
+            width: 100%;
+            border-radius: 18px;
+            border: 2px solid var(--primary);
+            box-shadow: 0 0 50px var(--primary-glow);
+            margin: 40px 0;
+            overflow: hidden;
+            aspect-ratio: 16 / 9;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .video-frame:hover {
+            box-shadow: 0 0 70px var(--primary-glow);
+            transform: scale(1.01);
+        }
+
+        .video-frame iframe { 
+            width: 100%; 
+            height: 100%; 
+            border: none; 
+        }
+
+        /* --- Imagen de Separación de Oro Mejorada --- */
+        .image-frame {
+            width: 100%;
+            border-radius: 18px;
+            border: 2px solid var(--primary);
+            box-shadow: 0 0 40px rgba(212, 175, 55, 0.3);
+            margin: 40px 0;
+            overflow: hidden;
+            aspect-ratio: 16 / 9;
+            position: relative;
+        }
+
+        .image-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+
+        .image-frame:hover img {
+            transform: scale(1.05);
+        }
+
+        .image-caption {
+            text-align: center;
+            margin-top: 15px;
+            color: var(--text-dim);
+            font-size: 0.9rem;
+            font-style: italic;
+        }
+
+        /* --- Grid de Ciencia Mejorado --- */
+        .grid-ciencia {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .item-inventario {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 35px;
+            border-radius: 18px;
+            border-left: 5px solid var(--secondary);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .item-inventario:hover {
+            transform: translateY(-8px);
+            background: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .item-inventario i {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .resaltado { 
+            color: var(--primary); 
+            font-weight: 800; 
+            font-size: 1.3rem;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        /* --- Cuadro Matemático Mejorado --- */
+        .math-card {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), rgba(142, 68, 173, 0.1));
+            color: white;
+            padding: 45px;
+            border-radius: 20px;
+            margin: 40px 0;
+            text-align: center;
+            font-size: 1.8rem;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .math-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.05) 0%, transparent 70%);
+            z-index: 0;
+        }
+
+        .math-card > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .math-card p {
+            font-size: 1.2rem;
+            color: var(--text-dim);
+            margin-top: 20px;
+        }
+
+        /* --- Sección de Método Científico Mejorada --- */
+        .metodo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+
+        .paso-metodo {
+            background: rgba(230, 126, 34, 0.1);
+            padding: 30px;
+            border-radius: 16px;
+            border-top: 4px solid var(--accent);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .paso-metodo:hover {
+            transform: translateY(-5px);
+        }
+
+        .paso-numero {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--accent);
+            margin-bottom: 15px;
+        }
+
+        /* --- Explicación Expandida --- */
+        .explicacion-expandida {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 18px;
+            padding: 35px;
+            margin: 40px 0;
+            border: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .explicacion-expandida h3 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .explicacion-expandida h3 i {
+            color: var(--primary);
+        }
+
+        /* --- Quiz ICFES Mejorado --- */
+        .quiz-section {
+            background: linear-gradient(145deg, rgba(212, 175, 55, 0.05), rgba(20, 20, 25, 0.9));
+            padding: 50px;
+            border-radius: var(--radius);
+            border: 1px solid var(--primary);
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .quiz-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+        }
+
+        .quiz-header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .quiz-header i {
+            font-size: 3rem;
+            color: var(--primary);
+        }
+
+        .pregunta-card {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 35px;
+            border-radius: 20px;
+            margin-top: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .opcion {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            border-radius: 12px;
+            margin: 15px 0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            gap: 20px;
+            border: 1px solid transparent;
+            align-items: center;
+        }
+
+        .opcion:hover { 
+            background: rgba(212, 175, 55, 0.15); 
+            transform: translateX(10px); 
+            border-color: rgba(212, 175, 55, 0.3);
+        }
+
+        .opcion.correcta { 
+            background: rgba(46, 204, 113, 0.2) !important; 
+            border-color: #2ecc71;
+        }
+
+        .opcion.incorrecta { 
+            background: rgba(231, 76, 60, 0.2) !important; 
+            border-color: #e74c3c;
+        }
+
+        .opcion-letra {
+            background: rgba(255, 255, 255, 0.1);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            color: var(--primary);
+            flex-shrink: 0;
+        }
+
+        .opcion.correcta .opcion-letra,
+        .opcion.incorrecta .opcion-letra {
+            color: white;
+        }
+
+        /* --- Footer Mejorado --- */
+        .footer {
+            background: linear-gradient(to top, rgba(212, 175, 55, 0.05), transparent);
+            padding: 80px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--primary), transparent);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+
+        .contact-card {
+            background: var(--card-bg);
+            padding: 35px;
+            border-radius: 20px;
+            border: 1px solid var(--card-border);
+            transition: all 0.3s ease;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--primary);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+        }
+
+        .contact-card i {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .contact-card a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 700;
+            display: block;
+            margin-top: 15px;
+            font-size: 1.2rem;
+        }
+
+        /* --- Animaciones --- */
+        .reveal { 
+            opacity: 0; 
+            transform: translateY(40px); 
+            transition: opacity 0.8s ease, transform 0.8s ease; 
+        }
+        
+        .reveal.active { 
+            opacity: 1; 
+            transform: translateY(0); 
+        }
+
+        /* --- Responsive --- */
+        @media (max-width: 768px) {
+            .contenedor { padding: 20px 15px; }
+            .tarjeta { padding: 30px; margin-bottom: 50px; }
+            h2 { font-size: 2rem; }
+            .hero { height: 60vh; }
+            .grid-ciencia, .metodo-grid { grid-template-columns: 1fr; }
+            .math-card { padding: 30px; font-size: 1.4rem; }
+            .cita-libro { padding: 25px 20px; }
+        }
+    </style>
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/assets/site-shell.css">
+  <meta name="site-route" content="/mundos-literarios-excusive/macondo/descubrimientos-cientificos">
+  <meta name="site-category" content="Mundos Literarios">
+  <meta name="site-label" content="Descubrimientos cientificos">
+</head>
+<body>
+
+<canvas id="goldfield"></canvas>
+
+<div class="contenedor">
+    <!-- Hero Mejorado -->
+    <header class="hero reveal">
+        <p><i class="fas fa-scroll"></i> Los Manuscritos de Melquíades</p>
+        <h1>La Ciencia en Macondo</h1>
+        <p class="hero-subtitle">Explorando los principios físicos y químicos detrás de los inventos que Melquíades trajo al pueblo olvidado, y el espíritu científico de José Arcadio Buendía</p>
+    </header>
+
+    <!-- Sección 1: Los Descubrimientos de Melquíades -->
+    <section class="tarjeta reveal">
+        <h2><span>01</span> Los Inventos del Mundo Exterior</h2>
+        <p>Melquíades, el misterioso gitano nómada, trajo a Macondo las maravillas del conocimiento científico que habían sido desarrolladas en el mundo exterior. Cada objeto representaba un enigma por resolver, una puerta hacia la comprensión del universo que José Arcadio Buendía exploró con una pasión casi obsesiva.</p>
+        
+        <div class="cita-libro">
+            "Muchos años después, frente al pelotón de fusilamiento, el coronel Aureliano Buendía había de recordar aquella tarde remota en que su padre lo llevó a conocer el hielo. Macondo era entonces una aldea de veinte casas de barro y cañabrava construidas a la orilla de un río de aguas diáfanas que se precipitaban por un lecho de piedras pulidas, blancas y enormes como huevos prehistóricos."
+            <div class="cita-autor">— Gabriel García Márquez, Cien años de soledad</div>
+        </div>
+        
+        <div class="video-frame">
+            <iframe src="https://drive.google.com/file/d/1hnXHHbI_OCtKcZUWLvJb1c7mm1goyVuv/preview" allow="autoplay" allowfullscreen></iframe>
+        </div>
+
+        <div class="explicacion-expandida">
+            <h3><i class="fas fa-microscope"></i> El Contexto Histórico-Científico</h3>
+            <p>Cuando Melquíades llegó a Macondo a principios del siglo XIX, Europa vivía la Revolución Científica. Sus inventos representaban avances que estaban transformando la comprensión del mundo:</p>
+            <ul style="margin-left: 20px; margin-top: 15px; line-height: 1.8;">
+                <li><strong>Imanes:</strong> Relacionados con los descubrimientos de William Gilbert sobre el magnetismo terrestre (1600)</li>
+                <li><strong>Lupa gigante:</strong> Basada en los principios ópticos desarrollados por científicos como Kepler y Newton</li>
+                <li><strong>Catalejo:</strong> Instrumento perfeccionado por Galileo para observaciones astronómicas</li>
+            </ul>
+        </div>
+
+        <div class="grid-ciencia">
+            <div class="item-inventario">
+                <i class="fas fa-magnet"></i>
+                <span class="resaltado">Los Imanes Gigantes</span>
+                <p>José Arcadio creía fervientemente que estos imanes extraerían oro de la tierra. En realidad, estos objetos demostraban el <strong>ferromagnetismo</strong> y la existencia de campos magnéticos, principios fundamentales que posteriormente explicarían el funcionamiento de la brújula, los motores eléctricos y los generadores.</p>
+            </div>
+            
+            <div class="item-inventario">
+                <i class="fas fa-search"></i>
+                <span class="resaltado">La Lupa Colosal</span>
+                <p>Este instrumento representaba un experimento avanzado de <strong>óptica geométrica</strong>. Al concentrar los rayos solares paralelos en un único punto focal, demostraba la conversión eficiente de energía lumínica en energía térmica, principio precursor de los hornos solares modernos y sistemas de concentración fotovoltaica.</p>
+            </div>
+            
+            <div class="item-inventario">
+                <i class="fas fa-star"></i>
+                <span class="resaltado">El Catalejo Astronómico</span>
+                <p>Con este instrumento, José Arcadio redescubrió empíricamente que <strong>"la tierra es redonda como una naranja"</strong>, anticipándose a confirmaciones científicas mediante la observación sistemática de eclipses, fases lunares y posiciones estelares a lo largo del año.</p>
+            </div>
+        </div>
+        
+        <div class="cita-libro">
+            "Melquíades, que era un hombre honrado, le previno: 'Para eso no sirven'. Pero José Arcadio Buendía no creía en aquel tiempo en la honradez de los gitanos, así que cambió su mulo y una partida de chivos por los dos imanes."
+            <div class="cita-autor">— Gabriel García Márquez, Cien años de soledad</div>
+        </div>
+    </section>
+
+    <!-- Sección 2: La Separación del Oro -->
+    <section class="tarjeta reveal">
+        <h2><span>02</span> La Alquimia y Metalurgia</h2>
+        <p>José Arcadio Buendía dedicó meses obsesivos a intentar separar el oro de otros metales, un proceso que en la ciencia moderna conocemos como <strong>metalurgia extractiva</strong>. Esta búsqueda involucra principios fundamentales de densidad, reactividad química, estados de la materia y termodinámica.</p>
+        
+        <div class="image-frame">
+            <img src="https://drive.google.com/thumbnail?id=1B4_hXmWxSNuYd9bIuCbuqp2XBgc4NcH2&sz=w1000" 
+                 alt="Proceso de separación de oro mediante técnicas alquímicas"
+                 onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80';">
+        </div>
+        <div class="image-caption">Representación de técnicas de separación de oro: amalgamación, copelación y separación por densidad</div>
+        
+        <div class="cita-libro">
+            "Empezó por explorar los alrededores, inclusive el fondo del río, arrastrando los dos lingotes de hierro y recitando en voz alta el conjuro de Melquíades. Lo único que logró desenterrar fue una armadura del siglo XV con todas sus partes soldadas por un cascote de óxido, cuyo interior tenía la resonancia hueca de un enorme calabazo lleno de piedras."
+            <div class="cita-autor">— Gabriel García Márquez, Cien años de soledad</div>
+        </div>
+
+        <div class="math-card">
+            \[ \rho_{oro} = 19.3\ g/cm^3 \quad \rho_{cuarzo} = 2.65\ g/cm^3 \quad \rho_{pirita} = 5.0\ g/cm^3 \]
+            <p>La separación gravitatoria aprovecha la diferencia significativa de densidad entre el oro (19.3 g/cm³) y los minerales comunes que lo acompañan (2-5 g/cm³).</p>
+        </div>
+
+        <div class="explicacion-expandida">
+            <h3><i class="fas fa-flask-vial"></i> Procesos Metalúrgicos Históricos</h3>
+            <p>Las técnicas que José Arcadio intentó redescubrir tienen fundamentos científicos precisos:</p>
+            
+            <div class="grid-ciencia" style="margin-top: 20px;">
+                <div class="item-inventario">
+                    <i class="fas fa-tint"></i>
+                    <span class="resaltado">Amalgamación con Mercurio</span>
+                    <p>Técnica utilizada desde la antigüedad donde el mercurio (Hg) forma una amalgama líquida con partículas microscópicas de oro. La ecuación química básica es: Au + Hg → AuHg. Posteriormente, el mercurio se evapora mediante calentamiento, dejando el oro puro.</p>
+                </div>
+                
+                <div class="item-inventario">
+                    <i class="fas fa-fire"></i>
+                    <span class="resaltado">Copelación</span>
+                    <p>Proceso de calentamiento a altas temperaturas (≈1100°C) en un crisol especial de material poroso (copela). Los metales básicos como plomo, cobre y plata se oxidan y son absorbidos por la copela, mientras que el oro, siendo noble, no reacciona y permanece puro.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="cita-libro">
+            "Pasaba los días en el corredor, soñando despierto con la fabulosa riqueza que había de procurarle la alquimia. Derritió todo el servicio de mesa de la familia, que era de metal bañado en oro, y obtuvo un lingotillo amarillo y poroso que no pudo desprender del fondo del perol."
+            <div class="cita-autor">— Gabriel García Márquez, Cien años de soledad</div>
+        </div>
+    </section>
+
+    <!-- Sección 3: El Espíritu Científico -->
+    <section class="tarjeta reveal">
+        <h2><span>03</span> Ensayo y Error: El Método Científico</h2>
+        <p>José Arcadio Buendía personifica la curiosidad científica pura y el espíritu de investigación independiente. Sin formación académica formal, redescubrió principios fundamentales mediante la observación meticulosa, formulación de hipótesis y experimentación continua.</p>
+        
+        <div class="cita-libro">
+            "La tierra es redonda, como una naranja. José Arcadio Buendía, cuya desaforada imaginación iba siempre más lejos que el ingenio de la naturaleza, y aun más allá del milagro y la magia, pensó que era posible servirse de aquella invención inútil para desenterrar el oro."
+            <div class="cita-autor">— Gabriel García Márquez, Cien años de soledad</div>
+        </div>
+        
+        <div class="metodo-grid">
+            <div class="paso-metodo">
+                <div class="paso-numero">1</div>
+                <h3>Observación</h3>
+                <p>Examinando el mundo con los instrumentos de Melquíades, notó patrones sistemáticos en el movimiento de los astros, el comportamiento de los materiales y los fenómenos naturales.</p>
+            </div>
+            
+            <div class="paso-metodo">
+                <div class="paso-numero">2</div>
+                <h3>Hipótesis</h3>
+                <p>Postuló teorías como "la tierra debe ser redonda", "los imanes atraen metales específicos" y "la luz concentrada genera calor intenso".</p>
+            </div>
+            
+            <div class="paso-metodo">
+                <div class="paso-numero">3</div>
+                <h3>Experimentación</h3>
+                <p>Dedicó días y noches completas a probar sus teorías, fallando repetidamente pero documentando meticulosamente cada resultado y anomalía observada.</p>
+            </div>
+            
+            <div class="paso-metodo">
+                <div class="paso-numero">4</div>
+                <h3>Conclusión</h3>
+                <p>Llegó a verdades científicas mediante la perseverancia y el análisis crítico de sus errores, refinando continuamente sus métodos.</p>
+            </div>
+        </div>
+
+        <div class="explicacion-expandida">
+            <h3><i class="fas fa-brain"></i> El Pensamiento Científico vs. Pensamiento Mágico</h3>
+            <p>En Macondo, García Márquez explora la frontera entre el pensamiento científico y el pensamiento mágico:</p>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; margin-top: 20px;">
+                <div style="background: rgba(46, 204, 113, 0.1); padding: 25px; border-radius: 12px; border-left: 4px solid #2ecc71;">
+                    <h4 style="color: #2ecc71; margin-bottom: 10px;">Pensamiento Científico</h4>
+                    <ul style="margin-left: 20px; line-height: 1.7;">
+                        <li>Basado en evidencia observable</li>
+                        <li>Metodología sistemática</li>
+                        <li>Resultados reproducibles</li>
+                        <li>Explicaciones causales</li>
+                    </ul>
+                </div>
+                <div style="background: rgba(142, 68, 173, 0.1); padding: 25px; border-radius: 12px; border-left: 4px solid #8e44ad;">
+                    <h4 style="color: #8e44ad; margin-bottom: 10px;">Pensamiento Mágico</h4>
+                    <ul style="margin-left: 20px; line-height: 1.7;">
+                        <li>Basado en creencias y tradiciones</li>
+                        <li>Explicaciones sobrenaturales</li>
+                        <li>Resultados no verificables</li>
+                        <li>Conexiones simbólicas</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="cita-libro">
+            "Fue así como empezaron las tertulias de los martes. Unos meses después, frustrado por los fracasos, José Arcadio Buendía concibió la idea de que era posible servirse del invento para desenterrar el oro, y lo demostró ante Melquíades con un experimento terminante."
+            <div class="cita-autor">— Gabriel García Márquez, Cien años de soledad</div>
+        </div>
+
+        <div style="background: rgba(230, 126, 34, 0.1); border-left: 5px solid var(--accent); padding: 30px; border-radius: 16px; margin-top: 40px;">
+            <h3 style="color: var(--accent); margin-bottom: 15px;"><i class="fas fa-lightbulb"></i> Lección Fundamental para la Ciencia Moderna</h3>
+            <p>El verdadero espíritu científico no consiste en tener siempre razón, sino en <strong>aprender de cada error</strong>. Cada fracaso de José Arcadio representaba un dato valioso para su siguiente experimento, anticipándose así al método científico moderno donde las hipótesis falsadas son tan valiosas como las confirmadas. Esta mentalidad transforma el "fracaso" en "datos", fundamento del progreso científico.</p>
+        </div>
+    </section>
+
+    <!-- Sección 4: Desafío ICFES -->
+    <section class="tarjeta quiz-section reveal">
+        <div class="quiz-header">
+            <i class="fas fa-graduation-cap"></i>
+            <h2 style="margin-bottom: 0;">Entrenamiento ICFES: Ciencia y Método</h2>
+        </div>
+        
+        <div class="pregunta-card">
+            <p><strong>PREGUNTA 1:</strong> José Arcadio Buendía intenta usar una lupa gigante para concentrar los rayos del sol y quemar objetos a distancia. Desde la física óptica, este fenómeno ocurre porque la lupa actúa como una:</p>
+            
+            <div class="opcion" onclick="responder(this, 1, true, '¡Exacto! Las lentes convergentes concentran los rayos paralelos en un punto focal, aumentando la densidad de energía hasta generar calor suficiente para la combustión. Este principio se utiliza en hornos solares y sistemas de concentración fotovoltaica.')">
+                <div class="opcion-letra">A</div>
+                <div>Lente convergente que concentra los rayos en el punto focal.</div>
+            </div>
+            
+            <div class="opcion" onclick="responder(this, 1, false, 'Las lentes divergentes dispersan la luz, reduciendo la densidad de energía en lugar de concentrarla, por lo que no podrían generar suficiente calor para la combustión.')">
+                <div class="opcion-letra">B</div>
+                <div>Lente divergente que expande la energía térmica por toda la superficie.</div>
+            </div>
+            
+            <div class="opcion" onclick="responder(this, 1, false, 'Un espejo plano refleja la luz sin concentrarla significativamente en un punto específico. Los espejos cóncavos sí concentran la luz, pero no los planos.')">
+                <div class="opcion-letra">C</div>
+                <div>Superficie reflectante que invierte la polaridad de los fotones.</div>
+            </div>
+            
+            <div id="res1" style="margin-top:25px; font-weight:600; min-height: 40px;"></div>
+        </div>
+
+        <div class="pregunta-card">
+            <p><strong>PREGUNTA 2:</strong> Al intentar extraer oro usando imanes gigantes, José Arcadio fracasa porque el oro, a diferencia del hierro, es un metal:</p>
+            
+            <div class="opcion" onclick="responder(this, 2, false, 'El oro tiene una conductividad eléctrica excelente (4.1×10⁷ S/m), superior a la mayoría de metales, pero esto no determina su comportamiento magnético.')">
+                <div class="opcion-letra">A</div>
+                <div>Con baja conductividad eléctrica.</div>
+            </div>
+            
+            <div class="opcion" onclick="responder(this, 2, true, '¡Correcto! El oro es diamagnético (χ ≈ -3.4×10⁻⁵), lo que significa que es débilmente repelido por campos magnéticos, no atraído como los materiales ferromagnéticos (hierro, níquel, cobalto).')">
+                <div class="opcion-letra">B</div>
+                <div>No ferromagnético (diamagnético).</div>
+            </div>
+            
+            <div class="opcion" onclick="responder(this, 2, false, 'El oro tiene una densidad muy alta (19.3 g/cm³), pero la densidad no afecta directamente su comportamiento magnético. La separación por densidad (bateo) sí es efectiva para oro, pero no la separación magnética.')">
+                <div class="opcion-letra">C</div>
+                <div>De densidad extremadamente baja que escapa a las líneas de campo.</div>
+            </div>
+            
+            <div id="res2" style="margin-top:25px; font-weight:600; min-height: 40px;"></div>
+        </div>
+
+        <div class="pregunta-card">
+            <p><strong>PREGUNTA 3:</strong> El proceso de "ensayo y error" que caracteriza la investigación de José Arcadio Buendía representa qué etapa fundamental del método científico:</p>
+            
+            <div class="opcion" onclick="responder(this, 3, false, 'La publicación es la última etapa del método científico, después de validar los resultados mediante experimentación y revisión.')">
+                <div class="opcion-letra">A</div>
+                <div>Publicación de resultados en revistas especializadas.</div>
+            </div>
+            
+            <div class="opcion" onclick="responder(this, 3, true, '¡Exacto! La experimentación sistemática, incluyendo el análisis de errores y resultados inesperados, es fundamental para refinar hipótesis y llegar a conclusiones válidas. Cada "error" proporciona datos importantes.')">
+                <div class="opcion-letra">B</div>
+                <div>Experimentación sistemática y recolección de datos.</div>
+            </div>
+            
+            <div class="opcion" onclick="responder(this, 3, false, 'La revisión por pares ocurre después de completar la investigación experimental, cuando los resultados se someten al escrutinio de otros expertos en el campo.')">
+                <div class="opcion-letra">C</div>
+                <div>Revisión por pares de las teorías propuestas.</div>
+            </div>
+            
+            <div id="res3" style="margin-top:25px; font-weight:600; min-height: 40px;"></div>
+        </div>
+        
+        <div style="text-align: center; margin-top: 40px;">
+            <button id="reset-quiz" style="background: var(--primary); color: #000; border: none; padding: 15px 35px; border-radius: 50px; font-weight: 700; cursor: pointer; font-size: 1.1rem; display: inline-flex; align-items: center; gap: 10px;">
+                <i class="fas fa-redo"></i> Reiniciar Cuestionario
+            </button>
+        </div>
+    </section>
+
+    <!-- Footer Mejorado -->
+    <footer class="footer reveal">
+        <h2>¿Quieres desentrañar los secretos de Melquíades?</h2>
+        <p style="color: var(--text-dim); max-width: 700px; margin: 0 auto 40px;">Domina la física, química y método científico con tutorías que transforman la curiosidad en conocimiento aplicable para el ICFES y la vida académica.</p>
+        
+        <div class="contact-grid">
+            <div class="contact-card">
+                <i class="fab fa-whatsapp"></i>
+                <h3>Tutoría Personalizada</h3>
+                <p>Clases individuales adaptadas a tus objetivos de aprendizaje</p>
+                <a href="https://wa.me/573103106954">📱 WhatsApp: Carlos Sibaja</a>
+            </div>
+            
+            <div class="contact-card">
+                <i class="fas fa-flask"></i>
+                <h3>Experimentos Prácticos</h3>
+                <p>Demostraciones científicas y ejercicios aplicados al contexto real</p>
+                <a href="mailto:carlossibaja644@gmail.com">📧 Solicitar Material Experimental</a>
+            </div>
+            
+            <div class="contact-card">
+                <i class="fas fa-book-open"></i>
+                <h3>Recursos Literarios-Científicos</h3>
+                <p>Análisis interdisciplinario de ciencia en la literatura universal</p>
+                <a href="#" onclick="alert('Consulta nuestro material especializado sobre ciencia en la literatura, con enfoque en realismo mágico y narrativa científica')">📚 Ciencia y Literatura</a>
+            </div>
+        </div>
+        
+        <div class="cita-libro" style="max-width: 800px; margin: 60px auto 0;">
+            "Muchos años después, frente al pelotón de fusilamiento, el coronel Aureliano Buendía había de recordar aquella tarde remota en que su padre lo llevó a conocer el hielo... y comprendió que el verdadero prodigio no estaba en los objetos que Melquíades traía, sino en la capacidad humana para comprender los principios que gobiernan el mundo natural."
+            <div class="cita-autor">— Adaptación de Gabriel García Márquez, Cien años de soledad</div>
+        </div>
+    </footer>
+</div>
+
+<script>
+    // --- Canvas de Polvo de Oro Mejorado ---
+    const canvas = document.getElementById('goldfield');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    const particleCount = 150;
+
+    function init() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        
+        particles = [];
+        for(let i = 0; i < particleCount; i++) {
+            particles.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                size: Math.random() * 3 + 0.5,
+                speedY: Math.random() * 0.7 + 0.3,
+                speedX: (Math.random() - 0.5) * 0.5,
+                opacity: Math.random() * 0.7 + 0.3,
+                wiggle: Math.random() * 0.05,
+                wiggleSpeed: Math.random() * 0.05 + 0.02,
+                color: `rgba(212, 175, 55, ${Math.random() * 0.5 + 0.3})`
+            });
+        }
+    }
+
+    function draw() {
+        // Fondo semi-transparente para efecto de rastro
+        ctx.fillStyle = 'rgba(10, 10, 13, 0.05)';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        
+        particles.forEach(p => {
+            ctx.fillStyle = p.color;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+            ctx.fill();
+            
+            // Movimiento con leve oscilación
+            p.y += p.speedY;
+            p.x += p.speedX + Math.sin(Date.now() * p.wiggleSpeed) * p.wiggle;
+            
+            // Reaparecer en la parte superior
+            if(p.y > canvas.height) {
+                p.y = -10;
+                p.x = Math.random() * canvas.width;
+            }
+            
+            if(p.x > canvas.width + 10) p.x = -10;
+            if(p.x < -10) p.x = canvas.width + 10;
+            
+            // Variación sutil de opacidad
+            p.opacity += (Math.random() - 0.5) * 0.02;
+            p.opacity = Math.max(0.3, Math.min(0.8, p.opacity));
+            p.color = p.color.replace(/[\d\.]+\)$/, p.opacity + ')');
+        });
+        
+        requestAnimationFrame(draw);
+    }
+
+    init();
+    draw();
+    window.onresize = init;
+
+    // --- Sistema de Quiz Mejorado ---
+    let quizResponses = 0;
+    const totalQuestions = 3;
+    
+    function responder(el, questionNum, correcta, msg) {
+        const parent = el.parentElement;
+        const feedback = parent.querySelector(`#res${questionNum}`);
+        
+        // Si ya se respondió, no hacer nada
+        if(el.classList.contains('correcta') || el.classList.contains('incorrecta')) {
+            return;
+        }
+        
+        const opciones = parent.querySelectorAll('.opcion');
+        opciones.forEach(o => {
+            o.style.pointerEvents = 'none';
+            o.classList.remove('correcta', 'incorrecta');
+        });
+
+        if(correcta) {
+            el.classList.add('correcta');
+            feedback.innerHTML = `<span style="color: #2ecc70;"><i class="fas fa-check-circle"></i> ¡EXCELENTE!</span> ${msg}`;
+            quizResponses++;
+        } else {
+            el.classList.add('incorrecta');
+            feedback.innerHTML = `<span style="color: #e74c3c;"><i class="fas fa-times-circle"></i> SIGUE EXPERIMENTANDO...</span> ${msg}`;
+        }
+    }
+    
+    // Reiniciar quiz
+    document.getElementById('reset-quiz').addEventListener('click', function() {
+        quizResponses = 0;
+        
+        // Resetear todas las preguntas
+        document.querySelectorAll('.opcion').forEach(o => {
+            o.style.pointerEvents = 'auto';
+            o.classList.remove('correcta', 'incorrecta');
+        });
+        
+        document.querySelectorAll('[id^="res"]').forEach(fb => {
+            fb.innerHTML = '';
+        });
+    });
+
+    // --- Animación Scroll ---
+    function reveal() {
+        document.querySelectorAll('.reveal').forEach(r => {
+            if(r.getBoundingClientRect().top < window.innerHeight - 100) {
+                r.classList.add('active');
+            }
+        });
+    }
+    
+    window.addEventListener('scroll', reveal);
+    window.onload = function() {
+        reveal();
+        // Inicializar MathJax
+        if (window.MathJax) {
+            window.MathJax.typesetPromise();
+        }
+    };
+</script>
+
+
+  <script defer src="/assets/site-shell.js"></script>
+</body>
+</html>

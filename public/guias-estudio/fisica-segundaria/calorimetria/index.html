@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mundo Termodinámica: El Calor en Acción - Carlos Martinez Clases</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <!-- Iconos -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #050100; /* Negro rojizo muy oscuro */
+            color: #fff;
+            overflow-x: hidden;
+            margin: 0;
+        }
+
+        /* Canvas 3D de fondo */
+        #canvas-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.8;
+        }
+
+        /* Scroll Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Paneles de Vidrio (Glassmorphism) */
+        .glass-panel {
+            background: rgba(20, 10, 5, 0.4);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 100, 50, 0.15);
+            border-radius: 1rem;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .glass-panel:hover {
+            box-shadow: 0 0 25px rgba(239, 68, 68, 0.2);
+        }
+
+        /* EFECTO DE FUEGO EN TEXTO (CSS PURO) */
+        @keyframes fire-flicker {
+            0%, 100% { text-shadow: 0 -2px 4px #fff, 0 -5px 10px #ff0, 0 -10px 20px #f00; }
+            50% { text-shadow: 0 -2px 4px #fff, 0 -5px 12px #ff3, 0 -12px 25px #f40; }
+        }
+
+        .fire-text {
+            color: #fff;
+            text-shadow: 
+                0 0 2px #eee,
+                0 0 4px #fff,
+                0 -4px 8px #ff3,
+                2px -8px 12px #f80,
+                -2px -12px 18px #f20;
+            animation: fire-flicker 2s infinite alternate;
+        }
+
+        /* Acentos de Texto (Fuego estático) */
+        .accent-text {
+            color: #fb923c; 
+            background: -webkit-linear-gradient(#fcd34d, #ef4444);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .text-glow {
+            text-shadow: 0 0 15px rgba(251, 146, 60, 0.8);
+        }
+
+        /* Sliders personalizados (Rojos) */
+        input[type=range] {
+            accent-color: #ef4444;
+        }
+
+        /* Soluciones Ocultas */
+        .solution-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-out;
+        }
+
+        /* Cards interactivas de preguntas */
+        .flip-card {
+            perspective: 1000px;
+        }
+        .flip-card-inner {
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+        .flip-card:hover .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-front, .flip-back {
+            backface-visibility: hidden;
+        }
+        .flip-back {
+            transform: rotateY(180deg);
+        }
+
+        .contact-link:hover {
+            color: #fb923c;
+            transform: translateX(5px);
+        }
+        
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #1a0500; }
+        ::-webkit-scrollbar-thumb { background: #7f1d1d; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #ef4444; }
+    </style>
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/assets/site-shell.css">
+  <meta name="site-route" content="/guias-estudio/fisica-segundaria/calorimetria">
+  <meta name="site-category" content="Física">
+  <meta name="site-label" content="Calorimetria">
+</head>
+<body>
+
+    <!-- Fondo 3D -->
+    <div id="canvas-container"></div>
+
+    <main class="relative z-10">
+
+        <!-- HERO SECTION -->
+        <section class="min-h-screen flex flex-col justify-center items-center text-center px-4 relative overflow-hidden">
+            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-orange-600 rounded-full blur-[120px] opacity-20 -z-10"></div>
+
+            <h1 class="text-6xl md:text-9xl font-black mb-4 tracking-tighter reveal uppercase fire-text">
+                TERMO<br>DINÁMICA
+            </h1>
+            <p class="text-xl md:text-2xl text-orange-100/80 max-w-2xl leading-relaxed reveal delay-200 font-light mt-4">
+                Entiende el "Mercado de Valores" de la energía. <br>
+                Donde el calor es la moneda y la temperatura es el precio.
+            </p>
+            
+            <div class="mt-12 animate-bounce reveal delay-500">
+                <i data-lucide="chevrons-down" class="w-12 h-12 text-orange-500 fill-orange-500/20"></i>
+            </div>
+        </section>
+
+        <!-- CONCEPT 1: TEORÍA CINÉTICA -->
+        <section class="min-h-screen flex items-center justify-center px-4 py-20">
+            <div class="max-w-6xl w-full grid md:grid-cols-2 gap-12 items-center">
+                
+                <div class="reveal">
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="bg-orange-500/20 text-orange-400 px-3 py-1 rounded-full text-xs font-mono border border-orange-500/30 tracking-widest uppercase">Modelo 01</span>
+                        <h2 class="text-4xl font-bold">Calor = Movimiento</h2>
+                    </div>
+                    <p class="text-gray-300 text-lg mb-4">
+                        Olvídate de "fluido caliente". El calor no es una sustancia mágica. 
+                        Es la energía cinética (movimiento) de billones de átomos chocando violentamente.
+                    </p>
+                    <p class="text-gray-300 text-lg border-l-4 border-orange-500 pl-4 bg-orange-900/10 p-4 rounded-r-lg">
+                        <strong class="text-white text-glow">La Temperatura</strong> es simplemente el "velocímetro" promedio de esas partículas.
+                    </p>
+                    
+                    <div class="mt-8 glass-panel p-6">
+                        <label class="block text-sm font-bold mb-4 text-orange-300">CONTROL DE TEMPERATURA</label>
+                        <input type="range" id="temp-slider" min="0" max="100" value="20" class="w-full h-2 bg-gray-800 rounded-lg appearance-none cursor-pointer">
+                        <div class="flex justify-between mt-2 font-mono text-sm">
+                            <span class="text-blue-400">0°C (Lento)</span>
+                            <span id="temp-display" class="text-orange-400 font-bold text-xl">20°C</span>
+                            <span class="text-red-500">100°C (Caos)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Visualizador de Partículas -->
+                <div class="glass-panel p-1 h-[400px] reveal delay-200 relative overflow-hidden bg-black/60 shadow-[0_0_50px_rgba(234,88,12,0.2)] border border-orange-500/40" id="molecule-container">
+                    <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                        <span class="text-white/5 font-black text-9xl select-none">HOT</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- CONCEPT 2: CALORIMETRÍA (EL STOCK DE ENERGÍA) -->
+        <section class="min-h-screen flex flex-col justify-center px-4 py-20 bg-gradient-to-b from-transparent via-red-950/20 to-transparent">
+            
+            <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+                <h2 class="text-4xl md:text-5xl font-bold mb-6 text-glow">El "Banco" de Energía</h2>
+                <p class="text-xl text-gray-300">
+                    No todos los materiales "ahorran" calor igual. Esto es el <strong>Calor Específico ($c$)</strong>.
+                    Es el "precio" que cobra un material para subir su temperatura 1 grado.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8 max-w-6xl mx-auto w-full">
+                
+                <!-- Material 1: ORO -->
+                <div class="glass-panel p-8 reveal border-t-4 border-t-yellow-500 hover:bg-white/5 transition duration-500">
+                    <div class="flex justify-between items-start mb-6">
+                        <div>
+                            <h3 class="text-2xl font-bold text-yellow-500 flex items-center gap-2"><i data-lucide="coins" class="w-6 h-6"></i> ORO</h3>
+                            <p class="text-xs text-gray-500 font-mono mt-1">SÍMBOLO: Au</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-sm text-gray-400">Calor Específico</p>
+                            <p class="text-xl font-mono text-white">0.03 <span class="text-xs text-gray-500">cal/g°C</span></p>
+                        </div>
+                    </div>
+                    
+                    <div class="relative h-48 bg-gray-900 rounded-lg border border-gray-800 mb-6 flex items-end justify-center overflow-hidden">
+                        <div id="gold-bar" class="w-full bg-gradient-to-t from-yellow-700 to-yellow-400 opacity-20 transition-all duration-300" style="height: 10%;"></div>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <span id="gold-temp" class="text-4xl font-black text-yellow-500/50">20°C</span>
+                        </div>
+                    </div>
+
+                    <p class="text-sm text-gray-400 italic">
+                        "El oro es 'barato'. Con poca inversión de energía, su temperatura se dispara."
+                    </p>
+                </div>
+
+                <!-- Material 2: AGUA -->
+                <div class="glass-panel p-8 reveal border-t-4 border-t-blue-500 hover:bg-white/5 transition duration-500 delay-100">
+                    <div class="flex justify-between items-start mb-6">
+                        <div>
+                            <h3 class="text-2xl font-bold text-blue-500 flex items-center gap-2"><i data-lucide="droplet" class="w-6 h-6"></i> AGUA</h3>
+                            <p class="text-xs text-gray-500 font-mono mt-1">SÍMBOLO: H₂O</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-sm text-gray-400">Calor Específico</p>
+                            <p class="text-xl font-mono text-white">1.00 <span class="text-xs text-gray-500">cal/g°C</span></p>
+                        </div>
+                    </div>
+                    
+                    <div class="relative h-48 bg-gray-900 rounded-lg border border-gray-800 mb-6 flex items-end justify-center overflow-hidden">
+                        <div id="water-bar" class="w-full bg-gradient-to-t from-blue-900 to-blue-500 opacity-20 transition-all duration-300" style="height: 10%;"></div>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <span id="water-temp" class="text-4xl font-black text-blue-500/50">20°C</span>
+                        </div>
+                    </div>
+
+                    <p class="text-sm text-gray-400 italic">
+                        "El agua es un banco seguro. Necesita muchísima inversión para moverse."
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="max-w-2xl mx-auto w-full mt-12 glass-panel p-8 reveal text-center border border-orange-500/30">
+                <label class="block text-lg font-bold mb-4 text-white uppercase tracking-widest">
+                    <i data-lucide="zap" class="inline w-5 h-5 text-yellow-500 mr-2"></i>
+                    Inyectar Calor (Calorías)
+                </label>
+                <input type="range" id="heat-input" min="0" max="1000" value="0" class="w-full h-4 bg-gray-800 rounded-full appearance-none cursor-pointer">
+                <div class="mt-4 font-mono text-3xl text-orange-400 fire-text" id="calories-display">0 cal</div>
+            </div>
+
+        </section>
+
+        <!-- CONCEPT 3: LA FÓRMULA MAESTRA -->
+        <section class="min-h-[50vh] flex items-center justify-center px-4 py-20 relative">
+            <div class="max-w-5xl w-full">
+                <div class="glass-panel p-10 md:p-16 reveal relative overflow-hidden bg-orange-900/10">
+                    <div class="absolute -right-20 -top-20 text-[200px] font-black text-white/5 select-none font-serif italic">Q</div>
+
+                    <h2 class="text-3xl md:text-5xl font-bold mb-10 text-center uppercase tracking-widest text-glow">La Ecuación Maestra</h2>
+
+                    <div class="flex flex-wrap justify-center items-center gap-4 md:gap-8 text-2xl md:text-6xl font-mono mb-12">
+                        <div class="text-center group cursor-help transition-transform hover:scale-110">
+                            <span class="text-orange-500 font-bold block mb-2 fire-text">Q</span>
+                            <span class="text-xs text-gray-400 font-sans block opacity-0 group-hover:opacity-100 transition">Calor</span>
+                        </div>
+                        <span class="text-gray-600">=</span>
+                        <div class="text-center group cursor-help transition-transform hover:scale-110">
+                            <span class="text-blue-400 font-bold block mb-2">m</span>
+                            <span class="text-xs text-gray-400 font-sans block opacity-0 group-hover:opacity-100 transition">Masa</span>
+                        </div>
+                        <span class="text-gray-600">·</span>
+                        <div class="text-center group cursor-help transition-transform hover:scale-110">
+                            <span class="text-yellow-400 font-bold block mb-2">Ce</span>
+                            <span class="text-xs text-gray-400 font-sans block opacity-0 group-hover:opacity-100 transition">Específico</span>
+                        </div>
+                        <span class="text-gray-600">·</span>
+                        <div class="text-center group cursor-help transition-transform hover:scale-110">
+                            <span class="text-red-500 font-bold block mb-2">ΔT</span>
+                            <span class="text-xs text-gray-400 font-sans block opacity-0 group-hover:opacity-100 transition">Cambio Temp.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN NUEVA: EJERCICIOS RESUELTOS -->
+        <section class="min-h-screen flex flex-col items-center justify-center px-4 py-20 bg-black/40">
+            <h2 class="text-4xl font-bold mb-12 text-center reveal text-glow border-b-2 border-orange-500 pb-2 inline-block">
+                <i data-lucide="book-open" class="inline w-8 h-8 mr-2 mb-1"></i>
+                Práctica Guiada
+            </h2>
+
+            <div class="max-w-4xl w-full space-y-8">
+                
+                <!-- Ejercicio 1 -->
+                <div class="glass-panel reveal hover:border-orange-500/50 transition-colors">
+                    <div class="p-6 cursor-pointer flex justify-between items-center" onclick="toggleSolution('sol1')">
+                        <div>
+                            <span class="text-xs font-bold text-orange-400 uppercase tracking-widest mb-1 block">Nivel 1: Calentar el Café</span>
+                            <h3 class="text-xl md:text-2xl font-bold text-white">¿Cuánta energía cuesta calentar tu desayuno?</h3>
+                            <p class="text-gray-400 mt-2 text-sm md:text-base">
+                                Queremos calentar 250g de agua (para café) desde 20°C hasta 90°C. <br>
+                                <span class="text-gray-500 text-xs italic">(Dato: Ce del agua = 1 cal/g°C)</span>
+                            </p>
+                        </div>
+                        <div class="bg-orange-600 p-2 rounded-full hover:bg-orange-500 transition shadow-[0_0_15px_rgba(234,88,12,0.5)]">
+                            <i data-lucide="chevron-down" class="w-6 h-6 text-white"></i>
+                        </div>
+                    </div>
+                    
+                    <div id="sol1" class="solution-content bg-black/30 border-t border-gray-800">
+                        <div class="p-6 space-y-4 font-mono text-sm md:text-base">
+                            <div class="flex items-start gap-4">
+                                <span class="text-orange-500 font-bold">PASO 1</span>
+                                <p>Identificamos datos:<br>
+                                m = 250 g<br>
+                                Ti = 20°C, Tf = 90°C → ΔT = 90 - 20 = <strong class="text-green-400">70°C</strong><br>
+                                Ce = 1 cal/g°C</p>
+                            </div>
+                            <div class="flex items-start gap-4">
+                                <span class="text-orange-500 font-bold">PASO 2</span>
+                                <p>Aplicamos fórmula:<br>
+                                <span class="text-gray-400">Q = m · Ce · ΔT</span></p>
+                            </div>
+                            <div class="flex items-start gap-4">
+                                <span class="text-orange-500 font-bold">PASO 3</span>
+                                <p>Sustituimos:<br>
+                                Q = 250 · 1 · 70</p>
+                            </div>
+                            <div class="mt-4 p-4 bg-orange-900/20 border-l-4 border-orange-500 rounded text-lg">
+                                <strong>Resultado:</strong> Q = <span class="fire-text">17,500 calorías</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ejercicio 2 -->
+                <div class="glass-panel reveal hover:border-blue-500/50 transition-colors">
+                    <div class="p-6 cursor-pointer flex justify-between items-center" onclick="toggleSolution('sol2')">
+                        <div>
+                            <span class="text-xs font-bold text-blue-400 uppercase tracking-widest mb-1 block">Nivel 2: Enfriando Metal</span>
+                            <h3 class="text-xl md:text-2xl font-bold text-white">El Herrero y la Herradura</h3>
+                            <p class="text-gray-400 mt-2 text-sm md:text-base">
+                                Sumergimos una herradura de hierro de 500g que está a 600°C en agua hasta que baja a 20°C.<br>
+                                <span class="text-gray-500 text-xs italic">(Dato: Ce del hierro = 0.11 cal/g°C)</span>
+                            </p>
+                        </div>
+                        <div class="bg-blue-600 p-2 rounded-full hover:bg-blue-500 transition shadow-[0_0_15px_rgba(37,99,235,0.5)]">
+                            <i data-lucide="chevron-down" class="w-6 h-6 text-white"></i>
+                        </div>
+                    </div>
+                    
+                    <div id="sol2" class="solution-content bg-black/30 border-t border-gray-800">
+                        <div class="p-6 space-y-4 font-mono text-sm md:text-base">
+                            <div class="flex items-start gap-4">
+                                <span class="text-blue-500 font-bold">PASO 1</span>
+                                <p>Identificamos datos:<br>
+                                m = 500 g<br>
+                                Ti = 600°C, Tf = 20°C → ΔT = 20 - 600 = <strong class="text-red-400">-580°C</strong> (Se enfría)<br>
+                                Ce = 0.11 cal/g°C</p>
+                            </div>
+                            <div class="flex items-start gap-4">
+                                <span class="text-blue-500 font-bold">PASO 2</span>
+                                <p>Calculamos:<br>
+                                Q = 500 · 0.11 · (-580)</p>
+                            </div>
+                            <div class="mt-4 p-4 bg-blue-900/20 border-l-4 border-blue-500 rounded text-lg">
+                                <strong>Resultado:</strong> Q = <span class="text-blue-300">-31,900 calorías</span><br>
+                                <span class="text-sm text-gray-400">(El signo negativo significa que la herradura LIBERÓ energía)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SECCIÓN NUEVA: PREGUNTAS FRECUENTES (FLIP CARDS) -->
+        <section class="min-h-[60vh] flex flex-col items-center justify-center px-4 py-20">
+            <h2 class="text-4xl font-bold mb-12 text-center reveal">Mitos & Verdades</h2>
+            
+            <div class="grid md:grid-cols-3 gap-6 max-w-6xl w-full">
+                
+                <!-- Card 1 -->
+                <div class="flip-card h-64 w-full reveal cursor-pointer">
+                    <div class="flip-card-inner relative w-full h-full text-center transition-transform duration-500 transform-style-3d">
+                        <!-- Frente -->
+                        <div class="glass-panel flip-front absolute w-full h-full flex flex-col items-center justify-center p-6 border-b-4 border-orange-500">
+                            <i data-lucide="thermometer" class="w-12 h-12 text-orange-500 mb-4"></i>
+                            <h3 class="text-xl font-bold">¿Calor es lo mismo que Temperatura?</h3>
+                            <p class="text-xs text-gray-400 mt-2">(Pasa el mouse)</p>
+                        </div>
+                        <!-- Atrás -->
+                        <div class="glass-panel flip-back absolute w-full h-full flex flex-col items-center justify-center p-6 bg-orange-900/40 border border-orange-500">
+                            <h3 class="text-xl font-bold text-orange-400 mb-2">¡NO!</h3>
+                            <p class="text-sm text-gray-200">
+                                La <strong>Temperatura</strong> es la velocidad promedio de las moléculas.<br>
+                                El <strong>Calor</strong> es la energía total que se transfiere de un cuerpo a otro.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="flip-card h-64 w-full reveal delay-100 cursor-pointer">
+                    <div class="flip-card-inner relative w-full h-full text-center transition-transform duration-500 transform-style-3d">
+                        <div class="glass-panel flip-front absolute w-full h-full flex flex-col items-center justify-center p-6 border-b-4 border-yellow-500">
+                            <i data-lucide="snowflake" class="w-12 h-12 text-yellow-500 mb-4"></i>
+                            <h3 class="text-xl font-bold">¿Existe el "Frío"?</h3>
+                            <p class="text-xs text-gray-400 mt-2">(Pasa el mouse)</p>
+                        </div>
+                        <div class="glass-panel flip-back absolute w-full h-full flex flex-col items-center justify-center p-6 bg-yellow-900/40 border border-yellow-500">
+                            <h3 class="text-xl font-bold text-yellow-400 mb-2">Físicamente, NO</h3>
+                            <p class="text-sm text-gray-200">
+                                El frío es solo <strong>ausencia de calor</strong>. No puedes "transferir frío" a alguien, solo puedes robarle su calor.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="flip-card h-64 w-full reveal delay-200 cursor-pointer">
+                    <div class="flip-card-inner relative w-full h-full text-center transition-transform duration-500 transform-style-3d">
+                        <div class="glass-panel flip-front absolute w-full h-full flex flex-col items-center justify-center p-6 border-b-4 border-red-500">
+                            <i data-lucide="flame-kindling" class="w-12 h-12 text-red-500 mb-4"></i>
+                            <h3 class="text-xl font-bold">¿Por qué el metal quema más que la madera?</h3>
+                            <p class="text-xs text-gray-400 mt-2 text-glow">A la misma temperatura</p>
+                        </div>
+                        <div class="glass-panel flip-back absolute w-full h-full flex flex-col items-center justify-center p-6 bg-red-900/40 border border-red-500">
+                            <h3 class="text-xl font-bold text-red-400 mb-2">Conductividad</h3>
+                            <p class="text-sm text-gray-200">
+                                El metal conduce el calor mucho más rápido hacia tu mano que la madera, aunque ambos estén a la misma temperatura en un horno.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="bg-black border-t border-orange-900/30 pt-16 pb-8 px-4 mt-20 relative overflow-hidden">
+            <div class="absolute bottom-0 left-0 w-full h-1 bg-gradient-to-r from-orange-900 via-red-600 to-yellow-900"></div>
+
+            <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 mb-12 relative z-10">
+                <div>
+                    <h2 class="text-3xl font-black mb-4 tracking-tighter text-white">
+                        Carlos Martinez <span class="text-orange-500 fire-text">Clases</span>
+                    </h2>
+                    <p class="text-gray-500 text-sm max-w-sm mb-6">
+                        Dominando la física, desde la mecánica cuántica hasta la termodinámica clásica. Aprende a ver el código fuente de la realidad.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-900 border border-gray-800 flex items-center justify-center hover:bg-orange-600 hover:border-orange-500 hover:text-white transition text-gray-400 group">
+                            <i data-lucide="facebook" class="w-5 h-5 group-hover:scale-110 transition"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-900 border border-gray-800 flex items-center justify-center hover:bg-orange-600 hover:border-orange-500 hover:text-white transition text-gray-400 group">
+                            <i data-lucide="instagram" class="w-5 h-5 group-hover:scale-110 transition"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-900 border border-gray-800 flex items-center justify-center hover:bg-orange-600 hover:border-orange-500 hover:text-white transition text-gray-400 group">
+                            <i data-lucide="youtube" class="w-5 h-5 group-hover:scale-110 transition"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="glass-panel p-8 bg-orange-950/10 border-orange-500/20">
+                    <h3 class="text-xl font-bold mb-6 border-b border-orange-800/50 pb-2 text-orange-200">Contacto Directo</h3>
+                    <div class="space-y-4">
+                        <a href="mailto:infocursos@clasescarlosmartinez.site" class="contact-link text-gray-300 block group">
+                            <div class="flex items-center gap-3">
+                                <div class="p-2 bg-orange-900/30 rounded-lg group-hover:bg-orange-600 transition shadow-lg shadow-orange-900/20">
+                                    <i data-lucide="mail" class="text-orange-400 group-hover:text-white w-5 h-5"></i>
+                                </div>
+                                <span class="text-sm">infocursos@clasescarlosmartinez.site</span>
+                            </div>
+                        </a>
+                        
+                        <a href="https://wa.me/573103106954" target="_blank" class="contact-link text-gray-300 block group">
+                            <div class="flex items-center gap-3">
+                                <div class="p-2 bg-orange-900/30 rounded-lg group-hover:bg-green-600 transition shadow-lg shadow-orange-900/20">
+                                    <i data-lucide="phone" class="text-orange-400 group-hover:text-white w-5 h-5"></i>
+                                </div>
+                                <span class="font-mono text-sm">+57 310 310 6954</span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center border-t border-gray-900 pt-8 text-gray-600 text-xs flex flex-col md:flex-row justify-center items-center gap-2">
+                <span>&copy; 2024 Contenido propiedad de <strong class="text-orange-500">Carlos Martinez Clases</strong>.</span>
+            </div>
+        </footer>
+
+    </main>
+
+    <!-- SCRIPTS -->
+    <script>
+        lucide.createIcons();
+
+        // 1. Toggle Ejercicios (Acordeón)
+        function toggleSolution(id) {
+            const el = document.getElementById(id);
+            if (el.style.maxHeight) {
+                el.style.maxHeight = null;
+            } else {
+                el.style.maxHeight = el.scrollHeight + "px";
+            }
+        }
+
+        // 2. THREE.JS: FONDO DE BRASAS MEJORADO
+        const initThreeJS = () => {
+            const container = document.getElementById('canvas-container');
+            const scene = new THREE.Scene();
+            scene.fog = new THREE.FogExp2(0x050100, 0.03); // Niebla negra-rojiza
+
+            const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            camera.position.z = 30;
+
+            const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setPixelRatio(window.devicePixelRatio);
+            container.appendChild(renderer.domElement);
+
+            const geometry = new THREE.BufferGeometry();
+            const count = 1500;
+            const positions = new Float32Array(count * 3);
+            const sizes = new Float32Array(count);
+            const speeds = new Float32Array(count);
+
+            for(let i = 0; i < count * 3; i+=3) {
+                positions[i] = (Math.random() - 0.5) * 120;
+                positions[i+1] = (Math.random() - 0.5) * 120;
+                positions[i+2] = (Math.random() - 0.5) * 60;
+                sizes[i/3] = Math.random() * 2.5; 
+                speeds[i/3] = 0.01 + Math.random() * 0.06;
+            }
+
+            geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+            geometry.setAttribute('size', new THREE.BufferAttribute(sizes, 1));
+
+            const material = new THREE.PointsMaterial({
+                color: 0xff5500, 
+                size: 0.5,
+                transparent: true,
+                opacity: 0.9,
+                blending: THREE.AdditiveBlending
+            });
+
+            const particles = new THREE.Points(geometry, material);
+            scene.add(particles);
+
+            let mouseX = 0;
+            let mouseY = 0;
+            document.addEventListener('mousemove', (e) => {
+                mouseX = (e.clientX - window.innerWidth / 2) * 0.05;
+                mouseY = (e.clientY - window.innerHeight / 2) * 0.05;
+            });
+
+            const clock = new THREE.Clock();
+            const animate = () => {
+                requestAnimationFrame(animate);
+                const elapsedTime = clock.getElapsedTime();
+                const positions = particles.geometry.attributes.position.array;
+
+                for(let i = 1; i < count * 3; i+=3) {
+                    positions[i] += speeds[(i-1)/3];
+                    if(positions[i] > 60) positions[i] = -60;
+                    positions[i-1] += Math.sin(elapsedTime + positions[i]) * 0.03;
+                }
+                particles.geometry.attributes.position.needsUpdate = true;
+
+                scene.rotation.y = mouseX * 0.002;
+                scene.rotation.x = mouseY * 0.002;
+
+                const hue = 0.05 + Math.sin(elapsedTime * 0.5) * 0.04; 
+                material.color.setHSL(hue, 1.0, 0.6);
+                renderer.render(scene, camera);
+            };
+            animate();
+
+            window.addEventListener('resize', () => {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+            });
+        };
+
+        // 3. MOLECULE SIM
+        const initMoleculeSim = () => {
+            const container = document.getElementById('molecule-container');
+            const slider = document.getElementById('temp-slider');
+            const display = document.getElementById('temp-display');
+            const canvas = document.createElement('canvas');
+            canvas.width = container.offsetWidth;
+            canvas.height = container.offsetHeight;
+            canvas.style.position = 'absolute';
+            canvas.style.top = '0';
+            canvas.style.left = '0';
+            container.appendChild(canvas);
+            const ctx = canvas.getContext('2d');
+            const balls = [];
+            const numBalls = 40;
+            let speedMultiplier = 0.5;
+
+            for(let i=0; i<numBalls; i++) {
+                balls.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    vx: (Math.random() - 0.5) * 3,
+                    vy: (Math.random() - 0.5) * 3,
+                    r: 3 + Math.random() * 4,
+                    color: `rgba(255, ${50 + Math.random()*150}, 0, 0.9)`
+                });
+            }
+
+            slider.addEventListener('input', (e) => {
+                const temp = parseInt(e.target.value);
+                display.innerText = `${temp}°C`;
+                display.style.color = `hsl(${60 - (temp * 0.6)}, 100%, 50%)`;
+                speedMultiplier = 0.1 + (temp / 15); 
+            });
+
+            const animateCanvas = () => {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                balls.forEach(ball => {
+                    ball.x += ball.vx * speedMultiplier;
+                    ball.y += ball.vy * speedMultiplier;
+                    if(ball.x < 0 || ball.x > canvas.width) ball.vx *= -1;
+                    if(ball.y < 0 || ball.y > canvas.height) ball.vy *= -1;
+                    
+                    ctx.beginPath();
+                    ctx.arc(ball.x, ball.y, ball.r, 0, Math.PI*2);
+                    ctx.fillStyle = ball.color;
+                    ctx.shadowBlur = 15;
+                    ctx.shadowColor = "#ff4400";
+                    ctx.fill();
+                    ctx.shadowBlur = 0;
+                });
+                requestAnimationFrame(animateCanvas);
+            };
+            animateCanvas();
+        };
+
+        // 4. HEAT STOCK SIM
+        const initHeatStock = () => {
+            const heatInput = document.getElementById('heat-input');
+            const calDisplay = document.getElementById('calories-display');
+            const goldTempDisplay = document.getElementById('gold-temp');
+            const waterTempDisplay = document.getElementById('water-temp');
+            const goldBar = document.getElementById('gold-bar');
+            const waterBar = document.getElementById('water-bar');
+            const mass = 100;
+            const ce_gold = 0.032;
+            const ce_water = 1.0;
+            const initialTemp = 20;
+
+            heatInput.addEventListener('input', (e) => {
+                const Q = parseInt(e.target.value);
+                calDisplay.innerText = `${Q} cal`;
+                const dt_gold = Q / (mass * ce_gold);
+                const dt_water = Q / (mass * ce_water);
+                const final_temp_gold = initialTemp + dt_gold;
+                const final_temp_water = initialTemp + dt_water;
+
+                goldTempDisplay.innerText = `${Math.round(final_temp_gold)}°C`;
+                waterTempDisplay.innerText = `${final_temp_water.toFixed(1)}°C`;
+                goldTempDisplay.style.color = final_temp_gold > 100 ? '#ef4444' : '#eab308';
+                
+                const h_gold = Math.min((final_temp_gold / 500) * 100, 100);
+                const h_water = Math.min((final_temp_water / 500) * 100, 100);
+
+                goldBar.style.height = `${Math.max(10, h_gold)}%`;
+                goldBar.style.opacity = 0.3 + (h_gold/200);
+                waterBar.style.height = `${Math.max(10, h_water)}%`;
+                waterBar.style.opacity = 0.3 + (h_water/200);
+            });
+        };
+
+        const setupScroll = () => {
+            const reveals = document.querySelectorAll('.reveal');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) entry.target.classList.add('active');
+                });
+            }, { threshold: 0.1 });
+            reveals.forEach(el => observer.observe(el));
+        };
+
+        window.addEventListener('load', () => {
+            initThreeJS();
+            initMoleculeSim();
+            initHeatStock();
+            setupScroll();
+        });
+    </script>
+
+  <script defer src="/assets/site-shell.js"></script>
+</body>
+</html>

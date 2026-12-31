@@ -1,0 +1,1636 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Divina Comedia del Cálculo: El Purgatorio de las Técnicas</title>
+    <style>
+        /* --- VARIABLES CÁLCULO INTEGRAL (Adaptadas) --- */
+        :root {
+            --color-integral: #3a86ff;
+            --color-integral-claro: #4cc9f0;
+            --color-integral-intenso: #1363df;
+            --color-indefinida: #7209b7;
+            --color-definida: #f72585;
+            --color-teorema: #ff9e00;
+            --color-aplicacion: #06d6a0;
+            --color-derivada: #ef476f;
+            --color-fondo: #f8f9fa;
+            --color-texto: #212529;
+            --color-blanco: #ffffff;
+            --color-gris: #6c757d;
+            --color-gris-claro: #e9ecef;
+            --color-gris-medio: #adb5bd;
+            --color-gris-oscuro: #495057;
+            
+            /* Nuevos colores para técnicas específicas */
+            --color-sustitucion: #4361ee;     /* Azul indigo */
+            --color-partes: #7209b7;          /* Púrpura */
+            --color-fracciones: #f72585;      /* Rosa vibrante */
+            --color-trig: #ff9e00;            /* Naranja */
+            
+            /* Gradientes para técnicas */
+            --gradiente-sustitucion: linear-gradient(135deg, #4361ee, #3a0ca3);
+            --gradiente-partes: linear-gradient(135deg, #7209b7, #560bad);
+            --gradiente-fracciones: linear-gradient(135deg, #f72585, #b5179e);
+            --gradiente-trig: linear-gradient(135deg, #ff9e00, #ff7b00);
+            
+            /* Gradientes generales */
+            --gradiente-integral: linear-gradient(135deg, var(--color-integral), var(--color-indefinida));
+            --gradiente-indefinida: linear-gradient(135deg, var(--color-indefinida), var(--color-integral-claro));
+            --gradiente-definida: linear-gradient(135deg, var(--color-definida), var(--color-teorema));
+            --gradiente-teorema: linear-gradient(135deg, var(--color-teorema), var(--color-aplicacion));
+            
+            /* Sombras */
+            --sombra-suave: 0 5px 15px rgba(58, 134, 255, 0.1);
+            --sombra-media: 0 8px 25px rgba(58, 134, 255, 0.15);
+            --sombra-fuerte: 0 12px 30px rgba(58, 134, 255, 0.2);
+            --sombra-tecnica: 0 10px 30px rgba(0, 0, 0, 0.15);
+            
+            /* Bordes */
+            --borde-redondeado-lg: 18px;
+            --borde-redondeado-md: 12px;
+            --borde-redondeado-sm: 8px;
+            
+            /* Transiciones */
+            --transicion: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .modo-oscuro {
+            --color-integral: #5a7dff;
+            --color-integral-claro: #6a8eff;
+            --color-integral-intenso: #7d9eff;
+            --color-indefinida: #9d4edd;
+            --color-definida: #ff5d8f;
+            --color-teorema: #ffb347;
+            --color-aplicacion: #06d6a0;
+            --color-derivada: #ff5d8f;
+            --color-fondo: #121212;
+            --color-texto: #e0e0e0;
+            --color-blanco: #1e1e1e;
+            --color-gris: #a0a0a0;
+            --color-gris-claro: #2d2d2d;
+            --color-gris-medio: #4a4a4a;
+            --color-gris-oscuro: #363636;
+            
+            --color-sustitucion: #5a7dff;
+            --color-partes: #9d4edd;
+            --color-fracciones: #ff5d8f;
+            --color-trig: #ffb347;
+            
+            --sombra-suave: 0 5px 15px rgba(0, 0, 0, 0.3);
+            --sombra-media: 0 8px 25px rgba(0, 0, 0, 0.4);
+            --sombra-fuerte: 0 12px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        /* --- ESTILOS BASE --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', 'Inter', system-ui, sans-serif;
+            background-color: var(--color-fondo);
+            color: var(--color-texto);
+            line-height: 1.6;
+            transition: background-color 0.5s ease, color 0.5s ease;
+            min-height: 100vh;
+        }
+
+        .contenedor {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px 40px;
+        }
+
+        /* --- NAVBAR --- */
+        .navbar {
+            background-color: var(--color-blanco);
+            padding: 15px 30px;
+            border-radius: 50px;
+            margin: 20px auto;
+            box-shadow: var(--sombra-media);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1100px;
+            position: sticky;
+            top: 20px;
+            z-index: 1000;
+        }
+
+        .logo { 
+            font-size: 1.5rem; 
+            font-weight: 800; 
+            color: var(--color-integral); 
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .boton-modo {
+            background: var(--color-gris-claro);
+            border: none;
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            color: var(--color-texto);
+            font-weight: bold;
+            transition: var(--transicion);
+        }
+        
+        .boton-modo:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--sombra-suave);
+        }
+
+        .boton-volver {
+            background: var(--color-gris-claro);
+            border: none;
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            color: var(--color-texto);
+            font-weight: bold;
+            transition: var(--transicion);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.9rem;
+        }
+        
+        .boton-volver:hover {
+            background: var(--color-integral);
+            color: white;
+        }
+
+        /* --- HERO PURGATORIO --- */
+        .hero-purgatorio {
+            background: linear-gradient(135deg, var(--color-gris-oscuro), var(--color-gris));
+            color: white;
+            padding: 80px 20px;
+            border-radius: var(--borde-redondeado-lg);
+            text-align: center;
+            margin-bottom: 50px;
+            box-shadow: var(--sombra-fuerte);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-purgatorio::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url('https://latex.codecogs.com/svg.latex?\Large&space;\int&space;u\,dv=uv-\int&space;v\,du');
+            background-size: 300px;
+            background-repeat: repeat;
+            opacity: 0.1;
+        }
+
+        .hero-purgatorio h1 { 
+            font-size: 3rem; 
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-purgatorio p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .icono-escalera {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            display: block;
+            animation: escalar 3s infinite alternate;
+            position: relative;
+            z-index: 1;
+        }
+
+        @keyframes escalar {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-10px); }
+        }
+
+        /* --- ANIMACIONES --- */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .animacion-pedagogica {
+            animation: fadeInUp 0.6s ease forwards;
+            opacity: 0;
+        }
+
+        .animacion-flotante {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        /* --- ECUACIONES MEJORADAS --- */
+        .formula-img {
+            vertical-align: middle;
+            max-width: 100%;
+            height: auto;
+            filter: none;
+            transition: filter 0.3s ease;
+        }
+
+        .modo-oscuro .formula-img {
+            filter: invert(1);
+        }
+
+        .contenedor-formula {
+            background: var(--color-blanco);
+            padding: 25px;
+            border-radius: var(--borde-redondeado-md);
+            margin: 20px 0;
+            box-shadow: var(--sombra-suave);
+            text-align: center;
+            border-left: 5px solid var(--color-integral);
+            overflow-x: auto;
+            position: relative;
+        }
+
+        .contenedor-formula.sustitucion { border-left-color: var(--color-sustitucion); }
+        .contenedor-formula.partes { border-left-color: var(--color-partes); }
+        .contenedor-formula.fracciones { border-left-color: var(--color-fracciones); }
+        .contenedor-formula.trig { border-left-color: var(--color-trig); }
+
+        /* --- TARJETAS TÉCNICAS --- */
+        .grid-2 { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); 
+            gap: 30px; 
+            margin-bottom: 50px; 
+        }
+        
+        .grid-3 { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+            gap: 25px; 
+            margin-bottom: 50px; 
+        }
+        
+        .tarjeta-tecnica {
+            background: var(--color-blanco);
+            padding: 30px;
+            border-radius: var(--borde-redondeado-lg);
+            box-shadow: var(--sombra-suave);
+            transition: var(--transicion);
+            border-top: 5px solid var(--color-integral);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .tarjeta-tecnica:hover { 
+            transform: translateY(-5px); 
+            box-shadow: var(--sombra-media); 
+        }
+        
+        .tarjeta-tecnica.sustitucion { border-top-color: var(--color-sustitucion); }
+        .tarjeta-tecnica.partes { border-top-color: var(--color-partes); }
+        .tarjeta-tecnica.fracciones { border-top-color: var(--color-fracciones); }
+        .tarjeta-tecnica.trig { border-top-color: var(--color-trig); }
+
+        .etiqueta-tecnica {
+            background: var(--color-integral);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+        .etiqueta-tecnica.sustitucion { background: var(--gradiente-sustitucion); color: white; }
+        .etiqueta-tecnica.partes { background: var(--gradiente-partes); color: white; }
+        .etiqueta-tecnica.fracciones { background: var(--gradiente-fracciones); color: white; }
+        .etiqueta-tecnica.trig { background: var(--gradiente-trig); color: white; }
+
+        /* --- ESCALERA DEL PURGATORIO (Matemática) --- */
+        .escalera-matematica {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0;
+            margin: 60px 0;
+            position: relative;
+        }
+
+        .escalera-matematica::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--color-gris), var(--color-gris-oscuro));
+            z-index: 1;
+            border-radius: 3px;
+        }
+
+        .peldaño-matematico {
+            width: 320px;
+            padding: 25px;
+            background: var(--color-blanco);
+            border-radius: var(--borde-redondeado-md);
+            box-shadow: var(--sombra-suave);
+            position: relative;
+            z-index: 2;
+            transition: var(--transicion);
+            border-left: 5px solid;
+            margin-bottom: 40px;
+            border-top: 1px solid var(--color-gris-claro);
+        }
+
+        .peldaño-matematico:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: var(--sombra-fuerte);
+        }
+
+        .peldaño-matematico:nth-child(odd) {
+            align-self: flex-start;
+            margin-left: 20%;
+        }
+
+        .peldaño-matematico:nth-child(even) {
+            align-self: flex-end;
+            margin-right: 20%;
+        }
+
+        .peldaño-sustitucion { border-left-color: var(--color-sustitucion); }
+        .peldaño-partes { border-left-color: var(--color-partes); }
+        .peldaño-fracciones { border-left-color: var(--color-fracciones); }
+        .peldaño-trig { border-left-color: var(--color-trig); }
+
+        .numero-peldaño {
+            position: absolute;
+            left: -25px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 40px;
+            height: 40px;
+            background: var(--color-blanco);
+            border: 3px solid;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            z-index: 3;
+        }
+
+        .peldaño-sustitucion .numero-peldaño { 
+            border-color: var(--color-sustitucion); 
+            color: var(--color-sustitucion); 
+            background: var(--color-blanco);
+        }
+        .peldaño-partes .numero-peldaño { 
+            border-color: var(--color-partes); 
+            color: var(--color-partes); 
+            background: var(--color-blanco);
+        }
+        .peldaño-fracciones .numero-peldaño { 
+            border-color: var(--color-fracciones); 
+            color: var(--color-fracciones); 
+            background: var(--color-blanco);
+        }
+        .peldaño-trig .numero-peldaño { 
+            border-color: var(--color-trig); 
+            color: var(--color-trig); 
+            background: var(--color-blanco);
+        }
+
+        /* --- LABORATORIO DE INTEGRACIÓN --- */
+        .laboratorio-integracion {
+            background: var(--color-blanco);
+            border-radius: var(--borde-redondeado-lg);
+            padding: 40px;
+            margin: 60px 0;
+            box-shadow: var(--sombra-media);
+            border: 2px solid var(--color-gris-claro);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .laboratorio-integracion::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, 
+                var(--color-sustitucion) 0%, 
+                var(--color-partes) 25%, 
+                var(--color-fracciones) 50%, 
+                var(--color-trig) 75%, 
+                var(--color-teorema) 100%);
+        }
+
+        .selector-tecnica {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .btn-tecnica {
+            padding: 12px 25px;
+            border: none;
+            border-radius: var(--borde-redondeado-md);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transicion);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: var(--sombra-suave);
+            background: var(--color-gris-claro);
+            color: var(--color-texto);
+        }
+
+        .btn-tecnica.active {
+            transform: translateY(-3px);
+            box-shadow: var(--sombra-media);
+            color: white;
+        }
+
+        .btn-sustitucion.active { background: var(--gradiente-sustitucion); }
+        .btn-partes.active { background: var(--gradiente-partes); }
+        .btn-fracciones.active { background: var(--gradiente-fracciones); }
+        .btn-trig.active { background: var(--gradiente-trig); }
+
+        .area-ejercicio {
+            background: var(--color-fondo);
+            border-radius: var(--borde-redondeado-md);
+            padding: 30px;
+            margin-bottom: 30px;
+            border: 2px dashed var(--color-gris-medio);
+            text-align: center;
+        }
+
+        .ecuacion-grande {
+            font-family: 'Cambria', 'Times New Roman', serif;
+            font-size: 2rem;
+            text-align: center;
+            padding: 20px;
+            background: var(--color-blanco);
+            border-radius: var(--borde-redondeado-sm);
+            margin: 20px auto;
+            border: 2px solid var(--color-gris-claro);
+            max-width: 600px;
+            overflow-x: auto;
+        }
+
+        .pasos-solucion {
+            background: var(--color-blanco);
+            border-radius: var(--borde-redondeado-md);
+            padding: 25px;
+            margin-top: 20px;
+            border-left: 5px solid var(--color-integral);
+            display: none;
+            animation: fadeInUp 0.5s ease;
+            text-align: left;
+        }
+
+        .pasos-solucion.mostrar {
+            display: block;
+        }
+
+        .paso {
+            margin-bottom: 15px;
+            padding-left: 20px;
+            border-left: 3px solid var(--color-gris-medio);
+            position: relative;
+        }
+
+        .paso::before {
+            content: '';
+            position: absolute;
+            left: -8px;
+            top: 0;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--color-integral);
+        }
+
+        .paso:nth-child(1)::before { background: var(--color-sustitucion); }
+        .paso:nth-child(2)::before { background: var(--color-partes); }
+        .paso:nth-child(3)::before { background: var(--color-fracciones); }
+        .paso:nth-child(4)::before { background: var(--color-trig); }
+
+        .controles-laboratorio {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .btn-purgatorio {
+            padding: 15px 30px;
+            background: var(--gradiente-integral);
+            color: white;
+            border: none;
+            border-radius: var(--borde-redondeado-md);
+            font-weight: bold;
+            cursor: pointer;
+            transition: var(--transicion);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: var(--sombra-media);
+        }
+
+        .btn-purgatorio:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--sombra-fuerte);
+        }
+
+        .btn-purgatorio:active {
+            transform: translateY(0);
+        }
+
+        /* --- GUIAS DE MÉTODOS --- */
+        .guias-metodos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 60px 0;
+        }
+
+        .guia-metodo {
+            background: var(--color-blanco);
+            border-radius: var(--borde-redondeado-lg);
+            padding: 30px;
+            box-shadow: var(--sombra-suave);
+            transition: transform 0.3s ease;
+            border-top: 5px solid;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .guia-metodo:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--sombra-media);
+        }
+
+        .guia-sustitucion { border-top-color: var(--color-sustitucion); }
+        .guia-partes { border-top-color: var(--color-partes); }
+        .guia-fracciones { border-top-color: var(--color-fracciones); }
+        .guia-trig { border-top-color: var(--color-trig); }
+
+        .guia-metodo::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: inherit;
+            border-top-color: inherit;
+        }
+
+        .mnemonico {
+            background: var(--color-fondo);
+            padding: 15px;
+            border-radius: var(--borde-redondeado-sm);
+            margin: 20px 0;
+            border-left: 4px solid;
+            font-style: italic;
+            color: var(--color-texto);
+        }
+
+        .guia-sustitucion .mnemonico { border-left-color: var(--color-sustitucion); }
+        .guia-partes .mnemonico { border-left-color: var(--color-partes); }
+        .guia-fracciones .mnemonico { border-left-color: var(--color-fracciones); }
+        .guia-trig .mnemonico { border-left-color: var(--color-trig); }
+
+        /* --- TABLA DE INTEGRALES --- */
+        .tabla-integrales {
+            background: var(--color-blanco);
+            border-radius: var(--borde-redondeado-lg);
+            padding: 40px;
+            margin: 60px 0;
+            box-shadow: var(--sombra-media);
+            overflow-x: auto;
+            border-top: 5px solid var(--color-integral);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th {
+            background: var(--color-integral);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid var(--color-gris-claro);
+            font-family: 'Courier New', monospace;
+        }
+
+        tr:hover {
+            background: var(--color-fondo);
+        }
+
+        /* --- DESAFÍOS MATEMÁTICOS --- */
+        .desafios-matematicos {
+            background: linear-gradient(135deg, var(--color-gris-oscuro), var(--color-gris));
+            border-radius: var(--borde-redondeado-lg);
+            padding: 40px;
+            margin: 60px 0;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .desafios-matematicos::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, 
+                var(--color-sustitucion), 
+                var(--color-partes), 
+                var(--color-fracciones), 
+                var(--color-trig));
+        }
+
+        .desafio {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: var(--borde-redondeado-md);
+            padding: 25px;
+            margin-bottom: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: var(--transicion);
+        }
+
+        .desafio:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .respuesta-desafio {
+            background: rgba(255, 255, 255, 0.9);
+            color: var(--color-texto);
+            border-radius: var(--borde-redondeado-sm);
+            padding: 15px;
+            margin-top: 15px;
+            display: none;
+            animation: fadeInUp 0.5s ease;
+        }
+
+        .respuesta-desafio.mostrar {
+            display: block;
+        }
+
+        /* --- PROGRESO PEDAGÓGICO --- */
+        .progreso-pedagogico {
+            display: flex;
+            justify-content: space-between;
+            margin: 30px 0;
+            position: relative;
+        }
+        
+        .progreso-pedagogico::before {
+            content: "";
+            position: absolute;
+            top: 20px;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--color-gris-claro);
+            z-index: 1;
+        }
+        
+        .etapa-progreso {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+            width: 20%;
+        }
+        
+        .punto-progreso {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--color-gris-claro);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 10px;
+            font-weight: bold;
+            transition: var(--transicion);
+        }
+        
+        .etapa-progreso.activa .punto-progreso {
+            background: var(--color-integral);
+            color: white;
+            transform: scale(1.1);
+        }
+        
+        .etapa-progreso.completada .punto-progreso {
+            background: var(--color-aplicacion);
+            color: white;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .grid-2, .grid-3 { grid-template-columns: 1fr; }
+            .hero-purgatorio h1 { font-size: 2rem; }
+            .peldaño-matematico {
+                width: 90%;
+                margin-left: 5% !important;
+                margin-right: 5% !important;
+            }
+            
+            .escalera-matematica::before {
+                left: 50px;
+            }
+            
+            .selector-tecnica {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn-tecnica {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+            
+            .controles-laboratorio {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn-purgatorio {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+            
+            .ecuacion-grande {
+                font-size: 1.5rem;
+                padding: 15px;
+            }
+            
+            .progreso-pedagogico {
+                flex-wrap: wrap;
+                gap: 20px;
+            }
+            
+            .etapa-progreso {
+                width: 45%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-purgatorio h1 { font-size: 1.8rem; }
+            .ecuacion-grande { font-size: 1.3rem; }
+            .guias-metodos { grid-template-columns: 1fr; }
+            .peldaño-matematico { width: 100%; }
+            .navbar { flex-direction: column; gap: 15px; align-items: stretch; }
+            .botones-nav { display: flex; justify-content: space-between; }
+        }
+    </style>
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/assets/site-shell.css">
+  <meta name="site-route" content="/guias-estudio/matematicas-universitarias/calculo-integral/tecnicas-de-integracion">
+  <meta name="site-category" content="Matemáticas">
+  <meta name="site-label" content="Tecnicas de Integracion">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">
+            <span>∫</span>
+            <span>Purgatorio Matemático</span>
+        </div>
+        <div class="botones-nav">
+            <a href="infierno-riemann.html" class="boton-volver">⬅️ Infierno de Riemann</a>
+            <button class="boton-modo" id="botonModo">🌙 Modo Noche</button>
+        </div>
+    </nav>
+
+    <div class="contenedor">
+        
+        <!-- Hero Purgatorio -->
+        <header class="hero-purgatorio animacion-pedagogica">
+            <div class="icono-escalera">⛰️</div>
+            <h1>El Purgatorio de las Técnicas de Integración</h1>
+            <p>Escala la montaña de la práctica matemática. Cada técnica es un peldaño hacia la maestría del cálculo integral.</p>
+            <div style="margin-top: 30px; display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;">
+                <div style="background: rgba(255,255,255,0.2); padding: 10px 20px; border-radius: 20px;">
+                    <span style="font-weight: bold;">∫ u dv = uv - ∫ v du</span>
+                </div>
+                <div style="background: rgba(255,255,255,0.2); padding: 10px 20px; border-radius: 20px;">
+                    <span style="font-weight: bold;">∫ f(g(x))g'(x) dx = ∫ f(u) du</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Progreso Pedagógico -->
+        <div class="progreso-pedagogico animacion-pedagogica">
+            <div class="etapa-progreso activa" id="etapa1">
+                <div class="punto-progreso">u=</div>
+                <span>Sustitución</span>
+            </div>
+            <div class="etapa-progreso" id="etapa2">
+                <div class="punto-progreso">∫udv</div>
+                <span>Por Partes</span>
+            </div>
+            <div class="etapa-progreso" id="etapa3">
+                <div class="punto-progreso">A/(x-a)</div>
+                <span>Fracciones</span>
+            </div>
+            <div class="etapa-progreso" id="etapa4">
+                <div class="punto-progreso">sin θ</div>
+                <span>Trigonométrica</span>
+            </div>
+            <div class="etapa-progreso" id="etapa5">
+                <div class="punto-progreso">✨</div>
+                <span>Paraíso</span>
+            </div>
+        </div>
+
+        <!-- Introducción -->
+        <div class="laboratorio-integracion animacion-pedagogica">
+            <h2 style="color: var(--color-gris-oscuro); margin-bottom: 20px; text-align: center;">
+                La Montaña de los Métodos de Integración
+            </h2>
+            <p style="text-align: center; margin-bottom: 30px; font-size: 1.1rem;">
+                Has sobrevivido al Infierno de las Sumas de Riemann. Ahora debes escalar la montaña del Purgatorio, 
+                donde cada técnica de integración es un peldaño que te acerca al Paraíso del Teorema Fundamental.
+            </p>
+            
+            <div class="contenedor-formula" style="background: linear-gradient(135deg, rgba(67, 97, 238, 0.1), rgba(58, 12, 163, 0.1));">
+                <img src="https://latex.codecogs.com/svg.latex?\huge&space;\text{Purgatorio}&space;=&space;\left\{\text{Sustitución},\,\text{Partes},\,\text{Fracciones},\,\text{Trigonométrica}\right\}" 
+                     alt="Técnicas del Purgatorio" class="formula-img">
+            </div>
+            
+            <div style="background: var(--color-fondo); padding: 20px; border-radius: var(--borde-redondeado-md); margin-top: 30px; border-left: 5px solid var(--color-teorema);">
+                <h4 style="color: var(--color-teorema); margin-bottom: 10px;">
+                    <span style="background: var(--color-teorema); color: white; padding: 5px 10px; border-radius: 15px; font-size: 0.9rem;">Sabiduría de Virgilio</span>
+                </h4>
+                <p style="font-style: italic; margin: 0;">
+                    "Recuerda, estudiante: No existe un solo método para todas las integrales. Debes aprender a reconocer 
+                    qué técnica aplicar en cada caso. La práctica constante es tu mejor guía en esta montaña."
+                </p>
+            </div>
+        </div>
+
+        <!-- Escalera Matemática -->
+        <div class="escalera-matematica animacion-pedagogica">
+            <h2 style="text-align: center; color: var(--color-gris-oscuro); margin-bottom: 40px; font-size: 2.2rem;">
+                La Escalera del Conocimiento
+            </h2>
+            
+            <div class="peldaño-matematico peldaño-sustitucion">
+                <div class="numero-peldaño">1</div>
+                <h3 style="color: var(--color-sustitucion); margin-bottom: 10px; display: flex; align-items: center; gap: 10px;">
+                    <span style="background: var(--color-sustitucion); color: white; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center;">u</span>
+                    Sustitución (U-Substitution)
+                </h3>
+                <p>El arte del cambio de variable. Transforma integrales complejas en simples.</p>
+                
+                <div class="contenedor-formula sustitucion" style="margin: 15px 0; padding: 15px;">
+                    <img src="https://latex.codecogs.com/svg.latex?\Large&space;\int&space;f(g(x))g'(x)\,dx&space;=&space;\int&space;f(u)\,du,\quad&space;u=g(x)" 
+                         alt="Fórmula sustitución" class="formula-img">
+                </div>
+                
+                <div style="background: rgba(67, 97, 238, 0.1); padding: 10px; border-radius: var(--borde-redondeado-sm);">
+                    <strong>Regla de oro:</strong> Busca una función y su derivada (o algo cercano).
+                </div>
+            </div>
+            
+            <div class="peldaño-matematico peldaño-partes">
+                <div class="numero-peldaño">2</div>
+                <h3 style="color: var(--color-partes); margin-bottom: 10px; display: flex; align-items: center; gap: 10px;">
+                    <span style="background: var(--color-partes); color: white; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center;">∫udv</span>
+                    Integración por Partes
+                </h3>
+                <p>La técnica de la "vaca": Divide para conquistar productos de funciones.</p>
+                
+                <div class="contenedor-formula partes" style="margin: 15px 0; padding: 15px;">
+                    <img src="https://latex.codecogs.com/svg.latex?\Large&space;\int&space;u\,dv&space;=&space;uv&space;-&space;\int&space;v\,du" 
+                         alt="Fórmula integración por partes" class="formula-img">
+                </div>
+                
+                <div style="background: rgba(114, 9, 183, 0.1); padding: 10px; border-radius: var(--borde-redondeado-sm);">
+                    <strong>Mnemónico:</strong> Un Día Vi Una Vaca Vestida De Uniforme
+                </div>
+            </div>
+            
+            <div class="peldaño-matematico peldaño-fracciones">
+                <div class="numero-peldaño">3</div>
+                <h3 style="color: var(--color-fracciones); margin-bottom: 10px; display: flex; align-items: center; gap: 10px;">
+                    <span style="background: var(--color-fracciones); color: white; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center;">A/B</span>
+                    Fracciones Parciales
+                </h3>
+                <p>Descomponer funciones racionales en fracciones más simples.</p>
+                
+                <div class="contenedor-formula fracciones" style="margin: 15px 0; padding: 15px;">
+                    <img src="https://latex.codecogs.com/svg.latex?\Large&space;\frac{P(x)}{Q(x)}&space;=&space;\frac{A}{x-a}&space;&plus;&space;\frac{B}{x-b}&space;&plus;&space;\cdots" 
+                         alt="Fórmula fracciones parciales" class="formula-img">
+                </div>
+                
+                <div style="background: rgba(247, 37, 133, 0.1); padding: 10px; border-radius: var(--borde-redondeado-sm);">
+                    <strong>Requisito:</strong> Q(x) factorizable en factores lineales o cuadráticos.
+                </div>
+            </div>
+            
+            <div class="peldaño-matematico peldaño-trig">
+                <div class="numero-peldaño">4</div>
+                <h3 style="color: var(--color-trig); margin-bottom: 10px; display: flex; align-items: center; gap: 10px;">
+                    <span style="background: var(--color-trig); color: white; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center;">θ</span>
+                    Sustitución Trigonométrica
+                </h3>
+                <p>Cuando aparecen raíces cuadradas de expresiones cuadráticas.</p>
+                
+                <div class="contenedor-formula trig" style="margin: 15px 0; padding: 15px;">
+                    <img src="https://latex.codecogs.com/svg.latex?\Large&space;\begin{cases}&space;\sqrt{a^2-x^2}&space;\Rightarrow&space;x=a\sin\theta\\&space;\sqrt{a^2&plus;x^2}&space;\Rightarrow&space;x=a\tan\theta\\&space;\sqrt{x^2-a^2}&space;\Rightarrow&space;x=a\sec\theta&space;\end{cases}" 
+                         alt="Fórmula sustitución trigonométrica" class="formula-img">
+                </div>
+                
+                <div style="background: rgba(255, 158, 0, 0.1); padding: 10px; border-radius: var(--borde-redondeado-sm);">
+                    <strong>Truco:</strong> Dibuja un triángulo rectángulo para recordar las relaciones.
+                </div>
+            </div>
+        </div>
+
+        <!-- Laboratorio Interactivo -->
+        <div class="laboratorio-integracion animacion-pedagogica">
+            <h2 style="color: var(--color-gris-oscuro); margin-bottom: 20px; text-align: center;">
+                🧪 Laboratorio de Integración
+            </h2>
+            <p style="text-align: center; margin-bottom: 30px;">
+                Selecciona una técnica y practica con ejemplos interactivos. Observa paso a paso cómo se resuelve cada integral.
+            </p>
+            
+            <div class="selector-tecnica">
+                <button class="btn-tecnica btn-sustitucion active" id="btn-sustitucion" onclick="seleccionarTecnica('sustitucion')">
+                    <span>Sustitución</span>
+                </button>
+                <button class="btn-tecnica btn-partes" id="btn-partes" onclick="seleccionarTecnica('partes')">
+                    <span>Por Partes</span>
+                </button>
+                <button class="btn-tecnica btn-fracciones" id="btn-fracciones" onclick="seleccionarTecnica('fracciones')">
+                    <span>Fracciones</span>
+                </button>
+                <button class="btn-tecnica btn-trig" id="btn-trig" onclick="seleccionarTecnica('trig')">
+                    <span>Trigonométrica</span>
+                </button>
+            </div>
+            
+            <div class="area-ejercicio">
+                <h3 id="titulo-tecnica" style="color: var(--color-sustitucion); margin-bottom: 20px; text-align: center;">
+                    Ejemplo de Sustitución (U-Substitution)
+                </h3>
+                
+                <div class="ecuacion-grande" id="ecuacion-actual">
+                    <img src="https://latex.codecogs.com/svg.latex?\Large&space;\int&space;2x\,e^{x^2}\,dx" 
+                         alt="Integral ejemplo" class="formula-img">
+                </div>
+                
+                <div style="text-align: center; margin: 20px 0;">
+                    <button class="btn-purgatorio" onclick="mostrarPasos()" id="btn-mostrar-pasos">
+                        <span>👁️ Mostrar Pasos de Solución</span>
+                    </button>
+                </div>
+                
+                <div class="pasos-solucion" id="pasos-solucion">
+                    <div class="paso">
+                        <strong>Paso 1: Identificar la sustitución</strong>
+                        <div style="margin-top: 5px;">
+                            <img src="https://latex.codecogs.com/svg.latex?\large&space;u&space;=&space;x^2,\quad&space;du&space;=&space;2x\,dx" 
+                                 class="formula-img">
+                        </div>
+                    </div>
+                    <div class="paso">
+                        <strong>Paso 2: Sustituir en la integral</strong>
+                        <div style="margin-top: 5px;">
+                            <img src="https://latex.codecogs.com/svg.latex?\large&space;\int&space;2x\,e^{x^2}\,dx&space;=&space;\int&space;e^u\,du" 
+                                 class="formula-img">
+                        </div>
+                    </div>
+                    <div class="paso">
+                        <strong>Paso 3: Integrar respecto a u</strong>
+                        <div style="margin-top: 5px;">
+                            <img src="https://latex.codecogs.com/svg.latex?\large&space;\int&space;e^u\,du&space;=&space;e^u&space;&plus;&space;C" 
+                                 class="formula-img">
+                        </div>
+                    </div>
+                    <div class="paso">
+                        <strong>Paso 4: Devolver la sustitución</strong>
+                        <div style="margin-top: 5px;">
+                            <img src="https://latex.codecogs.com/svg.latex?\large&space;e^u&space;&plus;&space;C&space;=&space;e^{x^2}&space;&plus;&space;C" 
+                                 class="formula-img">
+                        </div>
+                    </div>
+                    <div class="paso">
+                        <strong>Paso 5: Verificar por derivación</strong>
+                        <div style="margin-top: 5px;">
+                            <img src="https://latex.codecogs.com/svg.latex?\large&space;\frac{d}{dx}\left[e^{x^2}&plus;C\right]&space;=&space;2x\,e^{x^2}\quad\checkmark" 
+                                 class="formula-img">
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 30px; text-align: center;">
+                    <button class="btn-purgatorio" onclick="nuevoEjercicio()" style="background: var(--color-gris);">
+                        <span>🎲 Nuevo Ejemplo Aleatorio</span>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="controles-laboratorio">
+                <button class="btn-purgatorio" onclick="practicarMas()">
+                    <span>💪 Practicar Más Ejercicios</span>
+                </button>
+                <button class="btn-purgatorio" onclick="avanzarParaiso()" style="background: var(--gradiente-teorema);">
+                    <span>✨ Ascender al Paraíso</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Guías de Métodos -->
+        <div class="guias-metodos animacion-pedagogica">
+            <div class="guia-metodo guia-sustitucion">
+                <h3 style="color: var(--color-sustitucion); margin-bottom: 20px;">
+                    Guía Completa: Sustitución
+                </h3>
+                
+                <div class="contenedor-formula sustitucion" style="margin: 15px 0;">
+                    <img src="https://latex.codecogs.com/svg.latex?\Large&space;\int&space;f(g(x))g'(x)\,dx&space;=&space;\int&space;f(u)\,du" 
+                         alt="Fórmula general sustitución" class="formula-img">
+                </div>
+                
+                <p><strong>¿Cuándo usar?</strong> Cuando ves una función compuesta y su derivada (o un múltiplo).</p>
+                
+                <div class="mnemonico">
+                    "Busca la cadena y rompe sus eslabones con una 'u' astuta."
+                </div>
+                
+                <h4>Ejemplos típicos:</h4>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li>∫ 2x·cos(x²) dx → u = x²</li>
+                    <li>∫ e^(3x) dx → u = 3x</li>
+                    <li>∫ x·√(x²+1) dx → u = x²+1</li>
+                </ul>
+                
+                <div style="margin-top: 20px; padding: 15px; background: rgba(67, 97, 238, 0.05); border-radius: var(--borde-redondeado-sm);">
+                    <strong>Consejo:</strong> Si después de hacer u = g(x), te sobra o falta un constante, ajústala multiplicando/dividiendo.
+                </div>
+            </div>
+            
+            <div class="guia-metodo guia-partes">
+                <h3 style="color: var(--color-partes); margin-bottom: 20px;">
+                    Guía Completa: Integración por Partes
+                </h3>
+                
+                <div class="contenedor-formula partes" style="margin: 15px 0;">
+                    <img src="https://latex.codecogs.com/svg.latex?\Large&space;\int&space;u\,dv&space;=&space;uv&space;-&space;\int&space;v\,du" 
+                         alt="Fórmula integración por partes" class="formula-img">
+                </div>
+                
+                <p><strong>¿Cuándo usar?</strong> Para integrales de productos: polinomio × exponencial, polinomio × trigonométrica, etc.</p>
+                
+                <div class="mnemonico">
+                    "Un Día Vi Una Vaca Vestida De Uniforme"
+                    <br>(Prioridad para u: Logarítmicas, Inversas trigonométricas, Algebraicas, Trigonométricas, Exponenciales)
+                </div>
+                
+                <h4>Regla LIATE:</h4>
+                <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 10px;">
+                    <div style="background: rgba(114, 9, 183, 0.1); padding: 10px; border-radius: 8px;">
+                        <strong>L</strong>ogarítmicas
+                    </div>
+                    <div style="background: rgba(114, 9, 183, 0.1); padding: 10px; border-radius: 8px;">
+                        <strong>I</strong>nversas trig.
+                    </div>
+                    <div style="background: rgba(114, 9, 183, 0.1); padding: 10px; border-radius: 8px;">
+                        <strong>A</strong>lgebraicas
+                    </div>
+                    <div style="background: rgba(114, 9, 183, 0.1); padding: 10px; border-radius: 8px;">
+                        <strong>T</strong>rigonométricas
+                    </div>
+                    <div style="background: rgba(114, 9, 183, 0.1); padding: 10px; border-radius: 8px; grid-column: span 2;">
+                        <strong>E</strong>xponenciales
+                    </div>
+                </div>
+            </div>
+            
+            <div class="guia-metodo guia-fracciones">
+                <h3 style="color: var(--color-fracciones); margin-bottom: 20px;">
+                    Guía Completa: Fracciones Parciales
+                </h3>
+                
+                <div class="contenedor-formula fracciones" style="margin: 15px 0;">
+                    <img src="https://latex.codecogs.com/svg.latex?\Large&space;\frac{P(x)}{Q(x)}&space;=&space;\frac{A}{x-a}&space;&plus;&space;\frac{B}{(x-b)^2}&space;&plus;&space;\frac{Cx&plus;D}{x^2&plus;px&plus;q}" 
+                         alt="Fórmula fracciones parciales" class="formula-img">
+                </div>
+                
+                <p><strong>¿Cuándo usar?</strong> Para funciones racionales P(x)/Q(x) donde Q(x) es factorizable.</p>
+                
+                <h4>Casos principales:</h4>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li><strong>Factores lineales distintos:</strong> A/(x-a) + B/(x-b)</li>
+                    <li><strong>Factores lineales repetidos:</strong> A/(x-a) + B/(x-a)²</li>
+                    <li><strong>Factores cuadráticos irreducibles:</strong> (Ax+B)/(x²+px+q)</li>
+                </ul>
+                
+                <div style="margin-top: 20px; padding: 15px; background: rgba(247, 37, 133, 0.05); border-radius: var(--borde-redondeado-sm);">
+                    <strong>Método:</strong> 1) Factorizar Q(x), 2) Plantear descomposición, 3) Determinar constantes, 4) Integrar cada fracción.
+                </div>
+            </div>
+        </div>
+
+        <!-- Tabla de Integrales -->
+        <div class="tabla-integrales animacion-pedagogica">
+            <h2 style="color: var(--color-gris-oscuro); margin-bottom: 20px; text-align: center;">
+                Tabla de Integrales del Peregrino
+            </h2>
+            <p style="text-align: center; margin-bottom: 20px;">
+                Estas son las herramientas esenciales que todo viajero del cálculo debe conocer. 
+                <strong>Memorízalas</strong> para escalar más rápido la montaña.
+            </p>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Función f(x)</th>
+                        <th>Integral ∫ f(x) dx</th>
+                        <th>Comentario</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><img src="https://latex.codecogs.com/svg.latex?\small&space;x^n" class="formula-img"></td>
+                        <td><img src="https://latex.codecogs.com/svg.latex?\small&space;\frac{x^{n&plus;1}}{n&plus;1}&plus;C" class="formula-img"></td>
+                        <td><span style="color: var(--color-sustitucion);">n ≠ -1</span></td>
+                    </tr>
+                    <tr>
+                        <td><img src="https://latex.codecogs.com/svg.latex?\small&space;\frac{1}{x}" class="formula-img"></td>
+                        <td><img src="https://latex.codecogs.com/svg.latex?\small&space;\ln|x|&plus;C" class="formula-img"></td>
+                        <td>Caso especial de la potencia</td>
+                    </tr>
+                    <tr>
+                        <td><img src="https://latex.codecogs.com/svg.latex?\small&space;e^x" class="formula-img"></td>
+                        <td><img src="https://latex.codecogs.com/svg.latex?\small&space;e^x&plus;C" class="formula-img"></td>
+                        <td>Única función igual a su derivada</td>
+                    </tr>
+                    <tr>
+                        <td><img src="https://latex.codecogs.com/svg.latex?\small&space;\sin&space;x" class="formula-img"></td>
+                        <td><img src="https://latex.codecogs.com/svg.latex?\small&space;-\cos&space;x&plus;C" class="formula-img"></td>
+                        <td>Derivada del coseno es -seno</td>
+                    </tr>
+                    <tr>
+                        <td><img src="https://latex.codecogs.com/svg.latex?\small&space;\cos&space;x" class="formula-img"></td>
+                        <td><img src="https://latex.codecogs.com/svg.latex?\small&space;\sin&space;x&plus;C" class="formula-img"></td>
+                        <td>Derivada del seno es coseno</td>
+                    </tr>
+                    <tr>
+                        <td><img src="https://latex.codecogs.com/svg.latex?\small&space;\sec^2&space;x" class="formula-img"></td>
+                        <td><img src="https://latex.codecogs.com/svg.latex?\small&space;\tan&space;x&plus;C" class="formula-img"></td>
+                        <td>Derivada de tan x es sec² x</td>
+                    </tr>
+                    <tr>
+                        <td><img src="https://latex.codecogs.com/svg.latex?\small&space;\frac{1}{1&plus;x^2}" class="formula-img"></td>
+                        <td><img src="https://latex.codecogs.com/svg.latex?\small&space;\arctan&space;x&plus;C" class="formula-img"></td>
+                        <td>Integral importante para fracciones</td>
+                    </tr>
+                    <tr>
+                        <td><img src="https://latex.codecogs.com/svg.latex?\small&space;\frac{1}{\sqrt{1-x^2}}" class="formula-img"></td>
+                        <td><img src="https://latex.codecogs.com/svg.latex?\small&space;\arcsin&space;x&plus;C" class="formula-img"></td>
+                        <td>Sustitución trigonométrica</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Desafíos Matemáticos -->
+        <div class="desafios-matematicos animacion-pedagogica">
+            <h2 style="color: white; margin-bottom: 20px; text-align: center;">
+                🧩 Desafíos del Peregrino
+            </h2>
+            <p style="text-align: center; margin-bottom: 30px; color: rgba(255, 255, 255, 0.9);">
+                Pon a prueba tu dominio de las técnicas. Cada desafío representa un nivel de la montaña.
+            </p>
+            
+            <div class="desafio">
+                <h3 style="color: white; margin-bottom: 10px;">Desafío 1: El Guardián de la Sustitución</h3>
+                <p style="color: rgba(255, 255, 255, 0.9);">
+                    Resuelve: <img src="https://latex.codecogs.com/svg.latex?\large&space;\int&space;x\cos(x^2)\,dx" class="formula-img">
+                </p>
+                <button class="btn-purgatorio" onclick="mostrarRespuesta(1)" style="margin-top: 10px; background: rgba(255, 255, 255, 0.2);">
+                    <span>🔑 Ver Solución</span>
+                </button>
+                <div class="respuesta-desafio" id="respuesta-1">
+                    <strong>Solución:</strong>
+                    <div style="margin-top: 10px;">
+                        <img src="https://latex.codecogs.com/svg.latex?\large&space;\begin{aligned}&space;\text{Sea}&space;\quad&space;u&space;&=&space;x^2,\quad&space;du&space;=&space;2x\,dx\\&space;\int&space;x\cos(x^2)\,dx&space;&=&space;\frac{1}{2}\int&space;\cos&space;u\,du\\&space;&=&space;\frac{1}{2}\sin&space;u&space;&plus;&space;C\\&space;&=&space;\frac{1}{2}\sin(x^2)&space;&plus;&space;C&space;\end{aligned}" 
+                             class="formula-img">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="desafio">
+                <h3 style="color: white; margin-bottom: 10px;">Desafío 2: El Acertijo de las Partes</h3>
+                <p style="color: rgba(255, 255, 255, 0.9);">
+                    Resuelve: <img src="https://latex.codecogs.com/svg.latex?\large&space;\int&space;x\ln&space;x\,dx" class="formula-img">
+                </p>
+                <button class="btn-purgatorio" onclick="mostrarRespuesta(2)" style="margin-top: 10px; background: rgba(255, 255, 255, 0.2);">
+                    <span>🔑 Ver Solución</span>
+                </button>
+                <div class="respuesta-desafio" id="respuesta-2">
+                    <strong>Solución:</strong>
+                    <div style="margin-top: 10px;">
+                        <img src="https://latex.codecogs.com/svg.latex?\large&space;\begin{aligned}&space;\text{Sea}&space;\quad&space;u&space;&=&space;\ln&space;x,\quad&space;dv&space;=&space;x\,dx\\&space;du&space;&=&space;\frac{1}{x}dx,\quad&space;v&space;=&space;\frac{x^2}{2}\\&space;\int&space;x\ln&space;x\,dx&space;&=&space;\frac{x^2}{2}\ln&space;x&space;-&space;\int&space;\frac{x^2}{2}\cdot\frac{1}{x}dx\\&space;&=&space;\frac{x^2}{2}\ln&space;x&space;-&space;\frac{1}{2}\int&space;x\,dx\\&space;&=&space;\frac{x^2}{2}\ln&space;x&space;-&space;\frac{x^2}{4}&space;&plus;&space;C&space;\end{aligned}" 
+                             class="formula-img">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="desafio">
+                <h3 style="color: white; margin-bottom: 10px;">Desafío 3: El Laberinto de las Fracciones</h3>
+                <p style="color: rgba(255, 255, 255, 0.9);">
+                    Resuelve: <img src="https://latex.codecogs.com/svg.latex?\large&space;\int&space;\frac{3x&plus;1}{x^2&plus;x}\,dx" class="formula-img">
+                </p>
+                <button class="btn-purgatorio" onclick="mostrarRespuesta(3)" style="margin-top: 10px; background: rgba(255, 255, 255, 0.2);">
+                    <span>🔑 Ver Solución</span>
+                </button>
+                <div class="respuesta-desafio" id="respuesta-3">
+                    <strong>Solución:</strong>
+                    <div style="margin-top: 10px;">
+                        <img src="https://latex.codecogs.com/svg.latex?\large&space;\begin{aligned}&space;x^2&plus;x&space;&=&space;x(x&plus;1)\\&space;\frac{3x&plus;1}{x(x&plus;1)}&space;&=&space;\frac{A}{x}&plus;\frac{B}{x&plus;1}\\&space;3x&plus;1&space;&=&space;A(x&plus;1)&plus;Bx\\&space;A=1,&space;\quad&space;B=2\\&space;\int\left[\frac{1}{x}&plus;\frac{2}{x&plus;1}\right]dx&space;&=&space;\ln|x|&plus;2\ln|x&plus;1|&plus;C\\&space;&=&space;\ln\left|\frac{x(x&plus;1)^2}{x}\right|&plus;C&space;\end{aligned}" 
+                             class="formula-img">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Transición al Paraíso -->
+        <div class="laboratorio-integracion animacion-pedagogica" style="text-align: center;">
+            <h2 style="color: var(--color-gris-oscuro); margin-bottom: 20px;">
+                La Cima del Purgatorio
+            </h2>
+            
+            <div class="contenedor-formula" style="background: linear-gradient(135deg, rgba(255, 158, 0, 0.1), rgba(255, 123, 0, 0.1));">
+                <img src="https://latex.codecogs.com/svg.latex?\huge&space;\text{Has escalado la montaña de las técnicas}" 
+                     alt="Mensaje de éxito" class="formula-img">
+            </div>
+            
+            <p style="margin-top: 30px; font-size: 1.1rem;">
+                Cada peldaño te ha hecho más fuerte, más sabio. Has dominado las técnicas de integración. 
+                Ahora, en la cima, ves el Paraíso del Cálculo: el <strong>Teorema Fundamental</strong> que une derivadas e integrales.
+            </p>
+            
+            <div style="background: linear-gradient(135deg, var(--color-gris-oscuro), var(--color-gris)); 
+                        color: white; padding: 30px; border-radius: var(--borde-redondeado-md); margin: 30px 0; text-align: left;">
+                <h4 style="margin-bottom: 15px; color: var(--color-teorema);">
+                    <span style="background: var(--color-teorema); color: white; padding: 5px 15px; border-radius: 20px;">Las Últimas Palabras de Virgilio</span>
+                </h4>
+                <p style="font-style: italic; margin: 0;">
+                    "Ya no puedo guiarte más. Has dominado las técnicas, has entendido los métodos. 
+                    Ahora debes continuar solo, hacia la revelación final. Allí, en el Paraíso Matemático, 
+                    Beatriz -el Teorema Fundamental- te espera para mostrarte la conexión suprema entre derivación e integración."
+                </p>
+            </div>
+            
+            <button class="btn-purgatorio" onclick="avanzarParaiso()" style="font-size: 1.2rem; padding: 20px 40px; background: var(--gradiente-teorema); margin: 0 auto;">
+                <span>✨ Ascender al Paraíso del Teorema Fundamental</span>
+            </button>
+        </div>
+
+    </div>
+
+    <script>
+        // Modo oscuro/claro
+        const botonModo = document.getElementById('botonModo');
+        const body = document.body;
+
+        if(localStorage.getItem('tema') === 'oscuro') {
+            body.classList.add('modo-oscuro');
+            botonModo.textContent = '☀️ Modo Día';
+        }
+
+        botonModo.addEventListener('click', () => {
+            body.classList.toggle('modo-oscuro');
+            
+            if(body.classList.contains('modo-oscuro')){
+                botonModo.textContent = '☀️ Modo Día';
+                localStorage.setItem('tema', 'oscuro');
+            } else {
+                botonModo.textContent = '🌙 Modo Noche';
+                localStorage.setItem('tema', 'claro');
+            }
+            
+            // Actualizar fórmulas LaTeX
+            actualizarFormulasModoOscuro();
+        });
+
+        // Variables globales
+        let tecnicaActual = 'sustitucion';
+        
+        // Ejemplos para cada técnica
+        const ejemplos = {
+            sustitucion: {
+                titulo: "Sustitución (U-Substitution)",
+                problema: "∫ 2x e^(x²) dx",
+                latex: "\\int 2x e^{x^2} dx",
+                pasos: [
+                    "Sea u = x², entonces du = 2x dx",
+                    "∫ 2x e^(x²) dx = ∫ e^u du",
+                    "∫ e^u du = e^u + C",
+                    "e^u + C = e^(x²) + C",
+                    "Verificación: d/dx [e^(x²) + C] = 2x e^(x²) ✓"
+                ],
+                color: "var(--color-sustitucion)"
+            },
+            partes: {
+                titulo: "Integración por Partes",
+                problema: "∫ x e^x dx",
+                latex: "\\int x e^x dx",
+                pasos: [
+                    "Aplicar integración por partes: ∫u dv = uv - ∫v du",
+                    "Sea u = x, dv = e^x dx",
+                    "Entonces du = dx, v = e^x",
+                    "∫ x e^x dx = x e^x - ∫ e^x dx",
+                    "= x e^x - e^x + C",
+                    "= e^x(x - 1) + C"
+                ],
+                color: "var(--color-partes)"
+            },
+            fracciones: {
+                titulo: "Fracciones Parciales",
+                problema: "∫ (x+3)/(x²+3x+2) dx",
+                latex: "\\int \\frac{x+3}{x^2+3x+2} dx",
+                pasos: [
+                    "Factorizar denominador: x²+3x+2 = (x+1)(x+2)",
+                    "Descomponer: (x+3)/[(x+1)(x+2)] = A/(x+1) + B/(x+2)",
+                    "Resolver: A=2, B=-1",
+                    "∫ [2/(x+1) - 1/(x+2)] dx",
+                    "= 2∫ 1/(x+1) dx - ∫ 1/(x+2) dx",
+                    "= 2 ln|x+1| - ln|x+2| + C",
+                    "= ln[(x+1)²/|x+2|] + C"
+                ],
+                color: "var(--color-fracciones)"
+            },
+            trig: {
+                titulo: "Sustitución Trigonométrica",
+                problema: "∫ √(1-x²) dx",
+                latex: "\\int \\sqrt{1-x^2} dx",
+                pasos: [
+                    "Sustitución trigonométrica: x = sin θ, dx = cos θ dθ",
+                    "√(1-x²) = √(1-sin²θ) = √(cos²θ) = cos θ",
+                    "∫ √(1-x²) dx = ∫ cos θ · cos θ dθ",
+                    "= ∫ cos²θ dθ",
+                    "= ∫ (1+cos 2θ)/2 dθ",
+                    "= (1/2)θ + (1/4) sin 2θ + C",
+                    "= (1/2)θ + (1/2) sin θ cos θ + C",
+                    "= (1/2) arcsin x + (1/2) x√(1-x²) + C"
+                ],
+                color: "var(--color-trig)"
+            }
+        };
+        
+        // Títulos y colores para cada técnica
+        const infoTecnicas = {
+            sustitucion: {
+                titulo: "Sustitución (U-Substitution)",
+                color: "var(--color-sustitucion)",
+                gradiente: "var(--gradiente-sustitucion)"
+            },
+            partes: {
+                titulo: "Integración por Partes",
+                color: "var(--color-partes)",
+                gradiente: "var(--gradiente-partes)"
+            },
+            fracciones: {
+                titulo: "Fracciones Parciales",
+                color: "var(--color-fracciones)",
+                gradiente: "var(--gradiente-fracciones)"
+            },
+            trig: {
+                titulo: "Sustitución Trigonométrica",
+                color: "var(--color-trig)",
+                gradiente: "var(--gradiente-trig)"
+            }
+        };
+        
+        // Inicialización
+        document.addEventListener('DOMContentLoaded', function() {
+            // Configurar el primer ejemplo
+            actualizarEjemplo();
+            
+            // Configurar progreso
+            const progresoActual = parseInt(localStorage.getItem('progresoPurgatorio')) || 1;
+            actualizarProgreso(progresoActual);
+            
+            // Efecto de scroll para animaciones
+            activarAnimacionesScroll();
+            window.addEventListener('scroll', activarAnimacionesScroll);
+        });
+        
+        function seleccionarTecnica(tecnica) {
+            // Actualizar botones activos
+            document.querySelectorAll('.btn-tecnica').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Activar el botón seleccionado
+            document.getElementById(`btn-${tecnica}`).classList.add('active');
+            
+            // Actualizar técnica actual
+            tecnicaActual = tecnica;
+            
+            // Actualizar interfaz
+            const info = infoTecnicas[tecnica];
+            document.getElementById('titulo-tecnica').textContent = `Ejemplo de ${info.titulo}`;
+            document.getElementById('titulo-tecnica').style.color = info.color;
+            
+            // Actualizar ejemplo
+            actualizarEjemplo();
+            
+            // Actualizar progreso
+            const etapas = {sustitucion: 1, partes: 2, fracciones: 3, trig: 4};
+            actualizarProgreso(etapas[tecnica]);
+        }
+        
+        function actualizarEjemplo() {
+            const ejemplo = ejemplos[tecnicaActual];
+            
+            // Actualizar ecuación
+            document.getElementById('ecuacion-actual').innerHTML = 
+                `<img src="https://latex.codecogs.com/svg.latex?\\Large&space;${ejemplo.latex}" 
+                      alt="${ejemplo.problema}" class="formula-img">`;
+            
+            // Actualizar pasos de solución
+            const pasosDiv = document.getElementById('pasos-solucion');
+            pasosDiv.innerHTML = '';
+            
+            ejemplo.pasos.forEach((paso, index) => {
+                const pasoDiv = document.createElement('div');
+                pasoDiv.className = 'paso';
+                pasoDiv.innerHTML = `<strong>Paso ${index + 1}:</strong> ${paso}`;
+                pasosDiv.appendChild(pasoDiv);
+            });
+            
+            // Ocultar pasos
+            pasosDiv.classList.remove('mostrar');
+            
+            // Actualizar botón
+            document.getElementById('btn-mostrar-pasos').innerHTML = '<span>👁️ Mostrar Pasos de Solución</span>';
+        }
+        
+        function mostrarPasos() {
+            const pasosDiv = document.getElementById('pasos-solucion');
+            const boton = document.getElementById('btn-mostrar-pasos');
+            
+            pasosDiv.classList.toggle('mostrar');
+            
+            if (pasosDiv.classList.contains('mostrar')) {
+                boton.innerHTML = '<span>🙈 Ocultar Pasos</span>';
+            } else {
+                boton.innerHTML = '<span>👁️ Mostrar Pasos de Solución</span>';
+            }
+        }
+        
+        function nuevoEjercicio() {
+            const tecnicas = ['sustitucion', 'partes', 'fracciones', 'trig'];
+            const tecnicasDisponibles = tecnicas.filter(t => t !== tecnicaActual);
+            const nuevaTecnica = tecnicasDisponibles[Math.floor(Math.random() * tecnicasDisponibles.length)];
+            
+            seleccionarTecnica(nuevaTecnica);
+            
+            // Actualizar progreso
+            const etapas = {sustitucion: 1, partes: 2, fracciones: 3, trig: 4};
+            actualizarProgreso(etapas[nuevaTecnica]);
+        }
+        
+        function mostrarRespuesta(numero) {
+            const respuesta = document.getElementById(`respuesta-${numero}`);
+            const boton = event.target.closest('button');
+            
+            respuesta.classList.toggle('mostrar');
+            
+            if (respuesta.classList.contains('mostrar')) {
+                boton.innerHTML = '<span>🙈 Ocultar Solución</span>';
+            } else {
+                boton.innerHTML = '<span>🔑 Ver Solución</span>';
+            }
+        }
+        
+        function actualizarProgreso(etapa) {
+            // Guardar progreso
+            localStorage.setItem('progresoPurgatorio', etapa);
+            
+            // Actualizar puntos de progreso
+            for (let i = 1; i <= 5; i++) {
+                const etapaElement = document.getElementById(`etapa${i}`);
+                etapaElement.classList.remove('activa', 'completada');
+                
+                if (i < etapa) {
+                    etapaElement.classList.add('completada');
+                } else if (i === etapa) {
+                    etapaElement.classList.add('activa');
+                }
+            }
+        }
+        
+        function practicarMas() {
+            const mensajes = [
+                "¡Excelente decisión! La práctica constante es la clave para dominar las técnicas de integración.",
+                "Cada ejercicio que resuelves fortalece tu intuición matemática.",
+                "Recuerda: La integración es un arte que se perfecciona con la práctica."
+            ];
+            
+            const mensaje = mensajes[Math.floor(Math.random() * mensajes.length)];
+            alert(`${mensaje}\n\nGenerando nuevo ejercicio...`);
+            
+            nuevoEjercicio();
+        }
+        
+        function avanzarParaiso() {
+            // Marcar Purgatorio como completado
+            localStorage.setItem('purgatorioCompletado', 'true');
+            actualizarProgreso(5);
+            
+            alert("¡Felicidades, peregrino del cálculo!\n\nHas dominado las técnicas de integración y estás listo para la revelación final: el Teorema Fundamental del Cálculo.\n\nEn el Paraíso Matemático descubrirás la profunda conexión entre derivadas e integrales, completando tu viaje iniciático en el cálculo.");
+            
+            // Simular redirección (en implementación real sería un enlace)
+            setTimeout(() => {
+                window.location.href = "paraiso-teorema-fundamental.html";
+            }, 1000);
+        }
+        
+        function actualizarFormulasModoOscuro() {
+            // Las fórmulas LaTeX ya tienen el filtro CSS que las invierte en modo oscuro
+            // Solo necesitamos asegurarnos de que se aplique correctamente
+            const formulas = document.querySelectorAll('.formula-img');
+            formulas.forEach(formula => {
+                if (body.classList.contains('modo-oscuro')) {
+                    formula.style.filter = 'invert(1)';
+                } else {
+                    formula.style.filter = 'none';
+                }
+            });
+        }
+        
+        function activarAnimacionesScroll() {
+            const elementos = document.querySelectorAll('.animacion-pedagogica');
+            const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            const windowHeight = window.innerHeight;
+            
+            elementos.forEach(elemento => {
+                const elementTop = elemento.getBoundingClientRect().top + scrollTop;
+                
+                if (scrollTop + windowHeight > elementTop + 100) {
+                    elemento.style.animationPlayState = 'running';
+                    elemento.style.opacity = '1';
+                }
+            });
+        }
+    </script>
+
+  <script defer src="/assets/site-shell.js"></script>
+</body>
+</html>

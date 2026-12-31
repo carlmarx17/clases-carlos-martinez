@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mundo Hidrocarburos | Prof. Carlos Alberto Martinez</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        dark: {
+                            bg: '#0f172a',
+                            card: '#1e293b',
+                            border: '#334155'
+                        },
+                        organic: {
+                            light: '#10b981', // Emerald 500
+                            DEFAULT: '#059669', // Emerald 600
+                            dark: '#047857' // Emerald 700
+                        },
+                        alkane: '#3b82f6', // Blue
+                        alkene: '#84cc16', // Lime
+                        alkyne: '#8b5cf6', // Violet
+                        aromatic: '#f97316' // Orange
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Outfit', sans-serif;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        .card-shadow {
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        .dark .card-shadow {
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+        }
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        .molecule-canvas {
+            background: radial-gradient(circle, rgba(255,255,255,1) 0%, rgba(241,245,249,1) 100%);
+        }
+        .dark .molecule-canvas {
+            background: radial-gradient(circle, rgba(30,41,59,1) 0%, rgba(15,23,42,1) 100%);
+        }
+        .family-card {
+            transition: all 0.3s ease;
+        }
+        .family-card:hover {
+            transform: translateY(-5px);
+        }
+        .video-container {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 1.5rem;
+        }
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+    </style>
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/assets/site-shell.css">
+  <meta name="site-route" content="/guias-estudio/quimica-segundaria/quimca-organica/hidrocarburos">
+  <meta name="site-category" content="Química">
+  <meta name="site-label" content="Hidrocarburos">
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-dark-bg dark:text-slate-200">
+
+    <!-- Navegación -->
+    <nav class="bg-white border-b border-slate-200 sticky top-0 z-50 dark:bg-dark-card dark:border-dark-border">
+        <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <a href="/guias-estudio/quimica-segundaria/quimca-organica/" class="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition text-slate-500 dark:text-slate-400" title="Volver al menú principal">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                    </svg>
+                </a>
+                <div class="bg-organic p-2 rounded-lg text-white">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86 1.404l-1.304 1.14a2 2 0 00-.516 2.122l.52 1.326a2 2 0 002.346 1.106l2.392-.472a2 2 0 001.061-.548l1.57-1.571a2 2 0 000-2.828l-1.57-1.571z" />
+                    </svg>
+                </div>
+                <span class="font-bold text-xl tracking-tight dark:text-white">Mundo <span class="text-organic">Hidrocarburos</span></span>
+            </div>
+            
+            <div class="flex items-center gap-6">
+                <div class="hidden md:flex gap-6 text-sm font-semibold">
+                    <a href="#clasificacion" class="text-slate-500 hover:text-organic dark:text-slate-400 dark:hover:text-organic-light transition">Clasificación</a>
+                    <a href="#familias" class="text-slate-500 hover:text-organic dark:text-slate-400 dark:hover:text-organic-light transition">Familias</a>
+                    <a href="#video" class="text-slate-500 hover:text-organic dark:text-slate-400 dark:hover:text-organic-light transition">Video</a>
+                    <a href="#propiedades" class="text-slate-500 hover:text-organic dark:text-slate-400 dark:hover:text-organic-light transition">Propiedades</a>
+                    <a href="#aplicaciones" class="text-slate-500 hover:text-organic dark:text-slate-400 dark:hover:text-organic-light transition">Aplicaciones</a>
+                    <a href="#practica" class="text-slate-500 hover:text-organic dark:text-slate-400 dark:hover:text-organic-light transition">Práctica</a>
+                </div>
+                
+                <button id="theme-toggle" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-yellow-400 transition-all hover:scale-110">
+                    <svg id="theme-toggle-dark-icon" class="hidden w-6 h-6" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
+                    <svg id="theme-toggle-light-icon" class="hidden w-6 h-6" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.707.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.464 5.05l-.707-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path></svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-6xl mx-auto px-4 py-8">
+        
+        <!-- Hero Section -->
+        <section class="mb-16 text-center md:text-left flex flex-col md:flex-row items-center gap-8">
+            <div class="flex-1">
+                <span class="inline-block px-3 py-1 bg-organic-light/10 text-organic dark:text-organic-light rounded-full text-sm font-semibold mb-4">Química Orgánica I</span>
+                <h1 class="text-4xl md:text-5xl font-bold mb-4 text-slate-900 dark:text-white leading-tight">
+                    El universo de los <br><span class="text-organic">Hidrocarburos</span>
+                </h1>
+                <p class="text-lg text-slate-600 dark:text-slate-400 mb-6">
+                    Compuestos formados únicamente por Carbono e Hidrógeno. Son la base de los combustibles, plásticos y la vida misma.
+                </p>
+                <div class="flex flex-wrap justify-center md:justify-start gap-4">
+                    <a href="#familias" class="px-6 py-3 bg-organic text-white rounded-xl font-bold hover:bg-organic-dark transition shadow-lg shadow-emerald-200 dark:shadow-none">Explorar Familias</a>
+                    <a href="#practica" class="px-6 py-3 bg-white border-2 border-slate-200 text-slate-700 rounded-xl font-bold hover:bg-slate-50 dark:bg-dark-card dark:border-dark-border dark:text-slate-300 transition">Test Rápido</a>
+                </div>
+            </div>
+            <!-- Visualizador 3D: Benceno -->
+            <div class="flex-1 w-full max-w-md animate-float">
+                <div class="bg-white p-2 rounded-full card-shadow border border-organic-light/20 dark:bg-dark-card dark:border-dark-border">
+                    <canvas id="moleculeCanvas" width="400" height="400" class="w-full h-auto rounded-full molecule-canvas cursor-grab active:cursor-grabbing"></canvas>
+                    <p class="text-center text-xs text-slate-400 mt-2 pb-2">Benceno (C₆H₆) - Arrastra para girar</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CLASIFICACIÓN GENERAL -->
+        <section id="clasificacion" class="mb-16">
+            <div class="bg-white rounded-3xl p-8 md:p-12 card-shadow border border-slate-100 dark:bg-dark-card dark:border-dark-border">
+                <div class="text-center mb-10">
+                    <h2 class="text-3xl font-bold mb-2 dark:text-white">Clasificación General</h2>
+                    <p class="text-slate-500 dark:text-slate-400">Todo comienza dividiéndolos en dos grandes grupos.</p>
+                </div>
+                
+                <div class="grid md:grid-cols-2 gap-8">
+                    <!-- Alifáticos -->
+                    <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 dark:bg-slate-800 dark:border-slate-700">
+                        <div class="flex items-center gap-3 mb-4">
+                            <span class="text-3xl">🌿</span>
+                            <h3 class="text-xl font-bold text-slate-900 dark:text-white">Alifáticos</h3>
+                        </div>
+                        <p class="text-slate-600 dark:text-slate-400 text-sm mb-4">
+                            Cadenas abiertas (acíclicos) o cerradas (cicloalcanos) que no tienen propiedades aromáticas. Pueden ser saturados o insaturados.
+                        </p>
+                        <div class="flex gap-2 flex-wrap">
+                            <span class="px-2 py-1 text-xs font-bold rounded bg-alkane/10 text-alkane">Alcanos</span>
+                            <span class="px-2 py-1 text-xs font-bold rounded bg-alkene/10 text-alkene">Alquenos</span>
+                            <span class="px-2 py-1 text-xs font-bold rounded bg-alkyne/10 text-alkyne">Alquinos</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Aromáticos -->
+                    <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 dark:bg-slate-800 dark:border-slate-700">
+                        <div class="flex items-center gap-3 mb-4">
+                            <span class="text-3xl">⬢</span>
+                            <h3 class="text-xl font-bold text-slate-900 dark:text-white">Aromáticos</h3>
+                        </div>
+                        <p class="text-slate-600 dark:text-slate-400 text-sm mb-4">
+                            Compuestos cíclicos con enlaces dobles conjugados que cumplen la regla de Hückel. Son muy estables debido a la resonancia.
+                        </p>
+                        <div class="flex gap-2 flex-wrap">
+                            <span class="px-2 py-1 text-xs font-bold rounded bg-aromatic/10 text-aromatic">Benceno</span>
+                            <span class="px-2 py-1 text-xs font-bold rounded bg-aromatic/10 text-aromatic">Naftaleno</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAMILIAS (DETALLE) -->
+        <section id="familias" class="mb-16">
+            <div class="text-center mb-10">
+                <h2 class="text-3xl font-bold mb-2 dark:text-white">Las 4 Familias Principales</h2>
+                <p class="text-slate-500 dark:text-slate-400">Haz clic en cada tarjeta para ver su fórmula general.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Alcanos -->
+                <div class="family-card bg-white p-6 rounded-3xl border border-slate-200 dark:bg-dark-card dark:border-dark-border shadow-sm group hover:border-alkane">
+                    <div class="w-12 h-12 bg-alkane/10 rounded-2xl flex items-center justify-center text-2xl mb-4 text-alkane font-bold">C-C</div>
+                    <h3 class="font-bold text-lg mb-1 dark:text-white group-hover:text-alkane transition">Alcanos</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mb-4 font-bold uppercase tracking-wider">Saturados</p>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 mb-4">Enlaces simples. Hibridación sp³. Estructura tetraédrica.</p>
+                    <div class="p-2 bg-slate-50 dark:bg-slate-800 rounded text-center font-mono text-xs font-bold text-alkane">$$C_n H_{2n+2}$$</div>
+                </div>
+
+                <!-- Alquenos -->
+                <div class="family-card bg-white p-6 rounded-3xl border border-slate-200 dark:bg-dark-card dark:border-dark-border shadow-sm group hover:border-alkene">
+                    <div class="w-12 h-12 bg-alkene/10 rounded-2xl flex items-center justify-center text-2xl mb-4 text-alkene font-bold">C=C</div>
+                    <h3 class="font-bold text-lg mb-1 dark:text-white group-hover:text-alkene transition">Alquenos</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mb-4 font-bold uppercase tracking-wider">Insaturados</p>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 mb-4">Al menos un enlace doble. Hibridación sp². Geometría trigonal plana.</p>
+                    <div class="p-2 bg-slate-50 dark:bg-slate-800 rounded text-center font-mono text-xs font-bold text-alkene">$$C_n H_{2n}$$</div>
+                </div>
+
+                <!-- Alquinos -->
+                <div class="family-card bg-white p-6 rounded-3xl border border-slate-200 dark:bg-dark-card dark:border-dark-border shadow-sm group hover:border-alkyne">
+                    <div class="w-12 h-12 bg-alkyne/10 rounded-2xl flex items-center justify-center text-2xl mb-4 text-alkyne font-bold">C≡C</div>
+                    <h3 class="font-bold text-lg mb-1 dark:text-white group-hover:text-alkyne transition">Alquinos</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mb-4 font-bold uppercase tracking-wider">Insaturados</p>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 mb-4">Al menos un enlace triple. Hibridación sp. Geometría lineal.</p>
+                    <div class="p-2 bg-slate-50 dark:bg-slate-800 rounded text-center font-mono text-xs font-bold text-alkyne">$$C_n H_{2n-2}$$</div>
+                </div>
+
+                <!-- Aromáticos -->
+                <div class="family-card bg-white p-6 rounded-3xl border border-slate-200 dark:bg-dark-card dark:border-dark-border shadow-sm group hover:border-aromatic">
+                    <div class="w-12 h-12 bg-aromatic/10 rounded-2xl flex items-center justify-center text-2xl mb-4 text-aromatic font-bold">⬡</div>
+                    <h3 class="font-bold text-lg mb-1 dark:text-white group-hover:text-aromatic transition">Aromáticos</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mb-4 font-bold uppercase tracking-wider">Cíclicos</p>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 mb-4">Anillos estables con resonancia de electrones pi. Olor característico.</p>
+                    <div class="p-2 bg-slate-50 dark:bg-slate-800 rounded text-center font-mono text-xs font-bold text-aromatic">Regla de Hückel</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIDEO EXPLICATIVO -->
+        <section id="video" class="mb-16">
+            <div class="bg-white rounded-3xl p-8 md:p-12 card-shadow border border-slate-100 dark:bg-dark-card dark:border-dark-border">
+                <div class="text-center mb-10">
+                    <h2 class="text-3xl font-bold mb-2 dark:text-white">Explicación en Video</h2>
+                    <p class="text-slate-500 dark:text-slate-400">Mira esta excelente explicación sobre hidrocarburos</p>
+                </div>
+                
+                <div class="video-container card-shadow rounded-2xl overflow-hidden border border-slate-200 dark:border-dark-border">
+                    <iframe src="https://www.youtube.com/embed/BvldssjIm0g" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+                
+                <div class="mt-6 p-4 bg-organic-light/10 dark:bg-organic/10 rounded-2xl border border-organic-light/20 dark:border-organic/20">
+                    <p class="text-sm text-slate-700 dark:text-slate-300">
+                        <span class="font-bold text-organic dark:text-organic-light">Nota:</span> Este video complementa tu comprensión sobre la estructura y propiedades de los hidrocarburos. Presta atención a los ejemplos de la vida cotidiana mencionados.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROPIEDADES FÍSICAS -->
+        <section id="propiedades" class="mb-16">
+            <div class="bg-white rounded-3xl p-8 md:p-12 card-shadow border border-slate-100 dark:bg-dark-card dark:border-dark-border">
+                <div class="text-center mb-10">
+                    <h2 class="text-3xl font-bold mb-2 dark:text-white">Propiedades Físicas: Punto de Ebullición</h2>
+                    <p class="text-slate-500 dark:text-slate-400">Comprende cómo el tamaño de la cadena afecta el comportamiento de los hidrocarburos</p>
+                </div>
+                
+                <div class="grid md:grid-cols-2 gap-8 mb-8">
+                    <!-- Información teórica -->
+                    <div class="space-y-6">
+                        <div class="p-6 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                            <h3 class="font-bold text-lg mb-3 dark:text-white">¿Qué es el Punto de Ebullición?</h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-400 mb-4">
+                                Es la temperatura a la cual un líquido se transforma en gas. En los hidrocarburos, depende principalmente de:
+                            </p>
+                            <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-400">
+                                <li class="flex gap-2"><span class="text-organic font-bold">•</span> <strong>Número de carbonos:</strong> A mayor cadena, mayor punto de ebullición</li>
+                                <li class="flex gap-2"><span class="text-organic font-bold">•</span> <strong>Fuerzas intermoleculares:</strong> Mayor área de contacto = fuerzas de Van der Waals más fuertes</li>
+                                <li class="flex gap-2"><span class="text-organic font-bold">•</span> <strong>Ramificación:</strong> Los alcanos ramificados tienen menor Tb que los lineales</li>
+                            </ul>
+                        </div>
+
+                        <div class="p-6 rounded-2xl bg-organic-light/10 dark:bg-organic/10 border border-organic-light/30 dark:border-organic/30">
+                            <h3 class="font-bold text-lg mb-3 text-organic dark:text-organic-light">Comportamiento por Familia</h3>
+                            <div class="space-y-3 text-sm">
+                                <div>
+                                    <span class="font-bold text-alkane">Alcanos:</span> Aumenta ~10-20°C por cada CH₂ adicional
+                                </div>
+                                <div>
+                                    <span class="font-bold text-alkene">Alquenos:</span> Menor Tb que alcanos equivalentes
+                                </div>
+                                <div>
+                                    <span class="font-bold text-alkyne">Alquinos:</span> Mayor Tb que alquenos pero menor que aromáticos
+                                </div>
+                                <div>
+                                    <span class="font-bold text-aromatic">Aromáticos:</span> Mayor Tb por su estabilidad y estructura
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tabla de ejemplos -->
+                    <div class="overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-700">
+                        <table class="w-full text-sm">
+                            <thead>
+                                <tr class="bg-organic text-white">
+                                    <th class="p-3 text-left">Compuesto</th>
+                                    <th class="p-3 text-center">Carbonos</th>
+                                    <th class="p-3 text-right">Tb (°C)</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+                                <tr class="hover:bg-slate-50 dark:hover:bg-slate-800">
+                                    <td class="p-3"><span class="font-bold text-alkane">Metano</span></td>
+                                    <td class="p-3 text-center">1</td>
+                                    <td class="p-3 text-right">-161</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50 dark:hover:bg-slate-800">
+                                    <td class="p-3"><span class="font-bold text-alkane">Etano</span></td>
+                                    <td class="p-3 text-center">2</td>
+                                    <td class="p-3 text-right">-88</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50 dark:hover:bg-slate-800">
+                                    <td class="p-3"><span class="font-bold text-alkane">Propano</span></td>
+                                    <td class="p-3 text-center">3</td>
+                                    <td class="p-3 text-right">-42</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50 dark:hover:bg-slate-800">
+                                    <td class="p-3"><span class="font-bold text-alkane">Butano</span></td>
+                                    <td class="p-3 text-center">4</td>
+                                    <td class="p-3 text-right">0</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50 dark:hover:bg-slate-800">
+                                    <td class="p-3"><span class="font-bold text-alkane">Pentano</span></td>
+                                    <td class="p-3 text-center">5</td>
+                                    <td class="p-3 text-right">36</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50 dark:hover:bg-slate-800">
+                                    <td class="p-3"><span class="font-bold text-alkane">Hexano</span></td>
+                                    <td class="p-3 text-center">6</td>
+                                    <td class="p-3 text-right">69</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50 dark:hover:bg-slate-800">
+                                    <td class="p-3"><span class="font-bold text-aromatic">Benceno</span></td>
+                                    <td class="p-3 text-center">6</td>
+                                    <td class="p-3 text-right">80</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- APLICACIONES COTIDIANAS -->
+        <section id="aplicaciones" class="mb-16">
+            <div class="bg-white rounded-3xl p-8 md:p-12 card-shadow border border-slate-100 dark:bg-dark-card dark:border-dark-border">
+                <div class="text-center mb-10">
+                    <h2 class="text-3xl font-bold mb-2 dark:text-white">Hidrocarburos en la Vida Cotidiana</h2>
+                    <p class="text-slate-500 dark:text-slate-400">Descubre dónde se encuentran estos compuestos en tu día a día</p>
+                </div>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Gasolina -->
+                    <div class="p-6 rounded-2xl bg-gradient-to-br from-blue-50 to-blue-100 dark:from-blue-900/20 dark:to-blue-800/20 border border-blue-200 dark:border-blue-700">
+                        <div class="text-3xl mb-3">⛽</div>
+                        <h3 class="font-bold text-lg mb-2 dark:text-white">Gasolina</h3>
+                        <p class="text-sm text-slate-700 dark:text-slate-300">Mezcla de alcanos (C₅-C₁₂). Combustible para vehículos. Se obtiene del refinamiento del petróleo crudo.</p>
+                    </div>
+
+                    <!-- Plásticos -->
+                    <div class="p-6 rounded-2xl bg-gradient-to-br from-lime-50 to-lime-100 dark:from-lime-900/20 dark:to-lime-800/20 border border-lime-200 dark:border-lime-700">
+                        <div class="text-3xl mb-3">♻️</div>
+                        <h3 class="font-bold text-lg mb-2 dark:text-white">Plásticos</h3>
+                        <p class="text-sm text-slate-700 dark:text-slate-300">Polímeros derivados de etileno. Botellas, bolsas, juguetes. El alqueno etileno es el monómero base.</p>
+                    </div>
+
+                    <!-- Gas Natural -->
+                    <div class="p-6 rounded-2xl bg-gradient-to-br from-orange-50 to-orange-100 dark:from-orange-900/20 dark:to-orange-800/20 border border-orange-200 dark:border-orange-700">
+                        <div class="text-3xl mb-3">🔥</div>
+                        <h3 class="font-bold text-lg mb-2 dark:text-white">Gas Natural</h3>
+                        <p class="text-sm text-slate-700 dark:text-slate-300">Principalmente metano (CH₄). Usado para calefacción, cocina e industria. Encontrado bajo tierra.</p>
+                    </div>
+
+                    <!-- Aceites y Grasas -->
+                    <div class="p-6 rounded-2xl bg-gradient-to-br from-yellow-50 to-yellow-100 dark:from-yellow-900/20 dark:to-yellow-800/20 border border-yellow-200 dark:border-yellow-700">
+                        <div class="text-3xl mb-3">🫒</div>
+                        <h3 class="font-bold text-lg mb-2 dark:text-white">Aceites y Grasas</h3>
+                        <p class="text-sm text-slate-700 dark:text-slate-300">Ácidos grasos insaturados o saturados. Aceite de oliva, mantequilla, margarina. Esenciales en nutrición.</p>
+                    </div>
+
+                    <!-- Perfumes y Cosméticos -->
+                    <div class="p-6 rounded-2xl bg-gradient-to-br from-pink-50 to-pink-100 dark:from-pink-900/20 dark:to-pink-800/20 border border-pink-200 dark:border-pink-700">
+                        <div class="text-3xl mb-3">🌹</div>
+                        <h3 class="font-bold text-lg mb-2 dark:text-white">Perfumes y Cosméticos</h3>
+                        <p class="text-sm text-slate-700 dark:text-slate-300">Compuestos aromáticos como tolueno y benzaldehído. Fragancias naturales y sintéticas. Cremas, lociones.</p>
+                    </div>
+
+                    <!-- Asfalto -->
+                    <div class="p-6 rounded-2xl bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-900/20 dark:to-gray-800/20 border border-gray-200 dark:border-gray-700">
+                        <div class="text-3xl mb-3">🛣️</div>
+                        <h3 class="font-bold text-lg mb-2 dark:text-white">Asfalto y Pavimentos</h3>
+                        <p class="text-sm text-slate-700 dark:text-slate-300">Residuo del refinamiento de petróleo. Carreteras, autopistas. Compuesto de alcanos pesados y aromáticos.</p>
+                    </div>
+
+                    <!-- Medicamentos -->
+                    <div class="p-6 rounded-2xl bg-gradient-to-br from-purple-50 to-purple-100 dark:from-purple-900/20 dark:to-purple-800/20 border border-purple-200 dark:border-purple-700">
+                        <div class="text-3xl mb-3">💊</div>
+                        <h3 class="font-bold text-lg mb-2 dark:text-white">Medicamentos</h3>
+                        <p class="text-sm text-slate-700 dark:text-slate-300">Muchos fármacos contienen estructuras aromáticas (anillos bencénicos). Aspirin, ibuprofeno, antibióticos.</p>
+                    </div>
+
+                    <!-- Velas y Velas de Parafina -->
+                    <div class="p-6 rounded-2xl bg-gradient-to-br from-amber-50 to-amber-100 dark:from-amber-900/20 dark:to-amber-800/20 border border-amber-200 dark:border-amber-700">
+                        <div class="text-3xl mb-3">🕯️</div>
+                        <h3 class="font-bold text-lg mb-2 dark:text-white">Velas de Parafina</h3>
+                        <p class="text-sm text-slate-700 dark:text-slate-300">Alcanos de cadena larga. Se queman para producir luz. Parafina = alcanos del petróleo refinado.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SIMULACRO ICFES -->
+        <section id="practica" class="mb-16">
+            <div class="text-center mb-10">
+                <h2 class="text-3xl font-bold mb-2 dark:text-white">Preguntas Tipo ICFES</h2>
+                <p class="text-slate-500 dark:text-slate-400">Prepárate analizando estructura y propiedades.</p>
+            </div>
+            
+            <div class="space-y-6 max-w-4xl mx-auto">
+                <!-- Pregunta 1 -->
+                <div class="bg-white p-8 rounded-3xl border border-slate-200 dark:bg-dark-card dark:border-dark-border shadow-sm">
+                    <div class="flex gap-4 mb-4">
+                        <span class="bg-organic text-white w-8 h-8 rounded-full flex items-center justify-center font-bold flex-shrink-0">1</span>
+                        <p class="text-slate-700 dark:text-slate-200 font-semibold">El eteno ($C_2H_4$) es una hormona vegetal que induce la maduración de las frutas. Su estructura presenta un enlace doble carbono-carbono. ¿Qué tipo de hibridación presentan sus átomos de carbono?</p>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 ml-12">
+                        <button onclick="revealAns(this, false, 'Incorrecto. sp³ corresponde a enlaces simples (tetraédrica).')" class="icfes-opt p-4 text-left border rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 transition text-sm">A. sp³</button>
+                        <button onclick="revealAns(this, true, '¡Correcto! Los carbonos con un enlace doble tienen hibridación sp² y geometría trigonal plana.')" class="icfes-opt p-4 text-left border rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 transition text-sm">B. sp²</button>
+                        <button onclick="revealAns(this, false, 'Incorrecto. sp corresponde a enlaces triples (lineal).')" class="icfes-opt p-4 text-left border rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 transition text-sm">C. sp</button>
+                        <button onclick="revealAns(this, false, 'Incorrecto. sp³d corresponde a geometrías bipiramidales, no al carbono típico.')" class="icfes-opt p-4 text-left border rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 transition text-sm">D. sp³d</button>
+                    </div>
+                    <div class="feedback mt-4 ml-12 hidden text-sm font-bold"></div>
+                </div>
+
+                <!-- Pregunta 2 -->
+                <div class="bg-white p-8 rounded-3xl border border-slate-200 dark:bg-dark-card dark:border-dark-border shadow-sm">
+                    <div class="flex gap-4 mb-4">
+                        <span class="bg-organic text-white w-8 h-8 rounded-full flex items-center justify-center font-bold flex-shrink-0">2</span>
+                        <p class="text-slate-700 dark:text-slate-200 font-semibold">Los alcanos son hidrocarburos saturados poco reactivos, conocidos como parafinas. Sin embargo, pueden reaccionar bajo condiciones específicas, como la combustión. La fórmula general de un alcano lineal es:</p>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 ml-12">
+                        <button onclick="revealAns(this, false, 'Incorrecto. Esta es la fórmula de los alquenos.')" class="icfes-opt p-4 text-left border rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 transition text-sm">A. $C_n H_{2n}$</button>
+                        <button onclick="revealAns(this, false, 'Incorrecto. Esta es la fórmula de los alquinos.')" class="icfes-opt p-4 text-left border rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 transition text-sm">B. $C_n H_{2n-2}$</button>
+                        <button onclick="revealAns(this, true, '¡Correcto! Un alcano tiene el máximo número de hidrógenos posibles (2n+2).')" class="icfes-opt p-4 text-left border rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 transition text-sm">C. $C_n H_{2n+2}$</button>
+                        <button onclick="revealAns(this, false, 'Incorrecto. Esta fórmula corresponde a radicales alquilo.')" class="icfes-opt p-4 text-left border rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 transition text-sm">D. $C_n H_{2n+1}$</button>
+                    </div>
+                    <div class="feedback mt-4 ml-12 hidden text-sm font-bold"></div>
+                </div>
+
+                <!-- Pregunta 3 -->
+                <div class="bg-white p-8 rounded-3xl border border-slate-200 dark:bg-dark-card dark:border-dark-border shadow-sm">
+                    <div class="flex gap-4 mb-4">
+                        <span class="bg-organic text-white w-8 h-8 rounded-full flex items-center justify-center font-bold flex-shrink-0">3</span>
+                        <p class="text-slate-700 dark:text-slate-200 font-semibold">Al comparar el punto de ebullición del hexano ($C_6H_{14}$) con el del benceno ($C_6H_6$), observamos que el benceno tiene un mayor punto de ebullición a pesar de tener menos hidrógenos. ¿Cuál es la razón principal?</p>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 ml-12">
+                        <button onclick="revealAns(this, false, 'Incorrecto. El número de moléculas no es la razón principal.')" class="icfes-opt p-4 text-left border rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 transition text-sm">A. Tiene más moléculas por gramo</button>
+                        <button onclick="revealAns(this, true, '¡Correcto! La estructura resonante y cíclica del benceno genera fuerzas intermoleculares más fuertes.')" class="icfes-opt p-4 text-left border rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 transition text-sm">B. Estabilidad de la estructura aromática y fuerzas de Van der Waals más intensas</button>
+                        <button onclick="revealAns(this, false, 'Incorrecto. Los alcanos lineales tienen fuerzas similares.')" class="icfes-opt p-4 text-left border rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 transition text-sm">C. Los alcanos tienen fuerzas covalentes más débiles</button>
+                        <button onclick="revealAns(this, false, 'Incorrecto. El benceno es más ligero en masa molar.')" class="icfes-opt p-4 text-left border rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 transition text-sm">D. Mayor masa molar del compuesto</button>
+                    </div>
+                    <div class="feedback mt-4 ml-12 hidden text-sm font-bold"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <section class="bg-slate-900 text-white rounded-3xl p-8 md:p-12 overflow-hidden relative border border-slate-800">
+            <div class="absolute -bottom-10 -right-10 w-40 h-40 bg-organic rounded-full opacity-20"></div>
+            <div class="relative z-10 flex flex-col md:flex-row justify-between items-start md:items-center gap-8">
+                <div class="max-w-md">
+                    <h2 class="text-3xl font-bold mb-2 text-organic-light">Prof. Carlos Alberto Martinez Sibaja</h2>
+                    <p class="text-slate-400">Material de apoyo sobre Hidrocarburos. ¡Sigue explorando la química orgánica!</p>
+                </div>
+                <div class="space-y-4 w-full md:w-auto">
+                    <div class="flex items-center gap-4 bg-slate-800 p-4 rounded-2xl border border-slate-700">
+                        <div class="w-10 h-10 bg-emerald-500/10 text-emerald-400 rounded-full flex items-center justify-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
+                        </div>
+                        <a href="mailto:carlossibaja644@gmail.com" class="text-sm font-bold hover:text-emerald-400 transition">carlossibaja644@gmail.com</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="py-12 text-center text-slate-400 text-sm">
+        <p>&copy; 2026 - Guía Interactiva de Hidrocarburos - Prof. Carlos Alberto Martinez Sibaja</p>
+    </footer>
+
+    <script>
+        // Modo Noche
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const darkIcon = document.getElementById('theme-toggle-dark-icon');
+        const lightIcon = document.getElementById('theme-toggle-light-icon');
+
+        function toggleTheme() {
+            if (document.documentElement.classList.contains('dark')) {
+                document.documentElement.classList.remove('dark');
+                localStorage.setItem('theme', 'light');
+                darkIcon.classList.remove('hidden');
+                lightIcon.classList.add('hidden');
+            } else {
+                document.documentElement.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+                darkIcon.classList.add('hidden');
+                lightIcon.classList.remove('hidden');
+            }
+        }
+
+        if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+            lightIcon.classList.remove('hidden');
+        } else {
+            document.documentElement.classList.remove('dark');
+            darkIcon.classList.remove('hidden');
+        }
+        themeToggleBtn.addEventListener('click', toggleTheme);
+
+        // Lógica ICFES
+        function revealAns(btn, isCorrect, explanation) {
+            const container = btn.closest('.bg-white');
+            const feedback = container.querySelector('.feedback');
+            const options = container.querySelectorAll('.icfes-opt');
+
+            options.forEach(opt => {
+                opt.disabled = true;
+                opt.classList.remove('hover:bg-slate-50', 'dark:hover:bg-slate-800');
+                opt.classList.add('opacity-50');
+            });
+
+            btn.classList.remove('opacity-50');
+            btn.classList.add(isCorrect ? 'border-green-500' : 'border-red-500');
+            btn.classList.add(isCorrect ? 'bg-green-50' : 'bg-red-50');
+            
+            if(document.documentElement.classList.contains('dark')) {
+                btn.classList.add(isCorrect ? 'dark:bg-green-900/20' : 'dark:bg-red-900/20');
+            }
+
+            feedback.textContent = explanation;
+            feedback.classList.remove('hidden');
+            feedback.classList.add(isCorrect ? 'text-green-600' : 'text-red-600');
+        }
+
+        // --- CANVAS BENCENO 3D ---
+        const canvas = document.getElementById('moleculeCanvas');
+        const ctx = canvas.getContext('2d');
+        let angleX = 0;
+        let angleY = 0;
+        
+        const atoms = [];
+        const radiusC = 80;
+        const radiusH = 130;
+        
+        for (let i = 0; i < 6; i++) {
+            const theta = (i * Math.PI * 2) / 6;
+            atoms.push({
+                x: Math.cos(theta) * radiusC,
+                y: Math.sin(theta) * radiusC,
+                z: 0,
+                color: '#333333', size: 18
+            });
+            atoms.push({
+                x: Math.cos(theta) * radiusH,
+                y: Math.sin(theta) * radiusH,
+                z: 0,
+                color: '#e2e8f0', size: 10
+            });
+        }
+        
+        const bonds = [];
+        for(let i=0; i<6; i++) {
+            bonds.push([i*2, ((i+1)%6)*2]); 
+        }
+        for(let i=0; i<6; i++) {
+            bonds.push([i*2, i*2+1]);
+        }
+
+        const resonance = [];
+        for (let i=0; i<12; i++) {
+            const theta = (i * Math.PI * 2) / 12;
+            resonance.push({
+                x: Math.cos(theta) * (radiusC - 20),
+                y: Math.sin(theta) * (radiusC - 20),
+                z: 0
+            });
+        }
+
+        let isDragging = false;
+        let lastX, lastY;
+
+        canvas.addEventListener('mousedown', (e) => {
+            isDragging = true;
+            lastX = e.offsetX;
+            lastY = e.offsetY;
+        });
+
+        window.addEventListener('mouseup', () => isDragging = false);
+
+        canvas.addEventListener('mousemove', (e) => {
+            if (isDragging) {
+                const deltaX = e.offsetX - lastX;
+                const deltaY = e.offsetY - lastY;
+                angleY += deltaX * 0.01;
+                angleX += deltaY * 0.01;
+                lastX = e.offsetX;
+                lastY = e.offsetY;
+            }
+        });
+
+        function project(x, y, z) {
+            let x1 = x * Math.cos(angleY) - z * Math.sin(angleY);
+            let z1 = z * Math.cos(angleY) + x * Math.sin(angleY);
+            let y2 = y * Math.cos(angleX) - z1 * Math.sin(angleX);
+            let z2 = z1 * Math.cos(angleX) + y * Math.sin(angleX);
+            const scale = 300 / (300 + z2);
+            return {
+                x: x1 * scale + canvas.width / 2,
+                y: y2 * scale + canvas.height / 2,
+                scale: scale,
+                z: z2
+            };
+        }
+
+        function draw() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            const projectedAtoms = atoms.map(atom => ({ ...project(atom.x, atom.y, atom.z), color: atom.color, size: atom.size }));
+            const projectedResonance = resonance.map(pt => project(pt.x, pt.y, pt.z));
+
+            ctx.strokeStyle = '#94a3b8';
+            ctx.lineWidth = 3;
+            bonds.forEach(pair => {
+                const p1 = projectedAtoms[pair[0]];
+                const p2 = projectedAtoms[pair[1]];
+                ctx.beginPath();
+                ctx.moveTo(p1.x, p1.y);
+                ctx.lineTo(p2.x, p2.y);
+                ctx.stroke();
+            });
+
+            ctx.strokeStyle = '#f97316';
+            ctx.lineWidth = 2;
+            ctx.setLineDash([5, 5]);
+            ctx.beginPath();
+            projectedResonance.forEach((p, i) => {
+                if(i===0) ctx.moveTo(p.x, p.y);
+                else ctx.lineTo(p.x, p.y);
+            });
+            ctx.closePath();
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            projectedAtoms.sort((a, b) => a.z - b.z);
+
+            projectedAtoms.forEach(atom => {
+                ctx.beginPath();
+                ctx.arc(atom.x, atom.y, atom.size * atom.scale, 0, Math.PI * 2);
+                const grad = ctx.createRadialGradient(
+                    atom.x - atom.size*0.3, atom.y - atom.size*0.3, atom.size*0.1,
+                    atom.x, atom.y, atom.size * atom.scale
+                );
+                grad.addColorStop(0, '#fff');
+                grad.addColorStop(1, atom.color);
+                ctx.fillStyle = grad;
+                ctx.fill();
+            });
+            
+            if (!isDragging) {
+                angleY += 0.005;
+                angleX += 0.002;
+            }
+            requestAnimationFrame(draw);
+        }
+
+        draw();
+    </script>
+
+  <script defer src="/assets/site-shell.js"></script>
+</body>
+</html>

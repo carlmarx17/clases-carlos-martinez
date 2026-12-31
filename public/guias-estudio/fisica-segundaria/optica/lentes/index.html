@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arrietty: El Mundo de las Lentes | Prof. Carlos Alberto Martínez</title>
+    
+    <!-- Librerías Externas -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=EB+Garamond:ital,wght@0,400;0,700;1,400&family=Space+Grotesk:wght@300;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Configuración de MathJax -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$']]
+            },
+            svg: { fontCache: 'global' }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+    
+    <style>
+        :root {
+            --ghibli-dark-green: #1b4332;
+            --ghibli-green: #2d6a4f;
+            --ghibli-leaf: #74c69d;
+            --ghibli-wood: #582f0e;
+            --ghibli-warm-paper: #f9f7f1; /* Fondo más cálido para mejor contraste */
+            --ghibli-clay: #a44a3f;
+            --ink: #1b263b;
+        }
+
+        body { 
+            font-family: 'EB Garamond', serif; 
+            background-color: var(--ghibli-warm-paper);
+            background-image: url('https://www.transparenttextures.com/patterns/natural-paper.png');
+            color: var(--ink);
+            scroll-behavior: smooth;
+        }
+
+        .ghibli-title { font-family: 'Dancing Script', cursive; }
+        .font-space { font-family: 'Space Grotesk', sans-serif; }
+
+        .garden-gradient {
+            background: linear-gradient(rgba(27, 67, 50, 0.8), rgba(88, 47, 14, 0.85)), 
+                        url('https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .parchment {
+            background-color: #ffffff;
+            border: 1px solid rgba(88, 47, 14, 0.15);
+            box-shadow: 0 10px 25px rgba(27, 67, 50, 0.08);
+            border-radius: 24px;
+            transition: all 0.4s ease;
+        }
+
+        .parchment:hover {
+            transform: translateY(-5px);
+            border-color: var(--ghibli-green);
+            box-shadow: 0 15px 35px rgba(27, 67, 50, 0.12);
+        }
+
+        .equation-box {
+            background: rgba(116, 198, 157, 0.15);
+            border-left: 5px solid var(--ghibli-green);
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin: 1.5rem 0;
+            color: var(--ghibli-dark-green);
+        }
+
+        .canvas-container {
+            background: #ffffff;
+            border-radius: 24px;
+            box-shadow: inset 0 0 40px rgba(0,0,0,0.05);
+            border: 6px solid var(--ghibli-wood);
+        }
+
+        .organic-btn {
+            background-color: var(--ghibli-dark-green);
+            color: white;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            transition: all 0.3s;
+            font-weight: bold;
+            box-shadow: 0 6px 20px rgba(27, 67, 50, 0.3);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .organic-btn:hover {
+            transform: translateY(-2px);
+            background-color: var(--ghibli-green);
+            box-shadow: 0 8px 25px rgba(27, 67, 50, 0.4);
+        }
+
+        .leaf-bullet {
+            list-style: none;
+            position: relative;
+            padding-left: 1.5rem;
+        }
+
+        .leaf-bullet::before {
+            content: '🍃';
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+
+        /* Ajuste específico para la parte inferior */
+        .maestro-section {
+            background: linear-gradient(to bottom, var(--ghibli-dark-green), #081c15);
+            color: #f1f8f4;
+            border-top: 10px solid var(--ghibli-clay);
+        }
+
+        .fair-use-box {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px dashed rgba(255, 255, 255, 0.2);
+            font-size: 0.85rem;
+            padding: 1.5rem;
+            border-radius: 16px;
+            line-height: 1.6;
+        }
+
+        .contact-card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            transition: all 0.3s;
+        }
+
+        .contact-card:hover {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: var(--ghibli-leaf);
+        }
+
+        footer {
+            background-color: #081c15;
+            color: rgba(255, 255, 255, 0.5);
+        }
+    </style>
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/assets/site-shell.css">
+  <meta name="site-route" content="/guias-estudio/fisica-segundaria/optica/lentes">
+  <meta name="site-category" content="Física">
+  <meta name="site-label" content="Lentes">
+</head>
+<body class="pt-20">
+
+    <!-- Navegación -->
+    <header class="fixed top-0 w-full z-50 bg-white/90 backdrop-blur-md border-b border-ghibli-green/10 py-4 shadow-sm">
+        <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <i class="fas fa-seedling text-ghibli-green text-2xl"></i>
+                <a href="#" class="ghibli-title text-2xl text-ghibli-dark-green tracking-wide">El Jardín de Arrietty</a>
+            </div>
+            <nav class="hidden md:flex gap-10 text-xs font-black uppercase tracking-[0.2em] text-ghibli-wood">
+                <a href="#lentes" class="hover:text-ghibli-green transition-colors">Lentes</a>
+                <a href="#simulador" class="hover:text-ghibli-green transition-colors">Laboratorio</a>
+                <a href="#sistemas" class="hover:text-ghibli-green transition-colors">Sistemas</a>
+                <a href="#maestro" class="hover:text-ghibli-green transition-colors">Contacto</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative h-[75vh] flex items-center justify-center text-center garden-gradient text-white overflow-hidden">
+        <div class="z-10 px-6 max-w-4xl space-y-8">
+            <div class="inline-block px-4 py-1 rounded-full border border-ghibli-leaf/30 bg-ghibli-leaf/10 text-ghibli-leaf text-xs font-bold tracking-widest uppercase mb-4">
+                Exploración Óptica Borrowers
+            </div>
+            <h1 class="ghibli-title text-6xl md:text-8xl drop-shadow-2xl">Óptica en lo Diminuto</h1>
+            <p class="text-xl md:text-3xl font-light italic opacity-95 max-w-2xl mx-auto leading-relaxed">
+                "Incluso una gota de rocío puede ser una lente que nos revela el alma del universo."
+            </p>
+            <div class="pt-10">
+                <a href="#simulador" class="organic-btn">
+                    <i class="fas fa-search"></i> EXPLORAR EL MUNDO
+                </a>
+            </div>
+        </div>
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce text-ghibli-leaf">
+            <i class="fas fa-chevron-down text-3xl"></i>
+        </div>
+    </section>
+
+    <main class="max-w-7xl mx-auto px-6 py-24 space-y-48">
+
+        <!-- Sección I: Teoría de Lentes -->
+        <section id="lentes" class="scroll-mt-32">
+            <div class="text-center mb-20">
+                <h2 class="ghibli-title text-5xl text-ghibli-dark-green mb-4">La Magia del Cristal</h2>
+                <div class="h-1.5 w-24 bg-ghibli-clay mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-10">
+                <div class="parchment p-12">
+                    <h3 class="ghibli-title text-3xl text-ghibli-wood mb-6">Lentes Convergentes</h3>
+                    <p class="mb-8 text-lg opacity-90 leading-relaxed italic">
+                        Como la lupa que Arrietty usa para leer los periódicos humanos, estas lentes concentran la luz en un punto llamado **foco**.
+                    </p>
+                    <div class="equation-box shadow-inner">
+                        <p class="text-center text-3xl">
+                            $$\frac{1}{f} = \frac{1}{d_o} + \frac{1}{d_i}$$
+                        </p>
+                        <p class="text-[10px] text-center mt-4 font-black uppercase tracking-widest opacity-60">Ley de las Lentes Delgadas</p>
+                    </div>
+                    <ul class="space-y-4 mt-8">
+                        <li class="leaf-bullet font-bold text-ghibli-dark-green">Foco ($f$): Valor positivo (+).</li>
+                        <li class="leaf-bullet">Magnifica objetos cercanos para los Borrowers.</li>
+                    </ul>
+                </div>
+
+                <div class="parchment p-12 border-b-8 border-ghibli-leaf">
+                    <h3 class="ghibli-title text-3xl text-ghibli-wood mb-6">Lentes Divergentes</h3>
+                    <p class="mb-8 text-lg opacity-90 leading-relaxed italic">
+                        Estas lentes dispersan los rayos de luz. Útiles para que los Diminutos vean paisajes humanos amplios desde su escondite.
+                    </p>
+                    <div class="equation-box shadow-inner">
+                        <p class="text-center text-3xl">
+                            $$P = \frac{1}{f}$$
+                        </p>
+                        <p class="text-[10px] text-center mt-4 font-black uppercase tracking-widest opacity-60">Potencia Óptica (Dioptrías)</p>
+                    </div>
+                    <ul class="space-y-4 mt-8">
+                        <li class="leaf-bullet font-bold text-ghibli-dark-green">Foco ($f$): Valor negativo (-).</li>
+                        <li class="leaf-bullet">Siempre produce imágenes virtuales y derechas.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección II: Laboratorio -->
+        <section id="simulador" class="scroll-mt-32">
+            <div class="bg-white rounded-[3rem] p-8 md:p-16 border-2 border-ghibli-green/10 shadow-2xl">
+                <div class="grid lg:grid-cols-12 gap-12">
+                    <div class="lg:col-span-4 space-y-10">
+                        <div>
+                            <h2 class="ghibli-title text-4xl text-ghibli-dark-green mb-4">Taller de Borrowers</h2>
+                            <p class="opacity-70 italic leading-relaxed text-sm">"Para un Diminuto, la precisión es cuestión de supervivencia. Ajusta la óptica con cuidado."</p>
+                        </div>
+
+                        <div class="space-y-6">
+                            <div class="bg-ghibli-warm-paper p-6 rounded-2xl border border-ghibli-wood/10">
+                                <label class="block font-black text-[10px] uppercase tracking-widest text-ghibli-wood mb-4">Tipo de Cristal</label>
+                                <div class="flex gap-2">
+                                    <button onclick="changeLens('conv')" id="btnConv" class="flex-1 py-3 rounded-xl font-bold bg-ghibli-green text-white shadow-md transition-all">Convergente</button>
+                                    <button onclick="changeLens('div')" id="btnDiv" class="flex-1 py-3 rounded-xl font-bold bg-white text-ghibli-wood border border-ghibli-wood/20">Divergente</button>
+                                </div>
+                            </div>
+
+                            <div class="bg-ghibli-warm-paper p-6 rounded-2xl border border-ghibli-wood/10">
+                                <div class="flex justify-between mb-4">
+                                    <label class="font-black text-[10px] uppercase tracking-widest text-ghibli-wood">Posición ($d_o$)</label>
+                                    <span id="objVal" class="font-mono text-ghibli-green font-bold">30 cm</span>
+                                </div>
+                                <input type="range" id="objRange" min="5" max="100" value="30" class="w-full accent-ghibli-green" oninput="updateSim()">
+                            </div>
+
+                            <div class="bg-ghibli-warm-paper p-6 rounded-2xl border border-ghibli-wood/10">
+                                <div class="flex justify-between mb-4">
+                                    <label class="font-black text-[10px] uppercase tracking-widest text-ghibli-wood">Foco ($f$)</label>
+                                    <span id="focVal" class="font-mono text-ghibli-green font-bold">20 cm</span>
+                                </div>
+                                <input type="range" id="focRange" min="10" max="50" value="20" class="w-full accent-ghibli-green" oninput="updateSim()">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-8 flex flex-col gap-8">
+                        <div class="canvas-container relative">
+                            <canvas id="lensCanvas" class="w-full h-[400px]"></canvas>
+                        </div>
+                        <div class="grid grid-cols-3 gap-6">
+                            <div class="parchment p-6 text-center border-t-4 border-ghibli-green">
+                                <span class="text-[10px] font-black uppercase tracking-widest opacity-40 block mb-2">Imagen en:</span>
+                                <span id="resDi" class="text-2xl font-bold text-ghibli-dark-green">--</span>
+                            </div>
+                            <div class="parchment p-6 text-center border-t-4 border-ghibli-clay">
+                                <span class="text-[10px] font-black uppercase tracking-widest opacity-40 block mb-2">Aumento (M):</span>
+                                <span id="resM" class="text-2xl font-bold text-ghibli-clay">--</span>
+                            </div>
+                            <div class="parchment p-6 text-center border-t-4 border-ghibli-wood">
+                                <span class="text-[10px] font-black uppercase tracking-widest opacity-40 block mb-2">Estado:</span>
+                                <span id="resType" class="text-xs font-black text-ghibli-wood uppercase tracking-tighter">--</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección III: Telescopio y Microscopio -->
+        <section id="sistemas" class="scroll-mt-32">
+            <div class="text-center mb-20">
+                <h2 class="ghibli-title text-5xl text-ghibli-dark-green mb-4">Instrumentos de los Borrowers</h2>
+                <div class="h-1.5 w-24 bg-ghibli-clay mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-10">
+                <!-- Telescopio -->
+                <div class="parchment p-12 bg-sky-50/20 border-sky-100">
+                    <div class="w-14 h-14 bg-ghibli-wood text-white rounded-2xl flex items-center justify-center mb-8 shadow-lg">
+                        <i class="fas fa-star text-2xl"></i>
+                    </div>
+                    <h3 class="ghibli-title text-3xl text-ghibli-wood mb-6">Telescopio Refractor</h3>
+                    <p class="text-lg opacity-80 mb-8 italic leading-relaxed">
+                        Para ver las estrellas desde el jardín. Combina dos lentes convergentes para traer lo lejano al alcance de la mano.
+                    </p>
+                    <div class="equation-box text-center">
+                        <p class="text-2xl font-bold">$$M = -\frac{f_{obj}}{f_{ocu}}$$</p>
+                        <p class="text-[10px] mt-2 font-black uppercase tracking-widest opacity-50">Magnificación Angular</p>
+                    </div>
+                    <div class="mt-8 p-5 bg-white rounded-xl border border-ghibli-wood/10 text-sm leading-relaxed">
+                        <strong>Configuración:</strong> La separación entre lentes debe ser igual a la suma de sus focos: $L = f_{obj} + f_{ocu}$.
+                    </div>
+                </div>
+
+                <!-- Microscopio -->
+                <div class="parchment p-12 bg-emerald-50/20 border-emerald-100">
+                    <div class="w-14 h-14 bg-ghibli-green text-white rounded-2xl flex items-center justify-center mb-8 shadow-lg">
+                        <i class="fas fa-microscope text-2xl"></i>
+                    </div>
+                    <h3 class="ghibli-title text-3xl text-ghibli-wood mb-6">Microscopio Compuesto</h3>
+                    <p class="text-lg opacity-80 mb-8 italic leading-relaxed">
+                        Para observar los detalles de un pétalo o el ala de una abeja. Un sistema que multiplica el poder del cristal.
+                    </p>
+                    <div class="equation-box text-center">
+                        <p class="text-2xl font-bold">$$M_{total} = M_{obj} \cdot M_{ocu}$$</p>
+                        <p class="text-[10px] mt-2 font-black uppercase tracking-widest opacity-50">Poder de Aumento Total</p>
+                    </div>
+                    <div class="mt-8 p-5 bg-white rounded-xl border border-ghibli-wood/10 text-sm leading-relaxed">
+                        <strong>Secreto:</strong> La imagen real formada por el primer lente sirve como "objeto" para el segundo, creando una ampliación masiva.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección IV: Contacto y Fair Use -->
+        <section id="maestro" class="scroll-mt-32">
+            <div class="maestro-section rounded-[4rem] p-12 md:p-24 shadow-2xl relative overflow-hidden">
+                <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: url('https://www.transparenttextures.com/patterns/natural-paper.png');"></div>
+                
+                <div class="relative z-10 space-y-16">
+                    <div class="text-center space-y-6">
+                        <h2 class="ghibli-title text-5xl md:text-6xl text-ghibli-leaf">Audiencia con el Maestro Carlos</h2>
+                        <p class="text-xl md:text-2xl italic opacity-80 max-w-2xl mx-auto">
+                            "La física es la herramienta de los gigantes, pero es el secreto mejor guardado de los pequeños."
+                        </p>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+                        <div class="contact-card p-10 rounded-[3rem] group">
+                            <i class="fas fa-paper-plane text-3xl text-ghibli-leaf mb-6 block"></i>
+                            <h4 class="text-[10px] font-black tracking-widest uppercase opacity-50 mb-4 text-white">Mensajería Académica</h4>
+                            <a href="mailto:carlossibaja644@gmail.com" class="text-2xl font-bold hover:text-ghibli-leaf transition-all underline decoration-dashed underline-offset-8">carlossibaja644@gmail.com</a>
+                            <p class="mt-6 text-sm opacity-60">Consultas sobre óptica, sistemas complejos y asesoría científica personalizada.</p>
+                        </div>
+                        
+                        <div class="contact-card p-10 rounded-[3rem]">
+                            <i class="fas fa-chess-knight text-3xl text-white mb-6 block"></i>
+                            <h4 class="text-[10px] font-black tracking-widest uppercase opacity-50 mb-4 text-white">Línea del Jardín</h4>
+                            <p class="text-4xl font-black tracking-tighter">+57 310 310 6954</p>
+                            <p class="mt-4 text-sm font-bold uppercase tracking-widest text-ghibli-leaf">Prof. Carlos Alberto Martínez S.</p>
+                        </div>
+                    </div>
+
+                    <div class="text-center pt-8">
+                        <a href="https://wa.me/573103106954" target="_blank" class="organic-btn !bg-ghibli-leaf !text-ghibli-dark-green text-xl hover:!bg-white transition-all transform hover:scale-110">
+                            <i class="fab fa-whatsapp text-2xl"></i> REFUERZO DE ÓPTICA
+                        </a>
+                    </div>
+
+                    <!-- Fair Use Box Mejorado -->
+                    <div class="fair-use-box max-w-4xl mx-auto">
+                        <div class="flex flex-col md:flex-row gap-6 items-center md:items-start">
+                            <i class="fas fa-balance-scale text-3xl opacity-30 mt-1"></i>
+                            <div>
+                                <p class="font-bold text-ghibli-leaf mb-2 uppercase tracking-widest text-xs">Uso Legítimo y Derechos de Autor</p>
+                                <p class="opacity-80 leading-relaxed italic">
+                                    Este entorno interactivo es una obra de carácter **estrictamente educativo**. Se fundamenta en la doctrina del **Uso Legítimo (Fair Use)** para la enseñanza científica. Todos los derechos reservados sobre la temática, estética, personajes y marcas visuales pertenecen a **Studio Ghibli** y sus creadores. Este material no tiene fines comerciales.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="py-20 text-center space-y-4">
+        <p class="ghibli-title text-3xl text-ghibli-leaf/40">Curiosidad y Reflexión</p>
+        <div class="text-[10px] font-black uppercase tracking-[0.4em] opacity-40">
+            &copy; 2026 - Maestro Carlos Alberto Martínez S. | Crónicas de lo Diminuto
+        </div>
+    </footer>
+
+    <script>
+        let lensType = 'conv';
+        const canvas = document.getElementById('lensCanvas');
+        const ctx = canvas.getContext('2d');
+        
+        function setupCanvas() {
+            const container = canvas.parentElement;
+            canvas.width = container.clientWidth;
+            canvas.height = 400;
+        }
+
+        function changeLens(type) {
+            lensType = type;
+            document.getElementById('btnConv').className = type === 'conv' ? 
+                'flex-1 py-3 rounded-xl font-bold bg-ghibli-green text-white shadow-lg' : 
+                'flex-1 py-3 rounded-xl font-bold bg-white text-ghibli-wood border border-ghibli-wood/20';
+            document.getElementById('btnDiv').className = type === 'div' ? 
+                'flex-1 py-3 rounded-xl font-bold bg-ghibli-green text-white shadow-lg' : 
+                'flex-1 py-3 rounded-xl font-bold bg-white text-ghibli-wood border border-ghibli-wood/20';
+            updateSim();
+        }
+
+        function updateSim() {
+            const d_o = parseInt(document.getElementById('objRange').value);
+            const f_base = parseInt(document.getElementById('focRange').value);
+            const f = lensType === 'div' ? -f_base : f_base;
+
+            document.getElementById('objVal').textContent = d_o + ' cm';
+            document.getElementById('focVal').textContent = f_base + ' cm';
+
+            const d_i = 1 / ((1 / f) - (1 / d_o));
+            const M = -d_i / d_o;
+
+            document.getElementById('resDi').textContent = isFinite(d_i) ? d_i.toFixed(1) + ' cm' : '∞';
+            document.getElementById('resM').textContent = isFinite(M) ? M.toFixed(2) : '∞';
+            
+            let status = "";
+            if (d_i > 0) status = "Real, Invertida";
+            else status = "Virtual, Derecha";
+            status += (Math.abs(M) > 1 ? ", Ampliada" : ", Reducida");
+            document.getElementById('resType').textContent = status;
+
+            drawLensDiagram(d_o, d_i, f, M);
+        }
+
+        function drawLensDiagram(do_val, di_val, f_val, m_val) {
+            setupCanvas();
+            const w = canvas.width, h = canvas.height;
+            const midX = w / 2, midY = h / 2;
+            const s = 4;
+
+            ctx.clearRect(0, 0, w, h);
+
+            // Eje óptico
+            ctx.setLineDash([5, 5]);
+            ctx.strokeStyle = '#d7ccc8';
+            ctx.beginPath(); ctx.moveTo(0, midY); ctx.lineTo(w, midY); ctx.stroke();
+            ctx.setLineDash([]);
+
+            // Lente
+            ctx.lineWidth = 6;
+            ctx.strokeStyle = lensType === 'conv' ? '#2d6a4f' : '#582f0e';
+            ctx.beginPath();
+            if(lensType === 'conv') {
+                ctx.moveTo(midX, midY-120);
+                ctx.quadraticCurveTo(midX+25, midY, midX, midY+120);
+                ctx.quadraticCurveTo(midX-25, midY, midX, midY-120);
+            } else {
+                ctx.moveTo(midX-15, midY-120); ctx.lineTo(midX+15, midY-120);
+                ctx.quadraticCurveTo(midX, midY, midX+15, midY+120);
+                ctx.lineTo(midX-15, midY+120);
+                ctx.quadraticCurveTo(midX, midY, midX-15, midY-120);
+            }
+            ctx.stroke();
+
+            // Objeto
+            drawArrow(midX - do_val * s, midY, 60, '#2d6a4f', 'Objeto');
+
+            // Imagen
+            if(isFinite(di_val)) {
+                const imgX = midX + di_val * s;
+                if(imgX > 0 && imgX < w) {
+                    drawArrow(imgX, midY, 60 * m_val, '#a44a3f', 'Imagen');
+                }
+            }
+
+            // Focos
+            ctx.fillStyle = '#74c69d';
+            const fx1 = midX - Math.abs(f_val) * s;
+            const fx2 = midX + Math.abs(f_val) * s;
+            ctx.beginPath(); ctx.arc(fx1, midY, 6, 0, 2*Math.PI); ctx.fill();
+            ctx.beginPath(); ctx.arc(fx2, midY, 6, 0, 2*Math.PI); ctx.fill();
+            ctx.fillStyle = '#1b4332';
+            ctx.font = "bold 12px Arial";
+            ctx.fillText('F', fx1-5, midY+25);
+            ctx.fillText('F', fx2-5, midY+25);
+        }
+
+        function drawArrow(x, y, h, color, label) {
+            ctx.strokeStyle = color;
+            ctx.fillStyle = color;
+            ctx.lineWidth = 5;
+            ctx.beginPath();
+            ctx.moveTo(x, y);
+            ctx.lineTo(x, y - h);
+            ctx.stroke();
+            
+            const headSize = 12;
+            const dir = h > 0 ? -1 : 1;
+            ctx.beginPath();
+            ctx.moveTo(x, y - h);
+            ctx.lineTo(x-8, y - h - (dir*headSize));
+            ctx.lineTo(x+8, y - h - (dir*headSize));
+            ctx.fill();
+
+            ctx.font = "bold 11px Space Grotesk";
+            ctx.fillText(label, x-25, y - h - (dir*25));
+        }
+
+        window.onload = () => { updateSim(); };
+        window.onresize = setupCanvas;
+    </script>
+
+
+  <script defer src="/assets/site-shell.js"></script>
+</body>
+</html>

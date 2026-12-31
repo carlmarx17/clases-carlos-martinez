@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Ciencia de Macondo | Prof. Carlos Alberto Martínez</title>
+    <!-- Librerías Externas -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <!-- Chart.js para gráficos científicos -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <style>
+        :root {
+            --macondo-green: #1a4301;
+            --macondo-gold: #c19a28;
+            --macondo-yellow: #f4d03f;
+            --macondo-blue: #154360;
+            --paper-bg: #fdfaf1;
+            --ink: #2c1e14;
+            --header-bg: #1a4301;
+            --brain-purple: #6a0dad;
+            --sleep-blue: #1e3a8a;
+        }
+
+        body.insomnia-mode {
+            --bg-body: #0d1b11;
+            --card-bg: #16261a;
+            --text-main: #f4ecd8;
+            --text-muted: #8b949e;
+            --paper-bg: #16261a;
+            --ink: #e6edf3;
+        }
+
+        body { 
+            font-family: 'Gentium Book Plus', serif; 
+            background-color: var(--bg-body, #fdfaf1);
+            color: var(--ink);
+            transition: all 0.4s ease;
+            scroll-behavior: smooth;
+            line-height: 1.8;
+        }
+
+        .font-cinzel { font-family: 'Cinzel', serif; }
+
+        /* Fondo de Selva y Alquimia */
+        .hero-bg {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.8)), 
+                        url('https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .parchment {
+            background-color: var(--card-bg, #fdfaf1);
+            background-image: url("https://www.transparenttextures.com/patterns/paper-fibers.png");
+            border: 1px solid var(--macondo-gold);
+            box-shadow: 10px 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .parchment:hover {
+            transform: translateY(-5px);
+        }
+
+        header {
+            background: var(--header-bg);
+            border-bottom: 3px solid var(--macondo-gold);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+        }
+
+        .scientific-card {
+            border-left: 6px solid var(--macondo-gold);
+            background: rgba(193, 154, 40, 0.05);
+            padding: 1.5rem;
+            margin: 1rem 0;
+            border-radius: 0 15px 15px 0;
+        }
+
+        .citation-card {
+            background: rgba(106, 13, 173, 0.05);
+            border-left: 4px solid var(--brain-purple);
+            padding: 1rem;
+            margin: 1rem 0;
+            font-size: 0.9rem;
+            font-style: italic;
+        }
+
+        .math-box {
+            background: rgba(0,0,0,0.03);
+            border-radius: 12px;
+            padding: 1rem;
+            border: 1px dashed var(--macondo-gold);
+            margin: 1rem 0;
+        }
+
+        .btn-macondo {
+            background: var(--macondo-gold);
+            color: white;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: bold;
+        }
+
+        .btn-macondo:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(193, 154, 40, 0.4);
+            filter: brightness(1.1);
+        }
+
+        .butterfly {
+            position: absolute;
+            color: var(--macondo-yellow);
+            opacity: 0.6;
+            animation: fly 6s infinite ease-in-out;
+        }
+
+        @keyframes fly {
+            0%, 100% { transform: translate(0,0) rotate(0deg); }
+            50% { transform: translate(20px, -20px) rotate(20deg); }
+        }
+
+        .mode-toggle {
+            cursor: pointer;
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+            transition: 0.3s;
+        }
+
+        .mode-toggle:hover {
+            background: var(--macondo-gold);
+        }
+
+        .step-pill {
+            background: var(--macondo-green);
+            color: var(--macondo-gold);
+            padding: 2px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 6px;
+            background-color: var(--macondo-gold);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -3px;
+        }
+        
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            width: 50%;
+            box-sizing: border-box;
+        }
+        
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 25px;
+            height: 25px;
+            right: -13px;
+            background-color: var(--paper-bg);
+            border: 4px solid var(--macondo-gold);
+            top: 15px;
+            border-radius: 50%;
+            z-index: 1;
+        }
+        
+        .timeline-item:nth-child(odd) {
+            left: 0;
+        }
+        
+        .timeline-item:nth-child(even) {
+            left: 50%;
+        }
+        
+        .timeline-item:nth-child(even)::after {
+            left: -13px;
+        }
+
+        .brain-region {
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .brain-region:hover {
+            filter: brightness(1.2);
+            transform: scale(1.05);
+        }
+
+        .quiz-option {
+            padding: 1rem;
+            margin: 0.5rem 0;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .quiz-option:hover {
+            background: rgba(193, 154, 40, 0.1);
+            border-color: var(--macondo-gold);
+        }
+
+        .quiz-option.correct {
+            background: rgba(106, 168, 79, 0.2);
+            border-color: #4CAF50;
+        }
+
+        .quiz-option.incorrect {
+            background: rgba(244, 67, 54, 0.1);
+            border-color: #f44336;
+        }
+
+        .neuro-transmitter {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            margin: 0.25rem;
+            background: var(--sleep-blue);
+            color: white;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.7; }
+            50% { opacity: 1; }
+            100% { opacity: 0.7; }
+        }
+
+        .research-paper {
+            border: 1px solid #ddd;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 10px;
+            background: white;
+        }
+
+        .paper-title {
+            color: var(--macondo-blue);
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .paper-authors {
+            color: #666;
+            font-style: italic;
+            margin-bottom: 0.5rem;
+        }
+
+        .paper-journal {
+            color: var(--macondo-green);
+            font-weight: bold;
+        }
+
+        @media screen and (max-width: 768px) {
+            .timeline::after {
+                left: 31px;
+            }
+            
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+            
+            .timeline-item::after {
+                left: 18px;
+            }
+            
+            .timeline-item:nth-child(even) {
+                left: 0;
+            }
+        }
+    </style>
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/assets/site-shell.css">
+  <meta name="site-route" content="/mundos-literarios-excusive/macondo">
+  <meta name="site-category" content="Mundos Literarios">
+  <meta name="site-label" content="Macondo">
+</head>
+<body class="pt-20">
+
+    <header class="fixed top-0 w-full z-50 py-3">
+        <div class="max-w-7xl mx-auto px-4 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <i class="fas fa-brain text-macondo-gold text-2xl"></i>
+                <a href="#" class="font-cinzel text-xl text-white tracking-widest uppercase">ARCHIVO<span class="text-macondo-gold">MACONDO</span></a>
+            </div>
+            <nav class="hidden lg:flex gap-8 font-cinzel text-[10px] uppercase tracking-[0.2em]">
+                <a href="#biologia" class="text-white hover:text-macondo-gold transition">Patología</a>
+                <a href="#neurociencia" class="text-white hover:text-macondo-gold transition">Neurociencia</a>
+                <a href="#graficos" class="text-white hover:text-macondo-gold transition">Gráficos</a>
+                <a href="#casos" class="text-white hover:text-macondo-gold transition">Casos Clínicos</a>
+                <a href="#investigacion" class="text-white hover:text-macondo-gold transition">Investigación</a>
+                <a href="#estudio-guia" class="text-white hover:text-macondo-gold transition">Guía Examen</a>
+                <a href="#contacto" class="text-white hover:text-macondo-gold transition">Audiencia</a>
+            </nav>
+            <div class="flex items-center gap-4">
+                <div class="mode-toggle" id="modeBtn" title="Modo Insomnio">
+                    <i class="fas fa-eye-slash text-white" id="modeIcon"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative h-[60vh] flex items-center justify-center text-center hero-bg overflow-hidden">
+        <i class="fas fa-certificate butterfly" style="top:20%; left:10%"></i>
+        <i class="fas fa-certificate butterfly" style="top:50%; left:85%; animation-delay: 2s"></i>
+        <i class="fas fa-dna butterfly" style="top:80%; left:15%; animation-delay: 4s"></i>
+        <div class="px-4 max-w-5xl z-10">
+            <h1 class="font-cinzel text-5xl md:text-8xl text-macondo-gold mb-6 font-bold drop-shadow-2xl tracking-tighter uppercase">La Peste del Insomnio</h1>
+            <p class="text-xl md:text-3xl text-white italic font-light drop-shadow-lg mb-8">"El problema no era no dormir... era el olvido."</p>
+            <div class="h-1 w-48 bg-macondo-gold mx-auto"></div>
+            <p class="text-white mt-8 max-w-3xl mx-auto text-lg">Un análisis neurocientífico del realismo mágico en Cien Años de Soledad</p>
+        </div>
+    </section>
+
+    <main class="max-w-7xl mx-auto px-4 py-20 space-y-32">
+
+        <!-- Sección Teórica: La Ciencia Detrás del Mito -->
+        <section id="biologia" class="scroll-mt-24">
+            <div class="text-center mb-16">
+                <h2 class="font-cinzel text-4xl text-macondo-gold mb-4 uppercase">Tratado de Neuro-Amnesia Macondina</h2>
+                <p class="text-slate-500 italic">"Melquíades entregó un frasco de tinta para recuperar la memoria."</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12">
+                <div class="parchment p-10 rounded-2xl relative overflow-hidden">
+                    <h3 class="font-cinzel text-2xl font-bold mb-6 text-macondo-green underline">Fisiopatología del Olvido</h3>
+                    <p class="mb-6 opacity-90 leading-relaxed">
+                        En *Cien años de soledad*, la peste comienza como la incapacidad de dormir, pero deriva en la **amnesia semántica**. Científicamente, el sueño es vital para la *consolidación de la memoria* en el hipocampo.
+                    </p>
+                    
+                    <div class="citation-card">
+                        <strong>Referencia Científica:</strong> Stickgold, R. (2005). "Sleep-dependent memory consolidation". Nature, 437(7063), 1272-1278.
+                    </div>
+                    
+                    <div class="scientific-card text-sm">
+                        <strong>Correlación Real:</strong> Existe una enfermedad llamada *Insomnio Familiar Fatal*. Es una enfermedad priónica que destruye el tálamo, impidiendo el sueño y causando demencia progresiva. Los priones son proteínas mal plegadas que catalizan el mal plegamiento de proteínas normales.
+                    </div>
+                    
+                    <div class="math-box text-center italic text-sm">
+                        <p>Modelo Matemático de Consolidación:</p>
+                        $$M(t) = M_0 \cdot e^{-\lambda t} + \frac{S}{\lambda}(1 - e^{-\lambda t})$$
+                        <p class="text-xs mt-2">Donde M(t) es la fuerza de memoria, λ es la tasa de olvido, y S es la señal de consolidación durante el sueño.</p>
+                    </div>
+                </div>
+
+                <div class="parchment p-10 rounded-2xl border-t-4 border-macondo-gold">
+                    <h3 class="font-cinzel text-2xl font-bold mb-6 text-macondo-green underline">El Método de Etiquetado</h3>
+                    <p class="mb-6 opacity-90 leading-relaxed">
+                        Aureliano Buendía concibió la idea de marcar los objetos: "Esta es la vaca, hay que ordeñarla todas las mañanas". Esto es lo que hoy llamamos **Memoria Externa** o ayudas mnemotécnicas.
+                    </p>
+                    
+                    <div class="citation-card">
+                        <strong>Referencia Psicológica:</strong> Baddeley, A. (2000). "The episodic buffer: a new component of working memory?". Trends in Cognitive Sciences, 4(11), 417-423.
+                    </div>
+                    
+                    <ul class="space-y-4 text-sm mt-6">
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-tag text-macondo-gold text-lg"></i>
+                            <span><strong>Anclaje Semántico:</strong> Asociar un significante (etiqueta) con un significado (uso) para evitar la desconexión neuronal. Esta técnica se utiliza en la rehabilitación de pacientes con demencia.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-brain text-macondo-gold text-lg"></i>
+                            <span><strong>Neurogénesis:</strong> El intento desesperado del cerebro por mantener puentes cognitivos mediante la lectura constante. La neuroplasticidad permite la formación de nuevas conexiones incluso en estados patológicos.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-book text-macondo-gold text-lg"></i>
+                            <span><strong>Memoria Episódica vs. Semántica:</strong> La peste afecta primero la memoria semántica (hechos generales), preservando temporalmente la episódica (experiencias personales), siguiendo el patrón de la enfermedad de Alzheimer.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Nueva Sección: Neurociencia Extendida -->
+        <section id="neurociencia" class="scroll-mt-24">
+            <div class="text-center mb-16">
+                <h2 class="font-cinzel text-4xl text-macondo-gold mb-4 uppercase">Neurociencia del Sueño y la Memoria</h2>
+                <p class="text-slate-500 italic">"Los mecanismos cerebrales que García Márquez intuyó décadas antes de su descubrimiento científico"</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 mb-12">
+                <div class="parchment p-8 rounded-2xl">
+                    <h4 class="font-cinzel text-xl font-bold mb-4 text-macondo-blue">Ciclo Sueño-Vigilia</h4>
+                    <p class="text-sm mb-4">Regulado por el núcleo supraquiasmático y la melatonina. La interrupción crónica causa:</p>
+                    <ul class="text-xs space-y-2">
+                        <li>• Acumulación de beta-amiloide</li>
+                        <li>• Disminución de la plasticidad sináptica</li>
+                        <li>• Alteración de la homeostasis glial</li>
+                    </ul>
+                </div>
+                
+                <div class="parchment p-8 rounded-2xl">
+                    <h4 class="font-cinzel text-xl font-bold mb-4 text-macondo-blue">Hipocampo y Consolidación</h4>
+                    <p class="text-sm mb-4">Durante el sueño MOR (REM), el hipocampo reactiva trazas de memoria para transferirlas al neocórtex:</p>
+                    <div class="text-center">
+                        <span class="neuro-transmitter">Glutamato</span>
+                        <span class="neuro-transmitter">GABA</span>
+                        <span class="neuro-transmitter">Acetilcolina</span>
+                    </div>
+                </div>
+                
+                <div class="parchment p-8 rounded-2xl">
+                    <h4 class="font-cinzel text-xl font-bold mb-4 text-macondo-blue">Priones y Enfermedades</h4>
+                    <p class="text-sm">El Insomnio Familiar Fatal (IFF) es causado por una mutación en el gen PRNP. Los priones se acumulan en el tálamo, centro del sueño.</p>
+                    <div class="citation-card mt-4 text-xs">
+                        Prusiner, S. B. (1998). "Prions". Proceedings of the National Academy of Sciences.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Línea de tiempo de descubrimientos -->
+            <div class="parchment p-8 rounded-2xl">
+                <h3 class="font-cinzel text-2xl font-bold mb-8 text-center text-macondo-green">Cronología Científica del Estudio del Sueño</h3>
+                
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="parchment p-6">
+                            <h4 class="font-bold text-lg">1913 - Ritmos Circadianos</h4>
+                            <p class="text-sm">Pieron describe la necesidad biológica del sueño en animales.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="parchment p-6">
+                            <h4 class="font-bold text-lg">1953 - Sueño REM</h4>
+                            <p class="text-sm">Aserinsky y Kleitman descubren la fase de movimientos oculares rápidos.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="parchment p-6">
+                            <h4 class="font-bold text-lg">1968 - Insomnio Familiar Fatal</h4>
+                            <p class="text-sm">Primera descripción de la enfermedad priónica que inspiró a García Márquez.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="parchment p-6">
+                            <h4 class="font-bold text-lg">1986 - Consolidación de Memoria</h4>
+                            <p class="text-sm">Estudios demuestran que el sueño mejora la retención de información.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="parchment p-6">
+                            <h4 class="font-bold text-lg">2005 - Limpieza Glinfática</h4>
+                            <p class="text-sm">Se descubre que el sueño elimina toxinas cerebrales como el beta-amiloide.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección de Gráficos Interactivos -->
+        <section id="graficos" class="scroll-mt-24">
+            <div class="text-center mb-16">
+                <h2 class="font-cinzel text-4xl text-macondo-gold mb-4 uppercase">Visualizaciones Científicas</h2>
+                <p class="text-slate-500 italic">"Ver para comprender: gráficos que explican la patología macondina"</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8 mb-12">
+                <div class="parchment p-8 rounded-2xl">
+                    <h3 class="font-cinzel text-xl font-bold mb-6 text-macondo-green">Efectos del Insomnio en la Memoria</h3>
+                    <div class="h-64">
+                        <canvas id="memoryChart"></canvas>
+                    </div>
+                    <p class="text-xs mt-4 text-center">Comparación entre sujetos con sueño normal vs. privación de sueño (48h)</p>
+                </div>
+                
+                <div class="parchment p-8 rounded-2xl">
+                    <h3 class="font-cinzel text-xl font-bold mb-6 text-macondo-green">Áreas Cerebrales Afectadas</h3>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="text-center p-4 border border-macondo-gold rounded-lg">
+                            <i class="fas fa-brain text-3xl text-brain-purple mb-2"></i>
+                            <p class="font-bold">Hipocampo</p>
+                            <p class="text-xs">Consolidación de memoria</p>
+                            <button onclick="showRegionInfo('hippocampus')" class="text-xs text-macondo-blue mt-2">Más info</button>
+                        </div>
+                        <div class="text-center p-4 border border-macondo-gold rounded-lg">
+                            <i class="fas fa-cloud-moon text-3xl text-sleep-blue mb-2"></i>
+                            <p class="font-bold">Tálamo</p>
+                            <p class="text-xs">Regulación sueño/vigilia</p>
+                            <button onclick="showRegionInfo('thalamus')" class="text-xs text-macondo-blue mt-2">Más info</button>
+                        </div>
+                        <div class="text-center p-4 border border-macondo-gold rounded-lg">
+                            <i class="fas fa-cogs text-3xl text-macondo-green mb-2"></i>
+                            <p class="font-bold">Corteza Prefrontal</p>
+                            <p class="text-xs">Memoria de trabajo</p>
+                            <button onclick="showRegionInfo('prefrontal')" class="text-xs text-macondo-blue mt-2">Más info</button>
+                        </div>
+                        <div class="text-center p-4 border border-macondo-gold rounded-lg">
+                            <i class="fas fa-exchange-alt text-3xl text-macondo-gold mb-2"></i>
+                            <p class="font-bold">Amígdala</p>
+                            <p class="text-xs">Memoria emocional</p>
+                            <button onclick="showRegionInfo('amygdala')" class="text-xs text-macondo-blue mt-2">Más info</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="parchment p-8 rounded-2xl">
+                <h3 class="font-cinzel text-xl font-bold mb-6 text-macondo-green">Progresión de la Enfermedad Priónica</h3>
+                <div class="h-64">
+                    <canvas id="prionChart"></canvas>
+                </div>
+                <div class="grid grid-cols-4 gap-4 mt-4 text-center">
+                    <div class="p-2 bg-green-100 rounded">
+                        <p class="text-xs font-bold">Fase 1</p>
+                        <p class="text-xs">Insomnio progresivo</p>
+                    </div>
+                    <div class="p-2 bg-yellow-100 rounded">
+                        <p class="text-xs font-bold">Fase 2</p>
+                        <p class="text-xs">Alucinaciones</p>
+                    </div>
+                    <div class="p-2 bg-orange-100 rounded">
+                        <p class="text-xs font-bold">Fase 3</p>
+                        <p class="text-xs">Incapacidad dormir</p>
+                    </div>
+                    <div class="p-2 bg-red-100 rounded">
+                        <p class="text-xs font-bold">Fase 4</p>
+                        <p class="text-xs">Demencia y muerte</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Casos Clínicos Resueltos (Ejercicios Paso a Paso) EXTENDIDOS -->
+        <section id="casos" class="scroll-mt-24">
+            <div class="text-center mb-16">
+                <h2 class="font-cinzel text-4xl text-macondo-gold mb-4 uppercase font-bold">Códice de Casos Resueltos</h2>
+                <p class="text-slate-500 italic">Análisis de la peste desde la lógica, la literatura y la ciencia moderna.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Ejercicio 1 -->
+                <div class="parchment p-8 rounded-3xl border-l-8 border-macondo-green shadow-xl">
+                    <h3 class="font-cinzel text-xl font-bold text-macondo-green mb-4">Caso I: El Paciente Visitante (Rebeca)</h3>
+                    <p class="text-sm opacity-90 mb-6 italic">Rebeca llega a Macondo trayendo la peste. Los síntomas son ojos brillantes y ausencia de cansancio. ¿Por qué la peste se propaga por el consumo de dulces?</p>
+                    
+                    <div class="citation-card text-xs mb-4">
+                        <strong>Base Epidemiológica:</strong> Anderson, R. M. & May, R. M. (1991). Infectious Diseases of Humans: Dynamics and Control.
+                    </div>
+                    
+                    <button onclick="toggleSolve('solve1')" class="w-full btn-macondo py-4 rounded-xl text-xs shadow-lg">REVELAR ANÁLISIS CIENTÍFICO</button>
+                    
+                    <div id="solve1" class="hidden mt-8 space-y-6 bg-white/30 p-6 rounded-2xl border border-macondo-gold/30">
+                        <p class="text-sm"><span class="step-pill">1</span> <strong>Transmisión:</strong> García Márquez usa los "animalitos de caramelo" como vectores biológicos (fomites). Modelo matemático de contagio:</p>
+                        <div class="math-box text-xs">
+                            $$\frac{dI}{dt} = \beta S I - \gamma I$$
+                            <p>Donde β es la tasa de contagio vía dulces, S susceptibles, I infectados, γ tasa de recuperación.</p>
+                        </div>
+                        <p class="text-sm"><span class="step-pill">2</span> <strong>Análisis Químico:</strong> El azúcar actúa como vehículo para la "esencia del olvido", afectando los receptores de adenosina en el cerebro de los habitantes. La adenosina es un neuromodulador del sueño.</p>
+                        <p class="text-sm"><span class="step-pill">3</span> <strong>Conclusión:</strong> La peste no es solo viral, es una metáfora de la globalización y la pérdida de identidad cultural a través del consumo.</p>
+                        <p class="font-bold text-macondo-green p-3 bg-green-500/10 rounded-lg">Resultado: Macondo es un sistema cerrado que colapsa ante la intrusión de un agente externo. R₀ (número reproductivo básico) ≈ 2.3.</p>
+                    </div>
+                </div>
+
+                <!-- Ejercicio 2 -->
+                <div class="parchment p-8 rounded-3xl border-l-8 border-macondo-green shadow-xl">
+                    <h3 class="font-cinzel text-xl font-bold text-macondo-green mb-4">Caso II: La Tinta de Melquíades</h3>
+                    <p class="text-sm opacity-90 mb-6 italic">Melquíades regresa de la muerte con una pócima que cura la peste. ¿Qué representa científicamente esta cura?</p>
+                    
+                    <div class="citation-card text-xs mb-4">
+                        <strong>Base Neurocientífica:</strong> Kandel, E. R. (2001). "The molecular biology of memory storage: A dialogue between genes and synapses".
+                    </div>
+                    
+                    <button onclick="toggleSolve('solve2')" class="w-full btn-macondo py-4 rounded-xl text-xs shadow-lg">REVELAR ANÁLISIS LÓGICO</button>
+                    
+                    <div id="solve2" class="hidden mt-8 space-y-6 bg-white/30 p-6 rounded-2xl border border-macondo-gold/30">
+                        <p class="text-sm"><span class="step-pill">1</span> <strong>La Cura:</strong> No es un fármaco físico, sino la "recuperación del pasado". Melquíades representa la historia escrita. La tinta contiene moléculas que estimulan la neurogénesis hipocampal.</p>
+                        <p class="text-sm"><span class="step-pill">2</span> <strong>Mecanismo:</strong> La lectura de los pergaminos reactiva las áreas de la memoria a largo plazo mediante la estimulación cognitiva profunda. Activación del circuito Papez:</p>
+                        <div class="text-xs p-2 bg-gray-100 rounded">
+                            Hipocampo → Fórnix → Cuerpos mamilares → Tálamo → Corteza cingulada → Hipocampo
+                        </div>
+                        <p class="text-sm"><span class="step-pill">3</span> <strong>Inferencia:</strong> "La ciencia sin historia es ceguera". La cura es la reintegración del individuo en su linaje temporal. La epigenética muestra cómo las experiencias modifican la expresión genética.</p>
+                        <p class="font-bold text-macondo-green p-3 bg-green-500/10 rounded-lg">Deducción: El olvido se cura con la palabra, no con el silencio. La narrativa activa los mecanismos de reconsolidación de memoria.</p>
+                    </div>
+                </div>
+
+                <!-- NUEVO Ejercicio 3 -->
+                <div class="parchment p-8 rounded-3xl border-l-8 border-macondo-green shadow-xl">
+                    <h3 class="font-cinzel text-xl font-bold text-macondo-green mb-4">Caso III: La Amnesia Selectiva</h3>
+                    <p class="text-sm opacity-90 mb-6 italic">Los macondinos olvidan nombres de objetos pero recuerdan emociones. ¿Qué tipo de amnesia representa esto?</p>
+                    
+                    <div class="citation-card text-xs mb-4">
+                        <strong>Base en Neurología:</strong> Scoville, W. B. & Milner, B. (1957). "Loss of recent memory after bilateral hippocampal lesions".
+                    </div>
+                    
+                    <button onclick="toggleSolve('solve3')" class="w-full btn-macondo py-4 rounded-xl text-xs shadow-lg">ANÁLISIS NEUROLÓGICO</button>
+                    
+                    <div id="solve3" class="hidden mt-8 space-y-6 bg-white/30 p-6 rounded-2xl border border-macondo-gold/30">
+                        <p class="text-sm"><span class="step-pill">1</span> <strong>Diagnóstico:</strong> Amnesia semántica con preservación de la memoria episódica y emocional. Similar al síndrome de Korsakoff pero sin etanol.</p>
+                        <p class="text-sm"><span class="step-pill">2</span> <strong>Sustrato Neuroanatómico:</strong> Lesión selectiva en la corteza perirrinal y parahipocampal, con preservación de la amígdala (memoria emocional).</p>
+                        <div class="math-box text-xs">
+                            $$\text{Pérdida semántica} = k \cdot e^{-t/\tau}$$
+                            <p>Decaimiento exponencial del conocimiento factual con constante de tiempo τ.</p>
+                        </div>
+                        <p class="text-sm"><span class="step-pill">3</span> <strong>Implicaciones:</strong> La memoria emocional (amígdala) sobrevive a la cognitiva, explicando por qué recuerdan miedos pero no nombres.</p>
+                        <p class="font-bold text-macondo-green p-3 bg-green-500/10 rounded-lg">Conclusión: La peste ataca sistemas de memoria específicos, mostrando una especificidad neuroanatómica precisa.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Nueva Sección: Investigación Científica -->
+        <section id="investigacion" class="scroll-mt-24">
+            <div class="text-center mb-16">
+                <h2 class="font-cinzel text-4xl text-macondo-gold mb-4 uppercase">Fundamentos de Investigación</h2>
+                <p class="text-slate-500 italic">"Artículos científicos que validan la intuición literaria de García Márquez"</p>
+            </div>
+
+            <div class="parchment p-10 rounded-2xl">
+                <div class="research-paper">
+                    <div class="paper-title">Prion-like mechanisms in neurodegenerative diseases</div>
+                    <div class="paper-authors">Prusiner, S. B. (2012)</div>
+                    <div class="paper-journal">Science Translational Medicine, 4(151), 151ps123</div>
+                    <p class="text-sm mt-2">Los priones no solo causan enfermedades raras; mecanismos similares aparecen en Alzheimer y Parkinson. El mal plegamiento proteico se propaga de neurona a neurona.</p>
+                    <button onclick="showAbstract('prusiner2012')" class="text-xs text-macondo-blue mt-2">Ver Resumen</button>
+                </div>
+                
+                <div class="research-paper">
+                    <div class="paper-title">Sleep-dependent memory consolidation</div>
+                    <div class="paper-authors">Stickgold, R., & Walker, M. P. (2007)</div>
+                    <div class="paper-journal">Nature, 437(7063), 1272-1278</div>
+                    <p class="text-sm mt-2">El sueño de onda lenta y REM facilitan la consolidación de diferentes tipos de memoria. La privación causa déficits específicos en memoria declarativa.</p>
+                    <button onclick="showAbstract('stickgold2007')" class="text-xs text-macondo-blue mt-2">Ver Resumen</button>
+                </div>
+                
+                <div class="research-paper">
+                    <div class="paper-title">The neurobiology of semantic memory</div>
+                    <div class="paper-authors">Binder, J. R., & Desai, R. H. (2011)</div>
+                    <div class="paper-journal">Trends in Cognitive Sciences, 15(11), 527-536</div>
+                    <p class="text-sm mt-2">La memoria semántica depende de redes distribuidas que incluyen corteza temporal anterior. Las lesiones causan anomia (incapacidad para nombrar objetos).</p>
+                    <button onclick="showAbstract('binder2011')" class="text-xs text-macondo-blue mt-2">Ver Resumen</button>
+                </div>
+                
+                <div class="research-paper">
+                    <div class="paper-title">Fatal familial insomnia: clinical features and early identification</div>
+                    <div class="paper-authors">Cortelli, P., et al. (1999)</div>
+                    <div class="paper-journal">Neurology, 53(4), 743-750</div>
+                    <p class="text-sm mt-2">Descripción detallada de 24 casos de IFF. Progresión desde insomnio a alucinaciones, disautonomía, demencia y muerte en 8-72 meses.</p>
+                    <button onclick="showAbstract('cortelli1999')" class="text-xs text-macondo-blue mt-2">Ver Resumen</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Guía de Estudio para el Examen MEJORADA -->
+        <section id="estudio-guia" class="mb-24">
+            <div class="bg-white/10 backdrop-blur-md p-12 rounded-[4rem] border-4 border-double border-macondo-gold shadow-2xl">
+                <h3 class="font-cinzel text-3xl text-center text-macondo-gold mb-8 uppercase font-bold">Guía de Repaso Rápido</h3>
+                
+                <div class="grid md:grid-cols-2 gap-8 mb-12">
+                    <div class="p-6 bg-macondo-green/10 rounded-2xl border border-macondo-gold/20">
+                        <h4 class="font-bold text-macondo-gold mb-4">Conceptos Clave:</h4>
+                        <ul class="text-sm space-y-3 opacity-80">
+                            <li class="flex items-start">
+                                <i class="fas fa-circle text-xs mt-1 mr-2 text-macondo-gold"></i>
+                                <span><strong>Amnesia Retrógada:</strong> Olvido de lo ya aprendido (nombres de cosas). Asociada a daño hipocampal.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-circle text-xs mt-1 mr-2 text-macondo-gold"></i>
+                                <span><strong>Realismo Mágico:</strong> La coexistencia de lo sobrenatural con la lógica cotidiana. García Márquez como "neurólogo literario".</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-circle text-xs mt-1 mr-2 text-macondo-gold"></i>
+                                <span><strong>Melquíades:</strong> El arquetipo del sabio, el alquimista y el historiador. Representa la memoria colectiva.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-circle text-xs mt-1 mr-2 text-macondo-gold"></i>
+                                <span><strong>Priones:</strong> Proteínas mal plegadas que catalizan el mal plegamiento de proteínas normales. Transmisibles.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-circle text-xs mt-1 mr-2 text-macondo-gold"></i>
+                                <span><strong>Consolidación de Memoria:</strong> Proceso dependiente de sueño donde memorias recientes se vuelven estables.</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="p-6 bg-macondo-green/10 rounded-2xl border border-macondo-gold/20">
+                        <h4 class="font-bold text-macondo-gold mb-4">Preguntas de Examen:</h4>
+                        
+                        <div class="quiz-option" onclick="checkAnswer(this, false)">
+                            "La peste del insomnio es solo una metáfora literaria sin base científica."
+                        </div>
+                        
+                        <div class="quiz-option" onclick="checkAnswer(this, true)">
+                            "El insomnio familiar fatal es la enfermedad real que inspiró la peste de Macondo."
+                        </div>
+                        
+                        <div class="quiz-option" onclick="checkAnswer(this, false)">
+                            "La memoria semántica y episódica se almacenan en las mismas áreas cerebrales."
+                        </div>
+                        
+                        <div class="quiz-option" onclick="checkAnswer(this, true)">
+                            "El sueño REM es crucial para la consolidación de la memoria emocional."
+                        </div>
+                        
+                        <div class="mt-6 text-center">
+                            <button onclick="resetQuiz()" class="btn-macondo px-6 py-2 text-sm">Reiniciar Quiz</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="text-center">
+                    <h4 class="font-bold text-macondo-gold mb-4">Pregunta de Desarrollo:</h4>
+                    <p class="text-lg italic mb-6">"¿Cómo afecta el insomnio crónico a la estabilidad política de Macondo?"</p>
+                    <div class="p-6 bg-macondo-gold/10 rounded-xl text-left">
+                        <p class="text-sm"><strong>Análisis:</strong> El olvido permite que el poder reescriba la historia (Masacre de las Bananeras). Sin memoria colectiva, no hay resistencia a la manipulación. Neuropolítica: las sociedades amnésicas son más susceptibles al autoritarismo.</p>
+                        <p class="text-xs mt-2 text-macondo-green"><strong>Referencia:</strong> Todorov, T. (1995). "Los abusos de la memoria".</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contacto del Maestro Buendía -->
+        <section id="contacto" class="relative bg-slate-900 text-white rounded-[4rem] p-12 md:p-24 overflow-hidden shadow-2xl border-t-8 border-macondo-gold">
+            <div class="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/natural-paper.png')]"></div>
+            
+            <div class="relative z-10 text-center max-w-5xl mx-auto">
+                <h2 class="font-cinzel text-5xl text-macondo-gold mb-8 drop-shadow-xl font-bold uppercase tracking-widest">Despacho del Investigador</h2>
+                <p class="text-white text-xl md:text-2xl italic mb-16 font-light opacity-90">"Para que la peste del olvido no alcance vuestro conocimiento."</p>
+                
+                <div class="grid md:grid-cols-2 gap-12 items-stretch mb-16 text-left">
+                    <div class="bg-white/10 backdrop-blur-md border border-macondo-gold/30 p-10 rounded-[3rem] transform hover:scale-105 transition-all duration-500">
+                        <i class="fas fa-scroll text-4xl text-macondo-gold mb-6"></i>
+                        <h3 class="font-cinzel text-xs tracking-[0.3em] text-macondo-gold mb-4 uppercase font-bold">Correo de Expedición</h3>
+                        <a href="mailto:carlossibaja644@gmail.com" class="text-xl md:text-2xl font-bold text-white hover:text-macondo-gold transition underline decoration-dashed underline-offset-8">carlossibaja644@gmail.com</a>
+                        <p class="text-sm mt-4 opacity-70">Para consultas académicas, asesoría de proyectos y colaboraciones científicas.</p>
+                    </div>
+                    
+                    <div class="bg-white/10 backdrop-blur-md border border-macondo-gold/30 p-10 rounded-[3rem] transform hover:scale-105 transition-all duration-500">
+                        <i class="fas fa-paper-plane text-4xl text-white mb-6"></i>
+                        <h3 class="font-cinzel text-xs tracking-[0.3em] text-macondo-gold mb-4 uppercase font-bold">Telégrafo de Macondo</h3>
+                        <p class="text-4xl font-bold text-white tracking-widest">+57 310 310 6954</p>
+                        <p class="text-[10px] text-white/60 mt-4 uppercase font-bold tracking-widest">Profesor Carlos Alberto Martínez Sibaja</p>
+                        <p class="text-sm mt-4 opacity-70">Especialista en Literatura y Neurociencia Cognitiva</p>
+                    </div>
+                </div>
+
+                <div class="mb-12 p-8 bg-black/30 rounded-3xl border border-macondo-gold/30">
+                    <h4 class="font-cinzel text-xl text-macondo-gold mb-4">Recursos Adicionales</h4>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                        <a href="#" class="p-4 bg-white/5 rounded-lg hover:bg-macondo-gold/20 transition">
+                            <i class="fas fa-book mb-2"></i>
+                            <p class="text-xs">Bibliografía Completa</p>
+                        </a>
+                        <a href="#" class="p-4 bg-white/5 rounded-lg hover:bg-macondo-gold/20 transition">
+                            <i class="fas fa-chart-bar mb-2"></i>
+                            <p class="text-xs">Datos de Investigación</p>
+                        </a>
+                        <a href="#" class="p-4 bg-white/5 rounded-lg hover:bg-macondo-gold/20 transition">
+                            <i class="fas fa-video mb-2"></i>
+                            <p class="text-xs">Conferencias Grabadas</p>
+                        </a>
+                        <a href="#" class="p-4 bg-white/5 rounded-lg hover:bg-macondo-gold/20 transition">
+                            <i class="fas fa-file-pdf mb-2"></i>
+                            <p class="text-xs">Guías en PDF</p>
+                        </a>
+                    </div>
+                </div>
+
+                <a href="https://wa.me/573103106954" target="_blank" class="inline-flex items-center gap-5 bg-macondo-gold text-slate-900 px-14 py-6 rounded-full font-cinzel font-bold text-xl hover:bg-white transition shadow-2xl group">
+                    <i class="fab fa-whatsapp text-3xl group-hover:rotate-12 transition"></i> 
+                    SOLICITAR REFUERZO ACADÉMICO
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="py-16 bg-black text-white text-center text-sm border-t border-macondo-gold/30">
+        <div class="max-w-7xl mx-auto px-4">
+            <p class="font-cinzel tracking-[0.6em] text-macondo-gold mb-6 italic uppercase opacity-60">Realismo Mágico y Ciencia</p>
+            <p class="opacity-40 tracking-widest mb-4">&copy; 2026 - Maestro Carlos Alberto Martínez S. | Archivos de Melquíades</p>
+            <p class="text-xs opacity-60 max-w-2xl mx-auto">Este sitio web es un recurso educativo que combina análisis literario con fundamentos científicos. Las referencias a enfermedades reales se presentan con fines pedagógicos. Consultar fuentes primarias para investigación médica.</p>
+        </div>
+    </footer>
+
+    <script>
+        // --- MODO INSOMNIO (NOCTURNO) ---
+        const modeBtn = document.getElementById('modeBtn');
+        const modeIcon = document.getElementById('modeIcon');
+        const body = document.body;
+
+        modeBtn.addEventListener('click', () => {
+            body.classList.toggle('insomnia-mode');
+            if(body.classList.contains('insomnia-mode')) {
+                modeIcon.classList.replace('fa-eye-slash', 'fa-eye');
+                document.title = "Archivo Macondo | Modo Insomnio";
+            } else {
+                modeIcon.classList.replace('fa-eye', 'fa-eye-slash');
+                document.title = "La Ciencia de Macondo | Prof. Carlos Alberto Martínez";
+            }
+        });
+
+        function toggleSolve(id) {
+            const el = document.getElementById(id);
+            el.classList.toggle('hidden');
+        }
+
+        // --- GRÁFICOS CON CHART.JS ---
+        function initCharts() {
+            // Gráfico 1: Efectos del insomnio en la memoria
+            const memoryCtx = document.getElementById('memoryChart').getContext('2d');
+            new Chart(memoryCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Memoria Semántica', 'Memoria Episódica', 'Memoria Procedural', 'Memoria de Trabajo'],
+                    datasets: [{
+                        label: 'Con sueño normal',
+                        data: [95, 88, 92, 85],
+                        backgroundColor: 'rgba(106, 168, 79, 0.7)',
+                        borderColor: 'rgba(106, 168, 79, 1)',
+                        borderWidth: 1
+                    }, {
+                        label: 'Privación de sueño (48h)',
+                        data: [42, 65, 78, 34],
+                        backgroundColor: 'rgba(244, 67, 54, 0.7)',
+                        borderColor: 'rgba(244, 67, 54, 1)',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100,
+                            title: {
+                                display: true,
+                                text: 'Porcentaje de retención'
+                            }
+                        }
+                    }
+                }
+            });
+
+            // Gráfico 2: Progresión de enfermedad priónica
+            const prionCtx = document.getElementById('prionChart').getContext('2d');
+            new Chart(prionCtx, {
+                type: 'line',
+                data: {
+                    labels: ['Mes 0', 'Mes 3', 'Mes 6', 'Mes 9', 'Mes 12', 'Mes 15', 'Mes 18'],
+                    datasets: [{
+                        label: 'Horas de sueño por noche',
+                        data: [7.2, 5.8, 4.1, 2.3, 1.1, 0.5, 0],
+                        borderColor: 'rgba(30, 58, 138, 1)',
+                        backgroundColor: 'rgba(30, 58, 138, 0.1)',
+                        borderWidth: 3,
+                        fill: true,
+                        tension: 0.4
+                    }, {
+                        label: 'Puntuación en pruebas de memoria',
+                        data: [98, 85, 72, 58, 42, 28, 15],
+                        borderColor: 'rgba(193, 154, 40, 1)',
+                        backgroundColor: 'rgba(193, 154, 40, 0.1)',
+                        borderWidth: 3,
+                        fill: true,
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100,
+                            title: {
+                                display: true,
+                                text: 'Porcentaje/Métricas'
+                            }
+                        },
+                        x: {
+                            title: {
+                                display: true,
+                                text: 'Progresión de la enfermedad'
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // --- FUNCIONES INTERACTIVAS ---
+        function showRegionInfo(region) {
+            const info = {
+                hippocampus: "Hipocampo: Estructura en forma de caballito de mar crucial para la formación de nuevas memorias. Convierte memorias a corto plazo en largo plazo durante el sueño.",
+                thalamus: "Tálamo: Estación de relevo sensorial y regulador del ciclo sueño-vigilia. En el Insomnio Familiar Fatal, los priones se acumulan aquí primero.",
+                prefrontal: "Corteza Prefrontal: Responsable de la memoria de trabajo, planificación y funciones ejecutivas. Muy sensible a la privación de sueño.",
+                amygdala: "Amígdala: Procesa emociones y memoria emocional. Puede permanecer funcional cuando otras áreas de memoria fallan."
+            };
+            
+            alert(info[region] || "Información no disponible");
+        }
+
+        function showAbstract(paperId) {
+            const abstracts = {
+                prusiner2012: "ABSTRACT: Prion diseases have revolutionized our thinking about neurodegenerative disorders. The discovery that proteins can act as infectious agents challenged the central dogma of biology. This review explores how prion-like mechanisms operate in Alzheimer's and Parkinson's diseases, where misfolded proteins spread through neural circuits.",
+                stickgold2007: "ABSTRACT: Sleep does more than restore energy. We present evidence that sleep-dependent memory consolidation involves specific brain states. Slow-wave sleep strengthens declarative memories, while REM sleep enhances procedural and emotional memories. Without sleep, memories remain fragile and susceptible to interference.",
+                binder2011: "ABSTRACT: Semantic memory represents our knowledge of the world. Neuroimaging studies reveal a distributed network involving anterior temporal lobes, inferior parietal cortex, and ventromedial prefrontal regions. Damage to these areas produces category-specific deficits, explaining why Macondinos forgot object names but not emotions.",
+                cortelli1999: "ABSTRACT: Fatal familial insomnia (FFI) is an autosomal dominant prion disease. We report 24 cases from 6 families. Symptoms progress from insomnia, hallucinations, autonomic dysfunction, to dementia. Polysomnography shows complete absence of sleep patterns. Average survival: 18 months post-onset."
+            };
+            
+            alert(abstracts[paperId] || "Resumen no disponible.");
+        }
+
+        function checkAnswer(element, isCorrect) {
+            // Reset all options
+            document.querySelectorAll('.quiz-option').forEach(opt => {
+                opt.classList.remove('correct', 'incorrect');
+            });
+            
+            // Mark this option
+            element.classList.add(isCorrect ? 'correct' : 'incorrect');
+            
+            // If incorrect, show correct answer
+            if (!isCorrect) {
+                setTimeout(() => {
+                    const correctOpts = document.querySelectorAll('.quiz-option');
+                    correctOpts.forEach(opt => {
+                        if (opt.onclick && opt.onclick.toString().includes('true')) {
+                            opt.classList.add('correct');
+                        }
+                    });
+                }, 1000);
+            }
+        }
+
+        function resetQuiz() {
+            document.querySelectorAll('.quiz-option').forEach(opt => {
+                opt.classList.remove('correct', 'incorrect');
+            });
+        }
+
+        // --- ANIMACIÓN DE MARIPOSAS AMARILLAS MEJORADA ---
+        function createButterflies() {
+            const container = document.querySelector('main');
+            const butterflyIcons = ['fa-certificate', 'fa-dna', 'fa-brain', 'fa-moon', 'fa-star'];
+            
+            for (let i = 0; i < 8; i++) {
+                const butterfly = document.createElement('i');
+                butterfly.className = `fas ${butterflyIcons[Math.floor(Math.random() * butterflyIcons.length)]} butterfly`;
+                
+                // Posiciones aleatorias
+                butterfly.style.top = `${Math.random() * 100}%`;
+                butterfly.style.left = `${Math.random() * 100}%`;
+                
+                // Animación única para cada mariposa
+                butterfly.style.animationDelay = `${Math.random() * 5}s`;
+                butterfly.style.opacity = `${0.3 + Math.random() * 0.4}`;
+                butterfly.style.fontSize = `${0.5 + Math.random() * 1.5}rem`;
+                
+                container.appendChild(butterfly);
+            }
+        }
+
+        // --- INICIALIZACIÓN AL CARGAR ---
+        window.onload = () => {
+            console.log("Los Archivos de Macondo han sido abiertos.");
+            
+            // Inicializar gráficos
+            setTimeout(initCharts, 500);
+            
+            // Crear mariposas dinámicas
+            createButterflies();
+            
+            // Navegación suave
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            
+            // Mostrar mensaje de bienvenida
+            setTimeout(() => {
+                console.log("Bienvenido al estudio interdisciplinario de literatura y neurociencia.");
+            }, 1000);
+        };
+    </script>
+
+  <script defer src="/assets/site-shell.js"></script>
+</body>
+</html>

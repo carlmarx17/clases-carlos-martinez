@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /zona-de-alumnos/
+Sitemap: https://www.clasescarlosmartinez.site/sitemap.xml

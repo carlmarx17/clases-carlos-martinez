@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Astrobiología del B-612 | Tutorías Carlos Sibaja</title>
+    
+    <!-- Tipografías de Google -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Space+Grotesk:wght@300;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #3498db; /* Azul campo magnético */
+            --primary-glow: rgba(52, 152, 219, 0.4);
+            --secondary: #e74c3c; /* Alerta/Peligro */
+            --accent: #9b59b6;
+            --earth: #2ecc71; /* Verde fotosíntesis */
+            --bg-dark: #0a0f1a;
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --card-border: rgba(255, 255, 255, 0.08);
+            --text-main: #f0f0f5;
+            --text-dim: #a0b0c0;
+            --white: #ffffff;
+            --radius: 24px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- Fondo de Partículas --- */
+        #starfield {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            background: radial-gradient(circle at center, #0a152a 0%, #0a0f1a 100%);
+        }
+
+        .contenedor { max-width: 1000px; margin: 0 auto; padding: 20px; }
+
+        /* --- Hero --- */
+        .hero {
+            height: 70vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(2.5rem, 8vw, 4.5rem);
+            font-weight: 700;
+            background: linear-gradient(to bottom, #fff 30%, var(--primary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 4px;
+        }
+
+        /* --- Tarjetas Glassmorphism --- */
+        .tarjeta {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--card-border);
+            padding: 50px;
+            border-radius: var(--radius);
+            margin-bottom: 60px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.2rem;
+            color: var(--white);
+            margin-bottom: 25px;
+            display: flex; align-items: center; gap: 15px;
+        }
+
+        h2 span { color: var(--primary); }
+
+        /* --- Imagen Fija --- */
+        .image-container {
+            width: 100%;
+            border-radius: var(--radius);
+            overflow: hidden;
+            border: 2px solid var(--primary);
+            margin: 30px 0;
+            box-shadow: 0 0 30px var(--primary-glow);
+            aspect-ratio: 16 / 9;
+            position: relative;
+            pointer-events: none;
+        }
+
+        .image-fixed {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            user-select: none;
+            -webkit-user-drag: none;
+        }
+
+        .image-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 10px 20px;
+            font-size: 0.9rem;
+            text-align: center;
+        }
+
+        /* --- Contenido Pedagógico --- */
+        .highlight-box {
+            background: rgba(52, 152, 219, 0.1);
+            border-left: 5px solid var(--primary);
+            padding: 25px;
+            border-radius: 12px;
+            margin: 25px 0;
+        }
+
+        .earth-box {
+            background: rgba(46, 204, 113, 0.1);
+            border-left: 5px solid var(--earth);
+            padding: 25px;
+            border-radius: 12px;
+            margin: 25px 0;
+        }
+
+        .alert-box {
+            background: rgba(231, 76, 60, 0.1);
+            border-left: 5px solid var(--secondary);
+            padding: 25px;
+            border-radius: 12px;
+            margin: 25px 0;
+        }
+
+        /* --- Infografía de comparación --- */
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+
+        .comparison-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .comparison-card h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+
+        /* --- Proceso paso a paso --- */
+        .process-steps {
+            counter-reset: step-counter;
+            margin: 30px 0;
+        }
+
+        .step {
+            position: relative;
+            padding-left: 70px;
+            margin-bottom: 30px;
+        }
+
+        .step:before {
+            counter-increment: step-counter;
+            content: counter(step-counter);
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.2rem;
+        }
+
+        /* --- Preguntas Tipo ICFES --- */
+        .icfes-header {
+            background: var(--primary);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 800;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+
+        .pregunta-card {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid var(--card-border);
+            padding: 30px;
+            border-radius: 20px;
+            margin-top: 30px;
+        }
+
+        .opcion {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 18px;
+            border-radius: 12px;
+            margin: 10px 0;
+            cursor: pointer;
+            transition: 0.3s;
+            display: flex; gap: 15px;
+        }
+
+        .opcion:hover { background: rgba(52, 152, 219, 0.15); transform: translateX(10px); }
+        .opcion.correcta { background: var(--primary) !important; color: white; }
+        .opcion.incorrecta { background: var(--secondary) !important; color: white; }
+
+        .opcion-letra { font-weight: 800; color: var(--primary); }
+        .opcion.correcta .opcion-letra, .opcion.incorrecta .opcion-letra { color: white; }
+
+        /* --- Footer --- */
+        .footer {
+            background: linear-gradient(to top, rgba(52, 152, 219, 0.1), transparent);
+            padding: 80px 40px;
+            text-align: center;
+            border-top: 1px solid var(--card-border);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px; margin-top: 40px;
+        }
+
+        .contact-card {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 20px;
+            border: 1px solid var(--card-border);
+        }
+
+        .contact-card a { color: var(--primary); text-decoration: none; font-weight: 700; }
+
+        .reveal { opacity: 0; transform: translateY(30px); transition: 1s all ease; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+    </style>
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/assets/site-shell.css">
+  <meta name="site-route" content="/mundos-literarios-excusive/principito/astobiologia-en-el-asteroide">
+  <meta name="site-category" content="Mundos Literarios">
+  <meta name="site-label" content="Astobiologia en el asteroide">
+</head>
+<body>
+
+<canvas id="starfield"></canvas>
+
+<div class="contenedor">
+    <header class="hero reveal">
+        <p>Astrobiología y Supervivencia Planetaria</p>
+        <h1>El Escudo Magnético</h1>
+    </header>
+
+    <section class="tarjeta reveal">
+        <h2><span>01.</span> La Burbuja Protectora</h2>
+        <p>Así como el Principito cuidaba su rosa en el asteroide B-612, nuestro planeta cuenta con un protector invisible: el <strong>campo magnético terrestre</strong>. Esta "burbuja magnética" nos protege del viento solar y permite que la atmósfera se mantenga estable, creando las condiciones para la vida.</p>
+        
+        <div class="image-container">
+            <!-- Imagen proporcionada fija -->
+            <img src="https://drive.google.com/thumbnail?id=10HcM056QLHyroxhmDrb-g7FZ-cBBdfhJ&sz=w1000" 
+                 alt="Campo magnético terrestre protegiendo la atmósfera" 
+                 class="image-fixed"
+                 onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1446776653964-20c1d3a81b06?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80';">
+            <div class="image-caption">El campo magnético actúa como un escudo contra el viento solar, desviando partículas cargadas que erosionarían la atmósfera</div>
+        </div>
+
+        <div class="highlight-box">
+            <p><strong>¿Qué es el campo magnético?</strong> Es un campo de fuerza invisible generado por el movimiento del núcleo externo de la Tierra (hierro y níquel fundidos). Se extiende miles de kilómetros hacia el espacio formando la <strong>magnetosfera</strong>, nuestra primera línea de defensa contra las partículas solares.</p>
+        </div>
+    </section>
+
+    <section class="tarjeta reveal">
+        <h2><span>02.</span> El Equilibrio Perfecto: Gravedad + Campo Magnético</h2>
+        <p>La retención atmosférica depende de dos factores críticos que trabajan en conjunto:</p>
+        
+        <div class="comparison-grid">
+            <div class="comparison-card">
+                <h3>🎯 La Gravedad</h3>
+                <p>Atrae y mantiene los gases cerca de la superficie planetaria. Sin suficiente gravedad, las moléculas atmosféricas alcanzan velocidad de escape y se pierden en el espacio.</p>
+            </div>
+            
+            <div class="comparison-card">
+                <h3>🛡️ El Campo Magnético</h3>
+                <p>Desvía el viento solar (partículas cargadas de alta energía). Sin este escudo, la atmósfera sufre <strong>erosión espacial</strong>, perdiendo gases gradualmente.</p>
+            </div>
+        </div>
+        
+        <div class="alert-box">
+            <p><strong>Caso de estudio: Marte</strong> Marte perdió su campo magnético global hace aproximadamente 4 mil millones de años. Como resultado, su atmósfera fue erosionada por el viento solar hasta quedar con solo el 1% de la densidad de la Tierra, haciendo imposible el agua líquida estable en su superficie.</p>
+        </div>
+        
+        <div class="process-steps">
+            <div class="step">
+                <h4>Paso 1: Generación del Campo</h4>
+                <p>El núcleo externo líquido de la Tierra, compuesto principalmente de hierro y níquel, se mueve por convección térmica y composicional, generando corrientes eléctricas que crean el campo magnético (efecto dinamo).</p>
+            </div>
+            
+            <div class="step">
+                <h4>Paso 2: Deflector Solar</h4>
+                <p>Cuando el viento solar (plasma de partículas cargadas) llega a la Tierra, el campo magnético lo desvía alrededor del planeta, como el agua fluyendo alrededor de una roca en un río.</p>
+            </div>
+            
+            <div class="step">
+                <h4>Paso 3: Retención Atmosférica</h4>
+                <p>Al proteger la atmósfera de la erosión, se mantienen gases esenciales como nitrógeno, oxígeno y dióxido de carbono en concentraciones estables por millones de años.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="tarjeta reveal">
+        <h2><span>03.</span> Fotosíntesis: El Motor de la Vida</h2>
+        <p>Una atmósfera estable protegida por el campo magnético permite el desarrollo y mantenimiento de procesos biológicos esenciales como la fotosíntesis.</p>
+        
+        <div class="earth-box">
+            <p><strong>Ecuación de la fotosíntesis:</strong><br>
+            6CO₂ + 6H₂O + energía lumínica → C₆H₁₂O₆ + 6O₂</p>
+            <p>Este proceso fundamental requiere condiciones atmosféricas estables que solo son posibles con:</p>
+            <ul style="margin-left: 20px; margin-top: 10px;">
+                <li>Concentración constante de CO₂</li>
+                <li>Protección contra radiación UV excesiva (la atmósfera filtra)</li>
+                <li>Temperaturas estables (reguladas por efecto invernadero moderado)</li>
+            </ul>
+        </div>
+        
+        <div class="highlight-box">
+            <p><strong>Ciclo de interdependencia:</strong> Las plantas producen oxígeno vía fotosíntesis → El oxígeno permite la respiración aeróbica → Los seres vivos producen CO₂ → Las plantas usan CO₂ para fotosíntesis. Este ciclo se mantiene estable gracias a una atmósfera protegida por el campo magnético.</p>
+        </div>
+        
+        <div class="comparison-grid">
+            <div class="comparison-card">
+                <h3>🌍 Con Campo Magnético</h3>
+                <p>• Atmósfera densa y estable<br>• Fotosíntesis continua<br>• Agua líquida superficial<br>• Vida compleja posible</p>
+            </div>
+            
+            <div class="comparison-card">
+                <h3>🌑 Sin Campo Magnético</h3>
+                <p>• Atmósfera erosionada<br>• Radiación UV intensa<br>• Pérdida de agua al espacio<br>• Fotosíntesis imposible</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="tarjeta reveal">
+        <div class="icfes-header">DESAFÍO TIPO ICFES</div>
+        <h2><span>04.</span> Pon a prueba tu comprensión</h2>
+        
+        <!-- Pregunta 1 -->
+        <div class="pregunta-card">
+            <p><strong>PREGUNTA 1.</strong> El campo magnético terrestre es fundamental para la preservación de la atmósfera porque:</p>
+            
+            <div class="opcion" onclick="responder(this, false, 'La gravedad es responsable de atraer los gases, pero el campo magnético los protege de la erosión.')">
+                <span class="opcion-letra">A.</span> Atrae los gases atmosféricos hacia la superficie terrestre aumentando la presión atmosférica.
+            </div>
+            <div class="opcion" onclick="responder(this, true, '¡Correcto! El campo magnético desvía el viento solar, previniendo que este erosione y arrastre las moléculas de la atmósfera hacia el espacio.')">
+                <span class="opcion-letra">B.</span> Desvía el viento solar, protegiendo la atmósfera de la erosión por partículas cargadas.
+            </div>
+            <div class="opcion" onclick="responder(this, false, 'La fotosíntesis depende de la atmósfera, pero el campo magnético no participa directamente en este proceso bioquímico.')">
+                <span class="opcion-letra">C.</span> Proporciona la energía necesaria para el proceso de fotosíntesis en las plantas.
+            </div>
+            <div class="opcion" onclick="responder(this, false, 'El efecto invernadero está relacionado con ciertos gases atmosféricos, no directamente con el campo magnético.')">
+                <span class="opcion-letra">D.</span> Genera el efecto invernadero que mantiene caliente la atmósfera terrestre.
+            </div>
+            <div class="feedback" style="margin-top:15px; font-weight:bold;"></div>
+        </div>
+
+        <!-- Pregunta 2 -->
+        <div class="pregunta-card">
+            <p><strong>PREGUNTA 2.</strong> Si la Tierra perdiera repentinamente su campo magnético, ¿cuál sería la consecuencia más inmediata para la atmósfera?</p>
+            
+            <div class="opcion" onclick="responder(this, false, 'La gravedad seguiría funcionando igual, por lo que los gases no caerían repentinamente.')">
+                <span class="opcion-letra">A.</span> Los gases atmosféricos caerían inmediatamente a la superficie por falta de sustentación magnética.
+            </div>
+            <div class="opcion" onclick="responder(this, false, 'La composición química cambiaría gradualmente, no de manera instantánea.')">
+                <span class="opcion-letra">B.</span> La composición química cambiaría instantáneamente, con desaparición del oxígeno en horas.
+            </div>
+            <div class="opcion" onclick="responder(this, true, '¡Exacto! El viento solar comenzaría a erosionar las capas superiores de la atmósfera, llevándolas gradualmente al espacio, similar a lo ocurrido en Marte.')">
+                <span class="opcion-letra">C.</span> Comenzaría un proceso de erosión atmosférica por el viento solar, perdiéndose gases gradualmente hacia el espacio.
+            </div>
+            <div class="opcion" onclick="responder(this, false, 'El campo magnético no es responsable directo de las corrientes de convección en la atmósfera.')">
+                <span class="opcion-letra">D.</span> Se detendrían las corrientes de convección atmosférica, cesando los vientos y fenómenos climáticos.
+            </div>
+            <div class="feedback" style="margin-top:15px; font-weight:bold;"></div>
+        </div>
+        
+        <!-- Pregunta 3 -->
+        <div class="pregunta-card">
+            <p><strong>PREGUNTA 3.</strong> La fotosíntesis, como proceso fundamental para la vida en la Tierra, depende indirectamente del campo magnético porque:</p>
+            
+            <div class="opcion" onclick="responder(this, false, 'El campo magnético no genera energía lumínica; esta proviene del Sol.')">
+                <span class="opcion-letra">A.</span> Proporciona la energía electromagnética que las plantas utilizan para sintetizar glucosa.
+            </div>
+            <div class="opcion" onclick="responder(this, true, 'Correcto. Al proteger la atmósfera, el campo magnético mantiene estable la concentración de CO₂ y filtra radiación UV dañina, condiciones esenciales para la fotosíntesis.')">
+                <span class="opcion-letra">B.</span> Mantiene una atmósfera estable con concentraciones adecuadas de CO₂ y protección contra radiación UV excesiva.
+            </div>
+            <div class="opcion" onclick="responder(this, false, 'El magnetismo no afecta directamente las reacciones enzimáticas de la fotosíntesis.')">
+                <span class="opcion-letra">C.</span> Activa las enzimas responsables de la fijación del dióxido de carbono en los cloroplastos.
+            </div>
+            <div class="opcion" onclick="responder(this, false, 'La gravedad afecta el crecimiento de las plantas, pero no directamente el proceso químico de la fotosíntesis.')">
+                <span class="opcion-letra">D.</span> Aumenta la fuerza de gravedad que afecta la distribución de nutrientes en las plantas.
+            </div>
+            <div class="feedback" style="margin-top:15px; font-weight:bold;"></div>
+        </div>
+    </section>
+
+    <footer class="footer reveal">
+        <h2>Astrobiología con Carlos Sibaja</h2>
+        <p>Clases de Biología, Física y Ciencias de la Tierra enfocadas en resultados ICFES.</p>
+        
+        <div class="contact-grid">
+            <div class="contact-card">
+                <p style="margin-bottom:10px;">¿Dudas con los conceptos?</p>
+                <a href="https://wa.me/573103106954">📱 Chat de Tutoría</a>
+            </div>
+            <div class="contact-card">
+                <p style="margin-bottom:10px;">Material de Apoyo</p>
+                <a href="mailto:carlossibaja644@gmail.com">📧 Solicitar Guía PDF</a>
+            </div>
+            <div class="contact-card">
+                <p style="margin-bottom:10px;">Más Recursos</p>
+                <a href="https://www.nasa.gov/audience/forstudents/5-8/features/nasa-knows/what-is-earth-58.html" target="_blank">🌍 NASA: Campo Magnético Terrestre</a>
+            </div>
+        </div>
+    </footer>
+</div>
+
+<script>
+    // --- Sistema de Estrellas ---
+    const canvas = document.getElementById('starfield');
+    const ctx = canvas.getContext('2d');
+    let stars = [];
+
+    function init() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        stars = Array.from({length: 200}, () => ({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
+            size: Math.random() * 2.5,
+            opacity: Math.random() * 0.8 + 0.2,
+            speed: Math.random() * 0.5 + 0.1
+        }));
+    }
+
+    function animate() {
+        ctx.clearRect(0,0, canvas.width, canvas.height);
+        stars.forEach(s => {
+            ctx.fillStyle = `rgba(52, 152, 219, ${s.opacity})`;
+            ctx.beginPath();
+            ctx.arc(s.x, s.y, s.size, 0, Math.PI*2);
+            ctx.fill();
+            
+            // Mover estrellas para simular viento solar
+            s.x -= s.speed;
+            if(s.x < -10) {
+                s.x = canvas.width + 10;
+                s.y = Math.random() * canvas.height;
+            }
+            
+            // Parpadeo sutil
+            s.opacity += (Math.random() - 0.5) * 0.03;
+            if(s.opacity < 0.2) s.opacity = 0.2;
+            if(s.opacity > 1) s.opacity = 1;
+        });
+        requestAnimationFrame(animate);
+    }
+
+    window.onresize = init;
+    init(); animate();
+
+    // --- Lógica del Quiz ---
+    function responder(el, correcta, msg) {
+        const parent = el.parentElement;
+        const opciones = parent.querySelectorAll('.opcion');
+        const feedback = parent.querySelector('.feedback');
+
+        opciones.forEach(o => {
+            o.style.pointerEvents = 'none';
+            o.classList.remove('correcta', 'incorrecta');
+        });
+
+        if(correcta) {
+            el.classList.add('correcta');
+            feedback.innerHTML = "✅ ¡EXCELENTE! " + msg;
+            feedback.style.color = "var(--primary)";
+        } else {
+            el.classList.add('incorrecta');
+            feedback.innerHTML = "❌ SIGUE INTENTANDO. " + msg;
+            feedback.style.color = "var(--secondary)";
+        }
+    }
+
+    // --- Scroll Reveal ---
+    function reveal() {
+        document.querySelectorAll('.reveal').forEach(r => {
+            if(r.getBoundingClientRect().top < window.innerHeight - 100) {
+                r.classList.add('active');
+            }
+        });
+    }
+    window.addEventListener('scroll', reveal);
+    window.onload = reveal;
+</script>
+
+
+  <script defer src="/assets/site-shell.js"></script>
+</body>
+</html>

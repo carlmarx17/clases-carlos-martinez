@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resumen de Química | Tutorías de Ciencias</title>
+    <style>
+        /* --- Variables de Color (Temática Química) --- */
+        :root {
+            --color-primario: #00897b; /* Verde Azulado */
+            --color-secundario: #004d40; /* Verde Oscuro */
+            --color-acento: #00bfa5; /* Turquesa Brillante */
+            --color-atomo: #7c4dff; /* Morado para átomos */
+            --color-enlace: #ff5252; /* Rojo suave */
+            --color-reaccion: #ffd740; /* Amarillo Ámbar */
+            --color-fondo: #f4f7f6;
+            --color-texto: #263238;
+            --color-blanco: #ffffff;
+            --color-gris-oscuro: #37474f;
+            --color-gris-medio: #78909c;
+            --sombra-suave: 0 4px 6px rgba(0,0,0,0.08);
+            --sombra-media: 0 8px 16px rgba(0,0,0,0.12);
+            --borde-redondeado: 12px;
+        }
+
+        /* --- Reset y Estilos Base --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--color-fondo);
+            color: var(--color-texto);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        h1, h2, h3, h4 {
+            color: var(--color-gris-oscuro);
+            line-height: 1.3;
+            margin-bottom: 1rem;
+        }
+
+        h2 { font-size: 2.5rem; }
+        h3 { font-size: 2rem; }
+        h4 { font-size: 1.25rem; }
+
+        section {
+            padding: 80px 0;
+        }
+
+        /* --- Navbar --- */
+        .navbar {
+            background-color: var(--color-blanco);
+            box-shadow: var(--sombra-suave);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            padding: 0.5rem 0;
+            box-shadow: var(--sombra-media);
+        }
+        
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--color-primario);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .navbar nav ul {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        .navbar nav a {
+            text-decoration: none;
+            color: var(--color-texto);
+            font-weight: 500;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        
+        .navbar nav a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--color-acento);
+            transition: width 0.3s ease;
+        }
+
+        .navbar nav a:hover {
+            color: var(--color-primario);
+        }
+
+        .navbar nav a:hover::after {
+            width: 100%;
+        }
+
+        /* --- Menú Mobile --- */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+        }
+
+        .menu-toggle span {
+            width: 25px;
+            height: 3px;
+            background-color: var(--color-primario);
+            transition: all 0.3s ease;
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            background: linear-gradient(135deg, var(--color-primario) 0%, var(--color-secundario) 100%);
+            color: var(--color-blanco);
+            min-height: 450px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 60px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Patrón molecular de fondo */
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-image: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 30px 30px;
+            opacity: 0.5;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+        }
+
+        .hero h1 {
+            color: var(--color-blanco);
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            margin-bottom: 30px;
+            opacity: 0.95;
+            animation: fadeInUp 0.8s ease 0.2s backwards;
+        }
+
+        /* --- Botones --- */
+        .btn {
+            display: inline-block;
+            background-color: var(--color-reaccion);
+            color: var(--color-gris-oscuro);
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 215, 64, 0.3);
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            background-color: #ffea00;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 215, 64, 0.4);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--color-blanco);
+            color: var(--color-blanco);
+            margin-left: 15px;
+            box-shadow: none;
+        }
+
+        .btn-outline:hover {
+            background-color: var(--color-blanco);
+            color: var(--color-primario);
+        }
+
+        /* --- Conceptos Clave (Cards) --- */
+        .conceptos {
+            background-color: var(--color-blanco);
+            margin-top: -60px;
+            padding-top: 0;
+            padding-bottom: 60px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .conceptos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .concepto-card {
+            background-color: var(--color-blanco);
+            padding: 30px;
+            border-radius: var(--borde-redondeado);
+            box-shadow: var(--sombra-media);
+            text-align: center;
+            transition: transform 0.3s ease;
+            border-bottom: 5px solid var(--color-primario);
+        }
+
+        .concepto-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .icono-concepto {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+
+        /* --- Sección Explicación (El Átomo) --- */
+        .explicacion {
+            background-color: var(--color-fondo);
+        }
+
+        .contenedor-explicacion {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .texto-explicacion ul {
+            list-style: none;
+            margin-top: 20px;
+        }
+
+        .texto-explicacion ul li {
+            margin-bottom: 15px;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .texto-explicacion ul li::before {
+            content: '⚛️';
+            position: absolute;
+            left: 0;
+            top: 2px;
+            font-size: 1.2rem;
+        }
+
+        /* --- Visualizador Interactivo (Bohr Model) --- */
+        .visualizador {
+            background-color: var(--color-blanco);
+        }
+
+        .controles-visualizador {
+            background-color: var(--color-fondo);
+            padding: 30px;
+            border-radius: var(--borde-redondeado);
+            margin-bottom: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .slider-container {
+            width: 100%;
+            max-width: 600px;
+            text-align: center;
+        }
+
+        input[type=range] {
+            width: 100%;
+            margin: 15px 0;
+            accent-color: var(--color-atomo);
+        }
+
+        .canvas-contenedor {
+            width: 100%;
+            height: 450px;
+            background-color: #1a1a2e; /* Fondo oscuro para que resalte el átomo */
+            border-radius: var(--borde-redondeado);
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            box-shadow: inset 0 0 50px rgba(0,0,0,0.5);
+        }
+
+        #atomoCanvas {
+            width: 100%;
+            height: 100%;
+        }
+
+        .info-elemento {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .dato-box {
+            background: var(--color-fondo);
+            padding: 15px 25px;
+            border-radius: 8px;
+            text-align: center;
+            border-left: 4px solid var(--color-atomo);
+        }
+
+        .dato-titulo { font-size: 0.9rem; color: var(--color-gris-medio); }
+        .dato-valor { font-size: 1.4rem; font-weight: bold; color: var(--color-gris-oscuro); }
+
+        /* --- Tabla Resumen --- */
+        .tabla-resumen {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+            box-shadow: var(--sombra-suave);
+        }
+
+        .tabla-resumen th, .tabla-resumen td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        .tabla-resumen th {
+            background-color: var(--color-primario);
+            color: white;
+        }
+
+        /* --- Ejercicio Interactivo --- */
+        .ejercicio-interactivo {
+            background: linear-gradient(to bottom, var(--color-fondo), #e0f2f1);
+        }
+
+        .quimica-card {
+            background-color: var(--color-blanco);
+            padding: 40px;
+            border-radius: var(--borde-redondeado);
+            box-shadow: var(--sombra-media);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .ecuacion {
+            font-size: 2rem;
+            text-align: center;
+            margin: 30px 0;
+            font-family: 'Courier New', monospace;
+            background: #f0f4c3;
+            padding: 20px;
+            border-radius: 8px;
+            color: #33691e;
+        }
+
+        .opciones-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .opcion-btn {
+            padding: 15px;
+            border: 2px solid #cfd8dc;
+            background: white;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: all 0.2s;
+        }
+
+        .opcion-btn:hover {
+            border-color: var(--color-primario);
+            background-color: #e0f2f1;
+        }
+
+        .opcion-btn.correcta {
+            background-color: #c8e6c9;
+            border-color: #43a047;
+            color: #1b5e20;
+        }
+
+        .opcion-btn.incorrecta {
+            background-color: #ffcdd2;
+            border-color: #e53935;
+            color: #b71c1c;
+        }
+
+        /* --- Footer y Contacto (Similar al anterior) --- */
+        .publicidad-tutorias {
+            background: linear-gradient(135deg, #4a148c 0%, #7c4dff 100%);
+            color: white;
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        .footer {
+            background-color: #263238;
+            color: #eceff1;
+            padding: 60px 0 20px;
+            text-align: center;
+        }
+
+        .footer a { color: #80cbc4; text-decoration: none; }
+        
+        /* Animaciones */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes girar {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .navbar nav { display: none; }
+            .menu-toggle { display: flex; }
+            .navbar nav.active {
+                display: block;
+                position: absolute;
+                top: 100%; left: 0; right: 0;
+                background: white;
+                padding: 20px;
+                box-shadow: var(--sombra-media);
+            }
+            .navbar nav ul { flex-direction: column; }
+            .contenedor-explicacion { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 2.5rem; }
+            .opciones-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/assets/site-shell.css">
+  <meta name="site-route" content="/guias-estudio/quimica-segundaria">
+  <meta name="site-category" content="Química">
+  <meta name="site-label" content="Quimica Segundaria">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="container">
+            <a href="#" class="logo">🧪 Química Fácil</a>
+            <div class="menu-toggle" onclick="toggleMenu()">
+                <span></span><span></span><span></span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#conceptos">Conceptos</a></li>
+                    <li><a href="#visualizador">Átomos</a></li>
+                    <li><a href="#enlaces">Enlaces</a></li>
+                    <li><a href="#ejercicio">Práctica</a></li>
+                    <li><a href="#contacto">Tutorías</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero" id="inicio">
+        <div class="hero-content">
+            <h1>Domina la Química de Secundaria</h1>
+            <p>Desde la estructura del átomo hasta la estequiometría. Explicaciones claras, modelos interactivos y ejercicios para aprobar tus exámenes.</p>
+            <div>
+                <a href="#conceptos" class="btn">Empezar Repaso</a>
+                <a href="#visualizador" class="btn btn-outline">Ver Átomos</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="conceptos" id="conceptos">
+        <div class="container">
+            <div class="conceptos-grid">
+                <div class="concepto-card">
+                    <span class="icono-concepto">⚛️</span>
+                    <h3>Estructura Atómica</h3>
+                    <p>Protones, neutrones y electrones. Configuración electrónica y modelos atómicos.</p>
+                </div>
+                <div class="concepto-card">
+                    <span class="icono-concepto">📊</span>
+                    <h3>Tabla Periódica</h3>
+                    <p>Grupos, periodos, metales y no metales. Tendencias periódicas y propiedades.</p>
+                </div>
+                <div class="concepto-card">
+                    <span class="icono-concepto">🔗</span>
+                    <h3>Enlaces Químicos</h3>
+                    <p>Diferencias entre enlace Iónico, Covalente y Metálico. Regla del octeto.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="explicacion">
+        <div class="container">
+            <h2 style="text-align: center;">Fundamentos Básicos</h2>
+            <div class="contenedor-explicacion">
+                <div class="texto-explicacion">
+                    <h3>El Átomo: La unidad básica</h3>
+                    <p>Todo lo que nos rodea está formado por átomos. Para entender química, primero debemos entender las tres partículas subatómicas:</p>
+                    <ul>
+                        <li><strong>Protones (p⁺):</strong> Tienen carga positiva y están en el núcleo. Definen qué elemento es (Número Atómico Z).</li>
+                        <li><strong>Neutrones (n⁰):</strong> No tienen carga, están en el núcleo y aportan masa.</li>
+                        <li><strong>Electrones (e⁻):</strong> Tienen carga negativa y orbitan alrededor del núcleo en niveles de energía. Son los responsables de las reacciones químicas.</li>
+                    </ul>
+                </div>
+                <div style="background: white; padding: 20px; border-radius: 12px; box-shadow: var(--sombra-suave);">
+                    <h4 style="text-align: center; color: var(--color-primario);">Tabla de Partículas</h4>
+                    <table class="tabla-resumen">
+                        <thead>
+                            <tr>
+                                <th>Partícula</th>
+                                <th>Carga</th>
+                                <th>Ubicación</th>
+                                <th>Masa (uma)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Protón</td>
+                                <td>+1</td>
+                                <td>Núcleo</td>
+                                <td>1</td>
+                            </tr>
+                            <tr>
+                                <td>Neutrón</td>
+                                <td>0</td>
+                                <td>Núcleo</td>
+                                <td>1</td>
+                            </tr>
+                            <tr>
+                                <td>Electrón</td>
+                                <td>-1</td>
+                                <td>Corteza</td>
+                                <td>~0</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="visualizador" id="visualizador">
+        <div class="container">
+            <h2 style="text-align: center;">Constructor de Átomos (Modelo de Bohr)</h2>
+            <p style="text-align: center; margin-bottom: 30px; color: var(--color-gris-medio);">Desliza para agregar protones y electrones. Observa cómo se llenan los niveles de energía (2, 8, 18...).</p>
+            
+            <div class="controles-visualizador">
+                <div class="slider-container">
+                    <label for="numeroAtomico">Número Atómico (Z): <span id="valorZ" style="font-weight: bold; color: var(--color-atomo); font-size: 1.2rem;">1</span></label>
+                    <input type="range" id="numeroAtomico" min="1" max="18" value="1" step="1">
+                </div>
+                
+                <div class="info-elemento">
+                    <div class="dato-box">
+                        <div class="dato-titulo">Elemento</div>
+                        <div class="dato-valor" id="nombreElemento">Hidrógeno</div>
+                    </div>
+                    <div class="dato-box">
+                        <div class="dato-titulo">Símbolo</div>
+                        <div class="dato-valor" id="simboloElemento">H</div>
+                    </div>
+                    <div class="dato-box">
+                        <div class="dato-titulo">Configuración</div>
+                        <div class="dato-valor" id="configElemento">1s¹</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="canvas-contenedor">
+                <canvas id="atomoCanvas"></canvas>
+            </div>
+        </div>
+    </section>
+
+    <section id="enlaces" style="background-color: var(--color-fondo);">
+        <div class="container">
+            <h2 style="text-align: center;">Enlaces Químicos</h2>
+            <div class="conceptos-grid" style="margin-top: 40px;">
+                <div class="concepto-card" style="border-bottom-color: #ef5350;">
+                    <h4>Enlace Iónico</h4>
+                    <p>Transferencia de electrones. Ocurre entre un metal y un no metal. Ejemplo: NaCl (Sal).</p>
+                    <div style="margin-top: 15px; font-size: 2rem;">⚡</div>
+                </div>
+                <div class="concepto-card" style="border-bottom-color: #42a5f5;">
+                    <h4>Enlace Covalente</h4>
+                    <p>Compartición de electrones. Ocurre entre no metales. Ejemplo: H₂O (Agua).</p>
+                    <div style="margin-top: 15px; font-size: 2rem;">🤝</div>
+                </div>
+                <div class="concepto-card" style="border-bottom-color: #ffa726;">
+                    <h4>Enlace Metálico</h4>
+                    <p>"Mar de electrones" libres. Ocurre entre átomos metálicos. Ejemplo: Fe (Hierro).</p>
+                    <div style="margin-top: 15px; font-size: 2rem;">🔩</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="ejercicio-interactivo" id="ejercicio">
+        <div class="container">
+            <h2 style="text-align: center;">Practica el Balanceo</h2>
+            <p style="text-align: center; margin-bottom: 30px;">Selecciona los coeficientes correctos para cumplir la Ley de Lavoisier (conservación de la masa).</p>
+            
+            <div class="quimica-card">
+                <p style="text-align: center;">Balancea la siguiente ecuación de combustión:</p>
+                <div class="ecuacion">
+                    CH₄ + <strong>?</strong> O₂ → <strong>?</strong> H₂O + CO₂
+                </div>
+                
+                <div class="opciones-grid">
+                    <button class="opcion-btn" onclick="verificarEjercicio(this, false)">1 O₂ y 1 H₂O</button>
+                    <button class="opcion-btn" onclick="verificarEjercicio(this, true)">2 O₂ y 2 H₂O</button>
+                    <button class="opcion-btn" onclick="verificarEjercicio(this, false)">3 O₂ y 2 H₂O</button>
+                    <button class="opcion-btn" onclick="verificarEjercicio(this, false)">2 O₂ y 1 H₂O</button>
+                </div>
+                <div id="feedback-ejercicio" style="text-align: center; margin-top: 20px; font-weight: bold;"></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="publicidad-tutorias" id="contacto">
+        <div class="container">
+            <h2>¿La Estequiometría es tu pesadilla?</h2>
+            <p style="font-size: 1.2rem; margin: 20px 0;">No dejes que la química baje tu promedio. Ofrezco clases personalizadas para secundaria y bachillerato.</p>
+            
+            <div style="display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin-bottom: 30px;">
+                <span>✅ Balanceo de Ecuaciones</span>
+                <span>✅ Nomenclatura</span>
+                <span>✅ Molaridad y Soluciones</span>
+            </div>
+
+            <form style="max-width: 500px; margin: 0 auto; background: rgba(255,255,255,0.1); padding: 30px; border-radius: 12px; text-align: left;" onsubmit="enviarContacto(event)">
+                <div style="margin-bottom: 15px;">
+                    <label style="display: block; margin-bottom: 5px;">Tu Email</label>
+                    <input type="email" required style="width: 100%; padding: 10px; border-radius: 5px; border: none;">
+                </div>
+                <div style="margin-bottom: 15px;">
+                    <label style="display: block; margin-bottom: 5px;">¿Qué tema necesitas reforzar?</label>
+                    <input type="text" placeholder="Ej: Ácidos y Bases" style="width: 100%; padding: 10px; border-radius: 5px; border: none;">
+                </div>
+                <button type="submit" class="btn" style="width: 100%;">Solicitar Clase Gratis</button>
+            </form>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <h3>🧪 Tutorías de Ciencias</h3>
+            <div style="margin: 20px 0; font-size: 1.5rem;">
+                <a href="#" style="margin: 0 10px;">📷</a>
+                <a href="#" style="margin: 0 10px;">📘</a>
+                <a href="#" style="margin: 0 10px;">💬</a>
+            </div>
+            <p>&copy; 2025 Carlos Martínez. Todos los derechos reservados.</p>
+            <p style="font-size: 0.9rem; color: #b0bec5;">Química | Física | Matemáticas</p>
+        </div>
+    </footer>
+
+    <script>
+        // --- Lógica del Menú ---
+        function toggleMenu() {
+            document.querySelector('.navbar nav').classList.toggle('active');
+        }
+
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            navbar.classList.toggle('scrolled', window.scrollY > 50);
+        });
+
+        // --- Datos de Elementos (Z=1 a Z=18) ---
+        const elementos = [
+            null, // Índice 0 vacío
+            { nombre: "Hidrógeno", simbolo: "H", config: "1s¹" },
+            { nombre: "Helio", simbolo: "He", config: "1s²" },
+            { nombre: "Litio", simbolo: "Li", config: "[He] 2s¹" },
+            { nombre: "Berilio", simbolo: "Be", config: "[He] 2s²" },
+            { nombre: "Boro", simbolo: "B", config: "[He] 2s² 2p¹" },
+            { nombre: "Carbono", simbolo: "C", config: "[He] 2s² 2p²" },
+            { nombre: "Nitrógeno", simbolo: "N", config: "[He] 2s² 2p³" },
+            { nombre: "Oxígeno", simbolo: "O", config: "[He] 2s² 2p⁴" },
+            { nombre: "Flúor", simbolo: "F", config: "[He] 2s² 2p⁵" },
+            { nombre: "Neón", simbolo: "Ne", config: "[He] 2s² 2p⁶" },
+            { nombre: "Sodio", simbolo: "Na", config: "[Ne] 3s¹" },
+            { nombre: "Magnesio", simbolo: "Mg", config: "[Ne] 3s²" },
+            { nombre: "Aluminio", simbolo: "Al", config: "[Ne] 3s² 3p¹" },
+            { nombre: "Silicio", simbolo: "Si", config: "[Ne] 3s² 3p²" },
+            { nombre: "Fósforo", simbolo: "P", config: "[Ne] 3s² 3p³" },
+            { nombre: "Azufre", simbolo: "S", config: "[Ne] 3s² 3p⁴" },
+            { nombre: "Cloro", simbolo: "Cl", config: "[Ne] 3s² 3p⁵" },
+            { nombre: "Argón", simbolo: "Ar", config: "[Ne] 3s² 3p⁶" }
+        ];
+
+        // --- Visualizador Atómico (Canvas) ---
+        const canvas = document.getElementById('atomoCanvas');
+        const ctx = canvas.getContext('2d');
+        const slider = document.getElementById('numeroAtomico');
+        
+        function ajustarCanvas() {
+            canvas.width = canvas.parentElement.clientWidth;
+            canvas.height = canvas.parentElement.clientHeight;
+        }
+
+        function dibujarAtomo() {
+            ajustarCanvas();
+            const z = parseInt(slider.value);
+            const cx = canvas.width / 2;
+            const cy = canvas.height / 2;
+            
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Actualizar textos
+            document.getElementById('valorZ').textContent = z;
+            document.getElementById('nombreElemento').textContent = elementos[z].nombre;
+            document.getElementById('simboloElemento').textContent = elementos[z].simbolo;
+            document.getElementById('configElemento').textContent = elementos[z].config;
+
+            // Dibujar Núcleo
+            ctx.beginPath();
+            ctx.arc(cx, cy, 15, 0, Math.PI * 2);
+            ctx.fillStyle = '#ff5252'; // Rojo núcleo
+            ctx.fill();
+            ctx.fillStyle = 'white';
+            ctx.font = 'bold 12px Arial';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(elementos[z].simbolo, cx, cy);
+
+            // Configuración de electrones por nivel (Modelo simple 2, 8, 8)
+            let electrones = z;
+            const niveles = [2, 8, 8];
+            const radios = [60, 110, 160];
+
+            let electronesRestantes = electrones;
+
+            for (let i = 0; i < niveles.length; i++) {
+                if (electronesRestantes <= 0) break;
+
+                const capacidad = niveles[i];
+                const numEnNivel = Math.min(electronesRestantes, capacidad);
+                
+                // Dibujar Órbita
+                ctx.beginPath();
+                ctx.arc(cx, cy, radios[i], 0, Math.PI * 2);
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.3)';
+                ctx.lineWidth = 2;
+                ctx.stroke();
+
+                // Dibujar Electrones (Animación simple basada en tiempo)
+                const time = Date.now() * 0.001 * (i % 2 === 0 ? 1 : -1); // Alternar dirección
+                
+                for (let e = 0; e < numEnNivel; e++) {
+                    const angle = (e / numEnNivel) * (Math.PI * 2) + time;
+                    const ex = cx + Math.cos(angle) * radios[i];
+                    const ey = cy + Math.sin(angle) * radios[i];
+
+                    ctx.beginPath();
+                    ctx.arc(ex, ey, 6, 0, Math.PI * 2);
+                    ctx.fillStyle = '#00e5ff'; // Azul neón electrones
+                    ctx.shadowBlur = 10;
+                    ctx.shadowColor = '#00e5ff';
+                    ctx.fill();
+                    ctx.shadowBlur = 0;
+                }
+
+                electronesRestantes -= numEnNivel;
+            }
+            
+            requestAnimationFrame(dibujarAtomo);
+        }
+
+        // Inicializar
+        slider.addEventListener('input', () => {}); // El requestAnimationFrame maneja el redibujado constante
+        window.addEventListener('resize', ajustarCanvas);
+        dibujarAtomo();
+
+        // --- Lógica del Ejercicio ---
+        function verificarEjercicio(btn, esCorrecto) {
+            const feedback = document.getElementById('feedback-ejercicio');
+            const botones = document.querySelectorAll('.opcion-btn');
+            
+            botones.forEach(b => {
+                b.classList.remove('correcta', 'incorrecta');
+                b.disabled = true;
+            });
+
+            if (esCorrecto) {
+                btn.classList.add('correcta');
+                feedback.style.color = 'green';
+                feedback.innerHTML = "¡Correcto! 🎉<br>La ecuación balanceada es: CH₄ + 2O₂ → 2H₂O + CO₂";
+            } else {
+                btn.classList.add('incorrecta');
+                feedback.style.color = 'red';
+                feedback.innerHTML = "Incorrecto. ❌<br>Recuerda contar los átomos de Hidrógeno (4 en CH₄) y Oxígeno.";
+                
+                // Habilitar botones de nuevo tras 2 segundos para reintentar
+                setTimeout(() => {
+                    botones.forEach(b => {
+                        b.classList.remove('incorrecta');
+                        b.disabled = false;
+                    });
+                    feedback.innerHTML = "";
+                }, 2000);
+            }
+        }
+
+        function enviarContacto(e) {
+            e.preventDefault();
+            alert("¡Mensaje enviado! Te contactaré pronto para tu clase de química.");
+        }
+    </script>
+
+  <script defer src="/assets/site-shell.js"></script>
+</body>
+</html>

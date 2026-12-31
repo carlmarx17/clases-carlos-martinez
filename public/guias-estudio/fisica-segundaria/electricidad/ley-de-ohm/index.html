@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ley de Ohm: Aprende Electricidad | Carlos Sibaja</title>
+    <style>
+        :root {
+            --color-voltaje: #fbbf24; 
+            --color-corriente: #3b82f6; 
+            --color-resistencia: #ef4444; 
+            --color-potencia: #10b981; 
+            --color-fondo: #0f172a;
+            --color-card: #1e293b;
+            --color-texto: #f8fafc;
+            --color-texto-sec: #94a3b8;
+            --borde-redondeado: 18px;
+            --transicion: all 0.3s ease;
+        }
+
+        .light-mode {
+            --color-fondo: #f1f5f9;
+            --color-card: #ffffff;
+            --color-texto: #1e293b;
+            --color-texto-sec: #64748b;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+
+        body {
+            background-color: var(--color-fondo);
+            color: var(--color-texto);
+            line-height: 1.6;
+            transition: var(--transicion);
+        }
+
+        .contenedor { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+
+        /* --- NAVBAR --- */
+        nav {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 1rem 2rem; background: var(--color-card);
+            border-radius: 0 0 20px 20px; margin-bottom: 2rem;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            position: sticky; top: 0; z-index: 1000;
+        }
+
+        .logo { font-weight: 900; font-size: 1.4rem; color: var(--color-voltaje); }
+
+        .btn-toggle {
+            background: var(--color-voltaje); border: none; padding: 0.6rem 1.2rem;
+            border-radius: 50px; cursor: pointer; font-weight: 700; color: #000;
+        }
+
+        /* --- HERO --- */
+        .hero {
+            text-align: center; padding: 4rem 1rem;
+            background: linear-gradient(135deg, #1e1b4b 0%, #0f172a 100%);
+            border-radius: var(--borde-redondeado); margin-bottom: 3rem;
+            border: 2px solid var(--color-voltaje);
+        }
+
+        .hero h1 { font-size: 3rem; margin-bottom: 0.5rem; color: var(--color-voltaje); }
+
+        /* --- EL TRIÁNGULO MÁGICO --- */
+        .seccion-triangulo {
+            background: var(--color-card); padding: 2.5rem; border-radius: 20px; margin-bottom: 3rem;
+            text-align: center; border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .triangulo-container {
+            width: 220px; height: 180px; margin: 25px auto;
+            position: relative; display: flex; flex-direction: column;
+            border: 4px solid var(--color-texto); clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+            background: #000;
+        }
+
+        .tri-v { height: 50%; display: flex; align-items: center; justify-content: center; border-bottom: 4px solid var(--color-texto); color: var(--color-voltaje); font-size: 2.2rem; font-weight: bold; }
+        .tri-ir { height: 50%; display: flex; }
+        .tri-i { width: 50%; display: flex; align-items: center; justify-content: center; border-right: 4px solid var(--color-texto); color: var(--color-corriente); font-size: 2.2rem; font-weight: bold; }
+        .tri-r { width: 50%; display: flex; align-items: center; justify-content: center; color: var(--color-resistencia); font-size: 2.2rem; font-weight: bold; }
+
+        /* --- CONCEPTOS --- */
+        .grid-conceptos { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-bottom: 3rem; }
+        
+        .card-teoria {
+            background: var(--color-card); padding: 1.5rem; border-radius: 15px;
+            border-top: 6px solid var(--color-voltaje); transition: var(--transicion);
+        }
+
+        .formula-img { filter: invert(1); height: 45px; margin: 15px 0; }
+        .light-mode .formula-img { filter: none; }
+
+        /* --- TEORÍA EXTRA --- */
+        .seccion-teoria-extra {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 1.5rem; margin-bottom: 3rem;
+        }
+
+        .card-extra {
+            background: rgba(255, 255, 255, 0.03); padding: 2rem; border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* --- LABORATORIO --- */
+        .laboratorio {
+            background: var(--color-card); padding: 2rem; border-radius: 20px;
+            border: 2px solid var(--color-corriente); margin-bottom: 4rem;
+        }
+        
+        .lab-grid { display: grid; grid-template-columns: 1fr 320px; gap: 2rem; }
+        @media (max-width: 850px) { .lab-grid { grid-template-columns: 1fr; } }
+
+        .canvas-box { background: #000; border-radius: 12px; height: 320px; position: relative; }
+        canvas { width: 100%; height: 100%; }
+
+        .controles-sim { display: flex; flex-direction: column; gap: 15px; }
+        .slider-group { margin-bottom: 10px; }
+        input[type="range"] { width: 100%; accent-color: var(--color-voltaje); }
+
+        .metricas-sim { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+        .metrica { background: rgba(0,0,0,0.3); padding: 12px; border-radius: 10px; text-align: center; }
+
+        /* --- EJERCICIOS --- */
+        .ejercicio {
+            background: var(--color-card); padding: 1.5rem; border-radius: 15px; margin-bottom: 1.2rem;
+            border-left: 5px solid var(--color-potencia);
+        }
+        .btn-ver { background: none; border: 1px solid var(--color-potencia); color: var(--color-potencia); padding: 6px 14px; border-radius: 6px; cursor: pointer; margin-top: 8px; font-weight: bold; }
+        .btn-ver:hover { background: var(--color-potencia); color: #fff; }
+        .resp { display: none; padding-top: 15px; font-weight: bold; color: var(--color-potencia); border-top: 1px dashed rgba(255,255,255,0.1); margin-top: 10px; }
+
+        /* --- CONTACTO --- */
+        .footer-contacto {
+            background: var(--color-voltaje); color: #000; padding: 4rem 1rem;
+            border-radius: 20px; text-align: center; margin-bottom: 4rem;
+        }
+        .btn-c { 
+            background: #000; color: #fff; padding: 1rem 2rem; border-radius: 50px; 
+            text-decoration: none; font-weight: 800; display: inline-block; margin: 10px;
+            transition: 0.3s;
+        }
+        .btn-c:hover { transform: translateY(-5px); box-shadow: 0 5px 15px rgba(0,0,0,0.3); }
+
+        .reveal { opacity: 0; transform: translateY(30px); transition: 0.8s ease-out; }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+    </style>
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/assets/site-shell.css">
+  <meta name="site-route" content="/guias-estudio/fisica-segundaria/electricidad/ley-de-ohm">
+  <meta name="site-category" content="Física">
+  <meta name="site-label" content="Ley de Ohm">
+</head>
+<body>
+
+    <div class="contenedor">
+        <nav>
+            <div class="logo">⚡ Física Secundaria</div>
+            <button class="btn-toggle" onclick="toggleTheme()" id="themeBtn">🌓 Modo Noche</button>
+        </nav>
+
+        <header class="hero reveal">
+            <h1>¡La Ley de Ohm!</h1>
+            <p>Guía interactiva definitiva para entender la electricidad.</p>
+        </header>
+
+        <!-- EL TRUCO DEL TRIÁNGULO -->
+        <section class="seccion-triangulo reveal">
+            <h3 style="color: var(--color-voltaje)">📐 El Truco del Triángulo</h3>
+            <p>¿No sabes qué fórmula usar? ¡Tapa con tu dedo la letra que buscas!</p>
+            <div class="triangulo-container">
+                <div class="tri-v">V</div>
+                <div class="tri-ir">
+                    <div class="tri-i">I</div>
+                    <div class="tri-r">R</div>
+                </div>
+            </div>
+            <div style="display: flex; justify-content: space-around; font-size: 0.8rem; margin-top: 10px;">
+                <span>V = Voltaje (Pila)</span>
+                <span>I = Intensidad (Flujo)</span>
+                <span>R = Resistencia (Freno)</span>
+            </div>
+        </section>
+
+        <!-- CONCEPTOS BÁSICOS -->
+        <div class="grid-conceptos">
+            <div class="card-teoria reveal">
+                <h3 style="color: var(--color-voltaje)">Voltaje (V)</h3>
+                <p>Es la "presión" eléctrica que empuja a los electrones.</p>
+                <center><img src="https://latex.codecogs.com/svg.latex?V%20=%20I%20\cdot%20R" class="formula-img" alt="V=I*R"></center>
+                <p><b>Unidad:</b> Voltios (V)</p>
+            </div>
+            <div class="card-teoria reveal" style="border-top-color: var(--color-corriente)">
+                <h3 style="color: var(--color-corriente)">Intensidad (I)</h3>
+                <p>Es el "caudal" o cantidad de electrones que pasan.</p>
+                <center><img src="https://latex.codecogs.com/svg.latex?I%20=%20\frac{V}{R}" class="formula-img" alt="I=V/R"></center>
+                <p><b>Unidad:</b> Amperios (A)</p>
+            </div>
+            <div class="card-teoria reveal" style="border-top-color: var(--color-resistencia)">
+                <h3 style="color: var(--color-resistencia)">Resistencia (R)</h3>
+                <p>Es el obstáculo que frena la electricidad.</p>
+                <center><img src="https://latex.codecogs.com/svg.latex?R%20=%20\frac{V}{I}" class="formula-img" alt="R=V/I"></center>
+                <p><b>Unidad:</b> Ohmios (Ω)</p>
+            </div>
+        </div>
+
+        <!-- TEORÍA AVANZADA -->
+        <section class="seccion-teoria-extra">
+            <div class="card-extra reveal" style="border-left: 5px solid var(--color-potencia)">
+                <h3 style="color: var(--color-potencia)">🔥 Potencia Eléctrica (Ley de Watt)</h3>
+                <p>Es la rapidez con la que un aparato consume energía. Se mide en <b>Watios (W)</b>.</p>
+                <center><img src="https://latex.codecogs.com/svg.latex?P%20=%20V%20\cdot%20I" class="formula-img" alt="P=V*I"></center>
+                <p>Si un aparato tiene muchos Watios, ¡consume más energía y calienta más!</p>
+            </div>
+            <div class="card-extra reveal" style="border-left: 5px solid #a855f7">
+                <h3>🧬 Resistividad Material</h3>
+                <p>No todos los cables son iguales. La resistencia depende de:</p>
+                <center><img src="https://latex.codecogs.com/svg.latex?R%20=%20\rho%20\cdot%20\frac{L}{A}" class="formula-img" alt="R=rho*L/A"></center>
+                <ul style="font-size: 0.9rem; margin-left: 20px;">
+                    <li><b>Largo (L):</b> Más largo = Más resistencia.</li>
+                    <li><b>Grosor (A):</b> Más grueso = Menos resistencia.</li>
+                    <li><b>Tipo ($\rho$):</b> El cobre es mejor que el hierro.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- LABORATORIO -->
+        <section class="laboratorio reveal">
+            <h2 style="text-align: center; margin-bottom: 2rem;">🎮 Laboratorio Interactivo de Electrones</h2>
+            <div class="lab-grid">
+                <div class="canvas-box">
+                    <canvas id="circuitCanvas"></canvas>
+                </div>
+                <div class="controles-sim">
+                    <div class="slider-group">
+                        <label>Pila (Voltaje): <b id="valV">12</b>V</label>
+                        <input type="range" id="rV" min="1" max="100" value="12" oninput="update()">
+                    </div>
+                    <div class="slider-group">
+                        <label>Freno (Resistencia): <b id="valR">100</b>Ω</label>
+                        <input type="range" id="rR" min="10" max="1000" value="100" oninput="update()">
+                    </div>
+                    <div class="metricas-sim">
+                        <div class="metrica">
+                            <small>Corriente (I)</small>
+                            <div id="mI" style="color: var(--color-corriente); font-size: 1.2rem; font-weight: bold;">0.120 A</div>
+                        </div>
+                        <div class="metrica">
+                            <small>Potencia (P)</small>
+                            <div id="mP" style="color: var(--color-potencia); font-size: 1.2rem; font-weight: bold;">1.44 W</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- EJERCICIOS -->
+        <section class="reveal">
+            <h2 style="margin-bottom: 2rem; border-bottom: 2px solid var(--color-voltaje); display: inline-block;">✍️ Desafíos de Entrenamiento</h2>
+            
+            <div class="ejercicio">
+                <p><b>1. Cálculo de Corriente:</b> Si conectas una resistencia de 50Ω a una batería de 10V, ¿cuánta corriente fluye?</p>
+                <button class="btn-ver" onclick="toggle('e1')">Ver Solución</button>
+                <div id="e1" class="resp">
+                    Fórmula: I = V / R <br>
+                    Cálculo: 10V / 50Ω = <b>0.2 Amperios</b>.
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><b>2. Cálculo de Voltaje:</b> Una lámpara tiene una resistencia de 20Ω y por ella pasan 3A. ¿De cuántos voltios es la fuente?</p>
+                <button class="btn-ver" onclick="toggle('e2')">Ver Solución</button>
+                <div id="e2" class="resp">
+                    Fórmula: V = I * R <br>
+                    Cálculo: 3A * 20Ω = <b>60 Voltios</b>.
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><b>3. Cálculo de Resistencia:</b> Una plancha consume 5A cuando se conecta a 110V. ¿Cuál es su resistencia interna?</p>
+                <button class="btn-ver" onclick="toggle('e3')">Ver Solución</button>
+                <div id="e3" class="resp">
+                    Fórmula: R = V / I <br>
+                    Cálculo: 110V / 5A = <b>22 Ohmios</b>.
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <p><b>4. Cálculo de Potencia:</b> Si un motor usa 12V y consume 2A, ¿cuánta potencia (Watios) está usando?</p>
+                <button class="btn-ver" onclick="toggle('e4')">Ver Solución</button>
+                <div id="e4" class="resp">
+                    Fórmula: P = V * I <br>
+                    Cálculo: 12V * 2A = <b>24 Watios</b>.
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACTO -->
+        <section class="footer-contacto reveal">
+            <h2>¿Quieres ser un experto en circuitos?</h2>
+            <p>Soy Carlos Sibaja y te ayudo a dominar la física y la tecnología paso a paso.</p>
+            <div class="btns-social">
+                <a href="https://wa.me/573103106954" target="_blank" class="btn-c">📱 WhatsApp: 3103106954</a>
+                <a href="mailto:carlossibaja644@gmail.com" class="btn-c">✉️ Correo Directo</a>
+            </div>
+            <p style="font-weight: bold; margin-top: 15px;">Carlos Sibaja - Developer & Science Tutor</p>
+        </section>
+
+        <footer style="text-align: center; padding: 4rem 0; opacity: 0.5; font-size: 0.8rem;">
+            Diseñado para clases de secundaria y bachillerato • 2026
+        </footer>
+    </div>
+
+    <script>
+        function toggleTheme() {
+            document.body.classList.toggle('light-mode');
+            document.getElementById('themeBtn').innerText = document.body.classList.contains('light-mode') ? '🌙 Modo Noche' : '☀️ Modo Día';
+        }
+
+        function toggle(id) {
+            const el = document.getElementById(id);
+            el.style.display = (el.style.display === 'block') ? 'none' : 'block';
+        }
+
+        const canvas = document.getElementById('circuitCanvas');
+        const ctx = canvas.getContext('2d');
+        let electrons = [];
+
+        function initElectrons() {
+            electrons = [];
+            for(let i=0; i<40; i++) {
+                electrons.push({ 
+                    x: Math.random() * canvas.width, 
+                    y: canvas.height/2 + (Math.random()-0.5)*40 
+                });
+            }
+        }
+
+        function update() {
+            const v = parseFloat(document.getElementById('rV').value);
+            const r = parseFloat(document.getElementById('rR').value);
+            const i = v / r;
+            const p = v * i;
+
+            document.getElementById('valV').innerText = v;
+            document.getElementById('valR').innerText = r;
+            document.getElementById('mI').innerText = i.toFixed(3) + " A";
+            document.getElementById('mP').innerText = p.toFixed(2) + " W";
+        }
+
+        function animate() {
+            const v = parseFloat(document.getElementById('rV').value);
+            const r = parseFloat(document.getElementById('rR').value);
+            const speed = (v / 8); 
+            const thickness = 70 - (r/15);
+
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            // Dibujar cable
+            ctx.strokeStyle = "#334155";
+            ctx.lineWidth = Math.max(8, thickness);
+            ctx.lineCap = "round";
+            ctx.beginPath();
+            ctx.moveTo(40, canvas.height/2);
+            ctx.lineTo(canvas.width-40, canvas.height/2);
+            ctx.stroke();
+
+            // Dibujar electrones
+            ctx.fillStyle = "#fbbf24";
+            electrons.forEach(e => {
+                e.x += speed;
+                if(e.x > canvas.width-45) e.x = 45;
+                ctx.beginPath();
+                ctx.arc(e.x, e.y, 4, 0, Math.PI*2);
+                ctx.fill();
+            });
+            requestAnimationFrame(animate);
+        }
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+        }, { threshold: 0.1 });
+
+        window.onload = () => {
+            canvas.width = canvas.parentElement.clientWidth;
+            canvas.height = canvas.parentElement.clientHeight;
+            initElectrons();
+            animate();
+            update();
+            document.querySelectorAll('.reveal').forEach(r => observer.observe(r));
+        };
+    </script>
+
+  <script defer src="/assets/site-shell.js"></script>
+</body>
+</html>

@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Horizonte Científico | Prof. Carlos Martínez</title>
+    
+    <!-- Tailwind CSS & Fonts -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        space: {
+                            900: '#0B0D17',
+                            800: '#151932',
+                            accent: '#7000FF',
+                            highlight: '#00D4FF'
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-glow': 'pulseGlow 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        pulseGlow: {
+                            '0%, 100%': { opacity: 1, boxShadow: '0 0 20px rgba(112, 0, 255, 0.5)' },
+                            '50%': { opacity: .5, boxShadow: '0 0 40px rgba(0, 212, 255, 0.5)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #0B0D17;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* Fondo de Estrellas Animado */
+        #star-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: radial-gradient(ellipse at bottom, #1B2735 0%, #090A0F 100%);
+        }
+        
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            opacity: 0.8;
+            animation: twinkle var(--duration) ease-in-out infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(0.8); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        /* Glassmorphism Cards */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.1s ease, box-shadow 0.3s ease;
+            transform-style: preserve-3d;
+        }
+
+        .glass-card:hover {
+            border-color: rgba(112, 0, 255, 0.3);
+            box-shadow: 0 0 30px rgba(112, 0, 255, 0.15);
+        }
+
+        .neon-text {
+            text-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0B0D17;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #7000FF;
+        }
+        
+        /* Estilos para el contenido del modal */
+        #modalBody p {
+            margin-bottom: 1.25rem;
+            line-height: 1.8;
+            font-size: 1.05rem;
+            color: #cbd5e1; /* slate-300 */
+        }
+        
+        #modalBody strong {
+            color: #fff;
+            font-weight: 600;
+        }
+    </style>
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/assets/site-shell.css">
+  <meta name="site-route" content="/noticias">
+  <meta name="site-category" content="Noticias">
+  <meta name="site-label" content="Noticias">
+</head>
+<body class="antialiased selection:bg-space-accent selection:text-white">
+
+    <!-- Canvas para fondo -->
+    <div id="star-bg"></div>
+
+    <!-- Navegación Flotante -->
+    <nav class="fixed top-0 w-full z-50 px-6 py-4">
+        <div class="max-w-7xl mx-auto flex justify-between items-center bg-space-800/50 backdrop-blur-md rounded-2xl px-6 py-3 border border-white/10">
+            <a href="/" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-space-accent to-blue-600 flex items-center justify-center group-hover:rotate-12 transition-transform">
+                    <i class="fas fa-atom text-white text-lg"></i>
+                </div>
+                <span class="font-display font-bold text-xl tracking-tight">Horizonte<span class="text-space-highlight">Científico</span></span>
+            </a>
+            <a href="/" class="text-sm font-medium text-slate-300 hover:text-white transition-colors flex items-center gap-2">
+                <i class="fas fa-arrow-left"></i> Volver a Guías
+            </a>
+        </div>
+    </nav>
+
+    <!-- Header Principal -->
+    <header class="relative pt-40 pb-20 px-6 text-center overflow-hidden">
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-space-accent/20 rounded-full blur-[120px] -z-10 animate-pulse-glow"></div>
+        
+        <span class="inline-block py-1 px-3 rounded-full border border-space-highlight/30 bg-space-highlight/10 text-space-highlight text-xs font-bold uppercase tracking-[0.2em] mb-6 backdrop-blur-sm">
+            Actualización Febrero 2026
+        </span>
+        <h1 class="text-5xl md:text-7xl font-display font-bold mb-6 leading-tight">
+            La Frontera del <br> <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-space-highlight to-space-accent neon-text">Conocimiento</span>
+        </h1>
+        <p class="text-lg md:text-xl text-slate-400 max-w-2xl mx-auto leading-relaxed">
+            Una curaduría de los hallazgos más impactantes en física solar, biotecnología y energía de fusión. Ciencia verificada para mentes curiosas.
+        </p>
+    </header>
+
+    <!-- Grid de Noticias (Masonry / Bento Grid) -->
+    <main class="max-w-7xl mx-auto px-6 pb-24">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 auto-rows-[minmax(180px,auto)]">
+            
+            <!-- TARJETA DESTACADA: FÍSICA SOLAR -->
+            <article class="glass-card rounded-[2rem] p-8 md:col-span-2 lg:col-span-2 row-span-2 relative overflow-hidden group cursor-pointer js-tilt" onclick="openModal('solar')">
+                <div class="absolute top-0 right-0 w-full h-full bg-[url('https://images.unsplash.com/photo-1447433583175-13c7b9446e53?q=80&w=2070&auto=format&fit=crop')] bg-cover bg-center opacity-40 group-hover:scale-105 transition-transform duration-700"></div>
+                <div class="absolute inset-0 bg-gradient-to-t from-space-900 via-space-900/60 to-transparent"></div>
+                
+                <div class="relative z-10 h-full flex flex-col justify-end">
+                    <div class="flex items-center gap-3 mb-3">
+                        <span class="bg-orange-500/20 text-orange-300 border border-orange-500/30 text-xs font-bold px-2 py-1 rounded uppercase">Física Solar</span>
+                        <span class="text-slate-400 text-xs"><i class="far fa-clock mr-1"></i> Actualizado 2025/26</span>
+                    </div>
+                    <h2 class="text-3xl md:text-4xl font-display font-bold mb-3 group-hover:text-orange-400 transition-colors">Parker Solar Probe: Tocando lo Intocable</h2>
+                    <p class="text-slate-300 text-sm md:text-base line-clamp-2 mb-4">
+                        La sonda de la NASA ha batido récords, revelando el origen del viento solar rápido y las ondas de Alfvén en la corona.
+                    </p>
+                    <div class="flex items-center gap-2 text-orange-400 text-sm font-bold mt-auto">
+                        Leer análisis detallado <i class="fas fa-arrow-right group-hover:translate-x-2 transition-transform"></i>
+                    </div>
+                </div>
+            </article>
+
+            <!-- TARJETA: BIOLOGÍA / IA -->
+            <article class="glass-card rounded-[2rem] p-6 relative overflow-hidden group cursor-pointer js-tilt" onclick="openModal('bio')">
+                <div class="absolute top-0 right-0 w-24 h-24 bg-green-500/20 rounded-full blur-2xl -mr-10 -mt-10"></div>
+                <div class="relative z-10">
+                    <i class="fas fa-dna text-3xl text-green-400 mb-4"></i>
+                    <h3 class="text-xl font-display font-bold mb-2">La Revolución AlphaFold 3</h3>
+                    <p class="text-slate-400 text-xs leading-relaxed mb-4">
+                        DeepMind libera la versión 3, prediciendo interacciones de ADN, ARN y ligandos con precisión atómica.
+                    </p>
+                    <span class="text-green-400 text-xs font-bold border-b border-green-400/30 pb-0.5">Ver Paper en Nature</span>
+                </div>
+            </article>
+
+            <!-- TARJETA: ENERGÍA DE FUSIÓN -->
+            <article class="glass-card rounded-[2rem] p-6 relative overflow-hidden group cursor-pointer js-tilt" onclick="openModal('fusion')">
+                <div class="absolute bottom-0 left-0 w-32 h-32 bg-purple-500/20 rounded-full blur-3xl -ml-10 -mb-10"></div>
+                <div class="relative z-10">
+                    <i class="fas fa-bolt text-3xl text-purple-400 mb-4"></i>
+                    <h3 class="text-xl font-display font-bold mb-2">Ignición Nuclear Sostenida</h3>
+                    <p class="text-slate-400 text-xs leading-relaxed mb-4">
+                        El NIF confirma rendimientos energéticos netos repetidos, superando los 5 MJ de salida de fusión.
+                    </p>
+                    <span class="text-purple-400 text-xs font-bold border-b border-purple-400/30 pb-0.5">Informe LLNL</span>
+                </div>
+            </article>
+
+            <!-- TARJETA: ESPACIO / JWST -->
+            <article class="glass-card rounded-[2rem] p-6 md:col-span-2 lg:col-span-1 relative overflow-hidden group cursor-pointer js-tilt" onclick="openModal('space')">
+                <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1462331940025-496dfbfc7564?q=80&w=2000&auto=format&fit=crop')] bg-cover bg-center opacity-20 group-hover:opacity-30 transition-opacity"></div>
+                <div class="absolute inset-0 bg-gradient-to-r from-space-900 to-transparent"></div>
+                <div class="relative z-10">
+                    <div class="flex justify-between items-start mb-16">
+                        <span class="bg-blue-500/20 text-blue-300 border border-blue-500/30 text-xs font-bold px-2 py-1 rounded uppercase">Cosmología</span>
+                    </div>
+                    <h3 class="text-xl font-display font-bold mb-2">Materia Oscura al Descubierto</h3>
+                    <p class="text-slate-300 text-xs mb-0">Nuevos mapas del telescopio Euclid.</p>
+                </div>
+            </article>
+
+        </div>
+    </main>
+
+    <!-- FOOTER SIMPLE -->
+    <footer class="text-center text-slate-500 text-xs py-10 border-t border-white/5">
+        <p>© 2026 Prof. Carlos Martínez. Noticias curadas con fines educativos.</p>
+    </footer>
+
+    <!-- MODAL DE DETALLE -->
+    <div id="newsModal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4">
+        <div class="absolute inset-0 bg-black/80 backdrop-blur-sm" onclick="closeModal()"></div>
+        <div class="relative bg-space-800 border border-white/10 w-full max-w-3xl rounded-3xl overflow-hidden shadow-2xl transform scale-95 opacity-0 transition-all duration-300 flex flex-col max-h-[90vh]" id="modalContent">
+            
+            <div class="relative h-56 flex-shrink-0 bg-space-900">
+                <img id="modalImg" src="" class="w-full h-full object-cover opacity-60">
+                <div class="absolute inset-0 bg-gradient-to-t from-space-800 to-transparent"></div>
+                <button onclick="closeModal()" class="absolute top-4 right-4 bg-black/50 hover:bg-black/80 text-white w-8 h-8 rounded-full flex items-center justify-center backdrop-blur-md border border-white/10 transition-colors z-20">
+                    <i class="fas fa-times"></i>
+                </button>
+                <div class="absolute bottom-6 left-8 z-10">
+                     <span id="modalTag" class="text-xs font-bold px-2 py-1 rounded uppercase bg-space-accent/20 text-space-accent border border-space-accent/30 mb-2 inline-block">Ciencia</span>
+                     <h2 id="modalTitle" class="text-2xl md:text-3xl font-display font-bold text-white leading-tight"></h2>
+                </div>
+            </div>
+
+            <div class="p-8 overflow-y-auto custom-scrollbar">
+                <div class="flex items-center gap-2 mb-6 text-slate-400 text-xs font-mono border-b border-white/5 pb-4">
+                    <i class="far fa-calendar-alt"></i> <span id="modalDate"></span>
+                </div>
+                
+                <div id="modalBody" class="text-slate-300 mb-8"></div>
+                
+                <div class="bg-black/30 p-6 rounded-xl border border-white/5 mt-auto">
+                    <h4 class="text-xs font-bold text-slate-500 uppercase mb-3 tracking-wider">Fuentes Académicas y Referencias (APA)</h4>
+                    <ul id="modalCitations" class="text-xs text-slate-400 space-y-3 font-mono"></ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- DATA DE NOTICIAS ---
+        const newsData = {
+            solar: {
+                title: "Parker Solar Probe: La Física de la Corona Solar",
+                image: "https://images.unsplash.com/photo-1447433583175-13c7b9446e53?q=80&w=2070",
+                tag: "Física de Plasmas",
+                date: "Análisis de Datos: Febrero 2026",
+                body: `<p>Durante décadas, los astrofísicos se han enfrentado al "Problema del Calentamiento Coronal": ¿Por qué la atmósfera exterior del Sol (la corona) está a millones de grados Celsius, mientras que su superficie visible (la fotosfera) está a unos "fríos" 6,000°C? Es termodinámicamente similar a alejarse de una fogata y sentir más calor.</p>
+                       
+                       <p>En sus aproximaciones finales hacia el perihelio, la sonda <strong>Parker Solar Probe</strong> ha proporcionado la evidencia definitiva para resolver este misterio. Al volar directamente a través de las estructuras de la corona y acercarse a velocidades récord (superando los 635,000 km/h), los instrumentos detectaron <strong>ondas de Alfvén</strong> de gran amplitud. A diferencia de las ondas sonoras que requieren un medio material denso, estas son oscilaciones magnetohidrodinámicas que actúan como "autopistas de energía", bombeando energía magnética desde la superficie turbulenta hacia la atmósfera exterior, donde se disipa en forma de calor extremo.</p>
+                       
+                       <p>Además, la sonda confirmó que el viento solar rápido no se emite uniformemente, sino que se origina en "agujeros coronales" específicos mediante un proceso de <strong>reconexión magnética intermitente</strong>. Se observaron fenómenos conocidos como "switchbacks" (latigazos magnéticos), donde el campo magnético del Sol se pliega sobre sí mismo en forma de Z, liberando ráfagas violentas de plasma. Comprender esta dinámica es crucial para proteger nuestras redes eléctricas y sistemas de telecomunicaciones ante las tormentas geomagnéticas del actual Ciclo Solar 25.</p>`,
+                citations: [
+                    { text: "Raouafi, N. E., et al. (2025). Magnetic Reconnection as the Driver of the Solar Wind. The Astrophysical Journal, 954(2), 156.", url: "#" },
+                    { text: "NASA. (2025). Parker Solar Probe: Humanity’s First Visit to a Star. NASA Science Mission Directorate.", url: "https://science.nasa.gov/mission/parker-solar-probe" },
+                    { text: "Bale, S. D., et al. (2024). Highly structured slow solar wind emerging from an equatorial coronal hole. Nature, 618, 252–257.", url: "#" }
+                ]
+            },
+            bio: {
+                title: "AlphaFold 3: Modelado Molecular Universal",
+                image: "https://images.unsplash.com/photo-1530026405186-ed1f139313f8?q=80&w=2000",
+                tag: "Biotecnología & IA",
+                date: "Publicación en Nature: 2024/2025",
+                body: `<p>Google DeepMind ha redefinido el campo de la biología computacional con el lanzamiento de <strong>AlphaFold 3</strong>. Mientras que sus predecesores revolucionaron la ciencia al predecir la estructura de las proteínas, esta nueva iteración va mucho más allá: es capaz de modelar con precisión atómica las interacciones entre proteínas, ADN, ARN y, crucialmente, ligandos (moléculas pequeñas que suelen ser la base de los fármacos).</p>
+                       
+                       <p>Desde una perspectiva técnica, AlphaFold 3 abandona parcialmente la arquitectura basada exclusivamente en "Atención" (Evoformer) para integrar modelos de <strong>difusión generativa</strong>, similares a los utilizados en generadores de imágenes como Midjourney. El sistema comienza con una nube de átomos desordenada y, paso a paso, "difunde" las posiciones hasta encontrar la configuración termodinámicamente más estable de la molécula compleja.</p>
+                       
+                       <p>Las implicaciones son vastas: permite a los investigadores simular cómo un medicamento experimental se acoplaría a un receptor celular, o cómo una enzima modificada podría degradar plásticos, reduciendo procesos de laboratorio que antes tomaban años a cuestión de días. Es, efectivamente, un microscopio virtual para la maquinaria de la vida.</p>`,
+                citations: [
+                    { text: "Jumper, J., Hassabis, D., et al. (2024). AlphaFold 3 predicts the structure and interactions of all of life's molecules. Nature.", url: "https://www.nature.com/" },
+                    { text: "Google DeepMind. (2024). AlphaFold 3 Technical Report: Reasoning about molecular structures.", url: "https://deepmind.google/technologies/alphafold/" }
+                ]
+            },
+            fusion: {
+                title: "Fusión Nuclear: El Camino a la Energía Estelar",
+                image: "https://images.unsplash.com/photo-1532094349884-543bc11b234d?q=80&w=2000",
+                tag: "Física Nuclear",
+                date: "Reporte LLNL: Actualización 2025",
+                body: `<p>El Laboratorio Nacional Lawrence Livermore (LLNL) en California ha solidificado su posición histórica al lograr repetir la <strong>ignición por fusión</strong> en múltiples experimentos consecutivos. Utilizando la Instalación Nacional de Ignición (NIF), que concentra 192 láseres de alta potencia en una cápsula de diamante del tamaño de un grano de pimienta, han logrado comprimir isótopos de hidrógeno (deuterio y tritio) hasta condiciones de densidad y temperatura superiores a las del núcleo del Sol.</p>
+                       
+                       <p>Lo más destacado de los últimos reportes es el incremento en el rendimiento energético (Q). Si bien en 2022 se logró por primera vez obtener más energía de la que llegó al combustible, los experimentos recientes de 2025 han superado los <strong>5 Megajulios (MJ)</strong> de salida con una entrada láser constante de aproximadamente 2.05 MJ. Esto representa una ganancia neta en la reacción de plasma de más del 150%.</p>
+                       
+                       <p>Es importante matizar que aún estamos lejos de una planta comercial (que requiere considerar la energía total de la red eléctrica para alimentar los láseres, no solo la que toca el blanco), pero la física fundamental ha sido validada. La fusión por confinamiento inercial ha pasado de ser una teoría esperanzadora a una realidad de ingeniería empírica, abriendo la puerta a una fuente de energía libre de carbono y de residuos radiactivos de larga duración.</p>`,
+                citations: [
+                    { text: "LLNL. (2025). Multi-megajoule yields from inertial confinement fusion. National Ignition Facility News.", url: "https://lasers.llnl.gov/" },
+                    { text: "Abu-Shawareb, H., et al. (2024). Achievement of Target Gain > 1 in an Inertial Confinement Fusion Experiment. Physical Review Letters.", url: "#" },
+                    { text: "Hurricane, O. A., et al. (2024). High-yield inertial confinement fusion experiments. Nature Physics.", url: "#" }
+                ]
+            },
+            space: {
+                title: "Euclid: Cartografiando el Universo Oscuro",
+                image: "https://images.unsplash.com/photo-1462331940025-496dfbfc7564?q=80&w=2000",
+                tag: "Cosmología",
+                date: "ESA Science Release: 2025",
+                body: `<p>El telescopio espacial Euclid de la ESA ha comenzado a enviar sus primeros mapas cosmológicos completos, y los resultados son visualmente y científicamente sobrecogedores. Su misión principal es iluminar el "sector oscuro" del universo: la <strong>materia oscura</strong> (que mantiene unidas a las galaxias) y la <strong>energía oscura</strong> (que acelera la expansión del universo).</p>
+                       
+                       <p>Utilizando una técnica llamada "lente gravitacional débil", Euclid mide distorsiones minúsculas en la forma de millones de galaxias lejanas. Estas distorsiones no son intrínsecas, sino causadas por la masa de la materia oscura que se interpone entre ellas y nosotros, curvando la luz. Los primeros mapas 3D cubren un tercio del cielo extragaláctico y muestran la "telaraña cósmica" con una nitidez nunca antes vista.</p>
+                       
+                       <p>Un hallazgo temprano y polémico sugiere una tensión en el parámetro <em>S8</em>, que mide qué tan "grumosa" es la materia en el universo. Los datos de Euclid muestran un universo ligeramente más suave y menos agrupado de lo que predice el Modelo Estándar basado en el Fondo Cósmico de Microondas (CMB), lo que podría indicar que necesitamos nueva física o revisar nuestra comprensión de cómo la gravedad actúa a escalas de millones de años luz.</p>`,
+                citations: [
+                    { text: "ESA. (2025). Euclid Mission First Science Results: The Dark Universe Revealed. European Space Agency.", url: "https://www.esa.int/Science_Exploration/Space_Science/Euclid" },
+                    { text: "Refregier, A., et al. (2024). Weak lensing cosmology with Euclid. Astronomy & Astrophysics.", url: "#" }
+                ]
+            }
+        };
+
+        // --- LÓGICA DEL MODAL ---
+        function openModal(id) {
+            const modal = document.getElementById('newsModal');
+            const content = document.getElementById('modalContent');
+            const data = newsData[id];
+
+            // Llenar datos
+            document.getElementById('modalTitle').innerText = data.title;
+            document.getElementById('modalImg').src = data.image;
+            document.getElementById('modalTag').innerText = data.tag;
+            document.getElementById('modalDate').innerText = data.date;
+            document.getElementById('modalBody').innerHTML = data.body;
+            
+            // Llenar citas
+            const citationsList = document.getElementById('modalCitations');
+            citationsList.innerHTML = '';
+            data.citations.forEach(cit => {
+                const li = document.createElement('li');
+                li.innerHTML = `<a href="${cit.url}" target="_blank" class="hover:text-space-highlight transition-colors border-b border-dashed border-slate-600 pb-1 block leading-relaxed">${cit.text}</a>`;
+                citationsList.appendChild(li);
+            });
+
+            // Mostrar
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden'; // Evitar scroll en body
+            
+            setTimeout(() => {
+                content.classList.remove('opacity-0', 'scale-95');
+                content.classList.add('opacity-100', 'scale-100');
+            }, 10);
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('newsModal');
+            const content = document.getElementById('modalContent');
+            
+            content.classList.remove('opacity-100', 'scale-100');
+            content.classList.add('opacity-0', 'scale-95');
+            
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                document.body.style.overflow = 'auto'; // Restaurar scroll
+            }, 300);
+        }
+
+        // --- EFECTO TILT 3D (Vanilla JS) ---
+        document.querySelectorAll('.js-tilt').forEach(card => {
+            card.addEventListener('mousemove', function(e) {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                
+                const rotateX = ((y - centerY) / centerY) * -5; // Max 5deg rotación
+                const rotateY = ((x - centerX) / centerX) * 5;
+
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+            });
+
+            card.addEventListener('mouseleave', function() {
+                card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) scale3d(1, 1, 1)';
+            });
+        });
+
+        // --- GENERADOR DE ESTRELLAS ---
+        const starContainer = document.getElementById('star-bg');
+        const starCount = 150;
+
+        for (let i = 0; i < starCount; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            
+            // Posición aleatoria
+            const x = Math.random() * 100;
+            const y = Math.random() * 100;
+            const size = Math.random() * 2 + 1; // 1px a 3px
+            const duration = Math.random() * 3 + 2; // 2s a 5s
+
+            star.style.left = `${x}%`;
+            star.style.top = `${y}%`;
+            star.style.width = `${size}px`;
+            star.style.height = `${size}px`;
+            star.style.setProperty('--duration', `${duration}s`);
+
+            starContainer.appendChild(star);
+        }
+    </script>
+
+  <script defer src="/assets/site-shell.js"></script>
+</body>
+</html>

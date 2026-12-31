@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estados de Oxidación | Guía Completa con Ejercicios</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+            min-height: 100vh;
+            scroll-behavior: smooth;
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        }
+        .card-shadow {
+            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.08), 0 10px 20px -8px rgba(0, 0, 0, 0.05);
+        }
+        .element-card {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .element-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        .rule-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        }
+        .progress-bar {
+            height: 6px;
+            background: linear-gradient(90deg, #10b981 0%, #059669 100%);
+            border-radius: 3px;
+            transition: width 0.5s ease;
+        }
+        .valence-badge {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        .periodic-cell {
+            transition: all 0.2s ease;
+        }
+        .periodic-cell:hover {
+            transform: scale(1.1);
+            z-index: 10;
+        }
+        .flip-card {
+            perspective: 1000px;
+        }
+        .flip-card-inner {
+            transition: transform 0.8s;
+            transform-style: preserve-3d;
+        }
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            backface-visibility: hidden;
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 1rem;
+        }
+        .flip-card-back {
+            transform: rotateY(180deg);
+            background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%);
+        }
+    </style>
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/assets/site-shell.css">
+  <meta name="site-route" content="/guias-estudio/quimica-segundaria/nomenclatura/estados-de-oxidacion">
+  <meta name="site-category" content="Química">
+  <meta name="site-label" content="Estados de Oxidacion">
+</head>
+<body class="text-slate-800">
+
+    <!-- Navegación -->
+    <nav class="gradient-bg text-white sticky top-0 z-50 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="p-2 bg-white/20 rounded-lg">
+                    <i class="fas fa-atom text-xl"></i>
+                </div>
+                <span class="font-bold text-xl tracking-tight">Estados de <span class="text-emerald-100">Oxidación</span></span>
+            </div>
+            <div class="hidden md:flex gap-6 text-sm font-semibold">
+                <a href="#concepto" class="hover:text-emerald-100 transition">Concepto</a>
+                <a href="#reglas" class="hover:text-emerald-100 transition">Reglas</a>
+                <a href="#tabla" class="hover:text-emerald-100 transition">Tabla</a>
+                <a href="#ejercicios" class="hover:text-emerald-100 transition">Ejercicios</a>
+                <a href="#juego" class="hover:text-emerald-100 transition">Juego</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-4 py-8">
+        
+        <!-- Hero Section -->
+        <section class="mb-16 text-center py-12">
+            <h1 class="text-5xl md:text-6xl font-bold mb-6 text-slate-900 leading-tight">
+                Estados de <span class="text-emerald-600">Oxidación</span>
+                <br>
+                <span class="text-3xl md:text-4xl text-slate-600">La clave para entender la nomenclatura química</span>
+            </h1>
+            <p class="text-xl text-slate-600 max-w-3xl mx-auto mb-10">
+                Aprende las reglas de oxidación, practica con ejercicios interactivos y domina la asignación de valencias en compuestos químicos.
+            </p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="#reglas" class="px-8 py-4 gradient-bg text-white rounded-xl font-bold hover:shadow-xl transition-all duration-300 shadow-lg flex items-center gap-2">
+                    <i class="fas fa-graduation-cap"></i> Aprender Reglas
+                </a>
+                <a href="#ejercicios" class="px-8 py-4 bg-white border-2 border-emerald-200 text-emerald-700 rounded-xl font-bold hover:bg-emerald-50 transition-all duration-300 shadow flex items-center gap-2">
+                    <i class="fas fa-pen-to-square"></i> Practicar Ejercicios
+                </a>
+            </div>
+        </section>
+
+        <!-- Concepto Básico -->
+        <section id="concepto" class="mb-16">
+            <h2 class="text-3xl font-bold mb-8 flex items-center gap-3 text-slate-900">
+                <span class="w-10 h-10 gradient-bg text-white rounded-lg flex items-center justify-center text-sm">1</span>
+                ¿Qué son los Estados de Oxidación?
+            </h2>
+            
+            <div class="grid md:grid-cols-2 gap-8 mb-10">
+                <div class="bg-white p-8 rounded-3xl card-shadow border border-slate-100">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="rule-icon rounded-xl flex items-center justify-center text-white">
+                            <i class="fas fa-bolt text-xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-emerald-700">Definición</h3>
+                    </div>
+                    <p class="text-lg text-slate-700 mb-6 leading-relaxed">
+                        El <strong>estado de oxidación</strong> (también llamado número de oxidación o valencia) es un <strong>número entero</strong> que indica el número de electrones que un átomo gana, pierde o comparte cuando forma un compuesto químico.
+                    </p>
+                    <div class="p-4 bg-emerald-50 rounded-xl border border-emerald-100">
+                        <p class="text-sm text-emerald-800 italic">
+                            <i class="fas fa-lightbulb text-emerald-600 mr-2"></i>
+                            <strong>Concepto clave:</strong> Los estados de oxidación nos ayudan a predecir cómo se combinarán los elementos y a nombrar correctamente los compuestos químicos.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="bg-gradient-to-br from-emerald-900 to-emerald-800 p-8 rounded-3xl card-shadow text-white">
+                    <h3 class="text-2xl font-bold mb-6">Tipos de Estados</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-3 p-3 bg-white/10 rounded-xl">
+                            <div class="w-8 h-8 bg-red-500 rounded-lg flex items-center justify-center font-bold">+</div>
+                            <div>
+                                <h4 class="font-bold">Positivos</h4>
+                                <p class="text-sm text-emerald-200">Átomos que pierden electrones (metales)</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3 p-3 bg-white/10 rounded-xl">
+                            <div class="w-8 h-8 bg-blue-500 rounded-lg flex items-center justify-center font-bold">-</div>
+                            <div>
+                                <h4 class="font-bold">Negativos</h4>
+                                <p class="text-sm text-emerald-200">Átomos que ganan electrones (no metales)</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3 p-3 bg-white/10 rounded-xl">
+                            <div class="w-8 h-8 bg-purple-500 rounded-lg flex items-center justify-center font-bold">±</div>
+                            <div>
+                                <h4 class="font-bold">Múltiples</h4>
+                                <p class="text-sm text-emerald-200">Algunos elementos tienen varios estados de oxidación</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Ejemplo Visual -->
+            <div class="bg-white p-8 rounded-3xl card-shadow border border-slate-100">
+                <h3 class="text-2xl font-bold text-slate-900 mb-6">Ejemplo Visual: NaCl (Cloruro de Sodio)</h3>
+                <div class="flex flex-col md:flex-row items-center justify-between gap-8">
+                    <div class="text-center">
+                        <div class="text-5xl font-bold text-emerald-700 mb-2">Na⁺</div>
+                        <div class="text-sm text-slate-600">Sodio pierde 1 electrón</div>
+                        <div class="mt-2 px-4 py-2 bg-red-100 text-red-800 rounded-full text-sm font-bold">Estado: +1</div>
+                    </div>
+                    
+                    <div class="flex items-center">
+                        <div class="w-16 h-1 bg-slate-300"></div>
+                        <div class="mx-4 text-3xl text-slate-400">+</div>
+                        <div class="w-16 h-1 bg-slate-300"></div>
+                    </div>
+                    
+                    <div class="text-center">
+                        <div class="text-5xl font-bold text-emerald-700 mb-2">Cl⁻</div>
+                        <div class="text-sm text-slate-600">Cloro gana 1 electrón</div>
+                        <div class="mt-2 px-4 py-2 bg-blue-100 text-blue-800 rounded-full text-sm font-bold">Estado: -1</div>
+                    </div>
+                    
+                    <div class="flex items-center">
+                        <div class="text-4xl text-slate-400 mx-4">→</div>
+                    </div>
+                    
+                    <div class="text-center">
+                        <div class="text-5xl font-bold text-emerald-700 mb-2">NaCl</div>
+                        <div class="text-sm text-slate-600">Compuesto neutro</div>
+                        <div class="mt-2 px-4 py-2 bg-emerald-100 text-emerald-800 rounded-full text-sm font-bold">Suma = 0</div>
+                    </div>
+                </div>
+                <div class="mt-8 p-4 bg-slate-50 rounded-xl border border-slate-200">
+                    <p class="text-center text-slate-700">
+                        <strong>Regla fundamental:</strong> En un compuesto neutro, la suma de los estados de oxidación de todos los átomos es igual a cero.
+                        <br>
+                        <span class="text-emerald-700 font-bold">(+1) + (-1) = 0</span>
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Reglas de Asignación -->
+        <section id="reglas" class="mb-16">
+            <h2 class="text-3xl font-bold mb-8 flex items-center gap-3 text-slate-900">
+                <span class="w-10 h-10 gradient-bg text-white rounded-lg flex items-center justify-center text-sm">2</span>
+                Reglas de Asignación de Estados de Oxidación
+            </h2>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+                <!-- Regla 1 -->
+                <div class="bg-white p-6 rounded-2xl card-shadow border border-slate-100">
+                    <div class="text-4xl font-bold text-emerald-600 mb-4 text-center">1</div>
+                    <h3 class="font-bold text-lg mb-3 text-slate-900">Elementos libres</h3>
+                    <p class="text-slate-600 mb-4">Los átomos en estado elemental tienen estado de oxidación <strong>0</strong>.</p>
+                    <div class="p-3 bg-slate-50 rounded-lg">
+                        <div class="font-mono text-sm">Ej: Na⁰, O₂⁰, Fe⁰, Cl₂⁰</div>
+                    </div>
+                </div>
+                
+                <!-- Regla 2 -->
+                <div class="bg-white p-6 rounded-2xl card-shadow border border-slate-100">
+                    <div class="text-4xl font-bold text-emerald-600 mb-4 text-center">2</div>
+                    <h3 class="font-bold text-lg mb-3 text-slate-900">Iones monoatómicos</h3>
+                    <p class="text-slate-600 mb-4">El estado de oxidación es igual a la carga del ión.</p>
+                    <div class="p-3 bg-slate-50 rounded-lg">
+                        <div class="font-mono text-sm">Ej: Na⁺ (+1), Ca²⁺ (+2), Cl⁻ (-1), O²⁻ (-2)</div>
+                    </div>
+                </div>
+                
+                <!-- Regla 3 -->
+                <div class="bg-white p-6 rounded-2xl card-shadow border border-slate-100">
+                    <div class="text-4xl font-bold text-emerald-600 mb-4 text-center">3</div>
+                    <h3 class="font-bold text-lg mb-3 text-slate-900">Oxígeno</h3>
+                    <p class="text-slate-600 mb-4">Generalmente es <strong>-2</strong>, excepto en peróxidos (-1) y OF₂ (+2).</p>
+                    <div class="p-3 bg-slate-50 rounded-lg">
+                        <div class="font-mono text-sm">Ej: H₂O (-2), H₂O₂ (-1), OF₂ (+2)</div>
+                    </div>
+                </div>
+                
+                <!-- Regla 4 -->
+                <div class="bg-white p-6 rounded-2xl card-shadow border border-slate-100">
+                    <div class="text-4xl font-bold text-emerald-600 mb-4 text-center">4</div>
+                    <h3 class="font-bold text-lg mb-3 text-slate-900">Hidrógeno</h3>
+                    <p class="text-slate-600 mb-4">Generalmente es <strong>+1</strong>, excepto en hidruros metálicos (-1).</p>
+                    <div class="p-3 bg-slate-50 rounded-lg">
+                        <div class="font-mono text-sm">Ej: H₂O (+1), HCl (+1), NaH (-1)</div>
+                    </div>
+                </div>
+                
+                <!-- Regla 5 -->
+                <div class="bg-white p-6 rounded-2xl card-shadow border border-slate-100">
+                    <div class="text-4xl font-bold text-emerald-600 mb-4 text-center">5</div>
+                    <h3 class="font-bold text-lg mb-3 text-slate-900">Metales alcalinos</h3>
+                    <p class="text-slate-600 mb-4">Siempre tienen estado de oxidación <strong>+1</strong>.</p>
+                    <div class="p-3 bg-slate-50 rounded-lg">
+                        <div class="font-mono text-sm">Ej: Li⁺, Na⁺, K⁺, Rb⁺, Cs⁺</div>
+                    </div>
+                </div>
+                
+                <!-- Regla 6 -->
+                <div class="bg-white p-6 rounded-2xl card-shadow border border-slate-100">
+                    <div class="text-4xl font-bold text-emerald-600 mb-4 text-center">6</div>
+                    <h3 class="font-bold text-lg mb-3 text-slate-900">Metales alcalinotérreos</h3>
+                    <p class="text-slate-600 mb-4">Siempre tienen estado de oxidación <strong>+2</strong>.</p>
+                    <div class="p-3 bg-slate-50 rounded-lg">
+                        <div class="font-mono text-sm">Ej: Mg²⁺, Ca²⁺, Sr²⁺, Ba²⁺</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Regla Especial -->
+            <div class="bg-gradient-to-r from-blue-50 to-cyan-50 p-8 rounded-3xl card-shadow border border-blue-100">
+                <div class="flex flex-col md:flex-row items-center gap-6">
+                    <div class="md:w-1/4 text-center">
+                        <div class="text-5xl font-bold text-blue-600 mb-2">∑ = 0</div>
+                        <div class="text-sm text-blue-800 font-bold">Regla Fundamental</div>
+                    </div>
+                    <div class="md:w-3/4">
+                        <h3 class="text-2xl font-bold text-blue-800 mb-4">Suma de estados de oxidación</h3>
+                        <p class="text-blue-900 mb-4">
+                            En un <strong>compuesto neutro</strong>, la suma algebraica de los estados de oxidación de todos los átomos es igual a <strong>cero</strong>.
+                        </p>
+                        <p class="text-blue-900 mb-4">
+                            En un <strong>ion poliatómico</strong>, la suma algebraica es igual a la <strong>carga del ion</strong>.
+                        </p>
+                        <div class="p-4 bg-white/50 rounded-xl border border-blue-200">
+                            <div class="font-mono text-sm text-blue-800">
+                                Ejemplos:<br>
+                                H₂O: 2(+1) + 1(-2) = 0<br>
+                                SO₄²⁻: S + 4(-2) = -2 → S = +6
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tabla de Estados de Oxidación -->
+        <section id="tabla" class="mb-16">
+            <h2 class="text-3xl font-bold mb-8 flex items-center gap-3 text-slate-900">
+                <span class="w-10 h-10 gradient-bg text-white rounded-lg flex items-center justify-center text-sm">3</span>
+                Tabla de Estados de Oxidación Comunes
+            </h2>
+            
+            <div class="bg-white rounded-3xl p-6 card-shadow border border-slate-100 overflow-hidden mb-8">
+                <div class="overflow-x-auto">
+                    <table class="w-full border-collapse">
+                        <thead>
+                            <tr class="bg-emerald-50">
+                                <th class="py-4 px-4 text-left font-bold text-emerald-700 border-b border-emerald-100">Elemento</th>
+                                <th class="py-4 px-4 text-left font-bold text-emerald-700 border-b border-emerald-100">Símbolo</th>
+                                <th class="py-4 px-4 text-left font-bold text-emerald-700 border-b border-emerald-100">Estados de Oxidación Comunes</th>
+                                <th class="py-4 px-4 text-left font-bold text-emerald-700 border-b border-emerald-100">Tipo</th>
+                                <th class="py-4 px-4 text-left font-bold text-emerald-700 border-b border-emerald-100">Ejemplo</th>
+                            </tr>
+                        </thead>
+                        <tbody id="valence-table-body">
+                            <!-- Los datos se cargan con JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- Tabla Periódica Simplificada -->
+            <div class="bg-white rounded-3xl p-8 card-shadow border border-slate-100">
+                <h3 class="text-2xl font-bold text-slate-900 mb-6 text-center">Elementos con Múltiples Estados de Oxidación</h3>
+                <div class="grid grid-cols-4 md:grid-cols-8 lg:grid-cols-10 gap-3">
+                    <!-- Elementos se generan con JavaScript -->
+                </div>
+                <div class="mt-8 p-4 bg-slate-50 rounded-xl border border-slate-200">
+                    <div class="flex flex-wrap gap-4">
+                        <div class="flex items-center gap-2">
+                            <div class="w-4 h-4 bg-emerald-200 rounded"></div>
+                            <span class="text-sm text-slate-700">Estado positivo único</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <div class="w-4 h-4 bg-amber-200 rounded"></div>
+                            <span class="text-sm text-slate-700">2 estados positivos</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <div class="w-4 h-4 bg-red-200 rounded"></div>
+                            <span class="text-sm text-slate-700">3+ estados positivos</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <div class="w-4 h-4 bg-blue-200 rounded"></div>
+                            <span class="text-sm text-slate-700">Estados positivos y negativos</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ejercicios Interactivos -->
+        <section id="ejercicios" class="mb-16">
+            <h2 class="text-3xl font-bold mb-8 flex items-center gap-3 text-slate-900">
+                <span class="w-10 h-10 gradient-bg text-white rounded-lg flex items-center justify-center text-sm">4</span>
+                Ejercicios Interactivos
+            </h2>
+            
+            <div class="grid md:grid-cols-2 gap-8 mb-12">
+                <!-- Ejercicio 1 -->
+                <div class="bg-white p-8 rounded-3xl card-shadow border border-slate-100">
+                    <div class="flex justify-between items-start mb-6">
+                        <div>
+                            <h3 class="text-xl font-bold text-slate-900 mb-2">Ejercicio 1: Estados básicos</h3>
+                            <p class="text-slate-600">Calcula el estado de oxidación del elemento indicado.</p>
+                        </div>
+                        <span class="px-3 py-1 bg-emerald-100 text-emerald-700 rounded-full text-sm font-bold">Fácil</span>
+                    </div>
+                    
+                    <div class="mb-8">
+                        <div class="text-center p-6 bg-slate-50 rounded-xl border border-slate-200">
+                            <div class="text-3xl font-bold text-emerald-700 mb-2" id="exercise1-compound">H₂O</div>
+                            <p class="text-slate-700">Estado de oxidación del <strong>oxígeno</strong></p>
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-3 gap-3 mb-6">
+                        <button onclick="checkExercise1(-2)" class="p-4 bg-slate-100 hover:bg-slate-200 rounded-xl font-bold text-lg">-2</button>
+                        <button onclick="checkExercise1(-1)" class="p-4 bg-slate-100 hover:bg-slate-200 rounded-xl font-bold text-lg">-1</button>
+                        <button onclick="checkExercise1(+2)" class="p-4 bg-slate-100 hover:bg-slate-200 rounded-xl font-bold text-lg">+2</button>
+                    </div>
+                    
+                    <div id="exercise1-feedback" class="hidden p-4 rounded-xl mb-4"></div>
+                    
+                    <button onclick="nextExercise1()" class="w-full p-3 bg-slate-100 text-slate-700 rounded-xl font-bold hover:bg-slate-200 transition">
+                        <i class="fas fa-forward mr-2"></i>Siguiente ejercicio
+                    </button>
+                </div>
+                
+                <!-- Ejercicio 2 -->
+                <div class="bg-white p-8 rounded-3xl card-shadow border border-slate-100">
+                    <div class="flex justify-between items-start mb-6">
+                        <div>
+                            <h3 class="text-xl font-bold text-slate-900 mb-2">Ejercicio 2: Estados en iones</h3>
+                            <p class="text-slate-600">Calcula el estado de oxidación del elemento central.</p>
+                        </div>
+                        <span class="px-3 py-1 bg-amber-100 text-amber-700 rounded-full text-sm font-bold">Intermedio</span>
+                    </div>
+                    
+                    <div class="mb-8">
+                        <div class="text-center p-6 bg-slate-50 rounded-xl border border-slate-200">
+                            <div class="text-3xl font-bold text-emerald-700 mb-2" id="exercise2-compound">SO₄²⁻</div>
+                            <p class="text-slate-700">Estado de oxidación del <strong>azufre</strong></p>
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-4 gap-2 mb-6">
+                        <button onclick="checkExercise2(2)" class="p-3 bg-slate-100 hover:bg-slate-200 rounded-xl font-bold">+2</button>
+                        <button onclick="checkExercise2(4)" class="p-3 bg-slate-100 hover:bg-slate-200 rounded-xl font-bold">+4</button>
+                        <button onclick="checkExercise2(6)" class="p-3 bg-slate-100 hover:bg-slate-200 rounded-xl font-bold">+6</button>
+                        <button onclick="checkExercise2(8)" class="p-3 bg-slate-100 hover:bg-slate-200 rounded-xl font-bold">+8</button>
+                    </div>
+                    
+                    <div id="exercise2-feedback" class="hidden p-4 rounded-xl mb-4"></div>
+                    
+                    <button onclick="nextExercise2()" class="w-full p-3 bg-slate-100 text-slate-700 rounded-xl font-bold hover:bg-slate-200 transition">
+                        <i class="fas fa-forward mr-2"></i>Siguiente ejercicio
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Ejercicio 3 - Avanzado -->
+            <div class="bg-white p-8 rounded-3xl card-shadow border border-slate-100">
+                <div class="flex justify-between items-start mb-6">
+                    <div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-2">Ejercicio 3: Compuestos complejos</h3>
+                        <p class="text-slate-600">Calcula el estado de oxidación del elemento variable.</p>
+                    </div>
+                    <span class="px-3 py-1 bg-red-100 text-red-700 rounded-full text-sm font-bold">Difícil</span>
+                </div>
+                
+                <div class="mb-8">
+                    <div class="text-center p-6 bg-slate-50 rounded-xl border border-slate-200">
+                        <div class="text-3xl font-bold text-emerald-700 mb-2" id="exercise3-compound">KMnO₄</div>
+                        <p class="text-slate-700">Estado de oxidación del <strong>manganeso</strong></p>
+                    </div>
+                </div>
+                
+                <div class="mb-6">
+                    <label class="block text-slate-700 mb-3 font-medium">Selecciona tu respuesta:</label>
+                    <div class="grid grid-cols-5 gap-2">
+                        <button onclick="checkExercise3(1)" class="p-3 bg-slate-100 hover:bg-slate-200 rounded-xl font-bold">+1</button>
+                        <button onclick="checkExercise3(3)" class="p-3 bg-slate-100 hover:bg-slate-200 rounded-xl font-bold">+3</button>
+                        <button onclick="checkExercise3(5)" class="p-3 bg-slate-100 hover:bg-slate-200 rounded-xl font-bold">+5</button>
+                        <button onclick="checkExercise3(7)" class="p-3 bg-slate-100 hover:bg-slate-200 rounded-xl font-bold">+7</button>
+                        <button onclick="checkExercise3(9)" class="p-3 bg-slate-100 hover:bg-slate-200 rounded-xl font-bold">+9</button>
+                    </div>
+                </div>
+                
+                <div id="exercise3-feedback" class="hidden p-4 rounded-xl mb-4"></div>
+                
+                <div class="p-4 bg-blue-50 rounded-xl border border-blue-100">
+                    <p class="text-blue-800 text-sm">
+                        <i class="fas fa-lightbulb text-blue-600 mr-2"></i>
+                        <strong>Pista:</strong> Recuerda que K siempre tiene estado +1, O generalmente -2, y la suma debe ser 0.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Juego de Memoria -->
+        <section id="juego" class="mb-16">
+            <h2 class="text-3xl font-bold mb-8 flex items-center gap-3 text-slate-900">
+                <span class="w-10 h-10 gradient-bg text-white rounded-lg flex items-center justify-center text-sm">5</span>
+                Juego de Memoria: Empareja Elementos con sus Estados
+            </h2>
+            
+            <div class="bg-white rounded-3xl p-8 card-shadow border border-slate-100">
+                <div class="flex justify-between items-center mb-8">
+                    <div>
+                        <h3 class="text-2xl font-bold text-slate-900">Encuentra las parejas</h3>
+                        <p class="text-slate-600">Haz clic en las tarjetas para encontrar cada elemento con su estado de oxidación más común</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-2xl font-bold text-emerald-600" id="game-score">0</div>
+                        <div class="text-sm text-slate-600">Puntos</div>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8" id="memory-game">
+                    <!-- Las tarjetas se generan con JavaScript -->
+                </div>
+                
+                <div class="flex justify-between items-center">
+                    <button onclick="resetGame()" class="px-6 py-3 bg-slate-100 text-slate-700 rounded-xl font-bold hover:bg-slate-200 transition">
+                        <i class="fas fa-redo mr-2"></i>Reiniciar juego
+                    </button>
+                    <div class="text-slate-600">
+                        <span id="game-pairs">0</span> parejas encontradas de 8
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Resumen y Consejos -->
+        <section class="mb-16">
+            <div class="bg-gradient-to-r from-emerald-900 to-emerald-800 rounded-3xl p-10 card-shadow text-white overflow-hidden">
+                <div class="relative z-10">
+                    <h2 class="text-3xl font-bold mb-6">Resumen y Consejos Prácticos</h2>
+                    
+                    <div class="grid md:grid-cols-3 gap-6">
+                        <div class="p-5 bg-white/10 rounded-xl border border-white/20">
+                            <div class="text-4xl text-emerald-300 mb-3">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <h4 class="font-bold text-lg mb-2">Empieza por lo seguro</h4>
+                            <p class="text-emerald-100 text-sm">Asigna primero los estados de oxidación conocidos (H, O, metales alcalinos, etc.).</p>
+                        </div>
+                        
+                        <div class="p-5 bg-white/10 rounded-xl border border-white/20">
+                            <div class="text-4xl text-emerald-300 mb-3">
+                                <i class="fas fa-calculator"></i>
+                            </div>
+                            <h4 class="font-bold text-lg mb-2">Usa la ecuación</h4>
+                            <p class="text-emerald-100 text-sm">Plantea una ecuación con la suma igual a cero (compuesto) o a la carga (ión).</p>
+                        </div>
+                        
+                        <div class="p-5 bg-white/10 rounded-xl border border-white/20">
+                            <div class="text-4xl text-emerald-300 mb-3">
+                                <i class="fas fa-brain"></i>
+                            </div>
+                            <h4 class="font-bold text-lg mb-2">Memoriza los comunes</h4>
+                            <p class="text-emerald-100 text-sm">Aprende los estados más frecuentes de elementos como S, N, Cl, Fe, Cu, etc.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8 p-6 bg-white/10 rounded-xl border border-white/20">
+                        <h4 class="font-bold text-xl mb-4">Regla Mnemotécnica para Halógenos</h4>
+                        <div class="text-lg font-mono text-center">
+                            <span class="bg-white/20 px-3 py-1 rounded">Hipo-...-oso</span> → 
+                            <span class="bg-white/20 px-3 py-1 rounded">...-oso</span> → 
+                            <span class="bg-white/20 px-3 py-1 rounded">...-ico</span> → 
+                            <span class="bg-white/20 px-3 py-1 rounded">Per-...-ico</span>
+                        </div>
+                        <p class="text-emerald-100 text-center mt-4">
+                            +1 → +3 → +5 → +7 (para Cl, Br, I en oxácidos)
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="py-12 text-center text-slate-400 text-sm border-t border-slate-200">
+        <div class="max-w-7xl mx-auto px-4">
+            <p class="mb-4">&copy; 2024 - Química Interactiva | Guía Completa de Estados de Oxidación</p>
+            <p class="text-slate-500">Recurso educativo para estudiantes de química de nivel secundario y universitario.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Datos para la tabla de estados de oxidación
+        const valenceData = [
+            {element: "Sodio", symbol: "Na", valences: ["+1"], type: "metal", color: "emerald", example: "NaCl"},
+            {element: "Potasio", symbol: "K", valences: ["+1"], type: "metal", color: "emerald", example: "KOH"},
+            {element: "Calcio", symbol: "Ca", valences: ["+2"], type: "metal", color: "emerald", example: "CaO"},
+            {element: "Magnesio", symbol: "Mg", valences: ["+2"], type: "metal", color: "emerald", example: "Mg(OH)₂"},
+            {element: "Aluminio", symbol: "Al", valences: ["+3"], type: "metal", color: "emerald", example: "Al₂O₃"},
+            {element: "Zinc", symbol: "Zn", valences: ["+2"], type: "metal", color: "emerald", example: "ZnO"},
+            {element: "Plata", symbol: "Ag", valences: ["+1"], type: "metal", color: "emerald", example: "AgNO₃"},
+            {element: "Hierro", symbol: "Fe", valences: ["+2", "+3"], type: "metal", color: "amber", example: "FeO, Fe₂O₃"},
+            {element: "Cobre", symbol: "Cu", valences: ["+1", "+2"], type: "metal", color: "amber", example: "Cu₂O, CuO"},
+            {element: "Mercurio", symbol: "Hg", valences: ["+1", "+2"], type: "metal", color: "amber", example: "Hg₂Cl₂, HgCl₂"},
+            {element: "Cromo", symbol: "Cr", valences: ["+2", "+3", "+6"], type: "metal", color: "red", example: "CrO, Cr₂O₃, CrO₃"},
+            {element: "Manganeso", symbol: "Mn", valences: ["+2", "+4", "+7"], type: "metal", color: "red", example: "MnO₂, KMnO₄"},
+            {element: "Oxígeno", symbol: "O", valences: ["-2", "-1"], type: "no-metal", color: "blue", example: "H₂O, H₂O₂"},
+            {element: "Hidrógeno", symbol: "H", valences: ["+1", "-1"], type: "no-metal", color: "blue", example: "H₂O, NaH"},
+            {element: "Cloro", symbol: "Cl", valences: ["-1", "+1", "+3", "+5", "+7"], type: "no-metal", color: "blue", example: "HCl, HClO, HClO₃"},
+            {element: "Azufre", symbol: "S", valences: ["-2", "+4", "+6"], type: "no-metal", color: "blue", example: "H₂S, SO₂, H₂SO₄"},
+            {element: "Nitrógeno", symbol: "N", valences: ["-3", "+1", "+2", "+3", "+4", "+5"], type: "no-metal", color: "blue", example: "NH₃, NO, NO₂, HNO₃"},
+            {element: "Fósforo", symbol: "P", valences: ["-3", "+3", "+5"], type: "no-metal", color: "blue", example: "PH₃, P₂O₃, P₂O₅"},
+        ];
+        
+        // Generar tabla de estados de oxidación
+        function generateValenceTable() {
+            const tableBody = document.getElementById('valence-table-body');
+            tableBody.innerHTML = '';
+            
+            valenceData.forEach(item => {
+                const valenceBadges = item.valences.map(v => {
+                    const isPositive = v.startsWith('+');
+                    const bgColor = isPositive ? 'bg-red-100 text-red-800' : 'bg-blue-100 text-blue-800';
+                    return `<span class="${bgColor} px-2 py-1 rounded-full text-xs font-bold mr-1">${v}</span>`;
+                }).join('');
+                
+                const row = document.createElement('tr');
+                row.className = 'hover:bg-slate-50 transition';
+                row.innerHTML = `
+                    <td class="py-3 px-4 border-b border-slate-100 font-medium">${item.element}</td>
+                    <td class="py-3 px-4 border-b border-slate-100">
+                        <span class="inline-block w-10 h-10 ${item.type === 'metal' ? 'bg-emerald-100 text-emerald-700' : 'bg-blue-100 text-blue-700'} rounded-lg flex items-center justify-center font-bold">${item.symbol}</span>
+                    </td>
+                    <td class="py-3 px-4 border-b border-slate-100">${valenceBadges}</td>
+                    <td class="py-3 px-4 border-b border-slate-100">
+                        <span class="px-3 py-1 ${item.type === 'metal' ? 'bg-emerald-100 text-emerald-700' : 'bg-blue-100 text-blue-700'} rounded-full text-xs font-bold">${item.type === 'metal' ? 'Metal' : 'No Metal'}</span>
+                    </td>
+                    <td class="py-3 px-4 border-b border-slate-100 text-sm font-mono">${item.example}</td>
+                `;
+                tableBody.appendChild(row);
+            });
+        }
+        
+        // Generar tabla periódica simplificada
+        function generatePeriodicTable() {
+            const periodicTable = document.querySelector('.grid.grid-cols-4');
+            const elements = [
+                {symbol: "H", valences: "+1/-1", color: "blue"},
+                {symbol: "Li", valences: "+1", color: "emerald"},
+                {symbol: "Na", valences: "+1", color: "emerald"},
+                {symbol: "K", valences: "+1", color: "emerald"},
+                {symbol: "Mg", valences: "+2", color: "emerald"},
+                {symbol: "Ca", valences: "+2", color: "emerald"},
+                {symbol: "Al", valences: "+3", color: "emerald"},
+                {symbol: "Fe", valences: "+2/+3", color: "amber"},
+                {symbol: "Cu", valences: "+1/+2", color: "amber"},
+                {symbol: "Zn", valences: "+2", color: "emerald"},
+                {symbol: "Ag", valences: "+1", color: "emerald"},
+                {symbol: "Cr", valences: "+2/+3/+6", color: "red"},
+                {symbol: "Mn", valences: "+2/+4/+7", color: "red"},
+                {symbol: "O", valences: "-2", color: "blue"},
+                {symbol: "S", valences: "-2/+4/+6", color: "blue"},
+                {symbol: "N", valences: "-3/+3/+5", color: "blue"},
+                {symbol: "P", valences: "-3/+3/+5", color: "blue"},
+                {symbol: "Cl", valences: "-1/+1/+3/+5/+7", color: "blue"},
+                {symbol: "F", valences: "-1", color: "blue"},
+                {symbol: "Br", valences: "-1/+1/+3/+5", color: "blue"},
+            ];
+            
+            elements.forEach(element => {
+                const bgColor = element.color === 'emerald' ? 'bg-emerald-100' : 
+                               element.color === 'amber' ? 'bg-amber-100' : 
+                               element.color === 'red' ? 'bg-red-100' : 'bg-blue-100';
+                
+                const textColor = element.color === 'emerald' ? 'text-emerald-700' : 
+                                 element.color === 'amber' ? 'text-amber-700' : 
+                                 element.color === 'red' ? 'text-red-700' : 'text-blue-700';
+                
+                const div = document.createElement('div');
+                div.className = `periodic-cell ${bgColor} ${textColor} p-4 rounded-xl text-center cursor-pointer element-card`;
+                div.innerHTML = `
+                    <div class="font-bold text-xl mb-1">${element.symbol}</div>
+                    <div class="text-xs font-semibold">${element.valences}</div>
+                `;
+                div.onclick = () => showElementDetails(element);
+                periodicTable.appendChild(div);
+            });
+        }
+        
+        function showElementDetails(element) {
+            alert(`Elemento: ${element.symbol}\nEstados de oxidación: ${element.valences}`);
+        }
+        
+        // Ejercicio 1: Estados básicos
+        const exercises1 = [
+            {compound: "H₂O", element: "oxígeno", answer: -2, explanation: "H tiene +1, 2H = +2, para sumar 0: O = -2"},
+            {compound: "NaCl", element: "sodio", answer: 1, explanation: "Cl tiene -1, para sumar 0: Na = +1"},
+            {compound: "MgO", element: "magnesio", answer: 2, explanation: "O tiene -2, para sumar 0: Mg = +2"},
+            {compound: "AlCl₃", element: "aluminio", answer: 3, explanation: "Cl tiene -1, 3Cl = -3, para sumar 0: Al = +3"},
+            {compound: "CH₄", element: "carbono", answer: -4, explanation: "H tiene +1, 4H = +4, para sumar 0: C = -4"},
+        ];
+        
+        let currentExercise1 = 0;
+        
+        function loadExercise1() {
+            const exercise = exercises1[currentExercise1];
+            document.getElementById('exercise1-compound').textContent = exercise.compound;
+            document.getElementById('exercise1-compound').innerHTML = exercise.compound.replace(/(\d)/g, '<sub>$1</sub>');
+            document.querySelector('#ejercicios .bg-slate-50 p').innerHTML = `Estado de oxidación del <strong>${exercise.element}</strong>`;
+            document.getElementById('exercise1-feedback').className = 'hidden';
+        }
+        
+        function checkExercise1(answer) {
+            const exercise = exercises1[currentExercise1];
+            const feedback = document.getElementById('exercise1-feedback');
+            
+            if (answer === exercise.answer) {
+                feedback.className = 'p-4 rounded-xl mb-4 bg-emerald-100 text-emerald-800 border border-emerald-200';
+                feedback.innerHTML = `<i class="fas fa-check-circle mr-2"></i> <strong>¡Correcto!</strong> ${exercise.explanation}`;
+            } else {
+                feedback.className = 'p-4 rounded-xl mb-4 bg-red-100 text-red-800 border border-red-200';
+                feedback.innerHTML = `<i class="fas fa-times-circle mr-2"></i> <strong>Incorrecto.</strong> La respuesta correcta es ${exercise.answer}. ${exercise.explanation}`;
+            }
+        }
+        
+        function nextExercise1() {
+            currentExercise1 = (currentExercise1 + 1) % exercises1.length;
+            loadExercise1();
+        }
+        
+        // Ejercicio 2: Estados en iones
+        const exercises2 = [
+            {compound: "SO₄²⁻", element: "azufre", answer: 6, explanation: "4O = -8, carga total = -2, S - 8 = -2 → S = +6"},
+            {compound: "NO₃⁻", element: "nitrógeno", answer: 5, explanation: "3O = -6, carga total = -1, N - 6 = -1 → N = +5"},
+            {compound: "PO₄³⁻", element: "fósforo", answer: 5, explanation: "4O = -8, carga total = -3, P - 8 = -3 → P = +5"},
+            {compound: "ClO₃⁻", element: "cloro", answer: 5, explanation: "3O = -6, carga total = -1, Cl - 6 = -1 → Cl = +5"},
+            {compound: "MnO₄⁻", element: "manganeso", answer: 7, explanation: "4O = -8, carga total = -1, Mn - 8 = -1 → Mn = +7"},
+        ];
+        
+        let currentExercise2 = 0;
+        
+        function loadExercise2() {
+            const exercise = exercises2[currentExercise2];
+            document.getElementById('exercise2-compound').textContent = exercise.compound;
+            document.getElementById('exercise2-compound').innerHTML = exercise.compound.replace(/(\d)/g, '<sub>$1</sub>').replace(/([+-]\d*)/g, '<sup>$1</sup>');
+            document.querySelector('#ejercicios .bg-slate-50 + p').innerHTML = `Estado de oxidación del <strong>${exercise.element}</strong>`;
+            document.getElementById('exercise2-feedback').className = 'hidden';
+        }
+        
+        function checkExercise2(answer) {
+            const exercise = exercises2[currentExercise2];
+            const feedback = document.getElementById('exercise2-feedback');
+            
+            if (answer === exercise.answer) {
+                feedback.className = 'p-4 rounded-xl mb-4 bg-emerald-100 text-emerald-800 border border-emerald-200';
+                feedback.innerHTML = `<i class="fas fa-check-circle mr-2"></i> <strong>¡Correcto!</strong> ${exercise.explanation}`;
+            } else {
+                feedback.className = 'p-4 rounded-xl mb-4 bg-red-100 text-red-800 border border-red-200';
+                feedback.innerHTML = `<i class="fas fa-times-circle mr-2"></i> <strong>Incorrecto.</strong> La respuesta correcta es ${exercise.answer}. ${exercise.explanation}`;
+            }
+        }
+        
+        function nextExercise2() {
+            currentExercise2 = (currentExercise2 + 1) % exercises2.length;
+            loadExercise2();
+        }
+        
+        // Ejercicio 3: Compuestos complejos
+        const exercises3 = [
+            {compound: "KMnO₄", element: "manganeso", answer: 7, explanation: "K = +1, 4O = -8, +1 + Mn - 8 = 0 → Mn = +7"},
+            {compound: "K₂Cr₂O₇", element: "cromo", answer: 6, explanation: "2K = +2, 7O = -14, +2 + 2Cr - 14 = 0 → 2Cr = +12 → Cr = +6"},
+            {compound: "Fe₂O₃", element: "hierro", answer: 3, explanation: "3O = -6, 2Fe - 6 = 0 → 2Fe = +6 → Fe = +3"},
+            {compound: "Cu₂O", element: "cobre", answer: 1, explanation: "O = -2, 2Cu - 2 = 0 → 2Cu = +2 → Cu = +1"},
+            {compound: "H₂SO₄", element: "azufre", answer: 6, explanation: "2H = +2, 4O = -8, +2 + S - 8 = 0 → S = +6"},
+        ];
+        
+        let currentExercise3 = 0;
+        
+        function loadExercise3() {
+            const exercise = exercises3[currentExercise3];
+            document.getElementById('exercise3-compound').textContent = exercise.compound;
+            document.getElementById('exercise3-compound').innerHTML = exercise.compound.replace(/(\d)/g, '<sub>$1</sub>');
+            document.querySelector('#ejercicios .bg-slate-50:nth-child(3) p').innerHTML = `Estado de oxidación del <strong>${exercise.element}</strong>`;
+            document.getElementById('exercise3-feedback').className = 'hidden';
+        }
+        
+        function checkExercise3(answer) {
+            const exercise = exercises3[currentExercise3];
+            const feedback = document.getElementById('exercise3-feedback');
+            
+            if (answer === exercise.answer) {
+                feedback.className = 'p-4 rounded-xl mb-4 bg-emerald-100 text-emerald-800 border border-emerald-200';
+                feedback.innerHTML = `<i class="fas fa-check-circle mr-2"></i> <strong>¡Correcto!</strong> ${exercise.explanation}`;
+            } else {
+                feedback.className = 'p-4 rounded-xl mb-4 bg-red-100 text-red-800 border border-red-200';
+                feedback.innerHTML = `<i class="fas fa-times-circle mr-2"></i> <strong>Incorrecto.</strong> La respuesta correcta es ${exercise.answer}. ${exercise.explanation}`;
+            }
+        }
+        
+        // Juego de memoria
+        const memoryCards = [
+            {element: "Na", valence: "+1"},
+            {element: "Mg", valence: "+2"},
+            {element: "Al", valence: "+3"},
+            {element: "Cl", valence: "-1"},
+            {element: "O", valence: "-2"},
+            {element: "Fe", valence: "+2/+3"},
+            {element: "Cu", valence: "+1/+2"},
+            {element: "S", valence: "-2/+4/+6"},
+            {element: "Na", valence: "+1"},
+            {element: "Mg", valence: "+2"},
+            {element: "Al", valence: "+3"},
+            {element: "Cl", valence: "-1"},
+            {element: "O", valence: "-2"},
+            {element: "Fe", valence: "+2/+3"},
+            {element: "Cu", valence: "+1/+2"},
+            {element: "S", valence: "-2/+4/+6"},
+        ];
+        
+        let gameScore = 0;
+        let flippedCards = [];
+        let matchedPairs = 0;
+        
+        function initializeMemoryGame() {
+            const gameContainer = document.getElementById('memory-game');
+            gameContainer.innerHTML = '';
+            
+            // Mezclar las cartas
+            const shuffledCards = [...memoryCards].sort(() => Math.random() - 0.5);
+            
+            shuffledCards.forEach((card, index) => {
+                const cardElement = document.createElement('div');
+                cardElement.className = 'flip-card h-32';
+                cardElement.dataset.index = index;
+                cardElement.dataset.element = card.element;
+                cardElement.dataset.valence = card.valence;
+                
+                cardElement.innerHTML = `
+                    <div class="flip-card-inner relative w-full h-full">
+                        <div class="flip-card-front bg-gradient-to-br from-emerald-500 to-emerald-600 rounded-xl flex items-center justify-center text-white text-3xl font-bold cursor-pointer">
+                            <i class="fas fa-question"></i>
+                        </div>
+                        <div class="flip-card-back rounded-xl flex flex-col items-center justify-center text-white">
+                            <div class="text-2xl font-bold mb-1">${card.element}</div>
+                            <div class="text-sm">${card.valence}</div>
+                        </div>
+                    </div>
+                `;
+                
+                cardElement.addEventListener('click', flipCard);
+                gameContainer.appendChild(cardElement);
+            });
+            
+            updateGameStats();
+        }
+        
+        function flipCard() {
+            if (flippedCards.length >= 2 || this.classList.contains('flipped')) return;
+            
+            this.classList.add('flipped');
+            flippedCards.push(this);
+            
+            if (flippedCards.length === 2) {
+                checkForMatch();
+            }
+            
+            updateGameStats();
+        }
+        
+        function checkForMatch() {
+            const [card1, card2] = flippedCards;
+            const isMatch = card1.dataset.element === card2.dataset.element;
+            
+            setTimeout(() => {
+                if (isMatch) {
+                    gameScore += 10;
+                    matchedPairs++;
+                    
+                    // Desactivar las cartas emparejadas
+                    card1.removeEventListener('click', flipCard);
+                    card2.removeEventListener('click', flipCard);
+                } else {
+                    card1.classList.remove('flipped');
+                    card2.classList.remove('flipped');
+                }
+                
+                flippedCards = [];
+                updateGameStats();
+                
+                if (matchedPairs === 8) {
+                    setTimeout(() => {
+                        alert(`¡Felicidades! Has completado el juego. Puntuación: ${gameScore}`);
+                    }, 500);
+                }
+            }, 1000);
+        }
+        
+        function updateGameStats() {
+            document.getElementById('game-score').textContent = gameScore;
+            document.getElementById('game-pairs').textContent = matchedPairs;
+        }
+        
+        function resetGame() {
+            gameScore = 0;
+            matchedPairs = 0;
+            flippedCards = [];
+            initializeMemoryGame();
+        }
+        
+        // Inicializar todo cuando se carga la página
+        window.onload = function() {
+            generateValenceTable();
+            generatePeriodicTable();
+            loadExercise1();
+            loadExercise2();
+            loadExercise3();
+            initializeMemoryGame();
+        };
+    </script>
+
+  <script defer src="/assets/site-shell.js"></script>
+</body>
+</html>

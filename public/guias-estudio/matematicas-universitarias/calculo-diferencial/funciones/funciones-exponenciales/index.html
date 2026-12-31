@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mundo Exponencial | Ejercicios y Soluciones</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: #f8fafc;
+            scroll-behavior: smooth;
+        }
+        .card-shadow {
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+        }
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        .math-font {
+            font-family: 'Times New Roman', Times, serif;
+            font-style: italic;
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .formula-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 1rem;
+            margin: 1.5rem 0;
+        }
+        .exercise-card {
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .exercise-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.15);
+        }
+    </style>
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/assets/site-shell.css">
+  <meta name="site-route" content="/guias-estudio/matematicas-universitarias/calculo-diferencial/funciones/funciones-exponenciales">
+  <meta name="site-category" content="Matemáticas">
+  <meta name="site-label" content="Funciones Exponenciales">
+</head>
+<body class="text-slate-800">
+
+    <!-- Navegación -->
+    <nav class="bg-white border-b border-slate-200 sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <div class="bg-indigo-600 p-2 rounded-lg text-white">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+                    </svg>
+                </div>
+                <span class="font-bold text-xl tracking-tight">Mundo <span class="text-indigo-600">Exponencial</span></span>
+            </div>
+            <div class="hidden md:flex gap-6 text-sm font-semibold">
+                <a href="#teoria" class="text-slate-500 hover:text-indigo-600 transition">Teoría</a>
+                <a href="#laboratorio" class="text-slate-500 hover:text-indigo-600 transition">Laboratorio</a>
+                <a href="#ejercicios" class="text-slate-500 hover:text-indigo-600 transition">Ejercicios PDF</a>
+                <a href="#soluciones" class="text-slate-500 hover:text-indigo-600 transition">Soluciones</a>
+                <a href="#calculadora" class="text-slate-500 hover:text-indigo-600 transition">Calculadora</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-6xl mx-auto px-4 py-8">
+        
+        <!-- Hero Section -->
+        <section class="mb-12 text-center md:text-left flex flex-col md:flex-row items-center gap-8">
+            <div class="flex-1">
+                <span class="inline-block px-3 py-1 bg-indigo-100 text-indigo-700 rounded-full text-sm font-semibold mb-4">Ejercicios Prácticos</span>
+                <h1 class="text-4xl md:text-5xl font-bold mb-4 text-slate-900 leading-tight">
+                    Ejercicios de Funciones <span class="text-indigo-600">Exponenciales</span>
+                </h1>
+                <p class="text-lg text-slate-600 mb-6">
+                    Resuelve paso a paso los ejercicios del PDF con el <strong>Prof. Carlos Martinez</strong>. Aprende a graficar, analizar y aplicar funciones exponenciales en contextos reales.
+                </p>
+                <div class="flex flex-wrap justify-center md:justify-start gap-4">
+                    <a href="#ejercicios" class="px-6 py-3 bg-indigo-600 text-white rounded-xl font-bold hover:bg-indigo-700 transition shadow-lg shadow-indigo-200">Ver Ejercicios</a>
+                    <a href="#soluciones" class="px-6 py-3 bg-white border-2 border-slate-200 text-slate-700 rounded-xl font-bold hover:bg-slate-50 transition">Ver Soluciones</a>
+                </div>
+            </div>
+            <div class="flex-1 max-w-sm animate-float">
+                <div class="bg-white p-6 rounded-3xl card-shadow border border-indigo-50">
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="font-bold text-slate-400 uppercase text-xs tracking-wider">Gráfica Exponencial</span>
+                        <div class="w-10 h-10 bg-indigo-100 rounded-full flex items-center justify-center text-indigo-600 font-bold">f</div>
+                    </div>
+                    <div class="canvas-container" style="height: 200px;">
+                        <canvas id="heroChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Teoría -->
+        <section id="teoria" class="mb-16">
+            <div class="text-center mb-10">
+                <h2 class="text-3xl font-bold mb-2">Teoría: Funciones Exponenciales</h2>
+                <p class="text-slate-500 text-lg">Repaso de conceptos clave para resolver los ejercicios</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-white p-6 rounded-3xl card-shadow border border-slate-100">
+                    <h3 class="font-bold text-xl mb-4 flex items-center gap-2">
+                        <span class="w-8 h-8 bg-indigo-100 text-indigo-600 rounded-lg flex items-center justify-center text-sm">1</span>
+                        Forma General
+                    </h3>
+                    <div class="formula-box">
+                        <div class="text-center text-2xl math-font mb-2">f(x) = a·b<sup>x</sup> + c</div>
+                        <div class="grid grid-cols-3 gap-2 text-center text-sm">
+                            <div>
+                                <div class="font-bold">a</div>
+                                <div class="text-indigo-200">Coeficiente</div>
+                            </div>
+                            <div>
+                                <div class="font-bold">b</div>
+                                <div class="text-indigo-200">Base</div>
+                            </div>
+                            <div>
+                                <div class="font-bold">c</div>
+                                <div class="text-indigo-200">Desplazamiento</div>
+                            </div>
+                        </div>
+                    </div>
+                    <ul class="space-y-3 mt-4 text-slate-600">
+                        <li class="flex items-start gap-2">
+                            <span class="text-green-500 mt-1">✓</span>
+                            <span>Si <strong>b > 1</strong>: La función es <strong>creciente</strong></span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-green-500 mt-1">✓</span>
+                            <span>Si <strong>0 < b < 1</strong>: La función es <strong>decreciente</strong></span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-green-500 mt-1">✓</span>
+                            <span>El punto <strong>(0, a + c)</strong> siempre pertenece a la gráfica</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="bg-white p-6 rounded-3xl card-shadow border border-slate-100">
+                    <h3 class="font-bold text-xl mb-4 flex items-center gap-2">
+                        <span class="w-8 h-8 bg-emerald-100 text-emerald-600 rounded-lg flex items-center justify-center text-sm">2</span>
+                        Propiedades Clave
+                    </h3>
+                    <div class="space-y-4">
+                        <div class="p-4 bg-slate-50 rounded-xl">
+                            <div class="font-bold text-slate-700 mb-1">Dominio y Rango</div>
+                            <div class="text-sm text-slate-600">
+                                <span class="font-bold">Dominio:</span> Todos los números reales (ℝ)<br>
+                                <span class="font-bold">Rango:</span> Depende de a, b y c
+                            </div>
+                        </div>
+                        <div class="p-4 bg-slate-50 rounded-xl">
+                            <div class="font-bold text-slate-700 mb-1">Asíntota Horizontal</div>
+                            <div class="text-sm text-slate-600">
+                                La recta <span class="math-font">y = c</span> es una asíntota horizontal. La gráfica se acerca pero nunca toca esta línea.
+                            </div>
+                        </div>
+                        <div class="p-4 bg-slate-50 rounded-xl">
+                            <div class="font-bold text-slate-700 mb-1">Intersección con ejes</div>
+                            <div class="text-sm text-slate-600">
+                                <span class="math-font">Eje Y:</span> (0, a + c)<br>
+                                <span class="math-font">Eje X:</span> Resolver <span class="math-font">a·b<sup>x</sup> + c = 0</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ejercicios del PDF -->
+        <section id="ejercicios" class="mb-16">
+            <div class="text-center mb-10">
+                <h2 class="text-3xl font-bold mb-2">Ejercicios del PDF</h2>
+                <p class="text-slate-500 text-lg">Resuelve los ejercicios paso a paso con ayuda visual</p>
+            </div>
+
+            <!-- Tabs para navegar entre ejercicios -->
+            <div class="bg-white rounded-3xl card-shadow border border-slate-100 overflow-hidden mb-8">
+                <div class="flex border-b border-slate-200">
+                    <button class="tab-btn flex-1 py-4 font-semibold text-slate-600 hover:text-indigo-600 transition" data-tab="ej1">
+                        Ejercicio 1
+                    </button>
+                    <button class="tab-btn flex-1 py-4 font-semibold text-slate-600 hover:text-indigo-600 transition border-l border-r border-slate-200" data-tab="ej2">
+                        Ejercicio 2
+                    </button>
+                    <button class="tab-btn flex-1 py-4 font-semibold text-slate-600 hover:text-indigo-600 transition" data-tab="ej3">
+                        Más Ayuda
+                    </button>
+                </div>
+                
+                <!-- Contenido del Ejercicio 1 -->
+                <div id="ej1" class="tab-content p-8 active">
+                    <div class="mb-6">
+                        <h3 class="text-2xl font-bold mb-2">Ejercicio 1: Análisis de Funciones</h3>
+                        <p class="text-slate-600">Para cada función:</p>
+                        <ol class="list-decimal pl-5 mt-2 space-y-2 text-slate-600">
+                            <li><strong>Esboza la gráfica</strong> de la función f</li>
+                            <li><strong>Asigna un concepto</strong> (ver Fig. 3) a cada función</li>
+                            <li>Plantea un posible <strong>contexto real</strong> (aplicación práctica)</li>
+                            <li>Indica un <strong>dominio</strong> (rango de valores de x) que tenga sentido</li>
+                        </ol>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <!-- Función A -->
+                        <div class="exercise-card bg-white p-6 rounded-2xl border border-slate-200">
+                            <div class="flex items-center gap-3 mb-4">
+                                <div class="w-10 h-10 bg-blue-100 text-blue-600 rounded-lg flex items-center justify-center font-bold">A</div>
+                                <div>
+                                    <h4 class="font-bold">Función A</h4>
+                                    <div class="text-xl math-font">f(x) = 2<sup>x</sup></div>
+                                </div>
+                            </div>
+                            <div class="mb-4" style="height: 200px;">
+                                <canvas id="chartFuncA"></canvas>
+                            </div>
+                            <div class="space-y-3 text-sm">
+                                <div>
+                                    <span class="font-bold text-slate-700">Concepto:</span>
+                                    <input type="text" class="w-full mt-1 px-3 py-2 border border-slate-200 rounded-lg" placeholder="Escribe un concepto (ej: Crecimiento poblacional)">
+                                </div>
+                                <div>
+                                    <span class="font-bold text-slate-700">Contexto real:</span>
+                                    <textarea class="w-full mt-1 px-3 py-2 border border-slate-200 rounded-lg" rows="2" placeholder="Describe una aplicación práctica"></textarea>
+                                </div>
+                                <div>
+                                    <span class="font-bold text-slate-700">Dominio razonable:</span>
+                                    <input type="text" class="w-full mt-1 px-3 py-2 border border-slate-200 rounded-lg" placeholder="Ej: [0, 10] para años">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Función B -->
+                        <div class="exercise-card bg-white p-6 rounded-2xl border border-slate-200">
+                            <div class="flex items-center gap-3 mb-4">
+                                <div class="w-10 h-10 bg-green-100 text-green-600 rounded-lg flex items-center justify-center font-bold">B</div>
+                                <div>
+                                    <h4 class="font-bold">Función B</h4>
+                                    <div class="text-xl math-font">f(x) = (1/2)<sup>x</sup></div>
+                                </div>
+                            </div>
+                            <div class="mb-4" style="height: 200px;">
+                                <canvas id="chartFuncB"></canvas>
+                            </div>
+                            <div class="space-y-3 text-sm">
+                                <div>
+                                    <span class="font-bold text-slate-700">Concepto:</span>
+                                    <input type="text" class="w-full mt-1 px-3 py-2 border border-slate-200 rounded-lg" placeholder="Escribe un concepto (ej: Desintegración radiactiva)">
+                                </div>
+                                <div>
+                                    <span class="font-bold text-slate-700">Contexto real:</span>
+                                    <textarea class="w-full mt-1 px-3 py-2 border border-slate-200 rounded-lg" rows="2" placeholder="Describe una aplicación práctica"></textarea>
+                                </div>
+                                <div>
+                                    <span class="font-bold text-slate-700">Dominio razonable:</span>
+                                    <input type="text" class="w-full mt-1 px-3 py-2 border border-slate-200 rounded-lg" placeholder="Ej: [0, ∞) para tiempo">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Función C -->
+                        <div class="exercise-card bg-white p-6 rounded-2xl border border-slate-200">
+                            <div class="flex items-center gap-3 mb-4">
+                                <div class="w-10 h-10 bg-purple-100 text-purple-600 rounded-lg flex items-center justify-center font-bold">C</div>
+                                <div>
+                                    <h4 class="font-bold">Función C</h4>
+                                    <div class="text-xl math-font">f(x) = 3·2<sup>x</sup></div>
+                                </div>
+                            </div>
+                            <div class="mb-4" style="height: 200px;">
+                                <canvas id="chartFuncC"></canvas>
+                            </div>
+                            <div class="space-y-3 text-sm">
+                                <div>
+                                    <span class="font-bold text-slate-700">Concepto:</span>
+                                    <input type="text" class="w-full mt-1 px-3 py-2 border border-slate-200 rounded-lg" placeholder="Escribe un concepto (ej: Inversión con interés compuesto)">
+                                </div>
+                                <div>
+                                    <span class="font-bold text-slate-700">Contexto real:</span>
+                                    <textarea class="w-full mt-1 px-3 py-2 border border-slate-200 rounded-lg" rows="2" placeholder="Describe una aplicación práctica"></textarea>
+                                </div>
+                                <div>
+                                    <span class="font-bold text-slate-700">Dominio razonable:</span>
+                                    <input type="text" class="w-full mt-1 px-3 py-2 border border-slate-200 rounded-lg" placeholder="Ej: [0, 20] para años">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Función D -->
+                        <div class="exercise-card bg-white p-6 rounded-2xl border border-slate-200">
+                            <div class="flex items-center gap-3 mb-4">
+                                <div class="w-10 h-10 bg-amber-100 text-amber-600 rounded-lg flex items-center justify-center font-bold">D</div>
+                                <div>
+                                    <h4 class="font-bold">Función D</h4>
+                                    <div class="text-xl math-font">f(x) = 2·(1/2)<sup>x</sup></div>
+                                </div>
+                            </div>
+                            <div class="mb-4" style="height: 200px;">
+                                <canvas id="chartFuncD"></canvas>
+                            </div>
+                            <div class="space-y-3 text-sm">
+                                <div>
+                                    <span class="font-bold text-slate-700">Concepto:</span>
+                                    <input type="text" class="w-full mt-1 px-3 py-2 border border-slate-200 rounded-lg" placeholder="Escribe un concepto (ej: Depreciación de un activo)">
+                                </div>
+                                <div>
+                                    <span class="font-bold text-slate-700">Contexto real:</span>
+                                    <textarea class="w-full mt-1 px-3 py-2 border border-slate-200 rounded-lg" rows="2" placeholder="Describe una aplicación práctica"></textarea>
+                                </div>
+                                <div>
+                                    <span class="font-bold text-slate-700">Dominio razonable:</span>
+                                    <input type="text" class="w-full mt-1 px-3 py-2 border border-slate-200 rounded-lg" placeholder="Ej: [0, 10] para años">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 p-4 bg-blue-50 rounded-xl border border-blue-200">
+                        <h4 class="font-bold text-blue-800 mb-2">Consejo para resolver:</h4>
+                        <p class="text-blue-700 text-sm">Recuerda que para esbozar la gráfica, calcula algunos puntos clave como f(0), f(1), f(-1). Observa si la función es creciente (b>1) o decreciente (0<b<1).</p>
+                    </div>
+                </div>
+
+                <!-- Contenido del Ejercicio 2 -->
+                <div id="ej2" class="tab-content p-8">
+                    <div class="mb-6">
+                        <h3 class="text-2xl font-bold mb-2">Ejercicio 2: Hallar la función exponencial</h3>
+                        <p class="text-slate-600">La gráfica de una función exponencial de la forma <span class="math-font">f(x) = a·b<sup>x</sup></span> pasa por el punto <strong>P</strong>. Determina la expresión de la función (valor de <strong>a</strong> y <strong>b</strong>) e indica si es creciente o decreciente.</p>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <!-- Selector de incisos -->
+                        <div>
+                            <div class="mb-6">
+                                <label class="block font-bold mb-2">Selecciona un inciso para resolver:</label>
+                                <div class="grid grid-cols-2 gap-2">
+                                    <button class="inciso-btn py-2 px-4 bg-slate-100 rounded-lg hover:bg-slate-200 transition" data-inciso="a">a) P(2, 4)</button>
+                                    <button class="inciso-btn py-2 px-4 bg-slate-100 rounded-lg hover:bg-slate-200 transition" data-inciso="b">b) P(2, 1/4)</button>
+                                    <button class="inciso-btn py-2 px-4 bg-slate-100 rounded-lg hover:bg-slate-200 transition" data-inciso="c">c) P(-1, 4)</button>
+                                    <button class="inciso-btn py-2 px-4 bg-slate-100 rounded-lg hover:bg-slate-200 transition" data-inciso="d">d) P(-1, 1/4)</button>
+                                    <button class="inciso-btn py-2 px-4 bg-slate-100 rounded-lg hover:bg-slate-200 transition" data-inciso="e">e) P(1, 6)</button>
+                                    <button class="inciso-btn py-2 px-4 bg-slate-100 rounded-lg hover:bg-slate-200 transition" data-inciso="f">f) P(2, 18)</button>
+                                    <button class="inciso-btn py-2 px-4 bg-slate-100 rounded-lg hover:bg-slate-200 transition" data-inciso="g">g) P(1, 0.6)</button>
+                                    <button class="inciso-btn py-2 px-4 bg-slate-100 rounded-lg hover:bg-slate-200 transition" data-inciso="h">h) P(-1, 1.6)</button>
+                                </div>
+                            </div>
+
+                            <!-- Solución del inciso seleccionado -->
+                            <div id="solucion-container" class="bg-emerald-50 border border-emerald-200 rounded-xl p-6">
+                                <div class="text-center mb-4">
+                                    <div class="inline-block px-4 py-1 bg-emerald-100 text-emerald-800 rounded-full font-bold text-sm mb-2">SOLUCIÓN</div>
+                                    <p class="text-slate-600">Selecciona un inciso para ver su solución paso a paso</p>
+                                </div>
+                            </div>
+
+                            <!-- Pregunta i -->
+                            <div class="mt-8 p-6 bg-indigo-50 border border-indigo-200 rounded-xl">
+                                <h4 class="font-bold text-indigo-800 mb-3">i) ¿Por qué ningún punto P puede tener y = 0?</h4>
+                                <div class="space-y-3">
+                                    <p class="text-indigo-700">Explica por qué no se puede indicar ningún punto P cuyo valor de y sea 0.</p>
+                                    <textarea id="respuesta-i" class="w-full p-3 border border-indigo-200 rounded-lg" rows="4" placeholder="Escribe tu explicación aquí..."></textarea>
+                                    <button onclick="mostrarSolucionI()" class="px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition">Ver solución</button>
+                                    <div id="solucion-i" class="hidden mt-3 p-3 bg-white border border-indigo-300 rounded-lg">
+                                        <p class="text-sm text-slate-700"><strong>Solución:</strong> En una función exponencial de la forma f(x) = a·b<sup>x</sup> (con a ≠ 0 y b > 0, b ≠ 1), el valor de f(x) nunca puede ser 0 porque b<sup>x</sup> > 0 para todo x real. Por lo tanto, a·b<sup>x</sup> ≠ 0. La gráfica se acerca al eje X (asíntota horizontal) pero nunca lo cruza.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Gráfica interactiva -->
+                        <div>
+                            <div class="bg-white p-6 rounded-2xl border border-slate-200">
+                                <h4 class="font-bold mb-4">Gráfica Interactiva</h4>
+                                <div class="mb-6" style="height: 300px;">
+                                    <canvas id="chartEj2"></canvas>
+                                </div>
+                                <div class="grid grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-sm font-bold mb-2">Valor de a:</label>
+                                        <input type="number" id="valor-a" value="1" step="0.1" class="w-full p-2 border border-slate-300 rounded-lg">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-bold mb-2">Valor de b:</label>
+                                        <input type="number" id="valor-b" value="2" step="0.1" class="w-full p-2 border border-slate-300 rounded-lg">
+                                    </div>
+                                </div>
+                                <div class="mt-4">
+                                    <button onclick="actualizarGraficaEj2()" class="w-full py-3 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition">Actualizar Gráfica</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contenido de Más Ayuda -->
+                <div id="ej3" class="tab-content p-8">
+                    <div class="mb-6">
+                        <h3 class="text-2xl font-bold mb-2">Más Ayuda para Resolver</h3>
+                        <p class="text-slate-600">Consejos y estrategias para resolver los ejercicios de funciones exponenciales</p>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div class="space-y-6">
+                            <div class="bg-white p-6 rounded-2xl border border-slate-200">
+                                <h4 class="font-bold text-lg mb-4 flex items-center gap-2">
+                                    <span class="text-rose-500">📈</span> Cómo determinar si es creciente o decreciente
+                                </h4>
+                                <ul class="space-y-3 text-slate-700">
+                                    <li class="flex items-start gap-2">
+                                        <span class="text-green-500 mt-1">✓</span>
+                                        <span><strong>Si b > 1</strong>: La función es <strong class="text-green-600">creciente</strong> (sube)</span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <span class="text-rose-500 mt-1">✓</span>
+                                        <span><strong>Si 0 < b < 1</strong>: La función es <strong class="text-rose-600">decreciente</strong> (baja)</span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <span class="text-blue-500 mt-1">✓</span>
+                                        <span>Ejemplo: <span class="math-font">f(x) = 2<sup>x</sup></span> → b=2>1 → Creciente</span>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <div class="bg-white p-6 rounded-2xl border border-slate-200">
+                                <h4 class="font-bold text-lg mb-4 flex items-center gap-2">
+                                    <span class="text-purple-500">🔢</span> Cómo encontrar a y b dado un punto P(x, y)
+                                </h4>
+                                <ol class="list-decimal pl-5 space-y-2 text-slate-700">
+                                    <li>Sustituye x e y en <span class="math-font">y = a·b<sup>x</sup></span></li>
+                                    <li>Si tienes un segundo punto, plantea otro ecuación</li>
+                                    <li>Resuelve el sistema de ecuaciones</li>
+                                    <li>Verifica si b > 1 (creciente) o 0 < b < 1 (decreciente)</li>
+                                </ol>
+                                <div class="mt-4 p-3 bg-slate-50 rounded-lg">
+                                    <p class="text-sm font-bold mb-1">Ejemplo: P(2, 9) con a=1</p>
+                                    <p class="text-sm">9 = 1·b<sup>2</sup> → b<sup>2</sup> = 9 → b = 3 (b>1 → creciente)</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="space-y-6">
+                            <div class="bg-white p-6 rounded-2xl border border-slate-200">
+                                <h4 class="font-bold text-lg mb-4 flex items-center gap-2">
+                                    <span class="text-amber-500">🎯</span> Contextos Reales para Funciones Exponenciales
+                                </h4>
+                                <div class="space-y-4">
+                                    <div class="p-3 bg-blue-50 rounded-lg">
+                                        <div class="font-bold text-blue-800">Crecimiento Poblacional</div>
+                                        <p class="text-sm text-blue-700">P(t) = P₀·e<sup>rt</sup> donde r es la tasa de crecimiento</p>
+                                    </div>
+                                    <div class="p-3 bg-green-50 rounded-lg">
+                                        <div class="font-bold text-green-800">Interés Compuesto</div>
+                                        <p class="text-sm text-green-700">A(t) = P·(1 + r/n)<sup>nt</sup> donde P es el capital inicial</p>
+                                    </div>
+                                    <div class="p-3 bg-rose-50 rounded-lg">
+                                        <div class="font-bold text-rose-800">Desintegración Radiactiva</div>
+                                        <p class="text-sm text-rose-700">N(t) = N₀·(1/2)<sup>t/T</sup> donde T es la vida media</p>
+                                    </div>
+                                    <div class="p-3 bg-purple-50 rounded-lg">
+                                        <div class="font-bold text-purple-800">Propagación de Virus</div>
+                                        <p class="text-sm text-purple-700">I(t) = I₀·R₀<sup>t</sup> donde R₀ es el número reproductivo básico</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="bg-white p-6 rounded-2xl border border-slate-200">
+                                <h4 class="font-bold text-lg mb-4 flex items-center gap-2">
+                                    <span class="text-emerald-500">📊</span> Cómo esbozar la gráfica
+                                </h4>
+                                <ul class="space-y-3 text-slate-700">
+                                    <li class="flex items-start gap-2">
+                                        <span class="text-emerald-500 mt-1">1.</span>
+                                        <span>Calcula f(0) = a + c (intersección con eje Y)</span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <span class="text-emerald-500 mt-1">2.</span>
+                                        <span>Encuentra 2-3 puntos más (ej: f(1), f(-1), f(2))</span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <span class="text-emerald-500 mt-1">3.</span>
+                                        <span>Determina la asíntota horizontal y = c</span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <span class="text-emerald-500 mt-1">4.</span>
+                                        <span>Une los puntos con una curva suave</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Soluciones Resueltas -->
+        <section id="soluciones" class="mb-16 bg-slate-900 -mx-4 px-4 py-16 md:rounded-[4rem] text-white">
+            <div class="max-w-6xl mx-auto">
+                <h2 class="text-3xl font-bold mb-12 text-center">Soluciones Resueltas</h2>
+                
+                <div class="grid md:grid-cols-2 gap-12">
+                    <!-- Solución Ejercicio 1 -->
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4">
+                            <div class="bg-indigo-500 p-3 rounded-2xl shrink-0">1</div>
+                            <div>
+                                <h3 class="text-xl font-bold">Solución Ejercicio 1 (Ejemplos)</h3>
+                                <p class="text-slate-400 text-sm italic">Respuestas tipo para guiarte</p>
+                            </div>
+                        </div>
+                        
+                        <div class="space-y-4">
+                            <div class="bg-slate-800 p-4 rounded-2xl border border-slate-700">
+                                <div class="font-bold text-indigo-300 mb-2">Función A: f(x) = 2<sup>x</sup></div>
+                                <ul class="text-sm space-y-1 text-slate-300">
+                                    <li><strong>Concepto:</strong> Crecimiento exponencial</li>
+                                    <li><strong>Contexto real:</strong> Crecimiento de bacterias en condiciones ideales</li>
+                                    <li><strong>Dominio razonable:</strong> [0, 24] horas</li>
+                                    <li><strong>Gráfica:</strong> Creciente, pasa por (0,1), (1,2), (2,4)</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="bg-slate-800 p-4 rounded-2xl border border-slate-700">
+                                <div class="font-bold text-emerald-300 mb-2">Función B: f(x) = (1/2)<sup>x</sup></div>
+                                <ul class="text-sm space-y-1 text-slate-300">
+                                    <li><strong>Concepto:</strong> Decrecimiento exponencial</li>
+                                    <li><strong>Contexto real:</strong> Desintegración radiactiva de un material</li>
+                                    <li><strong>Dominio razonable:</strong> [0, ∞) años</li>
+                                    <li><strong>Gráfica:</strong> Decreciente, pasa por (0,1), (1,0.5), (2,0.25)</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Solución Ejercicio 2 -->
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4">
+                            <div class="bg-emerald-500 p-3 rounded-2xl shrink-0">2</div>
+                            <div>
+                                <h3 class="text-xl font-bold">Solución Ejercicio 2 (Ejemplos)</h3>
+                                <p class="text-slate-400 text-sm italic">Algunos incisos resueltos</p>
+                            </div>
+                        </div>
+                        
+                        <div class="space-y-4">
+                            <div class="bg-slate-800 p-4 rounded-2xl border border-slate-700">
+                                <div class="font-bold text-blue-300 mb-2">a) P(2, 4) con a=1</div>
+                                <div class="text-sm text-slate-300">
+                                    <p><strong>Resolución:</strong></p>
+                                    <p class="math-font">4 = 1·b<sup>2</sup> → b<sup>2</sup> = 4 → b = 2 (tomamos b>0)</p>
+                                    <p><strong>Función:</strong> f(x) = 2<sup>x</sup></p>
+                                    <p><strong>Comportamiento:</strong> Creciente (b=2>1)</p>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-slate-800 p-4 rounded-2xl border border-slate-700">
+                                <div class="font-bold text-rose-300 mb-2">b) P(2, 1/4) con a=1</div>
+                                <div class="text-sm text-slate-300">
+                                    <p><strong>Resolución:</strong></p>
+                                    <p class="math-font">1/4 = 1·b<sup>2</sup> → b<sup>2</sup> = 1/4 → b = 1/2</p>
+                                    <p><strong>Función:</strong> f(x) = (1/2)<sup>x</sup></p>
+                                    <p><strong>Comportamiento:</strong> Decreciente (b=0.5<1)</p>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-slate-800 p-4 rounded-2xl border border-slate-700">
+                                <div class="font-bold text-amber-300 mb-2">i) ¿Por qué y nunca es 0?</div>
+                                <div class="text-sm text-slate-300">
+                                    <p><strong>Explicación:</strong> En f(x) = a·b<sup>x</sup> (con a≠0, b>0, b≠1), b<sup>x</sup> siempre es positivo. Por lo tanto, a·b<sup>x</sup> nunca puede ser 0. La gráfica tiene al eje X como asíntota horizontal.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Calculadora -->
+        <section id="calculadora" class="max-w-2xl mx-auto mb-16">
+            <div class="bg-white p-8 rounded-3xl card-shadow border border-indigo-100">
+                <h3 class="text-xl font-bold mb-6 text-slate-900 flex items-center gap-2">
+                    <span class="w-8 h-8 bg-indigo-100 text-indigo-600 rounded-lg flex items-center justify-center text-sm">CALC</span>
+                    Evaluador Exponencial
+                </h3>
+                <div class="space-y-4">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="flex flex-col gap-2">
+                            <label class="text-sm font-semibold text-slate-600 italic">Base (b)</label>
+                            <input type="number" id="calc-b" value="2" class="p-3 border-2 border-slate-100 rounded-xl focus:border-indigo-500 outline-none transition font-bold text-center">
+                        </div>
+                        <div class="flex flex-col gap-2">
+                            <label class="text-sm font-semibold text-slate-600 italic">Exponente (x)</label>
+                            <input type="number" id="calc-x" value="3" class="p-3 border-2 border-slate-100 rounded-xl focus:border-indigo-500 outline-none transition font-bold text-center">
+                        </div>
+                    </div>
+                    <button onclick="calculate()" class="w-full py-4 bg-indigo-600 text-white rounded-2xl font-bold hover:bg-indigo-700 transition shadow-lg shadow-indigo-100">Calcular b<sup>x</sup></button>
+                    <div id="calc-res" class="mt-4 p-6 bg-indigo-50 text-indigo-900 rounded-2xl font-bold text-center hidden">
+                        <div class="text-xs uppercase opacity-50 mb-1">Resultado Final</div>
+                        <div class="text-4xl math-font">8</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contacto -->
+        <section class="bg-slate-900 text-white rounded-3xl p-8 md:p-12 overflow-hidden relative">
+            <div class="absolute -bottom-10 -right-10 w-40 h-40 bg-indigo-600 rounded-full opacity-20"></div>
+            <div class="relative z-10 flex flex-col md:flex-row justify-between items-start md:items-center gap-8">
+                <div class="max-w-md">
+                    <h2 class="text-3xl font-bold mb-2 text-indigo-400">Prof. Carlos Alberto Martinez Sibaja</h2>
+                    <p class="text-slate-400">Matemáticas claras, visuales y accesibles para todos.</p>
+                </div>
+                <div class="space-y-4 w-full md:w-auto text-sm font-bold">
+                    <div class="flex items-center gap-4 bg-slate-800 p-4 rounded-2xl border border-slate-700">
+                        <span class="text-indigo-400">Email: carlossibaja644@gmail.com</span>
+                    </div>
+                    <div class="flex items-center gap-4 bg-slate-800 p-4 rounded-2xl border border-slate-700">
+                        <span class="text-emerald-400">WhatsApp: 3103106954</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="py-12 text-center text-slate-400 text-sm">
+        <p>&copy; 2026 - Mundo Exponencial Interactiva - Prof. Carlos Alberto Martinez Sibaja</p>
+    </footer>
+
+    <script>
+        // --- CONFIGURACIÓN DE GRÁFICOS ---
+
+        // 1. Gráfico del Hero
+        const ctxHero = document.getElementById('heroChart').getContext('2d');
+        new Chart(ctxHero, {
+            type: 'line',
+            data: {
+                labels: [-2, -1, 0, 1, 2, 3],
+                datasets: [{
+                    label: 'Crecimiento',
+                    data: [0.25, 0.5, 1, 2, 4, 8],
+                    borderColor: '#4f46e5',
+                    tension: 0.4,
+                    fill: true,
+                    backgroundColor: 'rgba(79, 70, 229, 0.1)',
+                    pointBackgroundColor: '#fff',
+                    pointBorderColor: '#4f46e5',
+                    pointBorderWidth: 2
+                }]
+            },
+            options: { 
+                plugins: { legend: { display: false } }, 
+                scales: { 
+                    x: { display: true, grid: { display: false } }, 
+                    y: { display: true, grid: { display: false } } 
+                }
+            }
+        });
+
+        // 2. Gráficos del Ejercicio 1
+        function generarDatosFuncion(base, coeficiente = 1, desplazamiento = 0) {
+            const datos = [];
+            for (let x = -2; x <= 3; x += 0.5) {
+                datos.push(coeficiente * Math.pow(base, x) + desplazamiento);
+            }
+            return datos;
+        }
+
+        const labelsEj1 = [-2, -1.5, -1, -0.5, 0, 0.5, 1, 1.5, 2, 2.5, 3];
+
+        // Función A
+        const chartFuncA = new Chart(document.getElementById('chartFuncA').getContext('2d'), {
+            type: 'line',
+            data: {
+                labels: labelsEj1,
+                datasets: [{
+                    label: 'f(x) = 2^x',
+                    data: generarDatosFuncion(2),
+                    borderColor: '#3b82f6',
+                    backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                    tension: 0.4,
+                    pointRadius: 3
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: { legend: { display: false } },
+                scales: {
+                    x: { grid: { display: false } },
+                    y: { beginAtZero: true, grid: { display: false } }
+                }
+            }
+        });
+
+        // Función B
+        const chartFuncB = new Chart(document.getElementById('chartFuncB').getContext('2d'), {
+            type: 'line',
+            data: {
+                labels: labelsEj1,
+                datasets: [{
+                    label: 'f(x) = (1/2)^x',
+                    data: generarDatosFuncion(0.5),
+                    borderColor: '#10b981',
+                    backgroundColor: 'rgba(16, 185, 129, 0.1)',
+                    tension: 0.4,
+                    pointRadius: 3
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: { legend: { display: false } },
+                scales: {
+                    x: { grid: { display: false } },
+                    y: { beginAtZero: true, grid: { display: false } }
+                }
+            }
+        });
+
+        // Función C
+        const chartFuncC = new Chart(document.getElementById('chartFuncC').getContext('2d'), {
+            type: 'line',
+            data: {
+                labels: labelsEj1,
+                datasets: [{
+                    label: 'f(x) = 3·2^x',
+                    data: generarDatosFuncion(2, 3),
+                    borderColor: '#8b5cf6',
+                    backgroundColor: 'rgba(139, 92, 246, 0.1)',
+                    tension: 0.4,
+                    pointRadius: 3
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: { legend: { display: false } },
+                scales: {
+                    x: { grid: { display: false } },
+                    y: { beginAtZero: true, grid: { display: false } }
+                }
+            }
+        });
+
+        // Función D
+        const chartFuncD = new Chart(document.getElementById('chartFuncD').getContext('2d'), {
+            type: 'line',
+            data: {
+                labels: labelsEj1,
+                datasets: [{
+                    label: 'f(x) = 2·(1/2)^x',
+                    data: generarDatosFuncion(0.5, 2),
+                    borderColor: '#f59e0b',
+                    backgroundColor: 'rgba(245, 158, 11, 0.1)',
+                    tension: 0.4,
+                    pointRadius: 3
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: { legend: { display: false } },
+                scales: {
+                    x: { grid: { display: false } },
+                    y: { beginAtZero: true, grid: { display: false } }
+                }
+            }
+        });
+
+        // 3. Gráfico del Ejercicio 2
+        let chartEj2;
+        const ctxEj2 = document.getElementById('chartEj2').getContext('2d');
+        
+        function inicializarGraficaEj2(a = 1, b = 2) {
+            if (chartEj2) {
+                chartEj2.destroy();
+            }
+            
+            const labels = [];
+            const datos = [];
+            for (let x = -3; x <= 3; x += 0.5) {
+                labels.push(x.toFixed(1));
+                datos.push(a * Math.pow(b, x));
+            }
+            
+            chartEj2 = new Chart(ctxEj2, {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: `f(x) = ${a}·${b}^x`,
+                        data: datos,
+                        borderColor: '#ec4899',
+                        backgroundColor: 'rgba(236, 72, 153, 0.1)',
+                        tension: 0.4,
+                        pointRadius: 4,
+                        pointBackgroundColor: '#fff',
+                        pointBorderColor: '#ec4899',
+                        pointBorderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: { legend: { display: true } },
+                    scales: {
+                        x: { grid: { display: true, color: 'rgba(0,0,0,0.05)' } },
+                        y: { beginAtZero: false, grid: { display: true, color: 'rgba(0,0,0,0.05)' } }
+                    }
+                }
+            });
+        }
+
+        // Inicializar gráfica del ejercicio 2
+        inicializarGraficaEj2();
+
+        // --- LÓGICA DE TABS ---
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const tabId = this.getAttribute('data-tab');
+                
+                // Remover clase active de todos los tabs y contenidos
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('text-indigo-600', 'border-b-2', 'border-indigo-600'));
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                
+                // Agregar clase active al tab seleccionado
+                this.classList.add('text-indigo-600', 'border-b-2', 'border-indigo-600');
+                document.getElementById(tabId).classList.add('active');
+            });
+        });
+
+        // Activar el primer tab
+        document.querySelector('.tab-btn').click();
+
+        // --- LÓGICA DEL EJERCICIO 2 ---
+        const soluciones = {
+            a: {
+                punto: "P(2, 4) con a=1",
+                resolucion: "4 = 1·b² → b² = 4 → b = 2 (b>0)",
+                funcion: "f(x) = 2ˣ",
+                comportamiento: "Creciente (b=2>1)",
+                color: "blue"
+            },
+            b: {
+                punto: "P(2, 1/4) con a=1",
+                resolucion: "1/4 = 1·b² → b² = 1/4 → b = 1/2",
+                funcion: "f(x) = (1/2)ˣ",
+                comportamiento: "Decreciente (b=0.5<1)",
+                color: "green"
+            },
+            c: {
+                punto: "P(-1, 4) con a=1",
+                resolucion: "4 = 1·b⁻¹ → 4 = 1/b → b = 1/4",
+                funcion: "f(x) = (1/4)ˣ",
+                comportamiento: "Decreciente (b=0.25<1)",
+                color: "purple"
+            },
+            d: {
+                punto: "P(-1, 1/4) con a=1",
+                resolucion: "1/4 = 1·b⁻¹ → 1/4 = 1/b → b = 4",
+                funcion: "f(x) = 4ˣ",
+                comportamiento: "Creciente (b=4>1)",
+                color: "amber"
+            },
+            e: {
+                punto: "P(1, 6) con a=2",
+                resolucion: "6 = 2·b¹ → 6 = 2b → b = 3",
+                funcion: "f(x) = 2·3ˣ",
+                comportamiento: "Creciente (b=3>1)",
+                color: "indigo"
+            },
+            f: {
+                punto: "P(2, 18) con a=2",
+                resolucion: "18 = 2·b² → 9 = b² → b = 3 (b>0)",
+                funcion: "f(x) = 2·3ˣ",
+                comportamiento: "Creciente (b=3>1)",
+                color: "pink"
+            },
+            g: {
+                punto: "P(1, 0.6) con a=1",
+                resolucion: "0.6 = 1·b¹ → b = 0.6",
+                funcion: "f(x) = 0.6ˣ",
+                comportamiento: "Decreciente (b=0.6<1)",
+                color: "rose"
+            },
+            h: {
+                punto: "P(-1, 1.6) con a=2",
+                resolucion: "1.6 = 2·b⁻¹ → 1.6 = 2/b → b = 2/1.6 = 1.25",
+                funcion: "f(x) = 2·1.25ˣ",
+                comportamiento: "Creciente (b=1.25>1)",
+                color: "teal"
+            }
+        };
+
+        document.querySelectorAll('.inciso-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const inciso = this.getAttribute('data-inciso');
+                const sol = soluciones[inciso];
+                
+                if (sol) {
+                    const container = document.getElementById('solucion-container');
+                    const colorClasses = {
+                        blue: 'text-blue-300',
+                        green: 'text-green-300',
+                        purple: 'text-purple-300',
+                        amber: 'text-amber-300',
+                        indigo: 'text-indigo-300',
+                        pink: 'text-pink-300',
+                        rose: 'text-rose-300',
+                        teal: 'text-teal-300'
+                    };
+                    
+                    container.innerHTML = `
+                        <div class="text-center mb-4">
+                            <div class="inline-block px-4 py-1 bg-emerald-100 text-emerald-800 rounded-full font-bold text-sm mb-2">SOLUCIÓN INCISO ${inciso.toUpperCase()}</div>
+                            <p class="text-slate-600 mb-4">${sol.punto}</p>
+                        </div>
+                        <div class="space-y-3">
+                            <div class="p-3 bg-white rounded-lg border border-emerald-200">
+                                <div class="font-bold text-emerald-800 mb-1">Resolución paso a paso:</div>
+                                <div class="math-font text-slate-700">${sol.resolucion}</div>
+                            </div>
+                            <div class="p-3 bg-white rounded-lg border border-emerald-200">
+                                <div class="font-bold text-emerald-800 mb-1">Función resultante:</div>
+                                <div class="text-xl math-font ${colorClasses[sol.color] || 'text-slate-700'}">${sol.funcion}</div>
+                            </div>
+                            <div class="p-3 bg-white rounded-lg border border-emerald-200">
+                                <div class="font-bold text-emerald-800 mb-1">Comportamiento:</div>
+                                <div class="${sol.comportamiento.includes('Creciente') ? 'text-green-600' : 'text-rose-600'} font-bold">${sol.comportamiento}</div>
+                            </div>
+                        </div>
+                    `;
+                    
+                    // Actualizar gráfica con los valores de la solución
+                    const a = sol.funcion.includes('2·') ? 2 : 1;
+                    let b;
+                    if (sol.funcion.includes('2ˣ')) b = 2;
+                    else if (sol.funcion.includes('(1/2)ˣ')) b = 0.5;
+                    else if (sol.funcion.includes('(1/4)ˣ')) b = 0.25;
+                    else if (sol.funcion.includes('4ˣ')) b = 4;
+                    else if (sol.funcion.includes('2·3ˣ')) b = 3;
+                    else if (sol.funcion.includes('0.6ˣ')) b = 0.6;
+                    else if (sol.funcion.includes('2·1.25ˣ')) b = 1.25;
+                    else b = 2;
+                    
+                    document.getElementById('valor-a').value = a;
+                    document.getElementById('valor-b').value = b;
+                    actualizarGraficaEj2();
+                }
+            });
+        });
+
+        // Activar primer inciso
+        document.querySelector('.inciso-btn').click();
+
+        // --- FUNCIONES AUXILIARES ---
+        function actualizarGraficaEj2() {
+            const a = parseFloat(document.getElementById('valor-a').value) || 1;
+            const b = parseFloat(document.getElementById('valor-b').value) || 2;
+            inicializarGraficaEj2(a, b);
+        }
+
+        function mostrarSolucionI() {
+            document.getElementById('solucion-i').classList.remove('hidden');
+        }
+
+        function calculate() {
+            const b = parseFloat(document.getElementById('calc-b').value);
+            const x = parseFloat(document.getElementById('calc-x').value);
+            const resDiv = document.getElementById('calc-res');
+            if (isNaN(b) || isNaN(x)) return;
+            const result = Math.pow(b, x);
+            resDiv.querySelector('.math-font').textContent = Number.isInteger(result) ? result : result.toFixed(4);
+            resDiv.classList.remove('hidden');
+        }
+
+        // Inicializar al cargar la página
+        window.onload = () => {
+            inicializarGraficaEj2();
+        };
+    </script>
+
+  <script defer src="/assets/site-shell.js"></script>
+</body>
+</html>

@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mundo Química Orgánica | Prof. Carlos Alberto Martinez</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        dark: {
+                            bg: '#0f172a',
+                            card: '#1e293b',
+                            border: '#334155'
+                        },
+                        organic: {
+                            light: '#10b981', // Emerald 500
+                            DEFAULT: '#059669', // Emerald 600
+                            dark: '#047857' // Emerald 700
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Outfit', sans-serif;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        .card-shadow {
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        .dark .card-shadow {
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+        }
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        .topic-card {
+            transition: all 0.3s ease;
+        }
+        .topic-card:hover {
+            transform: translateY(-5px);
+            border-color: #10b981;
+        }
+        .molecule-canvas {
+            background: radial-gradient(circle, rgba(255,255,255,1) 0%, rgba(241,245,249,1) 100%);
+        }
+        .dark .molecule-canvas {
+            background: radial-gradient(circle, rgba(30,41,59,1) 0%, rgba(15,23,42,1) 100%);
+        }
+        /* Icono Hexagonal (Benceno) para listas */
+        .hex-bullet::before {
+            content: '⬢';
+            color: #059669;
+            margin-right: 8px;
+            font-size: 0.8em;
+            vertical-align: middle;
+        }
+    </style>
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/assets/site-shell.css">
+  <meta name="site-route" content="/guias-estudio/quimica-segundaria/quimca-organica">
+  <meta name="site-category" content="Química">
+  <meta name="site-label" content="Quimca Organica">
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-dark-bg dark:text-slate-200">
+
+    <!-- Navegación -->
+    <nav class="bg-white border-b border-slate-200 sticky top-0 z-50 dark:bg-dark-card dark:border-dark-border">
+        <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <div class="bg-organic p-2 rounded-lg text-white">
+                    <!-- Icono Molécula -->
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86 1.404l-1.304 1.14a2 2 0 00-.516 2.122l.52 1.326a2 2 0 002.346 1.106l2.392-.472a2 2 0 001.061-.548l1.57-1.571a2 2 0 000-2.828l-1.57-1.571z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                    </svg>
+                </div>
+                <span class="font-bold text-xl tracking-tight dark:text-white">Mundo <span class="text-organic">Química Orgánica</span></span>
+            </div>
+            
+            <div class="flex items-center gap-6">
+                <div class="hidden md:flex gap-6 text-sm font-semibold">
+                    <a href="#introduccion" class="text-slate-500 hover:text-organic dark:text-slate-400 dark:hover:text-organic-light transition">Introducción</a>
+                    <a href="#temario" class="text-slate-500 hover:text-organic dark:text-slate-400 dark:hover:text-organic-light transition">Temario</a>
+                    <a href="#carbono" class="text-slate-500 hover:text-organic dark:text-slate-400 dark:hover:text-organic-light transition">El Carbono</a>
+                </div>
+                
+                <button id="theme-toggle" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-yellow-400 transition-all hover:scale-110">
+                    <svg id="theme-toggle-dark-icon" class="hidden w-6 h-6" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
+                    <svg id="theme-toggle-light-icon" class="hidden w-6 h-6" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.707.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.464 5.05l-.707-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path></svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-6xl mx-auto px-4 py-8">
+        
+        <!-- Hero Section -->
+        <section id="introduccion" class="mb-16 text-center md:text-left flex flex-col md:flex-row items-center gap-8">
+            <div class="flex-1">
+                <span class="inline-block px-3 py-1 bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400 rounded-full text-sm font-semibold mb-4">Química de Secundaria</span>
+                <h1 class="text-4xl md:text-5xl font-bold mb-4 text-slate-900 dark:text-white leading-tight">
+                    La Química de <br><span class="text-organic">la Vida y el Carbono</span>
+                </h1>
+                <p class="text-lg text-slate-600 dark:text-slate-400 mb-6">
+                    Explora el fascinante mundo de las estructuras que nos forman. Desde el plástico hasta el ADN, todo comienza con el Carbono.
+                </p>
+                <div class="flex flex-wrap justify-center md:justify-start gap-4">
+                    <a href="#temario" class="px-6 py-3 bg-organic text-white rounded-xl font-bold hover:bg-emerald-700 transition shadow-lg shadow-emerald-200 dark:shadow-none">Ver Guías de Estudio</a>
+                    <a href="#carbono" class="px-6 py-3 bg-white border-2 border-slate-200 text-slate-700 rounded-xl font-bold hover:bg-slate-50 dark:bg-dark-card dark:border-dark-border dark:text-slate-300 transition">Modelo 3D</a>
+                </div>
+            </div>
+            <!-- Visualizador 3D -->
+            <div class="flex-1 w-full max-w-md animate-float">
+                <div class="bg-white p-2 rounded-full card-shadow border border-emerald-50 dark:bg-dark-card dark:border-dark-border">
+                    <canvas id="moleculeCanvas" width="400" height="400" class="w-full h-auto rounded-full molecule-canvas cursor-grab active:cursor-grabbing"></canvas>
+                    <p class="text-center text-xs text-slate-400 mt-2 pb-2">Metano (CH₄) - Arrastra para girar</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN DE ENLACES (TEMARIO) -->
+        <section id="temario" class="mb-16">
+            <div class="text-center mb-10">
+                <h2 class="text-3xl font-bold mb-2 dark:text-white">Ruta de Aprendizaje</h2>
+                <p class="text-slate-500 dark:text-slate-400">Selecciona el módulo que deseas estudiar en nuestra plataforma de Google Sites.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <!-- CARD 1: Hidrocarburos -->
+                <a href="/guias-estudio/quimica-segundaria/quimca-organica/hidrocarburos" target="_blank" class="topic-card bg-white p-6 rounded-3xl border border-slate-200 dark:bg-dark-card dark:border-dark-border shadow-sm group">
+                    <div class="w-12 h-12 bg-gray-100 dark:bg-slate-700 rounded-2xl flex items-center justify-center text-2xl mb-4 group-hover:bg-slate-800 group-hover:text-white transition">⛽</div>
+                    <h3 class="font-bold text-xl mb-2 dark:text-white group-hover:text-organic transition">Hidrocarburos</h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 mb-4">La base de todo. Estudia Alcanos, Alquenos, Alquinos y Aromáticos.</p>
+                    <div class="text-xs font-bold text-organic uppercase tracking-wider flex items-center gap-1">
+                        Ir a la lección 
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
+                    </div>
+                </a>
+
+                <!-- CARD 2: Grupos Funcionales -->
+                <a href="/guias-estudio/quimica-segundaria/quimca-organica/funciones-oxigenadas" target="_blank" class="topic-card bg-white p-6 rounded-3xl border border-slate-200 dark:bg-dark-card dark:border-dark-border shadow-sm group">
+                    <div class="w-12 h-12 bg-red-50 dark:bg-red-900/20 rounded-2xl flex items-center justify-center text-2xl mb-4 group-hover:bg-red-600 group-hover:text-white transition">🍷</div>
+                    <h3 class="font-bold text-xl mb-2 dark:text-white group-hover:text-red-500 transition">Funciones Oxigenadas</h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 mb-4">Alcoholes, Éteres, Aldehídos, Cetonas y Ácidos Carboxílicos.</p>
+                    <div class="text-xs font-bold text-red-500 uppercase tracking-wider flex items-center gap-1">
+                        Ir a la lección 
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
+                    </div>
+                </a>
+
+                <!-- CARD 3: Isomería y Nomenclatura -->
+                <a href="/guias-estudio/quimica-segundaria/quimca-organica/nomenclatura" target="_blank" class="topic-card bg-white p-6 rounded-3xl border border-slate-200 dark:bg-dark-card dark:border-dark-border shadow-sm group">
+                    <div class="w-12 h-12 bg-blue-50 dark:bg-blue-900/20 rounded-2xl flex items-center justify-center text-2xl mb-4 group-hover:bg-blue-600 group-hover:text-white transition">🏷️</div>
+                    <h3 class="font-bold text-xl mb-2 dark:text-white group-hover:text-blue-500 transition">Nomenclatura IUPAC</h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 mb-4">Aprende a nombrar compuestos y entender la Isomería.</p>
+                    <div class="text-xs font-bold text-blue-500 uppercase tracking-wider flex items-center gap-1">
+                        Ir a la lección 
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
+                    </div>
+                </a>
+
+                <!-- CARD 4: Biomoléculas -->
+                <a href="/guias-estudio/quimica-segundaria/quimca-organica/biomoleculas" target="_blank" class="topic-card bg-white p-6 rounded-3xl border border-slate-200 dark:bg-dark-card dark:border-dark-border shadow-sm group">
+                    <div class="w-12 h-12 bg-green-50 dark:bg-green-900/20 rounded-2xl flex items-center justify-center text-2xl mb-4 group-hover:bg-green-600 group-hover:text-white transition">🧬</div>
+                    <h3 class="font-bold text-xl mb-2 dark:text-white group-hover:text-green-500 transition">Biomoléculas</h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 mb-4">La química de la vida: Carbohidratos, Lípidos, Proteínas y ADN.</p>
+                    <div class="text-xs font-bold text-green-500 uppercase tracking-wider flex items-center gap-1">
+                        Ir a la lección 
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
+                    </div>
+                </a>
+
+                <!-- CARD 5: Reacciones -->
+                <a href="/guias-estudio/quimica-segundaria/quimca-organica/reacciones-organicas" target="_blank" class="topic-card bg-white p-6 rounded-3xl border border-slate-200 dark:bg-dark-card dark:border-dark-border shadow-sm group">
+                    <div class="w-12 h-12 bg-purple-50 dark:bg-purple-900/20 rounded-2xl flex items-center justify-center text-2xl mb-4 group-hover:bg-purple-600 group-hover:text-white transition">💥</div>
+                    <h3 class="font-bold text-xl mb-2 dark:text-white group-hover:text-purple-500 transition">Reacciones Orgánicas</h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 mb-4">Sustitución, Adición, Eliminación y mecanismos básicos.</p>
+                    <div class="text-xs font-bold text-purple-500 uppercase tracking-wider flex items-center gap-1">
+                        Ir a la lección 
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- INFORMACIÓN SOBRE EL CARBONO -->
+        <section id="carbono" class="mb-16 bg-white rounded-3xl p-8 md:p-12 card-shadow border border-slate-100 dark:bg-dark-card dark:border-dark-border">
+            <h2 class="text-3xl font-bold mb-6 flex items-center gap-3 dark:text-white">
+                <span class="text-organic">⚡</span> ¿Por qué el Carbono?
+            </h2>
+            <div class="grid lg:grid-cols-2 gap-12">
+                <div class="space-y-6">
+                    <p class="text-slate-600 dark:text-slate-400">
+                        La química orgánica se define como la química de los compuestos del carbono. Pero, ¿qué hace al carbono tan especial?
+                    </p>
+                    <div class="p-6 bg-emerald-50 dark:bg-emerald-900/10 rounded-2xl border-l-8 border-organic">
+                        <h4 class="font-bold text-lg mb-2 text-organic-dark dark:text-organic-light">Tetravalencia</h4>
+                        <p class="text-sm text-slate-700 dark:text-slate-300">
+                            El carbono tiene 4 electrones de valencia y puede formar 4 enlaces covalentes fuertes. Esto le permite crear esqueletos complejos, anillos y cadenas infinitas (concatenación).
+                        </p>
+                    </div>
+                </div>
+                <div class="bg-slate-50 dark:bg-slate-900 p-8 rounded-3xl border border-slate-200 dark:border-slate-800">
+                    <h3 class="font-bold text-xl mb-4 dark:text-white">Características Clave</h3>
+                    <ul class="space-y-3 text-sm text-slate-600 dark:text-slate-400">
+                        <li class="hex-bullet">Forma enlaces simples, dobles y triples.</li>
+                        <li class="hex-bullet">Se une fuertemente a H, O, N, S, P y Halógenos.</li>
+                        <li class="hex-bullet">Es la base estructural de todas las biomoléculas conocidas.</li>
+                        <li class="hex-bullet">Existen más de 10 millones de compuestos orgánicos.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <section class="bg-slate-900 text-white rounded-3xl p-8 md:p-12 overflow-hidden relative border border-slate-800">
+            <div class="absolute -bottom-10 -right-10 w-40 h-40 bg-organic rounded-full opacity-20"></div>
+            <div class="relative z-10 flex flex-col md:flex-row justify-between items-start md:items-center gap-8">
+                <div class="max-w-md">
+                    <h2 class="text-3xl font-bold mb-2 text-organic-light">Prof. Carlos Alberto Martinez Sibaja</h2>
+                    <p class="text-slate-400">Material de apoyo para la asignatura de Química Orgánica. Contáctame para clases particulares.</p>
+                </div>
+                <div class="space-y-4 w-full md:w-auto">
+                    <div class="flex items-center gap-4 bg-slate-800 p-4 rounded-2xl border border-slate-700">
+                        <div class="w-10 h-10 bg-emerald-500/10 text-emerald-400 rounded-full flex items-center justify-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
+                        </div>
+                        <a href="mailto:carlossibaja644@gmail.com" class="text-sm font-bold hover:text-emerald-400 transition">carlossibaja644@gmail.com</a>
+                    </div>
+                    <div class="flex items-center gap-4 bg-slate-800 p-4 rounded-2xl border border-slate-700">
+                        <div class="w-10 h-10 bg-green-500/10 text-green-400 rounded-full flex items-center justify-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" /></svg>
+                        </div>
+                        <span class="text-sm font-bold">Cel: 3103106954</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="py-12 text-center text-slate-400 text-sm">
+        <p>&copy; 2026 - Guía Interactiva de Química Orgánica - Prof. Carlos Alberto Martinez Sibaja</p>
+    </footer>
+
+    <script>
+        // Lógica de Modo Noche
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const darkIcon = document.getElementById('theme-toggle-dark-icon');
+        const lightIcon = document.getElementById('theme-toggle-light-icon');
+
+        function toggleTheme() {
+            if (document.documentElement.classList.contains('dark')) {
+                document.documentElement.classList.remove('dark');
+                localStorage.setItem('theme', 'light');
+                darkIcon.classList.remove('hidden');
+                lightIcon.classList.add('hidden');
+            } else {
+                document.documentElement.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+                darkIcon.classList.add('hidden');
+                lightIcon.classList.remove('hidden');
+            }
+        }
+
+        if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+            lightIcon.classList.remove('hidden');
+        } else {
+            document.documentElement.classList.remove('dark');
+            darkIcon.classList.remove('hidden');
+        }
+        themeToggleBtn.addEventListener('click', toggleTheme);
+
+        // --- ANIMACIÓN 3D SIMPLE (CANVAS) ---
+        // Dibuja una molécula de Metano (CH4) giratoria
+        const canvas = document.getElementById('moleculeCanvas');
+        const ctx = canvas.getContext('2d');
+        let angleX = 0;
+        let angleY = 0;
+        
+        // Estructura del Metano (Tetraedro)
+        // Coordenadas relativas
+        const atoms = [
+            { x: 0, y: 0, z: 0, color: '#333333', size: 25 }, // Carbono (Centro)
+            { x: 100, y: 100, z: 100, color: '#e2e8f0', size: 15 }, // H1
+            { x: -100, y: -100, z: 100, color: '#e2e8f0', size: 15 }, // H2
+            { x: -100, y: 100, z: -100, color: '#e2e8f0', size: 15 }, // H3
+            { x: 100, y: -100, z: -100, color: '#e2e8f0', size: 15 }  // H4
+        ];
+        
+        // Enlaces (Índices de átomos)
+        const bonds = [
+            [0, 1], [0, 2], [0, 3], [0, 4]
+        ];
+
+        let isDragging = false;
+        let lastX, lastY;
+
+        canvas.addEventListener('mousedown', (e) => {
+            isDragging = true;
+            lastX = e.offsetX;
+            lastY = e.offsetY;
+        });
+
+        window.addEventListener('mouseup', () => isDragging = false);
+
+        canvas.addEventListener('mousemove', (e) => {
+            if (isDragging) {
+                const deltaX = e.offsetX - lastX;
+                const deltaY = e.offsetY - lastY;
+                angleY += deltaX * 0.01;
+                angleX += deltaY * 0.01;
+                lastX = e.offsetX;
+                lastY = e.offsetY;
+            }
+        });
+
+        function project(x, y, z) {
+            // Rotación Y
+            let x1 = x * Math.cos(angleY) - z * Math.sin(angleY);
+            let z1 = z * Math.cos(angleY) + x * Math.sin(angleY);
+            // Rotación X
+            let y2 = y * Math.cos(angleX) - z1 * Math.sin(angleX);
+            let z2 = z1 * Math.cos(angleX) + y * Math.sin(angleX);
+            
+            // Perspectiva simple
+            const scale = 300 / (300 + z2);
+            return {
+                x: x1 * scale + canvas.width / 2,
+                y: y2 * scale + canvas.height / 2,
+                scale: scale,
+                z: z2
+            };
+        }
+
+        function draw() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            // Proyectar todos los puntos
+            const projectedAtoms = atoms.map(atom => {
+                return { ...project(atom.x, atom.y, atom.z), color: atom.color, size: atom.size };
+            });
+
+            // Dibujar enlaces (detrás de los átomos)
+            ctx.strokeStyle = '#94a3b8';
+            ctx.lineWidth = 4;
+            bonds.forEach(pair => {
+                const p1 = projectedAtoms[pair[0]];
+                const p2 = projectedAtoms[pair[1]];
+                ctx.beginPath();
+                ctx.moveTo(p1.x, p1.y);
+                ctx.lineTo(p2.x, p2.y);
+                ctx.stroke();
+            });
+
+            // Ordenar por profundidad (Z) para dibujar los lejanos primero
+            projectedAtoms.sort((a, b) => a.z - b.z);
+
+            // Dibujar átomos
+            projectedAtoms.forEach(atom => {
+                ctx.beginPath();
+                ctx.arc(atom.x, atom.y, atom.size * atom.scale, 0, Math.PI * 2);
+                
+                // Gradiente para efecto 3D
+                const grad = ctx.createRadialGradient(
+                    atom.x - atom.size*0.3, atom.y - atom.size*0.3, atom.size*0.1,
+                    atom.x, atom.y, atom.size * atom.scale
+                );
+                grad.addColorStop(0, '#fff');
+                grad.addColorStop(1, atom.color);
+                
+                ctx.fillStyle = grad;
+                ctx.fill();
+                ctx.strokeStyle = 'rgba(0,0,0,0.1)';
+                ctx.stroke();
+            });
+            
+            // Rotación automática suave si no se arrastra
+            if (!isDragging) {
+                angleY += 0.005;
+            }
+
+            requestAnimationFrame(draw);
+        }
+
+        draw();
+    </script>
+
+  <script defer src="/assets/site-shell.js"></script>
+</body>
+</html>

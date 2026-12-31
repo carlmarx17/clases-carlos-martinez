@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Álgebra Lineal | Matrices y Determinantes</title>
+    <style>
+        /* --- VARIABLES ÁLGEBRA LINEAL (COHERENTES CON PÁGINA PRINCIPAL) --- */
+        :root {
+            --color-matematico: #4361ee;
+            --color-matematico-claro: #4895ef;
+            --color-matematico-intenso: #3a0ca3;
+            --color-vector: #f9c74f;
+            --color-vector-intenso: #ffd500;
+            --color-matriz: #7209b7;
+            --color-transformacion: #4cc9f0;
+            --color-sistema: #f72585;
+            --color-determinante: #f8961e;
+            --color-fondo: #f8f9fa;
+            --color-texto: #212529;
+            --color-blanco: #ffffff;
+            --color-gris: #6c757d;
+            --color-gris-claro: #e9ecef;
+            
+            /* Gradientes */
+            --gradiente-matematico: linear-gradient(135deg, var(--color-matematico), var(--color-matriz));
+            --gradiente-vector: linear-gradient(135deg, var(--color-vector), var(--color-vector-intenso));
+            --gradiente-matriz: linear-gradient(135deg, var(--color-matriz), var(--color-matematico-claro));
+            --gradiente-sistema: linear-gradient(135deg, var(--color-sistema), var(--color-matriz));
+            --gradiente-determinante: linear-gradient(135deg, var(--color-determinante), var(--color-vector-intenso));
+            
+            /* Sombras */
+            --sombra-suave: 0 5px 15px rgba(67, 97, 238, 0.1);
+            --sombra-media: 0 8px 25px rgba(67, 97, 238, 0.15);
+            --sombra-fuerte: 0 12px 30px rgba(67, 97, 238, 0.2);
+            
+            /* Bordes */
+            --borde-redondeado-lg: 18px;
+            --borde-redondeado-md: 12px;
+            --borde-redondeado-sm: 8px;
+            
+            /* Transiciones */
+            --transicion: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .modo-oscuro {
+            --color-matematico: #5a7dff;
+            --color-matematico-claro: #6a8eff;
+            --color-matematico-intenso: #7d9eff;
+            --color-vector: #ffd95a;
+            --color-matriz: #9d4edd;
+            --color-transformacion: #56cfe1;
+            --color-sistema: #ff5d8f;
+            --color-determinante: #ffaa5a;
+            --color-fondo: #121212;
+            --color-texto: #e0e0e0;
+            --color-blanco: #1e1e1e;
+            --color-gris: #a0a0a0;
+            --color-gris-claro: #2d2d2d;
+            
+            --sombra-suave: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        /* --- ESTILOS BASE --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', 'Inter', system-ui, sans-serif;
+            background-color: var(--color-fondo);
+            color: var(--color-texto);
+            line-height: 1.6;
+            transition: background-color 0.5s ease, color 0.5s ease;
+            min-height: 100vh;
+        }
+
+        .contenedor {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px 40px;
+        }
+
+        /* --- NAVBAR --- */
+        .navbar {
+            background-color: var(--color-blanco);
+            padding: 15px 30px;
+            border-radius: 50px;
+            margin: 20px auto;
+            box-shadow: var(--sombra-media);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1100px;
+            position: sticky;
+            top: 20px;
+            z-index: 1000;
+        }
+
+        .logo { 
+            font-size: 1.5rem; 
+            font-weight: 800; 
+            color: var(--color-matematico); 
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo:hover { text-decoration: none; }
+        
+        .boton-modo {
+            background: var(--color-gris-claro);
+            border: none;
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            color: var(--color-texto);
+            font-weight: bold;
+            transition: var(--transicion);
+        }
+        
+        .boton-modo:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--sombra-suave);
+        }
+
+        .boton-volver {
+            background: var(--color-gris-claro);
+            border: none;
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            color: var(--color-texto);
+            font-weight: bold;
+            transition: var(--transicion);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.9rem;
+        }
+        
+        .boton-volver:hover {
+            background: var(--color-matematico-claro);
+            color: white;
+        }
+
+        /* --- HERO --- */
+        .hero {
+            background: var(--gradiente-matriz);
+            color: white;
+            padding: 80px 20px;
+            border-radius: var(--borde-redondeado-lg);
+            text-align: center;
+            margin-bottom: 50px;
+            box-shadow: var(--sombra-fuerte);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url('https://latex.codecogs.com/svg.latex?\Large&space;\begin{pmatrix}&space;a_{11}&space;&&space;a_{12}&space;&&space;\cdots&space;&&space;a_{1n}&space;\\&space;a_{21}&space;&&space;a_{22}&space;&&space;\cdots&space;&&space;a_{2n}&space;\\&space;\vdots&space;&&space;\vdots&space;&&space;\ddots&space;&&space;\vdots&space;\\&space;a_{m1}&space;&&space;a_{m2}&space;&&space;\cdots&space;&&space;a_{mn}&space;\end{pmatrix}');
+            background-size: 400px;
+            background-repeat: repeat;
+            opacity: 0.1;
+        }
+
+        .hero h1 { 
+            font-size: 3rem; 
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* --- ECUACIONES MEJORADAS (LATEX IMG) --- */
+        .formula-img {
+            vertical-align: middle;
+            max-width: 100%;
+            height: auto;
+            filter: none;
+            transition: filter 0.3s ease;
+        }
+
+        /* TRUCO PARA MODO OSCURO: INVERTIR COLORES DE LA IMAGEN */
+        .modo-oscuro .formula-img {
+            filter: invert(1);
+        }
+
+        .contenedor-formula {
+            background: var(--color-blanco);
+            padding: 25px;
+            border-radius: var(--borde-redondeado-md);
+            margin: 20px 0;
+            box-shadow: var(--sombra-suave);
+            text-align: center;
+            border-left: 5px solid var(--color-matematico);
+            overflow-x: auto;
+            position: relative;
+        }
+
+        .contenedor-formula.matriz { border-left-color: var(--color-matriz); }
+        .contenedor-formula.determinante { border-left-color: var(--color-determinante); }
+        .contenedor-formula.inversa { border-left-color: var(--color-sistema); }
+
+        /* --- TARJETAS --- */
+        .grid-2 { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); 
+            gap: 30px; 
+            margin-bottom: 50px; 
+        }
+        
+        .grid-3 { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+            gap: 25px; 
+            margin-bottom: 50px; 
+        }
+        
+        .tarjeta {
+            background: var(--color-blanco);
+            padding: 30px;
+            border-radius: var(--borde-redondeado-lg);
+            box-shadow: var(--sombra-suave);
+            transition: var(--transicion);
+            border-top: 5px solid var(--color-matematico);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .tarjeta:hover { 
+            transform: translateY(-5px); 
+            box-shadow: var(--sombra-media); 
+        }
+        
+        .tarjeta.matriz { border-top-color: var(--color-matriz); }
+        .tarjeta.determinante { border-top-color: var(--color-determinante); }
+        .tarjeta.inversa { border-top-color: var(--color-sistema); }
+
+        .etiqueta {
+            background: var(--color-matematico);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+        .etiqueta.matriz { background: var(--color-matriz); color: white; }
+        .etiqueta.determinante { background: var(--color-determinante); color: #333; }
+        .etiqueta.inversa { background: var(--color-sistema); color: white; }
+
+        /* --- TABLA --- */
+        .tabla-contenedor {
+            overflow-x: auto;
+            background: var(--color-blanco);
+            border-radius: var(--borde-redondeado-lg);
+            padding: 20px;
+            box-shadow: var(--sombra-suave);
+            margin: 30px 0;
+        }
+        
+        table { width: 100%; border-collapse: collapse; }
+        th { background: var(--gradiente-matriz); color: white; padding: 15px; text-align: left; }
+        td { padding: 15px; border-bottom: 1px solid var(--color-gris-claro); }
+        
+        /* --- EJERCICIO INTERACTIVO --- */
+        .ejercicio {
+            background: var(--color-blanco);
+            border-radius: var(--borde-redondeado-lg);
+            padding: 30px;
+            margin: 40px 0;
+            box-shadow: var(--sombra-media);
+            border-left: 5px solid var(--color-matematico);
+        }
+
+        .paso-solucion {
+            margin: 15px 0;
+            padding-left: 20px;
+            border-left: 3px solid var(--color-matematico);
+        }
+
+        .boton-solucion {
+            background: var(--color-matematico);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 15px;
+            transition: var(--transicion);
+        }
+        
+        .boton-solucion:hover {
+            background: var(--color-matematico-intenso);
+            transform: translateY(-2px);
+        }
+
+        /* --- VISOR MATRICES INTERACTIVO --- */
+        .visor-matriz {
+            background: var(--color-gris-claro);
+            border-radius: var(--borde-redondeado-md);
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+        }
+        
+        .matriz-input {
+            width: 60px;
+            height: 40px;
+            text-align: center;
+            font-size: 1.2rem;
+            border: 2px solid var(--color-matriz);
+            border-radius: var(--borde-redondeado-sm);
+            margin: 5px;
+            background: var(--color-blanco);
+            color: var(--color-texto);
+        }
+        
+        .matriz-input:focus {
+            outline: none;
+            border-color: var(--color-matematico-intenso);
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2);
+        }
+        
+        .boton-calcular {
+            background: var(--color-matriz);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 15px;
+            transition: var(--transicion);
+        }
+        
+        .boton-calcular:hover {
+            background: var(--color-matematico-intenso);
+            transform: translateY(-2px);
+        }
+        
+        .resultado {
+            background: var(--color-blanco);
+            border-radius: var(--borde-redondeado-md);
+            padding: 20px;
+            margin-top: 20px;
+            border-left: 5px solid var(--color-determinante);
+            font-weight: bold;
+            text-align: center;
+            font-size: 1.2rem;
+            display: none;
+        }
+
+        /* --- PROGRESO --- */
+        .progreso-contenedor {
+            margin: 30px 0;
+            background: var(--color-blanco);
+            border-radius: var(--borde-redondeado-lg);
+            padding: 20px;
+            box-shadow: var(--sombra-suave);
+        }
+        
+        .progreso-titulo {
+            margin-bottom: 15px;
+            color: var(--color-matriz);
+        }
+        
+        .progreso-bar {
+            height: 10px;
+            background: var(--color-gris-claro);
+            border-radius: 5px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+        
+        .progreso-fill {
+            height: 100%;
+            background: var(--gradiente-matriz);
+            width: 0%;
+            transition: width 1s ease;
+        }
+        
+        .progreso-texto {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            color: var(--color-gris);
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .grid-2, .grid-3 { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 2rem; }
+            .navbar { flex-direction: column; gap: 15px; align-items: stretch; }
+            .botones-nav { display: flex; justify-content: space-between; }
+        }
+    </style>
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/assets/site-shell.css">
+  <meta name="site-route" content="/guias-estudio/matematicas-universitarias/algebra-lineal/matrices-y-determinantes">
+  <meta name="site-category" content="Matemáticas">
+  <meta name="site-label" content="Matrices y Determinantes">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">
+            <span>⟵</span>
+            <span>Matrices y Determinantes</span>
+        </div>
+        <div class="botones-nav">
+            <a href="/" class="boton-volver">🏠 Principal</a>
+            <button class="boton-modo" id="botonModo">🌙 Modo Noche</button>
+        </div>
+    </nav>
+
+    <div class="contenedor">
+        
+        <header class="hero">
+            <h1>Matrices y Determinantes</h1>
+            <p>Explora la teoría, propiedades y aplicaciones de las matrices y determinantes en álgebra lineal.</p>
+        </header>
+
+        <div class="progreso-contenedor">
+            <h3 class="progreso-titulo">Tu progreso en este tema</h3>
+            <div class="progreso-bar">
+                <div class="progreso-fill" id="progresoFill"></div>
+            </div>
+            <div class="progreso-texto">
+                <span>0% Completado</span>
+                <span id="progresoPorcentaje">0%</span>
+            </div>
+        </div>
+
+        <h2 style="color: var(--color-matriz); margin-bottom: 20px; text-align: center;">1. Tipos de Matrices</h2>
+        
+        <div class="grid-3">
+            <div class="tarjeta matriz">
+                <span class="etiqueta matriz">Cuadrada</span>
+                <h3>Matriz Cuadrada</h3>
+                <p>Matriz con el mismo número de filas que de columnas (n×n).</p>
+                <div style="margin-top: 20px; flex-grow: 1; display: flex; align-items: center; justify-content: center;">
+                    <img src="https://latex.codecogs.com/svg.latex?\Large&space;A_{n\times&space;n}&space;=&space;\begin{pmatrix}&space;a_{11}&space;&&space;\cdots&space;&&space;a_{1n}&space;\\&space;\vdots&space;&&space;\ddots&space;&&space;\vdots&space;\\&space;a_{n1}&space;&&space;\cdots&space;&&space;a_{nn}&space;\end{pmatrix}" 
+                         alt="Matriz cuadrada" class="formula-img">
+                </div>
+            </div>
+
+            <div class="tarjeta">
+                <span class="etiqueta">Identidad</span>
+                <h3>Matriz Identidad</h3>
+                <p>Matriz cuadrada con 1's en la diagonal y 0's en las demás posiciones.</p>
+                <div style="margin-top: 20px; flex-grow: 1; display: flex; align-items: center; justify-content: center;">
+                    <img src="https://latex.codecogs.com/svg.latex?\Large&space;I_3&space;=&space;\begin{pmatrix}&space;1&space;&&space;0&space;&&space;0&space;\\&space;0&space;&&space;1&space;&&space;0&space;\\&space;0&space;&&space;0&space;&&space;1&space;\end{pmatrix}" 
+                         alt="Matriz identidad" class="formula-img">
+                </div>
+            </div>
+
+            <div class="tarjeta matriz">
+                <span class="etiqueta matriz">Triangular</span>
+                <h3>Matriz Triangular</h3>
+                <p>Matriz cuadrada donde todos los elementos por encima o por debajo de la diagonal son cero.</p>
+                <div style="margin-top: 20px; flex-grow: 1; display: flex; align-items: center; justify-content: center;">
+                    <img src="https://latex.codecogs.com/svg.latex?\Large&space;T&space;=&space;\begin{pmatrix}&space;a_{11}&space;&&space;0&space;&&space;0&space;\\&space;a_{21}&space;&&space;a_{22}&space;&&space;0&space;\\&space;a_{31}&space;&&space;a_{32}&space;&&space;a_{33}&space;\end{pmatrix}" 
+                         alt="Matriz triangular" class="formula-img">
+                </div>
+            </div>
+        </div>
+
+        <h2 style="color: var(--color-determinante); margin-bottom: 20px; text-align: center;">2. Determinantes</h2>
+
+        <div class="grid-2">
+            <div class="tarjeta determinante">
+                <span class="etiqueta determinante">Definición</span>
+                <h3>¿Qué es un Determinante?</h3>
+                <p>El determinante es un valor escalar que se calcula a partir de los elementos de una matriz cuadrada. Proporciona información importante sobre la matriz.</p>
+                
+                <div class="contenedor-formula determinante">
+                    <img src="https://latex.codecogs.com/svg.latex?\huge&space;\det(A)&space;=&space;|A|&space;\in&space;\mathbb{R}" 
+                         alt="Determinante de A" class="formula-img">
+                </div>
+                
+                <p><strong>Interpretación geométrica:</strong> El valor absoluto del determinante de una matriz 2×2 representa el área del paralelogramo formado por sus vectores columna.</p>
+            </div>
+
+            <div class="tarjeta">
+                <span class="etiqueta">Cálculo</span>
+                <h3>Determinantes 2×2 y 3×3</h3>
+                
+                <div style="margin-bottom: 20px;">
+                    <p><strong>Para matriz 2×2:</strong></p>
+                    <div class="contenedor-formula">
+                        <img src="https://latex.codecogs.com/svg.latex?\Large&space;\det\begin{pmatrix}&space;a&space;&&space;b&space;\\&space;c&space;&&space;d&space;\end{pmatrix}&space;=&space;ad&space;-&space;bc" 
+                             alt="Determinante 2x2" class="formula-img">
+                    </div>
+                </div>
+                
+                <div>
+                    <p><strong>Para matriz 3×3 (Regla de Sarrus):</strong></p>
+                    <div class="contenedor-formula">
+                        <img src="https://latex.codecogs.com/svg.latex?\large&space;\begin{vmatrix}&space;a&space;&&space;b&space;&&space;c&space;\\&space;d&space;&&space;e&space;&&space;f&space;\\&space;g&space;&&space;h&space;&&space;i&space;\end{vmatrix}&space;=&space;a(ei-fh)-b(di-fg)+c(dh-eg)" 
+                             alt="Determinante 3x3" class="formula-img">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <h2 style="color: var(--color-matriz); margin-bottom: 20px; text-align: center;">3. Propiedades de los Determinantes</h2>
+        
+        <div class="tabla-contenedor">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Propiedad</th>
+                        <th>Descripción</th>
+                        <th>Fórmula</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Linealidad</strong></td>
+                        <td>El determinante es lineal en cada fila y columna</td>
+                        <td><img src="https://latex.codecogs.com/svg.latex?\small&space;\det(\dots,\lambda\vec{v}_i+\vec{w}_i,\dots)=\lambda\det(\dots,\vec{v}_i,\dots)+\det(\dots,\vec{w}_i,\dots)" class="formula-img"></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Intercambio</strong></td>
+                        <td>Al intercambiar dos filas, el determinante cambia de signo</td>
+                        <td><img src="https://latex.codecogs.com/svg.latex?\small&space;\det(\dots,\vec{v}_i,\dots,\vec{v}_j,\dots)=-\det(\dots,\vec{v}_j,\dots,\vec{v}_i,\dots)" class="formula-img"></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Matriz singular</strong></td>
+                        <td>Si una fila/columna es combinación lineal de otras, el determinante es cero</td>
+                        <td><img src="https://latex.codecogs.com/svg.latex?\small&space;\text{Si}&space;\vec{v}_i=\sum_{j\neq&space;i}\alpha_j\vec{v}_j&space;\Rightarrow&space;\det(A)=0" class="formula-img"></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Producto</strong></td>
+                        <td>El determinante del producto es el producto de los determinantes</td>
+                        <td><img src="https://latex.codecogs.com/svg.latex?\small&space;\det(AB)=\det(A)\det(B)" class="formula-img"></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Transpuesta</strong></td>
+                        <td>El determinante de una matriz es igual al de su transpuesta</td>
+                        <td><img src="https://latex.codecogs.com/svg.latex?\small&space;\det(A)=\det(A^T)" class="formula-img"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="ejercicio">
+            <h3 style="color: var(--color-determinante);">✏️ Calculadora de Determinantes 2×2</h3>
+            <p><strong>Ingresa los valores de una matriz 2×2 y calcula su determinante:</strong></p>
+            
+            <div class="visor-matriz">
+                <div style="display: inline-block; margin: 20px 0;">
+                    <span style="font-size: 2rem; vertical-align: middle; margin: 0 10px;">|</span>
+                    <input type="number" id="a11" class="matriz-input" value="3" step="any">
+                    <input type="number" id="a12" class="matriz-input" value="1" step="any">
+                    <span style="font-size: 2rem; vertical-align: middle; margin: 0 10px;">|</span>
+                    <br>
+                    <span style="font-size: 2rem; vertical-align: middle; margin: 0 10px;">|</span>
+                    <input type="number" id="a21" class="matriz-input" value="2" step="any">
+                    <input type="number" id="a22" class="matriz-input" value="4" step="any">
+                    <span style="font-size: 2rem; vertical-align: middle; margin: 0 10px;">|</span>
+                </div>
+                
+                <div>
+                    <button class="boton-calcular" id="calcularDeterminante">Calcular Determinante</button>
+                </div>
+                
+                <div id="resultadoDeterminante" class="resultado">
+                    <!-- Resultado aparecerá aquí -->
+                </div>
+            </div>
+            
+            <div class="paso-solucion" id="solucionDeterminante" style="display: none;">
+                <p><strong>Paso 1:</strong> Fórmula para determinante 2×2:</p>
+                <img src="https://latex.codecogs.com/svg.latex?\large&space;\det\begin{pmatrix}&space;a&space;&&space;b&space;\\&space;c&space;&&space;d&space;\end{pmatrix}&space;=&space;ad&space;-&space;bc" class="formula-img" style="margin: 10px 0;">
+                
+                <p><strong>Paso 2:</strong> Sustituir valores:</p>
+                <p id="sustitucionValores" style="margin: 10px 0;"></p>
+                
+                <p><strong>Paso 3:</strong> Calcular resultado:</p>
+                <p id="calculoResultado" style="font-weight: bold; margin: 10px 0;"></p>
+            </div>
+        </div>
+
+        <h2 style="color: var(--color-sistema); margin-bottom: 20px; text-align: center;">4. Matriz Inversa</h2>
+        
+        <div class="grid-2">
+            <div class="tarjeta inversa">
+                <span class="etiqueta inversa">Definición</span>
+                <h3>Matriz Inversa</h3>
+                <p>Dada una matriz cuadrada A, su inversa A⁻¹ es la matriz que cumple:</p>
+                
+                <div class="contenedor-formula inversa">
+                    <img src="https://latex.codecogs.com/svg.latex?\huge&space;A&space;A^{-1}&space;=&space;A^{-1}&space;A&space;=&space;I" 
+                         alt="Matriz inversa" class="formula-img">
+                </div>
+                
+                <p><strong>Condición de existencia:</strong> Una matriz tiene inversa si y solo si su determinante es diferente de cero (matriz no singular).</p>
+                
+                <div style="margin-top: 20px; text-align: center;">
+                    <img src="https://latex.codecogs.com/svg.latex?\Large&space;\det(A)&space;\neq&space;0&space;\Leftrightarrow&space;A^{-1}&space;\text{existe}" 
+                         class="formula-img">
+                </div>
+            </div>
+
+            <div class="tarjeta">
+                <span class="etiqueta">Cálculo</span>
+                <h3>Inversa de Matriz 2×2</h3>
+                
+                <div class="contenedor-formula">
+                    <img src="https://latex.codecogs.com/svg.latex?\Large&space;A^{-1}&space;=&space;\frac{1}{\det(A)}&space;\begin{pmatrix}&space;d&space;&&space;-b&space;\\&space;-c&space;&&space;a&space;\end{pmatrix}" 
+                         alt="Inversa 2x2" class="formula-img">
+                </div>
+                
+                <p style="margin-top: 15px;"><strong>Ejemplo:</strong></p>
+                <div style="text-align: center; margin-top: 15px;">
+                    <img src="https://latex.codecogs.com/svg.latex?\large&space;\begin{pmatrix}&space;3&space;&&space;1&space;\\&space;2&space;&&space;4&space;\end{pmatrix}^{-1}&space;=&space;\frac{1}{10}&space;\begin{pmatrix}&space;4&space;&&space;-1&space;\\&space;-2&space;&&space;3&space;\end{pmatrix}&space;=&space;\begin{pmatrix}&space;0.4&space;&&space;-0.1&space;\\&space;-0.2&space;&&space;0.3&space;\end{pmatrix}" 
+                         class="formula-img">
+                </div>
+            </div>
+        </div>
+
+        <h2 style="color: var(--color-matematico); margin-bottom: 20px; text-align: center;">5. Ejercicios Resueltos</h2>
+        
+        <div class="grid-2">
+            <div class="ejercicio">
+                <h3 style="color: var(--color-matriz);">Ejercicio 1: Determinante de matriz 3×3</h3>
+                <p><strong>Problema:</strong> Calcular el determinante de <img src="https://latex.codecogs.com/svg.latex?\large&space;A&space;=&space;\begin{pmatrix}&space;2&space;&&space;1&space;&&space;3&space;\\&space;0&space;&&space;4&space;&&space;-1&space;\\&space;5&space;&&space;-2&space;&&space;2&space;\end{pmatrix}" class="formula-img" style="vertical-align: middle;">.</p>
+                
+                <button class="boton-solucion" onclick="mostrarSolucion(1)">Ver Solución</button>
+                
+                <div id="solucionEjercicio1" style="display: none; margin-top: 20px;">
+                    <div class="paso-solucion">
+                        <p><strong>Paso 1:</strong> Aplicar la regla de Sarrus:</p>
+                        <img src="https://latex.codecogs.com/svg.latex?\large&space;\det(A)&space;=&space;2\cdot4\cdot2&space;&plus;&space;1\cdot(-1)\cdot5&space;&plus;&space;3\cdot0\cdot(-2)&space;-&space;3\cdot4\cdot5&space;-&space;2\cdot(-1)\cdot(-2)&space;-&space;1\cdot0\cdot2" 
+                             class="formula-img" style="margin: 10px 0;">
+                    </div>
+                    
+                    <div class="paso-solucion">
+                        <p><strong>Paso 2:</strong> Calcular cada término:</p>
+                        <p>16 + (-5) + 0 - 60 - 4 - 0</p>
+                    </div>
+                    
+                    <div class="paso-solucion">
+                        <p><strong>Paso 3:</strong> Sumar y restar:</p>
+                        <p>16 - 5 = 11<br>11 - 60 = -49<br>-49 - 4 = -53</p>
+                    </div>
+                    
+                    <div style="text-align: center; background: var(--color-matematico); color: white; padding: 15px; border-radius: var(--borde-redondeado-sm); margin-top: 20px;">
+                        <p><strong>Solución:</strong> det(A) = -53</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ejercicio">
+                <h3 style="color: var(--color-sistema);">Ejercicio 2: Matriz Inversa</h3>
+                <p><strong>Problema:</strong> Encontrar la inversa de <img src="https://latex.codecogs.com/svg.latex?\large&space;B&space;=&space;\begin{pmatrix}&space;1&space;&&space;2&space;\\&space;3&space;&&space;4&space;\end{pmatrix}" class="formula-img" style="vertical-align: middle;">.</p>
+                
+                <button class="boton-solucion" onclick="mostrarSolucion(2)">Ver Solución</button>
+                
+                <div id="solucionEjercicio2" style="display: none; margin-top: 20px;">
+                    <div class="paso-solucion">
+                        <p><strong>Paso 1:</strong> Calcular el determinante:</p>
+                        <img src="https://latex.codecogs.com/svg.latex?\large&space;\det(B)&space;=&space;(1\cdot4)&space;-&space;(2\cdot3)&space;=&space;4&space;-&space;6&space;=&space;-2" 
+                             class="formula-img" style="margin: 10px 0;">
+                    </div>
+                    
+                    <div class="paso-solucion">
+                        <p><strong>Paso 2:</strong> Aplicar fórmula para inversa 2×2:</p>
+                        <img src="https://latex.codecogs.com/svg.latex?\large&space;B^{-1}&space;=&space;\frac{1}{-2}&space;\begin{pmatrix}&space;4&space;&&space;-2&space;\\&space;-3&space;&&space;1&space;\end{pmatrix}" 
+                             class="formula-img" style="margin: 10px 0;">
+                    </div>
+                    
+                    <div class="paso-solucion">
+                        <p><strong>Paso 3:</strong> Multiplicar por el escalar:</p>
+                        <img src="https://latex.codecogs.com/svg.latex?\large&space;B^{-1}&space;=&space;\begin{pmatrix}&space;-2&space;&&space;1&space;\\&space;1.5&space;&&space;-0.5&space;\end{pmatrix}" 
+                             class="formula-img" style="margin: 10px 0;">
+                    </div>
+                    
+                    <div style="text-align: center; background: var(--color-sistema); color: white; padding: 15px; border-radius: var(--borde-redondeado-sm); margin-top: 20px;">
+                        <p><strong>Solución:</strong> <img src="https://latex.codecogs.com/svg.latex?\large&space;B^{-1}&space;=&space;\begin{pmatrix}&space;-2&space;&&space;1&space;\\&space;3/2&space;&&space;-1/2&space;\end{pmatrix}" class="formula-img" style="vertical-align: middle;"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <h2 style="color: var(--color-matematico); margin-bottom: 20px; text-align: center;">6. Aplicaciones de Matrices y Determinantes</h2>
+        
+        <div class="grid-3">
+            <div class="tarjeta">
+                <h3>🔢 Sistemas de Ecuaciones</h3>
+                <p>Los determinantes permiten resolver sistemas de ecuaciones lineales mediante la regla de Cramer.</p>
+                <div style="text-align: center; margin-top: 15px;">
+                    <img src="https://latex.codecogs.com/svg.latex?\large&space;x_i&space;=&space;\frac{\det(A_i)}{\det(A)}" class="formula-img">
+                </div>
+            </div>
+            
+            <div class="tarjeta matriz">
+                <h3>📈 Transformaciones Lineales</h3>
+                <p>El determinante de una matriz de transformación representa el factor de escala del área/volumen.</p>
+                <div style="text-align: center; margin-top: 15px;">
+                    <img src="https://latex.codecogs.com/svg.latex?\large&space;\text{Área}(\text{imagen})&space;=&space;|\det(T)|\cdot\text{Área}(\text{original})" class="formula-img">
+                </div>
+            </div>
+            
+            <div class="tarjeta determinante">
+                <h3>🎯 Independencia Lineal</h3>
+                <p>El determinante permite determinar si un conjunto de vectores es linealmente independiente.</p>
+                <div style="text-align: center; margin-top: 15px;">
+                    <img src="https://latex.codecogs.com/svg.latex?\large&space;\det(\vec{v}_1,\dots,\vec{v}_n)&space;\neq&space;0&space;\Leftrightarrow&space;\text{LI}" class="formula-img">
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Modo oscuro/claro (igual que página principal)
+        const botonModo = document.getElementById('botonModo');
+        const body = document.body;
+
+        if(localStorage.getItem('tema') === 'oscuro') {
+            body.classList.add('modo-oscuro');
+            botonModo.textContent = '☀️ Modo Día';
+        }
+
+        botonModo.addEventListener('click', () => {
+            body.classList.toggle('modo-oscuro');
+            
+            if(body.classList.contains('modo-oscuro')){
+                botonModo.textContent = '☀️ Modo Día';
+                localStorage.setItem('tema', 'oscuro');
+            } else {
+                botonModo.textContent = '🌙 Modo Noche';
+                localStorage.setItem('tema', 'claro');
+            }
+        });
+
+        // Calculadora de determinante 2x2
+        const calcularDeterminanteBtn = document.getElementById('calcularDeterminante');
+        const resultadoDeterminanteDiv = document.getElementById('resultadoDeterminante');
+        const solucionDeterminanteDiv = document.getElementById('solucionDeterminante');
+        const sustitucionValoresP = document.getElementById('sustitucionValores');
+        const calculoResultadoP = document.getElementById('calculoResultado');
+        
+        calcularDeterminanteBtn.addEventListener('click', function() {
+            const a11 = parseFloat(document.getElementById('a11').value) || 0;
+            const a12 = parseFloat(document.getElementById('a12').value) || 0;
+            const a21 = parseFloat(document.getElementById('a21').value) || 0;
+            const a22 = parseFloat(document.getElementById('a22').value) || 0;
+            
+            const determinante = (a11 * a22) - (a12 * a21);
+            
+            // Mostrar resultado
+            resultadoDeterminanteDiv.innerHTML = `
+                <p>det(A) = (${a11} × ${a22}) - (${a12} × ${a21}) = ${determinante}</p>
+                <p style="margin-top: 10px; font-size: 1rem;">
+                    ${determinante === 0 ? 
+                      '⚠️ La matriz es singular (no tiene inversa)' : 
+                      '✓ La matriz es no singular (tiene inversa)'}
+                </p>
+            `;
+            resultadoDeterminanteDiv.style.display = 'block';
+            
+            // Mostrar solución paso a paso
+            sustitucionValoresP.innerHTML = `(${a11} × ${a22}) - (${a12} × ${a21})`;
+            calculoResultadoP.innerHTML = `${a11*a22} - ${a12*a21} = ${determinante}`;
+            solucionDeterminanteDiv.style.display = 'block';
+            
+            // Actualizar progreso
+            actualizarProgreso(1);
+        });
+
+        // Mostrar soluciones de ejercicios
+        function mostrarSolucion(numero) {
+            const solucionDiv = document.getElementById(`solucionEjercicio${numero}`);
+            const boton = event.target;
+            
+            if(solucionDiv.style.display === 'none' || !solucionDiv.style.display) {
+                solucionDiv.style.display = 'block';
+                boton.textContent = 'Ocultar Solución';
+                
+                // Actualizar progreso
+                actualizarProgreso(numero === 1 ? 1 : 1);
+            } else {
+                solucionDiv.style.display = 'none';
+                boton.textContent = 'Ver Solución';
+            }
+        }
+
+        // Sistema de progreso
+        function actualizarProgreso(puntos) {
+            let progresoActual = parseInt(localStorage.getItem('progresoMatrices')) || 0;
+            progresoActual += puntos;
+            
+            // Limitar a 100%
+            if(progresoActual > 100) progresoActual = 100;
+            
+            localStorage.setItem('progresoMatrices', progresoActual);
+            
+            // Actualizar visualización
+            const progresoFill = document.getElementById('progresoFill');
+            const progresoPorcentaje = document.getElementById('progresoPorcentaje');
+            
+            progresoFill.style.width = `${progresoActual}%`;
+            progresoPorcentaje.textContent = `${progresoActual}%`;
+            
+            // Actualizar texto de progreso
+            document.querySelector('.progreso-texto span:first-child').textContent = 
+                `${progresoActual}% Completado`;
+        }
+
+        // Inicializar progreso al cargar la página
+        document.addEventListener('DOMContentLoaded', function() {
+            const progresoActual = parseInt(localStorage.getItem('progresoMatrices')) || 0;
+            const progresoFill = document.getElementById('progresoFill');
+            const progresoPorcentaje = document.getElementById('progresoPorcentaje');
+            
+            // Animar la barra de progreso
+            setTimeout(() => {
+                progresoFill.style.width = `${progresoActual}%`;
+                progresoPorcentaje.textContent = `${progresoActual}%`;
+                document.querySelector('.progreso-texto span:first-child').textContent = 
+                    `${progresoActual}% Completado`;
+            }, 300);
+            
+            // Mejorar visualización de fórmulas
+            const formulas = document.querySelectorAll('.formula-img');
+            formulas.forEach(formula => {
+                const alt = formula.getAttribute('alt') || 'Fórmula matemática';
+                formula.setAttribute('title', alt);
+                formula.style.margin = '5px 0';
+            });
+        });
+
+        // Simular interacción inicial para mostrar funcionalidad
+        setTimeout(() => {
+            if (parseInt(localStorage.getItem('progresoMatrices')) === 0) {
+                // Mostrar un pequeño tutorial visual
+                const calcularBtn = document.getElementById('calcularDeterminante');
+                calcularBtn.style.boxShadow = '0 0 0 3px rgba(114, 9, 183, 0.5)';
+                setTimeout(() => {
+                    calcularBtn.style.boxShadow = '';
+                }, 2000);
+            }
+        }, 1000);
+    </script>
+
+  <script defer src="/assets/site-shell.js"></script>
+</body>
+</html>
