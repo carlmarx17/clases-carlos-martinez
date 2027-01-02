@@ -282,58 +282,86 @@
     }
     .btn-light:hover { background: #F1F5F9; }
 
-    /* Literary Worlds */
+    /* Literary Worlds — Mini 3D Hardcover Books */
+    .books-shelf-preview {
+      background: #181522;
+      border-radius: 14px;
+      padding: 32px 28px 36px;
+      color: #F8FAFC;
+    }
+    .books-shelf-preview .head-row h2 { color: #FEF3C7; font-family: "Lora", Georgia, serif; }
+    .books-shelf-preview .head-row p { color: #CBD5E1; }
+    .books-shelf-preview .more-link {
+      color: #FBBF24;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      padding: 8px 14px;
+      border-radius: 7px;
+      text-decoration: none;
+    }
+    .books-shelf-preview .more-link:hover { background: rgba(245, 158, 11, 0.24); }
     .books-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 20px;
+      perspective: 1000px;
     }
-    .book-card {
-      border: 1px solid var(--line);
-      border-radius: 9px;
-      overflow: hidden;
-      background: #FFF;
-      text-decoration: none;
-      display: flex;
-      flex-direction: column;
-      transition: border-color 0.15s, transform 0.15s;
-    }
-    .book-card:hover {
-      border-color: var(--navy);
-      transform: translateY(-2px);
-    }
-    .book-band {
-      height: 7px;
-      width: 100%;
-    }
-    .book-content {
-      padding: 20px 22px;
+    .mini-book {
+      position: relative;
+      aspect-ratio: 2 / 3.05;
+      border-radius: 2px 7px 7px 2px;
+      padding: 14px 12px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      flex: 1;
+      text-align: center;
+      text-decoration: none;
+      color: #FEF3C7;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      transform-style: preserve-3d;
+      transform-origin: left center;
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+      box-shadow: -4px 6px 14px rgba(0,0,0,0.45), inset 4px 0 8px rgba(255,255,255,0.12);
     }
-    .book-title {
+    .mini-book::before {
+      content: "";
+      position: absolute;
+      inset: 7px;
+      border: 1px solid rgba(254, 243, 199, 0.18);
+      pointer-events: none;
+    }
+    .mini-book::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      right: -6px;
+      width: 6px;
+      height: calc(100% - 6px);
+      background: linear-gradient(to right, #d6cfc2, #f7f4ec, #cfc7b8);
+      border-radius: 0 2px 2px 0;
+    }
+    .mini-book:hover {
+      transform: rotateY(-14deg) translateY(-4px);
+      box-shadow: -12px 12px 22px rgba(0,0,0,0.6);
+    }
+    .mini-book-title {
       font-family: "Lora", Georgia, serif;
-      font-size: 1.22rem;
+      font-size: 0.95rem;
       font-weight: 600;
-      margin-bottom: 2px;
-      color: var(--ink);
+      line-height: 1.25;
+      margin-top: 6px;
     }
-    .book-author {
-      font-size: 0.84rem;
-      color: var(--muted);
-      margin-bottom: 11px;
+    .mini-book-sci {
+      font-size: 0.72rem;
+      color: rgba(255,255,255,0.75);
+      line-height: 1.3;
     }
-    .book-desc {
-      font-size: 0.9rem;
-      color: var(--ink-2);
-      margin-bottom: 16px;
-    }
-    .book-foot {
-      font-size: 0.84rem;
+    .mini-book-author {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: rgba(254, 243, 199, 0.75);
       font-weight: 600;
-      color: var(--navy);
     }
 
     /* About + Contact Split */
@@ -444,11 +472,13 @@
 
     @media (max-width: 940px) {
       .hero-grid, .about-contact-grid { grid-template-columns: 1fr; }
-      .topics-box, .books-grid { grid-template-columns: 1fr 1fr; }
+      .topics-box { grid-template-columns: 1fr 1fr; }
+      .books-grid { grid-template-columns: repeat(3, 1fr); }
     }
     @media (max-width: 600px) {
-      .topics-box, .books-grid, .form-2col, .board-controls { grid-template-columns: 1fr; }
-      .classroom-box { padding: 24px 22px; }
+      .topics-box, .form-2col, .board-controls { grid-template-columns: 1fr; }
+      .books-grid { grid-template-columns: repeat(2, 1fr); }
+      .classroom-box, .books-shelf-preview { padding: 24px 20px; }
     }
   </style>
 </head>
@@ -533,86 +563,52 @@
     <!-- MUNDOS LITERARIOS -->
     <section class="band-white" id="mundos">
       <div class="wrap">
-        <div class="head-row">
-          <div>
-            <h2>Mundos Literarios: la ciencia dentro de los libros</h2>
-            <p>Lecturas interactivas donde explico genética, astronomía, química forense o geología a partir de novelas clásicas.</p>
+        <div class="books-shelf-preview">
+          <div class="head-row">
+            <div>
+              <h2>Biblioteca de Mundos Literarios</h2>
+              <p>Abre cada libro en la estantería para explorar la genética, astronomía, química forense o geología ocultas en grandes novelas.</p>
+            </div>
+            <a class="more-link" href="/mundos-literarios-excusive/">Entrar a la estantería 3D (18 obras) →</a>
           </div>
-          <a class="more-link" href="/mundos-literarios-excusive/">Ver toda la biblioteca →</a>
-        </div>
 
-        <div class="books-grid">
-          <a class="book-card" href="/mundos-literarios-excusive/macondo/">
-            <div class="book-band" style="background:#1E5631;"></div>
-            <div class="book-content">
-              <div>
-                <div class="book-title">Cien años de soledad (Macondo)</div>
-                <div class="book-author">Gabriel García Márquez</div>
-                <p class="book-desc">Genética de la endogamia en los Buendía, el laboratorio de Melquíades y la peste del insomnio.</p>
-              </div>
-              <span class="book-foot">Abrir lectura →</span>
-            </div>
-          </a>
+          <div class="books-grid">
+            <a class="mini-book" style="background:linear-gradient(145deg,#064e3b,#022c22);" href="/mundos-literarios-excusive/macondo/">
+              <span class="mini-book-title">Macondo</span>
+              <span class="mini-book-sci">Genética y Alquimia</span>
+              <span class="mini-book-author">García Márquez</span>
+            </a>
 
-          <a class="book-card" href="/mundos-literarios-excusive/principito/">
-            <div class="book-band" style="background:#1E3A8A;"></div>
-            <div class="book-content">
-              <div>
-                <div class="book-title">El Principito</div>
-                <div class="book-author">Antoine de Saint-Exupéry</div>
-                <p class="book-desc">Gravedad en el asteroide B-612, astrobiología y ecología de especies invasoras (los baobabs).</p>
-              </div>
-              <span class="book-foot">Abrir lectura →</span>
-            </div>
-          </a>
+            <a class="mini-book" style="background:linear-gradient(145deg,#312e81,#1e1b4b);" href="/mundos-literarios-excusive/principito/">
+              <span class="mini-book-title">El Principito</span>
+              <span class="mini-book-sci">Astrobiología B-612</span>
+              <span class="mini-book-author">Saint-Exupéry</span>
+            </a>
 
-          <a class="book-card" href="/mundos-literarios-excusive/odisea/">
-            <div class="book-band" style="background:#0369A1;"></div>
-            <div class="book-content">
-              <div>
-                <div class="book-title">La Odisea</div>
-                <div class="book-author">Homero</div>
-                <p class="book-desc">Cómo navegar de noche usando las Pléyades y la Osa Mayor sin brújula en el Mediterráneo antiguo.</p>
-              </div>
-              <span class="book-foot">Abrir lectura →</span>
-            </div>
-          </a>
+            <a class="mini-book" style="background:linear-gradient(145deg,#0c4a6e,#082f49);" href="/mundos-literarios-excusive/odisea/">
+              <span class="mini-book-title">La Odisea</span>
+              <span class="mini-book-sci">Navegación Astronómica</span>
+              <span class="mini-book-author">Homero</span>
+            </a>
 
-          <a class="book-card" href="/mundos-literarios-excusive/sherlock/">
-            <div class="book-band" style="background:#374151;"></div>
-            <div class="book-content">
-              <div>
-                <div class="book-title">Sherlock Holmes</div>
-                <div class="book-author">Arthur Conan Doyle</div>
-                <p class="book-desc">Química analítica de alcaloides y venenos, trazas forenses y lógica deductiva.</p>
-              </div>
-              <span class="book-foot">Abrir lectura →</span>
-            </div>
-          </a>
+            <a class="mini-book" style="background:linear-gradient(145deg,#334155,#0f172a);" href="/mundos-literarios-excusive/sherlock/">
+              <span class="mini-book-title">Sherlock Holmes</span>
+              <span class="mini-book-sci">Venenos y Lógica</span>
+              <span class="mini-book-author">Conan Doyle</span>
+            </a>
 
-          <a class="book-card" href="/mundos-literarios-excusive/frankestein/">
-            <div class="book-band" style="background:#115E59;"></div>
-            <div class="book-content">
-              <div>
-                <div class="book-title">Frankenstein</div>
-                <div class="book-author">Mary Shelley</div>
-                <p class="book-desc">Los experimentos eléctricos de Galvani, rechazo inmunológico y bioética.</p>
-              </div>
-              <span class="book-foot">Abrir lectura →</span>
-            </div>
-          </a>
+            <a class="mini-book" style="background:linear-gradient(145deg,#134e4a,#042f2e);" href="/mundos-literarios-excusive/frankestein/">
+              <span class="mini-book-title">Frankenstein</span>
+              <span class="mini-book-sci">Galvanismo e Inmunidad</span>
+              <span class="mini-book-author">Mary Shelley</span>
+            </a>
 
-          <a class="book-card" href="/mundos-literarios-excusive/vaije-al-centro-de-la-tierra/">
-            <div class="book-band" style="background:#7C2D12;"></div>
-            <div class="book-content">
-              <div>
-                <div class="book-title">Viaje al centro de la Tierra</div>
-                <div class="book-author">Julio Verne</div>
-                <p class="book-desc">Estratos geológicos, presión, gradiente geotérmico, fósiles y vulcanología.</p>
-              </div>
-              <span class="book-foot">Abrir lectura →</span>
-            </div>
-          </a>
+            <a class="mini-book" style="background:linear-gradient(145deg,#14532d,#052e16);" href="/mundos-literarios-excusive/jurasic/">
+              <span class="mini-book-title">Jurassic Park</span>
+              <span class="mini-book-sci">ADN y Caos</span>
+              <span class="mini-book-author">M. Crichton</span>
+            </a>
+          </div>
         </div>
       </div>
     </section>

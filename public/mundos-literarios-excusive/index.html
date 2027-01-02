@@ -1,400 +1,645 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mundos Literarios — Ciencia en los Libros | Carlos Martínez</title>
-  <meta name="description" content="Lecturas donde exploramos la física, la genética, la química y la astronomía presentes en obras clásicas de la literatura.">
-  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
-  <link rel="stylesheet" href="/assets/site-shell.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg: #F4F6F9;
-      --white: #FFFFFF;
-      --ink: #161E2E;
-      --ink-2: #374151;
-      --muted: #5B6678;
-      --line: #E2E8F0;
-      --line-2: #CBD5E1;
-      --navy: #162B4D;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biblioteca de Mundos — Ciencia y Literatura | Carlos Martínez</title>
+    <meta name="description" content="Biblioteca interactiva de libros donde exploramos la física, genética, química y astronomía dentro de grandes obras de la literatura.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+    <link rel="stylesheet" href="/assets/site-shell.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap');
+        
+        body {
+            font-family: 'Lato', sans-serif;
+            background-color: #1a1724;
+            background-image: 
+                radial-gradient(circle at 15% 45%, rgba(76, 29, 149, 0.12) 0%, transparent 30%), 
+                radial-gradient(circle at 85% 25%, rgba(217, 119, 6, 0.12) 0%, transparent 30%);
+            color: #e2e8f0;
+        }
 
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
-      background: var(--bg);
-      color: var(--ink);
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-    }
-    a { color: inherit; }
+        h1, h2, .book-title {
+            font-family: 'Cinzel', serif;
+        }
 
-    .wrap { max-width: 1140px; margin: 0 auto; padding: 0 22px; }
+        .serif-font {
+            font-family: 'Playfair Display', serif;
+        }
 
-    .page-head {
-      background: var(--white);
-      padding: 44px 0 34px;
-      border-bottom: 1px solid var(--line);
-    }
-    .page-head h1 {
-      font-size: clamp(1.85rem, 3.6vw, 2.5rem);
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      margin-bottom: 10px;
-    }
-    .page-head p {
-      font-size: 1.02rem;
-      color: var(--muted);
-      max-width: 680px;
-    }
+        /* --- ESTILO LIBRO 3D EN ESTANTERÍA --- */
+        .book-container {
+            perspective: 1000px;
+        }
 
-    .toolbar {
-      margin-top: 24px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-    }
-    .tabs { display: flex; flex-wrap: wrap; gap: 6px; }
-    .tab-btn {
-      background: var(--bg);
-      border: 1px solid var(--line);
-      padding: 7px 14px;
-      border-radius: 7px;
-      font-family: inherit;
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: var(--ink-2);
-      cursor: pointer;
-    }
-    .tab-btn.active {
-      background: var(--navy);
-      border-color: var(--navy);
-      color: #FFF;
-    }
-    .filter-input {
-      width: 270px;
-      max-width: 100%;
-      padding: 8px 12px;
-      border: 1px solid var(--line-2);
-      border-radius: 7px;
-      font-family: inherit;
-      font-size: 0.9rem;
-    }
-    .filter-input:focus { outline: none; border-color: var(--navy); }
+        .book-cover {
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.4s ease;
+            transform-origin: left center;
+            box-shadow: 
+                -5px 0 12px rgba(0,0,0,0.55),
+                inset 5px 0 10px rgba(255,255,255,0.12),
+                inset -1px 0 2px rgba(0,0,0,0.35);
+        }
 
-    .section-block { padding: 36px 0 56px; }
-    .sub-heading {
-      font-size: 1.15rem;
-      font-weight: 700;
-      margin-bottom: 16px;
-      color: var(--ink);
-    }
+        /* Lomo grabado a la izquierda */
+        .book-spine-groove {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 10px;
+            width: 2px;
+            background: rgba(0, 0, 0, 0.35);
+            box-shadow: 1px 0 0 rgba(255, 255, 255, 0.12);
+            pointer-events: none;
+        }
 
-    .editions-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 18px;
-    }
-    .edition-card {
-      background: var(--white);
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-    .edition-top-band { height: 6px; width: 100%; }
-    .edition-body { padding: 22px 24px; }
-    .edition-tags {
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--navy);
-      margin-bottom: 6px;
-    }
-    .edition-title {
-      font-family: "Lora", Georgia, serif;
-      font-size: 1.35rem;
-      font-weight: 600;
-      margin-bottom: 2px;
-    }
-    .edition-title a { text-decoration: none; }
-    .edition-title a:hover { color: var(--navy); text-decoration: underline; }
-    .edition-author {
-      font-size: 0.88rem;
-      color: var(--muted);
-      margin-bottom: 12px;
-    }
-    .edition-desc {
-      font-size: 0.93rem;
-      color: var(--ink-2);
-      margin-bottom: 16px;
-    }
-    .subtopics-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 6px;
-    }
-    .subtopics-links a {
-      font-size: 0.82rem;
-      font-weight: 600;
-      padding: 4px 10px;
-      border-radius: 6px;
-      background: var(--bg);
-      border: 1px solid var(--line);
-      color: var(--navy);
-      text-decoration: none;
-    }
-    .subtopics-links a:hover { border-color: var(--navy); }
+        .book-container:hover .book-cover {
+            transform: rotateY(-18deg) translateX(5px) translateY(-3px);
+            z-index: 20;
+            box-shadow: -16px 12px 24px rgba(0,0,0,0.65);
+        }
 
-    .edition-foot {
-      padding: 13px 24px;
-      border-top: 1px solid var(--line);
-      background: #FAFBFD;
-    }
-    .read-btn {
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--navy);
-      text-decoration: none;
-    }
-    .read-btn:hover { text-decoration: underline; }
+        /* Hojas de papel en el canto derecho */
+        .book-cover::after {
+            content: '';
+            position: absolute;
+            top: 3px;
+            right: -9px;
+            width: 9px;
+            height: calc(100% - 6px);
+            background: repeating-linear-gradient(
+                to right,
+                #e5e0d5 0px,
+                #f7f4ec 2px,
+                #d6cfc2 4px
+            );
+            transform: rotateY(90deg);
+            transform-origin: left;
+            border-top: 1px solid #a8a090;
+            border-bottom: 1px solid #a8a090;
+        }
 
-    .upcoming-box {
-      margin-top: 40px;
-      background: var(--white);
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      overflow: hidden;
-    }
-    .up-row {
-      display: grid;
-      grid-template-columns: 1.1fr 0.85fr 1.5fr auto;
-      gap: 14px;
-      padding: 13px 20px;
-      border-bottom: 1px solid var(--line);
-      font-size: 0.9rem;
-      align-items: center;
-    }
-    .up-row:last-child { border-bottom: none; }
-    .up-title { font-weight: 600; font-family: "Lora", Georgia, serif; }
-    .up-author { color: var(--muted); }
-    .up-topics { color: var(--ink-2); font-size: 0.86rem; }
-    .up-badge {
-      font-size: 0.75rem;
-      padding: 2px 8px;
-      border-radius: 5px;
-      background: var(--bg);
-      color: var(--muted);
-    }
+        /* Cinta separadora dorada para libros con guía publicada */
+        .book-ribbon {
+            position: absolute;
+            top: -2px;
+            right: 12px;
+            width: 14px;
+            height: 26px;
+            background: linear-gradient(180deg, #f59e0b 0%, #b45309 100%);
+            clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%);
+            box-shadow: 0 2px 6px rgba(0,0,0,0.45);
+            z-index: 25;
+        }
 
-    @media (max-width: 840px) {
-      .editions-grid { grid-template-columns: 1fr; }
-      .up-row { grid-template-columns: 1fr; gap: 3px; }
-      .filter-input { width: 100%; }
-    }
-  </style>
+        /* Estante de madera clásica */
+        .shelf {
+            border-bottom: 16px solid #4a3b32;
+            border-image: linear-gradient(to right, #3a2b22, #5e493d, #3a2b22) 1;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.55);
+            position: relative;
+        }
+        
+        .shelf::after {
+            content: '';
+            position: absolute;
+            bottom: -25px;
+            left: 0;
+            right: 0;
+            height: 10px;
+            background: rgba(0,0,0,0.45);
+            filter: blur(8px);
+            pointer-events: none;
+        }
+
+        .texture-dust {
+            background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 0);
+            background-size: 18px 18px;
+            opacity: 0.35;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #262235; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #4a5568; border-radius: 10px; }
+
+        .subtopic-link:hover {
+            color: #b45309;
+            text-decoration: underline;
+        }
+    </style>
 </head>
-<body>
+<body class="antialiased min-h-screen flex flex-col">
 
-  <header class="page-head">
-    <div class="wrap">
-      <h1>Mundos Literarios</h1>
-      <p>Lecturas donde tomamos escenas de grandes libros para explicar conceptos reales de genética, física, química forense, geología y astronomía.</p>
-
-      <div class="toolbar">
-        <div class="tabs">
-          <button type="button" class="tab-btn active" data-genre="all">Todos</button>
-          <button type="button" class="tab-btn" data-genre="clasico">Clásicos</button>
-          <button type="button" class="tab-btn" data-genre="scifi">Ciencia ficción</button>
-          <button type="button" class="tab-btn" data-genre="fantasia">Realismo mágico y gótico</button>
-          <button type="button" class="tab-btn" data-genre="distopia">Distopías</button>
-        </div>
-        <input type="search" id="searchInput" class="filter-input" placeholder="Buscar libro, autor o tema…">
-      </div>
-    </div>
-  </header>
-
-  <main class="wrap section-block">
-    <h2 class="sub-heading" id="pubHeading">Lecturas disponibles (7)</h2>
-    <div id="publishedGrid" class="editions-grid"></div>
-
-    <div id="upcomingWrap">
-      <h2 class="sub-heading" style="margin-top:42px;">Próximas lecturas en preparación</h2>
-      <div id="upcomingList" class="upcoming-box"></div>
-    </div>
-  </main>
-
-  <script>
-    const baseUrl = "/mundos-literarios-excusive";
-    const books = [
-      {
-        title: "Cien años de soledad (Macondo)",
-        author: "Gabriel García Márquez",
-        genre: "fantasia",
-        color: "#1E5631",
-        url: `${baseUrl}/macondo/`,
-        science: ["Genética", "Química", "Metrología"],
-        desc: "Genética mendeliana y riesgos de consanguinidad en la familia Buendía, el laboratorio de Melquíades, la peste del insomnio y sistemas de medida.",
-        subtopics: [
-          { name: "Peligros de la endogamia", url: `${baseUrl}/macondo/peligros-de-la-endogamia/` },
-          { name: "Descubrimientos científicos", url: `${baseUrl}/macondo/descubrimientos-cientificos/` },
-          { name: "Metrología en Macondo", url: "/guias-estudio/biologia-segundaria/ecologia/metrologia-macondo/" }
-        ]
-      },
-      {
-        title: "El Principito",
-        author: "Antoine de Saint-Exupéry",
-        genre: "fantasia",
-        color: "#1E3A8A",
-        url: `${baseUrl}/principito/`,
-        science: ["Astrobiología", "Gravitación", "Ecología"],
-        desc: "Gravedad superficial en el asteroide B-612, especies invasoras (los baobabs) y condiciones de habitabilidad en cuerpos menores.",
-        subtopics: [
-          { name: "Los baobabs", url: `${baseUrl}/principito/bao-baos/` },
-          { name: "Astrobiología en el asteroide", url: `${baseUrl}/principito/astobiologia-en-el-asteroide/` }
-        ]
-      },
-      {
-        title: "La Odisea",
-        author: "Homero",
-        genre: "clasico",
-        color: "#0369A1",
-        url: `${baseUrl}/odisea/`,
-        science: ["Astronomía", "Navegación"],
-        desc: "Cómo orientarse de noche en mar abierto sin brújula observando las Pléyades, el Boyero y la Osa Mayor.",
-        subtopics: [
-          { name: "Astronomía homérica", url: `${baseUrl}/odisea/astronomia-homerica/` }
-        ]
-      },
-      {
-        title: "Sherlock Holmes",
-        author: "Arthur Conan Doyle",
-        genre: "clasico",
-        color: "#374151",
-        url: `${baseUrl}/sherlock/`,
-        science: ["Química forense", "Toxicología", "Lógica"],
-        desc: "Identificación química de venenos, estudio de trazas físicas en el Londres victoriano y estructura del método deductivo.",
-        subtopics: [
-          { name: "Venenos", url: `${baseUrl}/sherlock/venenos/` },
-          { name: "Lógica deductiva", url: `${baseUrl}/sherlock/logica/` }
-        ]
-      },
-      {
-        title: "Frankenstein",
-        author: "Mary Shelley",
-        genre: "fantasia",
-        color: "#115E59",
-        url: `${baseUrl}/frankestein/`,
-        science: ["Electricidad", "Sistema inmune", "Bioética"],
-        desc: "Galvanismo histórico, compatibilidad inmunológica de tejidos y límites éticos en la experimentación biológica.",
-        subtopics: []
-      },
-      {
-        title: "Viaje al centro de la Tierra",
-        author: "Julio Verne",
-        genre: "clasico",
-        color: "#7C2D12",
-        url: `${baseUrl}/vaije-al-centro-de-la-tierra/`,
-        science: ["Geología", "Vulcanología", "Paleontología"],
-        desc: "Estratos geológicos, incremento de presión y temperatura con la profundidad, volcanes y registro fósil.",
-        subtopics: []
-      },
-      {
-        title: "Jurassic Park",
-        author: "Michael Crichton",
-        genre: "scifi",
-        color: "#166534",
-        url: `${baseUrl}/jurasic/`,
-        science: ["ADN y clonación", "Paleobiología", "Teoría del caos"],
-        desc: "Degradación real del ADN en ámbar, límites de la clonación de especies extintas y sistemas dinámicos no lineales.",
-        subtopics: []
-      },
-      { title: "Dune", author: "Frank Herbert", genre: "scifi", url: null, science: ["Ecología planetaria", "Hidrología"] },
-      { title: "El marciano", author: "Andy Weir", genre: "scifi", url: null, science: ["Botánica en Marte", "Química del agua", "Órbitas"] },
-      { title: "Solaris", author: "Stanislaw Lem", genre: "scifi", url: null, science: ["Xenobiología", "Neurociencia"] },
-      { title: "La guerra de los mundos", author: "H. G. Wells", genre: "scifi", url: null, science: ["Inmunología", "Astrobiología"] },
-      { title: "Yo, robot", author: "Isaac Asimov", genre: "scifi", url: null, science: ["Lógica", "Inteligencia artificial"] },
-      { title: "1984", author: "George Orwell", genre: "distopia", url: null, science: ["Sistemas de vigilancia", "Psicología"] },
-      { title: "Un mundo feliz", author: "Aldous Huxley", genre: "distopia", url: null, science: ["Biotecnología", "Farmacología"] },
-      { title: "Fahrenheit 451", author: "Ray Bradbury", genre: "distopia", url: null, science: ["Química de la combustión", "Memoria"] },
-      { title: "La Divina Comedia", author: "Dante Alighieri", genre: "clasico", url: null, science: ["Astronomía medieval", "Geometría"] },
-      { title: "Utopía", author: "Tomás Moro", genre: "clasico", url: null, science: ["Urbanismo", "Economía de recursos"] },
-      { title: "Drácula", author: "Bram Stoker", genre: "fantasia", url: null, science: ["Epidemiología", "Hematología"] }
-    ];
-
-    let activeGenre = "all";
-    let query = "";
-
-    function norm(s) {
-      return (s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-    }
-
-    function render() {
-      const q = norm(query.trim());
-      const matches = books.filter((b) => {
-        const gOk = activeGenre === "all" || b.genre === activeGenre;
-        const hay = norm(`${b.title} ${b.author} ${b.science.join(" ")} ${b.desc || ""}`);
-        return gOk && (!q || hay.includes(q));
-      });
-      const pub = matches.filter((b) => b.url);
-      const up = matches.filter((b) => !b.url);
-
-      document.getElementById("pubHeading").textContent = `Lecturas disponibles (${pub.length})`;
-      document.getElementById("publishedGrid").innerHTML = pub.map((b) => `
-        <article class="edition-card">
-          <div>
-            <div class="edition-top-band" style="background:${b.color}"></div>
-            <div class="edition-body">
-              <div class="edition-tags">${b.science.join(" · ")}</div>
-              <h3 class="edition-title"><a href="${b.url}">${b.title}</a></h3>
-              <div class="edition-author">${b.author}</div>
-              <p class="edition-desc">${b.desc}</p>
-              ${b.subtopics.length ? `<div class="subtopics-links">${b.subtopics.map((s) => `<a href="${s.url}">${s.name} →</a>`).join("")}</div>` : ""}
+    <!-- Encabezado de la Biblioteca -->
+    <header class="relative bg-[#110f18] border-b border-amber-500/15 py-8 md:py-10 shadow-xl z-20">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex items-center gap-4">
+                <div class="w-12 h-12 rounded-lg bg-amber-700/25 border border-amber-500/40 flex items-center justify-center">
+                    <i class="fas fa-book-open text-amber-300 text-xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-2xl md:text-4xl font-bold text-amber-100 tracking-wide">
+                        Biblioteca de Mundos
+                    </h1>
+                    <p class="text-amber-200/60 text-xs md:text-sm tracking-[0.2em] uppercase mt-0.5">La ciencia dentro de los grandes libros</p>
+                </div>
             </div>
-          </div>
-          <div class="edition-foot">
-            <a class="read-btn" href="${b.url}">Leer guía principal →</a>
-          </div>
-        </article>
-      `).join("");
 
-      const upWrap = document.getElementById("upcomingWrap");
-      if (!up.length) {
-        upWrap.style.display = "none";
-      } else {
-        upWrap.style.display = "block";
-        document.getElementById("upcomingList").innerHTML = up.map((b) => `
-          <div class="up-row">
-            <span class="up-title">${b.title}</span>
-            <span class="up-author">${b.author}</span>
-            <span class="up-topics">${b.science.join(" · ")}</span>
-            <span class="up-badge">Próximamente</span>
-          </div>
-        `).join("");
-      }
-    }
+            <div class="flex items-center gap-3 text-xs text-slate-300 bg-white/5 border border-white/10 px-3.5 py-2 rounded-lg">
+                <span class="inline-block w-2.5 h-4 bg-amber-500 rounded-xs"></span>
+                <span>Los tomos con separador dorado ya tienen guía completa disponible</span>
+            </div>
+        </div>
+    </header>
 
-    document.querySelectorAll(".tab-btn").forEach((btn) => {
-      btn.onclick = () => {
-        document.querySelectorAll(".tab-btn").forEach((x) => x.classList.remove("active"));
-        btn.classList.add("active");
-        activeGenre = btn.dataset.genre;
-        render();
-      };
-    });
-    document.getElementById("searchInput").oninput = (e) => {
-      query = e.target.value;
-      render();
-    };
-    render();
-  </script>
-  <script defer src="/assets/site-shell.js"></script>
+    <!-- Contenido Principal -->
+    <main class="flex-grow max-w-[1380px] mx-auto px-4 md:px-8 py-9 w-full">
+
+        <!-- Barra de Filtros y Búsqueda -->
+        <div class="bg-[#242031]/95 rounded-xl p-4 mb-12 shadow-xl border border-white/10 flex flex-col lg:flex-row justify-between items-center gap-4">
+            <div class="flex overflow-x-auto gap-2 w-full lg:w-auto pb-1 lg:pb-0 custom-scrollbar">
+                <button onclick="filterBooks('all')" data-cat="all" class="filter-btn px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider bg-amber-600 text-white shadow transition-all whitespace-nowrap">
+                    Todos los libros
+                </button>
+                <button onclick="filterBooks('disponibles')" data-cat="disponibles" class="filter-btn px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider bg-[#171520] text-amber-300 hover:text-white hover:bg-[#322f42] border border-amber-500/30 transition-all whitespace-nowrap">
+                    Guías publicadas (7)
+                </button>
+                <button onclick="filterBooks('clasico')" data-cat="clasico" class="filter-btn px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider bg-[#171520] text-slate-300 hover:text-white hover:bg-[#322f42] border border-white/5 transition-all whitespace-nowrap">
+                    Clásicos
+                </button>
+                <button onclick="filterBooks('scifi')" data-cat="scifi" class="filter-btn px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider bg-[#171520] text-slate-300 hover:text-white hover:bg-[#322f42] border border-white/5 transition-all whitespace-nowrap">
+                    Ciencia Ficción
+                </button>
+                <button onclick="filterBooks('fantasia')" data-cat="fantasia" class="filter-btn px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider bg-[#171520] text-slate-300 hover:text-white hover:bg-[#322f42] border border-white/5 transition-all whitespace-nowrap">
+                    Fantasía y Gótico
+                </button>
+                <button onclick="filterBooks('distopia')" data-cat="distopia" class="filter-btn px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider bg-[#171520] text-slate-300 hover:text-white hover:bg-[#322f42] border border-white/5 transition-all whitespace-nowrap">
+                    Distopías
+                </button>
+            </div>
+
+            <div class="relative w-full lg:w-72">
+                <input type="text" id="searchInput" placeholder="Buscar obra o autor..." 
+                    class="w-full bg-[#171520] border border-white/15 rounded-lg py-2 pl-10 pr-4 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-amber-500 transition-all">
+                <i class="fas fa-search absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+            </div>
+        </div>
+
+        <!-- Estantería de Libros 3D -->
+        <div id="libraryGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-x-9 gap-y-16 px-4 pb-10"></div>
+
+        <!-- Estado Vacío -->
+        <div id="emptyState" class="hidden py-20 text-center text-slate-400">
+            <i class="fas fa-book text-3xl mb-3 opacity-40"></i>
+            <p>No encontramos ningún libro con ese criterio en la estantería.</p>
+        </div>
+
+    </main>
+
+    <!-- Modal de Libro Abierto (Doble Página) -->
+    <div id="bookModal" class="fixed inset-0 z-[2147483200] hidden" role="dialog" aria-modal="true">
+        <div class="absolute inset-0 bg-black/80 backdrop-blur-sm transition-opacity opacity-0" id="modalBackdrop"></div>
+        
+        <div class="absolute inset-0 overflow-y-auto py-10 px-4 flex items-center justify-center pointer-events-none">
+            <div class="pointer-events-auto relative w-full max-w-5xl bg-[#f5f2eb] rounded-r-2xl rounded-l-md shadow-2xl flex flex-col md:flex-row overflow-hidden opacity-0 transform scale-95 transition-all duration-300 min-h-[560px]" id="modalPanel">
+                
+                <!-- Lomo de cuero a la izquierda -->
+                <div class="absolute left-0 top-0 bottom-0 w-3.5 bg-gradient-to-r from-[#6e451f] via-[#8b5a2b] to-[#4e3014] z-20"></div>
+
+                <!-- Página Izquierda: Portada Interior -->
+                <div class="w-full md:w-5/12 relative bg-slate-900 overflow-hidden flex flex-col items-center justify-center p-8 text-center text-white">
+                    <div id="modalBg" class="absolute inset-0 opacity-60 bg-gradient-to-br from-emerald-950 to-black"></div>
+                    <div class="absolute inset-0 texture-dust"></div>
+                    
+                    <div class="relative z-10 w-full flex flex-col items-center">
+                        <span id="modalGenre" class="text-[11px] tracking-[0.35em] uppercase text-amber-300 mb-6 border-b border-amber-400/30 pb-2">Clásico</span>
+                        
+                        <div class="w-28 h-28 rounded-full border border-amber-200/25 flex items-center justify-center mb-6 bg-white/5">
+                            <i id="modalIcon" class="fas fa-book text-4xl text-amber-100"></i>
+                        </div>
+
+                        <h2 id="modalTitle" class="text-2xl md:text-3xl font-bold mb-2 leading-tight">Título</h2>
+                        <p id="modalAuthor" class="text-sm text-amber-100/80 italic serif-font">Autor</p>
+                    </div>
+                </div>
+
+                <!-- Página Derecha: Hoja de Papel -->
+                <div class="w-full md:w-7/12 bg-[#fcfaf5] p-8 md:p-11 relative flex flex-col text-slate-800">
+                    <button onclick="closeModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-stone-200/70 hover:bg-stone-300 text-stone-700 flex items-center justify-center transition-colors z-20" aria-label="Cerrar libro">
+                        <i class="fas fa-times"></i>
+                    </button>
+
+                    <div class="flex-grow overflow-y-auto custom-scrollbar pr-2">
+                        <div class="mb-7">
+                            <h3 class="font-bold text-xs uppercase tracking-widest text-stone-500 mb-3">Lectura Científica de la Obra</h3>
+                            <p id="modalDesc" class="text-lg serif-font leading-relaxed text-stone-800 first-letter:text-5xl first-letter:font-bold first-letter:text-amber-800 first-letter:mr-2.5 first-letter:float-left"></p>
+                        </div>
+
+                        <div class="bg-[#f4efe4] border border-amber-900/15 rounded-xl p-5 mb-6">
+                            <h4 class="font-bold text-amber-950 mb-3 text-sm flex items-center gap-2">
+                                <i class="fas fa-compass text-amber-700"></i> Capítulos y Temas Científicos
+                            </h4>
+                            <ul id="modalSubtopics" class="space-y-2.5"></ul>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 pt-5 border-t border-stone-200 flex flex-wrap justify-between items-center gap-4">
+                        <div id="modalScienceTags" class="flex flex-wrap gap-1.5"></div>
+                        <a id="modalLink" href="#" class="px-5 py-2.5 bg-[#162B4D] text-white text-sm font-bold rounded-lg hover:bg-amber-700 transition-colors shadow flex items-center gap-2">
+                            <span>Abrir Guía Principal</span> <i class="fas fa-arrow-right text-xs"></i>
+                        </a>
+                        <span id="modalNoLink" class="text-xs text-stone-500 italic hidden">Guía en preparación</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const baseUrl = "/mundos-literarios-excusive";
+        const bookSound = new Audio("https://drive.google.com/uc?export=download&id=1i4x79nmNaf6JN38hyjWIlVOnycyZDj3r");
+        bookSound.volume = 0.4;
+
+        // Los 7 libros con guía publicada aparecen primero en la estantería con su cinta dorada
+        const library = [
+            { 
+                id: "l-1", title: "Macondo", author: "G. García Márquez", genre: "fantasia",
+                color: "bg-emerald-900", icon: "fa-leaf",
+                mainUrl: `${baseUrl}/macondo/`,
+                desc: "Un análisis de Cien años de soledad explorando la genética mendeliana en la familia Buendía, la química del laboratorio de Melquíades, la peste del insomnio y los sistemas de medida.",
+                science: ["Genética", "Química", "Ecología"],
+                subtopics: [
+                    { name: "Peligros de la Endogamia", url: `${baseUrl}/macondo/peligros-de-la-endogamia/` },
+                    { name: "Descubrimientos Científicos", url: `${baseUrl}/macondo/descubrimientos-cientificos/` },
+                    { name: "Metrología en Macondo", url: "/guias-estudio/biologia-segundaria/ecologia/metrologia-macondo/" }
+                ]
+            },
+            { 
+                id: "l-18", title: "El Principito", author: "Antoine de Saint-Exupéry", genre: "fantasia",
+                color: "bg-indigo-800", icon: "fa-star",
+                mainUrl: `${baseUrl}/principito/`,
+                desc: "Un recorrido por el asteroide B-612 para comprender la gravedad en cuerpos menores, la astrobiología y la amenaza ecológica de las especies invasoras (los baobabs).",
+                science: ["Astrobiología", "Ecología", "Astronomía"],
+                subtopics: [
+                    { name: "Los Baobabs", url: `${baseUrl}/principito/bao-baos/` },
+                    { name: "Astrobiología en el Asteroide", url: `${baseUrl}/principito/astobiologia-en-el-asteroide/` }
+                ]
+            },
+            { 
+                id: "l-3", title: "La Odisea", author: "Homero", genre: "clasico",
+                color: "bg-sky-900", icon: "fa-ship",
+                mainUrl: `${baseUrl}/odisea/`,
+                desc: "La ciencia en el mundo antiguo: navegación astronómica nocturna sin brújula observando las Pléyades y la Osa Mayor, y geografía del Mediterráneo.",
+                science: ["Astronomía", "Geografía", "Navegación"],
+                subtopics: [
+                    { name: "Astronomía Homérica: El cielo de la Ilíada", url: `${baseUrl}/odisea/astronomia-homerica/` },
+                    { name: "Biología Marina y Mitos", url: "#" },
+                    { name: "Geografía del Mediterráneo", url: "#" }
+                ]
+            },
+            { 
+                id: "l-12", title: "Sherlock Holmes", author: "A. Conan Doyle", genre: "clasico",
+                color: "bg-slate-800", icon: "fa-magnifying-glass",
+                mainUrl: `${baseUrl}/sherlock/`,
+                desc: "El nacimiento de la criminalística moderna en el Londres victoriano: química analítica de venenos, estudio de huellas y método deductivo riguroso.",
+                science: ["Forense", "Química", "Lógica"],
+                subtopics: [
+                    { name: "Tratado de Venenos", url: `${baseUrl}/sherlock/venenos/` },
+                    { name: "Lógica Deductiva", url: `${baseUrl}/sherlock/logica/` },
+                    { name: "Ciencia Forense", url: "#" }
+                ]
+            },
+            { 
+                id: "l-14", title: "Jurassic Park", author: "Michael Crichton", genre: "scifi",
+                color: "bg-green-900", icon: "fa-dna",
+                mainUrl: `${baseUrl}/jurasic/`,
+                desc: "Más allá de los dinosaurios: los límites reales de la ingeniería genética, la degradación del ADN conservado en ámbar y las consecuencias de la Teoría del Caos.",
+                science: ["Genética", "Matemáticas", "Paleontología"],
+                subtopics: [
+                    { name: "Clonación y ADN", url: `${baseUrl}/jurasic/` },
+                    { name: "Teoría del Caos", url: "#" },
+                    { name: "Paleobiología", url: "#" }
+                ]
+            },
+            { 
+                id: "l-10", title: "Frankenstein", author: "Mary Shelley", genre: "fantasia",
+                color: "bg-teal-950", icon: "fa-bolt",
+                mainUrl: `${baseUrl}/frankestein/`,
+                desc: "El Prometeo moderno: los experimentos históricos de Galvani con electricidad animal, la respuesta del sistema inmune ante trasplantes y la bioética.",
+                science: ["Bioética", "Electricidad", "Inmunología"],
+                subtopics: [
+                    { name: "Frankenstein y el Sistema Inmune", url: `${baseUrl}/frankestein/` },
+                    { name: "Galvanismo y Electricidad", url: "#" }
+                ]
+            },
+            { 
+                id: "l-7", title: "Viaje al Centro de la Tierra", author: "Julio Verne", genre: "clasico",
+                color: "bg-amber-950", icon: "fa-mountain",
+                mainUrl: `${baseUrl}/vaije-al-centro-de-la-tierra/`,
+                desc: "La aventura geológica por excelencia: estratigrafía, gradiente geotérmico, mineralogía y paleontología de vertebrados bajo la corteza terrestre.",
+                science: ["Geología", "Paleontología", "Vulcanología"],
+                subtopics: [
+                    { name: "Geología, Estratos y Vulcanología", url: `${baseUrl}/vaije-al-centro-de-la-tierra/` }
+                ]
+            },
+
+            // Próximos tomos en la estantería
+            { 
+                id: "l-13", title: "Dune", author: "Frank Herbert", genre: "scifi",
+                color: "bg-amber-800", icon: "fa-wind",
+                mainUrl: "#",
+                desc: "La obra maestra de la ecología planetaria: gestión extrema del agua (destiltrajes), ciclos del desierto y terraformación de Arrakis.",
+                science: ["Ecología", "Hidrología"],
+                subtopics: [
+                    { name: "Ecología de Arrakis", url: "#" },
+                    { name: "Hidrología y Escasez", url: "#" }
+                ]
+            },
+            { 
+                id: "l-17", title: "El Marciano", author: "Andy Weir", genre: "scifi",
+                color: "bg-orange-900", icon: "fa-shuttle-space",
+                mainUrl: "#",
+                desc: "Supervivencia espacial con ciencia real: botánica en regolito marciano, estequiometría para sintetizar agua y mecánica orbital.",
+                science: ["Botánica", "Química", "Física"],
+                subtopics: [
+                    { name: "Botánica en Marte", url: "#" },
+                    { name: "Dinámica Orbital", url: "#" }
+                ]
+            },
+            { 
+                id: "l-16", title: "Solaris", author: "Stanislaw Lem", genre: "scifi",
+                color: "bg-indigo-950", icon: "fa-brain",
+                mainUrl: "#",
+                desc: "El encuentro con una inteligencia verdaderamente ajena: un océano planetario que desafía nuestra definición de vida y consciencia.",
+                science: ["Xenobiología", "Neurociencia"],
+                subtopics: [
+                    { name: "Xenobiología", url: "#" },
+                    { name: "Física de Océanos", url: "#" }
+                ]
+            },
+            { 
+                id: "l-5", title: "1984", author: "George Orwell", genre: "distopia",
+                color: "bg-zinc-800", icon: "fa-eye",
+                mainUrl: "#",
+                desc: "Tecnologías de vigilancia, psicología conductista y el impacto del lenguaje sobre el pensamiento humano.",
+                science: ["Tecnología", "Psicología"],
+                subtopics: [
+                    { name: "Tecnología de Vigilancia", url: "#" },
+                    { name: "Neurolingüística", url: "#" }
+                ]
+            },
+            { 
+                id: "l-15", title: "Un Mundo Feliz", author: "Aldous Huxley", genre: "distopia",
+                color: "bg-fuchsia-950", icon: "fa-vial",
+                mainUrl: "#",
+                desc: "Biotecnología reproductiva, condicionamiento pavloviano y neurofarmacología en una sociedad diseñada en laboratorio.",
+                science: ["Biología", "Farmacología"],
+                subtopics: [
+                    { name: "Biotecnología y Clonación", url: "#" },
+                    { name: "Farmacología", url: "#" }
+                ]
+            },
+            { 
+                id: "l-4", title: "Divina Comedia", author: "Dante Alighieri", genre: "clasico",
+                color: "bg-purple-950", icon: "fa-compass-drafting",
+                mainUrl: "#",
+                desc: "La arquitectura cosmológica medieval: esferas celestes ptolemaicas, simetría geométrica y simbolismo matemático.",
+                science: ["Astronomía", "Geometría"],
+                subtopics: [
+                    { name: "Astronomía Medieval", url: "#" },
+                    { name: "Simetría Numérica", url: "#" }
+                ]
+            },
+            { 
+                id: "l-6", title: "Fahrenheit 451", author: "Ray Bradbury", genre: "distopia",
+                color: "bg-red-900", icon: "fa-fire",
+                mainUrl: "#",
+                desc: "Termoquímica de la combustión de la celulosa, pantallas ubicuas y neurociencia de la memoria.",
+                science: ["Química", "Neurociencia"],
+                subtopics: [
+                    { name: "Química de la Combustión", url: "#" },
+                    { name: "Memoria y Cerebro", url: "#" }
+                ]
+            },
+            { 
+                id: "l-8", title: "La Guerra de los Mundos", author: "H. G. Wells", genre: "scifi",
+                color: "bg-lime-950", icon: "fa-bacterium",
+                mainUrl: "#",
+                desc: "Evolución convergente, astrobiología y el papel decisivo de los microorganismos y el sistema inmunitario.",
+                science: ["Astrobiología", "Inmunología"],
+                subtopics: [
+                    { name: "Inmunología y Patógenos", url: "#" }
+                ]
+            },
+            { 
+                id: "l-9", title: "Yo, Robot", author: "Isaac Asimov", genre: "scifi",
+                color: "bg-cyan-950", icon: "fa-microchip",
+                mainUrl: "#",
+                desc: "Lógica formal de las Tres Leyes de la Robótica, conflictos algorítmicos y sistemas autónomos.",
+                science: ["Lógica", "Computación"],
+                subtopics: [
+                    { name: "Lógica de las 3 Leyes", url: "#" }
+                ]
+            },
+            { 
+                id: "l-2", title: "Utopía", author: "Tomás Moro", genre: "clasico",
+                color: "bg-blue-950", icon: "fa-landmark",
+                mainUrl: "#",
+                desc: "Planificación territorial, geometría urbana y distribución sostenible de recursos en una isla.",
+                science: ["Urbanismo", "Geografía"],
+                subtopics: [
+                    { name: "Geografía y Urbanismo", url: "#" }
+                ]
+            },
+            { 
+                id: "l-11", title: "Drácula", author: "Bram Stoker", genre: "fantasia",
+                color: "bg-rose-950", icon: "fa-droplet",
+                mainUrl: "#",
+                desc: "El mito leído desde la medicina del siglo XIX: epidemiología del contagio y hematología.",
+                science: ["Epidemiología", "Hematología"],
+                subtopics: [
+                    { name: "Epidemiología Victoriana", url: "#" }
+                ]
+            }
+        ];
+
+        let currentFilter = 'all';
+        let searchQuery = '';
+
+        function normalize(s) {
+            return (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+        }
+
+        function renderLibrary() {
+            const grid = document.getElementById('libraryGrid');
+            const emptyState = document.getElementById('emptyState');
+            grid.innerHTML = '';
+
+            const q = normalize(searchQuery.trim());
+            const filtered = library.filter(book => {
+                const isPublished = book.mainUrl && book.mainUrl !== '#';
+                const matchFilter =
+                    currentFilter === 'all' ||
+                    (currentFilter === 'disponibles' && isPublished) ||
+                    book.genre === currentFilter;
+                const hay = normalize(`${book.title} ${book.author} ${book.science.join(' ')}`);
+                const matchSearch = !q || hay.includes(q);
+                return matchFilter && matchSearch;
+            });
+
+            if (filtered.length === 0) {
+                emptyState.classList.remove('hidden');
+                return;
+            }
+            emptyState.classList.add('hidden');
+
+            filtered.forEach(book => {
+                const isPublished = book.mainUrl && book.mainUrl !== '#';
+                const card = document.createElement('div');
+                card.className = 'book-container group relative w-full aspect-[2/3.15] cursor-pointer';
+                card.onclick = () => openModal(book);
+
+                card.innerHTML = `
+                    <div class="book-cover w-full h-full rounded-r-[7px] rounded-l-[2px] ${book.color} flex flex-col justify-between p-3.5 relative overflow-hidden z-10 border border-white/15">
+                        ${isPublished ? '<div class="book-ribbon" title="Guía publicada"></div>' : ''}
+                        <div class="book-spine-groove"></div>
+                        <div class="absolute inset-0 bg-gradient-to-tr from-black/55 via-transparent to-white/5"></div>
+                        <div class="absolute inset-0 texture-dust"></div>
+                        
+                        <div class="relative z-10 text-center mt-3 px-1">
+                            <h3 class="book-title text-amber-100 text-sm md:text-[15px] font-bold leading-snug drop-shadow mb-1.5">${book.title}</h3>
+                            <div class="w-8 h-[1px] bg-amber-400/50 mx-auto"></div>
+                        </div>
+
+                        <div class="relative z-10 flex items-center justify-center flex-grow">
+                            <i class="fas ${book.icon} text-3xl text-amber-100/25 group-hover:text-amber-300/85 transition-all duration-500 transform group-hover:scale-110"></i>
+                        </div>
+
+                        <div class="relative z-10 text-center mb-1.5">
+                            <p class="text-[9.5px] text-amber-100/70 uppercase tracking-widest font-bold">${book.author}</p>
+                        </div>
+                        
+                        <div class="absolute inset-2.5 border border-amber-200/15 rounded-xs pointer-events-none"></div>
+                    </div>
+                    
+                    <div class="shelf absolute bottom-[-15px] left-[-10%] right-[-10%] z-0"></div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function getGenreName(code) {
+            return {
+                distopia: 'Distopía',
+                scifi: 'Ciencia Ficción',
+                clasico: 'Clásico Universal',
+                fantasia: 'Fantasía y Gótico'
+            }[code] || 'Literatura';
+        }
+
+        function filterBooks(category) {
+            currentFilter = category;
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.dataset.cat === category) {
+                    btn.classList.add('bg-amber-600', 'text-white', 'shadow');
+                    btn.classList.remove('bg-[#171520]', 'text-slate-300', 'text-amber-300');
+                } else {
+                    btn.classList.remove('bg-amber-600', 'text-white', 'shadow');
+                    btn.classList.add('bg-[#171520]', btn.dataset.cat === 'disponibles' ? 'text-amber-300' : 'text-slate-300');
+                }
+            });
+            renderLibrary();
+        }
+
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            searchQuery = e.target.value;
+            renderLibrary();
+        });
+
+        function openModal(book) {
+            if (bookSound) {
+                bookSound.currentTime = 0;
+                bookSound.play().catch(() => {});
+            }
+
+            const modal = document.getElementById('bookModal');
+            const backdrop = document.getElementById('modalBackdrop');
+            const panel = document.getElementById('modalPanel');
+
+            document.getElementById('modalTitle').textContent = book.title;
+            document.getElementById('modalAuthor').textContent = book.author;
+            document.getElementById('modalDesc').textContent = book.desc;
+            document.getElementById('modalGenre').textContent = getGenreName(book.genre);
+            document.getElementById('modalIcon').className = `fas ${book.icon} text-4xl text-amber-100`;
+
+            const colorClass = book.color.replace('bg-', 'from-');
+            document.getElementById('modalBg').className = `absolute inset-0 opacity-70 bg-gradient-to-br ${colorClass} to-black`;
+
+            const list = document.getElementById('modalSubtopics');
+            list.innerHTML = book.subtopics.map(topic => {
+                const isLink = topic.url && topic.url !== "#";
+                return `
+                    <li class="flex items-start gap-2.5">
+                        <i class="fas ${isLink ? 'fa-bookmark text-amber-700' : 'fa-circle text-[6px] text-stone-400 mt-1.5'} mt-1 text-xs"></i>
+                        ${isLink 
+                            ? `<a href="${topic.url}" class="subtopic-link text-sm font-bold text-[#162B4D] transition-colors">${topic.name} →</a>` 
+                            : `<span class="text-sm text-stone-600">${topic.name} <small class="text-stone-400 italic">(en preparación)</small></span>`
+                        }
+                    </li>
+                `;
+            }).join('');
+
+            document.getElementById('modalScienceTags').innerHTML = book.science.map(tag => 
+                `<span class="px-2.5 py-1 bg-stone-200 text-stone-700 rounded text-[11px] font-bold uppercase tracking-wide">${tag}</span>`
+            ).join('');
+
+            const btn = document.getElementById('modalLink');
+            const noLink = document.getElementById('modalNoLink');
+            if (book.mainUrl && book.mainUrl !== '#') {
+                btn.href = book.mainUrl;
+                btn.classList.remove('hidden');
+                btn.classList.add('flex');
+                noLink.classList.add('hidden');
+            } else {
+                btn.classList.add('hidden');
+                btn.classList.remove('flex');
+                noLink.classList.remove('hidden');
+            }
+
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+            requestAnimationFrame(() => {
+                backdrop.classList.remove('opacity-0');
+                panel.classList.remove('opacity-0', 'scale-95');
+            });
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('bookModal');
+            const backdrop = document.getElementById('modalBackdrop');
+            const panel = document.getElementById('modalPanel');
+
+            backdrop.classList.add('opacity-0');
+            panel.classList.add('opacity-0', 'scale-95');
+
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                document.body.style.overflow = '';
+            }, 250);
+        }
+
+        document.getElementById('modalBackdrop').onclick = closeModal;
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+        });
+
+        renderLibrary();
+    </script>
+
+    <script defer src="/assets/site-shell.js"></script>
 </body>
 </html>
