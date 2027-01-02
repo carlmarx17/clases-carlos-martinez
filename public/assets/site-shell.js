@@ -6,10 +6,8 @@
     { label: "Inicio", href: "/" },
     { label: "Guías de estudio", href: "/guias-estudio/" },
     { label: "Mundos literarios", href: "/mundos-literarios-excusive/" },
-    { label: "Cursos", href: "/cursos-disponibles/" },
     { label: "Simuladores", href: "/juegos-beta/" },
-    { label: "Alumnos", href: "/zona-de-alumnos/" },
-    { label: "Artículos", href: "/noticias/" },
+    { label: "Noticias", href: "/noticias/" },
   ];
 
   function isActive(href) {
@@ -17,8 +15,8 @@
     return path.startsWith(href.replace(/\/$/, ""));
   }
 
-  // Inject editorial masthead on subpages
-  if (!isHome && !document.getElementById("cm-shell-bar")) {
+  // Unified top navigation bar across all pages (including Homepage)
+  if (!document.getElementById("cm-shell-bar")) {
     document.body.classList.add("cm-has-shell");
 
     const bar = document.createElement("header");
@@ -27,20 +25,21 @@
     bar.innerHTML = `
       <div class="cm-shell-inner">
         <a href="/" class="cm-shell-brand">
+          <span class="cm-shell-mark">CM</span>
           <span class="cm-shell-brand-name">Carlos Martínez</span>
-          <span class="cm-shell-brand-sub">Física y Matemáticas</span>
         </a>
-        <nav class="cm-shell-links" aria-label="Navegación del sitio">
+        <nav class="cm-shell-links" aria-label="Navegación principal">
           ${NAV_ITEMS.map(
             (i) =>
               `<a href="${i.href}" class="cm-shell-link ${isActive(i.href) ? "is-active" : ""}">${i.label}</a>`
           ).join("")}
         </nav>
         <div class="cm-shell-actions">
-          <button type="button" class="cm-shell-search-btn" data-cm-open-search aria-label="Buscar tema en el archivo">
-            <svg width="13.5" height="13.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-            <span>Buscar tema…</span>
+          <button type="button" class="cm-shell-search-btn" data-cm-open-search aria-label="Buscar guía">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <span>Buscar guía…</span>
           </button>
+          <a href="/zona-de-alumnos/" class="cm-shell-aula-btn">Aula de Alumnos</a>
           <button type="button" class="cm-shell-menu-btn" id="cm-shell-menu-btn" aria-label="Menú">☰</button>
         </div>
       </div>
@@ -49,10 +48,15 @@
     const drawer = document.createElement("nav");
     drawer.id = "cm-shell-drawer";
     drawer.className = "cm-shell-drawer";
-    drawer.innerHTML = NAV_ITEMS.map(
-      (i) =>
-        `<a href="${i.href}" class="cm-shell-link ${isActive(i.href) ? "is-active" : ""}">${i.label}</a>`
-    ).join("");
+    drawer.innerHTML = [
+      ...NAV_ITEMS,
+      { label: "Aula de Alumnos (Notas y Grabaciones)", href: "/zona-de-alumnos/" },
+    ]
+      .map(
+        (i) =>
+          `<a href="${i.href}" class="cm-shell-link ${isActive(i.href) ? "is-active" : ""}">${i.label}</a>`
+      )
+      .join("");
 
     document.body.prepend(drawer);
     document.body.prepend(bar);
@@ -62,39 +66,41 @@
       drawer.classList.toggle("is-open");
     });
 
-    const offsetFixedHeaders = () => {
-      const shellIds = new Set(["cm-shell-bar", "cm-shell-drawer", "cm-search-overlay"]);
-      const candidates = document.querySelectorAll("header, nav, [class*='fixed'], [class*='sticky']");
-      candidates.forEach((el) => {
-        if (shellIds.has(el.id) || el.closest("#cm-shell-bar, #cm-shell-drawer, #cm-search-overlay")) return;
-        if (el.dataset.cmOffsetApplied) return;
-        const cs = window.getComputedStyle(el);
-        if ((cs.position === "fixed" || cs.position === "sticky") && parseFloat(cs.top) >= 0 && parseFloat(cs.top) < 54) {
-          const rect = el.getBoundingClientRect();
-          if (rect.height > 0 && rect.height < 180) {
-            el.style.top = `${parseFloat(cs.top) + 54}px`;
-            el.dataset.cmOffsetApplied = "1";
+    if (!isHome) {
+      const offsetFixedHeaders = () => {
+        const shellIds = new Set(["cm-shell-bar", "cm-shell-drawer", "cm-search-overlay"]);
+        const candidates = document.querySelectorAll("header, nav, [class*='fixed'], [class*='sticky']");
+        candidates.forEach((el) => {
+          if (shellIds.has(el.id) || el.closest("#cm-shell-bar, #cm-shell-drawer, #cm-search-overlay")) return;
+          if (el.dataset.cmOffsetApplied) return;
+          const cs = window.getComputedStyle(el);
+          if ((cs.position === "fixed" || cs.position === "sticky") && parseFloat(cs.top) >= 0 && parseFloat(cs.top) < 58) {
+            const rect = el.getBoundingClientRect();
+            if (rect.height > 0 && rect.height < 180) {
+              el.style.top = `${parseFloat(cs.top) + 58}px`;
+              el.dataset.cmOffsetApplied = "1";
+            }
           }
-        }
-      });
-    };
-    offsetFixedHeaders();
-    window.addEventListener("load", offsetFixedHeaders);
+        });
+      };
+      offsetFixedHeaders();
+      window.addEventListener("load", offsetFixedHeaders);
+    }
   }
 
-  // Library Search Dialog
+  // Search Modal
   const overlay = document.createElement("div");
   overlay.id = "cm-search-overlay";
   overlay.className = "cm-search-overlay";
   overlay.innerHTML = `
-    <div class="cm-search-dialog" role="dialog" aria-modal="true" aria-label="Buscar en el archivo">
+    <div class="cm-search-dialog" role="dialog" aria-modal="true" aria-label="Buscador de temas">
       <div class="cm-search-head">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#5C606A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-        <input type="search" id="cm-search-input" class="cm-search-input" placeholder="Escribe un tema: cinemática, derivadas, leyes de Mendel, Macondo…" autocomplete="off">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#5B6678" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="search" id="cm-search-input" class="cm-search-input" placeholder="Buscar guía: cinemática, derivadas, leyes de Mendel, Macondo…" autocomplete="off">
         <button type="button" id="cm-search-close" class="cm-search-close">Cerrar</button>
       </div>
       <div id="cm-search-results" class="cm-search-results">
-        <div class="cm-search-empty">Busca cualquier guía de estudio, curso o lectura del archivo.</div>
+        <div class="cm-search-empty">Escribe el tema que necesitas repasar.</div>
       </div>
     </div>
   `;
@@ -140,7 +146,7 @@
     }
 
     if (!matches.length) {
-      resultsEl.innerHTML = `<div class="cm-search-empty">No hay páginas que coincidan con «${query.replace(/</g, "&lt;")}».</div>`;
+      resultsEl.innerHTML = `<div class="cm-search-empty">No encontramos resultados para "${query.replace(/</g, "&lt;")}".</div>`;
       return;
     }
 

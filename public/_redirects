@@ -4,7 +4,9 @@
 /mundos-literarios /mundos-literarios-excusive/ 301
 /mundos-literarios/ /mundos-literarios-excusive/ 301
 /guias /guias-estudio/ 301
-/cursos /cursos-disponibles/ 301
+/cursos / 301
+/cursos-disponibles / 301
+/cursos-disponibles/* / 301
 /alumnos /zona-de-alumnos/ 301
 /juegos /juegos-beta/ 301
 /guias-estudio/fisica-secundaria/* /guias-estudio/fisica-segundaria/:splat 301

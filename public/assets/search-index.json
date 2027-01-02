@@ -6,60 +6,6 @@
     "path": "/"
   },
   {
-    "title": "Carlos Martinez Academy | Ciencias & Idiomas",
-    "label": "Cursos Disponibles",
-    "category": "Cursos",
-    "path": "/cursos-disponibles/"
-  },
-  {
-    "title": "Nicole Marulanda | High Impact English 2026",
-    "label": "High Impact English for Business",
-    "category": "Cursos",
-    "path": "/cursos-disponibles/course-english-for-business/"
-  },
-  {
-    "title": "Metodología Científica | Nicole Marulanda",
-    "label": "Metodología — English for Business",
-    "category": "Cursos",
-    "path": "/cursos-disponibles/course-english-for-business/methodology/"
-  },
-  {
-    "title": "Registro | Nicole Marulanda High Impact English",
-    "label": "Registro — English for Business",
-    "category": "Cursos",
-    "path": "/cursos-disponibles/course-english-for-business/register/"
-  },
-  {
-    "title": "Syllabus 2026 | Nicole Marulanda",
-    "label": "Horarios y Syllabus — English for Business",
-    "category": "Cursos",
-    "path": "/cursos-disponibles/course-english-for-business/schedule/"
-  },
-  {
-    "title": "Student Dashboard | Nicole Marulanda",
-    "label": "Student Dashboard — English for Business",
-    "category": "Cursos",
-    "path": "/cursos-disponibles/course-english-for-business/student-dashboard/"
-  },
-  {
-    "title": "FutureLab | Bootcamp de Ciencias Aplicadas",
-    "label": "FutureLab — Bootcamp de Ciencias",
-    "category": "Cursos",
-    "path": "/cursos-disponibles/curso-ciencia-para-ninos/"
-  },
-  {
-    "title": "Diferenciación Numérica: Guía Maestra | C. Martinez",
-    "label": "Curso Universitario — Diferenciación Numérica",
-    "category": "Cursos",
-    "path": "/cursos-disponibles/curso-para-universitarios/"
-  },
-  {
-    "title": "NM Teens | Level Up Your English",
-    "label": "NM Teens — English for Kids & Teens",
-    "category": "Cursos",
-    "path": "/cursos-disponibles/english-for-kids/"
-  },
-  {
     "title": "Universo de Saberes - Biblioteca y Temas",
     "label": "Universo de Saberes — Biblioteca",
     "category": "Guías de Estudio",

@@ -1,13 +1,13 @@
-/* Editorial Navigation Masthead & Library Search — Clases Carlos Martínez */
+/* Unified Site Navigation & Search — Clases Carlos Martínez */
 :root {
-  --cm-shell-h: 54px;
-  --cm-paper: #FAF8F5;
-  --cm-paper-2: #F2EFE9;
-  --cm-ink: #181A1F;
-  --cm-muted: #5C606A;
-  --cm-rule: #DFD9CF;
-  --cm-navy: #1B365D;
-  --cm-ochre: #9A3412;
+  --cm-shell-h: 58px;
+  --cm-bg: #FFFFFF;
+  --cm-surface: #F4F6F9;
+  --cm-ink: #161E2E;
+  --cm-muted: #5B6678;
+  --cm-line: #E2E8F0;
+  --cm-navy: #162B4D;
+  --cm-navy-hover: #1E3A68;
 }
 
 body.cm-has-shell {
@@ -21,17 +21,17 @@ body.cm-has-shell {
   right: 0;
   height: var(--cm-shell-h);
   z-index: 2147483000;
-  background: rgba(250, 248, 245, 0.96);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border-bottom: 1px solid var(--cm-rule);
-  font-family: "Source Sans 3", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: rgba(255, 255, 255, 0.97);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--cm-line);
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   color: var(--cm-ink);
   box-sizing: border-box;
 }
 
 .cm-shell-inner {
-  max-width: 1240px;
+  max-width: 1180px;
   height: 100%;
   margin: 0 auto;
   padding: 0 20px;
@@ -44,7 +44,7 @@ body.cm-has-shell {
 
 .cm-shell-brand {
   display: inline-flex;
-  align-items: baseline;
+  align-items: center;
   gap: 10px;
   color: var(--cm-ink) !important;
   text-decoration: none !important;
@@ -52,26 +52,31 @@ body.cm-has-shell {
   flex-shrink: 0;
 }
 
-.cm-shell-brand-name {
-  font-family: "Newsreader", Georgia, "Times New Roman", serif;
-  font-weight: 600;
-  font-size: 18px;
-  letter-spacing: -0.015em;
-  color: var(--cm-ink);
+.cm-shell-mark {
+  width: 30px;
+  height: 30px;
+  border-radius: 6px;
+  background: var(--cm-navy);
+  color: #FFFFFF;
+  font-weight: 700;
+  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  letter-spacing: -0.02em;
 }
 
-.cm-shell-brand-sub {
-  font-size: 12px;
-  color: var(--cm-muted);
-  border-left: 1px solid var(--cm-rule);
-  padding-left: 10px;
-  font-weight: 400;
+.cm-shell-brand-name {
+  font-weight: 700;
+  font-size: 15.5px;
+  letter-spacing: -0.015em;
+  color: var(--cm-ink);
 }
 
 .cm-shell-links {
   display: flex;
   align-items: center;
-  gap: 2px;
+  gap: 4px;
   overflow-x: auto;
   scrollbar-width: none;
 }
@@ -83,23 +88,23 @@ body.cm-has-shell {
 .cm-shell-link {
   color: var(--cm-muted) !important;
   text-decoration: none !important;
-  font-size: 13.5px;
+  font-size: 14px;
   font-weight: 500;
   padding: 6px 11px;
-  border-radius: 5px;
+  border-radius: 6px;
   white-space: nowrap;
   transition: color 0.15s ease, background 0.15s ease;
 }
 
 .cm-shell-link:hover {
   color: var(--cm-ink) !important;
-  background: rgba(24, 26, 31, 0.045);
+  background: var(--cm-surface);
 }
 
 .cm-shell-link.is-active {
   color: var(--cm-navy) !important;
   font-weight: 600;
-  background: rgba(27, 54, 93, 0.07);
+  background: #EDF2F8;
 }
 
 .cm-shell-actions {
@@ -113,11 +118,11 @@ body.cm-has-shell {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  background: #FFFFFF;
-  border: 1px solid #D5CFC4;
+  background: var(--cm-surface);
+  border: 1px solid var(--cm-line);
   color: var(--cm-muted);
-  padding: 5px 12px;
-  border-radius: 6px;
+  padding: 6px 12px;
+  border-radius: 7px;
   font-size: 13px;
   cursor: pointer;
   transition: border-color 0.15s ease, color 0.15s ease;
@@ -125,18 +130,37 @@ body.cm-has-shell {
 }
 
 .cm-shell-search-btn:hover {
-  border-color: var(--cm-navy);
+  border-color: #CBD5E1;
   color: var(--cm-ink);
+}
+
+.cm-shell-aula-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--cm-navy);
+  color: #FFFFFF !important;
+  text-decoration: none !important;
+  padding: 7px 13px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  transition: background 0.15s ease;
+  white-space: nowrap;
+}
+
+.cm-shell-aula-btn:hover {
+  background: var(--cm-navy-hover);
 }
 
 .cm-shell-menu-btn {
   display: none;
   background: #FFFFFF;
-  border: 1px solid #D5CFC4;
+  border: 1px solid var(--cm-line);
   color: var(--cm-ink);
   width: 34px;
   height: 34px;
-  border-radius: 6px;
+  border-radius: 7px;
   align-items: center;
   justify-content: center;
   cursor: pointer;
@@ -149,31 +173,31 @@ body.cm-has-shell {
   top: var(--cm-shell-h);
   left: 0;
   right: 0;
-  background: var(--cm-paper);
-  border-bottom: 1px solid var(--cm-rule);
+  background: #FFFFFF;
+  border-bottom: 1px solid var(--cm-line);
   padding: 10px 20px 16px;
   z-index: 2147482999;
   flex-direction: column;
   gap: 4px;
-  box-shadow: 0 12px 28px rgba(24, 26, 31, 0.08);
+  box-shadow: 0 12px 24px rgba(15, 23, 42, 0.08);
 }
 
 .cm-shell-drawer.is-open {
   display: flex;
 }
 
-/* Editorial Search Dialog */
+/* Search Modal */
 .cm-search-overlay {
   position: fixed;
   inset: 0;
   z-index: 2147483500;
-  background: rgba(24, 26, 31, 0.45);
+  background: rgba(15, 23, 42, 0.45);
   display: none;
   align-items: flex-start;
   justify-content: center;
   padding: 9vh 16px 24px;
   box-sizing: border-box;
-  font-family: "Source Sans 3", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
 .cm-search-overlay.is-open {
@@ -182,12 +206,12 @@ body.cm-has-shell {
 
 .cm-search-dialog {
   width: 100%;
-  max-width: 620px;
-  background: var(--cm-paper);
-  border: 1px solid #CFC8BC;
+  max-width: 600px;
+  background: #FFFFFF;
+  border: 1px solid var(--cm-line);
   border-radius: 10px;
   overflow: hidden;
-  box-shadow: 0 24px 54px rgba(15, 18, 24, 0.22);
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.2);
   color: var(--cm-ink);
 }
 
@@ -195,9 +219,8 @@ body.cm-has-shell {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 14px 16px;
-  background: #FFFFFF;
-  border-bottom: 1px solid var(--cm-rule);
+  padding: 13px 16px;
+  border-bottom: 1px solid var(--cm-line);
 }
 
 .cm-search-input {
@@ -206,26 +229,26 @@ body.cm-has-shell {
   border: none;
   outline: none;
   color: var(--cm-ink);
-  font-size: 15.5px;
+  font-size: 15px;
   font-family: inherit;
 }
 
 .cm-search-input::placeholder {
-  color: #8A8E96;
+  color: #94A3B8;
 }
 
 .cm-search-close {
-  background: var(--cm-paper-2);
-  border: 1px solid #D5CFC4;
+  background: var(--cm-surface);
+  border: 1px solid var(--cm-line);
   color: var(--cm-muted);
-  border-radius: 5px;
-  padding: 3px 9px;
+  border-radius: 6px;
+  padding: 4px 10px;
   font-size: 12px;
   cursor: pointer;
 }
 
 .cm-search-results {
-  max-height: 56vh;
+  max-height: 55vh;
   overflow-y: auto;
   padding: 6px;
 }
@@ -236,30 +259,25 @@ body.cm-has-shell {
   justify-content: space-between;
   gap: 14px;
   padding: 10px 12px;
-  border-radius: 6px;
+  border-radius: 7px;
   text-decoration: none !important;
   color: var(--cm-ink) !important;
-  border-bottom: 1px solid rgba(223, 217, 207, 0.5);
   transition: background 0.12s ease;
 }
 
-.cm-search-item:last-child {
-  border-bottom: none;
-}
-
 .cm-search-item:hover {
-  background: #EFECE5;
+  background: var(--cm-surface);
 }
 
 .cm-search-item-title {
-  font-size: 14.5px;
+  font-size: 14px;
   font-weight: 600;
   color: var(--cm-ink);
   display: block;
 }
 
 .cm-search-item-sub {
-  font-size: 12.5px;
+  font-size: 12px;
   color: var(--cm-muted);
   display: block;
   margin-top: 1px;
@@ -268,12 +286,10 @@ body.cm-has-shell {
 .cm-search-badge {
   font-size: 11px;
   font-weight: 600;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
   padding: 2px 8px;
-  border-radius: 4px;
-  background: #EAE5DC;
-  color: #3E434C;
+  border-radius: 5px;
+  background: #EDF2F8;
+  color: var(--cm-navy);
   white-space: nowrap;
 }
 
@@ -284,12 +300,14 @@ body.cm-has-shell {
   font-size: 14px;
 }
 
-@media (max-width: 960px) {
-  .cm-shell-links,
-  .cm-shell-brand-sub {
+@media (max-width: 920px) {
+  .cm-shell-links {
     display: none;
   }
   .cm-shell-menu-btn {
     display: inline-flex;
+  }
+  .cm-shell-search-btn span {
+    display: none;
   }
 }

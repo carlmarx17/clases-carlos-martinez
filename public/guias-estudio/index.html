@@ -33,16 +33,13 @@
     <!-- Fuentes -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     
     <style>
         body {
-            font-family: 'Source Sans 3', -apple-system, BlinkMacSystemFont, sans-serif;
-            background-color: #FAF8F5 !important;
-            color: #181A1F !important;
-        }
-        .editorial-serif {
-            font-family: 'Newsreader', Georgia, 'Times New Roman', serif;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #F4F6F9 !important;
+            color: #161E2E !important;
         }
         
         .card-transition { transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1); }
@@ -101,30 +98,29 @@
   <meta name="site-category" content="Guías de Estudio">
   <meta name="site-label" content="Guias Estudio">
 </head>
-<body class="bg-[#FAF8F5] text-[#181A1F] overflow-x-hidden">
+<body class="bg-[#F4F6F9] text-[#161E2E] overflow-x-hidden">
 
-    <!-- Encabezado Editorial -->
-    <header class="w-full border-b border-[#DFD9CF] bg-[#FAF8F5]">
-        <div class="max-w-7xl mx-auto px-6 pt-12 pb-9">
+    <!-- Encabezado -->
+    <header class="w-full border-b border-[#E2E8F0] bg-white">
+        <div class="max-w-7xl mx-auto px-6 pt-10 pb-8">
             <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
                 <div id="logoBtn" class="cursor-pointer">
-                    <span class="block text-xs font-bold uppercase tracking-[0.1em] text-[#9A3412] mb-2">Archivo abierto de apuntes</span>
-                    <h1 class="editorial-serif text-4xl sm:text-5xl font-medium tracking-tight text-[#181A1F] mb-3">
+                    <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-[#161E2E] mb-2">
                         Guías de estudio
                     </h1>
-                    <p class="text-[#3E424C] text-base sm:text-lg max-w-2xl">
-                        Material de consulta paso a paso, problemas resueltos y notas teóricas organizadas por asignatura para bachillerato y primeros semestres universitarios.
+                    <p class="text-[#5B6678] text-base max-w-2xl">
+                        Apuntes paso a paso, ejercicios resueltos y notas teóricas organizadas por materia para colegio y universidad.
                     </p>
                 </div>
 
                 <!-- Buscador de guías -->
                 <div class="flex items-center gap-3 w-full md:w-auto">
                     <div class="relative w-full md:w-[320px]">
-                        <span class="absolute inset-y-0 left-3.5 flex items-center text-[#686D78] pointer-events-none">
+                        <span class="absolute inset-y-0 left-3.5 flex items-center text-[#5B6678] pointer-events-none">
                             <i class="fas fa-search text-sm"></i>
                         </span>
                         <input type="text" id="searchInput" placeholder="Filtrar guías por tema..." 
-                            class="block w-full pl-10 pr-4 py-2.5 rounded-md bg-white border border-[#C9C1B4] focus:outline-none focus:border-[#1B365D] text-sm text-[#181A1F] placeholder:text-[#8A8E96]">
+                            class="block w-full pl-10 pr-4 py-2.5 rounded-lg bg-[#F4F6F9] border border-[#CBD5E1] focus:outline-none focus:bg-white focus:border-[#162B4D] text-sm text-[#161E2E] placeholder:text-[#94A3B8]">
                     </div>
                     <button id="themeToggle" class="hidden" aria-hidden="true"></button>
                 </div>
@@ -135,7 +131,7 @@
     <main class="max-w-7xl mx-auto px-6 py-8">
         
         <!-- PANEL DE FILTROS -->
-        <div class="bg-white rounded-md p-5 sm:p-6 mb-8 border border-[#DFD9CF]">
+        <div class="bg-white rounded-xl p-5 sm:p-6 mb-8 border border-[#E2E8F0]">
             
             <div class="flex flex-col gap-6 relative z-10">
                 <!-- Fila 1: Materias -->
@@ -1002,37 +998,37 @@
             createCard(item) {
                 const div = document.createElement('div');
                 const isSoon = item.status === 'pronto';
-                div.className = `bg-white border border-[#DFD9CF] border-t-[3px] border-t-[#1B365D] hover:border-[#ABA293] hover:border-t-[#1B365D] p-6 cursor-pointer flex flex-col h-full relative group transition-colors ${isSoon ? 'opacity-70' : ''}`;
+                div.className = `bg-white rounded-xl border border-[#E2E8F0] hover:border-[#162B4D] p-5 cursor-pointer flex flex-col h-full relative group transition-colors ${isSoon ? 'opacity-70' : ''}`;
                 
-                let levelLabel = 'Lectura literaria';
+                let levelLabel = 'Literatura';
                 if (item.level === 'secundaria') levelLabel = 'Secundaria';
-                else if (item.level === 'universitario') levelLabel = 'Universitario';
+                else if (item.level === 'universitario') levelLabel = 'Universidad';
 
                 const isFav = this.state.favorites.has(item.id);
-                const heartClass = isFav ? 'fas fa-heart text-[#9A3412]' : 'far fa-heart text-[#8A8E96] hover:text-[#181A1F]';
+                const heartClass = isFav ? 'fas fa-heart text-rose-600' : 'far fa-heart text-[#94A3B8] hover:text-[#161E2E]';
 
                 const sortedTopics = [...item.subtopics].sort((a,b) => (b.url !== '#' ? 1 : 0) - (a.url !== '#' ? 1 : 0));
                 const previewTopics = sortedTopics.slice(0, 3).map(t => 
-                    `<div class="flex items-baseline gap-2 text-xs text-[#3E424C] py-1 border-b border-[#EFECE5] last:border-0">
-                        <span class="text-[10px] ${t.url !== '#' ? 'text-[#1B365D]' : 'text-[#A0A4AD]'}">${t.url !== '#' ? '—' : '·'}</span>
-                        <span class="truncate ${t.url === '#' ? 'text-[#8A8E96]' : ''}">${t.name}</span>
+                    `<div class="flex items-baseline gap-2 text-xs text-[#374151] py-1 border-b border-[#F1F5F9] last:border-0">
+                        <span class="text-[10px] ${t.url !== '#' ? 'text-[#162B4D]' : 'text-[#94A3B8]'}">•</span>
+                        <span class="truncate ${t.url === '#' ? 'text-[#94A3B8]' : ''}">${t.name}</span>
                     </div>`
                 ).join('');
                 
                 const extraCount = Math.max(0, item.subtopics.length - 3);
-                const footerText = isSoon ? 'En preparación' : (extraCount > 0 ? `Ver ${item.subtopics.length} subtemas →` : 'Abrir índice →');
+                const footerText = isSoon ? 'En preparación' : (extraCount > 0 ? `Ver ${item.subtopics.length} temas →` : 'Abrir temas →');
 
                 div.innerHTML = `
-                    <div class="flex items-center justify-between gap-2 mb-3">
-                        <span class="text-[11px] font-bold uppercase tracking-[0.08em] text-[#9A3412]">${levelLabel}</span>
+                    <div class="flex items-center justify-between gap-2 mb-2">
+                        <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-[#EDF2F8] text-[#162B4D]">${levelLabel}</span>
                         <button class="fav-btn-card p-1" data-id="${item.id}" aria-label="Guardar en favoritos">
                             <i class="${heartClass} text-sm"></i>
                         </button>
                     </div>
-                    <h3 class="editorial-serif text-2xl font-medium text-[#181A1F] group-hover:text-[#1B365D] group-hover:underline underline-offset-4 mb-2 leading-snug">${item.title}</h3>
-                    <p class="text-[13.5px] text-[#5C606A] line-clamp-2 leading-relaxed mb-4">${item.desc}</p>
-                    <div class="mb-4 border-t border-[#EFECE5] pt-2">${previewTopics}</div>
-                    <div class="mt-auto pt-2 flex items-center justify-between text-xs font-semibold text-[#1B365D]">
+                    <h3 class="text-lg font-bold text-[#161E2E] group-hover:text-[#162B4D] mb-1.5 leading-snug">${item.title}</h3>
+                    <p class="text-[13px] text-[#5B6678] line-clamp-2 leading-relaxed mb-3">${item.desc}</p>
+                    <div class="mb-3 border-t border-[#F1F5F9] pt-2">${previewTopics}</div>
+                    <div class="mt-auto pt-1 flex items-center justify-between text-xs font-semibold text-[#162B4D]">
                         <span>${footerText}</span>
                     </div>
                 `;

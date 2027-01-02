@@ -3,1106 +3,858 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Carlos Martínez — Clases de Física, Matemáticas y Química</title>
-  <meta name="description" content="Clases particulares de Física, Matemáticas, Química y Métodos Numéricos con Carlos Alberto Martínez, físico e investigador de la Maestría en Astronomía. Guías de estudio gratuitas y cuadernos de ciencia y literatura.">
+  <title>Profesor Carlos Martínez — Clases de Física, Matemáticas y Química</title>
+  <meta name="description" content="Tutorías particulares de Física, Matemáticas, Química y Métodos Numéricos en Bogotá y online con Carlos Alberto Martínez. Guías de estudio, Mundos Literarios y Aula de Alumnos.">
   <link rel="canonical" href="https://www.clasescarlosmartinez.site/">
-  <meta property="og:title" content="Carlos Martínez — Clases de Física, Matemáticas y Química">
-  <meta property="og:description" content="Tutorías personalizadas online y en Bogotá, archivo abierto de más de 130 guías de estudio y cuadernos de ciencia y literatura.">
+  <meta property="og:title" content="Profesor Carlos Martínez — Física, Matemáticas y Química">
+  <meta property="og:description" content="Clases particulares online y en Bogotá, guías gratuitas paso a paso, ciencia en la literatura y aula virtual para estudiantes.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://www.clasescarlosmartinez.site/">
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
   <link rel="stylesheet" href="/assets/site-shell.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "EducationalOrganization",
-    "name": "Clases Carlos Martínez",
-    "url": "https://www.clasescarlosmartinez.site",
-    "email": "infocursos@clasescarlosmartinez.site",
-    "telephone": "+573103106954",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Bogotá",
-      "addressCountry": "CO"
-    },
-    "founder": {
-      "@type": "Person",
-      "name": "Carlos Alberto Martínez Sibaja",
-      "jobTitle": "Físico y Docente de Ciencias Exactas",
-      "sameAs": [
-        "https://www.linkedin.com/in/carlos-alberto-martinez-sibaja-748b072bb/"
-      ]
-    }
-  }
-  </script>
   <style>
     :root {
-      --paper: #FAF8F5;
-      --paper-warm: #F2EFE9;
-      --sheet: #FFFFFF;
-      --ink: #181A1F;
-      --ink-soft: #3E424C;
-      --muted: #686D78;
-      --rule: #DFD9CF;
-      --rule-strong: #C9C1B4;
-      --navy: #1B365D;
-      --navy-hover: #142847;
-      --terracotta: #9A3412;
+      --white: #FFFFFF;
+      --surface: #F4F6F9;
+      --ink: #161E2E;
+      --ink-2: #374151;
+      --muted: #5B6678;
+      --line: #E2E8F0;
+      --line-2: #CBD5E1;
+      --navy: #162B4D;
+      --navy-2: #1E3A68;
+      --accent: #2563EB;
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
-      font-family: "Source Sans 3", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: var(--paper);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       color: var(--ink);
-      line-height: 1.62;
-      font-size: 16.5px;
+      background: var(--white);
+      line-height: 1.6;
+      font-size: 16px;
       -webkit-font-smoothing: antialiased;
     }
-
-    h1, h2, h3, .serif {
-      font-family: "Newsreader", Georgia, "Times New Roman", serif;
-      font-weight: 500;
-      letter-spacing: -0.015em;
-      line-height: 1.18;
-    }
-
     a { color: inherit; }
 
     .wrap {
-      max-width: 1160px;
+      max-width: 1140px;
       margin: 0 auto;
-      padding: 0 24px;
+      padding: 0 22px;
     }
 
-    /* Masthead */
-    .masthead {
-      position: sticky;
-      top: 0;
-      z-index: 900;
-      background: rgba(250, 248, 245, 0.96);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--rule);
+    /* Hero */
+    .hero {
+      padding: 58px 0 64px;
+      border-bottom: 1px solid var(--line);
     }
-    .masthead-inner {
-      height: 62px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-    }
-    .wordmark {
-      text-decoration: none;
-      display: inline-flex;
-      align-items: baseline;
-      gap: 12px;
-    }
-    .wordmark-name {
-      font-family: "Newsreader", Georgia, serif;
-      font-size: 1.3rem;
-      font-weight: 600;
-      color: var(--ink);
-    }
-    .wordmark-role {
-      font-size: 0.82rem;
-      color: var(--muted);
-      border-left: 1px solid var(--rule);
-      padding-left: 12px;
-    }
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-    }
-    .nav-links a {
-      text-decoration: none;
-      font-size: 0.92rem;
-      color: var(--ink-soft);
-      padding: 6px 11px;
-      border-radius: 5px;
-      transition: background 0.15s, color 0.15s;
-    }
-    .nav-links a:hover {
-      color: var(--ink);
-      background: rgba(24, 26, 31, 0.045);
-    }
-    .masthead-tools {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .search-trigger {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      background: var(--sheet);
-      border: 1px solid var(--rule-strong);
-      color: var(--muted);
-      padding: 6px 13px;
-      border-radius: 6px;
-      font-family: inherit;
-      font-size: 0.88rem;
-      cursor: pointer;
-      transition: border-color 0.15s, color 0.15s;
-    }
-    .search-trigger:hover {
-      border-color: var(--navy);
-      color: var(--ink);
-    }
-    .menu-toggle {
-      display: none;
-      background: var(--sheet);
-      border: 1px solid var(--rule-strong);
-      color: var(--ink);
-      width: 36px;
-      height: 36px;
-      border-radius: 6px;
-      font-size: 1.05rem;
-      cursor: pointer;
-    }
-    .mobile-menu {
-      display: none;
-      flex-direction: column;
-      padding: 10px 24px 18px;
-      border-top: 1px solid var(--rule);
-      background: var(--paper);
-      gap: 4px;
-    }
-    .mobile-menu.is-open { display: flex; }
-    .mobile-menu a {
-      text-decoration: none;
-      padding: 9px 4px;
-      border-bottom: 1px solid rgba(223, 217, 207, 0.5);
-      color: var(--ink-soft);
-      font-size: 0.96rem;
-    }
-
-    /* Rubrics & labels */
-    .rubric {
-      font-size: 0.76rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--terracotta);
-      display: block;
-      margin-bottom: 14px;
-    }
-
-    /* Hero / Opening */
-    .opening {
-      padding: 72px 0 68px;
-      border-bottom: 1px solid var(--rule);
-    }
-    .opening-grid {
+    .hero-grid {
       display: grid;
-      grid-template-columns: 1.18fr 0.82fr;
-      gap: 64px;
-      align-items: start;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 48px;
+      align-items: center;
     }
-    .opening h1 {
-      font-size: clamp(2.25rem, 4.4vw, 3.45rem);
-      color: var(--ink);
-      margin-bottom: 22px;
-    }
-    .opening-lead {
-      font-size: 1.14rem;
-      color: var(--ink-soft);
-      max-width: 590px;
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 2.95rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.16;
       margin-bottom: 18px;
-      line-height: 1.68;
+      color: var(--ink);
     }
-    .opening-note {
+    .hero-intro {
+      font-size: 1.08rem;
+      color: var(--ink-2);
+      margin-bottom: 14px;
+      max-width: 560px;
+    }
+    .hero-sub {
       font-size: 0.96rem;
       color: var(--muted);
-      max-width: 560px;
-      margin-bottom: 30px;
+      margin-bottom: 26px;
+      max-width: 540px;
     }
-    .btn-row {
+    .cta-row {
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
-      margin-bottom: 28px;
     }
-    .btn-navy {
+    .btn {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 8px;
-      background: var(--navy);
-      color: #FFFFFF;
-      text-decoration: none;
+      padding: 11px 20px;
+      border-radius: 7px;
+      font-size: 0.95rem;
       font-weight: 600;
-      font-size: 0.96rem;
-      padding: 12px 22px;
-      border-radius: 6px;
-      transition: background 0.15s;
-    }
-    .btn-navy:hover { background: var(--navy-hover); }
-    .btn-outline {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--sheet);
-      border: 1px solid var(--rule-strong);
-      color: var(--ink);
       text-decoration: none;
-      font-weight: 600;
-      font-size: 0.96rem;
-      padding: 12px 20px;
-      border-radius: 6px;
-      transition: border-color 0.15s, background 0.15s;
-    }
-    .btn-outline:hover {
-      border-color: var(--ink);
-      background: var(--paper-warm);
-    }
-    .inline-finder {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: none;
-      border: none;
-      padding: 0;
-      font-family: inherit;
-      font-size: 0.92rem;
-      color: var(--navy);
       cursor: pointer;
-      text-decoration: underline;
-      text-underline-offset: 4px;
+      font-family: inherit;
+      border: 1px solid transparent;
+      transition: background 0.15s, border-color 0.15s;
     }
-    .inline-finder:hover { color: var(--terracotta); }
+    .btn-navy { background: var(--navy); color: #FFF; }
+    .btn-navy:hover { background: var(--navy-2); }
+    .btn-outline { background: #FFF; border-color: var(--line-2); color: var(--ink); }
+    .btn-outline:hover { border-color: var(--ink-2); background: var(--surface); }
 
-    /* Right column: Editorial Directory */
-    .directory-box {
-      background: var(--sheet);
-      border: 1px solid var(--rule);
-      border-top: 3px solid var(--navy);
-      padding: 26px 28px;
+    /* Interactive Physics Blackboard Card */
+    .chalkboard-card {
+      background: #101C33;
+      color: #F8FAFC;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 16px 36px rgba(15, 23, 42, 0.12);
     }
-    .directory-head {
+    .board-top {
       display: flex;
       justify-content: space-between;
-      align-items: baseline;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--rule);
+      align-items: center;
+      font-size: 0.82rem;
+      color: #94A3B8;
+      margin-bottom: 10px;
+    }
+    .board-eq {
+      font-family: "Lora", Georgia, serif;
+      font-style: italic;
+      color: #E2E8F0;
+      font-size: 0.92rem;
+    }
+    #waveCanvas {
+      width: 100%;
+      height: 170px;
+      display: block;
+      background: #0B1426;
+      border-radius: 8px;
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      margin-bottom: 14px;
+    }
+    .board-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      font-size: 0.8rem;
+      color: #CBD5E1;
+    }
+    .board-controls label {
+      display: flex;
+      justify-content: space-between;
       margin-bottom: 4px;
     }
-    .directory-head h2 {
-      font-size: 1.15rem;
-      font-weight: 600;
+    .board-controls input[type="range"] {
+      width: 100%;
+      accent-color: #60A5FA;
     }
-    .directory-head span {
-      font-size: 0.78rem;
+
+    /* Interactive Study Guides Explorer */
+    .band-gray {
+      background: var(--surface);
+      padding: 64px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .band-white {
+      background: var(--white);
+      padding: 64px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .head-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 26px;
+    }
+    .head-row h2 {
+      font-size: clamp(1.55rem, 2.8vw, 2.05rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .head-row p {
       color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-    }
-    .dir-item {
-      display: grid;
-      grid-template-columns: 28px 1fr auto;
-      gap: 12px;
-      align-items: baseline;
-      padding: 14px 0;
-      border-bottom: 1px solid var(--rule);
-      text-decoration: none;
-      transition: padding-left 0.15s;
-    }
-    .dir-item:last-child { border-bottom: none; padding-bottom: 4px; }
-    .dir-item:hover { padding-left: 4px; }
-    .dir-item:hover .dir-title { color: var(--navy); text-decoration: underline; text-underline-offset: 3px; }
-    .dir-num {
-      font-family: "Newsreader", Georgia, serif;
-      font-style: italic;
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-    .dir-title {
-      font-weight: 600;
-      color: var(--ink);
-      display: block;
       font-size: 0.98rem;
+      margin-top: 4px;
+      max-width: 600px;
     }
-    .dir-desc {
-      font-size: 0.86rem;
-      color: var(--muted);
-      display: block;
-      margin-top: 1px;
+    .more-link {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--navy);
+      text-decoration: none;
     }
-    .dir-arrow {
-      color: var(--muted);
+    .more-link:hover { text-decoration: underline; }
+
+    .subject-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+    .subj-btn {
+      padding: 8px 15px;
+      border-radius: 7px;
+      border: 1px solid var(--line-2);
+      background: #FFF;
+      color: var(--ink-2);
+      font-family: inherit;
       font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .subj-btn:hover { border-color: var(--navy); }
+    .subj-btn.active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #FFF;
     }
 
-    /* Sections */
-    .section {
-      padding: 72px 0;
-      border-bottom: 1px solid var(--rule);
-    }
-    .section-warm {
-      background: var(--paper-warm);
-    }
-    .section-intro {
+    .topics-box {
+      background: #FFF;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 24px;
       display: grid;
-      grid-template-columns: 0.42fr 0.58fr;
-      gap: 40px;
-      align-items: end;
-      margin-bottom: 48px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
     }
-    .section-intro h2 {
-      font-size: clamp(1.85rem, 3.2vw, 2.45rem);
-    }
-    .section-intro p {
-      color: var(--ink-soft);
-      font-size: 1.02rem;
-    }
-
-    /* Subjects 4-col editorial rules */
-    .subjects-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 28px;
-    }
-    .subject-col {
-      border-top: 1px solid var(--ink);
-      padding-top: 18px;
+    .topic-item {
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      text-decoration: none;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      transition: border-color 0.15s, background 0.15s;
     }
-    .subject-roman {
-      font-family: "Newsreader", Georgia, serif;
-      font-style: italic;
-      font-size: 0.95rem;
-      color: var(--terracotta);
-      margin-bottom: 6px;
-      display: block;
+    .topic-item:hover {
+      border-color: var(--navy);
+      background: #FAFBFD;
     }
-    .subject-col h3 {
-      font-size: 1.35rem;
-      margin-bottom: 10px;
-    }
-    .subject-col p {
-      font-size: 0.94rem;
-      color: var(--ink-soft);
-      margin-bottom: 16px;
-    }
-    .topic-bullets {
-      list-style: none;
-      border-top: 1px solid var(--rule);
-      margin-bottom: 18px;
-    }
-    .topic-bullets li {
-      padding: 7px 0;
-      border-bottom: 1px solid var(--rule);
-      font-size: 0.88rem;
-      color: var(--muted);
-    }
-    .text-link {
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--navy);
-      text-decoration: underline;
-      text-underline-offset: 4px;
-    }
-    .text-link:hover { color: var(--terracotta); }
-
-    /* Literary Worlds Table / Catalog */
-    .literary-table {
-      background: var(--sheet);
-      border: 1px solid var(--rule);
-    }
-    .lit-row {
-      display: grid;
-      grid-template-columns: 1.1fr 0.9fr 1.6fr auto;
-      gap: 20px;
-      align-items: baseline;
-      padding: 18px 24px;
-      border-bottom: 1px solid var(--rule);
-      text-decoration: none;
-      transition: background 0.12s;
-    }
-    .lit-row:last-child { border-bottom: none; }
-    .lit-row:hover { background: #F7F4EE; }
-    .lit-work {
-      font-family: "Newsreader", Georgia, serif;
-      font-size: 1.2rem;
-      font-weight: 600;
+    .topic-item strong {
+      font-size: 0.96rem;
       color: var(--ink);
-    }
-    .lit-row:hover .lit-work { color: var(--navy); text-decoration: underline; text-underline-offset: 3px; }
-    .lit-author {
-      font-family: "Newsreader", Georgia, serif;
-      font-style: italic;
-      color: var(--muted);
-      font-size: 0.98rem;
-    }
-    .lit-science {
-      font-size: 0.92rem;
-      color: var(--ink-soft);
-    }
-    .lit-read {
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--navy);
-      white-space: nowrap;
-    }
-
-    /* About & Method */
-    .bio-grid {
-      display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
-      gap: 56px;
-      align-items: start;
-    }
-    .bio-prose p {
-      color: var(--ink-soft);
-      margin-bottom: 16px;
-      font-size: 1.02rem;
-    }
-    .bio-meta {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 18px;
-      margin-top: 28px;
-      padding-top: 22px;
-      border-top: 1px solid var(--rule);
-    }
-    .bio-meta dt {
-      font-size: 0.76rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--muted);
-      font-weight: 700;
       margin-bottom: 3px;
     }
-    .bio-meta dd {
-      font-weight: 600;
-      color: var(--ink);
-      font-size: 0.95rem;
-    }
-    .method-sheet {
-      background: var(--sheet);
-      border: 1px solid var(--rule);
-      padding: 32px;
-    }
-    .method-sheet h3 {
-      font-size: 1.35rem;
-      margin-bottom: 20px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--rule);
-    }
-    .step-item {
-      display: grid;
-      grid-template-columns: 32px 1fr;
-      gap: 12px;
-      margin-bottom: 20px;
-    }
-    .step-item:last-child { margin-bottom: 0; }
-    .step-n {
-      font-family: "Newsreader", Georgia, serif;
-      font-size: 1.2rem;
-      font-weight: 600;
-      color: var(--terracotta);
-    }
-    .step-item strong {
-      display: block;
-      font-size: 0.98rem;
-      margin-bottom: 3px;
-    }
-    .step-item p {
-      font-size: 0.91rem;
+    .topic-item span {
+      font-size: 0.83rem;
       color: var(--muted);
     }
 
-    /* Contact */
-    .contact-grid {
-      display: grid;
-      grid-template-columns: 0.85fr 1.15fr;
-      gap: 56px;
-      align-items: start;
-    }
-    .contact-details {
-      border-top: 1px solid var(--rule);
-      margin-top: 24px;
-    }
-    .contact-line {
-      padding: 14px 0;
-      border-bottom: 1px solid var(--rule);
+    /* Classroom Banner */
+    .classroom-box {
+      background: var(--navy);
+      color: #FFF;
+      border-radius: 12px;
+      padding: 32px 36px;
       display: flex;
       justify-content: space-between;
-      gap: 16px;
-      font-size: 0.95rem;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 24px;
     }
-    .contact-line span:first-child {
+    .classroom-box h2 {
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .classroom-box p {
+      color: #CBD5E1;
+      font-size: 0.96rem;
+      max-width: 640px;
+    }
+    .btn-light {
+      background: #FFF;
+      color: var(--navy);
+      padding: 11px 20px;
+      border-radius: 7px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .btn-light:hover { background: #F1F5F9; }
+
+    /* Literary Worlds */
+    .books-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .book-card {
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      overflow: hidden;
+      background: #FFF;
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.15s, transform 0.15s;
+    }
+    .book-card:hover {
+      border-color: var(--navy);
+      transform: translateY(-2px);
+    }
+    .book-band {
+      height: 7px;
+      width: 100%;
+    }
+    .book-content {
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
+    }
+    .book-title {
+      font-family: "Lora", Georgia, serif;
+      font-size: 1.22rem;
+      font-weight: 600;
+      margin-bottom: 2px;
+      color: var(--ink);
+    }
+    .book-author {
+      font-size: 0.84rem;
       color: var(--muted);
+      margin-bottom: 11px;
     }
-    .contact-line a {
+    .book-desc {
+      font-size: 0.9rem;
+      color: var(--ink-2);
+      margin-bottom: 16px;
+    }
+    .book-foot {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    /* About + Contact Split */
+    .about-contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+    .bio-block h2 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+    .bio-block p {
+      color: var(--ink-2);
+      font-size: 0.98rem;
+      margin-bottom: 14px;
+    }
+    .direct-list {
+      margin-top: 22px;
+      border-top: 1px solid var(--line-2);
+      padding-top: 16px;
+      display: grid;
+      gap: 10px;
+      font-size: 0.94rem;
+    }
+    .direct-list a {
       color: var(--navy);
       font-weight: 600;
       text-decoration: none;
     }
-    .contact-line a:hover { text-decoration: underline; }
+    .direct-list a:hover { text-decoration: underline; }
 
-    .form-sheet {
-      background: var(--sheet);
-      border: 1px solid var(--rule);
-      padding: 34px;
+    .form-card {
+      background: #FFF;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 28px;
     }
-    .form-row {
+    .form-card h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .form-card > p {
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-bottom: 18px;
+    }
+    .form-2col {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 16px;
+      gap: 14px;
     }
-    .field { margin-bottom: 16px; }
+    .field { margin-bottom: 14px; }
     .field label {
       display: block;
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       font-weight: 600;
-      color: var(--ink-soft);
-      margin-bottom: 6px;
+      color: var(--ink-2);
+      margin-bottom: 5px;
     }
     .field input, .field select, .field textarea {
       width: 100%;
-      padding: 10px 12px;
-      border: 1px solid var(--rule-strong);
-      border-radius: 5px;
-      background: var(--paper);
+      padding: 9px 12px;
+      border: 1px solid var(--line-2);
+      border-radius: 7px;
       font-family: inherit;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       color: var(--ink);
-      transition: border-color 0.15s, background 0.15s;
+      background: #FFF;
     }
     .field input:focus, .field select:focus, .field textarea:focus {
       outline: none;
       border-color: var(--navy);
-      background: #FFFFFF;
     }
-    .submit-btn {
-      width: 100%;
-      padding: 12px 20px;
-      background: var(--navy);
-      color: #FFFFFF;
-      border: none;
-      border-radius: 5px;
-      font-family: inherit;
-      font-size: 0.98rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background 0.15s;
-    }
-    .submit-btn:hover { background: var(--navy-hover); }
-    .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
     .form-msg {
       display: none;
-      margin-top: 14px;
-      padding: 12px 14px;
-      border-radius: 5px;
-      font-size: 0.92rem;
-    }
-    .form-msg.ok { display: block; background: #EDF7F1; color: #14532D; border: 1px solid #BBF7D0; }
-    .form-msg.err { display: block; background: #FEF2F2; color: #7F1D1D; border: 1px solid #FECACA; }
-
-    /* Footer */
-    .site-footer {
-      padding: 44px 0 36px;
-      background: var(--paper);
-      color: var(--muted);
+      margin-top: 12px;
+      padding: 10px 13px;
+      border-radius: 7px;
       font-size: 0.88rem;
     }
-    .footer-inner {
+    .form-msg.ok { display: block; background: #ECFDF5; color: #065F46; border: 1px solid #A7F3D0; }
+    .form-msg.err { display: block; background: #FEF2F2; color: #991B1B; border: 1px solid #FECACA; }
+
+    footer {
+      padding: 32px 0;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    .foot-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 16px;
+      gap: 14px;
     }
-    .footer-links {
+    .foot-nav {
       display: flex;
       flex-wrap: wrap;
       gap: 18px;
     }
-    .footer-links a {
-      text-decoration: none;
-      color: var(--ink-soft);
-    }
-    .footer-links a:hover {
-      color: var(--navy);
-      text-decoration: underline;
-    }
+    .foot-nav a { text-decoration: none; color: var(--ink-2); }
+    .foot-nav a:hover { color: var(--navy); text-decoration: underline; }
 
-    @media (max-width: 980px) {
-      .nav-links, .wordmark-role { display: none; }
-      .menu-toggle { display: inline-grid; place-items: center; }
-      .opening-grid, .section-intro, .bio-grid, .contact-grid { grid-template-columns: 1fr; gap: 36px; }
-      .subjects-grid { grid-template-columns: 1fr 1fr; }
-      .lit-row { grid-template-columns: 1fr; gap: 4px; padding: 16px 20px; }
+    @media (max-width: 940px) {
+      .hero-grid, .about-contact-grid { grid-template-columns: 1fr; }
+      .topics-box, .books-grid { grid-template-columns: 1fr 1fr; }
     }
     @media (max-width: 600px) {
-      .subjects-grid, .form-row, .bio-meta { grid-template-columns: 1fr; }
-      .opening { padding: 44px 0 48px; }
-      .form-sheet, .method-sheet, .directory-box { padding: 22px 20px; }
+      .topics-box, .books-grid, .form-2col, .board-controls { grid-template-columns: 1fr; }
+      .classroom-box { padding: 24px 22px; }
     }
   </style>
 </head>
 <body>
 
-  <header class="masthead">
-    <div class="wrap masthead-inner">
-      <a href="/" class="wordmark">
-        <span class="wordmark-name">Carlos Martínez</span>
-        <span class="wordmark-role">Física, Matemáticas y Química</span>
-      </a>
-
-      <nav class="nav-links" aria-label="Navegación principal">
-        <a href="/guias-estudio/">Guías de estudio</a>
-        <a href="/mundos-literarios-excusive/">Mundos literarios</a>
-        <a href="/cursos-disponibles/">Cursos</a>
-        <a href="/juegos-beta/">Simuladores</a>
-        <a href="/zona-de-alumnos/">Alumnos</a>
-        <a href="/noticias/">Artículos</a>
-      </nav>
-
-      <div class="masthead-tools">
-        <button type="button" class="search-trigger" data-cm-open-search>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-          <span>Buscar tema…</span>
-        </button>
-        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Abrir menú">☰</button>
-      </div>
-    </div>
-
-    <nav class="mobile-menu" id="mobileMenu" aria-label="Menú móvil">
-      <a href="/guias-estudio/">Guías de estudio</a>
-      <a href="/mundos-literarios-excusive/">Mundos literarios</a>
-      <a href="/cursos-disponibles/">Cursos grupales</a>
-      <a href="/juegos-beta/">Simuladores y juegos</a>
-      <a href="/zona-de-alumnos/">Zona de alumnos</a>
-      <a href="/noticias/">Artículos de divulgación</a>
-      <a href="#contacto">Agendar clase</a>
-    </nav>
-  </header>
-
   <main>
-    <!-- APERTURA -->
-    <section class="opening">
-      <div class="wrap opening-grid">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="wrap hero-grid">
         <div>
-          <span class="rubric">Tutorías en Bogotá y Online</span>
           <h1>Clases particulares de Física, Matemáticas y Química</h1>
-          <p class="opening-lead">
-            Soy físico y curso la Maestría en Astronomía. Desde hace ocho años doy clases individuales a estudiantes de colegio y universidad que necesitan comprender una materia desde sus fundamentos — preparar un examen parcial, nivelar el semestre o perderle el miedo al cálculo.
+          <p class="hero-intro">
+            Hola, soy <strong>Carlos Martínez</strong>. Soy físico, estudiante de la Maestría en Astronomía y profesor particular desde hace más de ocho años en Bogotá y online.
           </p>
-          <p class="opening-note">
-            Además de las clases, en este sitio mantengo abierto el archivo de guías, problemas resueltos y lecturas científicas que escribo para mis alumnos.
+          <p class="hero-sub">
+            Trabajo mano a mano con estudiantes de colegio y universidad para preparar parciales, nivelar materias desde la base y resolver talleres entendiendo cada paso.
           </p>
-
-          <div class="btn-row">
-            <a href="#contacto" class="btn-navy">Agendar primera clase sin costo</a>
-            <a href="https://wa.me/573103106954?text=Hola%20Carlos%2C%20quisiera%20consultar%20por%20clases%20particulares." target="_blank" rel="noopener" class="btn-outline">Escribir por WhatsApp</a>
+          <div class="cta-row">
+            <a href="https://wa.me/573103106954?text=Hola%20Carlos%2C%20quisiera%20consultar%20por%20clases%20particulares." target="_blank" rel="noopener" class="btn btn-navy">Escribir por WhatsApp</a>
+            <a href="#contacto" class="btn btn-outline">Agendar clase</a>
+            <a href="/zona-de-alumnos/" class="btn btn-outline">Aula de Alumnos</a>
           </div>
-
-          <button type="button" class="inline-finder" data-cm-open-search>
-            ¿Buscas un tema puntual? Buscar entre las más de 150 páginas del archivo →
-          </button>
         </div>
 
-        <aside class="directory-box" aria-label="Índice del sitio">
-          <div class="directory-head">
-            <h2>Índice del archivo</h2>
-            <span>Acceso libre</span>
+        <!-- Pizarra interactiva real de física -->
+        <div class="chalkboard-card" aria-label="Demostración interactiva de oscilador amortiguado">
+          <div class="board-top">
+            <span>Oscilador armónico amortiguado</span>
+            <span class="board-eq">x(t) = A · e<sup>−γt</sup> cos(ωt)</span>
           </div>
-
-          <a class="dir-item" href="/guias-estudio/">
-            <span class="dir-num">01</span>
-            <span>
-              <span class="dir-title">Guías de estudio</span>
-              <span class="dir-desc">Apuntes paso a paso y ejercicios de secundaria y universidad.</span>
-            </span>
-            <span class="dir-arrow">→</span>
-          </a>
-
-          <a class="dir-item" href="/mundos-literarios-excusive/">
-            <span class="dir-num">02</span>
-            <span>
-              <span class="dir-title">Mundos literarios</span>
-              <span class="dir-desc">Ensayos sobre la ciencia en Macondo, La Odisea, El Principito y más.</span>
-            </span>
-            <span class="dir-arrow">→</span>
-          </a>
-
-          <a class="dir-item" href="/cursos-disponibles/">
-            <span class="dir-num">03</span>
-            <span>
-              <span class="dir-title">Cursos y talleres grupales</span>
-              <span class="dir-desc">Ciencias para jóvenes, Python científico universitario e inglés.</span>
-            </span>
-            <span class="dir-arrow">→</span>
-          </a>
-
-          <a class="dir-item" href="/juegos-beta/">
-            <span class="dir-num">04</span>
-            <span>
-              <span class="dir-title">Simuladores interactivos</span>
-              <span class="dir-desc">Prácticas de tiro parabólico, cálculo diferencial y acertijos.</span>
-            </span>
-            <span class="dir-arrow">→</span>
-          </a>
-
-          <a class="dir-item" href="/zona-de-alumnos/">
-            <span class="dir-num">05</span>
-            <span>
-              <span class="dir-title">Zona de alumnos y Simulacro ICFES</span>
-              <span class="dir-desc">Aula individual para estudiantes activos y pruebas diagnósticas.</span>
-            </span>
-            <span class="dir-arrow">→</span>
-          </a>
-
-          <a class="dir-item" href="/noticias/">
-            <span class="dir-num">06</span>
-            <span>
-              <span class="dir-title">Notas de divulgación</span>
-              <span class="dir-desc">Lecturas comentadas sobre física solar, cosmología y biología.</span>
-            </span>
-            <span class="dir-arrow">→</span>
-          </a>
-        </aside>
+          <canvas id="waveCanvas" width="460" height="170"></canvas>
+          <div class="board-controls">
+            <div>
+              <label for="freqRange"><span>Frecuencia (ω)</span><span id="freqVal">2.5</span></label>
+              <input id="freqRange" type="range" min="1" max="6" step="0.1" value="2.5">
+            </div>
+            <div>
+              <label for="dampRange"><span>Amortiguamiento (γ)</span><span id="dampVal">0.25</span></label>
+              <input id="dampRange" type="range" min="0" max="0.9" step="0.05" value="0.25">
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- MATERIAS -->
-    <section class="section" id="materias">
+    <!-- EXPLORADOR DE GUÍAS -->
+    <section class="band-gray" id="guias">
       <div class="wrap">
-        <div class="section-intro">
+        <div class="head-row">
           <div>
-            <span class="rubric">Áreas de estudio</span>
-            <h2>Materias que trabajo en tutoría</h2>
+            <h2>Guías de estudio gratuitas</h2>
+            <p>Apuntes y ejercicios resueltos que he ido preparando para mis clases, abiertos para consulta libre.</p>
           </div>
-          <p>
-            Las sesiones se adaptan al programa exacto de tu colegio o facultad. Trabajamos sobre tus talleres, parciales anteriores y bibliografía de clase.
-          </p>
+          <a class="more-link" href="/guias-estudio/">Ver las 50+ guías completas →</a>
         </div>
 
-        <div class="subjects-grid">
-          <article class="subject-col">
-            <div>
-              <span class="subject-roman">I.</span>
-              <h3>Matemáticas</h3>
-              <p>Desde aritmética y álgebra escolar hasta las materias de ciencias e ingeniería en primeros semestres.</p>
-              <ul class="topic-bullets">
-                <li>Álgebra, geometría y trigonometría</li>
-                <li>Cálculo diferencial e integral</li>
-                <li>Álgebra lineal y ecuaciones diferenciales</li>
-                <li>Preparación de pruebas ICFES y admisión</li>
-              </ul>
-            </div>
-            <a class="text-link" href="/guias-estudio/matematicas-universitarias/">Ver apuntes de matemáticas</a>
-          </article>
+        <div class="subject-pills" id="subjectTabs">
+          <button type="button" class="subj-btn active" data-subj="matematicas">Matemáticas</button>
+          <button type="button" class="subj-btn" data-subj="fisica">Física y Astronomía</button>
+          <button type="button" class="subj-btn" data-subj="quimica">Química</button>
+          <button type="button" class="subj-btn" data-subj="biologia">Biología y Bioquímica</button>
+          <button type="button" class="subj-btn" data-subj="numericos">Métodos Numéricos</button>
+        </div>
 
-          <article class="subject-col">
-            <div>
-              <span class="subject-roman">II.</span>
-              <h3>Física y Astronomía</h3>
-              <p>Énfasis en plantear bien el problema físico antes de operar ecuaciones de memoria.</p>
-              <ul class="topic-bullets">
-                <li>Cinemática, leyes de Newton y energía</li>
-                <li>Mecánica vectorial y cuerpo rígido</li>
-                <li>Electromagnetismo, circuitos y óptica</li>
-                <li>Astronomía de posición y astrobiología</li>
-              </ul>
-            </div>
-            <a class="text-link" href="/guias-estudio/fisica-universitaria/">Ver apuntes de física</a>
-          </article>
+        <div class="topics-box" id="topicsBox"></div>
+      </div>
+    </section>
 
-          <article class="subject-col">
-            <div>
-              <span class="subject-roman">III.</span>
-              <h3>Química y Biología</h3>
-              <p>Fundamentos claros para bachillerato y cursos básicos universitarios de ciencias de la salud.</p>
-              <ul class="topic-bullets">
-                <li>Estructura atómica, enlaces y estequiometría</li>
-                <li>Soluciones, gases y química orgánica</li>
-                <li>Biología celular, genética mendeliana y ADN</li>
-                <li>Bioquímica: proteínas y lípidos</li>
-              </ul>
-            </div>
-            <a class="text-link" href="/guias-estudio/quimica-segundaria/">Ver apuntes de química</a>
-          </article>
-
-          <article class="subject-col">
-            <div>
-              <span class="subject-roman">IV.</span>
-              <h3>Métodos Numéricos</h3>
-              <p>Resolución computacional de problemas matemáticos para estudiantes de ciencias e ingeniería.</p>
-              <ul class="topic-bullets">
-                <li>Raíces: bisección y Newton-Raphson</li>
-                <li>Diferencias finitas y derivación numérica</li>
-                <li>Integración numérica y ecuaciones (EDO)</li>
-                <li>Apoyo en Python científico y LaTeX</li>
-              </ul>
-            </div>
-            <a class="text-link" href="/guias-estudio/metodos-numericos/">Ver métodos numéricos</a>
-          </article>
+    <!-- AULA DE ALUMNOS -->
+    <section class="band-white" style="padding: 44px 0;">
+      <div class="wrap">
+        <div class="classroom-box">
+          <div>
+            <h2>Aula privada para mis estudiantes</h2>
+            <p>Si ya tomas clase conmigo, entra a tu perfil para descargar las notas del tablero en Google Drive, volver a ver tus clases grabadas y subir tus talleres o tareas para revisión.</p>
+          </div>
+          <a class="btn-light" href="/zona-de-alumnos/">Entrar al Aula de Alumnos →</a>
         </div>
       </div>
     </section>
 
     <!-- MUNDOS LITERARIOS -->
-    <section class="section section-warm" id="mundos">
+    <section class="band-white" id="mundos">
       <div class="wrap">
-        <div class="section-intro">
+        <div class="head-row">
           <div>
-            <span class="rubric">Cuadernos de lectura</span>
-            <h2>Ciencia leída desde la literatura</h2>
+            <h2>Mundos Literarios: la ciencia dentro de los libros</h2>
+            <p>Lecturas interactivas donde explico genética, astronomía, química forense o geología a partir de novelas clásicas.</p>
           </div>
-          <p>
-            Empecé a escribir estos cuadernos para mostrar en clase cómo aparecen la genética, la navegación astronómica o la geología dentro de novelas clásicas. Hoy están abiertos para cualquier lector curioso.
-          </p>
+          <a class="more-link" href="/mundos-literarios-excusive/">Ver toda la biblioteca →</a>
         </div>
 
-        <div class="literary-table">
-          <a class="lit-row" href="/mundos-literarios-excusive/macondo/">
-            <span class="lit-work">Cien años de soledad (Macondo)</span>
-            <span class="lit-author">Gabriel García Márquez</span>
-            <span class="lit-science">Genética de la endogamia, alquimia, peste del insomnio y metrología</span>
-            <span class="lit-read">Leer cuaderno →</span>
+        <div class="books-grid">
+          <a class="book-card" href="/mundos-literarios-excusive/macondo/">
+            <div class="book-band" style="background:#1E5631;"></div>
+            <div class="book-content">
+              <div>
+                <div class="book-title">Cien años de soledad (Macondo)</div>
+                <div class="book-author">Gabriel García Márquez</div>
+                <p class="book-desc">Genética de la endogamia en los Buendía, el laboratorio de Melquíades y la peste del insomnio.</p>
+              </div>
+              <span class="book-foot">Abrir lectura →</span>
+            </div>
           </a>
-          <a class="lit-row" href="/mundos-literarios-excusive/principito/">
-            <span class="lit-work">El Principito</span>
-            <span class="lit-author">Antoine de Saint-Exupéry</span>
-            <span class="lit-science">Gravedad en el asteroide B-612, especies invasoras (baobabs) y astrobiología</span>
-            <span class="lit-read">Leer cuaderno →</span>
-          </a>
-          <a class="lit-row" href="/mundos-literarios-excusive/odisea/">
-            <span class="lit-work">La Odisea</span>
-            <span class="lit-author">Homero</span>
-            <span class="lit-science">Orientación astronómica sin brújula y geografía del Mediterráneo antiguo</span>
-            <span class="lit-read">Leer cuaderno →</span>
-          </a>
-          <a class="lit-row" href="/mundos-literarios-excusive/sherlock/">
-            <span class="lit-work">Sherlock Holmes</span>
-            <span class="lit-author">Arthur Conan Doyle</span>
-            <span class="lit-science">Química analítica de venenos, ciencia forense victoriana y lógica deductiva</span>
-            <span class="lit-read">Leer cuaderno →</span>
-          </a>
-          <a class="lit-row" href="/mundos-literarios-excusive/frankestein/">
-            <span class="lit-work">Frankenstein</span>
-            <span class="lit-author">Mary Shelley</span>
-            <span class="lit-science">Galvanismo histórico, respuesta del sistema inmune y límites bioéticos</span>
-            <span class="lit-read">Leer cuaderno →</span>
-          </a>
-          <a class="lit-row" href="/mundos-literarios-excusive/vaije-al-centro-de-la-tierra/">
-            <span class="lit-work">Viaje al centro de la Tierra</span>
-            <span class="lit-author">Julio Verne</span>
-            <span class="lit-science">Estratigrafía, gradiente geotérmico, vulcanología y paleontología</span>
-            <span class="lit-read">Leer cuaderno →</span>
-          </a>
-          <a class="lit-row" href="/mundos-literarios-excusive/jurasic/">
-            <span class="lit-work">Jurassic Park</span>
-            <span class="lit-author">Michael Crichton</span>
-            <span class="lit-science">Degradación del ADN en ámbar, clonación y sistemas dinámicos caóticos</span>
-            <span class="lit-read">Leer cuaderno →</span>
-          </a>
-        </div>
 
-        <div style="margin-top: 22px;">
-          <a class="text-link" href="/mundos-literarios-excusive/">Ver la biblioteca completa y próximos títulos en preparación →</a>
+          <a class="book-card" href="/mundos-literarios-excusive/principito/">
+            <div class="book-band" style="background:#1E3A8A;"></div>
+            <div class="book-content">
+              <div>
+                <div class="book-title">El Principito</div>
+                <div class="book-author">Antoine de Saint-Exupéry</div>
+                <p class="book-desc">Gravedad en el asteroide B-612, astrobiología y ecología de especies invasoras (los baobabs).</p>
+              </div>
+              <span class="book-foot">Abrir lectura →</span>
+            </div>
+          </a>
+
+          <a class="book-card" href="/mundos-literarios-excusive/odisea/">
+            <div class="book-band" style="background:#0369A1;"></div>
+            <div class="book-content">
+              <div>
+                <div class="book-title">La Odisea</div>
+                <div class="book-author">Homero</div>
+                <p class="book-desc">Cómo navegar de noche usando las Pléyades y la Osa Mayor sin brújula en el Mediterráneo antiguo.</p>
+              </div>
+              <span class="book-foot">Abrir lectura →</span>
+            </div>
+          </a>
+
+          <a class="book-card" href="/mundos-literarios-excusive/sherlock/">
+            <div class="book-band" style="background:#374151;"></div>
+            <div class="book-content">
+              <div>
+                <div class="book-title">Sherlock Holmes</div>
+                <div class="book-author">Arthur Conan Doyle</div>
+                <p class="book-desc">Química analítica de alcaloides y venenos, trazas forenses y lógica deductiva.</p>
+              </div>
+              <span class="book-foot">Abrir lectura →</span>
+            </div>
+          </a>
+
+          <a class="book-card" href="/mundos-literarios-excusive/frankestein/">
+            <div class="book-band" style="background:#115E59;"></div>
+            <div class="book-content">
+              <div>
+                <div class="book-title">Frankenstein</div>
+                <div class="book-author">Mary Shelley</div>
+                <p class="book-desc">Los experimentos eléctricos de Galvani, rechazo inmunológico y bioética.</p>
+              </div>
+              <span class="book-foot">Abrir lectura →</span>
+            </div>
+          </a>
+
+          <a class="book-card" href="/mundos-literarios-excusive/vaije-al-centro-de-la-tierra/">
+            <div class="book-band" style="background:#7C2D12;"></div>
+            <div class="book-content">
+              <div>
+                <div class="book-title">Viaje al centro de la Tierra</div>
+                <div class="book-author">Julio Verne</div>
+                <p class="book-desc">Estratos geológicos, presión, gradiente geotérmico, fósiles y vulcanología.</p>
+              </div>
+              <span class="book-foot">Abrir lectura →</span>
+            </div>
+          </a>
         </div>
       </div>
     </section>
 
-    <!-- SOBRE MÍ -->
-    <section class="section" id="sobre-mi">
-      <div class="wrap bio-grid">
-        <div class="bio-prose">
-          <span class="rubric">Sobre el profesor</span>
-          <h2 style="font-size: clamp(1.85rem, 3.2vw, 2.4rem); margin-bottom: 20px;">Carlos Alberto Martínez Sibaja</h2>
+    <!-- SOBRE MÍ Y CONTACTO -->
+    <section class="band-gray" id="contacto">
+      <div class="wrap about-contact-grid">
+        <div class="bio-block">
+          <h2>Sobre mí y cómo trabajamos en clase</h2>
           <p>
-            Soy físico de formación, cuento con diplomados en docencia y actualmente adelanto la <strong>Maestría en Astronomía</strong>. Durante más de ocho años he acompañado de forma personalizada a estudiantes de colegios bilingües, bachillerato y carreras universitarias de ciencias, ingeniería y salud.
+            Soy <strong>Carlos Alberto Martínez Sibaja</strong>, físico con diplomados en enseñanza y actualmente estudiante de la Maestría en Astronomía. Llevo más de ocho años dando tutorías personalizadas a alumnos de bachillerato y primeros semestres universitarios.
           </p>
           <p>
-            Mi trabajo en clase consiste en quitar el ruido: identificar exactamente dónde se rompió la cadena de conceptos —a veces es un despeje algebraico de años atrás, a veces la interpretación geométrica de una derivada— y reconstruirla con calma, buenos ejemplos y ejercicios bien escogidos.
+            En las sesiones trabajamos directamente sobre tus propios talleres, guías de colegio o parciales de universidad. Después de cada clase subo los apuntes limpios del tablero y la grabación a tu Aula de Alumnos para que puedas repasar cuando quieras.
           </p>
 
-          <dl class="bio-meta">
-            <div>
-              <dt>Formación académica</dt>
-              <dd>Físico · Maestría en Astronomía (en curso)</dd>
-            </div>
-            <div>
-              <dt>Experiencia docente</dt>
-              <dd>Más de 8 años en tutoría individual y grupal</dd>
-            </div>
-            <div>
-              <dt>Modalidad</dt>
-              <dd>Virtual (pizarra digital) y presencial en Bogotá</dd>
-            </div>
-            <div>
-              <dt>Perfil profesional</dt>
-              <dd><a class="text-link" href="https://www.linkedin.com/in/carlos-alberto-martinez-sibaja-748b072bb/" target="_blank" rel="noopener">Ver trayectoria en LinkedIn</a></dd>
-            </div>
-          </dl>
-        </div>
-
-        <div class="method-sheet">
-          <h3>Cómo funcionan las clases</h3>
-          <div class="step-item">
-            <span class="step-n">1.</span>
-            <div>
-              <strong>Primera conversación y diagnóstico sin costo</strong>
-              <p>Revisamos en qué temas estás teniendo dificultad, qué evalúa tu profesor y organizamos un plan realista antes de empezar.</p>
-            </div>
-          </div>
-          <div class="step-item">
-            <span class="step-n">2.</span>
-            <div>
-              <strong>Trabajo directo sobre tus problemas</strong>
-              <p>No repito una clase genérica: resolvemos juntos tus talleres, guías y parciales asegurando que tú puedas hacerlos solo al terminar.</p>
-            </div>
-          </div>
-          <div class="step-item">
-            <span class="step-n">3.</span>
-            <div>
-              <strong>Material escrito y seguimiento</strong>
-              <p>Quedas con acceso a los apuntes de la sesión, simulacros y a todas las guías abiertas de esta página para repasar entre semana.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- CONTACTO -->
-    <section class="section section-warm" id="contacto" style="border-bottom: 1px solid var(--rule);">
-      <div class="wrap contact-grid">
-        <div>
-          <span class="rubric">Contacto</span>
-          <h2 style="font-size: clamp(1.85rem, 3.2vw, 2.4rem); margin-bottom: 16px;">Conversemos sobre lo que necesitas reforzar</h2>
-          <p style="color: var(--ink-soft); font-size: 1rem;">
-            Escríbeme por el formulario o directamente a WhatsApp indicando la materia, el grado o semestre y para cuándo tienes tu próximo examen o entrega. Respondo personalmente el mismo día.
-          </p>
-
-          <div class="contact-details">
-            <div class="contact-line">
-              <span>WhatsApp y teléfono</span>
-              <a href="https://wa.me/573103106954" target="_blank" rel="noopener">+57 310 310 6954</a>
-            </div>
-            <div class="contact-line">
-              <span>Correo electrónico</span>
-              <a href="mailto:infocursos@clasescarlosmartinez.site">infocursos@clasescarlosmartinez.site</a>
-            </div>
-            <div class="contact-line">
-              <span>Ubicación</span>
-              <span>Bogotá, Colombia · Clases online</span>
-            </div>
+          <div class="direct-list">
+            <div><strong>WhatsApp / Teléfono:</strong> <a href="https://wa.me/573103106954" target="_blank" rel="noopener">+57 310 310 6954</a></div>
+            <div><strong>Correo:</strong> <a href="mailto:infocursos@clasescarlosmartinez.site">infocursos@clasescarlosmartinez.site</a></div>
+            <div><strong>Modalidad:</strong> Clases online y presenciales en Bogotá, Colombia</div>
+            <div><strong>Perfil profesional:</strong> <a href="https://www.linkedin.com/in/carlos-alberto-martinez-sibaja-748b072bb/" target="_blank" rel="noopener">LinkedIn ↗</a></div>
           </div>
         </div>
 
-        <div class="form-sheet">
+        <div class="form-card">
+          <h3>Escríbeme para agendar una clase</h3>
+          <p>Cuéntame qué materia estás viendo y para cuándo necesitas apoyo. La primera conversación de diagnóstico no tiene costo.</p>
           <form id="contactForm">
-            <div class="form-row">
+            <div class="form-2col">
               <div class="field">
                 <label for="nombre">Nombre *</label>
-                <input type="text" id="nombre" name="nombre" required placeholder="Nombre del estudiante o acudiente">
+                <input type="text" id="nombre" name="nombre" required placeholder="Tu nombre">
               </div>
               <div class="field">
                 <label for="email">Correo electrónico *</label>
-                <input type="email" id="email" name="email" required placeholder="nombre@correo.com">
+                <input type="email" id="email" name="email" required placeholder="tu@correo.com">
               </div>
             </div>
-
-            <div class="form-row">
+            <div class="form-2col">
               <div class="field">
-                <label for="telefono">Teléfono o WhatsApp</label>
+                <label for="telefono">WhatsApp o teléfono</label>
                 <input type="tel" id="telefono" name="telefono" placeholder="+57 300 000 0000">
               </div>
               <div class="field">
                 <label for="materia">Materia *</label>
                 <select id="materia" name="materia" required>
-                  <option value="">Selecciona una materia</option>
+                  <option value="">Seleccionar…</option>
                   <option value="matematicas">Matemáticas</option>
                   <option value="fisica">Física</option>
                   <option value="quimica">Química</option>
                   <option value="biologia">Biología / Bioquímica</option>
                   <option value="metodos-numericos">Métodos Numéricos</option>
-                  <option value="otra">Otra materia o curso grupal</option>
+                  <option value="otra">Otra materia</option>
                 </select>
               </div>
             </div>
-
             <div class="field">
-              <label for="mensaje">¿En qué te puedo ayudar? *</label>
-              <textarea id="mensaje" name="mensaje" rows="4" required placeholder="Cuéntame el curso o semestre, los temas que están viendo y qué horarios te sirven."></textarea>
+              <label for="mensaje">Temas o dudas que quieres trabajar *</label>
+              <textarea id="mensaje" name="mensaje" rows="3" required placeholder="Grado o semestre, temas y horarios que te sirven..."></textarea>
             </div>
-
-            <button type="submit" class="submit-btn" id="submitBtn">Enviar mensaje</button>
-            <div id="formFeedback" class="form-msg" role="status" aria-live="polite"></div>
+            <button type="submit" class="btn btn-navy" style="width:100%;" id="submitBtn">Enviar mensaje</button>
+            <div id="formFeedback" class="form-msg" role="status"></div>
           </form>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="wrap footer-inner">
-      <div>© 2026 Carlos Alberto Martínez Sibaja · Bogotá, Colombia</div>
-      <nav class="footer-links" aria-label="Enlaces del pie de página">
-        <a href="/guias-estudio/">Guías</a>
+  <footer>
+    <div class="wrap foot-row">
+      <span>© 2026 Carlos Alberto Martínez Sibaja · Bogotá, Colombia</span>
+      <nav class="foot-nav" aria-label="Enlaces inferiores">
+        <a href="/guias-estudio/">Guías de estudio</a>
         <a href="/mundos-literarios-excusive/">Mundos literarios</a>
-        <a href="/cursos-disponibles/">Cursos</a>
         <a href="/juegos-beta/">Simuladores</a>
         <a href="/simulacro-icfes/">Simulacro ICFES</a>
-        <a href="/zona-de-alumnos/">Zona de alumnos</a>
-        <a href="/noticias/">Artículos</a>
+        <a href="/zona-de-alumnos/">Aula de Alumnos</a>
+        <a href="/noticias/">Noticias</a>
       </nav>
     </div>
   </footer>
 
   <script>
-    const menuToggle = document.getElementById('menuToggle');
-    const mobileMenu = document.getElementById('mobileMenu');
-    menuToggle.addEventListener('click', () => mobileMenu.classList.toggle('is-open'));
-    mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.remove('is-open')));
+    // 1. Pizarra interactiva de oscilador armónico amortiguado
+    const canvas = document.getElementById("waveCanvas");
+    const ctx = canvas.getContext("2d");
+    const freqRange = document.getElementById("freqRange");
+    const dampRange = document.getElementById("dampRange");
+    const freqVal = document.getElementById("freqVal");
+    const dampVal = document.getElementById("dampVal");
+    let phase = 0;
 
+    function drawWave() {
+      const w = canvas.width;
+      const h = canvas.height;
+      const omega = parseFloat(freqRange.value);
+      const gamma = parseFloat(dampRange.value);
+      freqVal.textContent = omega.toFixed(1);
+      dampVal.textContent = gamma.toFixed(2);
+
+      ctx.clearRect(0, 0, w, h);
+
+      // Grid lines
+      ctx.strokeStyle = "rgba(148, 163, 184, 0.12)";
+      ctx.lineWidth = 1;
+      for (let x = 0; x < w; x += 46) {
+        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
+      }
+      ctx.beginPath(); ctx.moveTo(0, h / 2); ctx.lineTo(w, h / 2); ctx.stroke();
+
+      // Envelope +/- A*e^(-gamma*t)
+      const A = h * 0.38;
+      ctx.setLineDash([4, 4]);
+      ctx.strokeStyle = "rgba(245, 158, 11, 0.45)";
+      [1, -1].forEach((sign) => {
+        ctx.beginPath();
+        for (let x = 0; x <= w; x += 3) {
+          const t = (x / w) * 6;
+          const y = h / 2 - sign * A * Math.exp(-gamma * t);
+          if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+      });
+      ctx.setLineDash([]);
+
+      // Main curve
+      ctx.strokeStyle = "#60A5FA";
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      for (let x = 0; x <= w; x += 2) {
+        const t = (x / w) * 6;
+        const y = h / 2 - A * Math.exp(-gamma * t) * Math.cos(omega * t * 2 - phase);
+        if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+
+      phase += 0.035;
+      requestAnimationFrame(drawWave);
+    }
+    drawWave();
+
+    // 2. Explorador interactivo de guías reales
+    const SUBJECT_GUIDES = {
+      matematicas: [
+        { title: "Álgebra Básica y Ecuaciones", level: "Secundaria", url: "/guias-estudio/matematicas-segundaria/algebra-basica/" },
+        { title: "Trigonometría y Aplicaciones", level: "Secundaria", url: "/guias-estudio/matematicas-segundaria/trigonometria/" },
+        { title: "Límites, Derivadas y Regla de la Cadena", level: "Universidad", url: "/guias-estudio/matematicas-universitarias/funciones/regla-de-la-cadena/" },
+        { title: "Cálculo Integral y Teorema Fundamental", level: "Universidad", url: "/guias-estudio/matematicas-universitarias/calculo-integral/" },
+        { title: "Álgebra Lineal y Sistemas", level: "Universidad", url: "/guias-estudio/matematicas-universitarias/algebra-lineal/" },
+        { title: "Ecuaciones Diferenciales (EDO)", level: "Universidad", url: "/guias-estudio/matematicas-universitarias/ecuaciones-diferenciales/" },
+      ],
+      fisica: [
+        { title: "Cinemática y Movimiento Circular", level: "Secundaria", url: "/guias-estudio/fisica-segundaria/mecanica/cinematica/" },
+        { title: "Leyes de Newton y Trabajo-Energía", level: "Secundaria", url: "/guias-estudio/fisica-segundaria/mecanica/leyes-de-newton/" },
+        { title: "Mecánica Vectorial y Cuerpo Rígido", level: "Universidad", url: "/guias-estudio/fisica-universitaria/mecanica/" },
+        { title: "Ley de Coulomb y Leyes de Kirchhoff", level: "Universidad", url: "/guias-estudio/fisica-universitaria/electromagnetismo/" },
+        { title: "Óptica: Espejos y Lentes", level: "Secundaria", url: "/guias-estudio/fisica-segundaria/optica/" },
+        { title: "Astronomía y Coordenadas Celestes", level: "Astronomía", url: "/guias-estudio/fisica-segundaria/astronomia/" },
+      ],
+      quimica: [
+        { title: "Modelos Atómicos y Configuración", level: "Secundaria", url: "/guias-estudio/quimica-segundaria/modelos-atomicos/" },
+        { title: "Tabla Periódica y Enlaces Químicos", level: "Secundaria", url: "/guias-estudio/quimica-segundaria/tabla-periodica/" },
+        { title: "Reacciones y Estequiometría", level: "Secundaria", url: "/guias-estudio/quimica-segundaria/reacciones-quimicas/estecquiometria/" },
+        { title: "Estados de Oxidación y Nomenclatura", level: "Secundaria", url: "/guias-estudio/quimica-segundaria/nomenclatura/estados-de-oxidacion/" },
+        { title: "Soluciones, Ácidos y Bases", level: "Secundaria", url: "/guias-estudio/quimica-segundaria/soluciones/" },
+        { title: "Química Orgánica e Hidrocarburos", level: "Secundaria", url: "/guias-estudio/quimica-segundaria/quimca-organica/" },
+      ],
+      biologia: [
+        { title: "Teoría Celular, Mitosis y Meiosis", level: "Biología", url: "/guias-estudio/biologia-segundaria/teoria-celular/" },
+        { title: "Genética, Leyes de Mendel y ADN/ARN", level: "Biología", url: "/guias-estudio/biologia-segundaria/genetica/" },
+        { title: "Ecología, Ecosistemas y Biomas", level: "Biología", url: "/guias-estudio/biologia-segundaria/ecologia/" },
+        { title: "Cuerpo Humano y Fisiología", level: "Biología", url: "/guias-estudio/biologia-segundaria/cuerpo-humano/" },
+        { title: "Bioquímica: Proteínas y Lípidos", level: "Universidad", url: "/guias-estudio/bioquimica/" },
+        { title: "Biología Universitaria y Veterinaria", level: "Universidad", url: "/guias-estudio/biologia-universitaria/" },
+      ],
+      numericos: [
+        { title: "Introducción a Métodos Numéricos", level: "Universidad", url: "/guias-estudio/metodos-numericos/" },
+        { title: "Método de Newton-Raphson", level: "Universidad", url: "/guias-estudio/metodos-numericos/metodo-de-newton-raphson/" },
+        { title: "Diferencias Finitas", level: "Universidad", url: "/guias-estudio/metodos-numericos/diferencias-finitas/" },
+        { title: "Integración Numérica", level: "Universidad", url: "/guias-estudio/metodos-numericos/integracion-numerica/" },
+        { title: "Método de Runge-Kutta", level: "Universidad", url: "/guias-estudio/metodos-numericos/runge-kuta/" },
+        { title: "Simulador: Tiro Parabólico (La Ilíada)", level: "Interactivo", url: "/juegos-beta/la-iliada-tiro-parabolico/" },
+      ],
+    };
+
+    const topicsBox = document.getElementById("topicsBox");
+    function renderSubject(key) {
+      topicsBox.innerHTML = (SUBJECT_GUIDES[key] || [])
+        .map(
+          (g) => `
+          <a class="topic-item" href="${g.url}">
+            <strong>${g.title}</strong>
+            <span>${g.level} →</span>
+          </a>`
+        )
+        .join("");
+    }
+    document.querySelectorAll("[data-subj]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-subj]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderSubject(btn.dataset.subj);
+      });
+    });
+    renderSubject("matematicas");
+
+    // 3. EmailJS Contact Form
     if (window.emailjs) {
       emailjs.init("rpJQgG9n_1cC-TO1U");
     }
+    const form = document.getElementById("contactForm");
+    const submitBtn = document.getElementById("submitBtn");
+    const feedback = document.getElementById("formFeedback");
 
-    const form = document.getElementById('contactForm');
-    const submitBtn = document.getElementById('submitBtn');
-    const feedback = document.getElementById('formFeedback');
-
-    form.addEventListener('submit', async (e) => {
+    form.addEventListener("submit", async (e) => {
       e.preventDefault();
-      feedback.className = 'form-msg';
-      feedback.textContent = '';
+      feedback.className = "form-msg";
+      feedback.textContent = "";
       submitBtn.disabled = true;
-      submitBtn.textContent = 'Enviando mensaje…';
+      submitBtn.textContent = "Enviando…";
 
-      const now = new Date().toLocaleString('es-CO', { timeZone: 'America/Bogota' });
+      const now = new Date().toLocaleString("es-CO", { timeZone: "America/Bogota" });
       const params = {
         nombre: form.nombre.value.trim(),
         email: form.email.value.trim(),
-        telefono: form.telefono.value.trim() || 'No indicado',
+        telefono: form.telefono.value.trim() || "No indicado",
         materia: form.materia.value,
         mensaje: form.mensaje.value.trim(),
-        fecha: now
+        fecha: now,
       };
 
       try {
-        await emailjs.send('service_kpy79fu', 'template_7d4bgzv', params);
-        feedback.className = 'form-msg ok';
-        feedback.textContent = 'Gracias por escribir. Recibí tu mensaje y te responderé pronto.';
+        await emailjs.send("service_kpy79fu", "template_7d4bgzv", params);
+        feedback.className = "form-msg ok";
+        feedback.textContent = "¡Listo! Recibí tu mensaje y te responderé pronto.";
         form.reset();
-      } catch (err) {
-        feedback.className = 'form-msg err';
-        feedback.innerHTML = 'No fue posible enviar el formulario en este momento. Puedes escribirme directamente por <a href="https://wa.me/573103106954" target="_blank" rel="noopener" style="text-decoration:underline;font-weight:600;">WhatsApp (+57 310 310 6954)</a>.';
+      } catch {
+        feedback.className = "form-msg err";
+        feedback.innerHTML = 'No se pudo enviar por correo en este momento. Escríbeme directo por <a href="https://wa.me/573103106954" target="_blank" rel="noopener" style="text-decoration:underline;font-weight:600;">WhatsApp</a>.';
       } finally {
         submitBtn.disabled = false;
-        submitBtn.textContent = 'Enviar mensaje';
+        submitBtn.textContent = "Enviar mensaje";
       }
     });
   </script>
