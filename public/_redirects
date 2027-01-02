@@ -13,6 +13,6 @@
 /guias-estudio/quimica-secundaria/* /guias-estudio/quimica-segundaria/:splat 301
 /guias-estudio/matematicas-secundaria/* /guias-estudio/matematicas-segundaria/:splat 301
 /guias-estudio/biologia-secundaria/* /guias-estudio/biologia-segundaria/:splat 301
-/guias-estudio/metodos-numericos/metodo-newton-rapson /guias-estudio/metodos-numericos/metodo-de-newton-raphson/ 301
+/guias-estudio/metodos-numericos/metodo-newton-rapson /guias-estudio/metodos-numericos/newton-rapson/ 301
 /guias-estudio/quimica-segundaria/ejersicios-resueltos /guias-estudio/quimica-segundaria/soluciones/ejersicios-resueltos/ 301
 /guias-estudio/fisica-segundaria/mecanica/ejersiios-resuletos /guias-estudio/fisica-segundaria/mecanica/leyes-de-newton/ejersiios-resuletos/ 301
