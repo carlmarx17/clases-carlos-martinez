@@ -3,48 +3,54 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Página no encontrada | Prof. Carlos Martínez</title>
+  <title>Página no encontrada | Carlos Martínez</title>
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
   <link rel="stylesheet" href="/assets/site-shell.css">
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
   <style>
     body {
       margin: 0;
       min-height: 100vh;
       display: grid;
       place-items: center;
-      background: #0f172a;
-      color: #f8fafc;
-      font-family: system-ui, -apple-system, sans-serif;
-      text-align: center;
+      background: #FAF8F5;
+      color: #181A1F;
+      font-family: "Source Sans 3", system-ui, sans-serif;
       padding: 24px;
     }
-    .box { max-width: 520px; }
-    h1 { font-size: 4rem; margin: 0; color: #38bdf8; }
-    h2 { margin: 8px 0 12px; font-size: 1.5rem; }
-    p { color: #94a3b8; line-height: 1.6; margin-bottom: 24px; }
-    .actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+    .sheet {
+      max-width: 520px;
+      background: #FFFFFF;
+      border: 1px solid #DFD9CF;
+      border-top: 3px solid #1B365D;
+      padding: 36px;
+    }
+    .code { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #9A3412; }
+    h1 { font-family: "Newsreader", Georgia, serif; font-size: 2rem; font-weight: 500; margin: 8px 0 12px; }
+    p { color: #5C606A; line-height: 1.6; margin-bottom: 24px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; }
     a, button {
-      padding: 10px 18px;
-      border-radius: 10px;
+      padding: 9px 16px;
+      border-radius: 5px;
       font-weight: 600;
       text-decoration: none;
       cursor: pointer;
-      font-size: 14px;
+      font-size: 0.92rem;
+      font-family: inherit;
     }
-    .primary { background: #2563eb; color: #fff; border: none; }
-    .ghost { background: rgba(30, 41, 59, 0.9); color: #e2e8f0; border: 1px solid rgba(148, 163, 184, 0.25); }
+    .primary { background: #1B365D; color: #fff; border: none; }
+    .ghost { background: #FAF8F5; color: #181A1F; border: 1px solid #C9C1B4; }
   </style>
 </head>
 <body>
-  <div class="box">
-    <h1>404</h1>
-    <h2>No encontramos esta página</h2>
-    <p>El enlace puede haberse actualizado durante la migración. Usa el buscador global para encontrar cualquier guía, curso o mundo literario al instante.</p>
+  <div class="sheet">
+    <span class="code">Error 404</span>
+    <h1>Esta dirección no existe o cambió de ruta</h1>
+    <p>Puedes volver a la página principal o usar el buscador del archivo para localizar cualquier guía de estudio o cuaderno literario.</p>
     <div class="actions">
-      <a class="primary" href="/">Ir al Inicio</a>
-      <button type="button" class="ghost" data-cm-open-search>Buscar en el sitio (⌘K)</button>
-      <a class="ghost" href="/guias-estudio/">Guías de Estudio</a>
-      <a class="ghost" href="/mundos-literarios-excusive/">Mundos Literarios</a>
+      <a class="primary" href="/">Ir al inicio</a>
+      <button type="button" class="ghost" data-cm-open-search>Buscar tema…</button>
+      <a class="ghost" href="/guias-estudio/">Guías de estudio</a>
     </div>
   </div>
   <script defer src="/assets/site-shell.js"></script>

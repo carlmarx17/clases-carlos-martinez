@@ -4,12 +4,12 @@
 
   const NAV_ITEMS = [
     { label: "Inicio", href: "/" },
-    { label: "Guías de Estudio", href: "/guias-estudio/" },
-    { label: "Mundos Literarios", href: "/mundos-literarios-excusive/" },
+    { label: "Guías de estudio", href: "/guias-estudio/" },
+    { label: "Mundos literarios", href: "/mundos-literarios-excusive/" },
     { label: "Cursos", href: "/cursos-disponibles/" },
-    { label: "Juegos Beta", href: "/juegos-beta/" },
-    { label: "Zona de Alumnos", href: "/zona-de-alumnos/" },
-    { label: "Noticias", href: "/noticias/" },
+    { label: "Simuladores", href: "/juegos-beta/" },
+    { label: "Alumnos", href: "/zona-de-alumnos/" },
+    { label: "Artículos", href: "/noticias/" },
   ];
 
   function isActive(href) {
@@ -17,7 +17,7 @@
     return path.startsWith(href.replace(/\/$/, ""));
   }
 
-  // Inject top navigation shell on all subpages (homepage has its own custom header)
+  // Inject editorial masthead on subpages
   if (!isHome && !document.getElementById("cm-shell-bar")) {
     document.body.classList.add("cm-has-shell");
 
@@ -27,20 +27,19 @@
     bar.innerHTML = `
       <div class="cm-shell-inner">
         <a href="/" class="cm-shell-brand">
-          <img src="/assets/favicon.svg" alt="CM" width="28" height="28">
-          <span>Carlos Martínez</span>
+          <span class="cm-shell-brand-name">Carlos Martínez</span>
+          <span class="cm-shell-brand-sub">Física y Matemáticas</span>
         </a>
-        <nav class="cm-shell-links" aria-label="Navegación principal">
+        <nav class="cm-shell-links" aria-label="Navegación del sitio">
           ${NAV_ITEMS.map(
             (i) =>
               `<a href="${i.href}" class="cm-shell-link ${isActive(i.href) ? "is-active" : ""}">${i.label}</a>`
           ).join("")}
         </nav>
         <div class="cm-shell-actions">
-          <button type="button" class="cm-shell-search-btn" data-cm-open-search aria-label="Buscar en todo el sitio">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-            <span>Buscar</span>
-            <span class="cm-shell-kbd">⌘K</span>
+          <button type="button" class="cm-shell-search-btn" data-cm-open-search aria-label="Buscar tema en el archivo">
+            <svg width="13.5" height="13.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <span>Buscar tema…</span>
           </button>
           <button type="button" class="cm-shell-menu-btn" id="cm-shell-menu-btn" aria-label="Menú">☰</button>
         </div>
@@ -63,7 +62,6 @@
       drawer.classList.toggle("is-open");
     });
 
-    // Prevent overlap with subpages that define their own fixed/sticky top header
     const offsetFixedHeaders = () => {
       const shellIds = new Set(["cm-shell-bar", "cm-shell-drawer", "cm-search-overlay"]);
       const candidates = document.querySelectorAll("header, nav, [class*='fixed'], [class*='sticky']");
@@ -71,11 +69,10 @@
         if (shellIds.has(el.id) || el.closest("#cm-shell-bar, #cm-shell-drawer, #cm-search-overlay")) return;
         if (el.dataset.cmOffsetApplied) return;
         const cs = window.getComputedStyle(el);
-        if ((cs.position === "fixed" || cs.position === "sticky") && parseFloat(cs.top) >= 0 && parseFloat(cs.top) < 56) {
+        if ((cs.position === "fixed" || cs.position === "sticky") && parseFloat(cs.top) >= 0 && parseFloat(cs.top) < 54) {
           const rect = el.getBoundingClientRect();
-          // Only offset horizontal header/nav bars, not full-screen backdrops or modals
           if (rect.height > 0 && rect.height < 180) {
-            el.style.top = `${parseFloat(cs.top) + 56}px`;
+            el.style.top = `${parseFloat(cs.top) + 54}px`;
             el.dataset.cmOffsetApplied = "1";
           }
         }
@@ -85,19 +82,19 @@
     window.addEventListener("load", offsetFixedHeaders);
   }
 
-  // Build global Command Search Modal (available everywhere including Home)
+  // Library Search Dialog
   const overlay = document.createElement("div");
   overlay.id = "cm-search-overlay";
   overlay.className = "cm-search-overlay";
   overlay.innerHTML = `
-    <div class="cm-search-dialog" role="dialog" aria-modal="true" aria-label="Buscador global">
+    <div class="cm-search-dialog" role="dialog" aria-modal="true" aria-label="Buscar en el archivo">
       <div class="cm-search-head">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-        <input type="search" id="cm-search-input" class="cm-search-input" placeholder="Buscar guías, mundos literarios, cursos, física, cálculo..." autocomplete="off">
-        <button type="button" id="cm-search-close" class="cm-search-close">ESC</button>
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#5C606A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="search" id="cm-search-input" class="cm-search-input" placeholder="Escribe un tema: cinemática, derivadas, leyes de Mendel, Macondo…" autocomplete="off">
+        <button type="button" id="cm-search-close" class="cm-search-close">Cerrar</button>
       </div>
       <div id="cm-search-results" class="cm-search-results">
-        <div class="cm-search-empty">Escribe para buscar entre más de 150 guías, mundos y recursos...</div>
+        <div class="cm-search-empty">Busca cualquier guía de estudio, curso o lectura del archivo.</div>
       </div>
     </div>
   `;
@@ -143,7 +140,7 @@
     }
 
     if (!matches.length) {
-      resultsEl.innerHTML = `<div class="cm-search-empty">No encontramos resultados para "<strong>${query.replace(/</g, "&lt;")}</strong>".</div>`;
+      resultsEl.innerHTML = `<div class="cm-search-empty">No hay páginas que coincidan con «${query.replace(/</g, "&lt;")}».</div>`;
       return;
     }
 

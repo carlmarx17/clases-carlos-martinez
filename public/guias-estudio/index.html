@@ -33,10 +33,17 @@
     <!-- Fuentes -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
     
     <style>
-        body { transition: background-color 0.3s ease, color 0.3s ease; }
+        body {
+            font-family: 'Source Sans 3', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #FAF8F5 !important;
+            color: #181A1F !important;
+        }
+        .editorial-serif {
+            font-family: 'Newsreader', Georgia, 'Times New Roman', serif;
+        }
         
         .card-transition { transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1); }
         .card-transition:hover { transform: translateY(-5px); box-shadow: 0 15px 30px -5px rgba(0, 0, 0, 0.1); }
@@ -94,49 +101,41 @@
   <meta name="site-category" content="Guías de Estudio">
   <meta name="site-label" content="Guias Estudio">
 </head>
-<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 overflow-x-hidden selection:bg-indigo-100 selection:text-indigo-700 dark:selection:bg-indigo-900 dark:selection:text-indigo-200">
+<body class="bg-[#FAF8F5] text-[#181A1F] overflow-x-hidden">
 
-    <!-- Navegación -->
-    <header class="sticky top-0 z-50 w-full glass-header shadow-sm transition-colors duration-300">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6">
-            <div class="flex flex-col md:flex-row justify-between items-center py-4 gap-4">
-                <!-- Logo -->
-                <div class="flex items-center gap-3 group cursor-pointer" id="logoBtn">
-                    <div class="bg-gradient-to-br from-indigo-600 to-violet-700 p-2.5 rounded-2xl shadow-lg shadow-indigo-200 group-hover:rotate-12 transition-transform">
-                        <i class="fas fa-book-sparkles text-white text-xl"></i>
-                    </div>
-                    <div>
-                        <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 to-violet-800 dark:from-indigo-400 dark:to-violet-400">
-                            Universo de Saberes
-                        </h1>
-                        <p class="text-[10px] uppercase tracking-[0.2em] font-bold text-slate-400 dark:text-slate-500">Ciencia & Humanidades</p>
-                    </div>
+    <!-- Encabezado Editorial -->
+    <header class="w-full border-b border-[#DFD9CF] bg-[#FAF8F5]">
+        <div class="max-w-7xl mx-auto px-6 pt-12 pb-9">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+                <div id="logoBtn" class="cursor-pointer">
+                    <span class="block text-xs font-bold uppercase tracking-[0.1em] text-[#9A3412] mb-2">Archivo abierto de apuntes</span>
+                    <h1 class="editorial-serif text-4xl sm:text-5xl font-medium tracking-tight text-[#181A1F] mb-3">
+                        Guías de estudio
+                    </h1>
+                    <p class="text-[#3E424C] text-base sm:text-lg max-w-2xl">
+                        Material de consulta paso a paso, problemas resueltos y notas teóricas organizadas por asignatura para bachillerato y primeros semestres universitarios.
+                    </p>
                 </div>
 
-                <!-- Controles -->
+                <!-- Buscador de guías -->
                 <div class="flex items-center gap-3 w-full md:w-auto">
-                    <div class="relative w-full md:w-[350px]">
-                        <span class="absolute inset-y-0 left-4 flex items-center text-slate-400 pointer-events-none">
-                            <i class="fas fa-search"></i>
+                    <div class="relative w-full md:w-[320px]">
+                        <span class="absolute inset-y-0 left-3.5 flex items-center text-[#686D78] pointer-events-none">
+                            <i class="fas fa-search text-sm"></i>
                         </span>
-                        <input type="text" id="searchInput" placeholder="Buscar temas, libros..." 
-                            class="block w-full pl-11 pr-4 py-2.5 border-0 rounded-2xl bg-white/50 ring-1 ring-slate-200 focus:ring-2 focus:ring-indigo-500 transition-all shadow-sm text-sm font-medium text-slate-600 placeholder:text-slate-400 dark:bg-slate-800/50 dark:ring-slate-700 dark:text-slate-200 dark:placeholder:text-slate-500">
+                        <input type="text" id="searchInput" placeholder="Filtrar guías por tema..." 
+                            class="block w-full pl-10 pr-4 py-2.5 rounded-md bg-white border border-[#C9C1B4] focus:outline-none focus:border-[#1B365D] text-sm text-[#181A1F] placeholder:text-[#8A8E96]">
                     </div>
-                    
-                    <button id="themeToggle" class="p-2.5 rounded-xl bg-white/50 ring-1 ring-slate-200 text-slate-600 hover:bg-slate-100 dark:bg-slate-800/50 dark:ring-slate-700 dark:text-slate-300 dark:hover:bg-slate-800 transition-all shadow-sm" aria-label="Cambiar tema">
-                        <i class="fas fa-moon dark:hidden"></i>
-                        <i class="fas fa-sun hidden dark:block text-amber-400"></i>
-                    </button>
+                    <button id="themeToggle" class="hidden" aria-hidden="true"></button>
                 </div>
             </div>
         </div>
     </header>
 
-    <main class="max-w-7xl mx-auto px-4 sm:px-6 py-8">
+    <main class="max-w-7xl mx-auto px-6 py-8">
         
         <!-- PANEL DE FILTROS -->
-        <div class="bg-white dark:bg-slate-900 rounded-[2rem] p-5 sm:p-6 shadow-xl shadow-slate-100 dark:shadow-none mb-8 border border-slate-100 dark:border-slate-800 relative overflow-hidden transition-colors duration-300">
-            <div class="absolute top-0 right-0 w-64 h-64 bg-indigo-50 dark:bg-indigo-900/20 rounded-full blur-3xl -mr-16 -mt-16 opacity-50 pointer-events-none"></div>
+        <div class="bg-white rounded-md p-5 sm:p-6 mb-8 border border-[#DFD9CF]">
             
             <div class="flex flex-col gap-6 relative z-10">
                 <!-- Fila 1: Materias -->
@@ -1002,51 +1001,39 @@
 
             createCard(item) {
                 const div = document.createElement('div');
-                div.className = 'card-transition bg-white dark:bg-slate-900 rounded-[2rem] overflow-hidden border border-slate-100 dark:border-slate-800 cursor-pointer flex flex-col h-full relative group transition-colors duration-300';
-                
-                let levelBadge = '';
-                if (item.level === 'secundaria') {
-                    levelBadge = `<span class="bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-400 text-[10px] font-bold px-2 py-1 rounded-md uppercase tracking-wide shadow-sm flex items-center gap-1 border border-transparent dark:border-amber-700/30"><i class="fas fa-school"></i>Sec</span>`;
-                } else if (item.level === 'universitario') {
-                    levelBadge = `<span class="bg-indigo-100 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-400 text-[10px] font-bold px-2 py-1 rounded-md uppercase tracking-wide shadow-sm flex items-center gap-1 border border-transparent dark:border-indigo-700/30"><i class="fas fa-university"></i>Univ</span>`;
-                } else {
-                    levelBadge = `<span class="bg-white/30 backdrop-blur-md text-white text-[10px] font-bold px-2 py-1 rounded-md uppercase tracking-wide shadow-sm border border-white/20 flex items-center gap-1"><i class="fas fa-book-open"></i>Lit.</span>`;
-                }
-
                 const isSoon = item.status === 'pronto';
-                const opacityClass = isSoon ? 'opacity-80 grayscale-[0.3]' : '';
-                const statusIcon = isSoon ? '<span class="absolute top-4 left-4 bg-slate-800/80 backdrop-blur-sm text-white px-2 py-0.5 rounded text-[9px] font-bold uppercase">Próximamente</span>' : '';
+                div.className = `bg-white border border-[#DFD9CF] border-t-[3px] border-t-[#1B365D] hover:border-[#ABA293] hover:border-t-[#1B365D] p-6 cursor-pointer flex flex-col h-full relative group transition-colors ${isSoon ? 'opacity-70' : ''}`;
+                
+                let levelLabel = 'Lectura literaria';
+                if (item.level === 'secundaria') levelLabel = 'Secundaria';
+                else if (item.level === 'universitario') levelLabel = 'Universitario';
+
                 const isFav = this.state.favorites.has(item.id);
-                const heartClass = isFav ? 'fas fa-heart text-rose-500' : 'far fa-heart text-white';
+                const heartClass = isFav ? 'fas fa-heart text-[#9A3412]' : 'far fa-heart text-[#8A8E96] hover:text-[#181A1F]';
 
                 const sortedTopics = [...item.subtopics].sort((a,b) => (b.url !== '#' ? 1 : 0) - (a.url !== '#' ? 1 : 0));
                 const previewTopics = sortedTopics.slice(0, 3).map(t => 
-                    `<div class="flex items-center gap-2 text-[11px] text-slate-500 dark:text-slate-400 mb-1">
-                        <i class="fas ${t.url !== '#' ? 'fa-check text-emerald-400' : 'fa-lock text-slate-300 dark:text-slate-600'} text-[9px]"></i> 
-                        <span class="truncate ${t.url === '#' ? 'opacity-60' : ''}">${t.name}</span>
+                    `<div class="flex items-baseline gap-2 text-xs text-[#3E424C] py-1 border-b border-[#EFECE5] last:border-0">
+                        <span class="text-[10px] ${t.url !== '#' ? 'text-[#1B365D]' : 'text-[#A0A4AD]'}">${t.url !== '#' ? '—' : '·'}</span>
+                        <span class="truncate ${t.url === '#' ? 'text-[#8A8E96]' : ''}">${t.name}</span>
                     </div>`
                 ).join('');
                 
                 const extraCount = Math.max(0, item.subtopics.length - 3);
-                const footerText = extraCount > 0 ? `+ ${extraCount} temas` : 'Ver detalles';
+                const footerText = isSoon ? 'En preparación' : (extraCount > 0 ? `Ver ${item.subtopics.length} subtemas →` : 'Abrir índice →');
 
                 div.innerHTML = `
-                    <div class="h-44 ${item.bg} flex items-center justify-center relative overflow-hidden flex-shrink-0 ${opacityClass}">
-                        <i class="fas ${item.icon} text-white text-7xl opacity-20 absolute group-hover:scale-110 group-hover:rotate-6 transition-transform duration-500"></i>
-                        <div class="absolute top-4 right-4 z-10">${levelBadge}</div>
-                        ${statusIcon}
-                        <button class="absolute bottom-3 right-4 z-20 hover:scale-110 transition-transform fav-btn-card" data-id="${item.id}">
-                            <i class="${heartClass} text-lg drop-shadow-md"></i>
+                    <div class="flex items-center justify-between gap-2 mb-3">
+                        <span class="text-[11px] font-bold uppercase tracking-[0.08em] text-[#9A3412]">${levelLabel}</span>
+                        <button class="fav-btn-card p-1" data-id="${item.id}" aria-label="Guardar en favoritos">
+                            <i class="${heartClass} text-sm"></i>
                         </button>
                     </div>
-                    <div class="p-6 flex-grow flex flex-col">
-                        <h3 class="text-xl font-extrabold text-slate-800 dark:text-slate-100 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors mb-2 leading-tight">${item.title}</h3>
-                        <p class="text-xs text-slate-500 dark:text-slate-400 line-clamp-2 leading-relaxed mb-4 pb-3 border-b border-slate-100 dark:border-slate-800">${item.desc}</p>
-                        <div class="mb-4">${previewTopics}</div>
-                        <div class="mt-auto pt-2 flex items-center justify-between text-xs font-bold text-slate-400 dark:text-slate-500 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
-                            <span>${footerText}</span>
-                            <span class="bg-slate-50 dark:bg-slate-800 group-hover:bg-indigo-50 dark:group-hover:bg-indigo-900/40 p-2 rounded-full transition-colors"><i class="fas fa-arrow-right"></i></span>
-                        </div>
+                    <h3 class="editorial-serif text-2xl font-medium text-[#181A1F] group-hover:text-[#1B365D] group-hover:underline underline-offset-4 mb-2 leading-snug">${item.title}</h3>
+                    <p class="text-[13.5px] text-[#5C606A] line-clamp-2 leading-relaxed mb-4">${item.desc}</p>
+                    <div class="mb-4 border-t border-[#EFECE5] pt-2">${previewTopics}</div>
+                    <div class="mt-auto pt-2 flex items-center justify-between text-xs font-semibold text-[#1B365D]">
+                        <span>${footerText}</span>
                     </div>
                 `;
 
@@ -1166,11 +1153,7 @@
             App.init();
         });
 
-        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-            document.documentElement.classList.add('dark');
-        } else {
-            document.documentElement.classList.remove('dark');
-        }
+        document.documentElement.classList.remove('dark');
     </script>
 
   <script defer src="/assets/site-shell.js"></script>
